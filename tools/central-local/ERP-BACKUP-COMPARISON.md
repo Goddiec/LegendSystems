@@ -9,8 +9,8 @@ the isolated checkout before the changes in this pass.
 
 | Archive | Compared | Identical | Different | Missing |
 | --- | ---: | ---: | ---: | ---: |
-| BackOffice.Web.zip | 237 | 222 | 15 | 0 |
-| BackOffice.API.zip | 202 | 186 | 16 | 0 |
+| LegendSystems.Web.zip | 237 | 222 | 15 | 0 |
+| LegendSystems.API.zip | 202 | 186 | 16 | 0 |
 
 The changed Web baseline files centered on startup, authentication, Electron
 and inventory lookup callers. Customer, supplier and ledger pages were already
@@ -56,8 +56,8 @@ with the company and store guard in the request path.
   SuppliersController.cs, LedgerDetailesController.cs, GeneralLedgerController.cs,
   FinancialStatementsController.cs, PriceListController.cs and SalesmanController.cs.
 - customer.js, supplier.js, ledger.js, generalledger.html and financialstatements.html.
-- BackOffice.API.CentralAuth.Tests.csproj, Program.cs and Invoke-DisposableMySqlTests.ps1
-  in BackOffice.API.CentralAuth.Tests.
+- LegendSystems.API.CentralAuth.Tests.csproj, Program.cs and Invoke-DisposableMySqlTests.ps1
+  in LegendSystems.API.CentralAuth.Tests.
 - This report.
 
 ## Acceptance status

@@ -1,4 +1,4 @@
-param([string]$Path = '.\BackOffice.Web\wwwroot\js\report-workspace-integration.js')
+param([string]$Path = '.\LegendSystems.Web\wwwroot\js\report-workspace-integration.js')
 $ErrorActionPreference = 'Stop'
 $Path = (Resolve-Path $Path).Path
 $s = [IO.File]::ReadAllText($Path)

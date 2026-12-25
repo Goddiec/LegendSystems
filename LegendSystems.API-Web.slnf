@@ -1,10 +1,10 @@
 {
   "solution": {
-    "path": "BackOffice.API.sln",
+    "path": "LegendSystems.sln",
     "projects": [
-      "BackOffice.API\\BackOffice.API.csproj",
-      "BackOffice.Web\\BackOffice.Web.csproj",
-      "BackOffice.Reports.Design\\BackOffice.Reports.Design.csproj"
+      "LegendSystems.API\\LegendSystems.API.csproj",
+      "LegendSystems.Web\\LegendSystems.Web.csproj",
+      "LegendSystems.Reports.Design\\LegendSystems.Reports.Design.csproj"
     ]
   }
 }

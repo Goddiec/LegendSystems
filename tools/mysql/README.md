@@ -196,7 +196,7 @@ the web status and uncertain-commit acknowledgement gate are process-local.
 Recovery checkpoints and central audit events survive a process restart.
 
 To test with a real local MySQL client on a disposable instance, run
-`BackOffice.API.CentralAuth.Tests/Invoke-DisposableMySqlTests.ps1 -Configuration Release -BackupChecksOnly`.
+`LegendSystems.API.CentralAuth.Tests/Invoke-DisposableMySqlTests.ps1 -Configuration Release -BackupChecksOnly`.
 
 Run the same disposable provisioning fixture with
 `-NamedInstallationAccount` in place of `-ConfiguredAccountOnly` to use

@@ -22,11 +22,11 @@
 **/appsettings.json
 **/appsettings.*.json
 !**/appsettings.example.json
-BackOffice.Reports.Design/app.config
 BackOffice.Reports.Design/app.config.local
+LegendSystems.Reports.Design/app.config.local
 **/appsettings.*.local.json
-BackOffice.API/App_Data/HRDocuments/
-BackOffice.API/App_Data/ExpenseClaims/
+LegendSystems.API/App_Data/HRDocuments/
+LegendSystems.API/App_Data/ExpenseClaims/
 
 # Certificates and private keys
 *.pfx

@@ -19,17 +19,17 @@ Full functional parity is **not** claimed. The application was copied and rebran
 
 ## Copied projects
 
-- BackOffice.API
-- BackOffice.Web
-- BackOffice.POS
-- BackOffice.PrintAgent
-- BackOffice.Reports.Design
-- BackOffice.API.CentralAuth.Tests
-- BackOffice.API.MigrationGuard.Tests
-- BackOffice.API.Treasury.Tests
+- LegendSystems.API
+- LegendSystems.Web
+- LegendSystems.POS
+- LegendSystems.PrintAgent
+- LegendSystems.Reports.Design
+- LegendSystems.API.CentralAuth.Tests
+- LegendSystems.API.MigrationGuard.Tests
+- LegendSystems.API.Treasury.Tests
 - tools
 
-`BackOffice.PrintAgent/appsettings.json` is tracked on IQora `main` and was force-added because the shared `.gitignore` excludes `**/appsettings.json`. It contains only local allowed origins.
+`LegendSystems.PrintAgent/appsettings.json` is tracked on IQora `main` and was force-added because the shared `.gitignore` excludes `**/appsettings.json`. It contains only local allowed origins.
 
 ## Module comparison
 
@@ -73,12 +73,12 @@ Full functional parity is **not** claimed. The application was copied and rebran
 
 ## Build result
 
-`dotnet build BackOffice.API.sln -c Debug`
+`dotnet build LegendSystems.sln -c Debug`
 
-- BackOffice.Web succeeded
-- BackOffice.POS succeeded
-- BackOffice.PrintAgent succeeded
-- BackOffice.API failed because DevExpress 22.1.15 is not available in this environment and NuGet resolved 25.1.3 instead
+- LegendSystems.Web succeeded
+- LegendSystems.POS succeeded
+- LegendSystems.PrintAgent succeeded
+- LegendSystems.API failed because DevExpress 22.1.15 is not available in this environment and NuGet resolved 25.1.3 instead
 
 ## Outstanding issues
 

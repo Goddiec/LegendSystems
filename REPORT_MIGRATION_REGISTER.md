@@ -35,7 +35,7 @@ Release builds passed for API, Web and the regression project. All 111 bulk-impo
 
 ## Bulk designer import and first Inventory workflow
 
-The manifest at `tools/legacy-reports/legacy-report-import.json` lists each original class and designer under `ERP_Lite/Reports/` and maps each group to `BackOffice.API/ReportsFiles/Layouts/Legacy/<group>/`. The import script normalizes designer filenames, removes the old designer SQL connection and schema, and binds the original fallback logo from the embedded BackOffice resource. It preserves original bands, controls, expressions and grouping. The one resource-backed customer-account expression is copied as its original string value. The original designer SQL schemas are unused because live data will be assigned at report resolution.
+The manifest at `tools/legacy-reports/legacy-report-import.json` lists each original class and designer under `ERP_Lite/Reports/` and maps each group to `LegendSystems.API/ReportsFiles/Layouts/Legacy/<group>/`. The import script normalizes designer filenames, removes the old designer SQL connection and schema, and binds the original fallback logo from the embedded BackOffice resource. It preserves original bands, controls, expressions and grouping. The one resource-backed customer-account expression is copied as its original string value. The original designer SQL schemas are unused because live data will be assigned at report resolution.
 
 | Stage | This batch |
 | --- | --- |
@@ -57,7 +57,7 @@ Run `Import-LegacyReportLayouts.ps1 -ArchivePath <ERP_Lite.zip>` to reproduce th
 
 ## Original General Ledger listing layouts
 
-Both classes and their designer files were copied from `ERP_Lite.zip` into `BackOffice.API/ReportsFiles/Layouts/GeneralLedger/`. The original shared image `ERP_Lite/Resources/LegendSystems.png` is embedded from that folder. The selected company's logo takes precedence, as in the old ERP. The two report `.resx` files contain only the designer SQL data source schema. That source was replaced with a DataTable loaded over the registered company connection, so its resource is unused. Bands, controls, styles, dimensions and original detail bindings are retained.
+Both classes and their designer files were copied from `ERP_Lite.zip` into `LegendSystems.API/ReportsFiles/Layouts/GeneralLedger/`. The original shared image `ERP_Lite/Resources/LegendSystems.png` is embedded from that folder. The selected company's logo takes precedence, as in the old ERP. The two report `.resx` files contain only the designer SQL data source schema. That source was replaced with a DataTable loaded over the registered company connection, so its resource is unused. Bands, controls, styles, dimensions and original detail bindings are retained.
 
 | Legacy declaration | Original layout and resource paths within ERP_Lite | Destination files within Layouts/GeneralLedger | Selector paths | Query, report ID and ERP menu |
 | --- | --- | --- | --- | --- |
@@ -93,7 +93,7 @@ The viewer now uses the workspace JWT and X-Company header on AJAX, page and exp
 | Customer documents and invoice reprint | `customer_doc.html` | Viewer uses `Reports/InvoiceReportLayout.cs`; existing single-document PDF uses `Layouts/Customers/customer_invoice_report.cs` and its designer | `SelectionReportController` and `PrintingController` customer invoice paths | `POST /DXXRDV`, `reports.html?report=InvoiceDocumentsReport`; existing `GET /api/reports/customer-document-pdf` | Existing selector lookups still require browser verification | Real DevExpress callback fixture opens, builds and retrieves an invoice page; copied customer layout also generates a fixture PDF | Inline PDF callback passes; physical printing awaits browser verification | Sync and async PDF pass; Excel and CSV await verification | Live company rows, original layout comparison and numerical reconciliation pending |
 | Supplier Documents → Supplier Invoices | `supplier_doc.html` | `Layouts/Suppliers/supplier_invoice_report.cs` and original adapted designer | `SelectionReportController.GenerateReportSupplier`, legacy invoice range and supplier print view | `POST /DXXRDV`, `reports.html?report=SupplierInvoiceDocumentsReport`; `GET /api/reports/supplier-invoice-lookup` | Company-scoped supplier and invoice lookup | Original adapted layout generates a fixture PDF | Uses authenticated viewer print transport; visual and physical checks pending | Shared PDF callbacks verified; supplier Excel and CSV pending | The batch selector is wired for supplier invoices. Other supplier document variants remain on their existing single-document paths or await a range workflow. Legacy output reconciliation pending |
 
-Run the viewer callback and layout tests with `dotnet run --project BackOffice.API.CentralAuth.Tests -c Release -- --report-checks-only`. Run the supplier invoice data and lookup check with `./BackOffice.API.CentralAuth.Tests/Invoke-DisposableMySqlTests.ps1 -Configuration Release -SupplierReportCheck` after building the Release test project.
+Run the viewer callback and layout tests with `dotnet run --project LegendSystems.API.CentralAuth.Tests -c Release -- --report-checks-only`. Run the supplier invoice data and lookup check with `./LegendSystems.API.CentralAuth.Tests/Invoke-DisposableMySqlTests.ps1 -Configuration Release -SupplierReportCheck` after building the Release test project.
 
 The disposable MySQL test returned one allowed line, excluding a same-number invoice in another store and an invoice outside the period. It verified gross 115.00, VAT 15.00, line net 100.00 and weight 3 against the seeded records, then produced a supplier PDF. Both lookup kinds returned the expected codes and descriptions and rejected an unassigned store. These are fixture results, with legacy output comparison still pending.
 
@@ -111,7 +111,7 @@ BackOffice paths are reportSelect/trial_balance.html, /api/periods/current-year,
 
 ## Validation and remaining work
 
-- BackOffice.API, BackOffice.Web and BackOffice.API.CentralAuth.Tests built in Release. The inline Trial Balance script passed Node syntax validation.
+- LegendSystems.API, LegendSystems.Web and LegendSystems.API.CentralAuth.Tests built in Release. The inline Trial Balance script passed Node syntax validation.
 - The disposable MySQL suite run with `-Configuration Release -IntelligenceChecksOnly` passed, including the financial-period regression. The regression covers NULL year and period counts, period 13, and independent prior-year dates.
 - No database migration is required for this increment. No new reports or lookup selectors were delivered. One existing selector was corrected. Zero report documents were generated or reconciled.
 - The BackOffice and legacy report providers, selector variants, report permissions, exports and menus still require per-report mapping and testing. In particular, the existing BackOffice report providers derive some report connections from DefaultConnection and the company header. Report generation against the selected registered company must be verified across distinct database hosts before those entries can be accepted.
@@ -424,7 +424,7 @@ The primary Visual Studio checkout was on `fix/report-sales-journals` at
 because each branch registers a different report above that line. PR #16
 already recognizes the exact `SalesByItemReport~` prefix emitted by the UI.
 
-Stop both projects in Visual Studio, then open `BackOffice.API.sln` from the
+Stop both projects in Visual Studio, then open `LegendSystems.sln` from the
 linked `sales-by-item/BackOffice-ERP` checkout on `fix/report-sales-by-item`.
 Pull the branch with `git pull --ff-only` in that checkout, then clean and
 rebuild the solution in Debug. Launch the API and Web HTTPS profiles from

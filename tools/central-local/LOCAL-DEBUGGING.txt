@@ -38,7 +38,7 @@ BackOffice Phase 3 manual acceptance
 
        ./tools/central-local/BackOffice-CentralLocal.ps1 -Action Plan
 
-   Review V001, V002 and V003 under BackOffice.API/Database/AuthMigrations
+   Review V001, V002 and V003 under LegendSystems.API/Database/AuthMigrations
    and approve the listed migrations. The plan does not connect to MySQL.
    Use the existing local MySQL 8.0 service on 127.0.0.1:3306.
 
@@ -75,10 +75,10 @@ BackOffice Phase 3 manual acceptance
 2. Start Visual Studio
 
    Stop any older isolated checkout on 7261, 7055 or 7015. Open
-   BackOffice-CentralAuth/BackOffice.API.sln in Visual Studio 2022, select
+   BackOffice-CentralAuth/LegendSystems.sln in Visual Studio 2022, select
    Debug configuration and choose Development API + Web in the startup dropdown.
    If the profile is unavailable, enable multi-project launch profiles or
-   configure BackOffice.API and BackOffice.Web as multiple startup projects
+   configure LegendSystems.API and LegendSystems.Web as multiple startup projects
    with each project's https target. Press F5.
 
    API Swagger: https://localhost:7261/swagger/index.html

@@ -35,7 +35,7 @@ or account administration as a shortcut.
 
 1. Publish Release to a staging directory off the live site. Keep IIS and ASP.NET
    Core Hosting Bundle installed on the server and verify HTTPS bindings.
-2. Create C:\WebApps\BackOffice.API\appsettings.Production.json from the repository
+2. Create C:\WebApps\LegendSystems.API\appsettings.Production.json from the repository
    template on the server. Configure the approved connection and origins. Keep an
    existing installation's Security:CryptoKey, JWT key, issuer and audience exactly
    as provisioned. Supply installation secrets through the existing secured store.
@@ -51,7 +51,7 @@ or account administration as a shortcut.
 
     $env:DOTNET_ENVIRONMENT = 'Production'
     $env:ASPNETCORE_ENVIRONMENT = 'Production'
-    dotnet C:\Staging\BackOffice.API\BackOffice.API.dll --check-production-config --contentRoot C:\WebApps\BackOffice.API
+    dotnet C:\Staging\LegendSystems.API\LegendSystems.API.dll --check-production-config --contentRoot C:\WebApps\LegendSystems.API
 
 5. Resolve every preflight error before deploying. Have the DBA verify the imported
    central schema version and plan central migrations separately if required.
@@ -67,7 +67,7 @@ or account administration as a shortcut.
    staged files into the site's existing directory and preserve every appsettings
    file plus the deployed web.config. For example, on a subsequent deployment:
 
-    robocopy C:\Staging\BackOffice.API C:\WebApps\BackOffice.API /E /XF "appsettings*.json" "web.config"
+    robocopy C:\Staging\LegendSystems.API C:\WebApps\LegendSystems.API /E /XF "appsettings*.json" "web.config"
     if ($LASTEXITCODE -ge 8) { throw 'API copy failed.' }
 
    On first installation install the generated web.config with the intended IIS

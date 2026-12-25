@@ -8,7 +8,7 @@ A browser setting or an SMTP setting on its own cannot change the factor.
 The old AuthorizeEmailOtp maintenance action in tools/central-local is limited
 to local fixtures and does not support the production V013 schema.
 
-1. Publish the reviewed BackOffice.API Release package to a clean staging
+1. Publish the reviewed LegendSystems.API Release package to a clean staging
    directory. Existing Works Admin Web pages already have the six-digit code,
    countdown, and resend controls. No Web changes are needed for this revision.
 2. Merge these fields into the secured effective API settings. Preserve the
@@ -62,7 +62,7 @@ to local fixtures and does not support the production V013 schema.
    previously enrolled authenticators, roles, account status, passwords,
    existing resend history, and migration records. It runs no schema migration.
    Do not run against a different owner or retry an unexpected refusal blindly.
-5. Copy the verified API overlay into C:\WebApps\BackOffice.API while
+5. Copy the verified API overlay into C:\WebApps\LegendSystems.API while
    preserving appsettings files and web.config, then start the API pool.
    Verify the existing owner receives a code at the registered mailbox.
    Verify no admin session is issued before code verification, that a verified
@@ -81,10 +81,10 @@ owner before expecting access through that rollback path.
 Run this command from the deployed API directory, with the same environment and
 settings sources as the IIS application pool:
 
-    Set-Location C:\WebApps\BackOffice.API
+    Set-Location C:\WebApps\LegendSystems.API
     $env:DOTNET_ENVIRONMENT = 'Production'
     $env:ASPNETCORE_ENVIRONMENT = 'Production'
-    dotnet .\BackOffice.API.dll --check-platform-admin-config --contentRoot C:\WebApps\BackOffice.API
+    dotnet .\LegendSystems.API.dll --check-platform-admin-config --contentRoot C:\WebApps\LegendSystems.API
 
 The command exits before starting web or background services. It identifies the
 assembly build and content root, reports each registration prerequisite and its
@@ -128,14 +128,14 @@ feeds. On the IIS server install the supported .NET 8 Hosting Bundle. The packag
 below are framework-dependent. Stage outside all IIS site roots and start with
 two empty directories (use a new staging root if any prior package exists):
 
-    dotnet publish .\BackOffice.API\BackOffice.API.csproj -c Release --self-contained false -o C:\Staging\BackOffice.API
+    dotnet publish .\LegendSystems.API\LegendSystems.API.csproj -c Release --self-contained false -o C:\Staging\LegendSystems.API
     if ($LASTEXITCODE -ne 0) { throw 'API publish failed.' }
-    dotnet publish .\BackOffice.Web\BackOffice.Web.csproj -c Release --self-contained false -o C:\Staging\BackOffice.Web
+    dotnet publish .\LegendSystems.Web\LegendSystems.Web.csproj -c Release --self-contained false -o C:\Staging\LegendSystems.Web
     if ($LASTEXITCODE -ne 0) { throw 'Web publish failed.' }
 
 Inspect the packages before copying them to the IIS server. The API folder
-must contain BackOffice.API.dll and web.config. The Web folder must contain
-BackOffice.Web.dll, web.config, wwwroot\central-login.html and
+must contain LegendSystems.API.dll and web.config. The Web folder must contain
+LegendSystems.Web.dll, web.config, wwwroot\central-login.html and
 wwwroot\central-admin-login.html. Neither package should contain appsettings files.
 If building elsewhere, transfer those complete folders to the same staging paths
 on the server. Do not copy staged files into an IIS site before running preflight.
@@ -177,7 +177,7 @@ create tables, update history, take the migration lock, or run DDL.
 
     $env:DOTNET_ENVIRONMENT = 'Production'
     $env:ASPNETCORE_ENVIRONMENT = 'Production'
-    dotnet C:\Staging\BackOffice.API\BackOffice.API.dll --verify-central-migrations --contentRoot C:\WebApps\BackOffice.API
+    dotnet C:\Staging\LegendSystems.API\LegendSystems.API.dll --verify-central-migrations --contentRoot C:\WebApps\LegendSystems.API
     if ($LASTEXITCODE -ne 0) { throw 'Stop: central checksum verification failed.' }
 
 Use the same effective settings as the IIS API app pool. If a digest fails,
@@ -229,7 +229,7 @@ to the actual pool shown in IIS Manager:
     Import-Module WebAdministration
     $apiPool = '<existing API pool name>'
     Stop-WebAppPool -Name $apiPool
-    robocopy C:\Staging\BackOffice.API C:\WebApps\BackOffice.API /E /XF "appsettings*.json" "web.config"
+    robocopy C:\Staging\LegendSystems.API C:\WebApps\LegendSystems.API /E /XF "appsettings*.json" "web.config"
     if ($LASTEXITCODE -ge 8) { throw 'Copy failed. Restore the prior binaries before starting the pool.' }
     Start-WebAppPool -Name $apiPool
 
@@ -280,7 +280,7 @@ using the staged Release API and the API's secured effective configuration:
 
     $env:DOTNET_ENVIRONMENT = 'Production'
     $env:ASPNETCORE_ENVIRONMENT = 'Production'
-    dotnet C:\Staging\BackOffice.API\BackOffice.API.dll --apply-central-migrations --contentRoot C:\WebApps\BackOffice.API
+    dotnet C:\Staging\LegendSystems.API\LegendSystems.API.dll --apply-central-migrations --contentRoot C:\WebApps\LegendSystems.API
     if ($LASTEXITCODE -ne 0) { throw 'Central migration failed. Stop deployment.' }
 
 Recheck the version and history. If the marker is below V008, missing, inconsistent,
@@ -320,14 +320,14 @@ and recent-factor checks remain required.
 ## Portal and account activation
 
 1. Add the localhost:7155 DNS record to the IIS frontend and install a
-   certificate covering the hostname. Publish BackOffice.Web Release to a clean
+   certificate covering the hostname. Publish LegendSystems.Web Release to a clean
    staging directory. For a dedicated IIS site, deploy those same application
    binaries to C:\WebApps\BackOffice.WorksAdmin under a separate IIS app pool.
    Use an HTTPS 443 binding for localhost:7155 with SNI and the correct
    certificate. Set AllowedHosts to localhost:7155 for this instance. The root
    redirects to /central-admin-login.html. The existing Web frontend configuration
    maps this hostname to https://localhost:7361.
-2. Leave C:\WebApps\BackOffice.Web and C:\WebApps\Legend Systems.Web in place. Deploy the API
+2. Leave C:\WebApps\LegendSystems.Web and C:\WebApps\Legend Systems.Web in place. Deploy the API
    using LEGEND SYSTEMS-IIS-DEPLOYMENT.md and preserve deployed settings and web.config.
 3. For an already provisioned PlatformOwner, sign in and enroll an authenticator
    if prompted. An active, verified and approved central account is required.
@@ -337,7 +337,7 @@ and recent-factor checks remain required.
    interactive command on a trusted machine with an approved loopback connection
    to the MySQL installation:
 
-       dotnet .\BackOffice.API.dll --provision-central-owner --contentRoot <secure-config-directory>
+       dotnet .\LegendSystems.API.dll --provision-central-owner --contentRoot <secure-config-directory>
 
    Verify the email independently and type VERIFIED when asked. The password
    is entered interactively without echo. The command preserves the one-time

@@ -24,10 +24,10 @@ All four projects built successfully on this branch. The API had no compile erro
 
 | Application | Runtime / framework | Primary responsibility | Communication |
 |---|---|---|---|
-| BackOffice.API | ASP.NET Core Web API, .NET 8 | Authentication, ERP endpoints, company database access, hosted processing, report endpoints | HTTPS REST; JWT bearer auth; `X-Company` chooses company schema |
-| BackOffice.Web | ASP.NET Core static-file host, .NET 8; browser HTML/CSS/JS; Electron packaging dependencies also declared | Back-office screens and report designer/viewer UI | Browser fetch calls to API; static host itself has no business API |
-| BackOffice.POS | ASP.NET Core static-file host, .NET 9; Electron packaging | Till UI, sales, tender, cashup and customer/item lookups | Browser/Electron fetch calls to API; JWT and `X-Company` headers |
-| BackOffice.Reports.Design | .NET Framework 4.6.2 Windows/WinForms class library | DevExpress report design-time classes/layouts | Design-time assets are consumed/maintained separately; runtime report services are hosted by API and embedded in Web |
+| LegendSystems.API | ASP.NET Core Web API, .NET 8 | Authentication, ERP endpoints, company database access, hosted processing, report endpoints | HTTPS REST; JWT bearer auth; `X-Company` chooses company schema |
+| LegendSystems.Web | ASP.NET Core static-file host, .NET 8; browser HTML/CSS/JS; Electron packaging dependencies also declared | Back-office screens and report designer/viewer UI | Browser fetch calls to API; static host itself has no business API |
+| LegendSystems.POS | ASP.NET Core static-file host, .NET 9; Electron packaging | Till UI, sales, tender, cashup and customer/item lookups | Browser/Electron fetch calls to API; JWT and `X-Company` headers |
+| LegendSystems.Reports.Design | .NET Framework 4.6.2 Windows/WinForms class library | DevExpress report design-time classes/layouts | Design-time assets are consumed/maintained separately; runtime report services are hosted by API and embedded in Web |
 
 The API base URL appears directly in Web's shared API configuration and in POS JavaScript defaults. Local development uses the configured HTTPS API URL; the browser clients call API routes directly and depend on CORS.
 
@@ -42,9 +42,9 @@ The API carries both legacy EF6 and EF Core/Pomelo along with two MySQL client l
 
 ### Main services / API flow
 
-`BackOffice.API/Program.cs` registers scoped services for migration, cashbook posting, Smartcall, SARS updates and processing audit; a singleton transaction DbContext factory; hosted data-processing and SARS services; typed HttpClient registrations; JWT auth; CORS; Swagger in Development; and DevExpress reporting providers. Web/POS obtain a token from `AuthController.Login`, persist it client-side, and add `Authorization: Bearer` plus `X-Company` on authenticated API calls. The API validates JWT issuer, audience, signature and lifetime with 30-second clock skew; controller code opens MySQL connections using the configured default server/credentials and replaces the database with the company header.
+`LegendSystems.API/Program.cs` registers scoped services for migration, cashbook posting, Smartcall, SARS updates and processing audit; a singleton transaction DbContext factory; hosted data-processing and SARS services; typed HttpClient registrations; JWT auth; CORS; Swagger in Development; and DevExpress reporting providers. Web/POS obtain a token from `AuthController.Login`, persist it client-side, and add `Authorization: Bearer` plus `X-Company` on authenticated API calls. The API validates JWT issuer, audience, signature and lifetime with 30-second clock skew; controller code opens MySQL connections using the configured default server/credentials and replaces the database with the company header.
 
-## 3. BackOffice.API assessment
+## 3. LegendSystems.API assessment
 
 ### Controllers and endpoint surface
 
@@ -169,7 +169,7 @@ Most inspected MySqlConnector calls use parameters for values. The codebase is l
 
 Swagger generation and a Bearer scheme are configured in `Program.cs`, and Swagger UI is enabled only when the API environment is Development. This is a useful local contract; no generated OpenAPI artifact or evidence of endpoint-level examples/versioning was found in the inspected project configuration. Swagger does not itself enforce auth.
 
-## 4. BackOffice.Web assessment
+## 4. LegendSystems.Web assessment
 
 - The Web project is a static-file host; the application UI is under `wwwroot` with 141 HTML, 64 JavaScript and 30 CSS files. `wwwroot/js/api-config.js` centralizes the default API URL, override storage key, API URL construction and shared header helper.
 - Shared helper reads the bearer token and selected company DB and creates request headers. The previously approved profile correction is present in `wwwroot/index.html`; the profile request now uses `window.getApiHeaders()`.
@@ -179,7 +179,7 @@ Swagger generation and a Bearer scheme are configured in `Program.cs`, and Swagg
 - Navigation and page composition use multiple HTML pages, shared styles/scripts and iframe/popup integrations. Duplicate request wrappers, inline scripts and inconsistent error rendering add maintenance cost. Responsive behavior was inspected statically only; no viewport/browser run was performed.
 - Reporting is exposed through DevExpress viewer/designer assets under `wwwroot/lib` and API-hosted DevExpress middleware/providers. Web helper code contains a separate report API header bridge; ensure auth/tenant context survives iframe and Electron origins.
 
-## 5. BackOffice.POS assessment
+## 5. LegendSystems.POS assessment
 
 - Login at `wwwroot/js/login.js` sends selected company DB in `X-Company`, receives JWT/user/permissions, stores token/user/permissions in sessionStorage and remembers username plus company in localStorage.
 - Main POS request helper in `wwwroot/js/pos.js:getAuthHeaders` attaches bearer token and company DB; token lookup checks multiple legacy storage keys. Several subsidiary pages implement their own request helpers. Static scan found fetch calls in 17 files; 12 do not call the recognized main helper, including customer/item/sales-rep lists, transaction/quotation/supplier listings, ledger/price check, cashup float, till settings and account/payment screens. Several do add the expected headers, but duplicated implementations create drift risk. Login and connection-test requests are deliberately unauthenticated.
@@ -189,13 +189,13 @@ Swagger generation and a Bearer scheme are configured in `Program.cs`, and Swagg
 - **Confirmed security risk:** JWT is available to JavaScript and several pages search localStorage/sessionStorage for tokens, exposing it to XSS. No long-lived server signing/encryption key or DB password was found in POS source/config candidates inspected. API URL and tenant DB name are client-visible by design.
 - Till settings’ connection test sends a company name without a bearer token; that API method is also unauthenticated. This is an availability/tenant-enumeration concern, not exposure of DB credentials.
 
-## 6. BackOffice.Reports.Design and reporting
+## 6. LegendSystems.Reports.Design and reporting
 
 - The report designer project targets .NET Framework 4.6.2 and references DevExpress 22.1.15.0 assemblies. It includes the `UsersReport` class and a REPX layout in `Reports/OUTPUT`.
-- API runtime report layouts are under `BackOffice.API/ReportsFiles/Layouts`; the API embeds the UsersReport layout and also maintains filesystem layouts. The Web client uses the DevExpress reporting/viewer assets under `wwwroot/lib`.
+- API runtime report layouts are under `LegendSystems.API/ReportsFiles/Layouts`; the API embeds the UsersReport layout and also maintains filesystem layouts. The Web client uses the DevExpress reporting/viewer assets under `wwwroot/lib`.
 - `FileReportStorageWebExtension` stores layouts under API content root `ReportsFiles/Layouts`, restricts names by regex and avoids path traversal. It allows every authenticated ERP user to create/edit reports (explicit class comment); there is no company/user partition and no per-report authorization.
 - `CombinedReportProvider` routes customer-analysis reports, print documents and general ERP reports. Verify each provider validates its report identifiers and uses the caller’s company context; report parameters/data connections can expose data if user-supplied report layouts or arbitrary query sources are permitted.
-- Local `BackOffice.Reports.Design/app.config` was not read. The safe `app.config.example` is committed candidate; build succeeded. No live designer was launched.
+- Local `LegendSystems.Reports.Design/app.config` was not read. The safe `app.config.example` is committed candidate; build succeeded. No live designer was launched.
 
 ## 7. Database architecture
 
@@ -214,10 +214,10 @@ No database was contacted, so this section describes source-defined structures a
 
 | Project | Result | Warnings | Errors |
 |---|---:|---:|---:|
-| BackOffice.API | Succeeded | 1,584 | 0 |
-| BackOffice.Web | Succeeded | 0 | 0 |
-| BackOffice.POS | Succeeded | 0 | 0 |
-| BackOffice.Reports.Design | Succeeded | 0 | 0 |
+| LegendSystems.API | Succeeded | 1,584 | 0 |
+| LegendSystems.Web | Succeeded | 0 | 0 |
+| LegendSystems.POS | Succeeded | 0 | 0 |
+| LegendSystems.Reports.Design | Succeeded | 0 | 0 |
 
 API warning codes in captured build output:
 
@@ -266,7 +266,7 @@ The high-frequency groups are nullable initialization (CS8618) and EF1002 raw SQ
 | Medium | 10 controller files lack controller-level `[Authorize]`; no fallback policy. Their routes need endpoint-by-endpoint justification. | API controller attribute scan; `Program.cs:AddAuthorization` |
 | Medium | Web/POS duplicate API URL/header/error wrappers. | Web four bypass files; POS 12 separate fetch files |
 | Medium | POS has no durable offline transaction queue identified. | `SettingsService/settings-storage.js` stores settings only |
-| Medium | API combines EF6, EF Core/Pomelo, MySql.Data and MySqlConnector. | `BackOffice.API.csproj` |
+| Medium | API combines EF6, EF Core/Pomelo, MySql.Data and MySqlConnector. | `LegendSystems.API.csproj` |
 | Medium | .NET Framework 4.6.2 and DevExpress 22.1 designer stack is old and may constrain deployment/security updates. | Reports.Design project and references; support status not verified |
 | Medium | API error responses/logging are inconsistent; some import paths return exception details. | `Controllers/DataTransferController.cs:Import` and other catch handlers |
 

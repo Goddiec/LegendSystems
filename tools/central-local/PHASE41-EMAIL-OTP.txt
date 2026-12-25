@@ -4,7 +4,7 @@ V005 adds a platform email policy and challenge table, plus a flag that
 distinguishes email-authenticated platform sessions. V001–V004 are unchanged.
 The API never applies V005 automatically. V004 can still run with TOTP only.
 
-1. Open BackOffice.API.sln from BackOffice-CentralAuth. Stop any running
+1. Open LegendSystems.sln from BackOffice-CentralAuth. Stop any running
    Visual Studio debug session before updating the local schema.
 2. From PowerShell 7 at the checkout root, review the migration inventory:
 
@@ -31,7 +31,7 @@ The API never applies V005 automatically. V004 can still run with TOTP only.
    projects use their https Development launch profiles. Press F5 and open
    https://localhost:7055/central-admin-login.html. Swagger remains at
    https://localhost:7261/swagger/index.html. For Electron, start the Development
-   API and use the BackOffice.Web Electron Central profile against Development Web.
+   API and use the LegendSystems.Web Electron Central profile against Development Web.
    Place breakpoints in CentralAdminController.VerifyCode or
    PlatformAdministration.AuthenticateEmailAsync.
 5. Enter the enrolled administrator's email and password. Retrieve the code
@@ -69,7 +69,7 @@ Close Visual Studio, then launch it from a PowerShell session where
 BACKOFFICE_CENTRAL_LIVE_EMAIL_TEST is set to 1 for that process only:
 
    $env:BACKOFFICE_CENTRAL_LIVE_EMAIL_TEST = '1'
-   & '<path to Visual Studio 2022 Common7\IDE\devenv.exe>' (Resolve-Path .\BackOffice.API.sln)
+   & '<path to Visual Studio 2022 Common7\IDE\devenv.exe>' (Resolve-Path .\LegendSystems.sln)
    Remove-Item Env:BACKOFFICE_CENTRAL_LIVE_EMAIL_TEST
 
 Start Development API + Web from that Visual Studio instance. Administrator sign-in

@@ -26,7 +26,7 @@ Close all Visual Studio windows before launching from PowerShell:
    $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
    $devenv = & $vswhere -latest -version '[17.0,18.0)' -find 'Common7\IDE\devenv.exe' | Select-Object -First 1
    $env:BACKOFFICE_CENTRAL_LIVE_EMAIL_TEST = '1'
-   Start-Process -FilePath $devenv -ArgumentList ('"' + (Resolve-Path .\BackOffice.API.sln).Path + '"')
+   Start-Process -FilePath $devenv -ArgumentList ('"' + (Resolve-Path .\LegendSystems.sln).Path + '"')
    Remove-Item Env:BACKOFFICE_CENTRAL_LIVE_EMAIL_TEST
 
 Select Debug and Development API + Web, then press F5. Open

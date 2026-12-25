@@ -90,7 +90,7 @@ for this increment. Follow LEGEND SYSTEMS-WORKS-ADMIN.md for the IIS stop, backu
 overlay sequence, preserving appsettings files and web.config.
 
 Before enabling either feature, run the staged API with
---check-platform-admin-config and --contentRoot C:\WebApps\BackOffice.API under
+--check-platform-admin-config and --contentRoot C:\WebApps\LegendSystems.API under
 the same effective settings as IIS. It reads configuration, central schema
 history and feature tables. A PASS for a feature table proves read access only.
 It cannot prove CREATE DATABASE or other DDL permissions, send SMTP mail or
@@ -160,8 +160,8 @@ acceptance for those capabilities.
 
 ## Works Admin navigation and provisioning status
 
-For this increment, publish the Release BackOffice.API package to the API
-staging directory and BackOffice.Web to the dedicated Works Admin staging
+For this increment, publish the Release LegendSystems.API package to the API
+staging directory and LegendSystems.Web to the dedicated Works Admin staging
 directory. The same Web package supplies both hosts, but the customer ERP
 site and POS do not need republishing for these changes. Back up the existing
 IIS deployments and retain their appsettings, secrets and web.config. There
@@ -204,7 +204,7 @@ provisioning job. Existing credentials and group permissions are preserved.
 The operation rejects unlinked local accounts, conflicting identifiers and
 unapproved targets. Keep the company inactive until access has been reviewed.
 
-Republish BackOffice.API and BackOffice.Web for the dedicated Works Admin
+Republish LegendSystems.API and LegendSystems.Web for the dedicated Works Admin
 site. There are no new settings or migrations. Roll back the binaries after
 running jobs reach a terminal state. Preserve the existing company data,
 configuration, and encryption and Data Protection keys. A rollback does not
@@ -224,7 +224,7 @@ Runtime POS store, till, licence and company controls still apply.
 
 The exact numbered upload was unavailable in this checkout. The review used
 the available Downloads/NewCompanyController.cs and checked the matching
-script in BackOffice.API/Controllers/NewCompanyController.cs.
+script in LegendSystems.API/Controllers/NewCompanyController.cs.
 
 | Classification | Legacy targets and disposition |
 | --- | --- |
@@ -235,7 +235,7 @@ script in BackOffice.API/Controllers/NewCompanyController.cs.
 
 ### Repair and deployment
 
-- Publish BackOffice.API to the API site and BackOffice.Web to the dedicated
+- Publish LegendSystems.API to the API site and LegendSystems.Web to the dedicated
   Works Admin site. The changed Web files are central-admin.html and
   js/central-admin.js. Preserve existing IIS settings and installed credentials.
   There are no migrations. This change does not publish a POS package.

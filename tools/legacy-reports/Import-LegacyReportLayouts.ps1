@@ -8,7 +8,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $spec = Get-Content (Join-Path $PSScriptRoot 'legacy-report-import.json') -Raw | ConvertFrom-Json -AsHashtable
 $repo = Resolve-Path (Join-Path $PSScriptRoot '../..')
-$layouts = Join-Path $repo 'BackOffice.API/ReportsFiles/Layouts'
+$layouts = Join-Path $repo 'LegendSystems.API/ReportsFiles/Layouts'
 $archive = [IO.Compression.ZipFile]::OpenRead((Resolve-Path -LiteralPath $ArchivePath))
 
 function Read-ArchiveEntry([string]$path) {
@@ -46,8 +46,8 @@ function Convert-Designer([string]$source, [string]$resourcePath) {
                 "`t`t`tthis.DataSourceDemanded += (_, _) => this.$control.DataSource = this.DataSource;`n")
         }
     }
-    $result = $result -replace '(?s)new\s+DevExpress\.XtraPrinting\.Drawing\.ImageSource\(global::ERP_Lite\.Properties\.Resources\.LegendSystems,\s*true\)', 'global::BackOffice.API.ReportsFiles.Layouts.LegacyReportImages.LoadDefaultLogo()'
-    $result = $result -replace '(?s)new\s+DevExpress\.XtraPrinting\.Drawing\.ImageSource\(global::ERP_Lite\.Properties\.Resources\.taxinvoice,\s*true\)', 'global::BackOffice.API.ReportsFiles.Layouts.LegacyReportImages.LoadTaxInvoiceHeading()'
+    $result = $result -replace '(?s)new\s+DevExpress\.XtraPrinting\.Drawing\.ImageSource\(global::ERP_Lite\.Properties\.Resources\.LegendSystems,\s*true\)', 'global::LegendSystems.API.ReportsFiles.Layouts.LegacyReportImages.LoadDefaultLogo()'
+    $result = $result -replace '(?s)new\s+DevExpress\.XtraPrinting\.Drawing\.ImageSource\(global::ERP_Lite\.Properties\.Resources\.taxinvoice,\s*true\)', 'global::LegendSystems.API.ReportsFiles.Layouts.LegacyReportImages.LoadTaxInvoiceHeading()'
     $expressionResources = [regex]::Matches($result, 'resources\.GetString\("([A-Za-z0-9_]+\.(?:ExpressionBindings|GlyphOptions\.CustomGlyphs\.(?:Checked|Unchecked))|\$this\.LocalizationItems\d*)"\)')
     if ($expressionResources.Count) {
         [xml]$resources = Read-ArchiveEntry $resourcePath

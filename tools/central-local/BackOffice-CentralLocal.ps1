@@ -14,7 +14,7 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 $settings = Join-Path $env:LOCALAPPDATA 'BackOffice/CentralAuth-Testing'
 $otpFile = Join-Path $settings 'otp.dpapi'
 $mysql = Join-Path $env:ProgramFiles 'MySQL/MySQL Server 8.0/bin/mysql.exe'
-$migrations = @(Get-ChildItem -LiteralPath (Join-Path $root 'BackOffice.API/Database/AuthMigrations') -Filter 'V*.sql' | Sort-Object Name)
+$migrations = @(Get-ChildItem -LiteralPath (Join-Path $root 'LegendSystems.API/Database/AuthMigrations') -Filter 'V*.sql' | Sort-Object Name)
 
 function Invoke-LocalMySql([pscredential]$Credential, [string]$Sql, [switch]$Central) {
     $start = [Diagnostics.ProcessStartInfo]::new($mysql)
@@ -753,7 +753,7 @@ $operator = Read-Admin
 Confirm-LocalSchema $operator
 
 if ($Action -eq 'Owner') {
-    dotnet run --no-launch-profile --project (Join-Path $root 'BackOffice.API/BackOffice.API.csproj') -- --provision-central-owner
+    dotnet run --no-launch-profile --project (Join-Path $root 'LegendSystems.API/LegendSystems.API.csproj') -- --provision-central-owner
     if ($LASTEXITCODE -ne 0) { throw 'Owner bootstrap did not complete.' }
     return
 }

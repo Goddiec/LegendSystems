@@ -1,6 +1,6 @@
 {
   "sourceDirectory": "ERP_Lite/Reports",
-  "destinationNamespace": "BackOffice.API.ReportsFiles.Layouts.Legacy",
+  "destinationNamespace": "LegendSystems.API.ReportsFiles.Layouts.Legacy",
   "batches": {
     "Inventory": [
       "rpt_item_list_reporting",
