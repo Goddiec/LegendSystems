@@ -673,7 +673,7 @@
         });
         saveButton.onclick = () => verifyAndMaybeSave(true);
         testButton.onclick = () => verifyAndMaybeSave(false);
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSettings(); });
     </script>
 </body>
 </html>
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSettings()});
