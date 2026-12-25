@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Workspace | Legend Systems</title>
+    <link rel="icon" href="assets/logo.svg">
+    <link rel="stylesheet" href="css/legend.css">
+    <script src="js/legend.js" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="ls-logo" href="workspace.html"><img src="assets/logo.svg" alt=""><span>Legend</span></a>
+            <div class="nav-group">Workspace</div>
+            <a class="nav-link active" href="workspace.html"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"></path></svg><span>Home</span></a>
+            <a class="nav-link" href="financial.html"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-7"></path></svg><span>Financial dashboard</span></a>
+            <a class="nav-link" href="treasury.html"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"></rect><path d="M3 11h18M8 7V5h8v2"></path></svg><span>Treasury</span></a>
+            <a class="nav-link" href="invoice.html"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l5 5v13H7z"></path><path d="M15 3v5h5M9 13h6M9 17h6"></path></svg><span>Sales invoice</span></a>
+            <a class="nav-link" href="pos.html"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 10h18M8 15h3"></path></svg><span>POS</span></a>
+            <div class="nav-group">Modules</div>
+            <a class="nav-link" href="workspace.html"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v12H4zM8 7V5h8v2"></path></svg><span>Inventory</span></a>
+            <a class="nav-link" href="workspace.html"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16l-1.5 12h-13zM9 7V5h6v2"></path></svg><span>Procurement</span></a>
+            <a class="nav-link" href="workspace.html"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"></path></svg><span>Manufacturing</span></a>
+            <a class="nav-link" href="workspace.html"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"></circle><path d="M3 19c0-3 2.5-5 6-5s6 2 6 5M16 8a3 3 0 1 1 0 6"></path></svg><span>CRM</span></a>
+            <a class="nav-link" href="workspace.html"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM9 12h6M9 16h4"></path></svg><span>Reports</span></a>
+            <a class="nav-link" href="workspace.html"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v2M12 19v2M4.9 6.5l1.5 1.5M17.6 16l1.5 1.5M3 12h2M19 12h2M4.9 17.5 6.4 16M17.6 8l1.5-1.5"></path></svg><span>Settings</span></a>
+        </aside>
+        <div class="app-main">
+            <header class="topbar">
+                <button class="ls-icon-btn" type="button" data-nav-toggle aria-label="Open navigation"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+                <button class="ls-icon-btn" type="button" data-collapse aria-label="Collapse sidebar"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"></path></svg></button>
+                <input class="ls-input search" placeholder="Search customers, items, invoices">
+                <select class="ls-select" style="max-width:180px" aria-label="Company"><option>Head Office</option><option>Gaborone Branch</option></select>
+                <button class="ls-icon-btn" type="button" aria-label="Notifications"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16h12l-1.2-2.2V10a4.8 4.8 0 1 0-9.6 0v3.8zM10 18a2 2 0 0 0 4 0"></path></svg></button>
+                <button class="ls-icon-btn" type="button" data-theme-toggle aria-label="Switch theme"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6.2 6.2 4.8 4.8M19.2 19.2l-1.4-1.4M17.8 6.2l1.4-1.4M4.8 19.2l1.4-1.4"></path></svg></button>
+                <button class="ls-btn ls-btn-secondary" type="button">Amina K.</button>
+            </header>
+            <main class="page-body">
+                <div>
+                    <h1 style="margin:0">Good morning, Amina</h1>
+                    <p class="sample-note">Sample workspace data for design approval. Live figures will come from the existing APIs after the visual system is accepted.</p>
+                </div>
+                <section class="kpi-grid">
+                    <article class="ls-card kpi"><div class="label">Sales today</div><div class="value">R 184,220</div></article>
+                    <article class="ls-card kpi"><div class="label">Cash in bank</div><div class="value">R 2.41m</div></article>
+                    <article class="ls-card kpi"><div class="label">Open invoices</div><div class="value">38</div></article>
+                    <article class="ls-card kpi"><div class="label">Stock alerts</div><div class="value">7</div></article>
+                </section>
+                <section class="grid-2">
+                    <article class="ls-card chart-box">
+                        <strong>Weekly sales</strong>
+                        <div class="bars" aria-hidden="true"><span style="height:42%"></span><span style="height:58%"></span><span style="height:51%"></span><span style="height:73%"></span><span style="height:66%"></span><span style="height:88%"></span><span style="height:61%"></span></div>
+                        <div class="chart-axis"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+                        <div class="legend"><span>Sample sales</span></div>
+                    </article>
+                    <article class="ls-card" style="padding:16px">
+                        <strong>Needs attention</strong>
+                        <div class="status-row" style="margin-top:12px">
+                            <span class="ls-badge ls-badge-warning">3 purchase orders due</span>
+                            <span class="ls-badge ls-badge-danger">2 overdue accounts</span>
+                            <span class="ls-badge ls-badge-success">Till balanced</span>
+                        </div>
+                    </article>
+                </section>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

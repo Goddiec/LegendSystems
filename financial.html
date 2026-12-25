@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Financial dashboard | Legend Systems</title>
+    <link rel="icon" href="assets/logo.svg">
+    <link rel="stylesheet" href="css/legend.css">
+    <script src="js/legend.js" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="ls-logo" href="workspace.html"><img src="assets/logo.svg" alt=""><span>Legend</span></a>
+            <div class="nav-group">Workspace</div>
+            <a class="nav-link" href="workspace.html"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"></path></svg><span>Home</span></a>
+            <a class="nav-link active" href="financial.html"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-7"></path></svg><span>Financial dashboard</span></a>
+            <a class="nav-link" href="treasury.html"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"></rect><path d="M3 11h18M8 7V5h8v2"></path></svg><span>Treasury</span></a>
+            <a class="nav-link" href="invoice.html"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l5 5v13H7z"></path><path d="M15 3v5h5M9 13h6M9 17h6"></path></svg><span>Sales invoice</span></a>
+            <a class="nav-link" href="pos.html"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 10h18M8 15h3"></path></svg><span>POS</span></a>
+        </aside>
+        <div class="app-main">
+            <header class="topbar">
+                <button class="ls-icon-btn" type="button" data-nav-toggle aria-label="Open navigation"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+                <button class="ls-icon-btn" type="button" data-collapse aria-label="Collapse sidebar"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6 9 12l6 6"></path></svg></button>
+                <strong>Financial dashboard</strong>
+                <span class="sample-note">Sample data</span>
+                <input class="ls-input search" placeholder="Search accounts">
+                <select class="ls-select" style="max-width:180px" aria-label="Company"><option>Head Office</option></select>
+                <button class="ls-icon-btn" type="button" data-theme-toggle aria-label="Switch theme"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M5 12H3M21 12h-2"></path></svg></button>
+                <button class="ls-btn ls-btn-secondary" type="button">Amina K.</button>
+            </header>
+            <main class="page-body">
+                <section class="kpi-grid">
+                    <article class="ls-card kpi"><div class="label">Revenue</div><div class="value">R 8.42m</div></article>
+                    <article class="ls-card kpi"><div class="label">Gross profit</div><div class="value">R 2.16m</div></article>
+                    <article class="ls-card kpi"><div class="label">Receivables</div><div class="value">R 1.08m</div></article>
+                    <article class="ls-card kpi"><div class="label">Payables</div><div class="value">R 764k</div></article>
+                </section>
+                <article class="ls-card chart-box">
+                    <strong>Income and expenses</strong>
+                    <div class="bars"><span style="height:70%"></span><span style="height:62%"></span><span style="height:81%"></span><span style="height:55%"></span><span style="height:90%"></span><span style="height:74%"></span></div>
+                    <div class="chart-axis"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+                    <div class="legend"><span>Income</span><span>Expenses shown in table</span></div>
+                </article>
+                <div class="ls-table-wrap">
+                    <table class="ls-table">
+                        <thead><tr><th>Account</th><th class="num">This period</th><th class="num">Prior period</th><th>Status</th></tr></thead>
+                        <tbody>
+                            <tr><td>Sales</td><td class="num">R 8,420,110</td><td class="num">R 7,905,440</td><td><span class="ls-badge ls-badge-success">Up</span></td></tr>
+                            <tr><td>Cost of sales</td><td class="num">R 6,260,080</td><td class="num">R 5,988,210</td><td><span class="ls-badge ls-badge-neutral">Stable</span></td></tr>
+                            <tr><td>Operating expenses</td><td class="num">R 1,140,300</td><td class="num">R 1,205,770</td><td><span class="ls-badge ls-badge-success">Down</span></td></tr>
+                        </tbody>
+                        <tfoot><tr><td>Net</td><td class="num">R 1,019,730</td><td class="num">R 711,460</td><td></td></tr></tfoot>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

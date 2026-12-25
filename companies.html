@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Select company | Legend Systems</title>
+    <link rel="icon" href="assets/logo.svg">
+    <link rel="stylesheet" href="css/legend.css">
+    <script src="js/legend.js" defer></script>
+</head>
+<body class="auth-page" style="background-image:url('assets/hero-office.jpg')">
+    <div class="auth-stack">
+        <a class="ls-logo" href="index.html" style="color:#fff"><img src="assets/logo.svg" alt=""><span>Legend Systems</span></a>
+        <section class="ls-card auth-card">
+            <h1>Select a company</h1>
+            <p class="lead">Choose the company database, then confirm the company password. Sample companies only.</p>
+            <form class="auth-form" action="workspace.html">
+                <div class="company-list" role="listbox" aria-label="Companies">
+                    <button class="company-option" type="button" aria-selected="true"><span>Head Office</span><span class="ls-muted">bit_headoffice</span></button>
+                    <button class="company-option" type="button" aria-selected="false"><span>Gaborone Branch</span><span class="ls-muted">bit_gaborone</span></button>
+                    <button class="company-option" type="button" aria-selected="false"><span>Retail Store</span><span class="ls-muted">bit_retail</span></button>
+                </div>
+                <div class="ls-field"><label for="companyPassword">Company password</label><input class="ls-input" id="companyPassword" type="password" required></div>
+                <button class="ls-btn ls-btn-primary ls-btn-block" type="submit">Open workspace</button>
+            </form>
+            <div class="auth-footer"><a href="login.html">Return to sign in</a></div>
+        </section>
+        <button class="ls-btn ls-btn-ghost" type="button" data-theme-toggle>Switch theme</button>
+    </div>
+</body>
+</html>

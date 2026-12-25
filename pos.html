@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>POS | Legend Systems</title>
+    <link rel="icon" href="assets/logo.svg">
+    <link rel="stylesheet" href="css/legend.css">
+    <script src="js/legend.js" defer></script>
+</head>
+<body class="pos-shell">
+    <header class="topbar">
+        <a class="ls-logo" href="workspace.html"><img src="assets/logo.svg" alt=""><span>Legend POS</span></a>
+        <input class="ls-input search" placeholder="Scan barcode or search item">
+        <span class="ls-badge ls-badge-success">Till 02 open</span>
+        <button class="ls-icon-btn" type="button" data-theme-toggle aria-label="Switch theme"><svg class="ls-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M5 12H3M21 12h-2"></path></svg></button>
+        <a class="ls-btn ls-btn-secondary" href="workspace.html">Exit</a>
+    </header>
+    <main class="pos-main">
+        <section>
+            <p class="sample-note">Sample catalogue for design approval.</p>
+            <div class="product-grid">
+                <button class="ls-card product-tile" type="button"><strong>Cappuccino</strong><div class="ls-muted">R 38.00</div></button>
+                <button class="ls-card product-tile" type="button"><strong>Still water</strong><div class="ls-muted">R 16.00</div></button>
+                <button class="ls-card product-tile" type="button"><strong>Chicken wrap</strong><div class="ls-muted">R 72.00</div></button>
+                <button class="ls-card product-tile" type="button"><strong>Ceiling board</strong><div class="ls-muted">R 186.00</div></button>
+                <button class="ls-card product-tile" type="button"><strong>Cornice</strong><div class="ls-muted">R 74.50</div></button>
+                <button class="ls-card product-tile" type="button"><strong>Paint 5L</strong><div class="ls-muted">R 420.00</div></button>
+            </div>
+        </section>
+        <aside class="ls-card" style="padding:16px">
+            <strong>Current sale</strong>
+            <div class="cart-line"><span>2 × Cappuccino</span><span>R 76.00</span></div>
+            <div class="cart-line"><span>1 × Chicken wrap</span><span>R 72.00</span></div>
+            <div class="cart-line"><span>VAT</span><span>R 19.30</span></div>
+            <h2 style="margin:12px 0">R 148.00</h2>
+            <div class="grid-2">
+                <button class="ls-btn ls-btn-secondary" type="button">Hold</button>
+                <button class="ls-btn ls-btn-primary" type="button">Tender</button>
+            </div>
+        </aside>
+    </main>
+    <footer class="topbar">
+        <button class="ls-btn ls-btn-secondary" type="button">Customer</button>
+        <button class="ls-btn ls-btn-secondary" type="button">Price check</button>
+        <button class="ls-btn ls-btn-secondary" type="button">Cash-up</button>
+        <button class="ls-btn ls-btn-secondary" type="button">Payout</button>
+    </footer>
+</body>
+</html>
