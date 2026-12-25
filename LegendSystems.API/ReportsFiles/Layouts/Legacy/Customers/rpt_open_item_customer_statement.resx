@@ -1,0 +1,148 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="customSqlQuery1.Sql" xml:space="preserve">
+    <value>select v.sale_date, v.doc_number, (CASE 
+WHEN v.doc_type = '1' then concat('TAX INVOICE - ', v.doc_number)
+WHEN v.doc_type = '2' then concat('CREDIT NOTE - ', v.doc_number, ' FOR ', v.link_doc)
+WHEN v.doc_type = 'R' then concat('PAYMENT - ', v.doc_number, ' FOR ', v.link_doc)
+END) as descr,
+v.total,
+if(v.doc_type = '1', v.total, 0) as debit,
+if(v.doc_type in ('2', 'R'), if(v.doc_type = 'R', -v.total, v.total), 0) as credit, v.customer,
+c.Description as customer_name, c.Address01, c.Address02, c.Address03, c.Address04, c.Address05, c.Creditlimit, 
+c.Cellphone, c.Tel, c.Email, c.TaxRef, m.description as store_name, m.address_1 as comaddr1, m.address_2 as comaddr2, m.address_3 as comaddr3, m.address_4 as comaddr4, 
+m.tel as comtel, m.cell as comcell, m.email as comemail, m.BankDetails, m.Info1, m.Info2, m.Info3, m.Info4, m.Info5, 
+p.com_logo, p.StatementComment,
+COALESCE((SELECT SUM(total - amount_paid - if(v.doc_type = 'R' and v.link_doc = '', total, 0)) FROM view_open_item_statement where doc_type in ('1', '2', 'R') and store = '001' and customer = 'INTE09' and sale_date between '2025-04-01' and '2025-04-30'),0) as current, 
+COALESCE((SELECT SUM(total - amount_paid - if(v.doc_type = 'R' and v.link_doc = '', total, 0)) FROM view_open_item_statement where doc_type in ('1', '2', 'R') and store = '001' and customer = 'INTE09' and sale_date between '2025-03-01' and '2025-03-31'),0) as 30days, 
+COALESCE((SELECT SUM(total - amount_paid - if(v.doc_type = 'R' and v.link_doc = '', total, 0)) FROM view_open_item_statement where doc_type in ('1', '2', 'R') and store = '001' and customer = 'INTE09' and sale_date between '2025-02-01' and '2025-02-28'),0) as 60days, 
+COALESCE((SELECT SUM(total - amount_paid - if(v.doc_type = 'R' and v.link_doc = '', total, 0)) FROM view_open_item_statement where doc_type in ('1', '2', 'R') and store = '001' and customer = 'INTE09' and sale_date between '2025-01-01' and '2025-01-31'),0) as 90days, 
+COALESCE((SELECT SUM(total - amount_paid - if(v.doc_type = 'R' and v.link_doc = '', total, 0)) FROM view_open_item_statement where doc_type in ('1', '2', 'R') and store = '001' and customer = 'INTE09' and sale_date &lt; '2025-01-01'),0) as 120days,
+COALESCE((SELECT SUM(total - amount_paid - if(v.doc_type = 'R' and v.link_doc = '', total, 0)) FROM view_open_item_statement where doc_type in ('1', '2', 'R') and store = '001' and customer = 'INTE09' and sale_date &lt; '2025-04-01'),0) as openingbal, 
+COALESCE((SELECT SUM(if(total - amount_paid - if(v.doc_type = 'R' and v.link_doc = '', total, 0) &lt; 0, 0, total-amount_paid - if(v.doc_type = 'R' and v.link_doc = '', total, 0))) FROM view_open_item_statement where doc_type in ('1') and store = '001' and customer = 'INTE09' and sale_date &lt; '2025-04-01'),0) as opendebit, 
+COALESCE((SELECT -SUM(if(total - amount_paid - if(v.doc_type = 'R' and v.link_doc = '', total, 0) &lt; 0, total-amount_paid - if(v.doc_type = 'R' and v.link_doc = '', total, 0), 0)) FROM view_open_item_statement where doc_type in ('1') and store = '001' and customer = 'INTE09' and sale_date &lt; '2025-04-01'),0) as opencredit 
+FROM view_open_item_statement as v join tblcustomers as c on v.customer = c.Code and v.store = c.store join tblmultistore as m on v.Store = m.code JOIN tblparameters as p
+where doc_type in ('1', '2', 'R') and v.store = '001' and v.customer = 'INTE09' and v.sale_date between '2025-04-01' and '2025-04-30'
+ORDER BY COALESCE((SELECT doc_number FROM view_open_item_statement as t2 where (t2.doc_number = v.link_doc) LIMIT 1), v.doc_number), v.ID, v.sale_date, v.doc_number</value>
+  </data>
+  <data name="sqlDataSource1.ResultSchemaSerializable" xml:space="preserve">
+    <value>PERhdGFTZXQgTmFtZT0ic3FsRGF0YVNvdXJjZTEiPjxWaWV3IE5hbWU9IlF1ZXJ5Ij48RmllbGQgTmFtZT0ic2FsZV9kYXRlIiBUeXBlPSJEYXRlVGltZSIgLz48RmllbGQgTmFtZT0iZG9jX251bWJlciIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJkZXNjciIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJ0b3RhbCIgVHlwZT0iRGVjaW1hbCIgLz48RmllbGQgTmFtZT0iZGViaXQiIFR5cGU9IkRlY2ltYWwiIC8+PEZpZWxkIE5hbWU9ImNyZWRpdCIgVHlwZT0iRGVjaW1hbCIgLz48RmllbGQgTmFtZT0iY3VzdG9tZXIiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0iY3VzdG9tZXJfbmFtZSIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJBZGRyZXNzMDEiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0iQWRkcmVzczAyIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9IkFkZHJlc3MwMyIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJBZGRyZXNzMDQiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0iQWRkcmVzczA1IiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9IkNyZWRpdGxpbWl0IiBUeXBlPSJEZWNpbWFsIiAvPjxGaWVsZCBOYW1lPSJDZWxscGhvbmUiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0iVGVsIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9IkVtYWlsIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9IlRheFJlZiIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJzdG9yZV9uYW1lIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9ImNvbWFkZHIxIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9ImNvbWFkZHIyIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9ImNvbWFkZHIzIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9ImNvbWFkZHI0IiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9ImNvbXRlbCIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJjb21jZWxsIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9ImNvbWVtYWlsIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9IkJhbmtEZXRhaWxzIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9IkluZm8xIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9IkluZm8yIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9IkluZm8zIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9IkluZm80IiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9IkluZm81IiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9ImNvbV9sb2dvIiBUeXBlPSJCeXRlQXJyYXkiIC8+PEZpZWxkIE5hbWU9IlN0YXRlbWVudENvbW1lbnQiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0iY3VycmVudCIgVHlwZT0iRGVjaW1hbCIgLz48RmllbGQgTmFtZT0iMzBkYXlzIiBUeXBlPSJEZWNpbWFsIiAvPjxGaWVsZCBOYW1lPSI2MGRheXMiIFR5cGU9IkRlY2ltYWwiIC8+PEZpZWxkIE5hbWU9IjkwZGF5cyIgVHlwZT0iRGVjaW1hbCIgLz48RmllbGQgTmFtZT0iMTIwZGF5cyIgVHlwZT0iRGVjaW1hbCIgLz48RmllbGQgTmFtZT0ib3BlbmluZ2JhbCIgVHlwZT0iRGVjaW1hbCIgLz48RmllbGQgTmFtZT0ib3BlbmRlYml0IiBUeXBlPSJEZWNpbWFsIiAvPjxGaWVsZCBOYW1lPSJvcGVuY3JlZGl0IiBUeXBlPSJEZWNpbWFsIiAvPjwvVmlldz48L0RhdGFTZXQ+</value>
+  </data>
+</root>

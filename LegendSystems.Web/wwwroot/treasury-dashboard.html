@@ -1,0 +1,2618 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Group Working Capital & Intercompany Treasury Dashboard | Legend Systems</title>
+    <script src="js/erp-theme.js?v=1"></script>
+    <link rel="icon" href="/brand/legend-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/legend-treasury-theme.css">
+    <style>
+        :root {
+            --navy: #18181B;
+            --navy2: #27272A;
+            --gold: #9333EA;
+            --ink: #18181B;
+            --muted: #64748b;
+            --line: #d8e2eb;
+            --bg: #edf3f7;
+            --green: #23964d;
+            --red: #d9232e;
+            --orange: #f58220
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 13px "Segoe UI",Arial,sans-serif
+        }
+
+        .dashboard {
+            padding: 0 8px 14px
+        }
+
+        header {
+            display: grid;
+            grid-template-columns: 240px minmax(300px,1fr) auto 130px;
+            align-items: stretch;
+            background: linear-gradient(105deg,#18181B,#27272A);
+            color: #fff;
+            border-radius: 0 0 12px 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 12px #17324b33
+        }
+
+        .brand {
+            padding: 8px 12px;
+            border-right: 1px solid #ffffff30;
+            display: flex;
+            flex-direction: column;
+            justify-content: center
+        }
+
+            .brand b {
+                font-size: 36px;
+                letter-spacing: -2px;
+                line-height: 35px
+            }
+
+                .brand b i {
+                    color: #0BD96D;
+                    font-style: normal
+                }
+
+            .brand small {
+                letter-spacing: 5px;
+                font-size: 10px;
+                margin-left: 4px
+            }
+
+        .heading {
+            padding: 9px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-width: 0
+        }
+
+            .heading h1 {
+                font-size: 21px;
+                margin: 0 0 5px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis
+            }
+
+            .heading p {
+                margin: 0;
+                color: #d5e0eb;
+                font-size: 14px
+            }
+
+                .heading p span {
+                    color: var(--gold);
+                    padding: 0 5px
+                }
+
+        .filters {
+            display: flex;
+            gap: 13px;
+            align-items: center;
+            padding: 8px 14px;
+            border-left: 1px solid #ffffff25
+        }
+
+        .filter {
+            display: grid;
+            gap: 4px
+        }
+
+            .filter label {
+                font-size: 11px
+            }
+
+            .filter select, .panel-title select {
+                height: 30px;
+                border: 1px solid #cbd6e1;
+                border-radius: 5px;
+                background: #fff;
+                color: #172c48;
+                padding: 0 8px;
+                font-size: 12px;
+                min-width: 105px
+            }
+
+        .location {
+            padding: 8px 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center
+        }
+
+            .location b {
+                font-size: 20px
+            }
+
+            .location small {
+                color: #d4dfeb
+            }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(6,minmax(0,1fr));
+            gap: 7px;
+            margin: 8px 0
+        }
+
+        .kpi {
+            background: white;
+            border: 1px solid #d5e2ed;
+            border-radius: 9px;
+            box-shadow: 0 2px 8px #0f2a4610;
+            min-height: 82px;
+            padding: 9px 11px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0
+        }
+
+        .ico {
+            width: 43px;
+            flex: 0 0 43px;
+            color: #18181B
+        }
+
+            .ico svg {
+                width: 40px;
+                height: 40px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.8;
+                stroke-linecap: round;
+                stroke-linejoin: round
+            }
+
+        .kpi div:last-child {
+            min-width: 0
+        }
+
+        .kpi label {
+            font-size: 12px;
+            font-weight: 650;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: block
+        }
+
+        .value {
+            font-size: 22px;
+            font-weight: 800;
+            color: #18181B;
+            white-space: nowrap
+        }
+
+        .foot {
+            display: flex;
+            justify-content: space-between;
+            gap: 5px;
+            font-size: 10px;
+            color: #68778b
+        }
+
+        .up {
+            color: #178b45;
+            font-weight: 750
+        }
+
+        .down {
+            color: #d9232e;
+            font-weight: 750
+        }
+
+        .alert {
+            background: #fff0f0;
+            border-color: #efa2a2
+        }
+
+            .alert .value, .alert label, .alert .ico {
+                color: #a5121d
+            }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 2.08fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px
+        }
+
+        .panel {
+            background: #fff;
+            border: 1px solid #d5e1eb;
+            border-radius: 9px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px #0f2a4610;
+            min-width: 0
+        }
+
+        .panel-title {
+            height: 33px;
+            background: linear-gradient(90deg,#18181B,#27272A);
+            color: #fff;
+            padding: 6px 13px;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px
+        }
+
+            .panel-title select {
+                height: 25px;
+                min-width: 105px
+            }
+
+        .table-wrap {
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11.5px
+        }
+
+        th {
+            background: #eff4f8;
+            font-weight: 750;
+            text-align: center;
+            padding: 6px;
+            border: 1px solid #d6e0e8;
+            line-height: 1.2
+        }
+
+        td {
+            padding: 5px 6px;
+            border: 1px solid #dce4eb;
+            text-align: center;
+            white-space: nowrap
+        }
+
+            td:first-child, th:first-child {
+                text-align: left
+            }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc
+        }
+
+        tbody tr:hover {
+            background: #edf6fd
+        }
+
+        tfoot td {
+            background: #dceefa;
+            font-weight: 800;
+            color: #18181B
+        }
+
+        .cname {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-weight: 650
+        }
+
+        .flag {
+            font-size: 18px
+        }
+
+        .flag-svg {
+            display: inline-block;
+            width: 25px;
+            height: 15px;
+            flex: 0 0 25px;
+            vertical-align: middle;
+            border-radius: 1px;
+            box-shadow: 0 0 1px #526477
+        }
+
+        .dot {
+            display: inline-block;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%
+        }
+
+        .g {
+            background: #26964d
+        }
+
+        .y {
+            background: #ffb51b
+        }
+
+        .r {
+            background: #d9232e
+        }
+
+        .chart {
+            height: 225px;
+            padding: 8px 12px 2px
+        }
+
+        /* Keep the stock movement chart legend visible inside its panel. */
+        #salesPurchasesChart.chart {
+            height: 188px;
+            padding: 5px 10px 0;
+        }
+
+        #salesPurchasesChart + .legend {
+            min-height: 25px;
+            padding: 2px 8px 8px;
+            margin-top: 0;
+            position: relative;
+            z-index: 1;
+            background: #fff;
+        }
+
+        .chart svg {
+            width: 100%;
+            height: 100%;
+            display: block
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 17px;
+            flex-wrap: wrap;
+            padding: 0 8px 9px;
+            font-size: 11px
+        }
+
+        .key {
+            display: flex;
+            align-items: center;
+            gap: 5px
+        }
+
+        .sw {
+            width: 12px;
+            height: 12px;
+            display: inline-block
+        }
+
+            .sw.line {
+                width: 18px;
+                height: 3px
+            }
+
+        .secondary {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.48fr;
+            gap: 8px;
+            margin-bottom: 8px
+        }
+
+        .donutrow {
+            height: 177px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 12px
+        }
+
+        .donut {
+            width: 150px;
+            height: 150px;
+            flex: 0 0 150px;
+            position: relative
+        }
+
+            .donut svg {
+                width: 100%;
+                height: 100%;
+                transform: rotate(-90deg)
+            }
+
+        .center {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            font-weight: 800;
+            font-size: 15px
+        }
+
+            .center small {
+                font-size: 10px;
+                font-weight: 500;
+                margin-top: 3px
+            }
+
+        .agelegend {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            gap: 9px;
+            font-size: 10.5px;
+            min-width: 0
+        }
+
+        .aging-total-summary {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            text-align: right;
+            margin: 0 2px 2px 0;
+            line-height: 1.1
+        }
+
+            .aging-total-summary strong {
+                color: #102f4e;
+                font-size: 17px;
+                font-weight: 800;
+                white-space: nowrap
+            }
+
+            .aging-total-summary small {
+                color: #64748b;
+                font-size: 9px;
+                font-weight: 600;
+                margin-top: 2px
+            }
+
+        .aging-buckets {
+            display: grid;
+            gap: 9px
+        }
+
+        .agerow {
+            display: grid;
+            grid-template-columns: 12px 1fr auto auto;
+            gap: 5px;
+            align-items: center;
+            white-space: nowrap
+        }
+
+        .bars {
+            height: 177px;
+            padding: 7px 10px 2px
+        }
+
+            .bars svg {
+                width: 100%;
+                height: 100%
+            }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(5,minmax(0,1fr));
+            gap: 8px
+        }
+
+        .country {
+            background: #fff;
+            border: 1px solid #d5e1eb;
+            border-radius: 9px;
+            box-shadow: 0 2px 8px #0f2a4610;
+            padding: 8px;
+            min-width: 0
+        }
+
+        .countryhead {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border-bottom: 1px solid #e0e7ed;
+            padding-bottom: 6px;
+            margin-bottom: 4px
+        }
+
+            .countryhead .flag {
+                font-size: 24px
+            }
+
+            .countryhead .flag-svg {
+                width: 30px;
+                height: 18px;
+                flex-basis: 30px
+            }
+
+            .countryhead b {
+                font-size: 14px;
+                flex: 1;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis
+            }
+
+        .pill {
+            font-size: 9px;
+            font-weight: 800;
+            color: white;
+            border-radius: 12px;
+            padding: 4px 8px;
+            white-space: nowrap;
+            background: #258b45
+        }
+
+            .pill.watch {
+                background: #f4a51c;
+                color: #17243b
+            }
+
+            .pill.risk {
+                background: #d9232e
+            }
+
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            gap: 4px;
+            padding: 3px 0;
+            border-bottom: 1px solid #edf1f4;
+            font-size: 10.5px
+        }
+
+            .metric span:first-child {
+                overflow: hidden;
+                text-overflow: ellipsis
+            }
+
+            .metric b {
+                white-space: nowrap;
+                font-weight: 650
+            }
+
+        .surplus b {
+            color: #16823d
+        }
+
+        .gap b {
+            color: #d9232e
+        }
+
+        .repat {
+            margin-top: 6px;
+            padding: 5px 6px;
+            background: #dceefa;
+            color: #0b3159;
+            font-weight: 750;
+            font-size: 10.5px;
+            border-radius: 4px
+        }
+
+        .watch .repat {
+            background: #fff0cf
+        }
+
+        .risk .repat {
+            background: #ffe0e1;
+            color: #9d1520
+        }
+
+        .example {
+            font-size: 9.5px;
+            color: #687587;
+            margin: 6px 0 0
+        }
+
+        .note {
+            text-align: right;
+            color: #718096;
+            font-size: 10px;
+            padding: 8px 3px 0
+        }
+
+        @media(max-width:1300px) {
+            header {
+                grid-template-columns: 210px 1fr
+            }
+
+            .filters {
+                grid-column: 1/-1;
+                justify-content: flex-end;
+                border-top: 1px solid #ffffff25;
+                border-left: 0
+            }
+
+            .location {
+                position: absolute;
+                right: 10px;
+                top: 5px
+            }
+
+            .heading {
+                padding-right: 150px
+            }
+
+            .kpis {
+                grid-template-columns: repeat(3,1fr)
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr
+            }
+
+            .secondary {
+                grid-template-columns: 1fr 1fr
+            }
+
+                .secondary .forecast {
+                    grid-column: 1/-1
+                }
+
+            .cards {
+                grid-template-columns: repeat(3,1fr)
+            }
+        }
+
+        @media(max-width:720px) {
+            .dashboard {
+                padding: 0 5px 10px
+            }
+
+            header {
+                display: flex;
+                flex-direction: column
+            }
+
+            .brand {
+                border: 0;
+                border-bottom: 1px solid #ffffff25
+            }
+
+                .brand b {
+                    font-size: 30px
+                }
+
+            .heading {
+                padding: 10px 13px
+            }
+
+                .heading h1 {
+                    font-size: 17px;
+                    white-space: normal
+                }
+
+                .heading p {
+                    font-size: 11px
+                }
+
+            .location {
+                position: static;
+                padding: 0 13px 9px
+            }
+
+                .location b {
+                    font-size: 16px
+                }
+
+            .filters {
+                padding: 9px 13px;
+                justify-content: flex-start;
+                flex-wrap: wrap
+            }
+
+            .filter {
+                flex: 1;
+                min-width: 85px
+            }
+
+                .filter select {
+                    width: 100%;
+                    min-width: 0
+                }
+
+            .kpis {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                gap: 6px
+            }
+
+            .kpi {
+                padding: 7px;
+                gap: 6px;
+                min-height: 73px
+            }
+
+            .ico {
+                width: 30px;
+                flex-basis: 30px
+            }
+
+                .ico svg {
+                    width: 28px;
+                    height: 28px
+                }
+
+            .kpi label {
+                font-size: 9.5px
+            }
+
+            .value {
+                font-size: 16px
+            }
+
+            .foot {
+                font-size: 8px
+            }
+
+            .secondary {
+                grid-template-columns: 1fr
+            }
+
+                .secondary .forecast {
+                    grid-column: auto
+                }
+
+            .cards {
+                grid-template-columns: 1fr
+            }
+
+            .chart {
+                height: 205px
+            }
+
+            .donut {
+                width: 125px;
+                height: 125px;
+                flex-basis: 125px
+            }
+
+            .panel-title {
+                font-size: 13px
+            }
+        }
+
+        /* Desktop fit: keep the complete dashboard inside the WebView viewport. */
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden !important;
+        }
+
+        .dashboard {
+            height: 100vh;
+            min-height: 0;
+            width: 100%;
+            overflow: hidden;
+            padding: 5px 7px 4px;
+            display: grid;
+            grid-template-rows: 64px 76px minmax(205px,1fr) 238px 148px 12px;
+            gap: 6px;
+        }
+
+        header {
+            min-height: 0;
+            height: 64px;
+            grid-template-columns: 205px minmax(250px,1fr) auto 112px;
+        }
+
+        .brand {
+            padding: 5px 10px;
+        }
+
+            .brand b {
+                font-size: 31px;
+                line-height: 30px;
+            }
+
+        .heading {
+            padding: 6px 14px;
+        }
+
+            .heading h1 {
+                font-size: 18px;
+            }
+
+            .heading p {
+                font-size: 12px;
+            }
+
+        .filters {
+            gap: 8px;
+            padding: 5px 9px;
+        }
+
+        .filter select {
+            min-width: 95px;
+            height: 27px;
+        }
+
+        .location {
+            padding: 5px 10px;
+        }
+
+            .location b {
+                font-size: 17px;
+            }
+
+        .kpis {
+            height: 76px;
+            min-height: 0;
+            margin: 0;
+            gap: 6px;
+        }
+
+        .kpi {
+            min-height: 0;
+            height: 76px;
+            padding: 6px 8px;
+            gap: 7px;
+        }
+
+        .ico {
+            width: 34px;
+            flex-basis: 34px;
+        }
+
+            .ico svg {
+                width: 32px;
+                height: 32px;
+            }
+
+        .kpi label {
+            font-size: 10px;
+        }
+
+        .value {
+            font-size: clamp(13px,1.12vw,19px);
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .foot {
+            font-size: 9px;
+        }
+
+        .main-grid {
+            min-height: 0;
+            height: 100%;
+            margin: 0;
+            grid-template-columns: minmax(0,2.15fr) minmax(330px,1fr);
+            gap: 6px;
+        }
+
+        .panel {
+            min-height: 0;
+        }
+
+        .panel-title {
+            height: 29px;
+            min-height: 29px;
+            padding: 4px 9px;
+            font-size: 13px;
+        }
+
+        .table-wrap {
+            height: calc(100% - 29px);
+            overflow: hidden !important;
+        }
+
+        table {
+            table-layout: fixed;
+            width: 100%;
+            height: auto;
+            font-size: 10px;
+        }
+
+        th {
+            padding: 4px 3px;
+            overflow-wrap: anywhere;
+        }
+
+        td {
+            padding: 4px 3px;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            line-height: 1.15;
+        }
+
+            th:first-child, td:first-child {
+                width: 13%;
+            }
+
+            th:nth-child(2), td:nth-child(2) {
+                width: 10%;
+            }
+
+            th:nth-child(3), td:nth-child(3) {
+                width: 12%;
+            }
+
+            th:nth-child(4), td:nth-child(4) {
+                width: 12%;
+            }
+
+            th:nth-child(5), td:nth-child(5), th:nth-child(6), td:nth-child(6) {
+                width: 8%;
+            }
+
+            th:nth-child(7), td:nth-child(7) {
+                width: 12%;
+            }
+
+            th:nth-child(8), td:nth-child(8) {
+                width: 11%;
+            }
+
+            th:nth-child(9), td:nth-child(9) {
+                width: 8%;
+            }
+
+            th:nth-child(10), td:nth-child(10) {
+                width: 6%;
+            }
+
+        .cname {
+            gap: 4px;
+            white-space: normal;
+        }
+
+        .flag {
+            font-size: 14px;
+        }
+
+        .chart {
+            height: calc(100% - 29px);
+            padding: 4px 7px 0;
+        }
+
+        .secondary {
+            height: 238px;
+            min-height: 0;
+            margin: 0;
+            grid-template-columns: 1fr 1fr 1.45fr;
+            gap: 6px;
+        }
+
+        .donutrow {
+            height: calc(100% - 29px);
+            padding: 4px 7px;
+            gap: 5px;
+        }
+
+        .donut {
+            width: 112px;
+            height: 112px;
+            flex: 0 0 112px;
+        }
+
+        .agelegend {
+            gap: 5px;
+            font-size: 9px;
+        }
+
+        .agerow {
+            grid-template-columns: 9px minmax(0,1fr) auto;
+            gap: 4px;
+            white-space: normal;
+        }
+
+            .agerow span:last-child {
+                display: none;
+            }
+
+        .bars {
+            height: calc(100% - 29px);
+            padding: 4px 7px 0;
+        }
+
+        .cards {
+            height: 148px;
+            min-height: 0;
+            grid-template-columns: repeat(6,minmax(0,1fr));
+            gap: 6px;
+            overflow: hidden;
+        }
+
+        .country {
+            min-height: 0;
+            height: 148px;
+            padding: 5px 6px;
+            overflow: hidden;
+        }
+
+        .countryhead {
+            gap: 4px;
+            padding-bottom: 4px;
+            margin-bottom: 3px;
+        }
+
+            .countryhead .flag {
+                font-size: 18px;
+            }
+
+            .countryhead b {
+                font-size: 11px;
+            }
+
+        .pill {
+            font-size: 8px;
+            padding: 3px 5px;
+        }
+
+        .metric {
+            padding: 2px 0;
+            font-size: 9px;
+            gap: 3px;
+            line-height: 1.15;
+        }
+
+            .metric b {
+                font-size: 9px;
+            }
+
+        .repat {
+            margin-top: 3px;
+            padding: 3px 4px;
+            font-size: 9px;
+        }
+
+        .example {
+            display: none;
+        }
+
+        .note {
+            padding: 0;
+            font-size: 9px;
+            line-height: 12px;
+            white-space: nowrap;
+        }
+
+        #countrySummaryBody td, #countrySummaryFoot td {
+            overflow: hidden;
+        }
+
+        @media (max-width:1250px) {
+            .dashboard {
+                grid-template-rows: 60px 70px minmax(190px,1fr) 220px 140px 12px;
+            }
+
+            header {
+                grid-template-columns: 175px minmax(180px,1fr) auto 95px;
+            }
+
+            .brand b {
+                font-size: 27px;
+            }
+
+            .heading h1 {
+                font-size: 15px;
+            }
+
+            .heading p {
+                font-size: 10px;
+            }
+
+            .kpi {
+                height: 70px;
+            }
+
+                .kpi label {
+                    font-size: 9px;
+                }
+
+            .ico {
+                display: none;
+            }
+
+            .secondary {
+                height: 220px;
+            }
+
+            .cards {
+                height: 140px;
+            }
+
+            .country {
+                height: 140px;
+            }
+        }
+
+        @media (max-height:760px) and (min-width:1000px) {
+            .dashboard {
+                grid-template-rows: 56px 66px minmax(175px,1fr) 205px 132px 10px;
+                gap: 4px;
+                padding: 3px 6px;
+            }
+
+            header {
+                height: 56px;
+            }
+
+            .kpis, .kpi {
+                height: 66px;
+            }
+
+            .secondary {
+                height: 205px;
+            }
+
+            .cards, .country {
+                height: 132px;
+            }
+
+            .panel-title {
+                height: 26px;
+                min-height: 26px;
+            }
+
+            .table-wrap, .chart, .bars, .donutrow {
+                height: calc(100% - 26px);
+            }
+        }
+
+        @media (max-width:999px) {
+            html, body {
+                overflow: auto !important;
+            }
+
+            .dashboard {
+                height: auto;
+                min-height: 100vh;
+                display: block;
+                overflow: visible;
+            }
+
+            header {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                height: auto;
+            }
+
+            .kpis {
+                height: auto;
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                margin: 6px 0;
+            }
+
+            .kpi {
+                height: auto;
+                min-height: 70px;
+            }
+
+            .main-grid, .secondary {
+                display: grid;
+                grid-template-columns: 1fr;
+                height: auto;
+                margin-bottom: 6px;
+            }
+
+                .main-grid .panel, .secondary .panel {
+                    min-height: 180px;
+                }
+
+            .table-wrap {
+                overflow: auto !important;
+            }
+
+            .cards {
+                height: auto;
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .country {
+                height: auto;
+                min-height: 130px;
+            }
+        }
+
+
+        /* Allow vertical page scrolling as more countries/cards are returned by the API. */
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            height: auto !important;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+        }
+
+        .dashboard {
+            height: auto !important;
+            min-height: 100vh;
+            overflow: visible !important;
+            grid-template-rows: 64px 76px minmax(205px,auto) auto auto 12px !important;
+        }
+
+        .table-wrap {
+            overflow-x: auto !important;
+            overflow-y: visible !important;
+        }
+
+        .cards {
+            height: auto !important;
+            min-height: 148px;
+            grid-template-columns: repeat(5,minmax(0,1fr)) !important;
+            overflow: visible !important;
+            align-content: start;
+        }
+
+        .country {
+            height: auto !important;
+            min-height: 148px;
+            overflow: visible !important;
+        }
+
+        @media (max-height:760px) and (min-width:1000px) {
+            .dashboard {
+                grid-template-rows: 56px 66px minmax(175px,auto) auto auto 10px !important;
+            }
+
+            .cards {
+                min-height: 132px;
+            }
+
+            .country {
+                min-height: 132px;
+            }
+        }
+
+        @media (max-width:1250px) and (min-width:1000px) {
+            .cards {
+                grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+            }
+        }
+
+
+        /* Country Summary: keep the grid compact and scroll its rows when more countries are added. */
+        .main-grid > article:first-child .table-wrap {
+            height: calc(100% - 29px);
+            max-height: 270px;
+            min-height: 0;
+            overflow-y: auto !important;
+            overflow-x: auto !important;
+            overscroll-behavior: contain;
+            scrollbar-gutter: stable;
+        }
+
+            .main-grid > article:first-child .table-wrap table {
+                width: 100%;
+                border-collapse: separate;
+                border-spacing: 0;
+            }
+
+            .main-grid > article:first-child .table-wrap thead th {
+                position: sticky;
+                top: 0;
+                z-index: 3;
+            }
+
+            .main-grid > article:first-child .table-wrap tfoot td {
+                position: sticky;
+                bottom: 0;
+                z-index: 2;
+            }
+
+        @media (max-width: 999px) {
+            .main-grid > article:first-child .table-wrap {
+                height: auto;
+                max-height: 270px;
+                overflow-y: auto !important;
+                overflow-x: auto !important;
+            }
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 5px 8px;
+        }
+
+        .treasury-close-btn {
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ffffff70;
+            border-radius: 6px;
+            background: #d9232e;
+            color: #fff;
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+            .treasury-close-btn:hover {
+                background: #b91c27;
+            }
+
+        .treasury-settings-link {
+            align-self: center;
+            justify-self: center;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border: 1px solid #ffffff65;
+            border-radius: 6px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            white-space: nowrap;
+            background: #ffffff12;
+        }
+
+            .treasury-settings-link:hover {
+                background: #ffffff25;
+            }
+
+        @media(max-width:1300px) {
+            .header-actions {
+                justify-self: end;
+                margin: 2px 8px;
+                padding: 3px;
+            }
+
+            .treasury-settings-link {
+                margin: 2px;
+            }
+        }
+
+        @media(max-width:720px) {
+            .header-actions {
+                align-self: flex-start;
+                margin: 0 13px 9px;
+                padding: 0;
+            }
+
+            .treasury-settings-link {
+                margin: 0;
+            }
+        }
+
+        /* Give the cash charts enough vertical room and use upright columns. */
+        .secondary {
+            height: auto;
+            min-height: 238px;
+            grid-template-columns: 1fr 1fr 1.45fr;
+            align-self: start;
+            margin-bottom: 8px;
+        }
+
+        .cash-repatriation-charts {
+            height: calc(100% - 29px);
+            min-height: 0;
+            display: block;
+            padding: 8px 12px 10px;
+        }
+
+        .cash-chart-block {
+            height: 100%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cash-chart-heading {
+            flex: 0 0 auto;
+            color: #344256;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 2px 5px 5px;
+        }
+
+        .cash-repatriation-chart {
+            min-height: 0;
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: visible;
+        }
+
+            .cash-repatriation-chart svg {
+                width: 100%;
+                height: auto;
+                min-height: 0;
+                flex: 1 1 auto;
+                display: block;
+                overflow: visible;
+            }
+
+            .cash-repatriation-chart .cash-chart-legend {
+                flex: 0 0 auto;
+                min-height: 24px;
+                padding: 5px 2px 2px;
+                line-height: 1.35;
+                font-size: 12px !important;
+            }
+
+        @media (max-width:999px) {
+            .secondary {
+                height: auto;
+                min-height: 0;
+            }
+
+            .cash-repatriation-charts {
+                height: 260px;
+            }
+        }
+
+        .chart-zoom-btn {
+            width: 28px;
+            height: 26px;
+            flex: 0 0 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #cbd6e1;
+            border-radius: 5px;
+            background: #fff;
+            color: #17466d;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0;
+        }
+
+            .chart-zoom-btn:hover {
+                background: #e8f2fa;
+                border-color: #7aa6c8;
+            }
+
+        .forecast-title-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #chartZoomDialog {
+            width: 96vw;
+            height: 94vh;
+            max-width: none;
+            max-height: none;
+            padding: 0;
+            border: 0;
+            border-radius: 12px;
+            background: #fff;
+            overflow: hidden;
+            box-shadow: 0 20px 70px rgba(0,0,0,.45);
+        }
+
+            #chartZoomDialog::backdrop {
+                background: rgba(5,18,32,.78);
+            }
+
+            #chartZoomDialog .chart-zoom-dialog-header {
+                height: 48px;
+                min-height: 48px;
+                padding: 8px 14px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                background: #27272A;
+                color: #fff;
+                font-weight: 700;
+                font-size: 16px;
+            }
+
+            #chartZoomDialog .chart-zoom-close {
+                width: 32px;
+                height: 30px;
+                border: 0;
+                border-radius: 5px;
+                background: #ffffff20;
+                color: #fff;
+                font-size: 23px;
+                cursor: pointer;
+            }
+
+            #chartZoomDialog .chart-zoom-dialog-body {
+                height: calc(100% - 48px);
+                padding: 12px;
+                overflow: auto;
+            }
+
+            #chartZoomDialog .panel {
+                width: 100% !important;
+                height: 100% !important;
+                min-height: 0 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                margin: 0 !important;
+                overflow: auto !important;
+            }
+
+            #chartZoomDialog .panel-title {
+                flex: 0 0 38px !important;
+                height: 38px !important;
+                min-height: 38px !important;
+                font-size: 16px !important;
+            }
+
+            #chartZoomDialog #supplierAging {
+                flex: 1 1 auto !important;
+                height: auto !important;
+                min-height: 0 !important;
+                justify-content: center !important;
+                gap: 6vw !important;
+                padding: 20px !important;
+            }
+
+                #chartZoomDialog #supplierAging .donut {
+                    width: min(55vh,430px) !important;
+                    height: min(55vh,430px) !important;
+                    flex: 0 0 min(55vh,430px) !important;
+                }
+
+                #chartZoomDialog #supplierAging .agelegend {
+                    max-width: 650px !important;
+                    font-size: 19px !important;
+                    gap: 20px !important;
+                }
+
+                #chartZoomDialog #supplierAging .agerow {
+                    grid-template-columns: 18px minmax(140px,1fr) auto auto !important;
+                    gap: 14px !important;
+                    font-size: 18px !important;
+                }
+
+            #chartZoomDialog #forecastChart {
+                flex: 1 1 auto !important;
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                padding: 18px 24px !important;
+            }
+
+                #chartZoomDialog #forecastChart svg {
+                    width: 100% !important;
+                    height: 100% !important;
+                    min-height: 420px !important;
+                }
+
+        @media(max-width:700px) {
+            #chartZoomDialog {
+                width: 99vw;
+                height: 98vh;
+            }
+
+                #chartZoomDialog .chart-zoom-dialog-body {
+                    padding: 5px;
+                }
+
+                #chartZoomDialog #supplierAging {
+                    flex-direction: column !important;
+                    gap: 10px !important;
+                }
+
+                    #chartZoomDialog #supplierAging .agelegend {
+                        width: 100% !important;
+                        max-width: none !important;
+                    }
+        }
+
+
+        /* Country Summary: compact header and wider grid so Status remains visible. */
+        @media (min-width: 1000px) {
+            .main-grid {
+                grid-template-columns: minmax(0, 2.45fr) minmax(0, 1fr) !important;
+            }
+        }
+
+        .main-grid > article:first-child .table-wrap {
+            overflow-x: hidden !important;
+        }
+
+            .main-grid > article:first-child .table-wrap table {
+                width: 100% !important;
+                min-width: 0 !important;
+                table-layout: fixed;
+            }
+
+            .main-grid > article:first-child .table-wrap thead th {
+                padding: 6px 5px !important;
+                font-size: 9px !important;
+                line-height: 1.08 !important;
+                height: 38px;
+                white-space: normal;
+                vertical-align: middle;
+            }
+
+            .main-grid > article:first-child .table-wrap tbody td,
+            .main-grid > article:first-child .table-wrap tfoot td {
+                padding: 5px 5px !important;
+                font-size: 9px !important;
+                line-height: 1.12 !important;
+                white-space: nowrap;
+            }
+
+            .main-grid > article:first-child .table-wrap th:nth-child(1),
+            .main-grid > article:first-child .table-wrap td:nth-child(1) {
+                width: 11%;
+            }
+
+            .main-grid > article:first-child .table-wrap th:nth-child(2),
+            .main-grid > article:first-child .table-wrap td:nth-child(2) {
+                width: 10%;
+            }
+
+            .main-grid > article:first-child .table-wrap th:nth-child(3),
+            .main-grid > article:first-child .table-wrap td:nth-child(3) {
+                width: 11%;
+            }
+
+            .main-grid > article:first-child .table-wrap th:nth-child(4),
+            .main-grid > article:first-child .table-wrap td:nth-child(4) {
+                width: 12%;
+            }
+
+            .main-grid > article:first-child .table-wrap th:nth-child(5),
+            .main-grid > article:first-child .table-wrap td:nth-child(5),
+            .main-grid > article:first-child .table-wrap th:nth-child(6),
+            .main-grid > article:first-child .table-wrap td:nth-child(6) {
+                width: 7%;
+            }
+
+            .main-grid > article:first-child .table-wrap th:nth-child(7),
+            .main-grid > article:first-child .table-wrap td:nth-child(7) {
+                width: 10%;
+            }
+
+            .main-grid > article:first-child .table-wrap th:nth-child(8),
+            .main-grid > article:first-child .table-wrap td:nth-child(8) {
+                width: 11%;
+            }
+
+            .main-grid > article:first-child .table-wrap th:nth-child(9),
+            .main-grid > article:first-child .table-wrap td:nth-child(9),
+            .main-grid > article:first-child .table-wrap th:nth-child(10),
+            .main-grid > article:first-child .table-wrap td:nth-child(10) {
+                width: 7%;
+            }
+
+            .main-grid > article:first-child .table-wrap th:nth-child(11),
+            .main-grid > article:first-child .table-wrap td:nth-child(11) {
+                width: 7%;
+                text-align: center;
+            }
+
+        /* Header actions: keep Settings and Close fully inside the header. */
+        @media (min-width: 1000px) {
+            header {
+                grid-template-columns: 205px minmax(220px, 1fr) auto 142px !important;
+                overflow: hidden;
+            }
+
+            .location {
+                display: none !important;
+            }
+
+            .header-actions {
+                min-width: 0;
+                width: 142px;
+                padding: 5px 8px 5px 2px;
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 7px;
+                overflow: visible;
+            }
+
+                .header-actions .treasury-settings-link {
+                    min-width: 0;
+                    padding: 7px 9px;
+                    font-size: 12px;
+                    line-height: 1;
+                }
+
+            .treasury-close-btn {
+                width: 34px;
+                min-width: 34px;
+                height: 32px;
+                flex: 0 0 34px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+                padding: 0;
+                border: 1px solid #f2a3a8;
+                border-radius: 6px;
+                background: #fff1f2;
+                color: #b4232d;
+                box-shadow: 0 1px 2px #00000018;
+                font-family: "Segoe UI", Arial, sans-serif;
+                cursor: pointer;
+                transition: background .15s ease, border-color .15s ease, color .15s ease;
+            }
+
+                .treasury-close-btn:hover {
+                    background: #c92331;
+                    border-color: #c92331;
+                    color: #fff;
+                }
+
+                .treasury-close-btn .close-icon {
+                    font-size: 21px;
+                    line-height: 1;
+                    font-weight: 500;
+                }
+
+                .treasury-close-btn .close-label {
+                    display: none;
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+        }
+
+        @media (max-width: 999px) {
+            header {
+                overflow: visible;
+            }
+
+            .header-actions {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 4px 12px 10px;
+            }
+
+            .treasury-close-btn {
+                width: auto;
+                min-width: 76px;
+                height: 34px;
+                padding: 0 10px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                border: 1px solid #f2a3a8;
+                border-radius: 6px;
+                background: #fff1f2;
+                color: #b4232d;
+                font: 700 11px "Segoe UI", Arial, sans-serif;
+            }
+
+                .treasury-close-btn .close-icon {
+                    font-size: 19px;
+                    line-height: 1;
+                }
+
+                .treasury-close-btn .close-label {
+                    display: inline;
+                }
+        }
+        /* Full-width country summary; sales chart occupies the former aging panel. */
+        .main-grid {
+            grid-template-columns: minmax(0, 1fr) !important;
+        }
+
+        .secondary #salesPurchasesChart.chart {
+            height: 188px;
+        }
+
+        /* Constrain grid tracks to the actual embedded WebView width. */
+        .dashboard {
+            grid-template-columns: minmax(0, 1fr);
+            max-width: 100%;
+        }
+
+            .dashboard > * {
+                min-width: 0;
+                max-width: 100%;
+            }
+
+        .secondary {
+            grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.45fr);
+        }
+
+            .secondary .panel-title {
+                height: auto;
+                min-height: 29px;
+                flex-wrap: wrap;
+            }
+
+                .secondary .panel-title > span {
+                    min-width: 0;
+                    overflow-wrap: anywhere;
+                }
+
+        .forecast-title-actions {
+            flex-shrink: 0;
+        }
+
+        .main-grid > article:first-child .table-wrap {
+            height: auto;
+        }
+
+            .main-grid > article:first-child .table-wrap tbody td,
+            .main-grid > article:first-child .table-wrap tfoot td {
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+
+        .note {
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        .filters {
+            min-width: 0;
+            flex-wrap: wrap;
+        }
+
+        @media (min-width: 1000px) and (max-width: 1300px) {
+            header {
+                height: auto;
+                grid-template-columns: 175px minmax(0,1fr) 142px !important;
+            }
+
+            .heading {
+                padding-right: 10px;
+            }
+
+            .filters {
+                grid-column: 1 / 3;
+                grid-row: 2;
+                justify-content: flex-start;
+            }
+
+            .header-actions {
+                grid-column: 3;
+                grid-row: 2;
+            }
+
+            .dashboard {
+                grid-template-rows: auto auto minmax(175px,auto) auto auto auto !important;
+            }
+
+            .kpis {
+                height: auto;
+            }
+
+            .secondary {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+                .secondary .forecast {
+                    grid-column: 1 / -1;
+                }
+        }
+
+        @media (max-width: 999px) {
+            .secondary {
+                grid-template-columns: minmax(0,1fr);
+            }
+
+            .cards {
+                grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+            }
+
+            .main-grid > article:first-child .table-wrap {
+                overflow-x: auto !important;
+            }
+
+                .main-grid > article:first-child .table-wrap table {
+                    min-width: 760px !important;
+                }
+        }
+
+        @media (max-width: 600px) {
+            header {
+                grid-template-columns: minmax(0,1fr);
+            }
+
+            .heading {
+                padding-right: 10px;
+            }
+
+            .cards {
+                grid-template-columns: minmax(0,1fr) !important;
+            }
+        }
+
+        /* Compact 15-column Country Summary only. */
+        .main-grid > article:first-child .table-wrap table {
+            width: 100% !important;
+            table-layout: fixed;
+        }
+
+        .main-grid > article:first-child .table-wrap :is(th,td) {
+            padding-left: 3px !important;
+            padding-right: 3px !important;
+            white-space: normal !important;
+            overflow-wrap: anywhere;
+        }
+
+            .main-grid > article:first-child .table-wrap :is(th,td):nth-child(1) {
+                width: 10% !important;
+            }
+
+            .main-grid > article:first-child .table-wrap :is(th,td):nth-child(2) {
+                width: 8% !important;
+            }
+
+            .main-grid > article:first-child .table-wrap :is(th,td):nth-child(3) {
+                width: 8% !important;
+            }
+
+            .main-grid > article:first-child .table-wrap :is(th,td):nth-child(4) {
+                width: 8% !important;
+            }
+
+            .main-grid > article:first-child .table-wrap :is(th,td):nth-child(5) {
+                width: 7% !important;
+            }
+
+            .main-grid > article:first-child .table-wrap :is(th,td):nth-child(6) {
+                width: 8% !important;
+            }
+
+            .main-grid > article:first-child .table-wrap :is(th,td):nth-child(7) {
+                width: 9% !important;
+            }
+
+            .main-grid > article:first-child .table-wrap :is(th,td):nth-child(8) {
+                width: 4% !important;
+            }
+
+            .main-grid > article:first-child .table-wrap :is(th,td):nth-child(9) {
+                width: 4% !important;
+            }
+
+            .main-grid > article:first-child .table-wrap :is(th,td):nth-child(10) {
+                width: 5% !important;
+            }
+
+            .main-grid > article:first-child .table-wrap :is(th,td):nth-child(11) {
+                width: 5% !important;
+            }
+
+            .main-grid > article:first-child .table-wrap :is(th,td):nth-child(12) {
+                width: 5% !important;
+            }
+
+            .main-grid > article:first-child .table-wrap :is(th,td):nth-child(13) {
+                width: 7% !important;
+            }
+
+            .main-grid > article:first-child .table-wrap :is(th,td):nth-child(14) {
+                width: 8% !important;
+            }
+
+        .branch-toggle {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            border: 0;
+            background: none;
+            color: inherit;
+            font: inherit;
+            font-weight: 650;
+            cursor: pointer;
+            text-align: left;
+            padding: 0;
+            width: 100%;
+        }
+
+            .branch-toggle:focus-visible {
+                outline: 2px solid #2586c9;
+            }
+
+        #countrySummaryBody .branch-row td {
+            background: #edf5fc;
+            color: #344b62;
+        }
+
+            #countrySummaryBody .branch-row td:first-child {
+                padding-left: 15px !important;
+            }
+
+        .main-grid > article:first-child .table-wrap {
+            overflow-y: auto !important;
+        }
+
+        .dashboard:has(.branch-row) {
+            height: auto !important;
+            min-height: 100vh;
+            overflow: visible !important;
+            grid-template-rows: auto !important;
+            grid-auto-rows: auto;
+        }
+
+        html:has(.branch-row), body:has(.branch-row) {
+            overflow-y: auto !important;
+        }
+
+        .dashboard:has(.branch-row) .main-grid, .dashboard:has(.branch-row) .main-grid > article:first-child, .dashboard:has(.branch-row) .main-grid > article:first-child .table-wrap {
+            height: auto !important;
+            max-height: none !important;
+        }
+        /* Independent scrolling for each expanded country. */
+        #countrySummaryBody > .branch-scroll-row > td {
+            padding: 0 !important;
+            width: auto !important;
+            border: 0 !important;
+        }
+
+        .branch-scroll {
+            max-height: 130px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+            overscroll-behavior-y: contain;
+        }
+
+            .branch-scroll > table {
+                width: 100% !important;
+                min-width: 0 !important;
+                height: auto !important;
+                table-layout: fixed;
+                border-spacing: 0;
+            }
+
+        #countrySummaryBody .branch-scroll > table td {
+            width: auto !important;
+        }
+
+        .branch-scroll .branch-row {
+            height: 26px !important;
+        }
+
+            .branch-scroll .branch-row td {
+                height: 26px !important;
+                box-sizing: border-box;
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+                white-space: nowrap !important;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+        .dashboard:has(.branch-scroll-row) {
+            height: auto !important;
+            min-height: 100vh;
+            overflow: visible !important;
+            grid-template-rows: auto !important;
+            grid-auto-rows: auto;
+        }
+
+        .stock-aging-trigger {
+            cursor: help;
+            text-decoration: underline dotted;
+            text-underline-offset: 3px;
+        }
+
+        #stockAgingPopup, #treasuryStatusPopup {
+            position: fixed;
+            z-index: 2147483647;
+            width: 320px;
+            max-width: calc(100vw - 16px);
+            box-sizing: border-box;
+            background: #fff;
+            color: #17334e;
+            border: 1px solid #cbd8e4;
+            border-radius: 9px;
+            box-shadow: 0 8px 28px #17334e33;
+            padding: 14px;
+            font: 12px/1.5 'Segoe UI', sans-serif;
+            pointer-events: none;
+            text-align: left;
+        }
+
+            #stockAgingPopup[hidden], #treasuryStatusPopup[hidden] {
+                display: none !important;
+            }
+
+            #stockAgingPopup .sa-row {
+                display: grid;
+                grid-template-columns: 10px 1fr auto 32px;
+                align-items: center;
+                gap: 7px;
+                margin: 7px 0;
+            }
+
+            #stockAgingPopup .sa-bar {
+                display: flex;
+                height: 9px;
+                overflow: hidden;
+                border-radius: 4px;
+                margin: 10px 0;
+            }
+
+            #stockAgingPopup .sa-note {
+                color: #926019;
+                font-size: 11px;
+            }
+
+        .main-grid > article:first-child .table-wrap :is(th,td):nth-child(15) {
+            width: 4% !important;
+        }
+
+        .sales-proj-editor {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+            width: 100%;
+        }
+
+            .sales-proj-editor input {
+                box-sizing: border-box;
+                width: 100%;
+                min-width: 0;
+                max-width: 65px;
+                font: inherit;
+                color: #123b61;
+                text-align: center;
+                padding: 3px 1px;
+                border: 1px solid #b5c9db;
+                border-radius: 3px;
+                background: #fff;
+                appearance: textfield;
+            }
+
+                .sales-proj-editor input::-webkit-inner-spin-button, .sales-proj-editor input::-webkit-outer-spin-button {
+                    appearance: none;
+                    margin: 0;
+                }
+
+                .sales-proj-editor input:focus {
+                    outline: 2px solid #2586c9;
+                    outline-offset: -1px;
+                }
+
+        .liq {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 9px;
+            line-height: 1.2;
+            padding: 2px 4px;
+            border-radius: 4px;
+            margin: 2px 0;
+            white-space: normal
+        }
+
+            .liq.good {
+                color: #146c35;
+                background: #e3f5e8
+            }
+
+            .liq.watch {
+                color: #805000;
+                background: #fff0cf
+            }
+
+            .liq.bad {
+                color: #a5121d;
+                background: #ffe5e7
+            }
+
+            .liq.unknown {
+                color: #536273;
+                background: #edf1f5
+            }
+
+        #countrySummaryBody td:nth-child(7) .liq {
+            display: block;
+            width: fit-content;
+            margin: 2px auto 0
+        }
+
+        .treasury-arrow {
+            display: inline-block;
+            margin-left: 5px;
+            font-size: 14px;
+            line-height: 1;
+            vertical-align: middle;
+            font-weight: 800;
+            cursor: help
+        }
+
+            .treasury-arrow.good {
+                color: #23964d
+            }
+
+            .treasury-arrow.bad {
+                color: #d9232e
+            }
+
+            .treasury-arrow.unknown {
+                color: #94a3b8
+            }
+
+        .treasury-dot {
+            display: inline-block;
+            width: 19px;
+            height: 19px;
+            border-radius: 50%;
+            vertical-align: middle;
+            cursor: help
+        }
+
+            .treasury-dot.good {
+                background: #23964d
+            }
+
+            .treasury-dot.watch {
+                background: #ffb51b
+            }
+
+            .treasury-dot.bad {
+                background: #d9232e
+            }
+
+            .treasury-dot.unknown {
+                background: #94a3b8
+            }
+
+        #treasuryStatusPopup {
+            width: 340px;
+        }
+
+            #treasuryStatusPopup .ts-heading {
+                font-size: 14px;
+                font-weight: 750;
+            }
+
+            #treasuryStatusPopup .ts-status {
+                margin: 7px 0 10px;
+                padding: 6px 8px;
+                border-radius: 5px;
+                font-weight: 700;
+                background: #edf2f7;
+                color: #526477;
+            }
+
+                #treasuryStatusPopup .ts-status.good {
+                    background: #e7f5ec;
+                    color: #16823d;
+                }
+
+                #treasuryStatusPopup .ts-status.bad {
+                    background: #fff0f0;
+                    color: #b4232d;
+                }
+
+                #treasuryStatusPopup .ts-status.watch {
+                    background: #fff3d7;
+                    color: #946000;
+                }
+
+            #treasuryStatusPopup .ts-row {
+                display: flex;
+                justify-content: space-between;
+                gap: 10px;
+                padding: 5px 0;
+                border-bottom: 1px solid #edf1f4;
+            }
+
+                #treasuryStatusPopup .ts-row b {
+                    white-space: nowrap;
+                }
+
+            #treasuryStatusPopup .ts-note {
+                color: #926019;
+                font-size: 11px;
+                margin-top: 9px;
+            }
+    </style>
+    <style>
+        .ic-trend {
+            display: inline-block;
+            margin-left: 6px;
+            font-size: 14px;
+            line-height: 1;
+            vertical-align: middle;
+            cursor: help;
+        }
+
+        .ic-up {
+            color: #168343;
+        }
+
+        .ic-down {
+            color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <div class="brand"><img src="/brand/legend-icon.svg" alt=""><div><b>Legend Systems</b><small>ERP</small></div></div><div class="heading"><h1>Group Working Capital &amp; Intercompany Treasury Dashboard</h1><p>Stock <span>•</span> Sales <span>•</span> Cash <span>•</span> Forex <span>•</span> Head Office Invoices <span>•</span> Supplier Commitments</p></div>
+            <div class="filters"><div class="filter"><label>Period</label><select id="periodFilter"><option value="current">Current Period</option></select></div><div class="filter"><label>View</label><select id="viewFilter"><option value="country">By Country</option><option value="group">Group Total</option></select></div><div class="filter"><label>Reporting Currency</label><select id="currencyFilter"><option value="ZAR">South African Rand (R)</option></select></div></div><div class="header-actions"><a class="treasury-settings-link" href="TreasurySettings.html" title="Configure branch cash customer accounts">⚙ Settings</a><button type="button" class="treasury-close-btn" id="closeTreasuryDashboard" title="Close Treasury Dashboard" aria-label="Close Treasury Dashboard"><span class="close-icon" aria-hidden="true">×</span><span class="close-label">Close</span></button></div><div class="location"><b>Denver</b><small>Head Office</small></div>
+        </header>
+        <section class="kpis">
+            <article class="kpi"><span class="ico"><svg viewBox="0 0 48 48"><path d="M5 15 24 5l19 10-19 10L5 15ZM5 15v21l19 10 19-10V15M24 25v21" /></svg></span><div><label>Total Stock in Branches</label><div class="value"><span id="kpiStock">Loading…</span></div><div class="foot"><span></span><b class="up">▲ 6%</b><span>vs last month</span></div></div></article>
+            <article class="kpi"><span class="ico"><svg viewBox="0 0 48 48"><path d="M12 4h17l9 9v31H12zM29 4v10h9M19 24c1-5 10-5 11 0 0 4-11 3-11 8 0 5 10 6 12 1" /></svg></span><div><label>Intercompany Receivables</label><div class="value"><span id="kpiIntercompany">Loading…</span></div><div class="foot"><span></span><b class="up">▲ 4%</b><span>vs last month</span></div></div></article>
+            <article class="kpi"><span class="ico"><svg viewBox="0 0 48 48"><path d="M4 17h40L24 5 4 17ZM8 20v20M18 20v20M30 20v20M40 20v20M4 43h40" /></svg></span><div><label>Cash in Bank</label><div class="value"><span id="kpiCash">Loading…</span></div><div class="foot"><span></span><b class="up">▲ 12%</b><span>vs last month</span></div></div></article>
+            <article class="kpi"><span class="ico"><svg viewBox="0 0 48 48"><path d="M7 24a17 17 0 0 1 30-11M37 13V5m0 8h-8M41 24a17 17 0 0 1-30 11M11 35v8m0-8h8M24 14v20" /></svg></span><div><label>Available / Convertible</label><div class="value"><span id="kpiUsd">Loading…</span></div><div class="foot"><span></span><b class="up">▲ 8%</b><span>vs last month</span></div></div></article>
+            <article class="kpi"><span class="ico"><svg viewBox="0 0 48 48"><path d="M10 4h20l9 9v31H10zM30 4v10h9M16 23h17M16 30h17M16 37h11" /></svg></span><div><label>Branch Customer Balances</label><div class="value"><span id="kpiPayables">Loading…</span></div><div class="foot"><span></span><b>Head Office receivables</b></div></div></article>
+            <article class="kpi alert"><span class="ico"><svg viewBox="0 0 48 48"><path d="M24 5 45 42H3L24 5ZM24 17v12M24 35v1" /></svg></span><div><label>Projected Funding Gap</label><div class="value"><span id="kpiFundingGap">Loading…</span></div><div class="foot"><span></span><b class="down" id="kpiFundingGapStatus">Loading commitments</b></div></div></article>
+        </section>
+        <section class="main-grid">
+            <article class="panel"><div class="panel-title">Country Summary <small id="summaryStatus" style="font-size:10px;font-weight:500">Connecting…</small></div><div class="table-wrap"><table><thead><tr><th>Country</th><th>Cash in Bank<br>(Local)</th><th>Accounts<br>Receivable</th><th>Fixed Cost</th><th title="Current financial period stock adjustments valued at cost, excluding store 001">Stock Sent<br>This Month</th><th>Total Stock<br>on Hand</th><th title="Green up: working capital covers debt; red down: shortfall; grey dash: no payable or incomplete data">Intercompany<br>Balance (A/P)</th><th>Due ≤ 30d</th><th>Due 31–60d</th><th>Bank Cost<br>%</th><th>Black Market<br>Cost %</th><th title="Editable sales projection percentage">Sales Proj.<br>%</th><th title="Average sales of previous three completed financial periods plus configured growth, in ZAR">Sales<br>Projection</th><th>Net Balance</th><th title="Cash settlement capacity after fixed costs and bank charges">Status</th></tr></thead><tbody id="countrySummaryBody"><tr><td colspan="15">Loading country summary…</td></tr></tbody><tfoot id="countrySummaryFoot"></tfoot></table></div></article>
+
+        </section>
+        <section class="secondary">
+            <article class="panel">
+                <div class="panel-title">
+                    <span>Sales vs Purchases (Last 6 Months)</span>
+                    <select id="salesPurchasesCountry" aria-label="Select store group">
+                        <option value="__ALL__">All Stores</option>
+                    </select>
+                </div>
+                <div class="chart" id="salesPurchasesChart" style="padding:5px 10px 0">
+                    <div style="height:100%;display:flex;align-items:center;justify-content:center;color:#718096">Loading monthly sales and purchases…</div>
+                </div>
+                <div class="legend">
+                    <span class="key"><i class="sw" style="background:#2586c9"></i>Stock Sent</span>
+                    <span class="key"><i class="sw" style="background:#f58220"></i>Sales</span>
+                    <span class="key"><i class="sw line" style="background:#6c7780"></i>Qty on Hand</span>
+                </div>
+            </article>
+            <article class="panel">
+                <div class="panel-title">
+                    <span>Cash Repatriation &amp; Availability</span>
+                    <select id="cashRepatriationCountry" aria-label="Select country for cash repatriation chart">
+                        <option value="__ALL__">All Countries</option>
+                    </select>
+                </div>
+                <div class="cash-repatriation-charts">
+                    <div class="cash-chart-block">
+                        <div class="cash-chart-heading">Cash after Fixed Costs vs Net Transfer Estimates (ZAR)</div>
+                        <div id="cashRepatriationChart" class="cash-repatriation-chart"></div>
+                    </div>
+                </div>
+            </article>
+            <article class="panel forecast"><div class="panel-title"><span>13-Week Cash Forecast – Expected Collections from Branches</span><div class="forecast-title-actions"><select id="forecastCountry"><option value="">All Countries</option></select><button type="button" class="chart-zoom-btn" data-zoom-panel="forecastChart" aria-label="Expand 13-week cash forecast" title="Expand chart">⤢</button></div></div><div class="bars" id="forecastChart" style="display:flex;align-items:center;justify-content:center;color:#718096;text-align:center">Loading Head Office customer balances…</div></article>
+        </section>
+        <section class="cards" id="countryCards"><article class="country">Loading country details…</article></section>
+        <div class="note" id="dashboardNote">All financial figures are displayed in South African Rand (R). Live figures are loaded from Treasury APIs; unsupported metrics remain pending rather than using illustrative figures.</div>
+    </div>
+    <!-- The dashboard is opened from PROCUREMENT/DASHBOARD using file:// in WebView2.
+         Use a path relative to this HTML file, not /js/... (which resolves to file:///js/... ). -->
+    <script src="js/api-config.js" onerror="console.warn('[Treasury] Relative api-config.js was not found; checking stored/host settings.');"></script>
+
+    <dialog id="chartZoomDialog" aria-label="Expanded dashboard chart">
+        <div class="chart-zoom-dialog-header">
+            <span id="chartZoomDialogTitle">Expanded chart</span>
+            <button type="button" class="chart-zoom-close" id="chartZoomDialogClose" aria-label="Close expanded chart">×</button>
+        </div>
+        <div class="chart-zoom-dialog-body" id="chartZoomDialogBody"></div>
+    </dialog>
+    <script>
+(function () {
+  'use strict';
+  // Legend Systems live treasury integration: endpoint contract from TreasurySourcesController.
+  // Unsupported legacy finance metrics intentionally remain unavailable, not zero.
+  const $ = id => document.getElementById(id);
+  const currency = $('currencyFilter');
+  const view = $('viewFilter');
+  const period = $('periodFilter');
+  const note = $('dashboardNote');
+  const status = $('summaryStatus');
+  const money = (n, c) => new Intl.NumberFormat('en-ZA', {
+    style: 'currency', currency: c, maximumFractionDigits: 2
+  }).format(Number(n));
+  const unavailable = 'Unavailable';
+  const safeNumber = v => v === null || v === undefined || v === '' || !Number.isFinite(Number(v)) ? null : Number(v);
+  let last = null;
+  let requestNumber = 0;
+
+  // In central-login mode, api-config.js routes requests through the real
+  // BackOfficeWorkspace and supplies its current operational-company token.
+  async function api(path) {
+    if (typeof window.apiUrl !== 'function' || typeof window.apiFetch !== 'function' ||
+        typeof window.getApiHeaders !== 'function') {
+      throw new Error('The current Legend Systems company API session is not available.');
+    }
+    const response = await window.apiFetch(window.apiUrl(path), {
+      method: 'GET', headers: window.getApiHeaders(), cache: 'no-store', credentials: 'include'
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || result.success === false) {
+      throw new Error(`HTTP ${response.status}: ${result.message || result.title || 'Treasury API request failed'}`);
+    }
+    return result.data ?? result;
+  }
+
+  function setText(id, text) { const el = $(id); if (el) el.textContent = text; }
+  function setPanel(id, msg) {
+    const el = $(id); if (!el) return;
+    el.replaceChildren();
+    const hint = document.createElement('div');
+    hint.className = 'iqora-unavailable-note';
+    hint.style.cssText = 'min-height:140px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:var(--muted,#92a6b8)';
+    hint.textContent = msg;
+    el.appendChild(hint);
+  }
+  function addCell(row, content) { const td = row.insertCell(); td.textContent = content; return td; }
+  const dash = '—';
+  function sum(rows, prop) { return rows.reduce((n, r) => n + (safeNumber(r[prop]) || 0), 0); }
+  function combined(rows) {
+    // Add only values already converted to requested reporting currency by API.
+    return { country: 'Group Total', cash: sum(rows,'cash'), receivable: sum(rows,'receivable'),
+      fixedCost: sum(rows,'fixedCost'), stock: sum(rows,'stock'), baseCurrency: null, cashLocal: null };
+  }
+  function grouped(rows) {
+    const groups = new Map();
+    for (const r of rows) {
+      // Group only same-country / same-original-currency local amounts.
+      const key = `${r.country || 'Unknown'}|${r.baseCurrency || ''}`;
+      if (!groups.has(key)) groups.set(key, {country:r.country || 'Unknown',baseCurrency:r.baseCurrency || '',
+        cashLocal:0,cash:0,receivable:0,fixedCost:0,stock:0});
+      const g=groups.get(key);
+      for (const name of ['cashLocal','cash','receivable','fixedCost','stock']) g[name] += safeNumber(r[name]) || 0;
+    }
+    return [...groups.values()].sort((a,b)=>a.country.localeCompare(b.country));
+  }
+  function renderTable(data) {
+    const rows = Array.isArray(data.rows) ? data.rows : [];
+    const c = currency.value;
+    const entries = view.value === 'group' ? (rows.length ? [combined(rows)] : []) : grouped(rows);
+    const body = $('countrySummaryBody');
+    const foot = $('countrySummaryFoot');
+    body.replaceChildren();foot.replaceChildren();
+    if (!entries.length) {
+      const tr = body.insertRow();const td = tr.insertCell();td.colSpan=15;
+      td.textContent = 'No branch balances are available. See source errors above.';
+    }
+    for (const r of entries) {
+      const tr=body.insertRow();
+      // Cash local is meaningful only for one original currency per country row.
+      const local = r.baseCurrency && r.cashLocal !== null ? money(r.cashLocal, r.baseCurrency) : dash;
+      const cells=[r.country,local,money(r.receivable,c),money(r.fixedCost,c),dash,
+        money(r.stock,c),dash,dash,dash,dash,dash,dash,dash,dash,dash];
+      cells.forEach(v=>addCell(tr,v));
+    }
+    if (rows.length) {
+      const tr=foot.insertRow();
+      // Local bank balances cannot be meaningfully aggregated across currencies.
+      ['TOTAL',dash,money(sum(rows,'receivable'),c),money(sum(rows,'fixedCost'),c),dash,
+        money(sum(rows,'stock'),c),dash,dash,dash,dash,dash,dash,dash,dash,dash]
+        .forEach(v=>addCell(tr,v));
+    }
+  }
+  function renderCards(data) {
+    const c = currency.value;
+    const rows=Array.isArray(data.rows) ? data.rows : [];
+    const host=$('countryCards');host.replaceChildren();
+    if (!rows.length) {
+      const msg=document.createElement('article');msg.className='country';
+      msg.textContent='No usable active branch records. Review the failing sources.';host.appendChild(msg);return;
+    }
+    for(const r of grouped(rows)) {
+      const card=document.createElement('article');card.className='country';
+      // Text-only insertion avoids HTML injection from configured display names.
+      const h=document.createElement('strong');h.textContent=`${r.country} (${r.baseCurrency})`;
+      card.appendChild(h);
+      for (const [label,value] of [
+        ['Cash in Bank (Local)',money(r.cashLocal,r.baseCurrency)],
+        ['Cash in Bank (Reporting)',money(r.cash,c)],
+        ['Accounts Receivable (Reporting)',money(r.receivable,c)],
+        ['Fixed Cost (Reporting)',money(r.fixedCost,c)],
+        ['Estimated Stock (Reporting)',money(r.stock,c)],
+        ['Intercompany Balance',unavailable], ['Repatriation Status',unavailable]
+      ]) {
+        const p=document.createElement('p');p.style.cssText='display:flex;justify-content:space-between;gap:12px';
+        const k=document.createElement('span');k.textContent=label;
+        const v=document.createElement('b');v.textContent=value;
+        p.append(k,v);card.appendChild(p);
+      }
+      host.appendChild(card);
+    }
+  }
+  function render(data, consolidated) {
+    last={data,consolidated};
+    const c = currency.value;
+    const totals=data.totals || {};
+    const rows=Array.isArray(data.rows)?data.rows:[];
+    // Only actual supported measures are assigned a numeric value.
+    setText('kpiStock',rows.length&&safeNumber(totals.stock)!==null?money(totals.stock,c):unavailable);
+    setText('kpiCash',rows.length&&safeNumber(totals.cash)!==null?money(totals.cash,c):unavailable);
+    setText('kpiIntercompany',unavailable);
+    setText('kpiUsd',unavailable);
+    setText('kpiPayables',unavailable);
+    setText('kpiFundingGap',unavailable);
+    setText('kpiFundingGapStatus','Forecast service not yet migrated');
+    // Explicitly show available A/R and Fixed Costs in country table.
+    const errors=Array.isArray(data.errors)?data.errors:[];
+    const failureNames=errors.map(x=>x.source||String(x.sourceId||'source')).join(', ');
+    const consolidatedInfo=consolidated?.connected?'Head Office connected':
+      (consolidated?.configured?'Head Office connection unavailable':'Head Office not configured');
+    const msg=`${data.configuredSources??'?'} enabled branch database(s) · ${rows.length} source/currency row(s) · `+
+      `Reporting in ${c} · ${errors.length} source(s) failed${failureNames?': '+failureNames:''} · ${consolidatedInfo}.`;
+    status.textContent=msg;
+    status.style.color=errors.length?'#e8a25f':'';
+    renderTable(data);renderCards(data);
+    setPanel('salesPurchasesChart','Monthly sales and purchases require the original verified Treasury transaction-series service.');
+    setPanel('cashRepatriationChart','Cash repatriation requires the original fixed cost, transfer and fee calculations.');
+    setPanel('forecastChart','13-week expected collections require the Head Office customer-balance and cash forecast service.');
+    note.textContent=`Live: cash, receivables, fixed costs and estimated stock, converted to ${c} by Treasury API. `+
+       `Local bank columns remain in each store's BaseCurrency; figures in other columns use ${c}. `+
+       `${errors.length?'Totals are incomplete because some sources failed. ':''}`+
+       'Intercompany, stock sent, repatriation and forecasts are unavailable until the original services are migrated.';
+    document.querySelectorAll('#countryCards').forEach(x=>x.hidden=false);
+  }
+  async function refresh() {
+    const ticket=++requestNumber;
+    status.textContent='Loading enabled Treasury sources and checking Head Office...';
+    try {
+      const reporting=currency.value;
+      const [data,consolidated]=await Promise.all([
+        api('api/treasury/live-dashboard?currency='+encodeURIComponent(reporting)),
+        api('api/treasury/consolidated-status').catch(e=>({configured:false,connected:false,message:e.message}))
+      ]);
+      if(ticket!==requestNumber)return;
+      render(data,consolidated);
+    } catch(e) {
+      if(ticket!==requestNumber)return;
+      console.error('[Legend Systems Treasury]',e);
+      status.textContent=`Treasury API unavailable: ${e.message}`;
+      status.style.color='#ed7b7b';
+      for(const id of ['kpiStock','kpiCash','kpiIntercompany','kpiUsd','kpiPayables','kpiFundingGap'])setText(id,unavailable);
+      setText('kpiFundingGapStatus','Forecast unavailable');
+      $('countrySummaryBody').replaceChildren();$('countrySummaryFoot').replaceChildren();
+      $('countryCards').replaceChildren();
+      setPanel('salesPurchasesChart','Treasury data is unavailable.');
+      setPanel('cashRepatriationChart','Treasury data is unavailable.');
+      setPanel('forecastChart','Treasury data is unavailable.');
+      note.textContent='An authenticated operational company session is required. Check the API response and server logs.';
+    }
+  }
+  // Original dashboard defaults to ZAR. The API also supports USD and EUR.
+  for (const code of ['USD','EUR']) {
+    if (![...currency.options].some(o=>o.value===code)) {
+      const option=document.createElement('option');option.value=code;
+      option.textContent=code==='USD'?'US Dollar (US$)':'Euro (€)';currency.appendChild(option);
+    }
+  }
+  currency.addEventListener('change',refresh);
+  view.addEventListener('change',()=>{if(last)render(last.data,last.consolidated);else refresh();});
+  // No different historical period contract exists yet; preserve control but avoid fabricated data.
+  period.addEventListener('change',refresh);
+  for (const id of ['salesPurchasesCountry','cashRepatriationCountry','forecastCountry']) {
+    $(id)?.addEventListener('change',()=>{
+      // Filters remain available for when the original chart services are added.
+    });
+  }
+  const close=$('closeTreasuryDashboard');
+  close?.addEventListener('click',()=>{
+    try { if(window.chrome?.webview) window.chrome.webview.postMessage({action:'closeTreasuryDashboard'}); }
+    catch(e){console.warn(e);}
+    if(window.parent && window.parent !==window) {
+      try { window.parent.document.getElementById('tab-stores')?.click(); return; }catch(_){}
+    }
+    window.close();
+  });
+  // Preserve chart zoom for the legacy design, including keyboard dismissal.
+  let moved=null,placeholder=null;
+  function dismissZoom(){const dlg=$('chartZoomDialog');if(moved&&placeholder){placeholder.replaceWith(moved);moved=null;placeholder=null;}if(dlg?.open)dlg.close();}
+  document.querySelectorAll('[data-zoom-panel]').forEach(btn=>btn.addEventListener('click',()=>{
+    const plot=$(btn.dataset.zoomPanel);const panel=plot?.closest('.panel');const dlg=$('chartZoomDialog');
+    if(!panel||!dlg?.showModal)return;
+    placeholder=document.createComment('Original chart position');panel.replaceWith(placeholder);
+    $('chartZoomDialogBody').appendChild(panel);moved=panel;
+    setText('chartZoomDialogTitle',panel.querySelector('.panel-title')?.textContent||'Expanded chart');dlg.showModal();
+  }));
+  $('chartZoomDialogClose')?.addEventListener('click',dismissZoom);
+  $('chartZoomDialog')?.addEventListener('click',ev=>{if(ev.target===ev.currentTarget)dismissZoom();});
+  window.addEventListener('pageshow',refresh);
+})();
+</script>
+
+
+
+
+</body>
+</html>

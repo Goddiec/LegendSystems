@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Legend Systems ERP | Report Library</title>
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #101d2a;
+            color: #edf4fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .library-shell {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        .library-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            background: #172a3b;
+            border: 1px solid #30485c;
+            border-radius: 12px;
+        }
+
+        .eyebrow {
+            color: #a8bfd1;
+            font-size: 11px;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        h1 {
+            margin: 7px 0 5px;
+            font-size: 25px;
+        }
+
+        p {
+            margin: 0;
+            color: #b9c9d6;
+        }
+
+        .close-button, .open-report {
+            border: 0;
+            border-radius: 7px;
+            padding: 10px 14px;
+            background: #087fbd;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .library-toolbar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin: 22px 0 14px;
+        }
+
+            .library-toolbar input {
+                width: min(420px,100%);
+                padding: 11px 13px;
+                border-radius: 7px;
+                border: 1px solid #40576b;
+                background: #172a3b;
+                color: #fff;
+            }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
+            gap: 14px;
+        }
+
+        .report-card {
+            background: #172a3b;
+            border: 1px solid #30485c;
+            border-radius: 10px;
+            padding: 17px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-height: 145px;
+        }
+
+            .report-card h2 {
+                font-size: 16px;
+                margin: 0;
+            }
+
+            .report-card p {
+                font-size: 12px;
+                line-height: 1.5;
+                flex: 1;
+            }
+
+            .report-card .open-report {
+                align-self: flex-start;
+            }
+
+        .state-message {
+            padding: 16px;
+            background: #172a3b;
+            border: 1px solid #30485c;
+            border-radius: 9px;
+            color: #c6d5e0;
+        }
+
+            .state-message.error {
+                background: #421f27;
+                border-color: #9d424b;
+                color: #ffd9dd;
+            }
+
+        @media(max-width:600px) {
+            .library-shell {
+                padding: 12px;
+            }
+
+            .library-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="library-shell">
+        <header class="library-header">
+            <div>
+                <div class="eyebrow">Legend Systems ERP</div>
+                <h1>Report Library</h1>
+                <p>Open reports created in LegendSystems.Reports.Design.</p>
+            </div>
+            <button id="closeLibrary" class="close-button" type="button">Close</button>
+        </header>
+        <div class="library-toolbar">
+            <input id="reportSearch" type="search" placeholder="Search reports..." autocomplete="off">
+        </div>
+        <section id="libraryState" class="state-message">Loading available reports…</section>
+        <section id="reportGrid" class="report-grid" aria-live="polite"></section>
+    </main>
+    <script src="/js/api-config.js?v=20261210-central-batch"></script>
+    <script src="/js/report-library.js?v=20261205-reporting"></script>
+</body>
+</html>

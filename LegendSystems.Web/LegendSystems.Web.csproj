@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>LegendSystems.Web</RootNamespace>
+    <AssemblyName>LegendSystems.Web</AssemblyName>
+    <UserSecretsId>c4e8a17d-2b90-4f63-8d15-7a6e9c2b4f01</UserSecretsId>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DevExpress.Reporting.Core" Version="22.1.15" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\images\" />
+    <Folder Include="wwwroot\components\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- IIS host settings are installed separately from the Web binaries. -->
+    <Content Update="appsettings.json;appsettings.*.json" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+</Project>

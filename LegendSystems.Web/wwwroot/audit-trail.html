@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Audit Trail</title>
+<script src="/js/erp-theme.js?v=1"></script>
+<script src="/js/api-config.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#101c29;--panel:#172735;--text:#eaf1f7;--muted:#9bafc1;--line:#314759;--gold:#dfb65c}
+:root[data-theme=light]{color-scheme:light;--bg:#f2f5f8;--panel:#fff;--text:#162638;--muted:#4e6174;--line:#cdd8e2;--gold:#815b10}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,sans-serif}
+main{max-width:1440px;margin:auto;padding:clamp(12px,3vw,32px)}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,4vw,34px)}
+header,.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.stats,.filters{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));margin:16px 0}
+.stats div,.filters,.results,dialog{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px}
+.stats strong{display:block;font-size:1.6rem;margin-top:6px}.stats span,label,small{color:var(--muted)}
+label{display:grid;gap:5px;font-size:.86rem}
+input,button{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:5px;padding:8px;font:inherit;min-width:0}
+button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.table-scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left}
+th,td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}td:last-child{text-align:right}
+.pager{margin-top:12px}#notice{min-height:1.5em;color:var(--muted)}
+dialog{width:min(850px,92vw);max-height:85vh;color:var(--text)}dialog::backdrop{background:#081120aa}
+.changed{color:var(--gold)}#details td{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<header><h1>System Audit Trail</h1><div><button id="refresh" type="button">Refresh</button> <button type="button" data-export="xlsx">Export page to Excel</button> <button type="button" data-export="pdf">Export page to PDF</button></div></header>
+<section class="stats" aria-label="Activity counts">
+<div><span>Total activities</span><strong id="total">—</strong></div>
+<div><span>Records created</span><strong id="created">—</strong></div>
+<div><span>Records modified</span><strong id="modified">—</strong></div>
+<div><span>Security events</span><strong id="security">—</strong></div>
+</section>
+<form id="filters" class="filters">
+<label>Date from (UTC)<input name="from" type="date" required></label>
+<label>Date to (UTC)<input name="to" type="date" required></label>
+<label>User<input name="user" maxlength="128"></label><label>Store<input name="store" maxlength="32"></label>
+<label>Module<input name="module" maxlength="48"></label><label>Action<input name="action" maxlength="24"></label>
+<label>Status<input name="status" maxlength="16"></label>
+<label>Reference or description<input name="search" type="search" maxlength="128"></label>
+<button type="submit">Apply filters</button>
+</form>
+<nav aria-label="Activity category">
+<button data-category="" aria-pressed="true">All Activity</button>
+<button data-category="Data Changes" aria-pressed="false">Data Changes</button>
+<button data-category="Transactions" aria-pressed="false">Transactions</button>
+<button data-category="Security" aria-pressed="false">Security</button>
+<button data-category="Reports" aria-pressed="false">Reports</button>
+</nav>
+<p id="notice" role="status"></p>
+<section class="results" aria-label="Activity results">
+<div class="table-scroll"><table><thead><tr><th>Time (UTC)</th><th>User</th><th>Store</th><th>Module</th><th>Action</th><th>Reference</th><th>Description</th><th>Status</th><th>Details</th></tr></thead><tbody id="events"></tbody></table></div>
+<div class="pager"><button id="previous" disabled>Previous</button><small id="page">Page 1</small><button id="next" disabled>Next</button></div>
+</section>
+<dialog id="details"><header><h2>Activity details</h2><form method="dialog"><button>Close</button></form></header>
+<p id="detail-note" role="status"></p>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Previous value</th><th>New value</th></tr></thead><tbody id="changes"></tbody></table></div>
+</dialog>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const form = byId('filters');
+const date = new Date();
+form.elements.to.value = date.toISOString().slice(0, 10);
+date.setUTCDate(date.getUTCDate() - 29);
+form.elements.from.value = date.toISOString().slice(0, 10);
+let page = 1, category = '', generation = 0;
+let appliedFilters = new FormData(form);
+function cell(row, value) { row.insertCell().textContent = value ?? '—'; }
+async function request(path) {
+    const response = await window.apiFetch(window.apiUrl(path), {method:'GET',cache:'no-store'});
+    if (!response.ok) throw new Error(response.status === 403 ? 'Your group does not have access to this audit view.' : 'Audit records could not be loaded.');
+    return response.json();
+}
+function queryParams() {
+
+    const params = new URLSearchParams({page});
+    for (const [key, value] of appliedFilters) if (value.trim()) params.set(key, value.trim());
+    if (category) params.set('category', category);
+    return params;
+}
+async function load() {
+    const ticket = ++generation;
+    const params = queryParams();
+    byId('notice').textContent = 'Loading activity…';
+    byId('events').replaceChildren();
+    byId('previous').disabled = byId('next').disabled = true;
+    for (const metric of ['total','created','modified','security']) byId(metric).textContent = '—';
+    try {
+        const result = await request('api/audit-trail?' + params);
+        if (ticket !== generation) return;
+        for (const metric of ['total','created','modified','security']) byId(metric).textContent = result[metric].toLocaleString();
+        for (const event of result.data) {
+            const row = byId('events').insertRow();
+            [event.occurredUtc.replace('T',' ').slice(0,19),event.user,event.store,event.module,event.action,
+                event.reference,event.description,event.status].forEach(value => cell(row,value));
+            const button = document.createElement('button');
+            button.textContent = 'Details';
+            button.addEventListener('click', () => void showDetails(event.id));
+            row.insertCell().append(button);
+        }
+        byId('notice').textContent = result.data.length ? '' : 'No matching activity.';
+        byId('page').textContent = 'Page ' + page;
+        byId('previous').disabled = page === 1;
+        byId('next').disabled = page * result.pageSize >= result.total;
+    } catch (error) { if (ticket === generation) byId('notice').textContent = error.message; }
+}
+async function showDetails(id) {
+    byId('changes').replaceChildren();
+    byId('detail-note').textContent = 'Loading details…';
+    byId('details').showModal();
+    try {
+        const {previous,current,changed,source,correlationId} = await request('api/audit-trail/' + id);
+        byId('detail-note').textContent = source + ' · ' + correlationId;
+        for (const name of new Set([...Object.keys(previous || {}), ...Object.keys(current || {})])) {
+            const row = byId('changes').insertRow();
+            [name.replaceAll('_',' '),previous?.[name],current?.[name]].forEach(value => cell(row,value));
+            if (changed.includes(name)) row.classList.add('changed');
+        }
+    } catch (error) { byId('detail-note').textContent = error.message; }
+}
+form.addEventListener('submit', event => { event.preventDefault(); appliedFilters = new FormData(form); page = 1; void load(); });
+byId('refresh').addEventListener('click', () => void load());
+byId('previous').addEventListener('click', () => { page--; void load(); });
+byId('next').addEventListener('click', () => { page++; void load(); });
+for (const button of document.querySelectorAll('[data-category]')) button.addEventListener('click', () => {
+    category = button.dataset.category;
+    for (const tab of document.querySelectorAll('[data-category]')) tab.setAttribute('aria-pressed', String(tab === button));
+    page = 1;
+    void load();
+});
+for (const button of document.querySelectorAll('[data-export]')) button.addEventListener('click', async () => {
+    button.disabled = true;
+    try {
+        const format = button.dataset.export;
+        const exportPage = page;
+        const response = await window.apiFetch(window.apiUrl('api/audit-trail/export/' + format + '?' + queryParams()),
+            {method:'GET',cache:'no-store'});
+        if (!response.ok) throw new Error(response.status === 403 ? 'Your group cannot export audit records.' : 'The export could not be generated.');
+        const url = URL.createObjectURL(await response.blob());
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'audit-trail-page-' + exportPage + '.' + format;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (error) { byId('notice').textContent = error.message; }
+    finally { button.disabled = false; }
+});
+void load();
+</script>
+</body>
+</html>

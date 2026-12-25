@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>LegendSystems.POS</RootNamespace>
+    <AssemblyName>LegendSystems.POS</AssemblyName>
+    <UserSecretsId>d5f9b28e-3c01-4074-9e26-8b7f0d3c5a12</UserSecretsId>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\Mobile\" />
+    <Folder Include="wwwroot\Web\" />
+  </ItemGroup>
+
+</Project>

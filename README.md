@@ -1,27 +1,11 @@
 # Legend Systems
 
-Independent design prototype for the Legend Systems rebrand.
+Independent ERP application based on the approved IQora feature set, with Legend Systems branding, configuration, ports, and deployment identity.
 
-This repository does not modify IQora or BackOffice-ERP.
+- Source baseline: BackOffice-ERP `main` at `9e2e5df008eeb52f6468a2c769cc65b32c30a156`
+- Prototype backup branch: `backup/legend-prototype`
+- Startup instructions: `LEGEND-SYSTEMS.md`
+- Secret setup: `tools/Setup-LegendSystemsDevelopment.ps1`
+- Porting process: `docs/iqora-legend-systems-porting.md`
 
-## Review the prototypes
-
-Serve this folder and open `index.html`.
-
-Use the theme control on each page to review dark and light modes.
-
-Prototype pages use sample data. Authentication screens do not call live APIs.
-
-## Approval pages
-
-- `index.html` landing page
-- `login.html` sign in
-- `otp.html` six-digit verification
-- `companies.html` company selection
-- `workspace.html` ERP workspace
-- `financial.html` financial dashboard
-- `treasury.html` treasury dashboard
-- `invoice.html` sales invoice
-- `pos.html` POS
-
-See `docs/design-and-migration-plan.md` for the migration approach.
+Do not point this application at IQora production databases or reuse IQora secrets.

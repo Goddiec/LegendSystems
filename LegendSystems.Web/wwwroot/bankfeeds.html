@@ -1,0 +1,718 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Bank Feeds</title>
+    <script src="js/api-config.js"></script>
+    <link rel="stylesheet" href="css/erp-theme.css?v=3">
+    <script src="js/erp-theme.js?v=1"></script>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            padding: 16px;
+            font: 13px system-ui;
+            background: #162733;
+            color: #eef5fa;
+            color-scheme: dark
+        }
+
+            html[data-theme=light] body, body[data-theme=light] {
+                background: #fff;
+                color: #172532;
+                color-scheme: light
+            }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            height: calc(100dvh - 32px);
+            min-height: 420px
+        }
+
+        header, .bar, .metrics {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        header {
+            justify-content: space-between
+        }
+
+        h1 {
+            margin: 3px 0;
+            font-size: 22px
+        }
+
+        p {
+            margin: 4px 0
+        }
+
+        small {
+            opacity: .8
+        }
+
+        .metrics {
+            flex: 1;
+            justify-content: flex-end
+        }
+
+        .metric {
+            border: 1px solid #8294a34d;
+            border-radius: 6px;
+            padding: 10px;
+            min-width: 135px
+        }
+
+            .metric strong {
+                display: block;
+                font-size: 19px;
+                margin-top: 4px
+            }
+
+        button, input, select {
+            font: inherit;
+            color: inherit;
+            background: transparent;
+            border: 1px solid #8294a366;
+            border-radius: 5px;
+            padding: 8px
+        }
+
+        button {
+            cursor: pointer
+        }
+
+            button:disabled {
+                opacity: .45;
+                cursor: default
+            }
+
+            button.primary {
+                background: #087fb4;
+                color: white
+            }
+
+        select, input[type=search] {
+            flex: 1;
+            min-width: 150px
+        }
+
+        section {
+            border: 1px solid #8294a34d;
+            border-radius: 7px;
+            padding: 10px
+        }
+
+        .grid {
+            flex: 1;
+            min-height: 140px;
+            overflow: auto;
+            padding: 0
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 1px solid #8294a333
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            background: #243947;
+            color: white
+        }
+
+        html[data-theme=light] th, body[data-theme=light] th {
+            background: #e7edf3;
+            color: #172532
+        }
+
+        .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums
+        }
+
+        .foot {
+            justify-content: space-between
+        }
+
+        #bf-status {
+            overflow-wrap: anywhere
+        }
+
+        svg {
+            width: 17px;
+            height: 17px;
+            vertical-align: middle;
+            margin-right: 5px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7
+        }
+
+        html[data-theme=light] #bf-map-dialog, body[data-theme=light] #bf-map-dialog {
+            background: #fff;
+            color: #172532
+        }
+
+        html[data-theme=light] #bf-rule-dialog, body[data-theme=light] #bf-rule-dialog {
+            background: #fff;
+            color: #172532
+        }
+
+        dialog::backdrop {
+            background: #0008
+        }
+
+        #bf-rule-dialog {
+            --rule-bg: #162733;
+            --rule-panel: #192d3a;
+            --rule-input: #223846;
+            --rule-text: #eef5fa;
+            --rule-muted: #b4c6d3;
+            --rule-border: #415564;
+            background: var(--rule-bg);
+            color: var(--rule-text);
+            border: 1px solid var(--rule-border);
+            border-radius: 12px;
+
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 20px 70px #0006
+        }
+
+            #bf-rule-dialog[open] {
+                display: flex;
+                flex-direction: column
+            }
+
+        html[data-theme=light] #bf-rule-dialog, body[data-theme=light] #bf-rule-dialog {
+            --rule-bg: #f5f8fb;
+            --rule-panel: #fff;
+            --rule-input: #f7f9fc;
+            --rule-text: #172532;
+            --rule-muted: #526575;
+            --rule-border: #d2dce5;
+            background: var(--rule-bg);
+            color: var(--rule-text)
+        }
+
+        .rule-head, .rule-footer {
+            padding: 16px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            flex-shrink: 0
+        }
+
+        .rule-head {
+            border-bottom: 2px solid #b99a53
+        }
+
+            .rule-head h2 {
+                margin: 5px 0;
+                font-size: 23px
+            }
+
+            .rule-head p, .rule-head small, .rule-panel small {
+                color: var(--rule-muted)
+            }
+
+        .rule-tag {
+            font-size: 12px;
+            color: var(--rule-muted)
+        }
+
+        .rule-body {
+            padding: 16px 22px;
+            overflow: auto;
+            min-height: 0;
+            display: grid;
+            gap: 14px
+        }
+
+        .rule-panel {
+            background: var(--rule-panel);
+            border: 1px solid var(--rule-border);
+            padding: 16px;
+            border-radius: 8px;
+            min-width: 0
+        }
+
+            .rule-panel h3 {
+                margin: 0 0 14px;
+                font-size: 15px
+            }
+
+        .rule-fields {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 14px
+        }
+
+        .rule-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0
+        }
+
+            .rule-field span {
+                font-weight: 600;
+                font-size: 12px
+            }
+
+            .rule-field.wide {
+                grid-column: span 2
+            }
+
+        #bf-rule-dialog .rule-field input, #bf-rule-dialog .rule-field select {
+            width: 100% !important;
+            min-width: 0;
+            min-height: 39px;
+            background: var(--rule-input);
+            color: var(--rule-text);
+            border: 1px solid var(--rule-border);
+            padding: 9px
+        }
+
+        #bf-rule-dialog option {
+            background: var(--rule-input);
+            color: var(--rule-text)
+        }
+
+        .rule-check {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            grid-column: span 2
+        }
+
+        .rule-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 14px
+        }
+
+        .rule-section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px
+        }
+
+            .rule-section-head h3 {
+                margin: 0
+            }
+
+        .rule-table {
+            overflow: auto;
+            max-height: 280px;
+            border: 1px solid var(--rule-border);
+            border-radius: 5px;
+            min-height: 90px
+        }
+
+            .rule-table tbody:empty:after {
+                content: 'No records to display';
+                display: table-cell;
+                padding: 16px;
+                color: var(--rule-muted);
+                white-space: nowrap
+            }
+
+        .rule-footer {
+            border-top: 1px solid var(--rule-border);
+            background: var(--rule-panel)
+        }
+
+            .rule-footer p {
+                flex: 1;
+                min-width: 180px;
+                overflow-wrap: anywhere
+            }
+
+            .rule-footer button {
+                margin-left: auto;
+                min-width: 90px
+            }
+
+        #bf-rule-dialog button:not(.primary) {
+            background: var(--rule-input);
+            color: var(--rule-text)
+        }
+
+        #bf-rule-dialog button {
+            min-height: 36px;
+            padding: 8px 14px
+        }
+
+        @media(max-width:760px) {
+            .rule-fields {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+
+            .rule-head, .rule-footer, .rule-body {
+                padding: 12px
+            }
+
+            .rule-panel {
+                padding: 12px
+            }
+        }
+
+        @media(max-width:420px) {
+            .rule-fields {
+                grid-template-columns: 1fr
+            }
+
+            .rule-field.wide, .rule-check {
+                grid-column: span 1
+            }
+        }
+
+        #bf-rule-dialog {
+            }
+
+        .rule-head, .rule-footer {
+            padding: 10px 16px;
+            gap: 8px
+        }
+
+            .rule-head h2 {
+                font-size: 19px;
+                margin: 2px 0
+            }
+
+            .rule-head p {
+                margin: 2px 0
+            }
+
+        .rule-tabs {
+            display: flex;
+            gap: 4px;
+            padding: 0 14px;
+            border-bottom: 1px solid var(--rule-border);
+            flex-shrink: 0;
+            overflow-x: auto
+        }
+
+            .rule-tabs button[role=tab] {
+                white-space: nowrap;
+                border: 0;
+                border-radius: 0;
+                background: transparent !important;
+                border-bottom: 2px solid transparent;
+                padding: 9px 14px
+            }
+
+        #bf-rule-dialog .rule-tabs button[aria-selected=true] {
+            border-bottom: 2px solid #c6a252 !important;
+            color: #e6b85e !important;
+            font-weight: 700
+        }
+
+        html[data-theme=light] #bf-rule-dialog .rule-tabs button[aria-selected=true], body[data-theme=light] #bf-rule-dialog .rule-tabs button[aria-selected=true] {
+            color: #795716 !important
+        }
+
+        .rule-body {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 10px 14px;
+            gap: 8px
+        }
+
+            .rule-body [hidden] {
+                display: none !important
+            }
+
+            .rule-body > [role=tabpanel]:not([hidden]) {
+                flex: 1;
+                min-height: 0
+            }
+
+            .rule-body > section[role=tabpanel]:not([hidden]) {
+                display: flex;
+                flex-direction: column
+            }
+
+        .rule-panel {
+            padding: 10px;
+            border-radius: 6px
+        }
+
+            .rule-panel h3 {
+                margin: 0 0 8px
+            }
+
+        .rule-fields {
+            gap: 8px 10px
+        }
+
+        .rule-field {
+            gap: 3px
+        }
+
+        #bf-rule-dialog .rule-field input, #bf-rule-dialog .rule-field select {
+            min-height: 32px;
+            padding: 5px 8px
+        }
+
+        .rule-actions {
+            margin-top: 6px
+        }
+
+        .rule-section-head {
+            margin-bottom: 6px
+        }
+
+        .rule-table {
+            flex: 1;
+            max-height: none;
+            min-height: 0
+        }
+
+            .rule-table th, .rule-table td {
+                padding: 7px 9px
+            }
+
+        #rule-create {
+            overflow: auto
+        }
+
+            #rule-create .rule-panel + .rule-panel {
+                margin-top: 8px
+            }
+
+        #bf-rule-dialog button {
+            min-height: 30px;
+            padding: 5px 12px
+        }
+
+        .rule-footer p {
+            margin: 0
+        }
+
+        @media(max-width:760px) {
+            #bf-rule-dialog {
+                }
+
+            .rule-body {
+                padding: 8px
+            }
+
+            .rule-tabs {
+                padding: 0 6px
+            }
+        }
+
+        #bf-review-dialog {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+            flex-direction: column;
+            gap: 10px
+        }
+
+            #bf-review-dialog[hidden], #bankfeeds-workspace.review-active > :not(#bf-review-dialog) {
+                display: none !important
+            }
+
+        .br-head, .br-tools, .br-footer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .br-head, .br-footer {
+            justify-content: space-between
+        }
+
+            .br-head h2 {
+                font-size: 20px;
+                margin: 3px 0
+            }
+
+            .br-head p {
+                margin: 3px 0
+            }
+
+        .br-tools input {
+            flex: 1;
+            min-width: 140px
+        }
+
+        .br-grid {
+            flex: 1;
+            min-height: 120px;
+            overflow: auto;
+            border: 1px solid #8294a34d;
+            border-radius: 6px
+        }
+
+            .br-grid th {
+                position: sticky;
+                top: 0;
+                z-index: 1
+            }
+
+            .br-grid td {
+                padding: 7px 9px
+            }
+
+            .br-grid tr.br-selected td {
+                background: #087fb433
+            }
+
+        .br-panel {
+            border: 1px solid #8294a34d;
+            border-radius: 6px;
+            padding: 12px
+        }
+
+            .br-panel h3 {
+                margin: 0;
+                font-size: 14px
+            }
+
+        .br-fields {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr 1.6fr 1.2fr;
+            gap: 10px;
+            margin-top: 10px
+        }
+
+            .br-fields label {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                min-width: 0
+            }
+
+            .br-fields input, .br-fields select {
+                width: 100%;
+                min-width: 0
+            }
+
+        .br-code {
+            position: relative;
+            display: block;
+            min-width: 0
+        }
+
+            .br-code input {
+                padding-right: 36px !important
+            }
+
+            .br-code button {
+                position: absolute;
+                right: 3px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 30px;
+                min-width: 0;
+                height: 26px;
+                padding: 0;
+                border: 0;
+                background: transparent;
+                display: grid;
+                place-items: center
+            }
+
+                .br-code button:hover:not(:disabled) {
+                    background: #8294a333
+                }
+
+        .br-account-pair {
+            display: grid;
+            grid-template-columns: minmax(105px,1fr) minmax(140px,2fr);
+            gap: 6px;
+            min-width: 0
+        }
+
+        .br-fields {
+            grid-template-columns: minmax(120px,1fr) minmax(0,3fr) minmax(140px,1.2fr)
+        }
+
+        .br-footer span {
+            flex: 1
+        }
+
+        .br-grid .br-approved {
+            color: #32b88a
+        }
+
+        .br-grid .br-suggested {
+            color: #d7a54b
+        }
+
+        #bf-review-lookup {
+
+
+            padding: 0;
+            border: 1px solid #8294a3;
+            border-radius: 8px
+        }
+
+            #bf-review-lookup iframe {
+
+
+                border: 0;
+                display: block
+            }
+
+        @media(max-width:850px) {
+            .br-fields {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .br-account-pair {
+                grid-column: 1/-1;
+                grid-row: 2
+            }
+        }
+
+        @media(max-width:480px) {
+            .br-fields {
+                grid-template-columns: 1fr
+            }
+
+            #bf-review-dialog {
+                overflow: auto
+            }
+
+            .br-grid {
+                flex: none;
+                height: 220px
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <main id="bankfeeds-workspace"><header><div><small>FINANCE MANAGEMENT · SANDBOX</small><h1>Bank Feeds</h1><p>Review and import bank transactions.</p></div><div class="metrics"><div class="metric"><small>Loaded transactions</small><strong id="bf-count">0</strong></div><div class="metric"><small>Money in (page)</small><strong id="bf-credit">—</strong></div><div class="metric"><small>Money out (page)</small><strong id="bf-debit">—</strong></div></div></header><section class="bar"><select id="bf-account" aria-label="Bank account"><option value="">Select bank account</option></select><button id="bf-review">Review allocations</button><button id="bf-rules">Allocation rules</button><button id="bf-map">Manage bank accounts</button><button id="bf-load">Load accounts</button><button id="bf-validate">Test connection</button><button id="bf-transactions">Fetch transactions</button><button id="bf-import" class="primary" disabled>Import page</button></section><section class="bar"><input id="bf-search" type="search" placeholder="Search description or reference"><label>From <input id="bf-from" type="date"></label><label>To <input id="bf-to" type="date"></label><select id="bf-direction" aria-label="Direction"><option value="">All transactions</option><option value="debit">Money out</option><option value="credit">Money in</option></select><button id="bf-reset">Reset</button></section><section class="grid"><table><thead><tr><th>Date (UTC)</th><th>Description</th><th>Reference</th><th class="num">Money out</th><th class="num">Money in</th><th class="num">Bank balance</th></tr></thead><tbody id="bf-rows"></tbody></table></section><div class="bar foot"><span id="bf-status" role="status">Load sandbox accounts to begin.</span><button id="bf-next" disabled>Next page</button></div><small>Sandbox only. Import saves the entire fetched page, regardless of display filters. No ledger posting.</small><dialog class="erp-modal" id="bf-map-dialog" style="color:inherit;background:var(--erp-surface,#162733);border:1px solid #8294a3;border-radius:8px;"><h2>Bank account mapping</h2><p id="bf-map-name"></p><p>Sandbox only · administrator approval required</p><label>Branch / store<select id="bf-map-store" style="display:block;width:100%"></select></label><p><label>ERP cashbook<select id="bf-map-ledger" style="display:block;width:100%"></select></label></p><p id="bf-map-status" role="status"></p><div class="bar"><button id="bf-map-close">Close</button><button id="bf-map-save" class="primary" disabled>Save mapping</button></div></dialog><dialog class="erp-modal" id="bf-rule-dialog" aria-labelledby="bf-rule-title"><div class="rule-head erp-modal-header"><div><small>FINANCE MANAGEMENT / BANK FEEDS</small><h2 id="bf-rule-title">Bank allocation rules</h2><p>Automatically suggest accounts for imported bank transactions.</p></div><span class="rule-tag">Sandbox · No posting</span></div><div class="rule-tabs" role="tablist" aria-label="Allocation rules"><button type="button" role="tab" id="rule-tab-saved" aria-controls="rule-saved" aria-selected="true">Saved rules</button><button type="button" role="tab" id="rule-tab-create" aria-controls="rule-create" aria-selected="false" tabindex="-1">Create rule</button><button type="button" role="tab" id="rule-tab-preview" aria-controls="rule-preview" aria-selected="false" tabindex="-1">Allocation preview</button></div><div class="rule-body erp-modal-body"><div id="rule-create" role="tabpanel" aria-labelledby="rule-tab-create" hidden><section class="rule-panel"><h3>1. Matching criteria</h3><div class="rule-fields"><label class="rule-field wide"><span>Rule name</span><input id="bf-r-name" placeholder="Rule name" maxlength="100"></label><label class="rule-field"><span>Transaction direction</span><select id="bf-r-dir"><option value="debit">Money out</option><option value="credit">Money in</option><option value="both">Both</option></select></label><label class="rule-field"><span>Match against</span><select id="bf-r-field"><option value="description">Description</option><option value="reference">Reference</option></select></label><label class="rule-field"><span>Matching condition</span><select id="bf-r-mode"><option value="contains">Contains</option><option value="equals">Equals</option><option value="starts">Starts with</option></select></label><label class="rule-field wide"><span>Matching text</span><input id="bf-r-text" placeholder="Matching text" maxlength="250"></label></div></section><section class="rule-panel"><h3>2. Account allocation</h3><div class="rule-fields"><label class="rule-field"><span>Account type</span><select id="bf-r-gcs"><option value="G">General ledger</option><option value="C">Customer</option><option value="S">Supplier</option></select></label><label class="rule-field"><span>Account code</span><input id="bf-r-target" placeholder="Account code" maxlength="45"></label><label class="rule-field"><span>Tax code</span><select id="bf-r-tax"></select></label><label class="rule-field"><span>Priority</span><input id="bf-r-priority" type="number" min="0" max="10000" value="100" style="width:85px"></label><label class="rule-check"><input id="bf-r-enabled" type="checkbox" checked> Enable this rule</label><small>Lower priority numbers are evaluated first.</small></div><div class="rule-actions"><button id="bf-r-save" class="primary">Save rule</button></div></section></div><section id="rule-saved" role="tabpanel" aria-labelledby="rule-tab-saved" class="rule-panel"><div class="rule-section-head"><h3>Saved rules</h3><button type="button" id="rule-new" class="primary">+ New rule</button></div><div class="rule-table"><table><thead><tr><th>Name</th><th>Match</th><th>Direction</th><th>Account</th><th>Tax</th><th>Priority</th><th>Enabled</th></tr></thead><tbody id="bf-r-list"></tbody></table></div></section><section id="rule-preview" role="tabpanel" aria-labelledby="rule-tab-preview" class="rule-panel" hidden><div class="rule-section-head"><h3>Allocation preview</h3><button id="bf-r-preview">Preview imported transactions</button></div><div class="rule-table"><table><thead><tr><th>Date</th><th>Description</th><th>Amount</th><th>Rule</th><th>Account</th><th>Tax</th></tr></thead><tbody id="bf-r-results"></tbody></table></div></section></div><footer class="rule-footer erp-modal-footer"><p id="bf-r-status" role="status"></p><button id="bf-r-close">Close</button></footer></dialog><section hidden id="bf-review-dialog" aria-labelledby="bf-review-title"><div class="br-head"><div><small>FINANCE MANAGEMENT / BANK FEEDS</small><h2 id="bf-review-title">Bank Allocation Review</h2><p>Sandbox · Approval only. No cashbook or ledger posting.</p></div><button id="bf-review-close" aria-label="Back to Bank Feeds">← Bank Feeds</button></div><div class="br-tools"><input id="bf-review-search" type="search" placeholder="Search transactions"><select id="bf-review-filter"><option value="">All statuses</option><option>Unallocated</option><option>Suggested</option><option>Approved (not posted)</option></select><button id="bf-review-refresh">Refresh</button></div><div class="br-grid"><table><thead><tr><th>Date</th><th>Description</th><th>Reference</th><th>Amount</th><th>Allocation</th><th>Status</th><th>Action</th></tr></thead><tbody id="bf-review-rows"></tbody></table></div><section class="br-panel"><h3>Allocation details</h3><p id="bf-review-selected">Select a transaction to review.</p><div class="br-fields"><label>Account type<select id="bf-review-gcs"><option value="G">General Ledger</option><option value="C">Customer</option><option value="S">Supplier</option></select></label><div class="br-account-pair"><label>Account code<span class="br-code"><input id="bf-review-target" disabled placeholder="Select account"><button type="button" id="bf-review-find" aria-label="Search accounts" title="Search accounts"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg></button></span></label><label>Account description<input id="bf-review-description" disabled placeholder="Account description"></label></div><label>Tax type<select id="bf-review-tax"><option value="">Select tax type</option></select></label></div></section><div class="br-footer"><span id="bf-review-status" role="status"></span><button id="bf-review-save" class="primary" disabled>Approve selected</button></div><dialog class="erp-modal" id="bf-review-lookup"><iframe id="bf-review-frame" title="Account lookup"></iframe></dialog></section></main>
+    <script src="js/bankfeeds.js?v=20261213-review3"></script>
+</body>
+</html>

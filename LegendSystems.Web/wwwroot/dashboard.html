@@ -1,0 +1,3364 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Legend Systems ERP | Management Dashboard</title>
+    <style>
+        :root {
+            --navy: #183653;
+            --navy2: #274e70;
+            --gold: #c69a42;
+            --bg: #f3f5f8;
+            --white: #fff;
+            --line: #dce3eb;
+            --text: #293849;
+            --muted: #748295;
+            --green: #23845b;
+            --red: #c34d4d;
+            --orange: #c27a25;
+            --blue: #3b78aa;
+            --shadow: 0 2px 8px rgba(24,54,83,.07)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font: 13px 'Segoe UI',Arial,sans-serif;
+            color: var(--text)
+        }
+
+        .page {
+            max-width: 1800px;
+            margin: auto;
+            padding: 17px 22px 28px
+        }
+
+        .titlebar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #e2e8ef;
+            border-radius: 9px;
+            padding: 12px 16px;
+            box-shadow: var(--shadow)
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px
+        }
+
+        .brand-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: var(--erp-surface-soft);
+            color: var(--erp-text);
+            font-size: 21px
+        }
+
+        h1 {
+            font-size: 17px;
+            margin: 0;
+            color: var(--erp-text);
+            letter-spacing: .3px
+        }
+
+        .subtitle {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 3px
+        }
+
+        .actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            border: 1px solid #cfd8e2;
+            background: #fff;
+            color: #34465a;
+            border-radius: 5px;
+            padding: 7px 11px;
+            cursor: pointer;
+            font: 600 11px 'Segoe UI'
+        }
+
+            .btn:hover {
+                background: #f4f7fa
+            }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--erp-text);
+                color: #fff
+            }
+
+            .btn.gold {
+                background: #fff9ed;
+                border-color: #e7d4ac;
+                color: #8a6420
+            }
+
+        .goldline {
+            height: 3px;
+            background: var(--gold);
+            border-radius: 3px;
+            margin: 9px 2px 12px
+        }
+
+        .module-nav {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 15px;
+            overflow: hidden
+        }
+
+        .nav-label {
+            padding: 7px 13px 4px;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--erp-muted);
+            background: var(--erp-surface-raised)
+        }
+
+        .tabs {
+            display: flex;
+            gap: 2px;
+            padding: 4px 7px 0;
+            overflow-x: auto;
+            scrollbar-width: thin
+        }
+
+        .tab {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex: 0 0 auto;
+            border: 0;
+            border-bottom: 3px solid transparent;
+            background: transparent;
+            padding: 10px 11px 11px;
+            color: #65758a;
+            font: 600 11px 'Segoe UI';
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+            .tab:hover {
+                background: #f5f8fb;
+                color: var(--erp-text)
+            }
+
+            .tab.active {
+                color: var(--erp-text);
+                border-bottom-color: var(--gold);
+                background: #f8fafc
+            }
+
+        .tab-icon {
+            width: 19px;
+            height: 19px;
+            border-radius: 5px;
+            display: grid;
+            place-items: center;
+            background: var(--erp-surface-soft);
+            color: var(--erp-text-soft);
+            font-size: 13px
+        }
+
+        .tab.active .tab-icon {
+            background: var(--erp-surface-soft);
+            color: var(--erp-text)
+        }
+
+        .context {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 13px;
+            border-top: 1px solid var(--erp-border-soft);
+            background: var(--erp-surface-raised);
+            color: var(--erp-muted);
+            font-size: 10px
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold)
+        }
+
+        .topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin: 0 1px 11px
+        }
+
+        .welcome {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--erp-text)
+        }
+
+        .dateinfo {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 3px
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            align-items: end;
+            flex-wrap: wrap
+        }
+
+        .field label {
+            display: block;
+            font-size: 9px;
+            font-weight: 700;
+            color: #718096;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: .35px
+        }
+
+        .field select, .field input {
+            height: 30px;
+            border: 1px solid #ccd6e1;
+            border-radius: 4px;
+            background: #fff;
+            padding: 4px 8px;
+            color: #34465a;
+            min-width: 130px;
+            font: 11px 'Segoe UI'
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(6,1fr);
+            gap: 10px;
+            margin-bottom: 13px
+        }
+
+        .kpi {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            padding: 11px 13px;
+            box-shadow: var(--shadow);
+            position: relative;
+            min-height: 94px
+        }
+
+            .kpi:before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                width: 3px;
+                background: #86a2bc
+            }
+
+            .kpi.green:before {
+                background: var(--green)
+            }
+
+            .kpi.red:before {
+                background: var(--red)
+            }
+
+            .kpi.orange:before {
+                background: var(--orange)
+            }
+
+            .kpi.gold:before {
+                background: var(--gold)
+            }
+
+        .kpi-label {
+            font-size: 9px;
+            color: #758397;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .35px
+        }
+
+        .kpi-value {
+            font-size: 22px;
+            color: var(--erp-text);
+            font-weight: 700;
+            margin: 7px 0 3px
+        }
+
+        .kpi-foot {
+            font-size: 9px;
+            color: var(--erp-muted)
+        }
+
+        .up {
+            color: var(--green);
+            font-weight: 700
+        }
+
+        .down {
+            color: var(--red);
+            font-weight: 700
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0,1.55fr) minmax(300px,.8fr);
+            gap: 13px;
+            align-items: start
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px
+        }
+
+        .panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            box-shadow: var(--shadow);
+            margin-bottom: 13px;
+            overflow: hidden
+        }
+
+        .panelhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 13px;
+            border-bottom: 1px solid var(--erp-border-soft);
+            gap: 10px
+        }
+
+        .ptitle {
+            font-weight: 700;
+            color: var(--erp-text);
+            font-size: 11px
+        }
+
+        .psub {
+            font-size: 9px;
+            color: var(--erp-muted);
+            margin-top: 3px
+        }
+
+        .panelbody {
+            padding: 12px 13px
+        }
+
+        .legend {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            font-size: 9px;
+            color: #8290a0
+        }
+
+            .legend i {
+                display: inline-block;
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                margin-right: 4px
+            }
+
+        .chart {
+            width: 100%;
+            height: 205px;
+            display: block
+        }
+
+            .chart text {
+                font: 9px 'Segoe UI';
+                fill: var(--erp-muted)
+            }
+
+            .chart .gridline {
+                stroke: var(--erp-chart-grid);
+                stroke-width: 1
+            }
+
+            .chart .bar1 {
+                fill: #315f86
+            }
+
+            .chart .bar2 {
+                fill: #d0a34e
+            }
+
+            .chart .line {
+                fill: none;
+                stroke: #23845b;
+                stroke-width: 2.3
+            }
+
+        .donut-wrap {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            min-height: 160px
+        }
+
+        .donut {
+            width: 135px;
+            height: 135px;
+            flex: 0 0 135px
+        }
+
+        .donut-center {
+            font-size: 18px;
+            font-weight: 700;
+            fill: var(--erp-text)
+        }
+
+        .donut-label {
+            font-size: 9px;
+            fill: var(--erp-muted)
+        }
+
+        .legend-list {
+            display: grid;
+            gap: 11px;
+            flex: 1
+        }
+
+        .legend-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 10px;
+            color: #65758a
+        }
+
+            .legend-row b {
+                color: var(--erp-text)
+            }
+
+        .swatch {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 2px;
+            margin-right: 6px
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%
+        }
+
+        th {
+            text-align: left;
+            background: #f7f9fb;
+            color: #718096;
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: .35px;
+            padding: 8px 7px;
+            white-space: nowrap
+        }
+
+        td {
+            padding: 8px 7px;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 10px;
+            white-space: nowrap
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0
+        }
+
+        .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums
+        }
+
+        .code {
+            font-weight: 700;
+            color: var(--erp-text)
+        }
+
+        .muted {
+            color: #8793a1;
+            font-size: 9px
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 8px;
+            font-weight: 700
+        }
+
+            .tag.good {
+                background: #e9f6ef;
+                color: #218052
+            }
+
+            .tag.bad {
+                background: #fff0e9;
+                color: #b65c2d
+            }
+
+            .tag.warn {
+                background: #fff5df;
+                color: #a86b18
+            }
+
+            .tag.info {
+                background: light-dark(var(--erp-info-surface), #eaf2fb);
+                color: #326c9f
+            }
+
+        .store-name {
+            font-weight: 700;
+            color: #34495e
+        }
+
+        .rank {
+            display: inline-grid;
+            place-items: center;
+            width: 19px;
+            height: 19px;
+            border-radius: 5px;
+            background: #edf3f8;
+            color: #385b7a;
+            font-size: 9px;
+            font-weight: 700
+        }
+
+            .rank.top {
+                background: #e9f6ef;
+                color: #218052
+            }
+
+            .rank.low {
+                background: #fff0e9;
+                color: #b65c2d
+            }
+
+        .barcell {
+            min-width: 95px
+        }
+
+        .mini-track {
+            height: 6px;
+            background: #edf1f5;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 4px
+        }
+
+        .mini-fill {
+            height: 100%;
+            background: #3b78aa;
+            border-radius: 6px
+        }
+
+            .mini-fill.low {
+                background: #c34d4d
+            }
+
+            .mini-fill.high {
+                background: #23845b
+            }
+
+        .progressrow {
+            margin: 10px 0
+        }
+
+        .progresslabel {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9px;
+            color: #68798c;
+            margin-bottom: 5px
+        }
+
+        .track {
+            height: 7px;
+            border-radius: 8px;
+            background: #edf1f5;
+            overflow: hidden
+        }
+
+        .fill {
+            height: 100%;
+            border-radius: 8px;
+            background: #315f86
+        }
+
+            .fill.gold {
+                background: #c69a42
+            }
+
+            .fill.green {
+                background: #23845b
+            }
+
+        .insight {
+            display: flex;
+            gap: 9px;
+            padding: 9px 0;
+            border-bottom: 1px solid #edf0f4
+        }
+
+            .insight:last-child {
+                border: 0
+            }
+
+        .insight-icon {
+            width: 26px;
+            height: 26px;
+            display: grid;
+            place-items: center;
+            border-radius: 6px;
+            background: #fff3e6;
+            color: #b87524;
+            flex: 0 0 auto;
+            font-weight: 700
+        }
+
+        .insight b {
+            display: block;
+            font-size: 10px;
+            color: #394b5e;
+            margin-bottom: 3px
+        }
+
+        .insight span {
+            font-size: 9px;
+            color: #8491a1;
+            line-height: 1.4
+        }
+
+        .quicklinks {
+            display: grid;
+            grid-template-columns: repeat(2,1fr);
+            gap: 7px
+        }
+
+        .quick {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            border: 1px solid #e3e9ef;
+            border-radius: 5px;
+            color: #43566a;
+            cursor: pointer
+        }
+
+            .quick:hover {
+                border-color: #b8c9d8;
+                background: #f8fafc
+            }
+
+
+        .quicklinks button.quick {
+            width: 100%;
+            text-align: left;
+            font: inherit;
+            background: #fff;
+        }
+
+            .quicklinks button.quick:focus-visible {
+                outline: 2px solid #47799f;
+                outline-offset: 2px;
+            }
+
+        .quickicon {
+            width: 26px;
+            height: 26px;
+            display: grid;
+            place-items: center;
+            border-radius: 5px;
+            background: #edf3f8;
+            color: var(--erp-text);
+            font-size: 13px
+        }
+
+        .quick b {
+            display: block;
+            font-size: 10px
+        }
+
+        .quick small {
+            display: block;
+            color: #8793a1;
+            font-size: 8px;
+            margin-top: 2px
+        }
+
+        .footer {
+            font-size: 9px;
+            color: #9aa4af;
+            text-align: right;
+            padding: 1px
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #203d59;
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 6px;
+            box-shadow: 0 5px 18px #0002;
+            display: none;
+            z-index: 9
+        }
+
+        .scroll {
+            overflow: auto
+        }
+
+        .section-note {
+            font-size: 9px;
+            color: light-dark(var(--erp-muted), #8a96a4)
+        }
+
+        .store-table tr:hover td {
+            background: #fafbfd
+        }
+
+        .small-stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+            border-bottom: 1px solid #eef1f4;
+            font-size: 10px
+        }
+
+            .small-stat:last-child {
+                border: 0
+            }
+
+            .small-stat span {
+                color: #77879a
+            }
+
+            .small-stat b {
+                color: #34495e
+            }
+
+        @media(max-width:1200px) {
+            .kpis {
+                grid-template-columns: repeat(3,1fr)
+            }
+
+            .layout {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:720px) {
+            .page {
+                padding: 9px
+            }
+
+            .titlebar {
+                align-items: flex-start;
+                gap: 9px;
+                flex-direction: column
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2,1fr)
+            }
+
+            .two {
+                grid-template-columns: 1fr
+            }
+
+            .topline {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .filters .field select, .filters .field input {
+                min-width: 120px
+            }
+        }
+
+        .sales-chart-legend {
+            display: flex;
+            justify-content: flex-end;
+            gap: 16px;
+            margin: 0 2px 8px;
+            color: #63758d;
+            font-size: 11px
+        }
+
+            .sales-chart-legend span {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px
+            }
+
+        .sales-legend-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block
+        }
+
+        .sales-dot {
+            background: #35658b
+        }
+
+        .profit-dot {
+            background: #d5a348
+        }
+
+        .sales-trend-chart {
+            width: 100%;
+            min-height: 250px;
+            overflow: hidden
+        }
+
+            .sales-trend-chart svg {
+                display: block;
+                max-width: 100%;
+                height: auto
+            }
+
+        .chart-empty {
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: light-dark(var(--erp-muted), #8291a5);
+            font-size: 12px
+        }
+
+
+        /* Full-page loading shield */
+        .product-loading-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15, 27, 45, .34);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            cursor: wait;
+        }
+
+            .product-loading-overlay.active {
+                display: flex;
+            }
+
+        .product-loading-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 11px;
+            min-width: 245px;
+            max-width: min(360px, 92vw);
+            padding: 25px 30px;
+            border: 1px solid rgba(255,255,255,.8);
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 18px 55px rgba(15, 27, 45, .22);
+            text-align: center;
+        }
+
+        .product-loading-spinner {
+            width: 34px;
+            height: 34px;
+            border: 3px solid #e7edf4;
+            border-top-color: var(--gold);
+            border-right-color: var(--erp-text);
+            border-radius: 50%;
+            animation: productLoadingSpin .75s linear infinite;
+        }
+
+        .product-loading-title {
+            margin: 0;
+            color: var(--erp-text);
+            font-size: 14px;
+            font-weight: 750;
+        }
+
+        .product-loading-message {
+            margin: 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        @keyframes productLoadingSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .product-loading-spinner {
+                animation-duration: 1.8s;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div class="page">
+        <header class="titlebar"><div class="brand"><div class="brand-icon">▦</div><div><h1>Legend Systems ERP</h1><div class="subtitle">Management dashboard · Multi-store business performance and operations</div></div></div><div class="actions"><button class="btn" onclick="toast('Dashboard refreshed')">↻ Refresh</button><button class="btn gold" onclick="toast('Export can be connected to your reporting API')">⇩ Export</button><button class="btn primary" onclick="toast('Opening management reports')">▤ Management Reports</button></div></header>
+        <div class="goldline"></div><nav class="module-nav">
+            <div class="nav-label">SYSTEM MODULES</div><div class="tabs">
+                <button class="tab active" data-module="Stores Performance" onclick="selectTab(this)"><span class="tab-icon">▥</span>Stores Performance</button>
+                <button class="tab" data-module="Financials" onclick="selectTab(this)"><span class="tab-icon">▤</span>Financials⌄</button><button class="tab" data-module="Customers" onclick="selectTab(this)"><span class="tab-icon">♙</span>Customers⌄</button><button class="tab" data-module="Suppliers" onclick="selectTab(this)"><span class="tab-icon">♧</span>Suppliers⌄</button><button class="tab" data-module="Products" onclick="selectTab(this)"><span class="tab-icon">▣</span>Products⌄</button><button class="tab" data-module="Inventory" onclick="selectTab(this)"><span class="tab-icon">▦</span>Inventory⌄</button><button class="tab" data-module="Sales" onclick="selectTab(this)"><span class="tab-icon">▰</span>Sales⌄</button><button class="tab" data-module="Purchasing" onclick="selectTab(this)"><span class="tab-icon">🛒</span>Purchasing⌄</button><button class="tab" data-module="Planning" onclick="selectTab(this)"><span class="tab-icon">◷</span>Planning⌄</button><button class="tab" data-module="Reports" onclick="selectTab(this)"><span class="tab-icon">▧</span>Reports⌄</button><button class="tab" data-module="Administration" onclick="selectTab(this)"><span class="tab-icon">⚙</span>Administration⌄</button>
+            </div><div class="context"><span class="dot"></span><span id="contextText">Stores Performance · Consolidated view across all branches</span></div>
+        </nav>
+        <div id="storesView">
+            <div class="topline"><div><div class="welcome">Store Performance Overview</div><div class="dateinfo">Executive view of sales, profitability, targets and operational exceptions</div></div><div class="filters"><div class="field"><label for="periodFrom">Period From</label><select id="periodFrom" disabled><option>Loading periods...</option></select></div><div class="field"><label for="periodTo">Period To</label><select id="periodTo" disabled><option>Loading periods...</option></select></div><div class="field"><label for="dashboardStore">Branch / Store</label><select id="dashboardStore" disabled><option value="">Loading stores...</option></select></div><button class="btn primary" id="applyDashboardFilters" onclick="applyDashboardFilters()" disabled>Apply</button></div><div id="dashboardFilterStatus" class="section-note" style="margin:6px 2px 0">Loading dashboard filters...</div></div>
+            <section class="kpis">
+                <div class="kpi"><div class="kpi-label">Total Stores</div><div class="kpi-value" id="kpiTotalStores">—</div><div class="kpi-foot" id="kpiTotalStoresFoot">Active stores</div></div>
+                <div class="kpi green"><div class="kpi-label">Total Sales</div><div class="kpi-value" id="kpiTotalSales">—</div><div class="kpi-foot" id="kpiTotalSalesFoot">Selected reporting period</div></div>
+                <div class="kpi green"><div class="kpi-label">Gross Profit</div><div class="kpi-value" id="kpiGrossProfit">—</div><div class="kpi-foot" id="kpiGrossProfitFoot">Net sales less cost of sales</div></div>
+                <div class="kpi orange"><div class="kpi-label">Stores Meeting Target</div><div class="kpi-value" id="kpiStoresMeetingTarget">—</div><div class="kpi-foot" id="kpiStoresMeetingTargetFoot">Based on selected periods</div></div>
+                <div class="kpi red"><div class="kpi-label">Stores in Decline</div><div class="kpi-value" id="kpiStoresInDecline">—</div><div class="kpi-foot" id="kpiStoresInDeclineFoot">Compared with previous equal-length period</div></div>
+                <div class="kpi gold"><div class="kpi-label">Average Sales / Store</div><div class="kpi-value" id="kpiAverageSales">—</div><div class="kpi-foot" id="kpiAverageSalesFoot">Selected reporting period</div></div>
+            </section>
+            <div class="layout">
+                <main>
+                    <div class="two">
+                        <section class="panel">
+                            <div class="panelhead">
+                                <div>
+                                    <div class="ptitle">Sales Performance Trend</div>
+                                    <div class="psub">Monthly sales and gross profit · based on selected period and store</div>
+                                </div>
+                                <div class="section-note" id="salesTrendCount">Loading sales...</div>
+                            </div>
+                            <div class="panelbody">
+                                <div class="sales-chart-legend">
+                                    <span><i class="sales-legend-dot sales-dot"></i>Sales</span>
+                                    <span><i class="sales-legend-dot profit-dot"></i>Gross profit</span>
+                                </div>
+                                <div id="salesTrendChart" class="sales-trend-chart" role="img" aria-label="Monthly sales and gross profit chart">
+                                    <div class="chart-empty">Select a period and click Apply.</div>
+                                </div>
+                            </div>
+                        </section>
+                        <section class="panel"><div class="panelhead"><div><div class="ptitle">Store Target Achievement</div><div class="psub" id="targetAchievementSubtitle">Based on selected periods and active stores</div></div></div><div class="panelbody"><div class="donut-wrap"><svg class="donut" viewBox="0 0 160 160" aria-label="Store target achievement chart"><circle cx="80" cy="80" r="57" fill="none" stroke="var(--erp-chart-grid)" stroke-width="17" /><circle id="targetAchievedArc" cx="80" cy="80" r="57" fill="none" stroke="#23845b" stroke-width="17" stroke-dasharray="0 358" transform="rotate(-90 80 80)" /><circle id="targetNearArc" cx="80" cy="80" r="57" fill="none" stroke="#c69a42" stroke-width="17" stroke-dasharray="0 358" stroke-dashoffset="0" transform="rotate(-90 80 80)" /><circle id="targetBelowArc" cx="80" cy="80" r="57" fill="none" stroke="#c34d4d" stroke-width="17" stroke-dasharray="0 358" stroke-dashoffset="0" transform="rotate(-90 80 80)" /><text class="donut-center" id="targetDonutTotal" x="80" y="78" text-anchor="middle">0</text><text class="donut-label" x="80" y="94" text-anchor="middle">Stores</text></svg><div class="legend-list"><div class="legend-row"><span><i class="swatch" style="background:#23845b"></i>Target achieved</span><b id="targetAchievedCount">0</b></div><div class="legend-row"><span><i class="swatch" style="background:#c69a42"></i>Within 10% of target</span><b id="targetNearCount">0</b></div><div class="legend-row"><span><i class="swatch" style="background:#c34d4d"></i>Below target</span><b id="targetBelowCount">0</b></div></div></div></div></section>
+                    </div>
+                    <section class="panel" id="topPerformingStoresPanel">
+                        <div class="panelhead">
+                            <div>
+                                <div class="ptitle">Top Performing Stores</div>
+                                <div class="psub" id="topStoresSubtitle">Ranked by sales for the selected reporting period</div>
+                            </div>
+                            <button class="btn" id="toggleTopStoresView" type="button" onclick="toggleTopStoresView()">View all stores</button>
+                        </div>
+                        <div class="scroll">
+                            <table class="store-table">
+                                <thead>
+                                    <tr>
+                                        <th>Rank</th>
+                                        <th>Store</th>
+                                        <th>Store Code</th>
+                                        <th class="num">Sales</th>
+                                        <th class="num">vs Previous Period</th>
+                                        <th class="num">GP %</th>
+                                        <th>Target</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="topPerformingStoresBody">
+                                    <tr><td colspan="8" class="chart-empty">Loading store rankings...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="panel" id="lowestPerformingStoresPanel">
+                        <div class="panelhead">
+                            <div>
+                                <div class="ptitle">Lowest Performing Stores · Attention Required</div>
+                                <div class="psub" id="lowestStoresSubtitle">Stores requiring attention based on sales decline, target achievement and gross margin</div>
+                            </div>
+                            <span class="section-note" id="lowestStoresCount">Loading...</span>
+                        </div>
+                        <div class="scroll">
+                            <table class="store-table">
+                                <thead><tr><th>Store</th><th>Store Code</th><th class="num">Sales</th><th class="num">vs Previous Period</th><th class="num">GP %</th><th>Target</th><th>Concern</th></tr></thead>
+                                <tbody id="lowestPerformingStoresBody">
+                                    <tr><td colspan="7" class="chart-empty">Loading stores requiring attention...</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <div class="two">
+                        <section class="panel" id="regionalPerformancePanel">
+                            <div class="panelhead"><div><div class="ptitle">Regional Performance</div><div class="psub" id="regionalPerformanceSubtitle">Sales contribution by region</div></div><span class="section-note" id="regionalPerformanceCount">Loading...</span></div>
+                            <div class="panelbody" id="regionalPerformanceBody"><div class="chart-empty">Loading regional performance...</div></div>
+                        </section>
+                        <section class="panel" id="managementInsightsPanel">
+                            <div class="panelhead"><div><div class="ptitle">Management Insights</div><div class="psub">Items that may need management attention</div></div><span class="tag warn" id="managementInsightsCount">0 alerts</span></div>
+                            <div class="panelbody" id="managementInsightsBody"><div class="chart-empty">Insights will appear when dashboard data loads.</div></div>
+                        </section>
+                    </div>
+                </main><aside>
+                    <section class="panel" id="storePerformanceSnapshot">
+                        <div class="panelhead">
+                            <div>
+                                <div class="ptitle">Store Performance Snapshot</div>
+                                <div class="psub" id="storeSnapshotSubtitle">Quick management indicators · selected reporting period</div>
+                            </div>
+                        </div>
+                        <div class="panelbody">
+                            <div class="small-stat"><span>Best performing store</span><b id="snapshotBestStore">—</b></div>
+                            <div class="small-stat"><span>Lowest performing store</span><b id="snapshotLowestStore">—</b></div>
+                            <div class="small-stat"><span>Highest gross margin</span><b id="snapshotHighestMargin">—</b></div>
+                            <div class="small-stat"><span>Lowest gross margin</span><b id="snapshotLowestMargin">—</b></div>
+                            <div class="small-stat"><span>Highest sales growth</span><b id="snapshotHighestGrowth" class="up">—</b></div>
+                            <div class="small-stat"><span>Largest sales decline</span><b id="snapshotLargestDecline" class="down">—</b></div>
+                        </div>
+                    </section>
+                    <section class="panel"><div class="panelhead"><div><div class="ptitle">Operational Watchlist</div><div class="psub">Potential issues across the store network</div></div><span class="tag bad">23 issues</span></div><div class="panelbody"><div class="insight"><div class="insight-icon">▤</div><div><b>Stockout risk</b><span>7 stores · priority replenishment needed</span></div></div><div class="insight"><div class="insight-icon">R</div><div><b>Cash-up variances</b><span>5 stores · unresolved till variances</span></div></div><div class="insight"><div class="insight-icon">◷</div><div><b>Late banking</b><span>4 stores · deposits not confirmed</span></div></div><div class="insight"><div class="insight-icon">▣</div><div><b>Negative stock</b><span>7 stores · investigate transactions</span></div></div></div></section>
+                    <section class="panel" id="salesContributionPanel">
+                        <div class="panelhead">
+                            <div>
+                                <div class="ptitle">Sales Contribution</div>
+                                <div class="psub" id="salesContributionSubtitle">Top 5 stores vs remaining network</div>
+                            </div>
+                            <span class="section-note" id="salesContributionCount">Loading...</span>
+                        </div>
+                        <div class="panelbody">
+                            <div class="progressrow">
+                                <div class="progresslabel">
+                                    <span id="salesContributionTopLabel">Top 5 stores</span>
+                                    <b id="salesContributionTopValue">—</b>
+                                </div>
+                                <div class="track"><div class="fill green" id="salesContributionTopBar" style="width:0%"></div></div>
+                            </div>
+                            <div class="progressrow">
+                                <div class="progresslabel">
+                                    <span id="salesContributionOtherLabel">Other stores</span>
+                                    <b id="salesContributionOtherValue">—</b>
+                                </div>
+                                <div class="track"><div class="fill" id="salesContributionOtherBar" style="width:0%"></div></div>
+                            </div>
+                            <div class="section-note" id="salesContributionNote">Contribution is calculated from net sales for the selected reporting period.</div>
+                        </div>
+                    </section>
+                    <section class="panel" id="dashboardQuickActions"><div class="panelhead"><div><div class="ptitle">Quick Actions</div><div class="psub">Common management activities</div></div></div><div class="panelbody"><div class="quicklinks"><button type="button" class="quick" onclick="openDashboardQuickAction('compare')"><span class="quickicon">⇄</span><span><b>Compare stores</b><small>Side-by-side analysis</small></span></button><button type="button" class="quick" onclick="openDashboardQuickAction('targets')"><span class="quickicon">◎</span><span><b>Set targets</b><small>By store and period</small></span></button><button type="button" class="quick" onclick="openDashboardQuickAction('regional')"><span class="quickicon">▥</span><span><b>Regional report</b><small>Performance summary</small></span></button><button type="button" class="quick" onclick="openDashboardQuickAction('exceptions')"><span class="quickicon">!</span><span><b>Exception centre</b><small>Resolve store issues</small></span></button></div></div></section>
+                    <section class="panel"><div class="panelhead"><div><div class="ptitle">Recommended KPIs</div><div class="psub">Useful measures to add to store reporting</div></div></div><div class="panelbody"><div class="small-stat"><span>Sales per square metre</span><b>Efficiency</b></div><div class="small-stat"><span>Average basket value</span><b>Customer spend</b></div><div class="small-stat"><span>Transactions / footfall</span><b>Conversion</b></div><div class="small-stat"><span>Sales per employee</span><b>Productivity</b></div><div class="small-stat"><span>Returns and discounts %</span><b>Leakage control</b></div><div class="small-stat"><span>Stock turn / days cover</span><b>Inventory health</b></div></div></section>
+                </aside>
+            </div>
+        </div><div id="moduleView" style="display:none"></div><div class="footer">Legend Systems ERP · Main System Dashboard · Illustrative sample data — connect to ApexAPI for live reporting</div>
+    </div><div class="toast" id="toast"></div>
+    <style>
+        .module-intro {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+            margin: 2px 1px 12px
+        }
+
+        .product-overview-toolbar {
+            align-items: flex-end;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .product-overview-heading {
+            flex: 0 0 auto;
+            min-width: 190px
+        }
+
+        .product-toolbar-right {
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            gap: 8px;
+            flex: 1;
+            min-width: 0
+        }
+
+        .product-filterbar {
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            gap: 7px;
+            min-width: 0
+        }
+
+            .product-filterbar .field {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+                min-width: 112px;
+                margin: 0
+            }
+
+                .product-filterbar .field:nth-child(1), .product-filterbar .field:nth-child(2) {
+                    min-width: 128px
+                }
+
+                .product-filterbar .field label {
+                    font-size: 9px;
+                    line-height: 1.2;
+                    text-transform: uppercase;
+                    letter-spacing: .35px;
+                    color: var(--muted);
+                    font-weight: 700
+                }
+
+                .product-filterbar .field select {
+                    height: 31px;
+                    min-width: 0;
+                    width: 100%;
+                    padding: 0 8px;
+                    border: 1px solid #cfd9e4;
+                    border-radius: 4px;
+                    background: #fff;
+                    color: var(--erp-text);
+                    font: 10px 'Segoe UI'
+                }
+
+            .product-filterbar .btn {
+                height: 31px;
+                white-space: nowrap
+            }
+
+        .product-filter-note {
+            display: none
+        }
+
+        @media(max-width:1450px) {
+            .product-toolbar-right {
+                flex-wrap: wrap
+            }
+
+            .product-filterbar {
+                flex: 1;
+                flex-wrap: wrap
+            }
+
+                .product-filterbar .field {
+                    flex: 1 1 115px
+                }
+        }
+
+        @media(max-width:900px) {
+            .product-overview-toolbar {
+                align-items: stretch
+            }
+
+            .product-toolbar-right {
+                justify-content: flex-start
+            }
+
+            .product-filterbar {
+                justify-content: flex-start
+            }
+
+            .product-overview-heading {
+                width: 100%
+            }
+        }
+
+        @media(max-width:720px) {
+            .product-toolbar-right, .product-filterbar {
+                width: 100%
+            }
+
+                .product-filterbar .field {
+                    flex: 1 1 130px
+                }
+
+                .product-toolbar-right .module-actions {
+                    width: 100%
+                }
+        }
+
+        .module-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--erp-text)
+        }
+
+        .module-desc {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 4px
+        }
+
+        .module-actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap
+        }
+
+        .subnav {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin: 0 0 12px
+        }
+
+            .subnav button {
+                border: 1px solid #dce4ec;
+                background: #fff;
+                color: #64758a;
+                padding: 6px 10px;
+                border-radius: 4px;
+                font: 600 10px 'Segoe UI';
+                cursor: pointer
+            }
+
+                .subnav button.active, .subnav button:hover {
+                    background: #edf3f8;
+                    border-color: #b9c9d8;
+                    color: var(--erp-text)
+                }
+
+        .module-kpis {
+            display: grid;
+            grid-template-columns: repeat(5,1fr);
+            gap: 10px;
+            margin-bottom: 13px
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: minmax(0,1.5fr) minmax(280px,.8fr);
+            gap: 13px;
+            align-items: start
+        }
+
+            .module-grid .panel {
+                margin-bottom: 13px
+            }
+
+        .metric {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--erp-text);
+            margin: 7px 0 3px
+        }
+
+        .metric-foot {
+            font-size: 9px;
+            color: #8793a1
+        }
+
+        .module-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 13px;
+            height: 155px;
+            padding: 10px 8px 0;
+            border-bottom: 1px solid #e8edf2
+        }
+
+        .module-bar {
+            flex: 1;
+            min-width: 12px;
+            background: #47799f;
+            border-radius: 4px 4px 0 0;
+            position: relative
+        }
+
+            .module-bar.gold {
+                background: #d0a34e
+            }
+
+            .module-bar.green {
+                background: #398b68
+            }
+
+            .module-bar span {
+                position: absolute;
+                bottom: -19px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-size: 8px;
+                color: #8793a1;
+                white-space: nowrap
+            }
+
+        .module-legend {
+            display: flex;
+            gap: 13px;
+            font-size: 9px;
+            color: #8290a0;
+            margin-top: 25px
+        }
+
+            .module-legend i {
+                display: inline-block;
+                width: 7px;
+                height: 7px;
+                margin-right: 4px;
+                border-radius: 2px
+            }
+
+        .module-insights {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 10px;
+            margin-bottom: 13px
+        }
+
+        .module-insight {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 11px
+        }
+
+            .module-insight b {
+                display: block;
+                color: var(--erp-text);
+                font-size: 10px;
+                margin-bottom: 4px
+            }
+
+            .module-insight span {
+                font-size: 9px;
+                color: #8491a1;
+                line-height: 1.45
+            }
+
+        .module-table-tools {
+            display: flex;
+            gap: 7px;
+            align-items: center
+        }
+
+            .module-table-tools input {
+                height: 28px;
+                border: 1px solid #d4dde6;
+                border-radius: 4px;
+                padding: 4px 8px;
+                font: 10px 'Segoe UI';
+                width: 170px
+            }
+
+        .status-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            margin-right: 5px;
+            background: #23845b
+        }
+
+            .status-dot.warn {
+                background: #c27a25
+            }
+
+            .status-dot.bad {
+                background: #c34d4d
+            }
+
+        @media(max-width:1100px) {
+            .module-kpis {
+                grid-template-columns: repeat(3,1fr)
+            }
+
+            .module-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:700px) {
+            .module-kpis {
+                grid-template-columns: repeat(2,1fr)
+            }
+
+            .module-insights {
+                grid-template-columns: 1fr
+            }
+
+            .module-intro {
+                align-items: flex-start;
+                flex-direction: column
+            }
+        }
+
+        #salesTrendTable th {
+            background: #f5f7fa;
+            color: #64748b;
+            font-size: 10px;
+            letter-spacing: .04em;
+            font-weight: 700;
+        }
+
+        #salesTrendTable td {
+            border-top: 1px solid #e8edf3;
+            color: #26384b;
+            font-size: 12px;
+        }
+
+        #salesTrendTable tfoot th {
+            border-top: 2px solid #dce4ed;
+            background: #fbfcfd;
+            color: #102b49;
+            font-size: 12px;
+        }
+
+        #salesTrendTable tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        /* Store target allocation modal */
+        .target-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(25,38,55,.52);
+            z-index: 100100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px
+        }
+
+            .target-modal-backdrop.open {
+                display: flex
+            }
+
+        .target-modal {
+
+
+            background: #fff;
+            border: 1px solid #d6dee8;
+            border-top: 4px solid #d49a35;
+            border-radius: 10px;
+            box-shadow: 0 18px 60px #10243c45;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden
+        }
+
+        .target-modal-titlebar {
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 14px;
+            background: #fff;
+            color: #18385c;
+            font-weight: 700;
+            font-size: 14px;
+            flex: 0 0 auto;
+            border-bottom: 1px solid #e2e8f0
+        }
+
+            .target-modal-titlebar #storeTargetModalTitle {
+                display: flex;
+                align-items: center;
+                gap: 9px
+            }
+
+        .target-modal-close {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #d8e0e9;
+            border-radius: 6px;
+            background: #fff;
+            color: #24405f;
+            font-size: 19px;
+            cursor: pointer;
+            line-height: 1
+        }
+
+        .target-modal-content {
+            padding: 12px 14px 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            flex: 1
+        }
+
+        .target-store-picker {
+            display: grid;
+            grid-template-columns: 90px 1fr;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            color: #18385c;
+            font-weight: 600
+        }
+
+            .target-store-picker select {
+                height: 36px;
+                border: 1px solid #cbd6e2;
+                border-radius: 6px;
+                padding: 5px 10px;
+                font: 12px 'Segoe UI';
+                min-width: 0;
+                background: #fff;
+                color: #18385c
+            }
+
+        .target-table-wrap {
+            overflow: hidden;
+            border: 1px solid #d7e0e9;
+            border-radius: 6px;
+            flex: 1;
+            min-height: 0
+        }
+
+        .target-table {
+            width: 100%;
+            height: 100%;
+            border-collapse: collapse;
+            table-layout: fixed
+        }
+
+            .target-table th {
+                background: #eaf0f6;
+                color: #17385c;
+                text-transform: none;
+                letter-spacing: 0;
+                font-size: 12px;
+                font-weight: 700;
+                text-align: left;
+                padding: 7px 10px;
+                border: 1px solid #d7e0e9;
+                height: 34px
+            }
+
+            .target-table td {
+                font-size: 12px;
+                padding: 3px 10px;
+                border: 1px solid #e3e9f0;
+                white-space: nowrap;
+                height: 34px;
+                color: #18385c
+            }
+
+            .target-table tbody tr:nth-child(even) {
+                background: #f5f8fb
+            }
+
+            .target-table tbody tr:nth-child(odd) {
+                background: #fff
+            }
+
+            .target-table td:first-child {
+                width: 34%;
+                font-weight: 600
+            }
+
+            .target-table input {
+                width: 100%;
+                height: 26px;
+                border: 1px solid transparent;
+                background: transparent;
+                padding: 2px 5px;
+                font: 12px 'Segoe UI';
+                color: #18385c;
+                text-align: right;
+                border-radius: 4px
+            }
+
+                .target-table input:hover {
+                    background: #f7f9fc;
+                    border-color: #dbe3ec
+                }
+
+                .target-table input:focus {
+                    outline: 1px solid #4776a5;
+                    background: #fff;
+                    border-color: #4776a5
+                }
+
+            .target-table tfoot td {
+                background: #edf2f7;
+                color: #17385c;
+                font-weight: 700;
+                padding: 7px 10px;
+                height: 34px
+            }
+
+        .target-modal-status {
+            font-size: 11px;
+            color: #718198;
+            min-height: 22px;
+            padding: 6px 1px 2px
+        }
+
+        .target-modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 9px 14px 13px;
+            flex: 0 0 auto;
+            border-top: 1px solid #e7edf3
+        }
+
+        .target-modal-btn {
+            min-width: 116px;
+            height: 36px;
+            border: 1px solid #cbd6e2;
+            border-radius: 6px;
+            background: #fff;
+            color: #24405f;
+            font: 600 12px 'Segoe UI';
+            cursor: pointer
+        }
+
+            .target-modal-btn.save {
+                background: #193b61;
+                border-color: #193b61;
+                color: #fff
+            }
+
+            .target-modal-btn.cancel {
+                background: #fff;
+                border-color: #cbd6e2;
+                color: #24405f
+            }
+
+            .target-modal-btn:disabled {
+                opacity: .55;
+                cursor: wait
+            }
+
+        @media(max-width:650px) {
+            .target-modal {
+
+                }
+
+            .target-store-picker {
+                grid-template-columns: 1fr;
+                gap: 5px
+            }
+
+            .target-modal-content {
+                padding-left: 9px;
+                padding-right: 9px
+            }
+
+            .target-table td, .target-table th {
+                padding-left: 6px;
+                padding-right: 6px;
+                font-size: 11px
+            }
+
+            .target-modal-footer .target-modal-btn {
+                flex: 1;
+                min-width: 0
+            }
+        }
+
+
+        /* Product Overview: use the same KPI and chart-card visual language as Store Performance */
+        .product-overview {
+            display: block;
+            min-width: 0
+        }
+
+        .product-kpis {
+            display: grid;
+            grid-template-columns: repeat(6,minmax(0,1fr));
+            gap: 10px;
+            margin: 0 0 13px
+        }
+
+        .product-kpi {
+            min-width: 0;
+            min-height: 98px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--kpi-color,#8aa6c1);
+            border-radius: 6px;
+            padding: 11px 12px;
+            box-shadow: var(--shadow);
+            position: relative
+        }
+
+            .product-kpi:after {
+                content: none !important;
+                display: none !important
+            }
+
+        .product-kpi-label {
+            font-size: 9px;
+            font-weight: 700;
+            color: #718198;
+            padding: 0;
+            text-transform: uppercase;
+            letter-spacing: .25px
+        }
+
+        .product-kpi-value {
+            font-size: 21px;
+            line-height: 1.25;
+            font-weight: 800;
+            color: #17385c;
+            margin: 7px 0 4px;
+            overflow-wrap: anywhere
+        }
+
+        .product-kpi-foot {
+            font-size: 9px;
+            line-height: 1.35;
+            color: #718198
+        }
+
+        .product-overview-grid {
+            display: grid;
+            grid-template-columns: minmax(0,2fr) minmax(285px,1fr);
+            gap: 13px;
+            align-items: start
+        }
+
+        .product-overview-main, .product-overview-side {
+            min-width: 0
+        }
+
+        .product-overview-charts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+            margin-bottom: 13px;
+            align-items: stretch
+        }
+
+        .product-overview .panel {
+            margin-bottom: 13px;
+            min-width: 0
+        }
+
+        .product-overview .panelhead {
+            min-height: 48px;
+            padding: 10px 13px;
+            display: flex;
+            align-items: center
+        }
+
+        .product-overview .panelbody {
+            padding: 12px 13px
+        }
+
+        .product-chart-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            min-height: 245px;
+            padding: 8px 5px
+        }
+
+        .product-donut {
+            width: 150px;
+            height: 150px;
+            max-width: 42%;
+            flex: 0 0 150px;
+            display: block;
+            overflow: visible
+        }
+
+        .product-donut-legend {
+            display: grid;
+            gap: 9px;
+            min-width: 135px;
+            flex: 1;
+            font-size: 10px;
+            align-content: center
+        }
+
+            .product-donut-legend .swatch {
+                width: 9px;
+                height: 9px;
+                min-width: 9px;
+                border-radius: 2px;
+                display: inline-block;
+                flex: 0 0 9px
+            }
+
+            .product-donut-legend div {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                color: #53657a;
+                min-width: 0
+            }
+
+                .product-donut-legend div span {
+                    min-width: 0;
+                    overflow-wrap: anywhere
+                }
+
+            .product-donut-legend b {
+                margin-left: auto;
+                color: #193957;
+                white-space: nowrap;
+                font-weight: 700
+            }
+
+            .product-donut-legend div {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                color: #53657a;
+                min-width: 0
+            }
+
+                .product-donut-legend div span {
+                    min-width: 0;
+                    overflow-wrap: anywhere
+                }
+
+            .product-donut-legend b {
+                margin-left: auto;
+                color: #193957;
+                white-space: nowrap
+            }
+
+        .product-legend-total {
+            display: grid !important;
+            gap: 4px !important;
+            border-top: 1px solid #e8edf3;
+            padding-top: 8px;
+            margin-top: 4px
+        }
+
+            .product-legend-total strong {
+                font-size: 13px;
+                color: #183653
+            }
+
+        .product-bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+            align-items: stretch
+        }
+
+            /* Consistent report actions across Product Overview cards. */
+            .product-overview-charts > .panel,
+            .product-bottom-grid > .panel {
+                display: flex;
+                flex-direction: column;
+                min-height: 100%
+            }
+
+                .product-overview-charts > .panel > .panelbody,
+                .product-bottom-grid > .panel > .panelbody {
+                    display: flex;
+                    flex: 1 1 auto;
+                    flex-direction: column;
+                    align-items: stretch
+                }
+
+        .product-report-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            align-self: flex-start;
+            min-height: 38px;
+            margin-top: auto;
+            padding: 0 13px;
+            border: 1px solid #183653;
+            border-radius: 6px;
+            background: #183653;
+            color: #fff !important;
+            font: 600 10px 'Segoe UI', Arial, sans-serif;
+            text-decoration: none !important;
+            box-shadow: 0 2px 5px rgba(24,54,83,.12);
+            transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+            cursor: pointer
+        }
+
+            .product-report-action:hover {
+                background: #274e70;
+                border-color: #274e70;
+                color: #fff !important;
+                box-shadow: 0 4px 10px rgba(24,54,83,.2);
+                transform: translateY(-1px)
+            }
+
+            .product-report-action:focus-visible {
+                outline: 2px solid #c69a42;
+                outline-offset: 3px
+            }
+
+        .product-report-action-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            background: rgba(255,255,255,.13);
+            color: #f1c875;
+            font-size: 12px;
+            line-height: 1
+        }
+
+        .product-report-action-label {
+            white-space: nowrap
+        }
+
+        .product-report-action-arrow {
+            margin-left: 5px;
+            color: #f1c875;
+            font-size: 15px;
+            line-height: 1;
+            transition: transform .18s ease
+        }
+
+        .product-report-action:hover .product-report-action-arrow {
+            transform: translateX(3px)
+        }
+
+        @media(max-width:720px) {
+            .product-report-action {
+                min-height: 36px;
+                max-width: 100%
+            }
+        }
+
+        .product-fast-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding: 10px 3px 12px;
+            min-height: 270px;
+            justify-content: center
+        }
+
+        .product-fast-row {
+            display: grid;
+            grid-template-columns: minmax(120px,42%) 1fr 48px;
+            gap: 7px;
+            align-items: center;
+            font-size: 9px;
+            color: #344b63
+        }
+
+        .product-fast-name {
+            text-align: right;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap
+        }
+
+        .product-fast-track {
+            height: 13px;
+            background: #edf1f5;
+            border-radius: 4px;
+            overflow: hidden
+        }
+
+        .product-fast-fill {
+            height: 100%;
+            background: #69c994
+        }
+
+            .product-fast-fill.top {
+                background: #168f50
+            }
+
+        .product-fast-value {
+            font-size: 9px;
+            font-weight: 700;
+            color: #233c56
+        }
+
+        /* Match Stock Value by Branch table to the dashboard store-ranking panels. */
+        .product-branch-table {
+            max-height: 294px;
+            overflow: auto
+        }
+
+            .product-branch-table table {
+                width: 100%;
+                border-collapse: collapse
+            }
+
+            .product-branch-table th {
+                text-align: left;
+                background: #f7f9fb;
+                color: #718096;
+                font-size: 8px;
+                text-transform: uppercase;
+                letter-spacing: .35px;
+                padding: 8px 7px;
+                white-space: nowrap;
+                border: 0;
+                border-bottom: 1px solid #e9eef3
+            }
+
+            .product-branch-table td {
+                padding: 8px 7px;
+                border-bottom: 1px solid #edf0f4;
+                font-size: 10px;
+                white-space: nowrap
+            }
+
+            .product-branch-table tbody tr:hover td {
+                background: #fafbfd
+            }
+
+        .product-ai-panel {
+            display: flex;
+            flex-direction: column
+        }
+
+            .product-ai-panel .panelhead {
+                padding: 10px 13px
+            }
+
+        .product-ai-subtitle {
+            font-size: 10px;
+            font-weight: 700;
+            color: #315f86;
+            margin-top: 5px
+        }
+
+        .product-ai-body {
+            min-height: 130px;
+            max-height: 190px;
+            background: #f7f9fb;
+            padding: 10px;
+            color: #52657a;
+            font-size: 11px;
+            overflow: auto
+        }
+
+        .product-ai-compose {
+            display: flex;
+            gap: 6px;
+            padding: 8px;
+            border: 1px solid #d6dde5;
+            background: #fff
+        }
+
+            .product-ai-compose input {
+                min-width: 0;
+                flex: 1;
+                border: 0;
+                outline: 0;
+                font: 11px 'Segoe UI'
+            }
+
+            .product-ai-compose button {
+                width: 28px;
+                height: 28px;
+                border: 0;
+                border-radius: 50%;
+                background: #183653;
+                color: #fff;
+                cursor: pointer
+            }
+
+        @media(max-width:1250px) {
+            .product-kpis {
+                grid-template-columns: repeat(3,minmax(0,1fr))
+            }
+
+            .product-overview-grid {
+                grid-template-columns: minmax(0,1fr) 270px
+            }
+        }
+
+        @media(max-width:900px) {
+            .product-overview-grid {
+                grid-template-columns: 1fr
+            }
+
+            .product-overview-charts, .product-bottom-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:720px) {
+            .product-kpis {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+
+            .product-filter-note {
+                width: 100%;
+                margin-left: 0
+            }
+
+            .product-chart-content {
+                flex-wrap: wrap;
+                min-height: unset
+            }
+
+            .product-donut {
+                width: 140px;
+                height: 140px;
+                max-width: 100%;
+                flex: 0 0 140px
+            }
+
+            .product-fast-row {
+                grid-template-columns: 110px 1fr 42px
+            }
+        }
+    </style>
+    <script>
+        const moduleData = {
+            'Financials': { desc: 'Financial position, profitability, cash flow and financial controls across the business.', tabs: ['Financial Overview', 'Income Statement', 'Balance Sheet', 'Cash Flow', 'General Ledger', 'Cashbook', 'Banking', 'Budgets'], metrics: [['Revenue MTD', 'R 48.6m', '▲ 8.4% vs prior month', 'green'], ['Gross Profit', 'R 14.2m', '29.2% gross margin', 'green'], ['Operating Expenses', 'R 8.7m', '17.9% of revenue', 'orange'], ['Net Profit', 'R 5.5m', '11.3% net margin', 'green'], ['Cash at Bank', 'R 12.8m', 'Across 8 bank accounts', 'gold']], chart: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'], series: [62, 69, 74, 71, 84, 92], headers: ['Account / Description', 'Actual MTD', 'Budget MTD', 'Variance', 'Status'], rows: [['Sales Revenue', 'R 48,600,000', 'R 46,000,000', '+R 2,600,000', 'Favourable'], ['Cost of Sales', 'R 34,400,000', 'R 32,800,000', '-R 1,600,000', 'Review'], ['Salaries & Wages', 'R 4,250,000', 'R 4,400,000', '+R 150,000', 'Favourable'], ['Rent & Utilities', 'R 1,620,000', 'R 1,550,000', '-R 70,000', 'Review'], ['Transport & Fuel', 'R 830,000', 'R 900,000', '+R 70,000', 'Favourable'], ['Operating Profit', 'R 5,500,000', 'R 5,200,000', '+R 300,000', 'Favourable']], insights: [['Cash flow position', 'Net operating cash flow is positive at R 2.1m for the month.'], ['Expense control', 'Rent and utilities are 4.5% above budget; review high-cost locations.'], ['Receivables', 'R 3.2m is overdue by more than 30 days.']] },
+            'Customers': { desc: 'Customer value, account activity, credit exposure, retention and collections.', tabs: ['Customer Overview', 'Customer List', 'Sales by Customer', 'Debtors Age Analysis', 'Receipts', 'Credit Notes', 'Customer Statements'], metrics: [['Active Customers', '8,420', '126 added this month', 'green'], ['Customer Sales', 'R 48.6m', '▲ 8.4% month on month', 'green'], ['Average Basket', 'R 1,284', '▲ 3.1% vs prior month', 'green'], ['Outstanding Debtors', 'R 9.4m', 'R 3.2m overdue', 'orange'], ['Credit Notes MTD', 'R 428k', '0.88% of sales', 'gold']], chart: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'], series: [58, 63, 68, 74, 79, 91], headers: ['Customer', 'Account', 'Sales MTD', 'Balance Due', 'Last Purchase', 'Status'], rows: [['BuildPro Group', 'CUS-00018', 'R 2,840,500', 'R 184,200', '08 Nov 2026', 'Active'], ['Metro Projects', 'CUS-00124', 'R 1,965,300', 'R 420,000', '07 Nov 2026', 'Over limit'], ['HomeStyle Retail', 'CUS-00076', 'R 1,420,800', 'R 82,600', '09 Nov 2026', 'Active'], ['Kopano Contractors', 'CUS-00310', 'R 986,400', 'R 315,700', '29 Oct 2026', 'Overdue'], ['Prime Developments', 'CUS-00045', 'R 864,200', 'R 0', '08 Nov 2026', 'Active'], ['Urban Build', 'CUS-00201', 'R 742,100', 'R 126,500', '01 Nov 2026', 'Review']], insights: [['Customer concentration', 'Top 20 customers account for 38% of monthly sales.'], ['Collections priority', '12 accounts have balances overdue by more than 60 days.'], ['Retention opportunity', '214 customers have not purchased in the last 90 days.']] },
+            'Suppliers': { desc: 'Supplier spend, payment exposure, delivery performance and purchasing relationships.', tabs: ['Supplier Overview', 'Supplier List', 'Supplier Spend', 'Supplier Invoices', 'Payments', 'Supplier Age Analysis', 'Supplier Statements'], metrics: [['Active Suppliers', '684', '32 used this month', 'green'], ['Purchases MTD', 'R 29.8m', '▲ 6.2% vs prior month', 'green'], ['Outstanding Creditors', 'R 11.6m', 'R 2.4m due this week', 'orange'], ['On-time Delivery', '91.4%', 'Target 95%', 'orange'], ['Average Lead Time', '18.6 days', '-1.2 days vs last month', 'green']], chart: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'], series: [52, 58, 64, 67, 73, 82], headers: ['Supplier', 'Account', 'Purchases MTD', 'Outstanding', 'Avg Lead Time', 'Status'], rows: [['National Building Supplies', 'SUP-0001', 'R 4,820,000', 'R 1,240,000', '14 days', 'Active'], ['Cape Trade Wholesale', 'SUP-0018', 'R 3,460,000', 'R 820,000', '12 days', 'Active'], ['Global Hardware Importers', 'SUP-0024', 'R 2,980,000', 'R 2,140,000', '35 days', 'Late delivery'], ['ProBuild Distribution', 'SUP-0032', 'R 2,420,000', 'R 640,000', '16 days', 'Active'], ['Eastern Materials', 'SUP-0041', 'R 1,860,000', 'R 520,000', '21 days', 'Review'], ['Metro Logistics', 'SUP-0055', 'R 940,000', 'R 180,000', '9 days', 'Active']], insights: [['Supplier dependency', 'Top 5 suppliers account for 42% of purchasing spend.'], ['Delivery performance', 'Three strategic suppliers have delivery performance below 85%.'], ['Payment planning', 'R 2.4m in supplier payments falls due within seven days.']] },
+            'Products': { desc: 'Product catalogue, sales contribution, pricing, margins and product lifecycle.', tabs: ['Product Overview', 'Product Master', 'Categories', 'Top Sellers', 'Slow Movers', 'Pricing & Margins', 'Product History'], metrics: [['Active Products', '12,840', '326 added this quarter', 'green'], ['Products Sold MTD', '8,214', '64% of active catalogue', 'green'], ['Sales Value', 'R 48.6m', 'Across all product lines', 'green'], ['Average GP Margin', '29.2%', 'Target 30%', 'orange'], ['Inactive Products', '1,126', 'Review for cleanup', 'gold']], chart: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'], series: [54, 61, 67, 70, 78, 90], headers: ['Product', 'SKU', 'Category', 'Units MTD', 'Sales Value', 'GP %', 'Status'], rows: [['Premium Gypsum Board 12.5mm', 'GYB-1250', 'Boards', '18,420', 'R 4,236,600', '31.4%', 'Active'], ['Metal Stud 64mm', 'MST-064', 'Framing', '24,800', 'R 3,224,000', '28.8%', 'Active'], ['Jointing Compound 20kg', 'JTC-020', 'Finishing', '12,600', 'R 2,268,000', '34.2%', 'Active'], ['Ceiling Channel  brand 3m', 'CC-300', 'Ceilings', '9,840', 'R 1,476,000', '26.1%', 'Active'], ['Acoustic Insulation 50mm', 'ACI-050', 'Insulation', '3,240', 'R 1,134,000', '22.5%', 'Review'], ['Screws Fine Thread 25mm', 'SCR-025', 'Accessories', '42,100', 'R 842,000', '38.6%', 'Active']], insights: [['Margin watch', '146 products currently sell below their configured margin target.'], ['Catalogue hygiene', 'Review 1,126 inactive products and duplicate descriptions.'], ['Growth products', 'Insulation and acoustic products show the strongest six-month growth.']] },
+            'Inventory': { desc: 'Stock availability, valuation, ageing, replenishment and branch-to-branch movement.', tabs: ['Inventory Overview', 'Stock on Hand', 'Stock Valuation', 'Stock Ageing', 'Reorder & Shortages', 'Transfers', 'Stock Adjustments', 'Stock Counts'], metrics: [['Stock Value', 'R 86.4m', 'At weighted average cost', 'green'], ['Active SKUs', '12,840', 'Across 100 stores', 'green'], ['Low Stock Items', '486', 'Reorder action required', 'orange'], ['Out of Stock', '74', 'Across 29 stores', 'red'], ['Stock Turn', '5.8x', 'Annualised turnover', 'gold']], chart: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'], series: [87, 84, 82, 79, 76, 72], headers: ['Product', 'SKU', 'Stores Affected', 'Qty Available', 'Stock Value', 'Days Cover', 'Status'], rows: [['Premium Gypsum Board 12.5mm', 'GYB-1250', '8', '2,840', 'R 653,200', '12', 'Low stock'], ['Metal Stud 64mm', 'MST-064', '2', '18,420', 'R 1,105,200', '38', 'Healthy'], ['Jointing Compound 20kg', 'JTC-020', '14', '620', 'R 111,600', '5', 'Critical'], ['Ceiling Channel 3m', 'CC-300', '6', '1,240', 'R 186,000', '9', 'Low stock'], ['Acoustic Insulation 50mm', 'ACI-050', '3', '0', 'R 0', '0', 'Out of stock'], ['Screws Fine Thread 25mm', 'SCR-025', '1', '32,800', 'R 65,600', '54', 'Healthy']], insights: [['Stockout exposure', '74 SKUs are out of stock in at least one branch.'], ['Ageing inventory', 'R 6.8m of stock has been held for more than 180 days.'], ['Transfer opportunity', '18 branches have excess stock that can cover shortages elsewhere.']] },
+            'Sales': { desc: 'Sales revenue, transactions, margins, channels, returns and store-level sales activity.', tabs: ['Sales Overview', 'Sales by Store', 'Sales by Product', 'Sales by Customer', 'Sales by Category', 'Returns & Credits', 'Discount Analysis', 'Salesperson Performance'], metrics: [['Sales MTD', 'R 48.6m', '▲ 8.4% vs last month', 'green'], ['Transactions', '37,842', '▲ 5.7% vs last month', 'green'], ['Average Basket', 'R 1,284', '▲ 3.1%', 'green'], ['Gross Profit', 'R 14.2m', '29.2% margin', 'green'], ['Returns & Credits', 'R 428k', '0.88% of sales', 'orange']], chart: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'], series: [58, 63, 70, 72, 81, 93], headers: ['Store / Channel', 'Transactions', 'Sales MTD', 'Gross Profit', 'Avg Basket', 'vs Last Month'], rows: [['Sandton City', '1,842', 'R 1,240,500', 'R 401,922', 'R 673', '+18.6%'], ['Menlyn', '1,704', 'R 1,118,200', 'R 344,406', 'R 656', '+14.2%'], ['Gateway', '1,628', 'R 1,045,800', 'R 309,557', 'R 643', '+11.7%'], ['Canal Walk', '1,512', 'R 986,400', 'R 306,968', 'R 652', '+8.3%'], ['Mall of Africa', '1,468', 'R 954,700', 'R 273,999', 'R 650', '+7.9%'], ['Mthatha', '286', 'R 118,400', 'R 21,075', 'R 414', '-22.4%']], insights: [['Sales momentum', 'Sales are 8.4% ahead of the previous month at the same point.'], ['Discount control', 'Discounts total R 1.16m, equal to 2.4% of gross sales.'], ['Returns monitoring', 'Returns are concentrated in 16 stores and 3 product categories.']] },
+            'Purchasing': { desc: 'Purchase orders, supplier commitments, goods received, landed costs and procurement cycle.', tabs: ['Purchasing Overview', 'Purchase Orders', 'Pending Approvals', 'Goods Received', 'Supplier Invoices', 'Landed Cost', 'Open Orders', 'Purchase Analysis'], metrics: [['Purchase Orders MTD', '486', 'R 29.8m committed', 'green'], ['Awaiting Approval', '28', 'R 2.6m value', 'orange'], ['Open Order Value', 'R 8.4m', 'Across 142 orders', 'gold'], ['Received MTD', 'R 24.1m', '81% of ordered value', 'green'], ['Overdue Orders', '17', 'Supplier follow-up needed', 'red']], chart: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'], series: [48, 56, 59, 68, 73, 85], headers: ['PO Number', 'Supplier', 'Order Date', 'Expected Date', 'Order Value', 'Received', 'Status'], rows: [['PO-2026-0482', 'National Building Supplies', '02 Nov', '12 Nov', 'R 840,000', '65%', 'Part received'], ['PO-2026-0479', 'Global Hardware Importers', '30 Oct', '08 Nov', 'R 1,240,000', '0%', 'Overdue'], ['PO-2026-0476', 'Cape Trade Wholesale', '28 Oct', '10 Nov', 'R 620,000', '100%', 'Received'], ['PO-2026-0471', 'ProBuild Distribution', '25 Oct', '15 Nov', 'R 1,480,000', '0%', 'On order'], ['PO-2026-0468', 'Eastern Materials', '22 Oct', '06 Nov', 'R 420,000', '40%', 'Overdue'], ['PO-2026-0464', 'Metro Logistics', '20 Oct', '11 Nov', 'R 185,000', '100%', 'Received']], insights: [['Approval queue', '28 purchase orders worth R 2.6m are waiting for approval.'], ['Late deliveries', '17 orders are past their expected delivery date.'], ['Landed cost review', '6 container plans are awaiting final landed-cost allocation.']] },
+            'Planning': { desc: 'Demand forecasting, material requirements, replenishment proposals and container planning.', tabs: ['Planning Overview', 'MRP', 'Demand Forecast', 'Replenishment', 'Container Planner', 'Procurement Plan', 'Exceptions'], metrics: [['Items Planned', '12,840', 'Across all active products', 'green'], ['Shortage Items', '486', 'Require replenishment', 'orange'], ['Purchase Proposals', '214', 'R 8.2m suggested value', 'gold'], ['Production Proposals', '38', 'Review capacity and lead times', 'info'], ['Stock Coverage', '34 days', 'Network weighted average', 'green']], chart: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'], series: [51, 58, 63, 69, 76, 88], headers: ['Item / Material', 'SKU', 'Demand 30 Days', 'Available', 'Suggested Qty', 'Required By', 'Priority'], rows: [['Jointing Compound 20kg', 'JTC-020', '2,800', '620', '2,180', '14 Nov', 'Critical'], ['Premium Gypsum Board 12.5mm', 'GYB-1250', '4,200', '2,840', '1,360', '18 Nov', 'High'], ['Acoustic Insulation 50mm', 'ACI-050', '1,200', '0', '1,200', '16 Nov', 'Critical'], ['Ceiling Channel 3m', 'CC-300', '1,800', '1,240', '560', '21 Nov', 'Medium'], ['Metal Stud 64mm', 'MST-064', '6,400', '18,420', '0', '—', 'Healthy'], ['Screws Fine Thread 25mm', 'SCR-025', '9,200', '32,800', '0', '—', 'Healthy']], insights: [['Demand outlook', 'Forecast demand is 7.6% higher than the previous 30-day period.'], ['Supplier lead times', 'Long-lead imported items should be ordered before 18 November.'], ['Container utilisation', 'Three planned containers are below 75% estimated volume utilisation.']] },
+            'Reports': { desc: 'Management reporting, operational scorecards, audit trails and scheduled report packs.', tabs: ['Report Centre', 'Executive Summary', 'Store Scorecard', 'Sales Reports', 'Financial Reports', 'Inventory Reports', 'Audit Reports', 'Scheduled Reports'], metrics: [['Available Reports', '64', 'Across 8 report groups', 'green'], ['Scheduled Reports', '18', '12 delivered successfully', 'green'], ['Reports Run MTD', '428', 'By 26 authorised users', 'green'], ['Pending Exports', '3', 'Large reports processing', 'orange'], ['Data Refresh', '07:15', 'Last successful refresh today', 'gold']], chart: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'], series: [42, 55, 61, 68, 78, 94], headers: ['Report Name', 'Category', 'Last Run', 'Frequency', 'Owner', 'Status'], rows: [['Store Performance Scorecard', 'Stores', '09 Nov 07:15', 'Daily', 'Management', 'Ready'], ['Monthly Profit & Loss', 'Financials', '08 Nov 18:30', 'Monthly', 'Finance', 'Ready'], ['Stock Ageing by Branch', 'Inventory', '09 Nov 06:45', 'Daily', 'Inventory', 'Ready'], ['Customer Debtors Age Analysis', 'Customers', '08 Nov 17:00', 'Weekly', 'Credit Control', 'Ready'], ['Supplier Delivery Performance', 'Purchasing', '07 Nov 16:20', 'Weekly', 'Procurement', 'Ready'], ['Salesperson Commission', 'Sales', '08 Nov 19:00', 'Monthly', 'HR / Finance', 'Ready']], insights: [['Executive pack', 'The weekly executive pack is configured for Monday at 07:00.'], ['Data quality', 'Two branches have not completed yesterday’s stock reconciliation.'], ['Audit readiness', 'All posted financial journals have user and timestamp references.']] },
+            'Administration': { desc: 'System configuration, users, roles, stores, approval workflows and integration health.', tabs: ['Administration Overview', 'Users & Roles', 'Store Setup', 'Approval Workflows', 'System Parameters', 'Audit Log', 'Integrations', 'Notifications'], metrics: [['Active Users', '248', 'Across 100 stores', 'green'], ['Active Stores', '100', '5 regions configured', 'green'], ['Pending Access Requests', '7', 'Awaiting administrator review', 'orange'], ['Open Audit Alerts', '3', 'Require investigation', 'red'], ['API Availability', '99.94%', 'Last 30 days', 'green']], chart: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'], series: [95, 97, 96, 98, 99, 99], headers: ['User / Service', 'Area', 'Last Activity', 'Role / Version', 'Access', 'Status'], rows: [['Thandi Mokoena', 'Sandton City', '09 Nov 07:42', 'Store Manager', 'Branch', 'Active'], ['Michael Dube', 'Menlyn', '09 Nov 07:39', 'Cash Office', 'Branch', 'Active'], ['ApexAPI Service', 'Integration', '09 Nov 07:15', 'v2.8.1', 'System', 'Healthy'], ['Finance Admin', 'Head Office', '08 Nov 18:12', 'Finance Admin', 'Global', 'Active'], ['Inventory Sync', 'Integration', '09 Nov 07:10', 'v1.9.4', 'System', 'Warning'], ['Pending User 0249', 'Gateway', '—', 'Sales Clerk', 'Branch', 'Pending']], insights: [['Security review', '7 access requests await role and branch-scope approval.'], ['Integration health', 'Inventory sync has 3 delayed jobs awaiting retry.'], ['Audit controls', '3 unusual after-hours login events require review.']] }
+        };
+        function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+        function dashboardCurrencySettings() {
+            const parameters = window.parent?.BackOfficeParameters || window.BackOfficeParameters || {};
+            const getValue = (...names) => {
+                for (const name of names) {
+                    const key = Object.keys(parameters).find(k => k.toLowerCase() === name.toLowerCase());
+                    if (key && parameters[key] !== null && parameters[key] !== undefined && String(parameters[key]).trim() !== '')
+                        return String(parameters[key]).trim();
+                }
+                return '';
+            };
+            return {
+                symbol: getValue('CurrencySymbol', 'currency_symbol') || 'R',
+                culture: getValue('culture_info', 'CultureInfo', 'cultureInfo') || 'en-ZA'
+            };
+        }
+
+        function dashboardFormatNumber(value, minimumFractionDigits = 2, maximumFractionDigits = 2) {
+            const { culture } = dashboardCurrencySettings();
+            let locale = culture;
+            try { new Intl.NumberFormat(locale); } catch { locale = 'en-ZA'; }
+            return new Intl.NumberFormat(locale, {
+                minimumFractionDigits,
+                maximumFractionDigits
+            }).format(Number(value || 0));
+        }
+
+        function dashboardFormatMoney(value) {
+            const { symbol } = dashboardCurrencySettings();
+            return `${symbol} ${dashboardFormatNumber(value, 2, 2)}`;
+        }
+
+        function localizeDashboardCurrencyMarkup(markup) {
+            const { symbol } = dashboardCurrencySettings();
+            return String(markup).replace(/([+-]?)R\s?([\d,]+(?:\.\d+)?)([mk]?)/gi, (_, sign, raw, suffix) => {
+                const amount = Number(raw.replace(/,/g, ''));
+                if (!Number.isFinite(amount)) return _;
+                const decimals = suffix ? 1 : 2;
+                return `${sign}${symbol} ${dashboardFormatNumber(amount, decimals, decimals)}${suffix}`;
+            }).replace(/Inventory Value \(ZAR\)/gi, `Inventory Value (${symbol})`)
+                .replace(/Global Stock Value \(ZAR\)/gi, `Global Stock Value (${symbol})`)
+                .replace(/ZAR\s*\(R\)/gi, `${symbol} (${dashboardCurrencySettings().culture})`);
+        }
+
+        function productOverviewPage() {
+            const age = [
+                { label: '0-30 Days', value: 'R21,027,260.11', pct: 65, color: '#3d78ca' },
+                { label: '31-60 Days', value: 'R2,862,220.91', pct: 9, color: '#43c98b' },
+                { label: '61-90 Days', value: 'R988,485.48', pct: 3, color: '#efbd45' },
+                { label: '91-180 Days', value: 'R2,079,829.78', pct: 6, color: '#f47b45' },
+                { label: '180+ Days', value: 'R5,147,767.71', pct: 16, color: '#e9435b' }
+            ];
+            const revenue = [
+                { label: 'BitZim - BitZimbabwe', value: 'R102,652,673.90', pct: 54.87, color: '#18bd60' },
+                { label: 'Bit Drywall - BitDenver', value: 'R38,123,009.36', pct: 20.38, color: '#347de1' },
+                { label: 'Bit Drywall - BitPolokwane', value: 'R19,119,930.01', pct: 10.22, color: '#f39a00' },
+                { label: 'Bit Botswana - BitGaborone', value: 'R15,013,944.53', pct: 8.03, color: '#8050dc' },
+                { label: 'Bit Drywall - BitNelspruit', value: 'R12,160,934.49', pct: 6.50, color: '#e83f91' }
+            ];
+            const fast = [
+                ['SINIAT BOARD 6.4X1.2X3.0', 55963], ['SINIAT CORNER BEAD 25X25X3.0', 56390],
+                ['SINIAT BOARD 6.4X0.9X3.6', 62269], ['SA PLASTER TRIM 9MMX3.6', 65108],
+                ['BIT CEILING TILE WHITE 8X1.2X600', 74059], ['SA CROSS TEE GALVANIZED T32X1.2', 103033],
+                ['SA WALL ANGLE GALVANIZED (1X1) 3.6', 133694], ['SA CROSS TEE WHITE T38X1.2', 137857],
+                ['SINIAT BOARD 6.4X1.2X3.6', 176307], ['BIT CROSS TEE GALVANIZED T32X1.2', 327290]
+            ];
+            const branches = [
+                ['(001) BitGaborone', '1,009', '0.866', 'R1,395,615.25'], ['(002) BitFrancistown', '1,009', '0.866', 'R863,883.43'],
+                ['(003) BitMaun', '1,007', '0.866', 'R605,362.92'], ['(001) BitMalawi', '1,010', '260.000', 'R1,287,096.37'],
+                ['(001) BitMatola', '1,430', '3.783', 'R2,295,541.03'], ['(002) BitMaputo', '1,423', '3.783', 'R381,528.99'],
+                ['(003) BitZimpeto', '1,423', '3.783', 'R342,553.65'], ['(004) BitXaiXai', '1,424', '3.783', 'R285,688.58'],
+                ['(005) BitBeira', '1,428', '3.783', 'R788,821.37'], ['(001) BitDenver', '1,034', '1.000', 'R9,657,766.51'],
+                ['(002) BitBoksburg', '1,006', '1.000', 'R403,587.35'], ['(003) BitLanseria', '1,004', '1.000', 'R10,266.41']
+            ];
+            const donut = (data, label) => {
+                // Match the Store Target Achievement donut: compact ring, clear centre and legend alongside.
+                const circumference = 2 * Math.PI * 57; let offset = 0;
+                const arcs = data.map(x => { const dash = circumference * x.pct / 100; const element = `<circle cx="80" cy="80" r="57" fill="none" stroke="${x.color}" stroke-width="17" stroke-linecap="butt" stroke-dasharray="${dash} ${circumference - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 80 80)"/>`; offset += dash; return element; }).join('');
+                return `<svg class="product-donut" viewBox="0 0 160 160" role="img" aria-label="${label}">${arcs}<circle cx="80" cy="80" r="40" fill="#fff"/><text x="80" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#183653">${label}</text><text x="80" y="91" text-anchor="middle" font-size="7" fill="#718198">Analysis</text></svg>`;
+            };
+            const ageLegend = age.map(x => `<div><i class="swatch" style="background:${x.color}"></i><span>${x.label}</span><b>${x.pct}%</b></div>`).join('');
+            const revLegend = revenue.map(x => `<div><i class="swatch" style="background:${x.color}"></i><span>${esc(x.label)} | ${x.value}</span><b>${x.pct.toFixed(1)}%</b></div>`).join('');
+            const fastRows = fast.map((x, i) => `<div class="product-fast-row"><span class="product-fast-name">${esc(x[0])}</span><div class="product-fast-track"><div class="product-fast-fill ${i === 9 ? 'top' : ''}" style="width:${x[1] / 327290 * 100}%"></div></div><b class="product-fast-value">${x[1].toLocaleString('en-ZA')}</b></div>`).join('');
+            const branchRows = branches.map(x => `<tr><td>${esc(x[0])}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td></tr>`).join('');
+            return localizeDashboardCurrencyMarkup(`
+                                    <div class="product-overview">
+                                        <div class="product-kpis">
+                                            <div class="product-kpi" style="--kpi-color:#c92727" data-icon="!"><div class="product-kpi-label">Locked Money</div><div class="product-kpi-value">R25.84m</div><div class="product-kpi-foot">Old stock R11.33m</div></div>
+                                            <div class="product-kpi" style="--kpi-color:#172d9a" data-icon="◉"><div class="product-kpi-label">Inventory Value</div><div class="product-kpi-value">R32.11m</div><div class="product-kpi-foot">Stock quantity 36,428</div></div>
+                                            <div class="product-kpi" style="--kpi-color:#168548" data-icon="✓"><div class="product-kpi-label">Forecast Confidence</div><div class="product-kpi-value">R12.50m</div><div class="product-kpi-foot">Forecast value R5.49m</div></div>
+                                            <div class="product-kpi" style="--kpi-color:#2456d8" data-icon="▣"><div class="product-kpi-label">Products to Purchase</div><div class="product-kpi-value">0</div><div class="product-kpi-foot">Old stock 35.28%</div></div>
+                                            <div class="product-kpi" style="--kpi-color:#650b91" data-icon="⇄"><div class="product-kpi-label">Transfer Opportunities</div><div class="product-kpi-value">0</div><div class="product-kpi-foot">Potential transfer value</div></div>
+                                            <div class="product-kpi" style="--kpi-color:#666" data-icon="⇅"><div class="product-kpi-label">Dead Stock</div><div class="product-kpi-value">0</div><div class="product-kpi-foot">Sitting stock value</div></div>
+                                        </div>
+                                        <div class="product-overview-grid">
+                                            <main class="product-overview-main">
+                                                <div class="product-overview-charts">
+                                                    <section class="panel"><div class="panelhead"><div><div class="ptitle">Stock Age Analysis</div><div class="psub">Global inventory value by stock age</div></div><span class="section-note">R32.11m total</span></div><div class="panelbody"><div class="product-chart-content">${donut(age, 'Stock Age')}<div class="product-donut-legend">${ageLegend}<div class="product-legend-total"><b>Global Stock Value (ZAR)</b><strong>R32,105,563.99</strong></div>${age.map(x => `<div><span>${x.label}</span><b>${x.value}</b></div>`).join('')}</div></div><a class="product-report-action" href="#" onclick="toast('Stock age analysis opened');return false"><span class="product-report-action-icon" aria-hidden="true">▤</span><span class="product-report-action-label">View Full Analysis</span><span class="product-report-action-arrow" aria-hidden="true">→</span></a></div></section>
+                                                    <section class="panel"><div class="panelhead"><div><div class="ptitle">Branch Revenue Analysis</div><div class="psub">Revenue contribution by branch</div></div><span class="section-note">Top 5 branches</span></div><div class="panelbody"><div class="product-chart-content">${donut(revenue, 'Revenue')}<div class="product-donut-legend">${revLegend}</div></div><a class="product-report-action" href="#" onclick="toast('Branch revenue analysis opened');return false"><span class="product-report-action-icon" aria-hidden="true">▥</span><span class="product-report-action-label">View Full Analysis</span><span class="product-report-action-arrow" aria-hidden="true">→</span></a></div></section>
+                                                </div>
+                                                <div class="product-bottom-grid">
+                                                    <section class="panel"><div class="panelhead"><div><div class="ptitle">Fast-Moving Products (Top 10)</div><div class="psub">Global top products by quantity sold</div></div></div><div class="panelbody"><div class="product-fast-chart">${fastRows}</div><a class="product-report-action" href="#" onclick="toast('Fast-moving products report opened');return false"><span class="product-report-action-icon" aria-hidden="true">▦</span><span class="product-report-action-label">View Full Analysis</span><span class="product-report-action-arrow" aria-hidden="true">→</span></a></div></section>
+                                                    <section class="panel"><div class="panelhead"><div><div class="ptitle">Stock Value by Branch</div><div class="psub">Inventory value and product count per branch</div></div></div><div class="product-branch-table scroll"><table class="store-table"><thead><tr><th>Branch</th><th>Products</th><th>Rate</th><th>Inventory Value (ZAR)</th></tr></thead><tbody>${branchRows}</tbody></table></div><div class="panelbody"><a class="product-report-action" href="#" onclick="toast('Detailed stock value report opened');return false"><span class="product-report-action-icon" aria-hidden="true">▤</span><span class="product-report-action-label">View Detailed Stock Value</span><span class="product-report-action-arrow" aria-hidden="true">→</span></a></div></section>
+                                                </div>
+                                            </main>
+                                            <aside class="product-overview-side">
+                                                <section class="panel"><div class="panelhead"><div><div class="ptitle">Product Performance Snapshot</div><div class="psub">Quick inventory management indicators</div></div></div><div class="panelbody">
+                                                    <div class="small-stat"><span>Global stock value</span><b>R32.11m</b></div>
+                                                    <div class="small-stat"><span>Stock quantity</span><b>36,428</b></div>
+                                                    <div class="small-stat"><span>Stock aged over 180 days</span><b>16%</b></div>
+                                                    <div class="small-stat"><span>Largest branch revenue</span><b>BitZimbabwe</b></div>
+                                                    <div class="small-stat"><span>Top fast-moving product</span><b>BIT CROSS TEE</b></div>
+                                                </div></section>
+                                                <section class="panel"><div class="panelhead"><div><div class="ptitle">Product Watchlist</div><div class="psub">Potential inventory issues</div></div><span class="tag warn">Review</span></div><div class="panelbody">
+                                                    <div class="insight"><div class="insight-icon">!</div><div><b>Old stock exposure</b><span>Review inventory aged over 180 days</span></div></div>
+                                                    <div class="insight"><div class="insight-icon">⇄</div><div><b>Transfer opportunities</b><span>Identify branches with surplus and shortage stock</span></div></div>
+                                                    <div class="insight"><div class="insight-icon">▣</div><div><b>Purchase planning</b><span>Review items requiring replenishment</span></div></div>
+                                                </div></section>
+                                                <section class="panel product-ai-panel"><div class="panelhead"><div><div class="ptitle">Product AI</div><div class="product-ai-subtitle">Hi, Goddie Ask Legend AI</div><div class="psub">Ask me anything about your inventory</div></div></div><div class="product-ai-body" id="productAiMessages"></div><div class="product-ai-compose"><input id="productAiInput" placeholder="Ask about your inventory..." onkeydown="if(event.key==='Enter')sendProductAiMessage()"><button type="button" onclick="sendProductAiMessage()" aria-label="Send">➤</button></div></section>
+                                            </aside>
+                                        </div>
+                                    </div>`);
+        }
+        function sendProductAiMessage() {
+            const input = document.getElementById('productAiInput'); const message = input?.value?.trim(); if (!message) return;
+            const body = document.getElementById('productAiMessages');
+            if (body) body.innerHTML = `<div style="background:#e7eef7;border-radius:7px;padding:8px;margin-bottom:8px;color:#183653">${esc(message)}</div><div style="color:#7b8795">AI chat interface is displayed here. Connect it to your inventory assistant API to receive answers.</div>`;
+            input.value = '';
+        }
+        function initializeProductFilterControls() {
+            const from = document.getElementById('productPeriodFrom');
+            const to = document.getElementById('productPeriodTo');
+            const store = document.getElementById('productDashboardStore');
+            if (!from || !to || !store) return;
+
+            const defaultFrom = dashboardPeriods[0]?.period;
+            const current = dashboardPeriods.find(p => p.isCurrent);
+            const defaultTo = current?.period ?? dashboardPeriods[dashboardPeriods.length - 1]?.period;
+            if (defaultFrom !== undefined) from.value = String(defaultFrom);
+            if (defaultTo !== undefined) to.value = String(defaultTo);
+
+            const mainStore = document.getElementById('dashboardStore');
+            if (mainStore && mainStore.value) store.value = mainStore.value;
+        }
+
+        function buildProductFilterBar() {
+            const periodOptions = dashboardPeriods.map(p => {
+                const label = new Date(p.startDate + 'T00:00:00')
+                    .toLocaleDateString('en-ZA', { month: 'short', year: 'numeric' });
+                return `<option value="${p.period}">${esc(label)}</option>`;
+            }).join('');
+
+            const storeOptions = dashboardStores.map(s =>
+                `<option value="${esc(s.code)}">${esc(s.code + ' - ' + (s.displayName || s.code))}</option>`
+            ).join('');
+
+            return `<div class="product-filterbar">
+                                    <div class="field"><label for="productPeriodFrom">Period From</label>
+                                        <select id="productPeriodFrom" ${dashboardPeriods.length ? '' : 'disabled'}>${periodOptions}</select></div>
+                                    <div class="field"><label for="productPeriodTo">Period To</label>
+                                        <select id="productPeriodTo" ${dashboardPeriods.length ? '' : 'disabled'}>${periodOptions}</select></div>
+                                    <div class="field"><label for="productDashboardStore">Branch / Store</label>
+                                        <select id="productDashboardStore"><option value="">All Stores</option>${storeOptions}</select></div>
+                                    <button type="button" class="btn primary" onclick="applyProductOverviewFilters()">Apply</button>
+                                </div>`;
+        }
+
+        function getProductFilterSummary() {
+            const from = dashboardPeriods.find(p => p.period === Number(document.getElementById('productPeriodFrom')?.value));
+            const to = dashboardPeriods.find(p => p.period === Number(document.getElementById('productPeriodTo')?.value));
+            const store = document.getElementById('productDashboardStore');
+            if (!from || !to) return 'Select a reporting period and store, then Apply.';
+            const storeLabel = store?.value ? store.options[store.selectedIndex]?.textContent : 'All Stores';
+            return `${dashboardDate(from.startDate)} to ${dashboardDate(to.endDate)} · ${storeLabel}`;
+        }
+
+        function applyProductOverviewFilters() {
+            const fromSelect = document.getElementById('productPeriodFrom');
+            const toSelect = document.getElementById('productPeriodTo');
+            const storeSelect = document.getElementById('productDashboardStore');
+            if (!fromSelect || !toSelect || !storeSelect) return;
+
+            const fromIndex = dashboardPeriods.findIndex(p => p.period === Number(fromSelect.value));
+            const toIndex = dashboardPeriods.findIndex(p => p.period === Number(toSelect.value));
+            if (fromIndex < 0 || toIndex < 0 || fromIndex > toIndex) {
+                toast('Please select a valid reporting period range.');
+                return;
+            }
+
+            const note = document.getElementById('productFilterNote');
+            if (note) note.textContent = getProductFilterSummary();
+            toast('Product overview filters applied');
+        }
+
+        function modulePage(name, section) {
+            const d = moduleData[name]; if (!d) return '';
+            const active = section || d.tabs[0];
+            if (name === 'Products' && active === 'Product Overview') {
+                const productTabs = d.tabs.map(t => `<button class="${t === active ? 'active' : ''}" onclick="renderModule('Products','${t}')">${t}</button>`).join('');
+                return localizeDashboardCurrencyMarkup(`<div class="module-intro product-overview-toolbar">
+                                        <div class="product-overview-heading">
+                                            <div class="module-title">Products · Product Overview</div>
+                                            <div class="module-desc">${esc(d.desc)} <span class="muted">Inventory and product performance overview</span></div>
+                                        </div>
+                                        <div class="product-toolbar-right">
+                                            ${buildProductFilterBar()}
+                                            <div class="module-actions">
+                                                <button class="btn" onclick="toast('Product overview export prepared')">⇩ Export</button>
+                                                <button class="btn primary" onclick="toast('Product overview refreshed')">↻ Refresh</button>
+                                            </div>
+                                        </div>
+                                        <div class="product-filter-note" id="productFilterNote">${getProductFilterSummary()}</div>
+                                    </div><div class="subnav">${productTabs}</div>${productOverviewPage()}`);
+            }
+            const tabs = d.tabs.map(t => `<button class="${t === active ? 'active' : ''}" onclick="renderModule('${name}','${t.replace(/'/g, "\\'")}')">${t}</button>`).join('');
+            const kpis = d.metrics.map(m => `<div class="kpi ${m[3] || ''}"><div class="kpi-label">${m[0]}</div><div class="metric">${m[1]}</div><div class="metric-foot">${m[2]}</div></div>`).join('');
+            const bars = d.series.map((v, i) => `<div class="module-bar ${i === 5 ? 'gold' : i === 4 ? 'green' : ''}" style="height:${v}%"><span>${d.chart[i]}</span></div>`).join('');
+            const rows = d.rows.map((r, i) => `<tr>${r.map((v, j) => `<td class="${j === 0 ? 'code' : ''}">${j === r.length - 1 ? `<span class="tag ${/critical|overdue|warning|late|review|pending|out of stock/i.test(v) ? 'warn' : 'good'}">${esc(v)}</span>` : esc(v)}</td>`).join('')}</tr>`).join('');
+            const headers = d.headers.map(h => `<th>${esc(h)}</th>`).join('');
+            const insights = d.insights.map((x, i) => `<div class="module-insight"><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('');
+            return localizeDashboardCurrencyMarkup(`<div class="module-intro"><div><div class="module-title">${esc(name)} · ${esc(active)}</div><div class="module-desc">${esc(d.desc)} <span class="muted">Illustrative data · November 2026</span></div></div><div class="module-actions"><button class="btn" onclick="toast('Filters opened for ${esc(name)}')">⚑ Filters</button><button class="btn" onclick="toast('Export prepared for ${esc(active)}')">⇩ Export</button><button class="btn primary" onclick="toast('${esc(active)} report refreshed')">↻ Refresh</button></div></div><div class="subnav">${tabs}</div><section class="module-kpis">${kpis}</section><div class="module-insights">${insights}</div><div class="module-grid"><div><section class="panel"><div class="panelhead"><div><div class="ptitle">${esc(active)} · Six-month trend</div><div class="psub">Illustrative monthly activity index across the business</div></div><span class="tag info">Jun – Nov 2026</span></div><div class="panelbody"><div class="module-chart">${bars}</div><div class="module-legend"><span><i style="background:#47799f"></i>Monthly activity</span><span><i style="background:#398b68"></i>Prior period</span><span><i style="background:#d0a34e"></i>Current month</span></div></div></section><section class="panel"><div class="panelhead"><div><div class="ptitle">${esc(active)} · Detailed report</div><div class="psub">Sample records for demonstration — values are not connected to live ERP data</div></div><div class="module-table-tools"><input placeholder="Search this report…" oninput="filterTable(this)"><button class="btn" onclick="toast('Report details opened')">View details</button></div></div><div class="scroll"><table class="module-data-table"><thead><tr>${headers}</tr></thead><tbody>${rows}</tbody></table></div></section></div><aside><section class="panel"><div class="panelhead"><div><div class="ptitle">Management Summary</div><div class="psub">Highlights and recommended actions</div></div></div><div class="panelbody">${d.insights.map(x => `<div class="insight"><div class="insight-icon">•</div><div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div></div>`).join('')}</div></section><section class="panel"><div class="panelhead"><div><div class="ptitle">Quick Actions</div><div class="psub">Common ${esc(name.toLowerCase())} tasks</div></div></div><div class="panelbody"><div class="quicklinks">${d.tabs.slice(0, 4).map((t, i) => `<div class="quick" onclick="renderModule('${name}','${t.replace(/'/g, "\\'")}')"><span class="quickicon">${['▤', '▥', '＋', '↗'][i]}</span><span><b>${esc(t)}</b><small>Open ${esc(t.toLowerCase())}</small></span></div>`).join('')}</div></div></section><section class="panel"><div class="panelhead"><div><div class="ptitle">Report Controls</div><div class="psub">Demonstration controls</div></div></div><div class="panelbody"><div class="small-stat"><span>Reporting period</span><b>November 2026</b></div><div class="small-stat"><span>Business scope</span><b>All stores</b></div><div class="small-stat"><span>Currency</span><b>${dashboardCurrencySettings().symbol} (${dashboardCurrencySettings().culture})</b></div><div class="small-stat"><span>Data status</span><b class="up">Sample data</b></div></div></section></aside></div>`);
+        }
+        function selectTab(button) {
+            document.querySelectorAll('.tab').forEach(x => x.classList.remove('active')); button.classList.add('active');
+            const name = button.dataset.module; document.getElementById('contextText').textContent = name + ' · ' + (name === 'Stores Performance' ? 'Consolidated view across all branches' : 'Management reports and operational information');
+            const stores = name === 'Stores Performance'; document.getElementById('storesView').style.display = stores ? 'block' : 'none'; document.getElementById('moduleView').style.display = stores ? 'none' : 'block';
+            if (!stores) {
+                document.getElementById('moduleView').innerHTML = modulePage(name);
+                if (name === 'Products') initializeProductFilterControls();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function renderModule(name, section) {
+            document.getElementById('moduleView').innerHTML = modulePage(name, section);
+            document.querySelectorAll('.subnav button').forEach(b => b.classList.toggle('active', b.textContent === section));
+            if (name === 'Products' && section === 'Product Overview') initializeProductFilterControls();
+        }
+
+        function openDashboardQuickAction(action) {
+            if (action === 'targets') {
+                openStoreTargetModal();
+                return;
+            }
+
+            const routes = {
+                compare: { module: 'Sales', section: 'Sales by Store', message: 'Store comparison opened.' },
+                regional: { module: 'Reports', section: 'Store Scorecard', message: 'Regional performance report opened.' },
+                exceptions: { module: 'Planning', section: 'Exceptions', message: 'Exception centre opened.' }
+            };
+            const route = routes[action];
+            if (!route) return;
+
+            const tab = document.querySelector(`.tab[data-module="${route.module}"]`);
+            if (!tab) {
+                toast(`Unable to open ${route.module}.`);
+                return;
+            }
+
+            selectTab(tab);
+            renderModule(route.module, route.section);
+            const view = document.getElementById('moduleView');
+            if (view) view.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            toast(route.message);
+        }
+
+        function filterTable(input) { const q = input.value.toLowerCase(); input.closest('.panel').querySelectorAll('tbody tr').forEach(r => r.style.display = r.textContent.toLowerCase().includes(q) ? '' : 'none'); }
+
+        // Resolve central API configuration from this page or any ancestor frame.
+        function getCentralApiHost() {
+            let frame = window;
+            const visited = [];
+
+            while (frame && !visited.includes(frame)) {
+                visited.push(frame);
+                try {
+                    if (typeof frame.apiUrl === 'function' &&
+                        typeof frame.getApiHeaders === 'function') return frame;
+                    if (frame === frame.parent) break;
+                    frame = frame.parent;
+                } catch (error) {
+                    break;
+                }
+            }
+
+            try {
+                const opener = window.opener;
+                if (opener && typeof opener.apiUrl === 'function' &&
+                    typeof opener.getApiHeaders === 'function') return opener;
+            } catch (error) { }
+
+            throw new Error('Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening the dashboard.');
+        }
+
+        const API_HOST = getCentralApiHost();
+        const DASHBOARD_API_ROOT = API_HOST.apiUrl('api').replace(/\/+$/, '');
+        let dashboardPeriods = [];
+        let dashboardStores = [];
+
+        function dashboardRequestHeaders(extraHeaders = {}) {
+            return API_HOST.getApiHeaders({
+                Accept: 'application/json',
+                ...extraHeaders
+            });
+        }
+
+        async function dashboardGet(url) {
+            const headers = dashboardRequestHeaders();
+            const response = await API_HOST.apiFetch(url, { method: 'GET', headers, credentials: 'same-origin' });
+            const raw = await response.text();
+            let result = {};
+            try { result = raw ? JSON.parse(raw) : {}; }
+            catch { result = { message: raw }; }
+            if (!response.ok || result.success === false)
+                throw new Error(result.message || result.title || `Request failed (${response.status})`);
+            return result;
+        }
+
+        function showDashboardLoading(message = 'Loading dashboard...') {
+            const overlay = document.getElementById('dashboardLoadingOverlay');
+            const label = document.getElementById('dashboardLoadingMessage');
+            if (!overlay) return;
+            if (label) label.textContent = message;
+            overlay.classList.add('active');
+            overlay.setAttribute('aria-hidden', 'false');
+        }
+
+        function hideDashboardLoading() {
+            const overlay = document.getElementById('dashboardLoadingOverlay');
+            if (!overlay) return;
+            overlay.classList.remove('active');
+            overlay.setAttribute('aria-hidden', 'true');
+        }
+
+        function dashboardDate(value) {
+            if (!value) return '';
+            return new Date(String(value).slice(0, 10) + 'T00:00:00')
+                .toLocaleDateString('en-ZA', { day: '2-digit', month: 'long', year: 'numeric' });
+        }
+
+        async function loadDashboardPeriods() {
+            const from = document.getElementById('periodFrom');
+            const to = document.getElementById('periodTo');
+            from.disabled = to.disabled = true;
+            const result = await dashboardGet(`${DASHBOARD_API_ROOT}/dashboard/periods`);
+            const periods = Array.isArray(result.data) ? result.data : [];
+            if (!periods.length) throw new Error('No configured financial periods were returned.');
+
+            dashboardPeriods = periods.map(p => ({
+                period: Number(p.period ?? p.Period),
+                description: String(p.description ?? p.Description ?? '').trim(),
+                startDate: String(p.startDate ?? p.StartDate ?? '').slice(0, 10),
+                endDate: String(p.endDate ?? p.EndDate ?? '').slice(0, 10),
+                isCurrent: Boolean(p.isCurrent ?? p.IsCurrent)
+            })).filter(p => p.period >= 1 && p.period <= 13 && p.startDate && p.endDate);
+            if (!dashboardPeriods.length) throw new Error('Financial period dates are missing in tblledgerparameters.');
+
+            [from, to].forEach(select => {
+                select.innerHTML = '';
+                dashboardPeriods.forEach(p => {
+                    const option = document.createElement('option');
+                    option.value = String(p.period);
+                    const monthYear = new Date(p.startDate + 'T00:00:00')
+                        .toLocaleDateString('en-ZA', { month: 'long', year: 'numeric' });
+                    option.textContent = `${monthYear} (${dashboardDate(p.startDate)} - ${dashboardDate(p.endDate)})`;
+                    select.appendChild(option);
+                });
+            });
+
+            const currentIndex = dashboardPeriods.findIndex(p => p.isCurrent);
+            from.selectedIndex = 0;
+            to.selectedIndex = currentIndex >= 0 ? currentIndex : dashboardPeriods.length - 1;
+            from.disabled = to.disabled = false;
+        }
+
+        async function loadDashboardStores() {
+            const select = document.getElementById('dashboardStore');
+            select.innerHTML = '<option value="">Loading stores...</option>';
+            select.disabled = true;
+            const result = await dashboardGet(`${DASHBOARD_API_ROOT}/stores`);
+            const stores = Array.isArray(result.data) ? result.data : [];
+            dashboardStores = stores.map(store => ({
+                code: String(store.code ?? store.Code ?? ''),
+                displayName: String(store.displayName ?? store.DisplayName ?? store.alias ?? store.Alias ?? store.description ?? store.Description ?? '')
+            })).filter(store => store.code);
+            select.innerHTML = '<option value="">All Stores</option>';
+            stores.forEach(store => {
+                const code = store.code ?? store.Code ?? '';
+                const alias = store.alias ?? store.Alias ?? '';
+                const description = store.description ?? store.Description ?? '';
+                const displayName = store.displayName ?? store.DisplayName ?? (alias || description);
+                if (!code) return;
+                const option = document.createElement('option');
+                option.value = code;
+                option.textContent = `${code} - ${displayName || code}`;
+                select.appendChild(option);
+            });
+            if (!stores.length) throw new Error('No stores were returned by the API.');
+            select.disabled = false;
+        }
+
+        function dashboardMoney(value) {
+            return dashboardFormatMoney(value);
+        }
+
+        // Short value for the large KPI figure; the exact amount is shown below it.
+        function dashboardCompactMoney(value) {
+            const amount = Number(value || 0);
+            const abs = Math.abs(amount);
+            const sign = amount < 0 ? '-' : '';
+
+            const { symbol } = dashboardCurrencySettings();
+            if (abs >= 1000000)
+                return `${sign}${symbol} ${dashboardFormatNumber(abs / 1000000, 1, 1)}m`;
+            if (abs >= 1000)
+                return `${sign}${symbol} ${dashboardFormatNumber(abs / 1000, 1, 1)}k`;
+
+            return `${sign}${symbol} ${dashboardFormatNumber(abs, 2, 2)}`;
+        }
+
+        function escapeDashboardHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+
+        async function loadSalesPerformance(fromDate, toDate, storeCode) {
+            const chart = document.getElementById('salesTrendChart');
+            const countElement = document.getElementById('salesTrendCount');
+            chart.innerHTML = '<div class="chart-empty">Loading sales performance...</div>';
+            countElement.textContent = 'Loading...';
+
+            const params = new URLSearchParams({ fromDate, toDate });
+            if (storeCode) params.set('store', storeCode);
+
+            const result = await dashboardGet(`${DASHBOARD_API_ROOT}/dashboard/sales-performance?${params}`);
+            const rows = Array.isArray(result.data) ? result.data : [];
+            if (!rows.length) {
+                chart.innerHTML = '<div class="chart-empty">No sales found for the selected filters.</div>';
+                countElement.textContent = '0 months';
+                return;
+            }
+
+            // The API returns one row per store and month. Consolidate stores
+            // into a single monthly series when "All Stores" is selected.
+            const monthly = new Map();
+            rows.forEach(row => {
+                const key = row.monthKey ?? row.MonthKey ?? '';
+                const label = row.monthLabel ?? row.MonthLabel ?? key;
+                if (!monthly.has(key)) monthly.set(key, { key, label, sales: 0, grossProfit: 0 });
+                const item = monthly.get(key);
+                item.sales += Number(row.sales ?? row.Sales ?? 0);
+                item.grossProfit += Number(row.grossProfit ?? row.GrossProfit ?? 0);
+            });
+            const points = [...monthly.values()].sort((a, b) => a.key.localeCompare(b.key));
+            countElement.textContent = `${points.length} months · ${rows.length} store records`;
+
+            const width = Math.max(520, chart.clientWidth || 520);
+            const height = 250;
+            const left = 48, right = 12, top = 14, bottom = 38;
+            const plotW = width - left - right;
+            const plotH = height - top - bottom;
+            const maxValue = Math.max(1, ...points.flatMap(p => [p.sales, p.grossProfit]));
+            const niceMax = Math.ceil(maxValue / (Math.pow(10, Math.floor(Math.log10(maxValue)) - 1) * 2)) *
+                (Math.pow(10, Math.floor(Math.log10(maxValue)) - 1) * 2);
+            const step = niceMax / 4;
+            const groupW = plotW / points.length;
+            const barW = Math.min(30, Math.max(8, groupW * 0.28));
+            const y = value => top + plotH - (value / niceMax) * plotH;
+            const compact = value => {
+                if (value >= 1000000) return (value / 1000000).toFixed(0) + 'm';
+                if (value >= 1000) return (value / 1000).toFixed(0) + 'k';
+                return value.toFixed(0);
+            };
+
+            let svg = `<svg viewBox="0 0 ${width} ${height}" width="100%" height="250" role="img" aria-label="Sales and gross profit by month">`;
+            for (let i = 0; i <= 4; i++) {
+                const value = step * i;
+                const yy = y(value);
+                svg += `<line x1="${left}" y1="${yy}" x2="${width - right}" y2="${yy}" stroke="#e7edf4" stroke-width="1"/>`;
+                svg += `<text x="${left - 8}" y="${yy + 4}" text-anchor="end" fill="#8291a5" font-size="10">${compact(value)}</text>`;
+            }
+            points.forEach((p, i) => {
+                const center = left + groupW * (i + 0.5);
+                const salesX = center - barW - 2;
+                const profitX = center + 2;
+                const salesY = y(Math.max(0, p.sales));
+                const profitY = y(Math.max(0, p.grossProfit));
+                const salesH = Math.max(0, top + plotH - salesY);
+                const profitH = Math.max(0, top + plotH - profitY);
+                const month = p.label.split(' ')[0].slice(0, 3);
+                svg += `<rect x="${salesX}" y="${salesY}" width="${barW}" height="${salesH}" rx="1.5" fill="#35658b"><title>${escapeDashboardHtml(p.label)} · Sales: ${dashboardMoney(p.sales)}</title></rect>`;
+                svg += `<rect x="${profitX}" y="${profitY}" width="${barW}" height="${profitH}" rx="1.5" fill="#d5a348"><title>${escapeDashboardHtml(p.label)} · Gross profit: ${dashboardMoney(p.grossProfit)}</title></rect>`;
+                svg += `<text x="${center}" y="${height - 12}" text-anchor="middle" fill="#8291a5" font-size="10">${escapeDashboardHtml(month)}</text>`;
+            });
+            svg += '</svg>';
+            chart.innerHTML = svg;
+        }
+
+
+        function setKpiValue(id, value) {
+            const element = document.getElementById(id);
+            if (element) element.textContent = value;
+        }
+
+        function renderStoreTargetAchievement(k) {
+            const achieved = Number(k.storesMeetingTarget || 0);
+            const near = Number(k.storesWithinTenPercent || 0);
+            const below = Number(k.storesBelowTarget || 0);
+            const total = Number(k.storesWithConfiguredTarget || 0);
+            const circumference = 2 * Math.PI * 57;
+
+            const segments = [
+                { id: 'targetAchievedArc', value: achieved },
+                { id: 'targetNearArc', value: near },
+                { id: 'targetBelowArc', value: below }
+            ];
+
+            let offset = 0;
+            for (const segment of segments) {
+                const arc = document.getElementById(segment.id);
+                const length = total > 0 ? (segment.value / total) * circumference : 0;
+                arc.setAttribute('stroke-dasharray', `${length} ${circumference - length}`);
+                arc.setAttribute('stroke-dashoffset', `${-offset}`);
+                offset += length;
+            }
+
+            setKpiValue('targetDonutTotal', total.toLocaleString('en-ZA'));
+            setKpiValue('targetAchievedCount', achieved.toLocaleString('en-ZA'));
+            setKpiValue('targetNearCount', near.toLocaleString('en-ZA'));
+            setKpiValue('targetBelowCount', below.toLocaleString('en-ZA'));
+            setKpiValue('targetAchievementSubtitle',
+                `${total.toLocaleString('en-ZA')} active store(s) with a configured target`);
+        }
+
+
+        let topPerformingStoreRows = [];
+        let showAllTopPerformingStores = false;
+        let currentTopStoreFilters = null;
+
+        function toggleTopStoresView() {
+            showAllTopPerformingStores = !showAllTopPerformingStores;
+            renderTopPerformingStores();
+            renderManagementInsights(topPerformingStoreRows);
+        }
+
+        function renderTopPerformingStores() {
+            const body = document.getElementById('topPerformingStoresBody');
+            const button = document.getElementById('toggleTopStoresView');
+            const rows = showAllTopPerformingStores
+                ? topPerformingStoreRows
+                : topPerformingStoreRows.slice(0, 5);
+
+            button.textContent = showAllTopPerformingStores ? 'Show top 5' : `View all ${topPerformingStoreRows.length}`;
+            if (!topPerformingStoreRows.length) {
+                body.innerHTML = '<tr><td colspan="8" class="chart-empty">No store sales found for the selected filters.</td></tr>';
+                button.style.display = 'none';
+                return;
+            }
+            button.style.display = topPerformingStoreRows.length > 5 ? '' : 'none';
+
+            body.innerHTML = rows.map((row, index) => {
+                const sales = Number(row.sales || 0);
+                const growth = Number(row.salesGrowthPercent || 0);
+                const margin = Number(row.grossMarginPercent || 0);
+                const target = Number(row.targetPercent || 0);
+                const status = row.targetStatus || 'No target';
+                const statusClass = status === 'Excellent' ? 'good' :
+                    status === 'On track' ? 'info' :
+                        status === 'Below target' ? 'bad' : 'warn';
+                const rankClass = index < 3 ? 'rank top' : 'rank';
+                const targetWidth = Math.max(0, Math.min(100, target));
+                const growthClass = growth >= 0 ? 'up' : 'down';
+                const growthText = `${growth > 0 ? '+' : ''}${growth.toFixed(1)}%`;
+                const targetText = Number(row.targetAmount || 0) > 0 ? `${target.toFixed(0)}%` : 'No target';
+                return `<tr>
+                                                            <td><span class="${rankClass}">${index + 1}</span></td>
+                                                            <td class="store-name">${escapeDashboardHtml(row.storeName)}</td>
+                                                            <td>${escapeDashboardHtml(row.storeCode)}</td>
+                                                            <td class="num">${dashboardMoney(sales)}</td>
+                                                            <td class="num ${growthClass}">${growthText}</td>
+                                                            <td class="num">${margin.toFixed(1)}%</td>
+                                                            <td><div class="barcell">${targetText}${Number(row.targetAmount || 0) > 0
+                        ? `<div class="mini-track"><div class="mini-fill ${target >= 100 ? 'high' : ''}" style="width:${targetWidth}%"></div></div>` : ''}</div></td>
+                                                            <td><span class="tag ${statusClass}">${escapeDashboardHtml(status)}</span></td>
+                                                        </tr>`;
+            }).join('');
+        }
+
+        function renderStorePerformanceSnapshot(rows, fromDate, toDate, storeCode) {
+            const setValue = (id, value, className = '') => {
+                const element = document.getElementById(id);
+                if (!element) return;
+                element.textContent = value;
+                element.className = className;
+            };
+
+            const subtitle = document.getElementById('storeSnapshotSubtitle');
+            if (subtitle) {
+                subtitle.textContent = `${dashboardDate(fromDate)} to ${dashboardDate(toDate)} · ${storeCode ? 'Selected store' : 'All active stores'}`;
+            }
+
+            const data = (Array.isArray(rows) ? rows : []).map(row => ({
+                ...row,
+                salesValue: Number(row.sales ?? 0),
+                previousSalesValue: Number(row.previousSales ?? 0),
+                marginValue: Number(row.grossMarginPercent ?? 0),
+                growthValue: Number(row.salesGrowthPercent ?? 0)
+            }));
+
+            // Store rankings and margins are based on stores with positive net sales.
+            const storesWithSales = data.filter(row =>
+                Number.isFinite(row.salesValue) && row.salesValue > 0
+            );
+            const bySales = [...storesWithSales].sort((a, b) => b.salesValue - a.salesValue);
+            const byMargin = storesWithSales
+                .filter(row => Number.isFinite(row.marginValue))
+                .sort((a, b) => b.marginValue - a.marginValue);
+
+            // Growth is meaningful only when the comparable previous period had sales.
+            const withComparableSales = data.filter(row =>
+                row.previousSalesValue > 0 && Number.isFinite(row.growthValue)
+            );
+            const byGrowth = [...withComparableSales].sort((a, b) => b.growthValue - a.growthValue);
+
+            setValue('snapshotBestStore', bySales.length ? (bySales[0].storeName || bySales[0].storeCode) : 'No sales');
+            setValue('snapshotLowestStore', bySales.length ? (bySales[bySales.length - 1].storeName || bySales[bySales.length - 1].storeCode) : 'No sales');
+            setValue('snapshotHighestMargin', byMargin.length ? `${byMargin[0].marginValue.toFixed(1)}% · ${byMargin[0].storeName || byMargin[0].storeCode}` : '—');
+            setValue('snapshotLowestMargin', byMargin.length ? `${byMargin[byMargin.length - 1].marginValue.toFixed(1)}% · ${byMargin[byMargin.length - 1].storeName || byMargin[byMargin.length - 1].storeCode}` : '—');
+
+            if (byGrowth.length) {
+                const highest = byGrowth[0];
+                setValue('snapshotHighestGrowth',
+                    `${highest.growthValue > 0 ? '+' : ''}${highest.growthValue.toFixed(1)}% · ${highest.storeName || highest.storeCode}`,
+                    highest.growthValue >= 0 ? 'up' : 'down');
+
+                const lowest = byGrowth[byGrowth.length - 1];
+                if (lowest.growthValue < 0) {
+                    setValue('snapshotLargestDecline',
+                        `${lowest.growthValue.toFixed(1)}% · ${lowest.storeName || lowest.storeCode}`,
+                        'down');
+                } else {
+                    setValue('snapshotLargestDecline', 'No decline', 'up');
+                }
+            } else {
+                setValue('snapshotHighestGrowth', '—', 'up');
+                setValue('snapshotLargestDecline', '—', 'down');
+            }
+        }
+
+
+        function renderLowestPerformingStores(rows) {
+            const body = document.getElementById('lowestPerformingStoresBody');
+            const count = document.getElementById('lowestStoresCount');
+            if (!body || !count) return;
+
+            const data = (Array.isArray(rows) ? rows : []).map(row => {
+                const sales = Number(row.sales ?? 0);
+                const previousSales = Number(row.previousSales ?? 0);
+                const growth = Number(row.salesGrowthPercent ??
+                    (previousSales !== 0 ? ((sales - previousSales) / Math.abs(previousSales)) * 100 : 0));
+                const grossMargin = Number(row.grossMarginPercent ?? 0);
+                const targetAmount = Number(row.targetAmount ?? 0);
+                const targetPercent = Number(row.targetPercent ?? 0);
+                const concerns = [];
+
+                if (growth <= -20) concerns.push({ text: 'Critical decline', cls: 'bad', score: 4 });
+                else if (growth < -10) concerns.push({ text: 'Sales declining', cls: 'warn', score: 3 });
+
+                if (targetAmount > 0 && targetPercent < 90)
+                    concerns.push({ text: 'Below target', cls: targetPercent < 75 ? 'bad' : 'warn', score: 3 });
+
+                if (sales > 0 && grossMargin < 20)
+                    concerns.push({ text: 'Low margin', cls: 'warn', score: 2 });
+
+                return {
+                    name: row.storeName ?? '',
+                    code: row.storeCode ?? '',
+                    sales, growth, grossMargin, targetAmount, targetPercent,
+                    concerns,
+                    risk: concerns.reduce((sum, item) => sum + item.score, 0)
+                };
+            });
+
+            let attention = data.filter(x => x.concerns.length);
+            if (!attention.length) {
+                attention = [...data].sort((a, b) => a.sales - b.sales).slice(0, 5);
+                attention.forEach(x => x.concerns.push({ text: 'Lowest sales', cls: 'info', score: 1 }));
+            } else {
+                attention.sort((a, b) =>
+                    b.risk - a.risk ||
+                    a.targetPercent - b.targetPercent ||
+                    a.growth - b.growth ||
+                    a.sales - b.sales
+                );
+                attention = attention.slice(0, 5);
+            }
+
+            count.textContent = `${attention.length} store(s) requiring attention`;
+            if (!attention.length) {
+                body.innerHTML = '<tr><td colspan="7" class="chart-empty">No store data found for the selected filters.</td></tr>';
+                return;
+            }
+
+            body.innerHTML = attention.map(row => {
+                const growthClass = row.growth < 0 ? 'down' : 'up';
+                const growthText = `${row.growth > 0 ? '+' : ''}${row.growth.toFixed(1)}%`;
+                const targetText = row.targetAmount > 0 ? `${row.targetPercent.toFixed(0)}%` : 'No target';
+                const tags = row.concerns
+                    .sort((a, b) => b.score - a.score)
+                    .map(c => `<span class="tag ${c.cls}" style="margin:1px 3px 1px 0">${c.text}</span>`)
+                    .join('');
+                return `<tr>
+                                                        <td class="store-name">${escapeDashboardHtml(row.name)}</td>
+                                                        <td>${escapeDashboardHtml(row.code)}</td>
+                                                        <td class="num">${dashboardMoney(row.sales)}</td>
+                                                        <td class="num ${growthClass}">${growthText}</td>
+                                                        <td class="num">${row.grossMargin.toFixed(1)}%</td>
+                                                        <td>${targetText}</td>
+                                                        <td>${tags}</td>
+                                                    </tr>`;
+            }).join('');
+        }
+
+
+        function renderSalesContribution(rows) {
+            const el = id => document.getElementById(id);
+            const subtitle = el('salesContributionSubtitle');
+            const count = el('salesContributionCount');
+            const topLabel = el('salesContributionTopLabel');
+            const topValue = el('salesContributionTopValue');
+            const topBar = el('salesContributionTopBar');
+            const otherLabel = el('salesContributionOtherLabel');
+            const otherValue = el('salesContributionOtherValue');
+            const otherBar = el('salesContributionOtherBar');
+            const note = el('salesContributionNote');
+            if (![subtitle, count, topLabel, topValue, topBar, otherLabel, otherValue, otherBar, note].every(Boolean)) return;
+
+            const stores = (Array.isArray(rows) ? rows : [])
+                .map(row => ({
+                    name: row.storeName ?? row.StoreName ?? '',
+                    code: row.storeCode ?? row.StoreCode ?? '',
+                    sales: Number(row.sales ?? row.Sales ?? 0)
+                }))
+                .filter(row => Number.isFinite(row.sales))
+                .sort((a, b) => b.sales - a.sales);
+
+            const totalSales = stores.reduce((sum, row) => sum + row.sales, 0);
+            const topStores = stores.slice(0, 5);
+            const topSales = topStores.reduce((sum, row) => sum + row.sales, 0);
+            const otherCount = Math.max(0, stores.length - topStores.length);
+            const otherSales = totalSales - topSales;
+
+            if (!stores.length || totalSales <= 0) {
+                count.textContent = `${stores.length} store(s)`;
+                topLabel.textContent = 'Top 5 stores';
+                otherLabel.textContent = 'Other stores';
+                topValue.textContent = '0.0%';
+                otherValue.textContent = '0.0%';
+                topBar.style.width = '0%';
+                otherBar.style.width = '0%';
+                note.textContent = 'No positive net sales are available for the selected reporting period.';
+                return;
+            }
+
+            const topPercent = Math.max(0, Math.min(100, topSales / totalSales * 100));
+            const otherPercent = Math.max(0, Math.min(100, 100 - topPercent));
+            const pct = value => `${value.toFixed(1)}%`;
+
+            subtitle.textContent = 'Top 5 stores vs remaining selected network';
+            count.textContent = `${stores.length} active store(s)`;
+            topLabel.textContent = `Top ${topStores.length} store(s)`;
+            otherLabel.textContent = `Other ${otherCount} store(s)`;
+            topValue.textContent = `${pct(topPercent)} · ${dashboardCompactMoney(topSales)}`;
+            otherValue.textContent = `${pct(otherPercent)} · ${dashboardCompactMoney(otherSales)}`;
+            topBar.style.width = `${topPercent}%`;
+            otherBar.style.width = `${otherPercent}%`;
+            note.textContent = `Based on ${dashboardMoney(totalSales)} total net sales across ${stores.length} selected active store(s).`;
+        }
+
+        async function loadTopPerformingStores(fromDate, toDate, fromPeriod, toPeriod, storeCode) {
+            const body = document.getElementById('topPerformingStoresBody');
+            const subtitle = document.getElementById('topStoresSubtitle');
+            body.innerHTML = '<tr><td colspan="8" class="chart-empty">Loading store rankings...</td></tr>';
+            const params = new URLSearchParams({
+                fromDate, toDate,
+                fromPeriod: String(fromPeriod),
+                toPeriod: String(toPeriod),
+                limit: '500'
+            });
+            if (storeCode) params.set('store', storeCode);
+
+            const result = await dashboardGet(`${DASHBOARD_API_ROOT}/dashboard/top-performing-stores?${params}`);
+            topPerformingStoreRows = Array.isArray(result.data) ? result.data : [];
+            currentTopStoreFilters = { fromDate, toDate, fromPeriod, toPeriod, storeCode };
+            showAllTopPerformingStores = false;
+            subtitle.textContent = `Ranked by net sales · ${dashboardDate(fromDate)} to ${dashboardDate(toDate)}`;
+            renderTopPerformingStores();
+            renderSalesContribution(topPerformingStoreRows);
+            renderStorePerformanceSnapshot(topPerformingStoreRows, fromDate, toDate, storeCode);
+            renderLowestPerformingStores(topPerformingStoreRows);
+            renderManagementInsights(topPerformingStoreRows);
+        }
+
+        async function loadDashboardKpis(fromDate, toDate, fromPeriod, toPeriod, storeCode) {
+            const params = new URLSearchParams({
+                fromDate, toDate,
+                fromPeriod: String(fromPeriod),
+                toPeriod: String(toPeriod)
+            });
+            if (storeCode) params.set('store', storeCode);
+
+            const result = await dashboardGet(`${DASHBOARD_API_ROOT}/dashboard/kpis?${params}`);
+            const k = result.data || result;
+            renderStoreTargetAchievement(k);
+            setKpiValue('kpiTotalStores', Number(k.totalStores || 0).toLocaleString('en-ZA'));
+            setKpiValue('kpiTotalSales', dashboardCompactMoney(k.totalSales));
+            setKpiValue('kpiGrossProfit', dashboardCompactMoney(k.grossProfit));
+            setKpiValue('kpiStoresMeetingTarget', Number(k.storesMeetingTarget || 0).toLocaleString('en-ZA'));
+            setKpiValue('kpiStoresInDecline', Number(k.storesInDecline || 0).toLocaleString('en-ZA'));
+            setKpiValue('kpiAverageSales', dashboardCompactMoney(k.averageSalesPerStore));
+
+            // Keep the precise values visible in the supporting line under each KPI.
+            setKpiValue('kpiTotalStoresFoot', `${Number(k.totalStores || 0).toLocaleString('en-ZA')} active store(s)`);
+            setKpiValue('kpiTotalSalesFoot',
+                `Actual: ${dashboardMoney(k.totalSales)} · ${Number(k.storeCountWithSales || 0).toLocaleString('en-ZA')} store(s) with sales`);
+            const margin = Number(k.grossMarginPercent || 0);
+            setKpiValue('kpiGrossProfitFoot',
+                `Actual: ${dashboardMoney(k.grossProfit)} · Gross margin ${margin.toFixed(1)}%`);
+            setKpiValue('kpiStoresMeetingTargetFoot', `${Number(k.storesMeetingTarget || 0)} of ${Number(k.storesWithConfiguredTarget || 0)} stores with targets`);
+            setKpiValue('kpiStoresInDeclineFoot', 'Sales lower than previous comparable period');
+            setKpiValue('kpiAverageSalesFoot',
+                `Actual: ${dashboardMoney(k.averageSalesPerStore)} · Average across selected active store(s)`);
+        }
+
+
+        async function loadRegionalPerformance(fromDate, toDate, storeCode) {
+            const body = document.getElementById('regionalPerformanceBody');
+            const subtitle = document.getElementById('regionalPerformanceSubtitle');
+            const count = document.getElementById('regionalPerformanceCount');
+            body.innerHTML = '<div class="chart-empty">Loading regional performance...</div>';
+            count.textContent = 'Loading...';
+
+            const params = new URLSearchParams({ fromDate, toDate });
+            if (storeCode) params.set('store', storeCode);
+            const result = await dashboardGet(`${DASHBOARD_API_ROOT}/dashboard/regional-performance?${params}`);
+            const rows = (Array.isArray(result.data) ? result.data : [])
+                .map(row => ({
+                    region: row.region ?? row.Region ?? 'Unassigned',
+                    sales: Number(row.sales ?? row.Sales ?? 0),
+                    storeCount: Number(row.storeCount ?? row.StoreCount ?? 0)
+                }))
+                .filter(row => Number.isFinite(row.sales))
+                .sort((a, b) => b.sales - a.sales);
+
+            const total = rows.reduce((sum, row) => sum + row.sales, 0);
+            count.textContent = `${rows.length} region(s)`;
+            subtitle.textContent = `Net sales by region · ${dashboardDate(fromDate)} to ${dashboardDate(toDate)}`;
+
+            if (!rows.length) {
+                body.innerHTML = '<div class="chart-empty">No regional sales found for the selected filters.</div>';
+                return;
+            }
+
+            const maxAbs = Math.max(1, ...rows.map(r => Math.abs(r.sales)));
+            const palette = ['', 'green', 'gold'];
+            body.innerHTML = rows.map((row, index) => {
+                const percent = total !== 0 ? row.sales / total * 100 : 0;
+                const width = Math.max(0, Math.min(100, Math.abs(row.sales) / maxAbs * 100));
+                const fillClass = palette[index % palette.length];
+                return `<div class="progressrow">
+                                                        <div class="progresslabel">
+                                                            <span>${escapeDashboardHtml(row.region)} · ${row.storeCount} store(s)</span>
+                                                            <b>${percent.toFixed(1)}% · ${dashboardCompactMoney(row.sales)}</b>
+                                                        </div>
+                                                        <div class="track"><div class="fill ${fillClass}" style="width:${width}%"></div></div>
+                                                    </div>`;
+            }).join('') + `<div class="section-note">Total regional net sales: ${dashboardMoney(total)}.</div>`;
+        }
+
+        function renderManagementInsights(rows) {
+            const body = document.getElementById('managementInsightsBody');
+            const count = document.getElementById('managementInsightsCount');
+            if (!body || !count) return;
+
+            const stores = (Array.isArray(rows) ? rows : []).map(row => ({
+                name: row.storeName ?? row.StoreName ?? row.storeCode ?? row.StoreCode ?? 'Store',
+                sales: Number(row.sales ?? row.Sales ?? 0),
+                growth: Number(row.salesGrowthPercent ?? row.SalesGrowthPercent ?? 0),
+                margin: Number(row.grossMarginPercent ?? row.GrossMarginPercent ?? 0)
+            }));
+            if (!stores.length) {
+                count.textContent = '0 alerts';
+                body.innerHTML = '<div class="chart-empty">No store performance data is available for this selection.</div>';
+                return;
+            }
+
+            const totalSales = stores.reduce((sum, s) => sum + s.sales, 0);
+            const topTenSales = [...stores].sort((a, b) => b.sales - a.sales)
+                .slice(0, 10).reduce((sum, s) => sum + s.sales, 0);
+            const topTenShare = totalSales !== 0 ? topTenSales / totalSales * 100 : 0;
+            const declining = stores.filter(s => s.growth <= -10).sort((a, b) => a.growth - b.growth);
+            const lowMargin = stores.filter(s => s.margin < 20 && s.sales > 0)
+                .sort((a, b) => a.margin - b.margin);
+
+            const alerts = [
+                {
+                    icon: '↑',
+                    title: `Top ${Math.min(10, stores.length)} stores contribute ${topTenShare.toFixed(1)}% of sales`,
+                    detail: 'Review high-performing branches and identify practices that can be replicated.'
+                },
+                {
+                    icon: '!',
+                    title: `${declining.length} store(s) show a sales decline of 10% or more`,
+                    detail: declining.length
+                        ? `Largest declines: ${declining.slice(0, 3).map(s => `${escapeDashboardHtml(s.name)} (${s.growth.toFixed(1)}%)`).join(', ')}.`
+                        : 'No material sales declines were identified for this period.'
+                },
+                {
+                    icon: '%',
+                    title: `${lowMargin.length} store(s) have gross margin below 20%`,
+                    detail: lowMargin.length
+                        ? `Lowest margins: ${lowMargin.slice(0, 3).map(s => `${escapeDashboardHtml(s.name)} (${s.margin.toFixed(1)}%)`).join(', ')}. Review discounting, pricing and product mix.`
+                        : 'All stores with positive sales are at or above the 20% gross-margin threshold.'
+                }
+            ];
+            count.textContent = `${alerts.length} insights`;
+            body.innerHTML = alerts.map(a => `<div class="insight">
+                                                    <div class="insight-icon">${a.icon}</div>
+                                                    <div><b>${a.title}</b><span>${a.detail}</span></div>
+                                                </div>`).join('');
+        }
+
+        async function applyDashboardFilters() {
+            const from = document.getElementById('periodFrom');
+            const to = document.getElementById('periodTo');
+            const store = document.getElementById('dashboardStore');
+            if (from.selectedIndex < 0 || to.selectedIndex < 0 || from.selectedIndex > to.selectedIndex) {
+                toast('Please select a valid reporting period range.');
+                return;
+            }
+
+            const fromPeriod = dashboardPeriods.find(p => p.period === Number(from.value));
+            const toPeriod = dashboardPeriods.find(p => p.period === Number(to.value));
+            if (!fromPeriod || !toPeriod) {
+                toast('Please select valid financial periods.');
+                return;
+            }
+
+            const storeLabel = store.value ? store.options[store.selectedIndex].textContent : 'All Stores';
+            document.getElementById('dashboardFilterStatus').textContent =
+                `${dashboardDate(fromPeriod.startDate)} to ${dashboardDate(toPeriod.endDate)} · ${storeLabel}`;
+
+            const apply = document.getElementById('applyDashboardFilters');
+            apply.disabled = true;
+            apply.textContent = 'Loading...';
+            showDashboardLoading('Loading sales performance...');
+            try {
+                await Promise.all([
+                    loadSalesPerformance(fromPeriod.startDate, toPeriod.endDate, store.value),
+                    loadDashboardKpis(fromPeriod.startDate, toPeriod.endDate, fromPeriod.period, toPeriod.period, store.value),
+                    loadTopPerformingStores(fromPeriod.startDate, toPeriod.endDate, fromPeriod.period, toPeriod.period, store.value),
+                    loadRegionalPerformance(fromPeriod.startDate, toPeriod.endDate, store.value)
+                ]);
+                toast('Dashboard updated');
+            } catch (error) {
+                console.error('[DASHBOARD] Sales performance loading failed:', error);
+                document.getElementById('salesTrendChart').innerHTML =
+                    `<div class="chart-empty" style="color:#c34d4d">${escapeDashboardHtml(error.message)}</div>`;
+                document.getElementById('salesTrendCount').textContent = 'Unable to load';
+                toast('Unable to load sales performance');
+            } finally {
+                hideDashboardLoading();
+                apply.disabled = false;
+                apply.textContent = 'Apply';
+            }
+        }
+
+        async function initializeDashboardFilters() {
+            const apply = document.getElementById('applyDashboardFilters');
+            const status = document.getElementById('dashboardFilterStatus');
+            showDashboardLoading('Loading dashboard settings...');
+            try {
+                await Promise.all([loadDashboardPeriods(), loadDashboardStores()]);
+                apply.disabled = false;
+            } catch (error) {
+                console.error('[DASHBOARD] Filter loading failed:', error);
+                status.textContent = 'Unable to load dashboard filters: ' + error.message;
+                status.style.color = '#c34d4d';
+                apply.disabled = true;
+                hideDashboardLoading();
+                return;
+            }
+
+            hideDashboardLoading();
+            await applyDashboardFilters();
+        }
+
+        document.addEventListener('DOMContentLoaded', initializeDashboardFilters);
+
+
+        // Store target allocation: API endpoints are implemented by StoreTargetsController.
+        let storeTargetRows = [];
+        let selectedTargetStoreCode = '';
+        let targetFinancialPeriods = [];
+
+        function targetPeriodName(index) {
+            const period = targetFinancialPeriods.find(x => Number(x.periodNumber ?? x.PeriodNumber) === index + 1);
+            if (!period) return 'Period not configured';
+            const startValue = period.startDate ?? period.StartDate;
+            const description = String(period.description ?? period.Description ?? '').trim();
+            if (startValue) {
+                const start = new Date(`${startValue}T00:00:00`);
+                if (!Number.isNaN(start.getTime())) {
+                    const monthYear = start.toLocaleDateString('en-ZA', { month: 'short', year: 'numeric' });
+                    return description && !/^\\d+$/.test(description) ? `${description} ${start.getFullYear()}` : monthYear;
+                }
+            }
+            return description || `Period ${String(index + 1).padStart(2, '0')}`;
+        }
+
+        function targetMoney(value) {
+            return dashboardFormatMoney(value);
+        }
+
+        async function openStoreTargetModal() {
+            const modal = document.getElementById('storeTargetModal');
+            const select = document.getElementById('targetStoreSelect');
+            const body = document.getElementById('targetAllocationBody');
+            const status = document.getElementById('targetModalStatus');
+            const save = document.getElementById('saveStoreTargetsBtn');
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            select.disabled = true;
+            save.disabled = true;
+            status.textContent = 'Loading stores and configured targets...';
+            body.innerHTML = '<tr><td colspan="3">Loading store targets...</td></tr>';
+
+            try {
+                const [result, periodResult] = await Promise.all([
+                    dashboardGet(`${DASHBOARD_API_ROOT}/storetargets`),
+                    dashboardGet(`${DASHBOARD_API_ROOT}/periods/current-year`)
+                ]);
+                const periodData = periodResult.data || periodResult;
+                targetFinancialPeriods = Array.isArray(periodData.periods) ? periodData.periods : [];
+                if (!targetFinancialPeriods.length) throw new Error('Financial periods are not configured. Please configure periods in Ledger Parameters.');
+                storeTargetRows = Array.isArray(result.data) ? result.data.map(normalizeTargetStore) : [];
+                if (!storeTargetRows.length) throw new Error('No stores were returned from tblmultistore.');
+
+                select.innerHTML = '';
+                storeTargetRows.forEach(store => {
+                    const option = document.createElement('option');
+                    option.value = store.storeCode;
+                    option.textContent = `${store.storeCode} - ${store.storeName}`;
+                    select.appendChild(option);
+                });
+                select.disabled = false;
+                selectedTargetStoreCode = storeTargetRows[0].storeCode;
+                select.value = selectedTargetStoreCode;
+                renderSelectedStoreTargets();
+                status.textContent = `${storeTargetRows.length} store(s) loaded. Stores without a target record can be configured and saved.`;
+                save.disabled = false;
+            } catch (error) {
+                console.error('[STORE TARGETS] Load failed:', error);
+                body.innerHTML = `<tr><td colspan="3" style="color:#c34d4d">${escapeDashboardHtml(error.message)}</td></tr>`;
+                status.textContent = error.message;
+                toast('Unable to load store targets.');
+            }
+        }
+
+        function normalizeTargetStore(row) {
+            const current = row.periodTargets ?? row.PeriodTargets ?? [];
+            const future = row.futureTargets ?? row.FutureTargets ?? [];
+            return {
+                storeCode: String(row.storeCode ?? row.StoreCode ?? row.code ?? row.Code ?? '').trim(),
+                storeName: String(row.storeName ?? row.StoreName ?? row.description ?? row.Description ?? '').trim(),
+                periodTargets: Array.from({ length: 13 }, (_, i) => Number(current[i] ?? current[`period_${String(i + 1).padStart(2, '0')}`] ?? 0)),
+                futureTargets: Array.from({ length: 13 }, (_, i) => Number(future[i] ?? future[`next_period_${String(i + 1).padStart(2, '0')}`] ?? 0)),
+                hasTargetRecord: Boolean(row.hasTargetRecord ?? row.HasTargetRecord)
+            };
+        }
+
+        function selectTargetStore(code) {
+            selectedTargetStoreCode = String(code || '').trim();
+            renderSelectedStoreTargets();
+        }
+
+        function renderSelectedStoreTargets() {
+            const store = storeTargetRows.find(x => x.storeCode === selectedTargetStoreCode);
+            const body = document.getElementById('targetAllocationBody');
+            if (!store) {
+                body.innerHTML = '<tr><td colspan="3">Select a store.</td></tr>';
+                return;
+            }
+            body.innerHTML = Array.from({ length: 13 }, (_, i) => `
+                                            <tr>
+                                                <td>${escapeDashboardHtml(targetPeriodName(i))}</td>
+                                                <td><input type="number" min="0" step="0.001" inputmode="decimal" aria-label="${targetPeriodName(i)} this year target" data-target-kind="current" data-period="${i}" value="${Number(store.periodTargets[i] || 0).toFixed(2)}" oninput="recalculateTargetTotals()"></td>
+                                                <td><input type="number" min="0" step="0.001" inputmode="decimal" aria-label="${targetPeriodName(i)} future target" data-target-kind="future" data-period="${i}" value="${Number(store.futureTargets[i] || 0).toFixed(2)}" oninput="recalculateTargetTotals()"></td>
+                                            </tr>`).join('');
+            recalculateTargetTotals();
+            document.getElementById('targetModalStatus').textContent =
+                store.hasTargetRecord ? `Existing target record · Store ${store.storeCode}` : `New target record · Store ${store.storeCode} will be created when saved`;
+        }
+
+        function readTargetInputs() {
+            const current = Array(13).fill(0);
+            const future = Array(13).fill(0);
+            document.querySelectorAll('#targetAllocationBody input[data-period]').forEach(input => {
+                const index = Number(input.dataset.period);
+                const value = Number(input.value);
+                if (input.dataset.targetKind === 'current') current[index] = Number.isFinite(value) ? value : 0;
+                else future[index] = Number.isFinite(value) ? value : 0;
+            });
+            return { current, future };
+        }
+
+        function recalculateTargetTotals() {
+            const values = readTargetInputs();
+            document.getElementById('targetCurrentTotal').textContent = targetMoney(values.current.reduce((a, b) => a + b, 0));
+            document.getElementById('targetFutureTotal').textContent = targetMoney(values.future.reduce((a, b) => a + b, 0));
+        }
+
+        async function saveStoreTargets() {
+            const store = storeTargetRows.find(x => x.storeCode === selectedTargetStoreCode);
+            if (!store) { toast('Please select a store.'); return; }
+            const values = readTargetInputs();
+            if ([...values.current, ...values.future].some(v => !Number.isFinite(v) || v < 0)) {
+                toast('Targets must be valid non-negative amounts.');
+                return;
+            }
+
+            const button = document.getElementById('saveStoreTargetsBtn');
+            const status = document.getElementById('targetModalStatus');
+            button.disabled = true;
+            button.textContent = 'Saving...';
+            status.textContent = 'Saving target allocation...';
+            try {
+                const response = await window.backOfficeFetch(`${DASHBOARD_API_ROOT}/storetargets/save`, {
+                    method: 'POST',
+                    headers: dashboardRequestHeaders({ 'Content-Type': 'application/json' }),
+                    body: JSON.stringify({ storeCode: store.storeCode, periodTargets: values.current, futureTargets: values.future })
+                });
+                const raw = await response.text();
+                let result = {};
+                try { result = raw ? JSON.parse(raw) : {}; } catch { throw new Error('The Store Targets API returned an invalid response.'); }
+                if (!response.ok || result.success === false) throw new Error(result.message || `Save failed (${response.status}).`);
+
+                store.periodTargets = values.current;
+                store.futureTargets = values.future;
+                store.hasTargetRecord = true;
+                status.textContent = result.message || 'Targets saved successfully.';
+                toast('Store targets saved.');
+            } catch (error) {
+                console.error('[STORE TARGETS] Save failed:', error);
+                status.textContent = error.message;
+                toast(error.message);
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Update';
+            }
+        }
+
+        function closeStoreTargetModal() {
+            document.getElementById('storeTargetModal').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeStoreTargetModal();
+        });
+
+
+        function toast(message) { const el = document.getElementById('toast'); el.textContent = message; el.style.display = 'block'; clearTimeout(window._toastTimer); window._toastTimer = setTimeout(() => el.style.display = 'none', 2600) }
+    </script>
+
+    <div id="dashboardLoadingOverlay"
+         class="product-loading-overlay active"
+         role="status"
+         aria-live="polite"
+         aria-hidden="false">
+        <div class="product-loading-card">
+            <div class="product-loading-spinner" aria-hidden="true"></div>
+            <h2 class="product-loading-title">Please wait</h2>
+            <p id="dashboardLoadingMessage" class="product-loading-message">Loading dashboard...</p>
+        </div>
+    </div>
+
+
+    <div id="storeTargetModal" class="target-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="storeTargetModalTitle">
+        <section class="target-modal erp-modal">
+            <header class="target-modal-titlebar">
+                <span id="storeTargetModalTitle">▦ &nbsp;Target Allocation</span>
+                <button type="button" class="target-modal-close" aria-label="Close" onclick="closeStoreTargetModal()">×</button>
+            </header>
+            <div class="target-modal-content">
+                <label class="target-store-picker"><span>Store</span><select id="targetStoreSelect" onchange="selectTargetStore(this.value)" disabled><option>Loading stores...</option></select></label>
+                <div class="target-table-wrap">
+                    <table class="target-table">
+                        <thead><tr><th>Period</th><th>This Year Target</th><th>Future Target</th></tr></thead>
+                        <tbody id="targetAllocationBody"><tr><td colspan="3">Loading store targets...</td></tr></tbody>
+                        <tfoot><tr><td>Totals</td><td id="targetCurrentTotal">R 0.00</td><td id="targetFutureTotal">R 0.00</td></tr></tfoot>
+                    </table>
+                </div>
+                <div id="targetModalStatus" class="target-modal-status" aria-live="polite"></div>
+            </div>
+            <footer class="target-modal-footer">
+                <button type="button" class="target-modal-btn save" id="saveStoreTargetsBtn" onclick="saveStoreTargets()" disabled>Update</button>
+                <button type="button" class="target-modal-btn cancel" onclick="closeStoreTargetModal()">Cancel</button>
+            </footer>
+        </section>
+    </div>
+
+</body>
+</html>

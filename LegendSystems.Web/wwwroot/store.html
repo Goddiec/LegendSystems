@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legend Systems ERP | Store Maintenance</title>
+
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<style>
+
+    :root {
+        --navy: #172b4d;
+        --navy-deep: #18181B;
+        --navy-mid: #243d63;
+        --gold: #c99535;
+        --gold-light: #f7edda;
+        --page: #f2f5f9;
+        --surface: #fff;
+        --surface-soft: #f8fafc;
+        --border: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --text: #1e293b;
+        --muted: #718096;
+        --green: #16845b;
+        --red: #c74755;
+        --control-height: 32px;
+        --radius-sm: 6px;
+        --radius-md: 9px;
+        --radius-lg: 13px;
+        --shadow-soft: 0 2px 8px rgba(22,39,66,.045);
+        --shadow-card: 0 4px 16px rgba(22,39,66,.055)
+    }
+
+    * {
+        box-sizing: border-box
+    }
+
+    button, input, select, textarea {
+        font-family: "Segoe UI",Arial,sans-serif
+    }
+
+    .store-page {
+        min-height: 100vh;
+        height: 100%;
+        overflow: auto;
+        overflow-x: hidden;
+        padding: 16px 19px 22px;
+        background: var(--page);
+        color: var(--text);
+        font: 12px "Segoe UI",Arial,sans-serif
+    }
+
+        .store-page * {
+            box-sizing: border-box
+        }
+
+    .st-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 15px 17px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        box-shadow: var(--shadow-soft)
+    }
+
+    .st-eyebrow {
+        margin: 0 0 5px;
+        color: var(--gold);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        line-height: 1.3
+    }
+
+    .st-head h1 {
+        margin: 0;
+        color: light-dark(var(--erp-text), var(--navy));
+        font-size: 21px;
+        font-weight: 750;
+        line-height: 1.25;
+        letter-spacing: -.35px
+    }
+
+    .st-sub {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 1.4
+    }
+
+    .st-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border: 1px solid #cce9da;
+        border-radius: 20px;
+        background: #eff9f3;
+        color: #14764f;
+        font-size: 10px;
+        font-weight: 700;
+        white-space: nowrap
+    }
+
+    .st-toolbar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 10px 0 12px;
+        padding: 8px 9px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: #fff;
+        box-shadow: var(--shadow-soft)
+    }
+
+    .st-btn {
+        appearance: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 31px;
+        padding: 0 9px;
+        margin: 0;
+        border: 1px solid #e2e7ef;
+        border-radius: var(--radius-sm);
+        background: #f4f6f9;
+        color: #34445b;
+        font-size: 11px;
+        font-weight: 650;
+        line-height: 1;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background .16s ease,border-color .16s ease,transform .16s ease
+    }
+
+        .st-btn:hover {
+            background: #eaf0f7;
+            border-color: #d6dfeb;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .st-btn:active, .st-primary:active, .st-secondary:active {
+            transform: translateY(1px)
+        }
+
+    .st-icon {
+        display: inline-grid;
+        place-items: center;
+        flex: 0 0 18px;
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+        background: #64748b;
+        color: #fff;
+        font-size: 12px;
+        line-height: 1;
+        font-weight: 800
+    }
+
+    .st-close .st-icon, .st-delete .st-icon {
+        background: var(--red)
+    }
+
+    .st-add .st-icon, .st-save .st-icon {
+        background: var(--green)
+    }
+
+    .st-reject {
+        background: #f4f5f7;
+        border-color: #e1e6ed
+    }
+
+        .st-reject .st-icon {
+            background: #64748b
+        }
+
+    .st-search {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        flex: 0 1 290px;
+        width: min(290px,100%);
+        height: 32px;
+        margin-left: auto;
+        padding: 0 9px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        background: #fff;
+        color: var(--muted);
+        transition: border-color .15s ease,box-shadow .15s ease
+    }
+
+        .st-search:focus-within {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201,149,53,.12)
+        }
+
+    /* The search has ONE outer field. Reset the global Store input styling
+       so the inner input does not draw a second textbox border. */
+    .store-page .st-toolbar .st-search input[type="search"] {
+        display: block;
+        flex: 1 1 auto;
+        width: 1%;
+        min-width: 0;
+        height: 28px;
+        min-height: 28px;
+        margin: 0;
+        padding: 0 2px;
+        border: 0 !important;
+        outline: 0 !important;
+        border-radius: 0;
+        background: transparent !important;
+        color: var(--text);
+        box-shadow: none !important;
+        appearance: none;
+        -webkit-appearance: none;
+    }
+
+        .store-page .st-toolbar .st-search input[type="search"]:focus,
+        .store-page .st-toolbar .st-search input[type="search"]:hover {
+            border: 0 !important;
+            outline: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+        }
+
+    .store-page .st-search .st-lookup-btn {
+        flex: 0 0 28px;
+    }
+
+    .st-top {
+        margin: 0 0 13px;
+        padding: 13px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: #fff;
+        box-shadow: var(--shadow-soft)
+    }
+
+    .st-title, .st-tabs-title {
+        margin: 0 0 9px;
+        color: light-dark(var(--erp-text), var(--navy));
+        font-size: 13px;
+        font-weight: 750;
+        line-height: 1.3
+    }
+
+    .st-fields {
+        display: grid;
+        grid-template-columns: 105px minmax(0,1fr);
+        gap: 8px 10px;
+        align-items: center
+    }
+
+        .st-fields > label, .st-field > label {
+            color: #52627a;
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.35
+        }
+
+    .st-code-row {
+        display: grid;
+        grid-template-columns: minmax(100px,150px) auto 34px 1fr;
+        gap: 8px;
+        align-items: center;
+        max-width: 480px
+    }
+
+    .st-flag {
+        width: 28px;
+        height: 22px;
+        object-fit: cover;
+        border: 1px solid var(--border-strong);
+        border-radius: 3px
+    }
+
+    .st-checks {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin: 10px 0 0 115px
+    }
+
+    .st-check {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #52627a;
+        font-size: 11px;
+        font-weight: 500;
+        white-space: nowrap
+    }
+
+    .store-page input:not([type=checkbox]):not([type=radio]):not([type=file]), .store-page select, .store-page textarea {
+        width: 100%;
+        min-width: 0;
+        height: var(--control-height);
+        min-height: var(--control-height);
+        padding: 5px 8px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm);
+        background: #fff;
+        color: var(--text);
+        font: 400 11px "Segoe UI",Arial,sans-serif;
+        outline: none;
+        box-shadow: none;
+        transition: border-color .15s ease,box-shadow .15s ease
+    }
+
+    .store-page textarea {
+        height: auto;
+        min-height: 90px;
+        padding: 8px;
+        resize: vertical
+    }
+
+        .store-page input:not([type=checkbox]):not([type=radio]):not([type=file]):hover, .store-page select:hover, .store-page textarea:hover {
+            border-color: #aab8ca
+        }
+
+        .store-page input:not([type=checkbox]):not([type=radio]):not([type=file]):focus, .store-page select:focus, .store-page textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201,149,53,.13)
+        }
+
+        .store-page input::placeholder, .store-page textarea::placeholder {
+            color: var(--muted);
+            opacity: 1
+        }
+
+    .store-page input[type=checkbox], .store-page input[type=radio] {
+        width: 14px !important;
+        height: 14px !important;
+        min-height: 14px;
+        margin: 0;
+        padding: 0;
+        accent-color: var(--gold)
+    }
+
+    .store-page input[type=file] {
+        max-width: 100%;
+        height: auto;
+        min-height: 32px;
+        padding: 4px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        background: #f8fafc;
+        color: var(--muted);
+        font-size: 11px
+    }
+
+    .st-tabs-title {
+        margin: 0 0 8px
+    }
+
+    .st-tabs {
+        display: flex;
+        align-items: stretch;
+        gap: 4px;
+        overflow-x: auto;
+        width: 100%;
+        padding: 5px 5px 0;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        background: #f5f7fa
+    }
+
+    .st-tab {
+        flex: 1 0 auto;
+        min-width: 112px;
+        min-height: 35px;
+        padding: 6px 10px;
+        border: 1px solid transparent;
+        border-bottom: 2px solid transparent;
+        border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+        background: transparent;
+        color: #53627a;
+        font: 650 11px "Segoe UI",Arial,sans-serif;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background .15s ease,color .15s ease
+    }
+
+        .st-tab:hover {
+            background: #eaf0f7;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .st-tab.active {
+            border-color: var(--border);
+            border-bottom: 2px solid var(--gold);
+            background: #fff;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+    .st-panel {
+        display: none;
+        min-height: 280px;
+        padding: 14px 13px 12px;
+        border: 1px solid var(--border);
+        border-top: 0;
+        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        background: #fff;
+        box-shadow: var(--shadow-soft)
+    }
+
+        .st-panel.active {
+            display: block
+        }
+
+    .st-grid {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+        gap: 14px;
+        align-items: start
+    }
+
+    .st-card {
+        min-width: 0;
+        padding: 13px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: #fff;
+        box-shadow: var(--shadow-soft)
+    }
+
+        .st-card h3 {
+            margin: 0 0 11px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 12px;
+            font-weight: 750;
+            line-height: 1.3
+        }
+
+        .st-card p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5
+        }
+
+    .st-field {
+        display: grid;
+        grid-template-columns: 145px minmax(0,1fr);
+        gap: 9px;
+        align-items: center;
+        margin: 0 0 9px;
+        max-width: 720px
+    }
+
+        .st-field.full {
+            max-width: none;
+            grid-template-columns: 145px minmax(0,1fr)
+        }
+
+    .st-inline {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) auto;
+        gap: 8px;
+        align-items: center
+    }
+
+    .st-primary, .st-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 30px;
+        padding: 0 11px;
+        border-radius: var(--radius-sm);
+        font: 650 10px "Segoe UI",Arial,sans-serif;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: background .15s ease,border-color .15s ease,transform .15s ease
+    }
+
+    .st-primary {
+        border: 1px solid var(--navy);
+        background: var(--navy);
+        color: #fff
+    }
+
+        .st-primary:hover {
+            background: var(--navy-mid)
+        }
+
+    .st-secondary {
+        border: 1px solid #e0c78e;
+        background: #fff8e8;
+        color: #79530b
+    }
+
+        .st-secondary:hover {
+            border-color: var(--gold);
+            background: #fdf1d8
+        }
+
+    .st-actions {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 11px
+    }
+
+    .st-table-wrap {
+        width: 100%;
+        overflow: auto;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md)
+    }
+
+    .store-page table {
+        width: 100%;
+        min-width: 600px;
+        border-collapse: separate;
+        border-spacing: 0;
+        color: var(--text);
+        font: 400 11px "Segoe UI",Arial,sans-serif
+    }
+
+    .store-page th {
+        padding: 8px 9px;
+        background: var(--navy);
+        color: #fff;
+        text-align: left;
+        white-space: nowrap;
+        font-size: 10px;
+        font-weight: 700
+    }
+
+    .store-page td {
+        padding: 7px 9px;
+        border-bottom: 1px solid #e7ecf2;
+        color: var(--text);
+        font-size: 11px;
+        white-space: nowrap
+    }
+
+    .store-page tbody tr:nth-child(even) {
+        background: #f7f9fb
+    }
+
+    .store-page tbody tr:hover {
+        background: #eef4fa
+    }
+
+    .st-prefix-grid {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 9px 18px;
+        max-width: 900px
+    }
+
+    .st-prefix-row {
+        display: grid;
+        grid-template-columns: 125px minmax(90px,1fr);
+        gap: 9px;
+        align-items: center
+    }
+
+        .st-prefix-row label {
+            color: #52627a;
+            font-size: 11px;
+            font-weight: 600
+        }
+
+    .st-image-placeholder {
+        display: grid;
+        place-items: center;
+        min-height: 190px;
+        padding: 14px;
+        border: 1px dashed #cbd5e1;
+        border-radius: var(--radius-md);
+        background: #f8fafc;
+        color: var(--muted);
+        font-size: 11px;
+        text-align: center
+    }
+
+    @media(max-width:850px) {
+        .st-grid {
+            grid-template-columns: 1fr
+        }
+
+        .st-search {
+            flex: 1 1 100%;
+            width: 100%;
+            margin-left: 0
+        }
+    }
+
+    @media(max-width:600px) {
+        .store-page {
+            padding: 10px
+        }
+
+        .st-head {
+            align-items: flex-start
+        }
+
+        .st-pill {
+            display: none
+        }
+
+        .st-fields, .st-field, .st-field.full {
+            grid-template-columns: 1fr;
+            gap: 5px
+        }
+
+        .st-checks {
+            margin-left: 0
+        }
+
+        .st-code-row {
+            grid-template-columns: minmax(80px,1fr) auto 30px
+        }
+
+        .st-prefix-grid {
+            grid-template-columns: 1fr
+        }
+
+        .st-prefix-row {
+            grid-template-columns: 115px minmax(0,1fr)
+        }
+    }
+
+    .st-search {
+        position: relative;
+    }
+
+        .st-search .st-lookup-btn {
+            flex: 0 0 28px;
+            width: 28px;
+            height: 26px;
+            min-height: 26px;
+            padding: 0;
+            border: 1px solid var(--border-strong);
+            border-radius: 5px;
+            background: #f8fafc;
+            color: light-dark(var(--erp-text), var(--navy));
+            font: 700 15px "Segoe UI",Arial,sans-serif;
+            cursor: pointer;
+        }
+
+            .st-search .st-lookup-btn:hover {
+                border-color: var(--gold);
+                background: var(--gold-light);
+            }
+
+    #storeLookupOverlay {
+        position: fixed;
+        inset: 0;
+        z-index: 250000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: rgba(15,23,42,.42);
+    }
+
+    #storeLookupDialog {
+        display: flex;
+        flex-direction: column;
+
+
+        overflow: hidden;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 18px 55px rgba(15,23,42,.28);
+    }
+
+    #storeLookupFrame {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #fff;
+    }
+</style>
+<body>
+    <div class="store-page" id="storePage">
+        <header class="st-head"><div><p class="st-eyebrow">Branch & Company Setup</p><h1>Store Maintenance</h1><p class="st-sub">Maintain store details, branch settings, inventory links and ledger configuration.</p></div><span class="st-pill">● Store record</span></header>
+        <div class="st-toolbar">
+            <button class="st-btn st-close" data-action="close"><span class="st-icon">×</span>Close</button><button class="st-btn st-add" data-action="add"><span class="st-icon">＋</span>Add</button><button class="st-btn st-delete" data-action="delete"><span class="st-icon">▤</span>Delete</button><button class="st-btn st-save" data-action="save"><span class="st-icon">▣</span>Save</button><button class="st-btn st-reject" data-action="reject"><span class="st-icon">↶</span>Reject</button><button class="st-btn" data-action="first">|◀ First</button><button class="st-btn" data-action="previous">◀ Previous</button><button class="st-btn" data-action="next">▶ Next</button><button class="st-btn" data-action="last">▶| Last</button><div class="st-search"><input type="search" id="storeSearch" placeholder="Search store code or description..." autocomplete="off"><button type="button" class="st-lookup-btn" data-action="lookup" title="Find store" aria-label="Find store">⌕</button></div>
+        </div>
+        <section class="st-top">
+            <h2 class="st-title">Store Details</h2><div class="st-fields">
+                <label for="storeCode">Code</label><div class="st-code-row"><input id="storeCode"><label for="storeFlag">Flag</label><img class="st-flag" id="storeFlag" alt="No country selected"></div>
+                <label for="storeDescription">Description</label><input id="storeDescription">
+            </div><div class="st-checks"><label class="st-check"><input type="checkbox" id="internationalStore">International Store</label><label class="st-check"><input type="checkbox" id="storeDisabled">Disable</label></div>
+        </section>
+        <h2 class="st-tabs-title">Store Information</h2>
+        <div class="st-tabs" role="tablist">
+            <button class="st-tab active" role="tab" aria-selected="true" data-tab="stDetails">Details</button><button class="st-tab" role="tab" aria-selected="false" data-tab="stAddress">Address</button><button class="st-tab" role="tab" aria-selected="false" data-tab="stInventory">Inventory Link</button><button class="st-tab" role="tab" aria-selected="false" data-tab="stPrefix">Store Prefix</button><button class="st-tab" role="tab" aria-selected="false" data-tab="stBanking">Banking Details & Other</button><button class="st-tab" role="tab" aria-selected="false" data-tab="stLedger">Ledger Accounts Settings</button><button class="st-tab" role="tab" aria-selected="false" data-tab="stBrazil">Brazil NFe</button><button class="st-tab" role="tab" aria-selected="false" data-tab="stImages">Branch Images</button>
+        </div>
+        <section class="st-panel active" id="stDetails">
+            <div class="st-grid">
+                <div>
+                    <div class="st-field"><label for="storeInfo1">Info 1</label><input id="storeInfo1"></div><div class="st-field"><label for="storeInfo2">Info 2</label><input id="storeInfo2"></div><div class="st-field"><label for="storeInfo3">Info 3</label><input id="storeInfo3"></div><div class="st-field"><label for="storeInfo4">Info 4</label><input id="storeInfo4"></div><div class="st-field"><label for="storeInfo5">Info 5</label><input id="storeInfo5"></div><div class="st-field"><label for="storeAlias">Alias</label><input id="storeAlias"></div><div class="st-field"><label for="storeIsAlias">IS Alias</label><input id="storeIsAlias"></div><div class="st-field"><label for="storeCurrency">Store Currency</label><select id="storeCurrency"><option value="">Select currency</option><option selected>ZAR - South African Rand</option><option>USD - US Dollar</option><option>EUR - Euro</option><option>GBP - Pound Sterling</option></select></div><div class="st-field"><label for="storeCountry">Country</label><select id="storeCountry"><option value="">Select country</option><option>South Africa</option><option>Angola</option><option>Zimbabwe</option><option>Botswana</option><option>Namibia</option><option>Mozambique</option></select></div><div class="st-field"><label for="storeRegion">Store Region / Province</label><input id="storeRegion" placeholder="Enter store region or province"></div>
+                    <div class="st-field"><label for="storeWhatsapp">WhatsApp Number</label><input id="storeWhatsapp"></div>
+                </div><aside class="st-card"><h3>Store Setup</h3><p style="margin:0;color:#71809a;line-height:1.6">Use these details to identify the branch across transactions, reports, inventory and integrations.</p><div class="st-field" style="margin-top:16px"><label for="storeGroup">Store Group</label><select id="storeGroup"><option value="001">001 - DENVER - SERVICES</option></select></div><button class="st-primary" type="button" data-action="create-ledger">Create Ledger</button></aside>
+            </div>
+        </section>
+        <section class="st-panel" id="stAddress"><div class="st-grid"><div><div class="st-field"><label for="coreTaxRegime">Unit Number</label><input id="coreTaxRegime"></div><div class="st-field"><label for="storeComplex">Complex</label><input id="storeComplex"></div><div class="st-field"><label for="storeCnpj">Street Number</label><input id="storeCnpj"></div><div class="st-field"><label for="storeStreet">Street Name</label><input id="storeStreet"></div><div class="st-field"><label for="storeDistrict">Suburb / District</label><input id="storeDistrict"></div><div class="st-field"><label for="storeCity">City</label><input id="storeCity"></div><div class="st-field"><label for="storeProvince">Province / State</label><input id="storeProvince"></div><div class="st-field"><label for="storePostal">Postal Code</label><input id="storePostal"></div></div><div class="st-card"><h3>Geolocation</h3><div class="st-field"><label for="storeLatitude">Latitude</label><input id="storeLatitude"></div><div class="st-field"><label for="storeLongitude">Longitude</label><input id="storeLongitude"></div><button class="st-secondary" type="button" data-action="geocode">Geo Coding</button><div class="st-field" style="margin-top:12px"><label for="storeMapAddress">Map Address</label><input id="storeMapAddress"></div></div></div></section>
+        <section class="st-panel" id="stInventory"><div class="st-field"><label for="linkStore">Link Store</label><select id="linkStore"><option>001</option></select></div><div class="st-field"><label for="inventoryGroup">Inventory Group</label><select id="inventoryGroup"><option value="001">001 - SERVICES</option></select></div><div class="st-table-wrap"><table><thead><tr><th>Item Code</th><th>Description</th><th>Excl. Price</th><th>Incl. Price</th><th>Select</th></tr></thead><tbody id="inventoryLinkRows"><tr><td colspan="5" style="text-align:center;color:#71809a;padding:24px">No linked inventory items loaded.</td></tr></tbody></table></div><div class="st-actions"><button class="st-secondary" data-action="select-none">Select None</button><button class="st-secondary" data-action="select-all">Select All</button><button class="st-secondary" data-action="load-items">Load Items</button><button class="st-primary" data-action="link-now">Link Now</button><button class="st-btn st-delete" data-action="delete-links">Delete</button></div></section>
+        <section class="st-panel" id="stPrefix"><div class="st-prefix-grid" id="storePrefixFields"></div></section>
+        <section class="st-panel" id="stBanking"><div class="st-field full"><label for="storeBankingDetails">Banking Details</label><textarea id="storeBankingDetails" rows="5" placeholder="Enter branch banking details..."></textarea></div><div class="st-field full"><label for="storeMessage1">Message 1</label><textarea id="storeMessage1" rows="5" placeholder="Message printed on documents..."></textarea></div><div class="st-field full"><label for="storeMessage2">Message 2</label><textarea id="storeMessage2" rows="4"></textarea></div><div class="st-field full"><label for="storeMessage3">Message 3</label><textarea id="storeMessage3" rows="4"></textarea></div></section>
+        <section class="st-panel" id="stLedger"><div class="st-field"><label for="ledgerStoreGroup">Group</label><select id="ledgerStoreGroup"><option value="001">001 - DENVER - SERVICES</option></select></div><div class="st-grid"><div id="ledgerLeft"></div><div id="ledgerRight"></div></div></section>
+        <section class="st-panel" id="stBrazil"><div class="st-grid"><div><div class="st-field"><label for="nfeCnpj">CNPJ</label><input id="nfeCnpj"></div><div class="st-field"><label for="nfeState">State Registration</label><input id="nfeState"></div><div class="st-field"><label for="nfeMunicipal">Municipal Registration</label><input id="nfeMunicipal"></div><div class="st-field"><label for="nfeTaxRegime">Tax Regime</label><select id="nfeTaxRegime"><option value="">Select regime</option><option>Simples Nacional</option><option>Lucro Presumido</option><option>Lucro Real</option></select></div></div><div><div class="st-field"><label for="nfeEnvironment">Environment</label><select id="nfeEnvironment"><option>Testing</option><option>Production</option></select></div><div class="st-field"><label for="nfeSeries">Invoice Series</label><input id="nfeSeries"></div><div class="st-field"><label for="nfeCertificate">Certificate Reference</label><input id="nfeCertificate"></div></div></div></section>
+        <section class="st-panel" id="stImages"><div class="st-grid"><div class="st-card"><h3>Branch Logo</h3><div class="st-image-placeholder" id="branchLogoPreview">No branch logo selected</div><div class="st-actions"><input type="file" id="branchLogo" accept="image/*"></div></div><div class="st-card"><h3>Branch Images</h3><div class="st-image-placeholder" id="branchImagesPreview">No branch images selected</div><div class="st-actions"><input type="file" id="branchImages" accept="image/*" multiple></div></div></div></section>
+    </div>
+    <script src="/js/api-config.js?v=20261210-central-batch"></script>
+    <script src="/js/store.js?v=central-store-2"></script>
+
+
+
+    <style id="store-maintenance-theme-fix">
+        /*
+          Keep Store Maintenance aligned with the active Legend Systems ERP theme.
+          The page originally hard-coded white surfaces in the store header,
+          search bar and Store Details panel, which caused white blocks in dark mode.
+        */
+
+        .store-page {
+            --store-page-bg: var(--page, #f2f5f9);
+            --store-surface: var(--surface, #ffffff);
+            --store-surface-soft: var(--surface-soft, #f8fafc);
+            --store-border: var(--border, #e2e8f0);
+            --store-text: var(--text, #1e293b);
+            --store-muted: var(--muted, #718096);
+        }
+
+            .store-page .st-head,
+            .store-page .st-toolbar,
+            .store-page .st-top,
+            .store-page .st-panel,
+            .store-page .st-card,
+            .store-page .st-search,
+            .store-page .st-tab.active,
+            .store-page #storeLookupDialog {
+                background-color: var(--store-surface);
+                color: var(--store-text);
+                border-color: var(--store-border);
+            }
+
+            .store-page .st-pill {
+                background: #eff9f3;
+                color: #14764f;
+                border-color: #cce9da;
+            }
+
+            .store-page .st-search input[type="search"] {
+                color: var(--store-text);
+            }
+
+                .store-page .st-search input[type="search"]::placeholder {
+                    color: var(--store-muted);
+                }
+
+        /* Dark theme: cover both the theme attribute and class conventions
+           used by the shared ERP theme controller. */
+        html[data-theme="dark"] .store-page,
+        body[data-theme="dark"] .store-page,
+        html[data-bs-theme="dark"] .store-page,
+        body[data-bs-theme="dark"] .store-page,
+        html.dark-mode .store-page,
+        body.dark-mode .store-page,
+        html.dark .store-page,
+        body.dark .store-page,
+        .dark-mode .store-page,
+        .dark .store-page {
+            --store-page-bg: #101e2b;
+            --store-surface: #192b39;
+            --store-surface-soft: #203544;
+            --store-border: #344a5b;
+            --store-text: #f1f5f9;
+            --store-muted: #a8b7c6;
+            background: var(--store-page-bg);
+            color: var(--store-text);
+        }
+
+            html[data-theme="dark"] .store-page .st-head,
+            body[data-theme="dark"] .store-page .st-head,
+            html[data-bs-theme="dark"] .store-page .st-head,
+            body[data-bs-theme="dark"] .store-page .st-head,
+            html.dark-mode .store-page .st-head,
+            body.dark-mode .store-page .st-head,
+            html.dark .store-page .st-head,
+            body.dark .store-page .st-head,
+            .dark-mode .store-page .st-head,
+            .dark .store-page .st-head,
+            html[data-theme="dark"] .store-page .st-toolbar,
+            body[data-theme="dark"] .store-page .st-toolbar,
+            html[data-bs-theme="dark"] .store-page .st-toolbar,
+            body[data-bs-theme="dark"] .store-page .st-toolbar,
+            html.dark-mode .store-page .st-toolbar,
+            body.dark-mode .store-page .st-toolbar,
+            html.dark .store-page .st-toolbar,
+            body.dark .store-page .st-toolbar,
+            .dark-mode .store-page .st-toolbar,
+            .dark .store-page .st-toolbar,
+            html[data-theme="dark"] .store-page .st-top,
+            body[data-theme="dark"] .store-page .st-top,
+            html[data-bs-theme="dark"] .store-page .st-top,
+            body[data-bs-theme="dark"] .store-page .st-top,
+            html.dark-mode .store-page .st-top,
+            body.dark-mode .store-page .st-top,
+            html.dark .store-page .st-top,
+            body.dark .store-page .st-top,
+            .dark-mode .store-page .st-top,
+            .dark .store-page .st-top,
+            html[data-theme="dark"] .store-page .st-panel,
+            body[data-theme="dark"] .store-page .st-panel,
+            html[data-bs-theme="dark"] .store-page .st-panel,
+            body[data-bs-theme="dark"] .store-page .st-panel,
+            html.dark-mode .store-page .st-panel,
+            body.dark-mode .store-page .st-panel,
+            html.dark .store-page .st-panel,
+            body.dark .store-page .st-panel,
+            .dark-mode .store-page .st-panel,
+            .dark .store-page .st-panel,
+            html[data-theme="dark"] .store-page .st-card,
+            body[data-theme="dark"] .store-page .st-card,
+            html[data-bs-theme="dark"] .store-page .st-card,
+            body[data-bs-theme="dark"] .store-page .st-card,
+            html.dark-mode .store-page .st-card,
+            body.dark-mode .store-page .st-card,
+            html.dark .store-page .st-card,
+            body.dark .store-page .st-card,
+            .dark-mode .store-page .st-card,
+            .dark .store-page .st-card,
+            html[data-theme="dark"] .store-page .st-search,
+            body[data-theme="dark"] .store-page .st-search,
+            html[data-bs-theme="dark"] .store-page .st-search,
+            body[data-bs-theme="dark"] .store-page .st-search,
+            html.dark-mode .store-page .st-search,
+            body.dark-mode .store-page .st-search,
+            html.dark .store-page .st-search,
+            body.dark .store-page .st-search,
+            .dark-mode .store-page .st-search,
+            .dark .store-page .st-search {
+                background-color: var(--store-surface);
+                color: var(--store-text);
+                border-color: var(--store-border);
+            }
+
+            html[data-theme="dark"] .store-page .st-pill,
+            body[data-theme="dark"] .store-page .st-pill,
+            html[data-bs-theme="dark"] .store-page .st-pill,
+            body[data-bs-theme="dark"] .store-page .st-pill,
+            html.dark-mode .store-page .st-pill,
+            body.dark-mode .store-page .st-pill,
+            html.dark .store-page .st-pill,
+            body.dark .store-page .st-pill,
+            .dark-mode .store-page .st-pill,
+            .dark .store-page .st-pill {
+                background: #203b42;
+                color: #8de0b7;
+                border-color: #315b59;
+            }
+
+            html[data-theme="dark"] .store-page .st-title,
+            body[data-theme="dark"] .store-page .st-title,
+            html[data-theme="dark"] .store-page .st-tabs-title,
+            body[data-theme="dark"] .store-page .st-tabs-title,
+            html[data-theme="dark"] .store-page .st-head h1,
+            body[data-theme="dark"] .store-page .st-head h1,
+            html.dark-mode .store-page .st-title,
+            body.dark-mode .store-page .st-title,
+            html.dark-mode .store-page .st-tabs-title,
+            body.dark-mode .store-page .st-tabs-title,
+            html.dark-mode .store-page .st-head h1,
+            body.dark-mode .store-page .st-head h1,
+            html.dark .store-page .st-title,
+            body.dark .store-page .st-title,
+            html.dark .store-page .st-tabs-title,
+            body.dark .store-page .st-tabs-title,
+            html.dark .store-page .st-head h1,
+            body.dark .store-page .st-head h1 {
+                color: #f8fafc;
+            }
+
+            html[data-theme="dark"] .store-page .st-sub,
+            body[data-theme="dark"] .store-page .st-sub,
+            html.dark-mode .store-page .st-sub,
+            body.dark-mode .store-page .st-sub,
+            html.dark .store-page .st-sub,
+            body.dark .store-page .st-sub {
+                color: #a8b7c6;
+            }
+
+            html[data-theme="dark"] .store-page .st-fields > label,
+            body[data-theme="dark"] .store-page .st-fields > label,
+            html[data-theme="dark"] .store-page .st-field > label,
+            body[data-theme="dark"] .store-page .st-field > label,
+            html.dark-mode .store-page .st-fields > label,
+            body.dark-mode .store-page .st-fields > label,
+            html.dark-mode .store-page .st-field > label,
+            body.dark-mode .store-page .st-field > label,
+            html.dark .store-page .st-fields > label,
+            body.dark .store-page .st-fields > label,
+            html.dark .store-page .st-field > label,
+            body.dark .store-page .st-field > label {
+                color: #c6d2de;
+            }
+
+            html[data-theme="dark"] .store-page .st-tab,
+            body[data-theme="dark"] .store-page .st-tab,
+            html.dark-mode .store-page .st-tab,
+            body.dark-mode .store-page .st-tab,
+            html.dark .store-page .st-tab,
+            body.dark .store-page .st-tab {
+                color: #c6d2de;
+            }
+
+                html[data-theme="dark"] .store-page .st-tab:hover,
+                body[data-theme="dark"] .store-page .st-tab:hover,
+                html.dark-mode .store-page .st-tab:hover,
+                body.dark-mode .store-page .st-tab:hover,
+                html.dark .store-page .st-tab:hover,
+                body.dark .store-page .st-tab:hover {
+                    background: #263d4d;
+                    color: #f4c76b;
+                }
+
+                html[data-theme="dark"] .store-page .st-tab.active,
+                body[data-theme="dark"] .store-page .st-tab.active,
+                html.dark-mode .store-page .st-tab.active,
+                body.dark-mode .store-page .st-tab.active,
+                html.dark .store-page .st-tab.active,
+                body.dark .store-page .st-tab.active {
+                    background: #192b39;
+                    color: #ffffff;
+                    border-color: #344a5b;
+                    border-bottom-color: var(--gold);
+                }
+
+            html[data-theme="dark"] .store-page input:not([type=checkbox]):not([type=radio]):not([type=file]),
+            body[data-theme="dark"] .store-page input:not([type=checkbox]):not([type=radio]):not([type=file]),
+            html[data-theme="dark"] .store-page select,
+            body[data-theme="dark"] .store-page select,
+            html[data-theme="dark"] .store-page textarea,
+            body[data-theme="dark"] .store-page textarea,
+            html.dark-mode .store-page input:not([type=checkbox]):not([type=radio]):not([type=file]),
+            body.dark-mode .store-page input:not([type=checkbox]):not([type=radio]):not([type=file]),
+            html.dark-mode .store-page select,
+            body.dark-mode .store-page select,
+            html.dark-mode .store-page textarea,
+            body.dark-mode .store-page textarea,
+            html.dark .store-page input:not([type=checkbox]):not([type=radio]):not([type=file]),
+            body.dark .store-page input:not([type=checkbox]):not([type=radio]):not([type=file]),
+            html.dark .store-page select,
+            body.dark .store-page select,
+            html.dark .store-page textarea,
+            body.dark .store-page textarea {
+                background: #263a49;
+                color: #f1f5f9;
+                border-color: #405667;
+            }
+
+            html[data-theme="dark"] .store-page .st-search input[type="search"],
+            body[data-theme="dark"] .store-page .st-search input[type="search"],
+            html.dark-mode .store-page .st-search input[type="search"],
+            body.dark-mode .store-page .st-search input[type="search"],
+            html.dark .store-page .st-search input[type="search"],
+            body.dark .store-page .st-search input[type="search"] {
+                background: transparent !important;
+                color: #f1f5f9;
+            }
+
+                html[data-theme="dark"] .store-page .st-search input[type="search"]::placeholder,
+                body[data-theme="dark"] .store-page .st-search input[type="search"]::placeholder,
+                html.dark-mode .store-page .st-search input[type="search"]::placeholder,
+                body.dark-mode .store-page .st-search input[type="search"]::placeholder,
+                html.dark .store-page .st-search input[type="search"]::placeholder,
+                body.dark .store-page .st-search input[type="search"]::placeholder {
+                    color: #a8b7c6;
+                }
+
+            html[data-theme="dark"] .store-page .st-search .st-lookup-btn,
+            body[data-theme="dark"] .store-page .st-search .st-lookup-btn,
+            html.dark-mode .store-page .st-search .st-lookup-btn,
+            body.dark-mode .store-page .st-search .st-lookup-btn,
+            html.dark .store-page .st-search .st-lookup-btn,
+            body.dark .store-page .st-search .st-lookup-btn {
+                background: #263a49;
+                color: #f1f5f9;
+                border-color: #405667;
+            }
+
+            html[data-theme="dark"] .store-page .st-card p,
+            body[data-theme="dark"] .store-page .st-card p,
+            html.dark-mode .store-page .st-card p,
+            body.dark-mode .store-page .st-card p,
+            html.dark .store-page .st-card p,
+            body.dark .store-page .st-card p {
+                color: #a8b7c6 !important;
+            }
+    </style>
+
+</body>
+</html>

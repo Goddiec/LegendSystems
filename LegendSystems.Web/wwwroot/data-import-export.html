@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Import / Export</title>
+    <style>
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            font-family: Segoe UI,Arial,sans-serif;
+            background: #f3f6fa;
+            color: #172d4d
+        }
+
+        body {
+            padding: 20px
+        }
+
+        .page {
+            max-width: 1600px;
+            margin: auto
+        }
+
+        .pageHeader {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            background: #fff;
+            border: 1px solid #dce5ef;
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 12px rgba(24,49,83,.04)
+        }
+
+        .headerText {
+            min-width: 0
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            color: #c58a25;
+            margin-bottom: 6px
+        }
+
+        .pageHeader h1 {
+            font-size: 22px;
+            margin: 0;
+            color: #183153;
+            font-weight: 700
+        }
+
+        .pageHeader p {
+            font-size: 12px;
+            color: #60738f;
+            margin: 6px 0 0
+        }
+
+        .recordBadge {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: #eff9f4;
+            border: 1px solid #c9e9d8;
+            color: #18794e;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px
+        }
+
+        .heading h1 {
+            font-size: 24px;
+            margin: 0;
+            color: #183153
+        }
+
+        .heading p {
+            font-size: 13px;
+            color: #6b7d95;
+            margin: 6px 0 0
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #e8f7ef;
+            color: #18794e;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #20b26b
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 18px
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #dce5ef;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(24,49,83,.04);
+            overflow: hidden
+        }
+
+        .cardHead {
+            padding: 16px 18px;
+            border-bottom: 1px solid #e5ebf2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+            .cardHead h2 {
+                font-size: 15px;
+                margin: 0;
+                color: #183153
+            }
+
+            .cardHead p {
+                font-size: 11px;
+                color: light-dark(var(--erp-muted), #71839a);
+                margin: 4px 0 0
+            }
+
+        .cardBody {
+            padding: 18px
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #526987;
+            margin-bottom: 6px
+        }
+
+        input, select {
+            width: 100%;
+            height: 38px;
+            border: 1px solid #cbd8e7;
+            border-radius: 7px;
+            padding: 0 10px;
+            background: #fff;
+            color: #183153;
+            font-size: 13px
+        }
+
+        .field {
+            margin-bottom: 14px
+        }
+
+        .row2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .btn {
+            height: 36px;
+            border: 0;
+            border-radius: 7px;
+            padding: 0 14px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        .primary {
+            background: #183153;
+            color: #fff
+        }
+
+        .gold {
+            background: #f4e7c7;
+            color: #183153;
+            border: 1px solid #d9b35b
+        }
+
+        .outline {
+            background: #fff;
+            color: #183153;
+            border: 1px solid #cbd8e7
+        }
+
+        .danger {
+            background: #fff1f1;
+            color: #b42318;
+            border: 1px solid #efb1b1
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .info {
+            background: #f2f7fc;
+            border: 1px solid #d9e7f5;
+            border-radius: 8px;
+            padding: 11px 12px;
+            font-size: 11px;
+            color: #526987;
+            line-height: 1.5;
+            margin: 12px 0
+        }
+
+        .warning {
+            background: #fff8e8;
+            border: 1px solid #f0d48a;
+            border-radius: 8px;
+            padding: 12px;
+            color: #785514;
+            font-size: 11px;
+            line-height: 1.5;
+            margin-top: 12px
+        }
+
+        .backupList {
+            grid-column: 1/-1
+        }
+
+        .tableWrap {
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 1px solid #e7edf3;
+            font-size: 12px
+        }
+
+        th {
+            background: #f8fafc;
+            color: #60738f;
+            font-weight: 600
+        }
+
+        td {
+            color: #183153
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600
+        }
+
+        .success {
+            background: #e7f6ee;
+            color: #18794e
+        }
+
+        .manual {
+            background: #edf2f8;
+            color: #526987
+        }
+
+        .tableActions {
+            display: flex;
+            gap: 6px
+        }
+
+        .smallBtn {
+            height: 28px;
+            padding: 0 9px;
+            font-size: 10px;
+            border-radius: 5px
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: light-dark(var(--erp-muted), #8392a6);
+            font-size: 12px
+        }
+
+        @media(max-width:800px) {
+            body {
+                padding: 12px
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .backupList {
+                grid-column: auto
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .row2 {
+                grid-template-columns: 1fr
+            }
+        }
+
+
+        .pageHeader {
+            margin-bottom: 18px;
+        }
+
+            .pageHeader .eyebrow {
+                color: #c58a25;
+            }
+
+            .pageHeader h1 {
+                font-size: 22px;
+                color: #183153;
+                margin: 0;
+            }
+
+            .pageHeader p {
+                font-size: 12px;
+                color: #60738f;
+                margin: 6px 0 0;
+            }
+
+        .recordBadge {
+            white-space: nowrap;
+        }
+
+        .grid {
+            grid-template-columns: 1.05fr .95fr;
+        }
+
+        .card {
+            overflow: hidden;
+        }
+
+        .cardHead {
+            min-height: 62px;
+        }
+
+        .cardBody {
+            padding: 18px;
+        }
+
+        .mode-row {
+            margin-bottom: 16px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            padding: 4px;
+            background: #f2f6fa;
+            border: 1px solid #e1e9f1;
+            border-radius: 8px;
+        }
+
+        .tab {
+            border: 0;
+            border-radius: 6px;
+            padding: 8px 14px;
+            background: transparent;
+            color: #60738f;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+            .tab.active {
+                background: #183153;
+                color: #fff;
+                box-shadow: none;
+            }
+
+        .mode-note {
+            color: light-dark(var(--erp-muted), #71839a);
+            font-size: 11px;
+        }
+
+        .entity-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .entity {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px;
+            border: 1px solid #dce5ef;
+            border-radius: 8px;
+            background: #fff;
+            color: #183153;
+            cursor: pointer;
+            text-align: left;
+            min-width: 0;
+        }
+
+            .entity:hover {
+                background: #f7f9fc;
+            }
+
+            .entity.active {
+                background: #eff5fb;
+                border-color: #9fb6d0;
+                color: #183153;
+                box-shadow: inset 3px 0 #c58a25;
+            }
+
+            .entity .ico {
+                width: 30px;
+                height: 30px;
+                flex: 0 0 30px;
+                display: grid;
+                place-items: center;
+                border-radius: 7px;
+                background: #edf2f8;
+                color: #526987;
+                font-size: 14px;
+            }
+
+            .entity.active .ico {
+                background: #f4e7c7;
+                color: #183153;
+            }
+
+            .entity span:last-child {
+                min-width: 0;
+                font-size: 11px;
+            }
+
+            .entity small {
+                display: block;
+                color: #7b8da4;
+                font-size: 9px;
+                font-weight: 400;
+                margin-top: 3px;
+            }
+
+        .help, .info {
+            background: #f2f7fc;
+            border: 1px solid #d9e7f5;
+            color: #526987;
+            border-radius: 8px;
+            padding: 11px 12px;
+            font-size: 11px;
+            line-height: 1.5;
+            margin: 14px 0 0;
+        }
+
+        .drop {
+            border: 1px dashed #b9c9da;
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 25px 16px;
+            text-align: center;
+        }
+
+            .drop.drag {
+                border-color: #c58a25;
+                background: #fffaf0;
+            }
+
+        .upload-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 9px;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 10px;
+            background: #f4e7c7;
+            color: #183153;
+            font-size: 20px;
+        }
+
+        .drop strong {
+            display: block;
+            color: #183153;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .drop p {
+            color: light-dark(var(--erp-muted), #71839a);
+            font-size: 11px;
+            margin: 0 0 12px;
+        }
+
+        .btn.primary {
+            background: #183153;
+            color: #fff;
+            border: 0;
+        }
+
+            .btn.primary:hover {
+                background: #24466f;
+            }
+
+        .btn.gold {
+            background: #f4e7c7;
+            color: #183153;
+            border: 1px solid #d9b35b;
+        }
+
+        .btn.outline {
+            background: #fff;
+            color: #183153;
+            border: 1px solid #cbd8e7;
+        }
+
+        .btn {
+            height: 36px;
+            border-radius: 7px;
+            padding: 0 14px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+            .field label, .checkline {
+                display: block;
+                color: #526987;
+                font-size: 12px;
+                font-weight: 600;
+                margin-bottom: 6px;
+            }
+
+            .field select, .field input {
+                width: 100%;
+                height: 38px;
+                border: 1px solid #cbd8e7;
+                border-radius: 7px;
+                padding: 0 10px;
+                background: #fff;
+                color: #183153;
+                font-size: 13px;
+            }
+
+        .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .checkline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 10px 0;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+            .checkline input {
+                width: auto;
+                height: auto;
+            }
+
+        .file-meta {
+            display: none;
+            margin-top: 10px;
+            padding: 10px 12px;
+            border: 1px solid #dce5ef;
+            border-radius: 7px;
+            background: #f8fafc;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+        }
+
+            .file-meta.show {
+                display: flex;
+            }
+
+        .file-name {
+            color: #183153;
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 75%;
+        }
+
+        .preview {
+            margin-top: 15px;
+            border: 1px solid #dce5ef;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .preview-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 11px 13px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e5ebf2;
+        }
+
+            .preview-head strong {
+                color: #183153;
+                font-size: 12px;
+            }
+
+            .preview-head span {
+                color: light-dark(var(--erp-muted), #71839a);
+                font-size: 10px;
+            }
+
+        .table-wrap {
+            overflow: auto;
+            max-height: 260px;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 10px 12px;
+            border-bottom: 1px solid #e7edf3;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            background: #f8fafc;
+            color: #60738f;
+            font-weight: 600;
+        }
+
+        td {
+            color: #183153;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 26px;
+            color: light-dark(var(--erp-muted), #8392a6);
+            font-size: 12px;
+        }
+
+        .footer-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .status {
+            color: light-dark(var(--erp-muted), #71839a);
+            font-size: 11px;
+        }
+
+            .status.error {
+                color: #b42318;
+            }
+
+            .status.success {
+                color: #18794e;
+            }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 9px;
+        }
+
+        .export-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #dce5ef;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+            .export-item strong {
+                display: block;
+                color: #183153;
+                font-size: 12px;
+            }
+
+            .export-item small {
+                display: block;
+                color: light-dark(var(--erp-muted), #71839a);
+                font-size: 10px;
+                margin-top: 4px;
+            }
+
+        .pill {
+            background: #edf2f8;
+            color: #526987;
+            border-radius: 12px;
+            padding: 4px 8px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .notice, .warning {
+            background: #fff8e8;
+            border: 1px solid #f0d48a;
+            color: #785514;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 12px;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media(max-width:900px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:560px) {
+            body {
+                padding: 12px;
+            }
+
+            .pageHeader {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .entity-list, .options, .export-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mode-row {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="data-transfer-theme-fix">
+        /* Legend Systems ERP data transfer page: coherent light/dark palettes */
+        :root {
+            color-scheme: light;
+            --dt-bg: #f3f6fa;
+            --dt-panel: #ffffff;
+            --dt-panel-alt: #f8fafc;
+            --dt-input: #ffffff;
+            --dt-border: #dce5ef;
+            --dt-divider: #e5ebf2;
+            --dt-text: #183153;
+            --dt-muted: #60738f;
+            --dt-soft-text: #71839a;
+            --dt-soft: #edf2f8;
+            --dt-soft-border: #dce5ef;
+            --dt-accent: #0787c9;
+            --dt-accent-hover: #0877ae;
+            --dt-gold-bg: #f4e7c7;
+            --dt-gold-text: #183153;
+            --dt-gold-border: #d9b35b;
+            --dt-info-bg: #f2f7fc;
+            --dt-info-border: #d9e7f5;
+            --dt-info-text: #526987;
+            --dt-drop-bg: #f8fafc;
+            --dt-drop-border: #b9c9da;
+            --dt-preview-empty: #8392a6;
+            --dt-shadow: 0 3px 12px rgba(24,49,83,.04);
+        }
+
+        html, body {
+            min-height: 100%;
+            background: var(--dt-bg) !important;
+            color: var(--dt-text) !important;
+        }
+
+        body {
+            padding: 16px !important;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .pageHeader, .card {
+            background: var(--dt-panel) !important;
+            border: 1px solid var(--dt-border) !important;
+            color: var(--dt-text) !important;
+            box-shadow: var(--dt-shadow) !important;
+        }
+
+            .pageHeader h1, .heading h1, .cardHead h2,
+            .drop strong, .preview-head strong, .export-item strong {
+                color: var(--dt-text) !important;
+            }
+
+            .pageHeader p, .heading p, .cardHead p,
+            .mode-note, .drop p, .preview-head span,
+            .export-item small, .sub, .status, .empty {
+                color: var(--dt-muted) !important;
+            }
+
+        .eyebrow {
+            color: #c58a25 !important;
+        }
+
+        .recordBadge, .status:not(.error):not(.success) {
+            background: #e8f7ef !important;
+            border: 1px solid #c9e9d8 !important;
+            color: #18794e !important;
+        }
+
+        .dot {
+            background: #20b26b !important;
+        }
+
+        .cardHead {
+            background: var(--dt-panel) !important;
+            border-bottom: 1px solid var(--dt-divider) !important;
+        }
+
+        .cardBody {
+            background: var(--dt-panel) !important;
+        }
+
+        label, .field label, .checkline {
+            color: var(--dt-muted) !important;
+        }
+
+        input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+        select, textarea {
+            background: var(--dt-input) !important;
+            color: var(--dt-text) !important;
+            border: 1px solid var(--dt-border) !important;
+        }
+
+            input::placeholder, textarea::placeholder {
+                color: var(--dt-soft-text) !important;
+            }
+
+            input:focus, select:focus, textarea:focus {
+                outline: none !important;
+                border-color: var(--dt-accent) !important;
+                box-shadow: 0 0 0 3px rgba(7,135,201,.13) !important;
+            }
+
+        .btn {
+            background: var(--dt-soft) !important;
+            color: var(--dt-text) !important;
+            border: 1px solid var(--dt-border) !important;
+        }
+
+            .btn:hover {
+                filter: brightness(.97);
+            }
+
+            .btn.primary, .btn.primary:hover {
+                background: var(--dt-accent) !important;
+                color: #ffffff !important;
+                border-color: var(--dt-accent) !important;
+            }
+
+            .btn.gold {
+                background: var(--dt-gold-bg) !important;
+                color: var(--dt-gold-text) !important;
+                border-color: var(--dt-gold-border) !important;
+            }
+
+            .btn.outline {
+                background: var(--dt-panel) !important;
+                color: var(--dt-text) !important;
+                border-color: var(--dt-border) !important;
+            }
+
+            .btn:disabled, .btn[disabled] {
+                opacity: .48 !important;
+                cursor: not-allowed !important;
+            }
+
+        .tabs {
+            background: var(--dt-panel-alt) !important;
+            border: 1px solid var(--dt-border) !important;
+        }
+
+        .tab {
+            color: var(--dt-muted) !important;
+        }
+
+            .tab.active {
+                background: var(--dt-accent) !important;
+                color: #ffffff !important;
+            }
+
+        .entity {
+            background: var(--dt-panel-alt) !important;
+            border: 1px solid var(--dt-border) !important;
+            color: var(--dt-text) !important;
+        }
+
+            .entity:hover {
+                background: var(--dt-soft) !important;
+            }
+
+            .entity.active {
+                background: var(--dt-soft) !important;
+                border-color: #c58a25 !important;
+                color: var(--dt-text) !important;
+            }
+
+            .entity .ico {
+                background: var(--dt-soft) !important;
+                color: var(--dt-muted) !important;
+            }
+
+            .entity.active .ico {
+                background: var(--dt-gold-bg) !important;
+                color: var(--dt-gold-text) !important;
+            }
+
+            .entity small {
+                color: var(--dt-soft-text) !important;
+            }
+
+        .help, .info {
+            background: var(--dt-info-bg) !important;
+            border: 1px solid var(--dt-info-border) !important;
+            color: var(--dt-info-text) !important;
+        }
+
+        .drop {
+            background: var(--dt-drop-bg) !important;
+            border: 1px dashed var(--dt-drop-border) !important;
+            color: var(--dt-text) !important;
+        }
+
+            .drop.drag {
+                background: var(--dt-info-bg) !important;
+                border-color: #c58a25 !important;
+            }
+
+        .upload-icon {
+            background: var(--dt-gold-bg) !important;
+            color: var(--dt-gold-text) !important;
+        }
+
+        .file-meta, .export-item {
+            background: var(--dt-panel-alt) !important;
+            border: 1px solid var(--dt-border) !important;
+            color: var(--dt-text) !important;
+        }
+
+            .file-name, .export-item strong {
+                color: var(--dt-text) !important;
+            }
+
+        .preview {
+            background: var(--dt-panel) !important;
+            border: 1px solid var(--dt-border) !important;
+        }
+
+        .preview-head {
+            background: var(--dt-panel-alt) !important;
+            border-bottom: 1px solid var(--dt-divider) !important;
+        }
+
+        .table-wrap {
+            background: var(--dt-panel) !important;
+        }
+
+        table {
+            background: var(--dt-panel) !important;
+        }
+
+        th {
+            background: var(--dt-panel-alt) !important;
+            color: var(--dt-muted) !important;
+            border-bottom: 1px solid var(--dt-divider) !important;
+        }
+
+        td {
+            background: transparent !important;
+            color: var(--dt-text) !important;
+            border-bottom: 1px solid var(--dt-divider) !important;
+        }
+
+        .badge.success {
+            background: light-dark(var(--erp-success-surface), #e7f6ee) !important;
+            color: light-dark(var(--erp-success-foreground), #18794e) !important;
+        }
+
+        .badge.manual, .pill {
+            background: var(--dt-soft) !important;
+            color: var(--dt-muted) !important;
+        }
+
+        .notice, .warning {
+            background: #fff8e8 !important;
+            border: 1px solid #f0d48a !important;
+            color: #785514 !important;
+        }
+
+        .status.error {
+            color: #c43b35 !important;
+        }
+
+        .status.success {
+            color: #18794e !important;
+        }
+
+        .empty {
+            color: var(--dt-preview-empty) !important;
+        }
+
+        /* Dark theme variants used by the shared BackOffice theme controller. */
+        :is(html, body)[data-theme="dark"],
+        :is(html, body)[data-bs-theme="dark"],
+        html.dark, body.dark, html.dark-mode, body.dark-mode,
+        html.theme-dark, body.theme-dark, .dark, .dark-mode {
+            color-scheme: dark;
+            --dt-bg: #18181B;
+            --dt-panel: #192b38;
+            --dt-panel-alt: #203442;
+            --dt-input: #263b4b;
+            --dt-border: #3a5060;
+            --dt-divider: #354b5b;
+            --dt-text: #edf4fa;
+            --dt-muted: #c0ceda;
+            --dt-soft-text: #aebfce;
+            --dt-soft: #294253;
+            --dt-soft-border: #40596a;
+            --dt-accent: #0787c9;
+            --dt-accent-hover: #0797d9;
+            --dt-gold-bg: #4a3a20;
+            --dt-gold-text: #ffe2a6;
+            --dt-gold-border: #806333;
+            --dt-info-bg: #203442;
+            --dt-info-border: #3a5364;
+            --dt-info-text: #d3dee8;
+            --dt-drop-bg: #1d3040;
+            --dt-drop-border: #526b7c;
+            --dt-preview-empty: #aebfce;
+            --dt-shadow: none;
+        }
+
+            :is(html, body)[data-theme="dark"] .pageHeader,
+            :is(html, body)[data-bs-theme="dark"] .pageHeader,
+            html.dark .pageHeader, body.dark .pageHeader,
+            html.dark-mode .pageHeader, body.dark-mode .pageHeader,
+            html.theme-dark .pageHeader, body.theme-dark .pageHeader,
+            .dark .pageHeader, .dark-mode .pageHeader,
+            :is(html, body)[data-theme="dark"] .card,
+            :is(html, body)[data-bs-theme="dark"] .card,
+            html.dark .card, body.dark .card,
+            html.dark-mode .card, body.dark-mode .card,
+            html.theme-dark .card, body.theme-dark .card,
+            .dark .card, .dark-mode .card {
+                background: #192b38 !important;
+                border-color: #3a5060 !important;
+                color: #edf4fa !important;
+                box-shadow: none !important;
+            }
+
+                :is(html, body)[data-theme="dark"] .pageHeader h1,
+                :is(html, body)[data-bs-theme="dark"] .pageHeader h1,
+                html.dark .pageHeader h1, body.dark .pageHeader h1,
+                html.dark-mode .pageHeader h1, body.dark-mode .pageHeader h1,
+                html.theme-dark .pageHeader h1, body.theme-dark .pageHeader h1,
+                .dark .pageHeader h1, .dark-mode .pageHeader h1,
+                :is(html, body)[data-theme="dark"] .cardHead h2,
+                :is(html, body)[data-bs-theme="dark"] .cardHead h2,
+                html.dark .cardHead h2, body.dark .cardHead h2,
+                html.dark-mode .cardHead h2, body.dark-mode .cardHead h2,
+                html.theme-dark .cardHead h2, body.theme-dark .cardHead h2,
+                .dark .cardHead h2, .dark-mode .cardHead h2,
+                :is(html, body)[data-theme="dark"] .drop strong,
+                :is(html, body)[data-bs-theme="dark"] .drop strong,
+                html.dark .drop strong, body.dark .drop strong,
+                html.dark-mode .drop strong, body.dark-mode .drop strong,
+                html.theme-dark .drop strong, body.theme-dark .drop strong,
+                .dark .drop strong, .dark-mode .drop strong,
+                :is(html, body)[data-theme="dark"] .preview-head strong,
+                :is(html, body)[data-bs-theme="dark"] .preview-head strong,
+                html.dark .preview-head strong, body.dark .preview-head strong,
+                html.dark-mode .preview-head strong, body.dark-mode .preview-head strong,
+                html.theme-dark .preview-head strong, body.theme-dark .preview-head strong,
+                .dark .preview-head strong, .dark-mode .preview-head strong {
+                    color: #f4f7fb !important;
+                }
+
+                :is(html, body)[data-theme="dark"] .pageHeader p,
+                :is(html, body)[data-bs-theme="dark"] .pageHeader p,
+                html.dark .pageHeader p, body.dark .pageHeader p,
+                html.dark-mode .pageHeader p, body.dark-mode .pageHeader p,
+                html.theme-dark .pageHeader p, body.theme-dark .pageHeader p,
+                .dark .pageHeader p, .dark-mode .pageHeader p,
+                :is(html, body)[data-theme="dark"] .cardHead p,
+                :is(html, body)[data-bs-theme="dark"] .cardHead p,
+                html.dark .cardHead p, body.dark .cardHead p,
+                html.dark-mode .cardHead p, body.dark-mode .cardHead p,
+                html.theme-dark .cardHead p, body.theme-dark .cardHead p,
+                .dark .cardHead p, .dark-mode .cardHead p,
+                :is(html, body)[data-theme="dark"] .mode-note,
+                :is(html, body)[data-bs-theme="dark"] .mode-note,
+                html.dark .mode-note, body.dark .mode-note,
+                html.dark-mode .mode-note, body.dark-mode .mode-note,
+                html.theme-dark .mode-note, body.theme-dark .mode-note,
+                .dark .mode-note, .dark-mode .mode-note,
+                :is(html, body)[data-theme="dark"] .drop p,
+                :is(html, body)[data-bs-theme="dark"] .drop p,
+                html.dark .drop p, body.dark .drop p,
+                html.dark-mode .drop p, body.dark-mode .drop p,
+                html.theme-dark .drop p, body.theme-dark .drop p,
+                .dark .drop p, .dark-mode .drop p,
+                :is(html, body)[data-theme="dark"] .export-item small,
+                :is(html, body)[data-bs-theme="dark"] .export-item small,
+                html.dark .export-item small, body.dark .export-item small,
+                html.dark-mode .export-item small, body.dark-mode .export-item small,
+                html.theme-dark .export-item small, body.theme-dark .export-item small,
+                .dark .export-item small, .dark-mode .export-item small,
+                :is(html, body)[data-theme="dark"] .status,
+                :is(html, body)[data-bs-theme="dark"] .status,
+                html.dark .status, body.dark .status,
+                html.dark-mode .status, body.dark-mode .status,
+                html.theme-dark .status, body.theme-dark .status,
+                .dark .status, .dark-mode .status {
+                    color: #b9c9d7 !important;
+                }
+
+            :is(html, body)[data-theme="dark"] .cardHead,
+            :is(html, body)[data-bs-theme="dark"] .cardHead,
+            html.dark .cardHead, body.dark .cardHead,
+            html.dark-mode .cardHead, body.dark-mode .cardHead,
+            html.theme-dark .cardHead, body.theme-dark .cardHead,
+            .dark .cardHead, .dark-mode .cardHead,
+            :is(html, body)[data-theme="dark"] .cardBody,
+            :is(html, body)[data-bs-theme="dark"] .cardBody,
+            html.dark .cardBody, body.dark .cardBody,
+            html.dark-mode .cardBody, body.dark-mode .cardBody,
+            html.theme-dark .cardBody, body.theme-dark .cardBody,
+            .dark .cardBody, .dark-mode .cardBody {
+                background: #192b38 !important;
+                border-color: #354b5b !important;
+            }
+
+            :is(html, body)[data-theme="dark"] label,
+            :is(html, body)[data-bs-theme="dark"] label,
+            html.dark label, body.dark label,
+            html.dark-mode label, body.dark-mode label,
+            html.theme-dark label, body.theme-dark label,
+            .dark label, .dark-mode label,
+            :is(html, body)[data-theme="dark"] .checkline,
+            :is(html, body)[data-bs-theme="dark"] .checkline,
+            html.dark .checkline, body.dark .checkline,
+            html.dark-mode .checkline, body.dark-mode .checkline,
+            html.theme-dark .checkline, body.theme-dark .checkline,
+            .dark .checkline, .dark-mode .checkline {
+                color: #c0ceda !important;
+            }
+
+            :is(html, body)[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+            :is(html, body)[data-bs-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+            html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+            body.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+            html.dark-mode input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+            body.dark-mode input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+            html.theme-dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+            body.theme-dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+            .dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+            .dark-mode input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+            :is(html, body)[data-theme="dark"] select,
+            :is(html, body)[data-bs-theme="dark"] select,
+            html.dark select, body.dark select, html.dark-mode select, body.dark-mode select,
+            html.theme-dark select, body.theme-dark select, .dark select, .dark-mode select {
+                background: #263b4b !important;
+                color: #edf4fa !important;
+                border-color: #40596a !important;
+            }
+
+            :is(html, body)[data-theme="dark"] .btn,
+            :is(html, body)[data-bs-theme="dark"] .btn,
+            html.dark .btn, body.dark .btn, html.dark-mode .btn, body.dark-mode .btn,
+            html.theme-dark .btn, body.theme-dark .btn, .dark .btn, .dark-mode .btn {
+                background: #294253 !important;
+                color: #edf4fa !important;
+                border-color: #40596a !important;
+            }
+
+                :is(html, body)[data-theme="dark"] .btn.primary,
+                :is(html, body)[data-bs-theme="dark"] .btn.primary,
+                html.dark .btn.primary, body.dark .btn.primary,
+                html.dark-mode .btn.primary, body.dark-mode .btn.primary,
+                html.theme-dark .btn.primary, body.theme-dark .btn.primary,
+                .dark .btn.primary, .dark-mode .btn.primary {
+                    background: #0787c9 !important;
+                    color: #ffffff !important;
+                    border-color: #0787c9 !important;
+                }
+
+                :is(html, body)[data-theme="dark"] .btn.gold,
+                :is(html, body)[data-bs-theme="dark"] .btn.gold,
+                html.dark .btn.gold, body.dark .btn.gold,
+                html.dark-mode .btn.gold, body.dark-mode .btn.gold,
+                html.theme-dark .btn.gold, body.theme-dark .btn.gold,
+                .dark .btn.gold, .dark-mode .btn.gold,
+                :is(html, body)[data-theme="dark"] .upload-icon,
+                :is(html, body)[data-bs-theme="dark"] .upload-icon,
+                html.dark .upload-icon, body.dark .upload-icon,
+                html.dark-mode .upload-icon, body.dark-mode .upload-icon,
+                html.theme-dark .upload-icon, body.theme-dark .upload-icon,
+                .dark .upload-icon, .dark-mode .upload-icon {
+                    background: #4a3a20 !important;
+                    color: #ffe2a6 !important;
+                    border-color: #806333 !important;
+                }
+
+            :is(html, body)[data-theme="dark"] .tabs,
+            :is(html, body)[data-bs-theme="dark"] .tabs,
+            html.dark .tabs, body.dark .tabs, html.dark-mode .tabs, body.dark-mode .tabs,
+            html.theme-dark .tabs, body.theme-dark .tabs, .dark .tabs, .dark-mode .tabs,
+            :is(html, body)[data-theme="dark"] .entity,
+            :is(html, body)[data-bs-theme="dark"] .entity,
+            html.dark .entity, body.dark .entity, html.dark-mode .entity, body.dark-mode .entity,
+            html.theme-dark .entity, body.theme-dark .entity, .dark .entity, .dark-mode .entity,
+            :is(html, body)[data-theme="dark"] .file-meta,
+            :is(html, body)[data-bs-theme="dark"] .file-meta,
+            html.dark .file-meta, body.dark .file-meta, html.dark-mode .file-meta, body.dark-mode .file-meta,
+            html.theme-dark .file-meta, body.theme-dark .file-meta, .dark .file-meta, .dark-mode .file-meta,
+            :is(html, body)[data-theme="dark"] .export-item,
+            :is(html, body)[data-bs-theme="dark"] .export-item,
+            html.dark .export-item, body.dark .export-item, html.dark-mode .export-item, body.dark-mode .export-item,
+            html.theme-dark .export-item, body.theme-dark .export-item, .dark .export-item, .dark-mode .export-item,
+            :is(html, body)[data-theme="dark"] .preview,
+            :is(html, body)[data-bs-theme="dark"] .preview,
+            html.dark .preview, body.dark .preview, html.dark-mode .preview, body.dark-mode .preview,
+            html.theme-dark .preview, body.theme-dark .preview, .dark .preview, .dark-mode .preview,
+            :is(html, body)[data-theme="dark"] .preview-head,
+            :is(html, body)[data-bs-theme="dark"] .preview-head,
+            html.dark .preview-head, body.dark .preview-head, html.dark-mode .preview-head, body.dark-mode .preview-head,
+            html.theme-dark .preview-head, body.theme-dark .preview-head, .dark .preview-head, .dark-mode .preview-head {
+                background: #203442 !important;
+                border-color: #40596a !important;
+                color: #edf4fa !important;
+            }
+
+                :is(html, body)[data-theme="dark"] .entity.active,
+                :is(html, body)[data-bs-theme="dark"] .entity.active,
+                html.dark .entity.active, body.dark .entity.active,
+                html.dark-mode .entity.active, body.dark-mode .entity.active,
+                html.theme-dark .entity.active, body.theme-dark .entity.active,
+                .dark .entity.active, .dark-mode .entity.active {
+                    background: #294253 !important;
+                    border-color: #d5a13c !important;
+                    color: #ffffff !important;
+                }
+
+                :is(html, body)[data-theme="dark"] .entity .ico,
+                :is(html, body)[data-bs-theme="dark"] .entity .ico,
+                html.dark .entity .ico, body.dark .entity .ico,
+                html.dark-mode .entity .ico, body.dark-mode .entity .ico,
+                html.theme-dark .entity .ico, body.theme-dark .entity .ico,
+                .dark .entity .ico, .dark-mode .entity .ico {
+                    background: #344b5b !important;
+                    color: #d6e2ec !important;
+                }
+
+                :is(html, body)[data-theme="dark"] .entity.active .ico,
+                :is(html, body)[data-bs-theme="dark"] .entity.active .ico,
+                html.dark .entity.active .ico, body.dark .entity.active .ico,
+                html.dark-mode .entity.active .ico, body.dark-mode .entity.active .ico,
+                html.theme-dark .entity.active .ico, body.theme-dark .entity.active .ico,
+                .dark .entity.active .ico, .dark-mode .entity.active .ico {
+                    background: #4a3a20 !important;
+                    color: #ffe2a6 !important;
+                }
+
+                :is(html, body)[data-theme="dark"] .entity small,
+                :is(html, body)[data-bs-theme="dark"] .entity small,
+                html.dark .entity small, body.dark .entity small,
+                html.dark-mode .entity small, body.dark-mode .entity small,
+                html.theme-dark .entity small, body.theme-dark .entity small,
+                .dark .entity small, .dark-mode .entity small,
+                :is(html, body)[data-theme="dark"] .preview-head span,
+                :is(html, body)[data-bs-theme="dark"] .preview-head span,
+                html.dark .preview-head span, body.dark .preview-head span,
+                html.dark-mode .preview-head span, body.dark-mode .preview-head span,
+                html.theme-dark .preview-head span, body.theme-dark .preview-head span,
+                .dark .preview-head span, .dark-mode .preview-head span {
+                    color: #aebfce !important;
+                }
+
+            :is(html, body)[data-theme="dark"] .help,
+            :is(html, body)[data-bs-theme="dark"] .help,
+            html.dark .help, body.dark .help, html.dark-mode .help, body.dark-mode .help,
+            html.theme-dark .help, body.theme-dark .help, .dark .help, .dark-mode .help,
+            :is(html, body)[data-theme="dark"] .info,
+            :is(html, body)[data-bs-theme="dark"] .info,
+            html.dark .info, body.dark .info, html.dark-mode .info, body.dark-mode .info,
+            html.theme-dark .info, body.theme-dark .info, .dark .info, .dark-mode .info {
+                background: #203442 !important;
+                border-color: #3a5364 !important;
+                color: #d3dee8 !important;
+            }
+
+            :is(html, body)[data-theme="dark"] .drop,
+            :is(html, body)[data-bs-theme="dark"] .drop,
+            html.dark .drop, body.dark .drop, html.dark-mode .drop, body.dark-mode .drop,
+            html.theme-dark .drop, body.theme-dark .drop, .dark .drop, .dark-mode .drop {
+                background: #172733 !important;
+                border-color: #526b7c !important;
+            }
+
+                :is(html, body)[data-theme="dark"] .drop.drag,
+                :is(html, body)[data-bs-theme="dark"] .drop.drag,
+                html.dark .drop.drag, body.dark .drop.drag,
+                html.dark-mode .drop.drag, body.dark-mode .drop.drag,
+                html.theme-dark .drop.drag, body.theme-dark .drop.drag,
+                .dark .drop.drag, .dark-mode .drop.drag {
+                    background: #263b4b !important;
+                    border-color: #d5a13c !important;
+                }
+
+            :is(html, body)[data-theme="dark"] th,
+            :is(html, body)[data-bs-theme="dark"] th,
+            html.dark th, body.dark th, html.dark-mode th, body.dark-mode th,
+            html.theme-dark th, body.theme-dark th, .dark th, .dark-mode th {
+                background: #263e4e !important;
+                color: #edf4fa !important;
+                border-color: #40596a !important;
+            }
+
+            :is(html, body)[data-theme="dark"] td,
+            :is(html, body)[data-bs-theme="dark"] td,
+            html.dark td, body.dark td, html.dark-mode td, body.dark-mode td,
+            html.theme-dark td, body.theme-dark td, .dark td, .dark-mode td {
+                background: transparent !important;
+                color: #edf4fa !important;
+                border-color: #354b5b !important;
+            }
+
+            :is(html, body)[data-theme="dark"] .badge.success,
+            :is(html, body)[data-bs-theme="dark"] .badge.success,
+            html.dark .badge.success, body.dark .badge.success,
+            html.dark-mode .badge.success, body.dark-mode .badge.success,
+            html.theme-dark .badge.success, body.theme-dark .badge.success,
+            .dark .badge.success, .dark-mode .badge.success {
+                background: #1e4a3c !important;
+                color: #baf3d4 !important;
+            }
+
+            :is(html, body)[data-theme="dark"] .badge.manual,
+            :is(html, body)[data-bs-theme="dark"] .badge.manual,
+            html.dark .badge.manual, body.dark .badge.manual,
+            html.dark-mode .badge.manual, body.dark-mode .badge.manual,
+            html.theme-dark .badge.manual, body.theme-dark .badge.manual,
+            .dark .badge.manual, .dark-mode .badge.manual,
+            :is(html, body)[data-theme="dark"] .pill,
+            :is(html, body)[data-bs-theme="dark"] .pill,
+            html.dark .pill, body.dark .pill, html.dark-mode .pill, body.dark-mode .pill,
+            html.theme-dark .pill, body.theme-dark .pill, .dark .pill, .dark-mode .pill {
+                background: #294253 !important;
+                color: #d3dee8 !important;
+            }
+
+            :is(html, body)[data-theme="dark"] .notice,
+            :is(html, body)[data-bs-theme="dark"] .notice,
+            html.dark .notice, body.dark .notice, html.dark-mode .notice, body.dark-mode .notice,
+            html.theme-dark .notice, body.theme-dark .notice, .dark .notice, .dark-mode .notice,
+            :is(html, body)[data-theme="dark"] .warning,
+            :is(html, body)[data-bs-theme="dark"] .warning,
+            html.dark .warning, body.dark .warning, html.dark-mode .warning, body.dark-mode .warning,
+            html.theme-dark .warning, body.theme-dark .warning, .dark .warning, .dark-mode .warning {
+                background: #3b3324 !important;
+                border-color: #665331 !important;
+                color: #f1d9a6 !important;
+            }
+
+            :is(html, body)[data-theme="dark"] .status.error,
+            :is(html, body)[data-bs-theme="dark"] .status.error,
+            html.dark .status.error, body.dark .status.error,
+            html.dark-mode .status.error, body.dark-mode .status.error,
+            html.theme-dark .status.error, body.theme-dark .status.error,
+            .dark .status.error, .dark-mode .status.error {
+                color: #ffaaa5 !important;
+            }
+
+            :is(html, body)[data-theme="dark"] .status.success,
+            :is(html, body)[data-bs-theme="dark"] .status.success,
+            html.dark .status.success, body.dark .status.success,
+            html.dark-mode .status.success, body.dark-mode .status.success,
+            html.theme-dark .status.success, body.theme-dark .status.success,
+            .dark .status.success, .dark-mode .status.success {
+                color: #a8e6c5 !important;
+            }
+
+        @media (max-width: 900px) {
+            body {
+                padding: 12px !important;
+            }
+
+            .grid {
+                grid-template-columns: minmax(0,1fr) !important;
+            }
+        }
+
+        @media (max-width: 560px) {
+            body {
+                padding: 8px !important;
+            }
+
+            .pageHeader {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .entity-list, .options {
+                grid-template-columns: minmax(0,1fr) !important;
+            }
+
+            .mode-row {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .tabs {
+                width: 100%;
+            }
+
+            .tab {
+                flex: 1;
+            }
+
+            .footer-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+                .footer-actions > div:last-child {
+                    display: flex;
+                    gap: 8px;
+                }
+        }
+    </style>
+
+</head>
+<body>
+    <div class="page">
+        <div class="pageHeader">
+            <div class="headerText">
+                <div class="eyebrow">DATA MANAGEMENT</div>
+                <h1>Data Import / Export</h1>
+                <p>Import and export inventory, accounts and financial master data.</p>
+            </div>
+            <div class="recordBadge"><span class="dot"></span> Data Transfer Centre</div>
+        </div>
+
+        <div class="grid">
+            <section class="card">
+                <div class="cardHead"><div><h2>Select Data Type</h2><p>Choose the records you want to transfer</p></div></div>
+                <div class="cardBody">
+                    <div class="entity-list" id="entityList">
+                        <button class="entity active" data-entity="inventory"><span class="ico">▦</span><span>Inventory Items<small>Product master and store prices</small></span></button>
+                        <button class="entity" data-entity="customers"><span class="ico">♙</span><span>Customers<small>Customer accounts</small></span></button>
+                        <button class="entity" data-entity="suppliers"><span class="ico">♧</span><span>Suppliers<small>Supplier accounts</small></span></button>
+                        <button class="entity" data-entity="selling-prices"><span class="ico">R</span><span>Selling Prices<small>Store selling prices</small></span></button>
+                        <button class="entity" data-entity="otima-prices"><span class="ico">R</span><span>Otima Selling Prices<small>Otima item price list</small></span></button>
+                        <button class="entity" data-entity="ledgers"><span class="ico">▤</span><span>Ledger Accounts<small>General ledger accounts</small></span></button>
+                        <button class="entity" data-entity="customer-category"><span class="ico">♙</span><span>Customer Category<small>Customer category codes</small></span></button>
+                        <button class="entity" data-entity="supplier-category"><span class="ico">♧</span><span>Supplier Category<small>Supplier category codes</small></span></button>
+                        <button class="entity" data-entity="inventory-category"><span class="ico">▦</span><span>Inventory Category<small>Inventory category codes</small></span></button>
+                    </div>
+                    <div class="help"><strong>Before importing</strong><br>Choose Import or Export, select a data type, then download its matching template. Keep the column headings unchanged and use the same codes as your existing ERP records.</div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="cardHead"><div><h2>Import / Export Records</h2><p>Upload a file, review its contents and configure the transfer</p></div></div>
+                <div class="cardBody">
+                    <div class="mode-row">
+                        <div class="tabs" role="tablist"><button class="tab active" id="importTab" data-mode="import">Import data</button><button class="tab" id="exportTab" data-mode="export">Export data</button></div>
+                        <div class="mode-note" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                            <span id="selectedLabel">Selected: Inventory Items</span>
+                            <button class="btn gold" type="button" id="downloadTemplateTop">↓ Download Template</button>
+                        </div>
+                    </div>
+
+                    <div id="importPanel">
+                        <div class="drop" id="dropZone">
+                            <div class="upload-icon">⇧</div>
+                            <strong>Drag and drop your spreadsheet here</strong>
+                            <p>Choose a .CSV or .XLSX file to preview the records before importing.</p>
+                            <button class="btn primary" type="button" id="browseFile">Browse files</button>
+                            <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden>
+                        </div>
+                        <div class="file-meta" id="fileMeta"><span class="file-name" id="fileName"></span><button class="btn" id="removeFile">Remove</button></div>
+                        <div class="options">
+                            <div class="field"><label for="importMode">When a record already exists</label><select id="importMode"><option value="skip">Skip existing record</option><option value="update">Update existing record</option><option value="stop">Stop and report duplicate</option></select></div>
+                            <div class="field"><label for="keyField">Match records by</label><select id="keyField"><option value="code">Record code</option><option value="code-description">Code and description</option></select></div>
+                        </div>
+                        <label class="checkline"><input type="checkbox" id="validateOnly" checked> Validate file and show errors before importing</label>
+                        <div class="preview">
+                            <div class="preview-head"><strong>Import preview</strong><span id="previewCount">No file selected</span></div>
+                            <div class="table-wrap" id="previewTable"><div class="empty">Your spreadsheet preview will appear here.</div></div>
+                        </div>
+                        <div class="footer-actions"><div class="status" id="importStatus">Select a file to begin.</div><div><button class="btn" id="clearImport">Clear</button> <button class="btn primary" id="startImport" disabled>Validate &amp; Import</button></div></div>
+                    </div>
+
+                    <div id="exportPanel" hidden>
+                        <p class="sub" style="margin:0 0 15px">Choose the export format and download the selected dataset.</p>
+                        <div class="options" style="margin:0 0 16px">
+                            <div class="field"><label for="exportFormat">File format</label><select id="exportFormat"><option value="csv">CSV (Excel compatible)</option></select></div>
+                            <div class="field"><label for="exportScope">Records to export</label><select id="exportScope"><option value="all">All records</option></select></div>
+                            <div class="field"><label for="storeFrom">Store From</label><select id="storeFrom"><option value="">Loading stores...</option></select></div>
+                            <div class="field"><label for="storeTo">Store To</label><select id="storeTo"><option value="">Loading stores...</option></select></div>
+                        </div>
+                        <div class="export-grid" id="exportInfo">
+                            <div class="export-item"><div><strong>Selected dataset</strong><small id="exportDataset">Inventory Items</small></div><span class="pill">CSV</span></div>
+                            <div class="export-item"><div><strong>Export contents</strong><small>Field headings and selected records</small></div><span class="pill">Excel ready</span></div>
+                        </div>
+                        <div class="notice">Export records from the selected store range. Item-code filtering is not applied.</div>
+                        <div class="footer-actions"><div class="status" id="exportStatus">Choose a dataset to prepare its export.</div><button class="btn primary" id="startExport">Download export file</button></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script src="js/data-import-export.js" defer></script>
+</body>
+</html>

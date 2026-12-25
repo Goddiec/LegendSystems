@@ -1,0 +1,83 @@
+PHASE 4.1 LOCAL TESTING
+
+V005 adds a platform email policy and challenge table, plus a flag that
+distinguishes email-authenticated platform sessions. V001–V004 are unchanged.
+The API never applies V005 automatically. V004 can still run with TOTP only.
+
+1. Open LegendSystems.sln from BackOffice-CentralAuth. Stop any running
+   Visual Studio debug session before updating the local schema.
+2. From PowerShell 7 at the checkout root, review the migration inventory:
+
+   .\tools\central-local\BackOffice-CentralLocal.ps1 -Action Plan
+
+   After the owner explicitly approves applying V005 to local backoffice_auth:
+
+   .\tools\central-local\BackOffice-CentralLocal.ps1 -Action UpgradeEmailOtp -ApplyApprovedMigrations
+
+   Enter the local MySQL administrator credential privately. The script checks
+   the loopback listener, local fixture marker, V004 structure and table integrity.
+   It writes a verified logical backup to %LOCALAPPDATA%\BackOffice\CentralAuth-Testing\Backups
+   before applying V005, then checks the new structure, table integrity, and
+   existing user, role and company counts. Keep the backup private. No new
+   grants are required. Use -Action Verify to inspect the resulting version.
+3. After the named administrator's email enrollment is explicitly authorized:
+
+   .\tools\central-local\BackOffice-CentralLocal.ps1 -Action AuthorizeEmailOtp -Email '<verified email>'
+
+   Use the existing owner account. A started TOTP enrollment can be replaced
+   by authorized email OTP before confirmation. An active authenticator policy
+   cannot be downgraded. Enrollment is audited and revokes existing sessions.
+4. In Visual Studio 2022 choose Debug and Development API + Web. Check that both
+   projects use their https Development launch profiles. Press F5 and open
+   https://localhost:7055/central-admin-login.html. Swagger remains at
+   https://localhost:7261/swagger/index.html. For Electron, start the Development
+   API and use the LegendSystems.Web Electron Central profile against Development Web.
+   Place breakpoints in CentralAdminController.VerifyCode or
+   PlatformAdministration.AuthenticateEmailAsync.
+5. Enter the enrolled administrator's email and password. Retrieve the code
+   privately under the same Windows account running the API:
+
+   .\tools\central-local\BackOffice-CentralLocal.ps1 -Action ReadMail -MailKind PlatformCode -Email '<verified email>'
+
+   Enter the six digits and check that the portal opens. Log out and test that
+   a replaced code fails, the latest code works once, and a TOTP-enrolled
+   administrator still gets only the authenticator/recovery prompt. Keep codes
+   out of chat, screenshots, transcripts and Git.
+
+Email OTP grants a platform session. Owner role/factor administration and the
+platform password-change command still require a recent authenticator sign-in.
+The operator can switch a named email-enrolled administrator to the stronger
+policy with -Action RequireAuthenticator -Email '<verified email>'. This
+revokes sessions and requires the existing authenticator enrollment workflow.
+
+LIVE SMTP TESTING REQUIRES SEPARATE APPROVAL
+
+The encrypted mailbox is the default. Once live delivery is separately
+approved for a specific verified administrator, run:
+
+   .\tools\central-local\BackOffice-CentralLocal.ps1 -Action ConfigureLiveSmtp -LiveEmailApproved
+
+For Gmail, enter smtp.gmail.com, port 587 (STARTTLS), your Gmail sender address,
+a display name, a timeout in seconds (for example 20), and the exact verified
+owner Gmail address. Optionally enter a plus-address that reaches the same
+Gmail inbox and is reserved for disposable registration and recovery.
+Enter your Gmail address as SMTP username and a Google app password privately. This
+saves the configuration to %LOCALAPPDATA%\BackOffice\CentralAuth-Testing\smtp-testing.dpapi
+and sends no messages.
+
+Close Visual Studio, then launch it from a PowerShell session where
+BACKOFFICE_CENTRAL_LIVE_EMAIL_TEST is set to 1 for that process only:
+
+   $env:BACKOFFICE_CENTRAL_LIVE_EMAIL_TEST = '1'
+   & '<path to Visual Studio 2022 Common7\IDE\devenv.exe>' (Resolve-Path .\LegendSystems.sln)
+   Remove-Item Env:BACKOFFICE_CENTRAL_LIVE_EMAIL_TEST
+
+Start Development API + Web from that Visual Studio instance. Administrator sign-in
+OTP uses live SMTP only for the exact owner address. Registration and recovery
+use SMTP for the owner address and the optional approved plus-address.
+Authenticator enrollment and all other recipients use the encrypted mailbox.
+Register the disposable plus-address in Web, verify it with the Gmail code,
+then approve the test account in the administration portal before testing
+forgot password for the disposable account. Close Visual Studio and reopen normally to
+return to mailbox-only testing. Delivery logs record the purpose and result
+without message contents, addresses or credentials.

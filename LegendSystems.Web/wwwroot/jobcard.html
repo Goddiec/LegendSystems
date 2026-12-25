@@ -1,0 +1,2097 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Service Job Card</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy2: #243d63;
+            --gold: light-dark(var(--erp-warning-text), #c99535);
+            --page: #f2f5f9;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: light-dark(var(--erp-muted), #718096);
+            --green: #16845b;
+            --red: #c74755;
+            --purple: #7457c5
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text);
+            background: var(--page)
+        }
+
+        body {
+            padding: 10px
+        }
+
+        .app {
+            height: calc(100vh - 20px);
+            min-height: 0;
+            display: flex
+        }
+
+        .window {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding: 10px 12px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--page);
+            box-shadow: 0 3px 12px #1627420d;
+            min-width: 0
+        }
+
+        .header {
+            min-height: 86px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px 17px;
+            background: #fff;
+            border: 1px solid #d9e3ef;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px #1627420b
+        }
+
+        .eyebrow {
+            margin-bottom: 5px;
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.7px
+        }
+
+        .heading {
+            font-size: 19px;
+            font-weight: 800;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .subtitle {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .head-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            min-height: 28px;
+            padding: 0 12px;
+            border: 1px solid #cce9da;
+            border-radius: 20px;
+            background: #effaf4;
+            color: #14764f;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap
+        }
+
+        .close {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #d9e3ef;
+            border-radius: 7px;
+            background: #fff;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 18px;
+            cursor: pointer
+        }
+
+        .panel {
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: 0 2px 8px #16274208
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: end;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 110px
+        }
+
+            .field.grow {
+                flex: 1;
+                min-width: 170px
+            }
+
+        label {
+            color: #43536b;
+            font-size: 10px;
+            font-weight: 700
+        }
+
+        input, select, textarea {
+            width: 100%;
+            min-width: 0;
+            height: 32px;
+            padding: 5px 9px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #fff;
+            color: #24334c;
+            font: 11px "Segoe UI",Arial,sans-serif;
+            outline: none
+        }
+
+        textarea {
+            height: 58px;
+            resize: vertical
+        }
+
+            input:focus, select:focus, textarea:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 2px #c9953520
+            }
+
+        .btn {
+            height: 31px;
+            padding: 0 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #f4f6f9;
+            color: #34445b;
+            font: 650 11px "Segoe UI",Arial,sans-serif;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+            .btn.green {
+                background: #edf8f2;
+                color: #14764f;
+                border-color: #cce9da
+            }
+
+            .btn.red {
+                background: #fff3f4;
+                color: var(--red);
+                border-color: #f2cbd1
+            }
+
+            .btn.purple {
+                background: #f3f0ff;
+                color: #6545bd;
+                border-color: #ded5ff
+            }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: light-dark(var(--erp-text), #fff)
+            }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #eaf0f6
+        }
+
+        .tab {
+            flex: 1;
+            height: 33px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: #56677f;
+            font: 700 11px "Segoe UI",Arial,sans-serif;
+            cursor: pointer
+        }
+
+            .tab.active {
+                background: #fff;
+                color: light-dark(var(--erp-text), var(--navy));
+                box-shadow: 0 2px 5px #172b4d18;
+                border-bottom: 2px solid var(--gold)
+            }
+
+        .section-title {
+            margin: 0 0 9px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 11px;
+            font-weight: 800
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 9px
+        }
+
+            .grid.three {
+                grid-template-columns: repeat(3,minmax(0,1fr))
+            }
+
+            .grid.two {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+
+        .inline-search {
+            display: flex;
+            gap: 5px
+        }
+
+            .inline-search input {
+                flex: 1
+            }
+
+        .search-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #f4f6f9;
+            color: light-dark(var(--erp-text), var(--navy));
+            cursor: pointer
+        }
+
+        .table-wrap {
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fff
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 11px
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            height: 35px;
+            padding: 7px 8px;
+            border-bottom: 1px solid #dbe3ee;
+            background: #f1f5f9;
+            color: light-dark(var(--erp-text), var(--navy));
+            text-align: left;
+            font-size: 10px;
+            font-weight: 750;
+            white-space: nowrap
+        }
+
+        tbody td {
+            height: 36px;
+            padding: 6px 8px;
+            border-bottom: 1px solid #e8edf3;
+            color: #33445e;
+            white-space: nowrap
+        }
+
+        tbody tr:nth-child(even) td {
+            background: #f8fafc
+        }
+
+        tbody tr:hover td {
+            background: #eef3fa
+        }
+
+        .right {
+            text-align: right;
+            font-variant-numeric: tabular-nums
+        }
+
+        .empty {
+            text-align: center !important;
+            color: var(--muted);
+            padding: 24px !important
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            flex: 1;
+            min-height: 0
+        }
+
+        .tab-page {
+            display: none;
+            flex-direction: column;
+            gap: 9px;
+            min-height: 0
+        }
+
+            .tab-page.active {
+                display: flex
+            }
+
+        .items-table {
+            min-height: 140px;
+            flex: 1
+        }
+
+        .totals {
+            display: flex;
+            justify-content: flex-end;
+            gap: 18px;
+            flex-wrap: wrap;
+            padding: 8px 10px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 7px
+        }
+
+        .total-label {
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .total-value {
+            margin-left: 7px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 800;
+            font-variant-numeric: tabular-nums
+        }
+
+        .bottom {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+            padding: 8px 9px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff
+        }
+
+        .spacer {
+            flex: 1
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            background: #fff7e8;
+            color: #98640d;
+            font-size: 10px;
+            font-weight: 700
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            background: #18181B66
+        }
+
+            .modal-backdrop.show {
+                display: flex
+            }
+
+        .modal {
+            width: min(600px,100%);
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 15px 45px #18181B40
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 7px;
+            margin-top: 14px
+        }
+
+        @media(max-width:950px) {
+            .grid {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+        }
+
+        @media(max-width:620px) {
+            body {
+                padding: 5px
+            }
+
+            .window {
+                padding: 8px;
+                gap: 7px
+            }
+
+            .header {
+                padding: 11px;
+                min-height: 78px
+            }
+
+            .heading {
+                font-size: 16px
+            }
+
+            .badge {
+                display: none
+            }
+
+            .grid, .grid.three, .grid.two {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .field {
+                flex: 1 1 42%
+            }
+
+            .bottom .btn {
+                flex: 1 1 42%
+            }
+        }
+    </style>
+
+    <style id="hide-page-scrollbar">
+        /* Hide the outer page scrollbar without disabling scrolling when content exceeds the viewport. */
+        html, body {
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+            html::-webkit-scrollbar,
+            body::-webkit-scrollbar {
+                width: 0;
+                height: 0;
+                display: none;
+            }
+    </style>
+
+    <style id="lookup-modal-styles">
+        .lookup-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(15,23,42,.48);
+            align-items: center;
+            justify-content: center;
+            padding: 18px
+        }
+
+            .lookup-backdrop.show {
+                display: flex
+            }
+
+        .lookup-dialog {
+
+
+            background: #fff;
+            border: 1px solid #dbe3ed;
+            border-radius: 9px;
+            box-shadow: 0 20px 60px rgba(15,23,42,.28);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column
+        }
+
+            .lookup-dialog iframe {
+
+
+                border: 0;
+                background: #fff
+            }
+
+        @media(max-width:700px) {
+            .lookup-backdrop {
+                padding: 0
+            }
+
+            .lookup-dialog {
+
+
+                border-radius: 0
+            }
+        }
+    </style>
+
+
+    <style id="fixed-viewport-layout">
+        /* Fit the complete Job Card into the BackOffice workspace without page scrolling. */
+        html, body {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            margin: 0;
+            overflow: hidden !important;
+        }
+
+        body {
+            padding: 5px;
+        }
+
+        .app {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .window {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            min-width: 0;
+            overflow: hidden;
+            gap: 6px;
+            padding: 7px;
+        }
+
+            .header, .window > .toolbar, .tabs, .totals, .bottom {
+                flex: 0 0 auto;
+                min-width: 0;
+            }
+
+        .header {
+            min-height: 58px;
+            padding: 7px 12px;
+        }
+
+        .eyebrow {
+            margin-bottom: 2px;
+            font-size: 8px;
+        }
+
+        .heading {
+            font-size: 16px;
+        }
+
+        .subtitle {
+            margin-top: 2px;
+            font-size: 9px;
+        }
+
+        .window > .toolbar {
+            padding: 6px;
+            gap: 6px;
+        }
+
+            .window > .toolbar .field {
+                gap: 2px;
+                min-width: 90px;
+            }
+
+                .window > .toolbar .field.grow {
+                    min-width: 130px;
+                }
+
+        .content {
+            display: flex;
+            flex: 1 1 0;
+            min-height: 0;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .tab-page {
+            display: none;
+            flex: 1 1 0;
+            min-height: 0;
+            min-width: 0;
+            overflow: hidden;
+            gap: 5px;
+        }
+
+            .tab-page.active {
+                display: flex;
+                flex-direction: column;
+                flex: 1 1 0;
+                min-height: 0;
+                overflow: hidden !important;
+            }
+
+            .tab-page > .panel {
+                flex: 0 0 auto;
+                min-width: 0;
+                padding: 6px 7px;
+            }
+
+        .section-title {
+            margin: 0 0 5px;
+            font-size: 10px;
+        }
+
+        .grid {
+            gap: 5px 8px;
+        }
+
+        .field {
+            gap: 2px;
+            min-width: 0;
+        }
+
+        label {
+            font-size: 9px;
+            line-height: 1.1;
+        }
+
+        input, select, textarea {
+            height: 27px;
+            padding: 3px 6px;
+            font-size: 10px;
+            min-height: 0;
+        }
+
+        textarea {
+            height: 40px;
+            min-height: 40px;
+            resize: none;
+        }
+
+        .customer-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            column-gap: 9px;
+            row-gap: 5px;
+        }
+
+            .customer-grid > .field {
+                display: grid;
+                grid-template-columns: minmax(78px, 34%) minmax(0, 1fr);
+                align-items: center;
+                gap: 5px;
+                min-width: 0;
+            }
+
+                .customer-grid > .field > label {
+                    margin: 0;
+                    white-space: nowrap;
+                }
+
+            .customer-grid .inline-search {
+                min-width: 0;
+                gap: 4px;
+            }
+
+                .customer-grid .inline-search input {
+                    min-width: 0;
+                }
+
+            .customer-grid .search-btn {
+                flex: 0 0 27px;
+                width: 27px;
+                height: 27px;
+            }
+
+        #tab-details .grid.two {
+            gap: 6px 9px;
+        }
+
+            #tab-details .grid.two .field {
+                gap: 2px;
+            }
+
+        #tab-details .grid.three {
+            margin-top: 5px !important;
+            gap: 5px 8px;
+        }
+
+        #tab-details .grid:not(.customer-grid) .field {
+            min-width: 0;
+        }
+
+        #tab-details .panel {
+            flex-shrink: 0;
+        }
+
+        .tabs {
+            padding: 3px;
+            gap: 4px;
+        }
+
+        .tab {
+            height: 28px;
+            font-size: 10px;
+        }
+
+        .totals {
+            padding: 5px 8px;
+            gap: 10px;
+            font-size: 10px;
+        }
+
+        .bottom {
+            position: relative;
+            z-index: 2;
+            padding: 5px 6px;
+            gap: 5px;
+        }
+
+        .btn {
+            height: 28px;
+            padding: 0 8px;
+            font-size: 10px;
+        }
+
+        .items-table {
+            min-height: 0;
+        }
+
+        .table-wrap {
+            min-height: 0;
+            overflow: auto;
+        }
+
+        #tab-labour, #tab-parts, #tab-history {
+            min-height: 0;
+            overflow: hidden;
+        }
+
+            #tab-labour .items-table, #tab-parts .items-table {
+                flex: 1 1 auto;
+            }
+
+        @media (max-width: 1100px) {
+            .customer-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 760px) {
+            .customer-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+                .customer-grid > .field {
+                    grid-template-columns: 1fr;
+                    gap: 2px;
+                }
+
+            .subtitle, .badge {
+                display: none;
+            }
+
+            .bottom {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-height: 700px) {
+            .window {
+                gap: 4px;
+                padding: 5px;
+            }
+
+            .header {
+                min-height: 50px;
+                padding: 5px 9px;
+            }
+
+            .subtitle {
+                display: none;
+            }
+
+            .panel, .tab-page > .panel {
+                padding: 5px 6px;
+            }
+
+            .section-title {
+                margin-bottom: 3px;
+            }
+
+            .grid {
+                gap: 4px 6px;
+            }
+
+            input, select {
+                height: 25px;
+            }
+
+            textarea {
+                height: 34px;
+                min-height: 34px;
+            }
+
+            .customer-grid {
+                row-gap: 3px;
+            }
+
+            .tab {
+                height: 25px;
+            }
+
+            .totals {
+                padding: 3px 6px;
+            }
+
+            .bottom {
+                padding: 3px 5px;
+            }
+
+            .btn {
+                height: 25px;
+            }
+        }
+
+        @media (max-height: 580px) {
+            .eyebrow {
+                display: none;
+            }
+
+            .header {
+                min-height: 38px;
+            }
+
+            .heading {
+                font-size: 14px;
+            }
+
+            .customer-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+
+                .customer-grid > .field {
+                    grid-template-columns: minmax(65px, 30%) minmax(0, 1fr);
+                }
+
+            .grid.two textarea {
+                height: 30px;
+                min-height: 30px;
+            }
+        }
+    </style>
+
+
+    <style id="fill-service-request-space">
+        /* Keep Customer & Item Received and Job Checks compact.
+           Only Service Request expands to consume the free vertical space. */
+        #tab-details {
+            flex: 1 1 0;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+            #tab-details > .panel:first-child {
+                flex: 0 0 auto;
+            }
+
+            #tab-details > .panel:nth-child(2) {
+                flex: 1 1 0;
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                padding: 10px 12px;
+            }
+
+                #tab-details > .panel:nth-child(2) .grid.two {
+                    flex: 1 1 auto;
+                    align-content: center;
+                    gap: 10px 12px;
+                }
+
+                    #tab-details > .panel:nth-child(2) .grid.two .field {
+                        min-height: 0;
+                    }
+
+                    #tab-details > .panel:nth-child(2) .grid.two textarea {
+                        height: clamp(70px, 11vh, 120px);
+                        min-height: 70px;
+                    }
+
+                #tab-details > .panel:nth-child(2) .grid.three {
+                    flex: 0 0 auto;
+                    margin-top: 10px !important;
+                }
+            /* Restore Job Checks & Approval to its original compact panel sizing. */
+            #tab-details > .panel:nth-child(3) {
+                flex: 0 0 auto;
+                min-height: 0;
+                display: block;
+                padding: 6px 7px;
+            }
+
+                #tab-details > .panel:nth-child(3) .grid {
+                    flex: initial;
+                    align-content: initial;
+                    gap: 5px 8px;
+                }
+
+                #tab-details > .panel:nth-child(3) .field {
+                    justify-content: initial;
+                }
+
+        @media (max-height: 700px) {
+            #tab-details > .panel:nth-child(2) {
+                padding: 7px 9px;
+            }
+
+                #tab-details > .panel:nth-child(2) .grid.two textarea {
+                    height: clamp(48px, 8vh, 78px);
+                    min-height: 48px;
+                }
+        }
+    </style>
+
+
+    <style id="job-card-refinement">
+        :root {
+            --navy: #142642;
+            --navy2: #233e63;
+            --gold: light-dark(var(--erp-warning-text), #c99535);
+            --page: #f3f6fa;
+            --border: #dfe6ef;
+            --text: #24364d;
+            --muted: light-dark(var(--erp-muted), #718096);
+            --green: #16845b;
+        }
+
+        body {
+            background: #eef2f7
+        }
+
+        .window {
+            background: #f3f6fa;
+            border-color: #dce4ee;
+            box-shadow: 0 8px 28px #1426420d;
+            gap: 7px
+        }
+
+        .header {
+            min-height: 66px;
+            background: linear-gradient(110deg,#fff 0%,#fbfcfe 70%,#f6f8fb 100%);
+            border-color: #dce4ee;
+            padding: 10px 16px
+        }
+
+        .heading {
+            font-size: 18px;
+            letter-spacing: -.25px
+        }
+
+        .eyebrow {
+            letter-spacing: 1.45px
+        }
+
+        .head-actions .badge {
+            background: #edf7f1;
+            border-color: #cfe9da;
+            color: #16734f
+        }
+
+        .close {
+            transition: .15s
+        }
+
+            .close:hover {
+                background: #fff3f4;
+                border-color: #f0cbd0;
+                color: #b33d4b
+            }
+
+        .workflow-strip {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 13px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            flex: 0 0 auto
+        }
+
+        .workflow-step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            color: light-dark(var(--erp-muted), #8290a2)
+        }
+
+            .workflow-step > span {
+                width: 25px;
+                height: 25px;
+                display: grid;
+                place-items: center;
+                border-radius: 50%;
+                background: #edf1f5;
+                color: #6d7d91;
+                font-size: 10px;
+                font-weight: 800;
+                flex: 0 0 auto
+            }
+
+            .workflow-step b {
+                display: block;
+                color: #63748a;
+                font-size: 10px
+            }
+
+            .workflow-step small {
+                display: block;
+                color: light-dark(var(--erp-muted), #96a1af);
+                font-size: 9px;
+                margin-top: 2px
+            }
+
+            .workflow-step.active > span {
+                background: #eaf0f8;
+                color: light-dark(var(--erp-text), var(--navy));
+                box-shadow: inset 0 0 0 1px #cbd8e8
+            }
+
+            .workflow-step.active b {
+                color: light-dark(var(--erp-text), var(--navy))
+            }
+
+            .workflow-step.done > span {
+                background: #e8f6ef;
+                color: #16845b
+            }
+
+            .workflow-step.done b {
+                color: #16845b
+            }
+
+        .workflow-line {
+            height: 1px;
+            background: #e3e9f0;
+            flex: 1;
+            min-width: 12px
+        }
+
+        .panel {
+            border-color: #e0e7ef;
+            box-shadow: 0 2px 7px #14264206
+        }
+
+        .toolbar {
+            padding: 8px 10px
+        }
+
+        label {
+            font-size: 9px;
+            color: #53647a
+        }
+
+        input, select, textarea {
+            border-color: #d5dee8;
+            border-radius: 6px;
+            background: #fff
+        }
+
+            input:hover, select:hover, textarea:hover {
+                border-color: #b8c6d6
+            }
+
+            input:focus, select:focus, textarea:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 3px #c9953518
+            }
+
+        .tabs {
+            background: #e9eef5;
+            border-color: #dce4ed
+        }
+
+        .tab {
+            transition: .15s
+        }
+
+            .tab.active {
+                color: light-dark(var(--erp-text), var(--navy));
+                border-bottom: 2px solid var(--gold)
+            }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 10px;
+            letter-spacing: .15px
+        }
+
+            .section-title:before {
+                content: "";
+                width: 3px;
+                height: 13px;
+                border-radius: 3px;
+                background: var(--gold)
+            }
+
+        .customer-grid {
+            row-gap: 7px
+        }
+
+        .table-wrap {
+            border-color: #e0e7ef
+        }
+
+        thead th {
+            background: #f3f6fa;
+            color: #344b69
+        }
+
+        tbody tr:nth-child(even) td {
+            background: #fafbfd
+        }
+
+        tbody tr:hover td {
+            background: #f0f5fb
+        }
+
+        .btn {
+            transition: filter .15s,transform .15s;
+            border-radius: 6px
+        }
+
+            .btn:hover {
+                filter: brightness(.98);
+                transform: translateY(-1px)
+            }
+
+            .btn.primary {
+                background: #173253;
+                border-color: #173253
+            }
+
+            .btn.green {
+                background: #eaf7f0;
+                color: #14764f;
+                border-color: #cce9da
+            }
+
+            .btn.purple {
+                background: #f2efff
+            }
+
+        .bottom {
+            box-shadow: 0 -3px 12px #14264205;
+            border-color: #dfe6ef
+        }
+
+            .bottom .btn.primary {
+                color: light-dark(var(--erp-text), #fff)
+            }
+
+        #message {
+            font-weight: 600
+        }
+
+        .status {
+            background: #fff5df
+        }
+
+        .modal {
+            border-radius: 13px
+        }
+
+        @media(max-width:760px) {
+            .workflow-strip {
+                gap: 5px;
+                padding: 7px
+            }
+
+            .workflow-step {
+                gap: 5px
+            }
+
+                .workflow-step small {
+                    display: none
+                }
+
+                .workflow-step b {
+                    font-size: 9px
+                }
+
+            .workflow-line {
+                min-width: 5px
+            }
+        }
+
+        @media(max-height:700px) {
+            .workflow-strip {
+                padding: 5px 10px
+            }
+
+            .workflow-step > span {
+                width: 21px;
+                height: 21px
+            }
+        }
+    </style>
+
+
+    <style id="readability-font-upgrade">
+        /* Improve readability without changing the existing page structure or API behaviour. */
+        html, body {
+            font-size: 14px;
+            line-height: 1.35;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+        }
+
+        .heading {
+            font-size: 20px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+        }
+
+        .badge {
+            font-size: 12px;
+        }
+
+        label {
+            font-size: 11px;
+            line-height: 1.25;
+            font-weight: 700;
+            color: #34465f;
+        }
+
+        input, select, textarea {
+            font-size: 13px;
+            line-height: 1.35;
+        }
+
+        .btn {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .tab {
+            font-size: 12px;
+        }
+
+        .section-title {
+            font-size: 12px;
+            line-height: 1.3;
+        }
+
+        table {
+            font-size: 12px;
+        }
+
+        thead th {
+            font-size: 11px;
+            line-height: 1.3;
+        }
+
+        tbody td {
+            font-size: 12px;
+            line-height: 1.35;
+        }
+
+        .total-label {
+            font-size: 11px;
+        }
+
+        .total-value {
+            font-size: 13px;
+        }
+
+        .hint, .status {
+            font-size: 11px;
+        }
+
+        .workflow-step b {
+            font-size: 12px;
+        }
+
+        .workflow-step small {
+            font-size: 10px;
+        }
+
+        .workflow-step > span {
+            font-size: 11px;
+        }
+
+        .modal-title {
+            font-size: 18px;
+        }
+
+        /* Give the larger text enough room while keeping the compact workspace layout. */
+        .window > .toolbar input,
+        .window > .toolbar select {
+            height: 31px;
+        }
+
+        .customer-grid input,
+        .customer-grid select,
+        .customer-grid .search-btn {
+            height: 30px;
+        }
+
+        .tab {
+            min-height: 31px;
+        }
+
+        .btn {
+            min-height: 30px;
+        }
+
+        .search-btn {
+            font-size: 17px;
+        }
+
+        @media (max-height: 700px) {
+            label {
+                font-size: 10.5px;
+            }
+
+            input, select, textarea {
+                font-size: 12px;
+            }
+
+            .btn, .tab {
+                font-size: 11.5px;
+            }
+
+            .section-title {
+                font-size: 11.5px;
+            }
+
+            .workflow-step b {
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            label {
+                font-size: 11px;
+            }
+
+            input, select, textarea {
+                font-size: 13px;
+            }
+
+            .btn, .tab {
+                font-size: 12px;
+            }
+        }
+    </style>
+
+
+    <style id="parts-toolbar-vat-layout">
+        /* Keep Add Part at the far right and let VAT use the remaining toolbar width. */
+        #tab-parts > .panel.toolbar {
+            display: flex;
+            align-items: end;
+            gap: 8px;
+            width: 100%;
+        }
+
+        #tab-parts .part-item-field {
+            flex: 0 1 54%;
+            min-width: 220px;
+        }
+
+        #tab-parts .part-qty-field {
+            flex: 0 0 125px;
+            min-width: 110px;
+        }
+
+        #tab-parts .part-price-field {
+            flex: 0 0 160px;
+            min-width: 135px;
+        }
+
+        #tab-parts .part-vat-field {
+            flex: 1 1 190px;
+            min-width: 170px;
+        }
+
+        #partTax {
+            width: 100%;
+            min-width: 0;
+        }
+
+        #tab-parts > .panel.toolbar > .btn {
+            flex: 0 0 auto;
+            margin-left: 0;
+        }
+
+        @media (max-width: 900px) {
+            #tab-parts .part-item-field {
+                flex: 1 1 48%;
+                min-width: 210px;
+            }
+
+            #tab-parts .part-qty-field,
+            #tab-parts .part-price-field,
+            #tab-parts .part-vat-field {
+                flex: 1 1 130px;
+            }
+
+            #tab-parts > .panel.toolbar > .btn {
+                margin-left: auto;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="jobcard-consistent-erp-dark-theme">
+        /* Consistent BackOffice dark theme: remove light surfaces and keep text readable. */
+        :root {
+            --navy: #f4f7fb;
+            --navy2: #263d50;
+            --gold: light-dark(var(--erp-warning-text), #d6a441);
+            --page: light-dark(var(--erp-surface), #172b37);
+            --border: light-dark(var(--erp-border), #344b5b);
+            --text: light-dark(var(--erp-text), #f3f6fa);
+            --muted: light-dark(var(--erp-muted), #b8c6d2);
+        }
+
+        html, body, .app, .window {
+            background: light-dark(var(--erp-surface), #172b37) !important;
+            color: light-dark(var(--erp-text), #f3f6fa) !important;
+        }
+
+        .window {
+            border-color: light-dark(var(--erp-border), #344b5b) !important;
+            box-shadow: none !important;
+        }
+
+        /* Main page header: no white panel or dark text highlight behind the eyebrow. */
+        .header {
+            background: light-dark(var(--erp-surface), #1b303d) !important;
+            border: 1px solid light-dark(var(--erp-border), #344b5b) !important;
+            box-shadow: none !important;
+        }
+
+            .header > div:first-child,
+            .eyebrow,
+            .heading,
+            .subtitle {
+                background: transparent !important;
+                box-shadow: none !important;
+                border: 0 !important;
+            }
+
+        .eyebrow {
+            display: block !important;
+            width: auto !important;
+            color: light-dark(var(--erp-warning-text), #e0b65f) !important;
+            padding: 0 !important;
+        }
+
+        .heading,
+        .section-title,
+        .modal-title {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+
+        .subtitle,
+        .hint,
+        .total-label {
+            color: light-dark(var(--erp-muted), #bdcbd6) !important;
+        }
+
+        .badge {
+            background: light-dark(var(--erp-surface), #173f3a) !important;
+            border-color: #24735e !important;
+            color: light-dark(var(--erp-muted), #a7f0d2) !important;
+        }
+
+        .close {
+            background: light-dark(var(--erp-surface), #263d4d) !important;
+            border-color: light-dark(var(--erp-border), #40596a) !important;
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+
+        /* Workflow strip and numbered status indicators. */
+        .workflow-strip {
+            background: light-dark(var(--erp-surface), #1b303d) !important;
+            border-color: light-dark(var(--erp-border), #344b5b) !important;
+        }
+
+        .workflow-step,
+        .workflow-step b,
+        .workflow-step small {
+            color: light-dark(var(--erp-muted), #dce5ec) !important;
+        }
+
+            .workflow-step > span {
+                background: light-dark(var(--erp-surface), #2b4353) !important;
+                color: light-dark(var(--erp-text), #ffffff) !important;
+                border: 1px solid light-dark(var(--erp-border), #496273) !important;
+            }
+
+            .workflow-step.active > span {
+                background: #087fb9 !important;
+                color: #ffffff !important;
+                border-color: #159bd9 !important;
+                box-shadow: none !important;
+            }
+
+            .workflow-step.active b {
+                color: light-dark(var(--erp-text), #ffffff) !important;
+            }
+
+            .workflow-step.done > span {
+                background: #176b50 !important;
+                color: #ffffff !important;
+            }
+
+            .workflow-step.done b {
+                color: light-dark(var(--erp-muted), #8ee0bd) !important;
+            }
+
+        .workflow-line {
+            background: light-dark(var(--erp-surface), #405767) !important;
+        }
+
+        /* All content panels, tabs, tables and footer surfaces. */
+        .panel,
+        .tabs,
+        .table-wrap,
+        .totals,
+        .bottom {
+            background: light-dark(var(--erp-surface-raised), #1b303d) !important;
+            border-color: light-dark(var(--erp-border), #344b5b) !important;
+            box-shadow: none !important;
+        }
+
+        .tabs {
+            background: light-dark(var(--erp-surface), #203746) !important;
+        }
+
+        .tab {
+            background: transparent !important;
+            color: light-dark(var(--erp-muted), #dce5ec) !important;
+            border: 1px solid transparent !important;
+        }
+
+            .tab:hover {
+                background: light-dark(var(--erp-surface-raised), #294455) !important;
+                color: light-dark(var(--erp-text), #ffffff) !important;
+            }
+
+            .tab.active {
+                background: #0788c7 !important;
+                border: 1px solid #159bd9 !important;
+                border-bottom: 2px solid #e0b65f !important;
+                color: #ffffff !important;
+                box-shadow: none !important;
+            }
+
+        label,
+        .field label {
+            color: light-dark(var(--erp-text), #f0f4f8) !important;
+        }
+
+        input,
+        select,
+        textarea {
+            background: light-dark(var(--erp-input), #263d4d) !important;
+            border-color: light-dark(var(--erp-border), #40596a) !important;
+            color: light-dark(var(--erp-text), #ffffff) !important;
+            color-scheme: var(--erp-workspace-scheme);
+        }
+
+            input::placeholder,
+            textarea::placeholder {
+                color: light-dark(var(--erp-muted), #aebdca) !important;
+                opacity: 1;
+            }
+
+            input:disabled,
+            select:disabled,
+            textarea:disabled {
+                background: light-dark(var(--erp-input), #223746) !important;
+                color: light-dark(var(--erp-muted), #c2ced8) !important;
+                opacity: 1;
+            }
+
+            input:focus,
+            select:focus,
+            textarea:focus {
+                border-color: #d6a441 !important;
+                box-shadow: 0 0 0 2px #d6a44130 !important;
+            }
+
+        .search-btn,
+        .btn:not(.green):not(.red):not(.purple):not(.primary) {
+            background: light-dark(var(--erp-input), #2a4353) !important;
+            border-color: light-dark(var(--erp-border), #40596a) !important;
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+
+        .btn.primary {
+            background: #087fb9 !important;
+            border-color: #159bd9 !important;
+            color: #ffffff !important;
+        }
+
+        .btn.green {
+            background: #147b59 !important;
+            border-color: #21966e !important;
+            color: #ffffff !important;
+        }
+
+        .btn.red {
+            background: #a93645 !important;
+            border-color: #c64b5a !important;
+            color: #ffffff !important;
+        }
+
+        .btn.purple {
+            background: #55439b !important;
+            border-color: #7561bf !important;
+            color: #ffffff !important;
+        }
+
+        .btn:disabled {
+            opacity: .48 !important;
+            color: light-dark(var(--erp-muted), #d4dde5) !important;
+        }
+
+        .table-wrap {
+            overflow: auto;
+        }
+
+        table,
+        thead th,
+        tbody td {
+            color: light-dark(var(--erp-text), #f0f4f8) !important;
+        }
+
+        thead th {
+            background: light-dark(var(--erp-surface), #263d4d) !important;
+            border-bottom-color: light-dark(var(--erp-border), #40596a) !important;
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+
+        tbody td {
+            background: light-dark(var(--erp-surface), #1b303d) !important;
+            border-bottom-color: light-dark(var(--erp-border), #344b5b) !important;
+        }
+
+        tbody tr:nth-child(even) td {
+            background: light-dark(var(--erp-surface), #203746) !important;
+        }
+
+        tbody tr:hover td {
+            background: light-dark(var(--erp-surface-raised), #294455) !important;
+        }
+
+        .empty {
+            color: light-dark(var(--erp-muted), #bdcbd6) !important;
+        }
+
+        .totals {
+            background: light-dark(var(--erp-surface), #203746) !important;
+        }
+
+        .total-value {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+
+        .bottom {
+            background: light-dark(var(--erp-surface), #1b303d) !important;
+        }
+
+        #message {
+            color: light-dark(var(--erp-text), #e8eef3) !important;
+        }
+
+        /* Dialogs and lookup overlays should use the same theme too. */
+        .modal,
+        .lookup-dialog {
+            background: light-dark(var(--erp-surface), #1b303d) !important;
+            border-color: light-dark(var(--erp-border), #40596a) !important;
+            color: light-dark(var(--erp-text), #f3f6fa) !important;
+        }
+
+        .modal-backdrop,
+        .lookup-backdrop {
+            background: #07131dcc !important;
+        }
+
+        .lookup-dialog iframe {
+            background: light-dark(var(--erp-surface), #172b37) !important;
+        }
+
+        .status {
+            background: #5b481e !important;
+            color: #ffe2a0 !important;
+        }
+
+        /* Prevent theme-level heading bars or pseudo-elements from adding dark blocks. */
+        .header .eyebrow::before,
+        .header .eyebrow::after,
+        .header .heading::before,
+        .header .heading::after,
+        .header .subtitle::before,
+        .header .subtitle::after {
+            content: none !important;
+            display: none !important;
+        }
+    </style>
+
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div class="app">
+        <main class="window">
+            <header class="header"><div><div class="eyebrow">SERVICE & REPAIR MANAGEMENT</div><div class="heading">Job Card</div><div class="subtitle">Receive customer items, record service requests, track work, materials and job completion.</div></div><div class="head-actions"><span class="badge">Service Job Management</span><button class="close" onclick="closePage()" aria-label="Close">×</button></div></header>
+            <section class="workflow-strip" aria-label="Job workflow">
+                <div class="workflow-step active" data-step="received"><span>1</span><div><b>Received</b><small>Customer & item</small></div></div>
+                <div class="workflow-line"></div>
+                <div class="workflow-step" data-step="approval"><span>2</span><div><b>Approval</b><small>Quote & authorisation</small></div></div>
+                <div class="workflow-line"></div>
+                <div class="workflow-step" data-step="work"><span>3</span><div><b>In progress</b><small>Labour & parts</small></div></div>
+                <div class="workflow-line"></div>
+                <div class="workflow-step" data-step="complete"><span>4</span><div><b>Completed</b><small>Ready to invoice</small></div></div>
+            </section>
+            <section class="panel toolbar">
+                <div class="field"><label for="jobNo">Job Card No.</label><input id="jobNo" value="JC-000001" disabled></div>
+                <div class="field"><label for="jobDate">Job Date</label><input id="jobDate" type="date"></div>
+                <div class="field"><label for="jobStatus">Status</label><select id="jobStatus" disabled><option>Open</option><option>Pending Approval</option><option>Approved</option><option>In Progress</option><option>Waiting for Parts</option><option>Completed</option><option>Invoiced</option><option>Cancelled</option></select></div>
+                <div class="field"><label for="priority">Priority</label><select id="priority"><option>Normal</option><option>Low</option><option>High</option><option>Urgent</option></select></div>
+                <div class="field grow"><label for="assignedTo">Assigned Technician</label><select id="assignedTo"><option value="">Select technician</option><option>Workshop Technician 1</option><option>Workshop Technician 2</option><option>Senior Technician</option></select></div>
+            </section>
+            <nav class="tabs"><button class="tab active" onclick="showTab('details',this)">Job Details</button><button class="tab" onclick="showTab('labour',this)">Labour</button><button class="tab" onclick="showTab('parts',this)">Parts & Materials</button><button class="tab" onclick="showTab('history',this)">Job History</button></nav>
+            <div class="content">
+                <section class="tab-page active" id="tab-details">
+                    <div class="panel">
+                        <div class="section-title">Customer & Item Received</div><div class="grid customer-grid">
+                            <div class="field grow"><label for="customerCode">Customer</label><div class="inline-search"><input id="customerCode" placeholder="Customer code / name"><button class="search-btn" onclick="lookup('customer')" title="Find customer">⌕</button></div></div>
+                            <div class="field"><label for="customerName">Contact Person</label><input id="customerName" placeholder="Contact name"></div>
+                            <div class="field"><label for="customerPhone">Contact Number</label><input id="customerPhone" placeholder="Phone number"></div>
+                            <div class="field"><label for="customerEmail">Email Address</label><input id="customerEmail" type="email" placeholder="Email address"></div>
+                            <div class="field"><label for="itemCategory">Item Category</label><select id="itemCategory"><option value="">Select category</option><option>Mobile Phone</option><option>Computer / Laptop</option><option>Printer</option><option>Office Equipment</option><option>Electronics</option><option>Printing / Artwork</option><option>Other</option></select></div>
+                            <div class="field"><label for="itemDescription">Item Description</label><input id="itemDescription" placeholder="e.g. Samsung Galaxy S22"></div>
+                            <div class="field"><label for="itemBrand">Brand</label><input id="itemBrand" placeholder="Brand"></div>
+                            <div class="field"><label for="itemModel">Model</label><input id="itemModel" placeholder="Model / product type"></div>
+                            <div class="field"><label for="serialNo">Serial / IMEI Number</label><input id="serialNo" placeholder="Serial number or IMEI"></div>
+                            <div class="field"><label for="accessories">Accessories Received</label><input id="accessories" placeholder="Charger, cover, cables, etc."></div>
+                            <div class="field"><label for="itemCondition">Condition on Receipt</label><select id="itemCondition"><option>Good</option><option>Damaged</option><option>Not working</option><option>Incomplete</option><option>Other</option></select></div>
+                            <div class="field"><label for="promisedDate">Expected Completion</label><input id="promisedDate" type="date"></div>
+                            <div class="field"><label for="store">Store / Branch</label><select id="store"><option value="001">001 - BitDenver</option><option value="023">023 - BitGeorge</option></select></div>
+                            <div class="field"><label for="serviceType">Service Type</label><select id="serviceType"><option>Repair</option><option>Maintenance</option><option>Printing</option><option>Setup / Installation</option><option>Customisation</option><option>Other</option></select></div>
+                            <div class="field"><label for="quoteAmount">Quote (Incl. VAT)</label><input id="quoteAmount" type="number" min="0" step=".01" placeholder="0.00"></div>
+                            <div class="field"><label for="receivedBy">Received By</label><input id="receivedBy" placeholder="Staff member"></div>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="section-title">Service Request & Work Instructions</div><div class="grid two">
+                            <div class="field"><label for="complaint">Customer Request / Reported Problem</label><textarea id="complaint" placeholder="Describe what the customer wants done or the problem reported..."></textarea></div>
+                            <div class="field"><label for="instructions">Assessment / Work Instructions</label><textarea id="instructions" placeholder="Record assessment, diagnosis, production instructions or work required..."></textarea></div>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="section-title">Job Checks & Approval</div><div class="grid">
+                            <div class="field"><label for="inspection">Initial Assessment</label><select id="inspection"><option>Not started</option><option>Assessed</option><option>Awaiting assessment</option><option>Not applicable</option></select></div>
+                            <div class="field"><label for="approval">Customer Quote Approval</label><select id="approval"><option>Pending</option><option>Approved</option><option>Declined</option></select></div>
+                            <div class="field"><label for="warranty">Warranty / Rework</label><select id="warranty"><option>No</option><option>Warranty</option><option>Rework</option></select></div>
+                            <div class="field"><label for="warrantyRef">Reference / Original Job No.</label><input id="warrantyRef" placeholder="Reference number (if applicable)"></div>
+                        </div>
+                    </div>
+                </section>
+                <section class="tab-page" id="tab-labour">
+                    <div class="panel toolbar"><div class="field grow"><label for="labourDesc">Labour Description</label><input id="labourDesc" placeholder="Describe work performed"></div><div class="field"><label for="technician">Technician</label><select id="technician"><option>Workshop Technician 1</option><option>Workshop Technician 2</option><option>Senior Technician</option></select></div><div class="field"><label for="hours">Hours</label><input id="hours" type="number" min="0" step=".25" value="1"></div><div class="field"><label for="labourRate">Rate / Hour</label><input id="labourRate" type="number" min="0" step=".01" value="0"></div><button class="btn green" onclick="addLabour()">+ Add Labour</button></div>
+                    <div class="table-wrap items-table"><table><thead><tr><th>Technician</th><th>Description</th><th class="right">Hours</th><th class="right">Rate / Hour</th><th class="right">Amount</th><th></th></tr></thead><tbody id="labourRows"><tr><td colspan="6" class="empty">No labour entries added.</td></tr></tbody></table></div>
+                </section>
+                <section class="tab-page" id="tab-parts">
+                    <div class="panel toolbar"><div class="field part-item-field"><label for="partCode">Item Code / Description</label><div class="inline-search"><input id="partCode" placeholder="Search inventory item"><button class="search-btn" onclick="lookup('item')" title="Find item">⌕</button></div></div><div class="field part-qty-field"><label for="partQty">Quantity</label><input id="partQty" type="number" min=".001" step=".001" value="1"></div><div class="field part-price-field"><label for="partPrice">Unit Price (Excl.)</label><input id="partPrice" type="number" min="0" step=".01" value="0"></div><div class="field part-vat-field"><label for="partTax">VAT %</label><select id="partTax"><option value="">Loading VAT...</option></select></div><button class="btn green" onclick="addPart()">+ Add Part</button></div>
+                    <div class="table-wrap items-table"><table><thead><tr><th>Item Code</th><th>Description</th><th class="right">Qty</th><th class="right">Unit Price</th><th class="right">VAT</th><th class="right">Line Total</th><th></th></tr></thead><tbody id="partRows"><tr><td colspan="7" class="empty">No parts or materials added.</td></tr></tbody></table></div>
+                </section>
+                <section class="tab-page" id="tab-history">
+                    <div class="panel"><div class="section-title">Job Activity</div><div class="table-wrap"><table><thead><tr><th>Date / Time</th><th>Activity</th><th>Updated By</th><th>Notes</th></tr></thead><tbody id="historyRows"><tr><td colspan="4" class="empty">No activity recorded yet.</td></tr></tbody></table></div></div>
+                </section>
+            </div>
+            <section class="totals"><span><span class="total-label">Labour:</span><span class="total-value" id="labourTotal">R 0.00</span></span><span><span class="total-label">Parts:</span><span class="total-value" id="partsTotal">R 0.00</span></span><span><span class="total-label">VAT:</span><span class="total-value" id="vatTotal">R 0.00</span></span><span><span class="total-label">Job Total:</span><span class="total-value" id="grandTotal">R 0.00</span></span></section>
+            <footer class="bottom"><button class="btn green" id="saveJobBtn" onclick="saveJob()">Submit for Approval</button><button class="btn" id="refreshApprovalBtn" onclick="refreshJobStatus()" disabled>Refresh Approval</button><button class="btn primary" id="startJobBtn" onclick="startJob()" disabled>Start Job</button><button class="btn" onclick="completeJob()">Complete Job</button><button class="btn purple" onclick="printJob()">Print Job Card</button><button class="btn" onclick="newJob()">New</button><span class="spacer"></span><span class="hint" id="message">Ready</span><button class="btn red" onclick="closePage()">Close [Esc]</button></footer>
+        </main>
+    </div>
+
+    <div class="lookup-backdrop" id="lookupBackdrop" aria-hidden="true">
+        <div class="lookup-dialog erp-modal"><iframe id="lookupFrame" title="Lookup"></iframe></div>
+    </div>
+
+    <script>
+        const $ = id => document.getElementById(id), fmt = n => 'R ' + Number(n || 0).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        function getCentralApiHost() {
+            let frame = window;
+            const visited = [];
+
+            while (frame && !visited.includes(frame)) {
+                visited.push(frame);
+                try {
+                    if (typeof frame.apiUrl === "function" &&
+                        typeof frame.getApiHeaders === "function") {
+                        return frame;
+                    }
+                    const parent = frame.parent;
+                    if (!parent || parent === frame) break;
+                    frame = parent;
+                } catch (error) {
+                    break;
+                }
+            }
+
+            try {
+                const opener = window.opener;
+                if (opener &&
+                    typeof opener.apiUrl === "function" &&
+                    typeof opener.getApiHeaders === "function") {
+                    return opener;
+                }
+            } catch (error) { }
+
+            throw new Error("Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening this page.");
+        }
+
+        const API_HOST = getCentralApiHost();
+        const API_ROOT = API_HOST.apiUrl("api").replace(/\/+$/, "");
+        const API_BASE_URL = `${API_ROOT}/job-cards`;
+
+        // Expose the central helpers to lookup pages opened in child iframes.
+        if (typeof window.apiUrl !== "function") {
+            window.apiUrl = endpoint => API_HOST.apiUrl(endpoint);
+        }
+        if (typeof window.getApiHeaders !== "function") {
+            window.getApiHeaders = extraHeaders => API_HOST.getApiHeaders(extraHeaders || {});
+        }
+
+        const CUSTOMER_LOOKUP_PAGE = "customer_lookup.html";
+        const ITEM_LOOKUP_PAGE = "itemlist_lookup.html";
+        let savedJobCardId = null, labour = [], parts = [], history = [];
+        let selectedCustomerPriceRegime = "001";
+        let selectedCustomerDetails = null;
+
+        function apiHeaders(extraHeaders = {}) {
+            return API_HOST.getApiHeaders({
+                Accept: "application/json",
+                "Content-Type": "application/json",
+                ...extraHeaders
+            });
+        }
+
+        async function apiRequest(path, options = {}) {
+            const response = await window.backOfficeFetch(API_BASE_URL + path, {
+                ...options,
+                headers: apiHeaders(options.headers || {})
+            });
+            const raw = await response.text();
+            let data = {};
+            try { data = raw ? JSON.parse(raw) : {}; }
+            catch { data = { message: raw }; }
+            if (response.status === 401) throw new Error("Your session has expired. Please sign in again.");
+            if (!response.ok || data.success === false)
+                throw new Error(data.message || data.detail || `HTTP ${response.status}`);
+            return data;
+        }
+
+        async function loadJobCardLookups() {
+            const storeSelect = $("store");
+            const previousStore = storeSelect.value;
+            try {
+                const response = await window.backOfficeFetch(`${API_ROOT}/stores`, {
+                    method: "GET",
+                    headers: apiHeaders()
+                });
+                const result = await response.json();
+                if (!response.ok || result.success !== true) throw new Error(result.message || "Unable to load stores.");
+                const stores = result.data || [];
+                storeSelect.innerHTML = '<option value="">Select store</option>' + stores.map(x => {
+                    const code = x.code ?? x.Code ?? "";
+                    const name = x.displayName ?? x.DisplayName ?? x.alias ?? x.Alias ?? x.description ?? x.Description ?? "";
+                    return `<option value="${esc(code)}">${esc(code)} - ${esc(name)}</option>`;
+                }).join("");
+                if (stores.some(x => String(x.code ?? x.Code) === String(previousStore))) storeSelect.value = previousStore;
+                else if (stores.length === 1) storeSelect.value = String(stores[0].code ?? stores[0].Code);
+            } catch (e) { $("message").textContent = "Store lookup warning: " + e.message }
+            try {
+                // The job-card lookup API reads active accounts from tblusers.
+                const result = await apiRequest("/lookups");
+                const techs = result.technicians || [];
+                const options = '<option value="">Select technician</option>' + techs.map(x => `<option value="${esc(x.userId)}">${esc(x.name)} (${esc(x.code)})</option>`).join("");
+                $("assignedTo").innerHTML = options;
+                $("technician").innerHTML = options;
+            } catch (e) { $("message").textContent = "Technician lookup warning: " + e.message }
+
+            try {
+                // Load VAT rates from GET /api/vat (tbltaxtypes).
+                const vatResult = await window.backOfficeFetch(`${API_ROOT}/vat`, {
+                    method: "GET",
+                    headers: apiHeaders()
+                });
+                const vatPayload = await vatResult.json();
+                if (!vatResult.ok || vatPayload.success !== true)
+                    throw new Error(vatPayload.message || "Unable to load VAT rates.");
+
+                const vatSelect = $("partTax");
+                const previousVat = vatSelect.value;
+                const vatRows = Array.isArray(vatPayload.data) ? vatPayload.data : [];
+                const validVatRows = vatRows.filter(x => {
+                    const value = Number(x.taxValue ?? x.TaxValue);
+                    return Number.isFinite(value) && value >= 0;
+                });
+
+                vatSelect.innerHTML = validVatRows.length
+                    ? validVatRows.map(x => {
+                        const value = Number(x.taxValue ?? x.TaxValue);
+                        const description = x.taxDescription ?? x.TaxDescription ?? x.taxCode ?? x.TaxCode ?? `${value}%`;
+                        const label = `${description} (${value}%)`;
+                        return `<option value="${value}">${esc(label)}</option>`;
+                    }).join("")
+                    : '<option value="">No VAT rates available</option>';
+
+                if (previousVat && [...vatSelect.options].some(o => o.value === previousVat))
+                    vatSelect.value = previousVat;
+                else if (validVatRows.length) {
+                    const standardRate = validVatRows.find(x => /standard|15%/i.test(String(x.taxDescription ?? x.TaxDescription ?? "")) || Number(x.taxValue ?? x.TaxValue) === 15);
+                    vatSelect.value = String(Number(standardRate?.taxValue ?? standardRate?.TaxValue ?? validVatRows[0].taxValue ?? validVatRows[0].TaxValue));
+                }
+                vatSelect.disabled = validVatRows.length === 0;
+            } catch (e) {
+                $("partTax").innerHTML = '<option value="">VAT unavailable</option>';
+                $("partTax").disabled = true;
+                $("message").textContent = "VAT lookup warning: " + e.message;
+            }
+        }
+        function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+
+        function updateWorkflow() { const status = String($('jobStatus').value || 'Open').toLowerCase(); let active = 0; if (status.includes('pending') || status.includes('approved') || status.includes('rejected')) active = 1; if (status.includes('progress') || status.includes('waiting')) active = 2; if (status.includes('completed') || status.includes('invoiced')) active = 3; document.querySelectorAll('.workflow-step').forEach((step, index) => { step.classList.toggle('done', index < active || status.includes('completed') || status.includes('invoiced')); step.classList.toggle('active', index === active && !status.includes('completed') && !status.includes('invoiced')); }); }
+        function showTab(name, btn) { document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === btn)); document.querySelectorAll('.tab-page').forEach(x => x.classList.remove('active')); $('tab-' + name).classList.add('active') }
+        async function addLabour() { const description = $('labourDesc').value.trim(), hours = Number($('hours').value), rate = Number($('labourRate').value), technician = $('technician').selectedOptions[0]?.textContent || 'Unassigned'; if (!description || hours <= 0 || rate < 0) { alert('Enter a labour description, valid hours and rate.'); return } if (savedJobCardId) { if ($('jobStatus').value !== 'In Progress') { alert('Actual labour can only be recorded after the job has been approved and started.'); return } try { await apiRequest(`/${savedJobCardId}/labour`, { method: 'POST', body: JSON.stringify({ technician, description, hours, rate }) }) } catch (e) { alert(e.message); return } } labour.push({ stage: savedJobCardId ? 'Actual' : 'Estimate', technician, description, hours, rate }); $('labourDesc').value = ''; renderLines(); log(savedJobCardId ? 'Actual labour saved' : 'Estimated labour added', description) }
+        async function addPart() { const raw = $('partCode').value.trim(), qty = Number($('partQty').value), price = Number($('partPrice').value), tax = Number($('partTax').value); if (!raw || qty <= 0 || price < 0) { alert('Enter an item, quantity and valid unit price.'); return } const split = raw.split(' - '), line = { code: split.length > 1 ? split[0] : raw, description: split.length > 1 ? split.slice(1).join(' - ') : raw, qty, price, tax }; if (savedJobCardId) { if ($('jobStatus').value !== 'In Progress') { alert('Actual parts can only be recorded after the job has been approved and started.'); return } try { await apiRequest(`/${savedJobCardId}/parts`, { method: 'POST', body: JSON.stringify(line) }) } catch (e) { alert(e.message); return } } line.stage = savedJobCardId ? 'Actual' : 'Estimate'; parts.push(line); $('partCode').value = ''; renderLines(); log(savedJobCardId ? 'Actual part saved' : 'Estimated part added', raw) }
+        function renderLines() { const lr = $('labourRows'), pr = $('partRows'); lr.innerHTML = labour.length ? labour.map((x, i) => `<tr><td>${esc(x.technician)}</td><td>${esc(x.description)}</td><td class="right">${x.hours.toFixed(2)}</td><td class="right">${fmt(x.rate)}</td><td class="right">${fmt(x.hours * x.rate)}</td><td><button class="btn red" onclick="removeLine('labour',${i})">Remove</button></td></tr>`).join('') : '<tr><td colspan="6" class="empty">No labour entries added.</td></tr>'; pr.innerHTML = parts.length ? parts.map((x, i) => { const net = x.qty * x.price, vat = net * x.tax / 100; return `<tr><td>${esc(x.code)}</td><td>${esc(x.description)}</td><td class="right">${x.qty}</td><td class="right">${fmt(x.price)}</td><td class="right">${fmt(vat)}</td><td class="right">${fmt(net + vat)}</td><td><button class="btn red" onclick="removeLine('parts',${i})">Remove</button></td></tr>` }).join('') : '<tr><td colspan="7" class="empty">No parts or materials added.</td></tr>'; updateTotals() }
+        function removeLine(type, i) { const rows = type === 'labour' ? labour : parts; if (rows[i]?.stage === 'Actual') { alert('Actual work entries are retained for audit and cannot be removed here.'); return } rows.splice(i, 1); renderLines(); log('Estimated line removed', type) }
+        function updateTotals() { const l = labour.reduce((n, x) => n + x.hours * x.rate, 0), p = parts.reduce((n, x) => n + x.qty * x.price, 0), v = parts.reduce((n, x) => n + x.qty * x.price * x.tax / 100, 0); $('labourTotal').textContent = fmt(l); $('partsTotal').textContent = fmt(p); $('vatTotal').textContent = fmt(v); $('grandTotal').textContent = fmt(l + p + v) }
+        function log(activity, notes) { history.unshift({ date: new Date().toLocaleString(), activity, by: 'Current User', notes }); $('historyRows').innerHTML = history.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.activity)}</td><td>${esc(x.by)}</td><td>${esc(x.notes)}</td></tr>`).join('') }
+        function openLookup(type) {
+            const page = type === "customer" ? CUSTOMER_LOOKUP_PAGE : ITEM_LOOKUP_PAGE;
+            const url = new URL(page, window.location.href);
+            const storeCode = $("store").value;
+            if (type === "item") {
+                if (storeCode) url.searchParams.set("storeCode", storeCode);
+                url.searchParams.set("priceRegime", selectedCustomerPriceRegime || "001");
+            }
+            $("lookupFrame").src = url.toString();
+            $("lookupBackdrop").classList.add("show");
+            $("lookupBackdrop").setAttribute("aria-hidden", "false");
+        }
+        function lookup(type) { openLookup(type) }
+        function closeLookupModal() {
+            $("lookupBackdrop").classList.remove("show");
+            $("lookupBackdrop").setAttribute("aria-hidden", "true");
+            $("lookupFrame").src = "about:blank";
+        }
+        window.addEventListener("message", event => {
+            if (event.source !== $("lookupFrame").contentWindow) return;
+            const data = event.data || {};
+            if (data.type === "customer-lookup:selected") {
+                const c = data.customer || {};
+                selectedCustomerDetails = c;
+                const regimeValue = c.PriceRegime ?? c.priceRegime ?? c.priceregime ?? c.price_regime ?? c.price_regime_code ?? "001";
+                selectedCustomerPriceRegime = String(regimeValue || "001").trim().padStart(3, "0");
+                $("customerCode").value = String(c.code ?? c.Code ?? "");
+                $("customerCode").title = String(c.description ?? c.Description ?? "");
+                $("customerCode").dataset.priceRegime = selectedCustomerPriceRegime;
+                $("customerCode").setAttribute("data-price-regime", selectedCustomerPriceRegime);
+                // A change of customer must not leave a price selected for the previous customer.
+                $("partPrice").value = "0";
+                $("partCode").value = "";
+                $("partCode").dataset.itemCode = "";
+                $("partCode").dataset.description = "";
+                closeLookupModal();
+                $("customerName").focus();
+                $("message").textContent = `Customer selected — price regime ${selectedCustomerPriceRegime}`;
+            } else if (data.type === "item-lookup:selected") {
+                const x = data.item || {};
+                $("partCode").value = [x.itemCode, x.description].filter(Boolean).join(" - ");
+                $("partCode").dataset.itemCode = String(x.itemCode ?? "");
+                $("partCode").dataset.description = String(x.description ?? "");
+                const selectedPrice = Number(x.unitPrice ?? x.sellingPrice ?? 0);
+                $("partPrice").value = Number.isFinite(selectedPrice) ? selectedPrice.toFixed(2) : "0.00";
+                $("partPrice").dataset.priceRegime = String(x.priceRegime ?? selectedCustomerPriceRegime);
+                $("partPrice").dataset.priceField = String(x.priceField ?? "");
+                closeLookupModal();
+                $("partQty").focus();
+            } else if (data.type === "customer-lookup:close" || data.type === "item-lookup:close") {
+                closeLookupModal();
+            }
+        });
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape" && $("lookupBackdrop").classList.contains("show")) closeLookupModal();
+        });
+        function collectJob() { return { jobNo: $('jobNo').value, jobDate: $('jobDate').value, status: $('jobStatus').value, priority: $('priority').value, assignedTo: $('assignedTo').value, customer: $('customerCode').value, contact: $('customerName').value, phone: $('customerPhone').value, email: $('customerEmail').value, itemCategory: $('itemCategory').value, itemDescription: $('itemDescription').value, itemBrand: $('itemBrand').value, itemModel: $('itemModel').value, serialNo: $('serialNo').value, accessories: $('accessories').value, itemCondition: $('itemCondition').value, promisedDate: $('promisedDate').value, store: $('store').value, complaint: $('complaint').value, instructions: $('instructions').value, serviceType: $('serviceType').value, quoteAmount: $('quoteAmount').value, receivedBy: $('receivedBy').value, inspection: $('inspection').value, approval: $('approval').value, warranty: $('warranty').value, warrantyRef: $('warrantyRef').value, labour, parts, history } }
+        function buildSavePayload() { const x = collectJob(); return { jobDate: x.jobDate, priority: x.priority, assignedTo: x.assignedTo, customer: x.customer, contact: x.contact, phone: x.phone, email: x.email, itemCategory: x.itemCategory, itemDescription: x.itemDescription, itemBrand: x.itemBrand, itemModel: x.itemModel, serialNo: x.serialNo, accessories: x.accessories, itemCondition: x.itemCondition, promisedDate: x.promisedDate, store: $('store').value, complaint: x.complaint, instructions: x.instructions, serviceType: x.serviceType, quoteAmount: Number(x.quoteAmount || 0), receivedBy: x.receivedBy, inspection: x.inspection, approval: x.approval, warranty: x.warranty, warrantyRef: x.warrantyRef, labour: labour.filter(a => a.stage !== 'Actual').map(a => ({ technician: a.technician, description: a.description, hours: a.hours, rate: a.rate })), parts: parts.filter(a => a.stage !== 'Actual').map(a => ({ code: a.code, description: a.description, qty: a.qty, price: a.price, tax: a.tax })) } }
+        async function saveJob() { if (!$('customerCode').value.trim() || !$('itemDescription').value.trim() || !$('complaint').value.trim()) { alert('Customer, item description and customer reported problem are required.'); return } try { $('saveJobBtn').disabled = true; $('message').textContent = savedJobCardId ? 'Saving job card changes...' : 'Submitting job card for approval...'; const payload = buildSavePayload(); if (savedJobCardId) { const result = await apiRequest(`/${savedJobCardId}`, { method: 'PUT', body: JSON.stringify(payload) }); $('message').textContent = result.message || 'Job card changes saved.'; log('Job card updated', 'Job details and estimated lines saved'); alert(result.message || 'Job card changes saved successfully.') } else { const result = await apiRequest('', { method: 'POST', body: JSON.stringify(payload) }); savedJobCardId = result.jobCardId; $('jobNo').value = result.jobCardNumber; $('jobStatus').value = 'Pending Approval'; updateWorkflow(); $('startJobBtn').disabled = true; $('refreshApprovalBtn').disabled = false; $('message').textContent = `${result.jobCardNumber} submitted to Approval Centre — awaiting approval`; log('Submitted for approval', result.approvalReference); alert(result.message) } } catch (e) { $('message').textContent = 'Save failed: ' + e.message; alert(e.message) } finally { $('saveJobBtn').disabled = false } }
+        async function loadExistingJobCard(id) {
+            try {
+                $('message').textContent = 'Loading job card...'; const d = await apiRequest(`/${id}`); const h = d.data || {}; savedJobCardId = Number(h.id || id); $('jobNo').value = h.jobCardNumber || ''; $('jobDate').value = (h.jobDate || '').slice(0, 10); $('jobStatus').value = h.status || 'Open'; updateWorkflow(); $('priority').value = h.priority || 'Normal'; $('assignedTo').value = String(h.assignedTo || ''); $('customerCode').value = h.customerCode || h.customer || ''; $('customerName').value = h.contact || ''; $('customerPhone').value = h.phone || ''; $('customerEmail').value = h.email || ''; $('itemCategory').value = h.itemCategory || ''; $('itemDescription').value = h.itemDescription || h.item || ''; $('itemBrand').value = h.itemBrand || ''; $('itemModel').value = h.itemModel || ''; $('serialNo').value = h.serialNo || ''; $('accessories').value = h.accessories || ''; $('itemCondition').value = h.itemCondition || 'Good'; $('promisedDate').value = (h.promisedDate || '').slice(0, 10); $('store').value = h.store || ''; $('complaint').value = h.complaint || ''; $('instructions').value = h.instructions || ''; $('serviceType').value = h.serviceType || 'Repair'; $('quoteAmount').value = Number(h.quoteAmount || 0).toFixed(2); $('receivedBy').value = h.receivedBy || ''; $('inspection').value = h.inspection || 'Not started'; $('approval').value = h.approval || 'Pending'; $('warranty').value = h.warranty || 'No'; $('warrantyRef').value = h.warrantyRef || '';
+                labour = (d.labour || []).map(x => ({ stage: x.stage || 'Estimate', technician: x.technician || 'Unassigned', description: x.description || '', hours: Number(x.hours || 0), rate: Number(x.rate || 0) })); parts = (d.parts || []).map(x => ({ stage: x.stage || 'Estimate', code: x.code || '', description: x.description || '', qty: Number(x.qty || 0), price: Number(x.price || 0), tax: Number(x.tax || 0) })); history = (d.history || []).map(x => ({ date: x.date || '', activity: x.activity || '', by: x.by || '', notes: x.description || '' })); $('historyRows').innerHTML = history.length ? history.map(x => `<tr><td>${esc(x.date)}</td><td>${esc(x.activity)}</td><td>${esc(x.by)}</td><td>${esc(x.notes)}</td></tr>`).join('') : '<tr><td colspan="4" class="empty">No activity recorded yet.</td></tr>'; renderLines(); $('saveJobBtn').textContent = 'Save Changes'; $('refreshApprovalBtn').disabled = false; $('startJobBtn').disabled = $('jobStatus').value !== 'Approved'; $('message').textContent = `Loaded ${h.jobCardNumber || 'Job Card'} — changes can be saved`; if (['Completed', 'Invoiced', 'Cancelled'].includes($('jobStatus').value)) { $('saveJobBtn').disabled = true; $('message').textContent += ` (${$('jobStatus').value} jobs are read-only)` }
+            }
+            catch (e) { $('message').textContent = 'Unable to load job card: ' + e.message; alert(e.message) }
+        }
+        async function refreshJobStatus() { if (!savedJobCardId) return; try { const r = await apiRequest(`/${savedJobCardId}`); const status = r.data?.status || 'Pending Approval'; $('jobStatus').value = status; updateWorkflow(); $('startJobBtn').disabled = status !== 'Approved'; $('message').textContent = status === 'Approved' ? 'Approved — you can now start the job.' : `Current job status: ${status}` } catch (e) { alert(e.message) } }
+        async function startJob() { if (!savedJobCardId) { alert('Submit the job card and obtain approval first.'); return } await refreshJobStatus(); if ($('jobStatus').value !== 'Approved') { alert('This job card has not received final approval yet. Work cannot start.'); return } if (!confirm('Start work on this approved job card?')) return; try { const r = await apiRequest(`/${savedJobCardId}/start`, { method: 'POST', body: '{}' }); $('jobStatus').value = 'In Progress'; updateWorkflow(); $('startJobBtn').disabled = true; $('message').textContent = r.message; log('Job started', 'Approved job moved to In Progress') } catch (e) { alert(e.message); $('message').textContent = e.message } }
+        async function completeJob() { if (!savedJobCardId) { alert('Save and submit the job card first.'); return } if (!confirm('Mark this job card as completed?')) return; try { const r = await apiRequest(`/${savedJobCardId}/complete`, { method: 'POST', body: '{}' }); $('jobStatus').value = 'Completed'; updateWorkflow(); $('message').textContent = r.message; log('Job completed', 'Status changed to Completed') } catch (e) { alert(e.message); $('message').textContent = e.message } }
+        function newJob() {
+            if (!confirm('Clear this job card and start a new one?')) return;
+            selectedCustomerPriceRegime = "001";
+            selectedCustomerDetails = null;
+            $("customerCode").dataset.priceRegime = "001";
+            $("customerCode").removeAttribute("data-price-regime");
+            $("partPrice").value = "0";
+            $("partPrice").dataset.priceRegime = "";
+            $("partPrice").dataset.priceField = ""; document.querySelectorAll('input:not([readonly]),textarea').forEach(x => x.value = ''); $('jobStatus').value = 'Open'; updateWorkflow(); $('priority').value = 'Normal'; $('inspection').value = 'Not started'; $('approval').value = 'Pending'; $('warranty').value = 'No'; labour = []; parts = []; history = []; $('historyRows').innerHTML = '<tr><td colspan="4" class="empty">No activity recorded yet.</td></tr>'; savedJobCardId = null; $('startJobBtn').disabled = true; $('refreshApprovalBtn').disabled = true; $('jobNo').value = 'New - Pending Submission'; $('jobDate').value = new Date().toISOString().slice(0, 10); renderLines(); $('message').textContent = 'New job card'
+        }
+        function printJob() { window.print() }
+        function closePage() { if (window.parent !== window) window.parent.postMessage({ type: 'backoffice:close-page', page: 'jobcard' }, '*'); else if (confirm('Close Job Card?')) $('message').textContent = 'Close requested' }
+        $('jobDate').value = new Date().toISOString().slice(0, 10); $('jobNo').disabled = true; renderLines(); updateWorkflow(); loadJobCardLookups().then(() => { const id = new URLSearchParams(window.location.search).get('id'); if (id && /^\d+$/.test(id)) loadExistingJobCard(id) }); document.addEventListener('keydown', e => { if (e.key === 'Escape') closePage() });</script>
+</body>
+</html>

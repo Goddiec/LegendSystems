@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script src="js/pos-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/pos-theme.css?v=1">
+    <title>Legend Systems POS - Till Settings</title>
+    <style>
+        :root {
+            --bg: #18181B;
+            --panel: #27272A;
+            --panel2: #202c3b;
+            --border: #334155;
+            --text: #e7edf5;
+            --muted: #9aa9bb;
+            --blue: #9333EA;
+            --blue2: #7C3AED;
+            --green: #16a34a;
+            --red: #dc2626
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 14px "Segoe UI",Arial,sans-serif;
+            overflow: hidden;
+            height: 100vh
+        }
+
+        .topbar {
+            height: 62px;
+            background: var(--pos-surface, #27272A);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 22px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700
+        }
+
+        .logo {
+            width: 34px;
+            height: 34px;
+            background: var(--blue);
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            font-size: 17px
+        }
+
+        .topmeta {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .pill {
+            border: 1px solid var(--border);
+            background: var(--panel2);
+            padding: 7px 10px;
+            border-radius: 7px
+        }
+
+        .container {
+            max-width: 1500px;
+            margin: 10px auto;
+            padding: 0 12px;
+            height: calc(100vh - 72px);
+            display: flex;
+            flex-direction: column
+        }
+
+        .pagehead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            flex-shrink: 0
+        }
+
+            .pagehead h1 {
+                margin: 0;
+                font-size: 22px
+            }
+
+            .pagehead p {
+                margin: 5px 0 0;
+                color: var(--muted)
+            }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 210px minmax(0,1fr);
+            gap: 12px;
+            flex: 1;
+            min-height: 0
+        }
+
+        .sidebar, .content {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            min-height: 0
+        }
+
+        .sidebar {
+            padding: 8px
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px;
+            border-radius: 8px;
+            color: var(--muted);
+            cursor: pointer;
+            margin: 3px 0
+        }
+
+            .nav.active {
+                background: #3F3F46;
+                color: #dceeff;
+                border: 1px solid #7C3AED
+            }
+
+            .nav:hover {
+                background: var(--panel2)
+            }
+
+            .nav .ico {
+                width: 22px;
+                text-align: center;
+                font-size: 16px
+            }
+
+        .content {
+            padding: 14px;
+            min-height: 0;
+            display: flex;
+            flex-direction: column
+        }
+
+        .section {
+            display: none;
+            min-height: 0;
+            flex: 1;
+            overflow: hidden
+        }
+
+            .section.active {
+                display: block;
+                overflow: auto;
+                scrollbar-width: none
+            }
+
+                .section.active::-webkit-scrollbar {
+                    display: none
+                }
+
+        .sectionhead {
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border)
+        }
+
+            .sectionhead h2 {
+                font-size: 17px;
+                margin: 0 0 5px
+            }
+
+            .sectionhead p {
+                color: var(--muted);
+                margin: 0;
+                font-size: 12px
+            }
+
+        .formgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px 20px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px
+        }
+
+            .field label {
+                color: var(--pos-ink, #c9d3df);
+                font-size: 12px;
+                font-weight: 600
+            }
+
+            .field input, .field select, .field textarea {
+                width: 100%;
+                height: 38px;
+                border: 1px solid var(--border);
+                border-radius: 7px;
+                background: var(--pos-soft, #18181B);
+                color: var(--text);
+                padding: 0 11px;
+                outline: none
+            }
+
+            .field textarea {
+                height: 80px;
+                padding: 10px;
+                resize: vertical
+            }
+
+            .field input:focus, .field select:focus {
+                border-color: var(--blue2);
+                box-shadow: 0 0 0 2px #9333EA22
+            }
+
+        .hint {
+            font-size: 11px;
+            color: var(--muted)
+        }
+
+        .full {
+            grid-column: 1/-1
+        }
+
+        .card {
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--pos-surface, #27272A);
+            padding: 15px;
+            margin-top: 18px
+        }
+
+            .card h3 {
+                margin: 0 0 12px;
+                font-size: 14px
+            }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--pos-border, #293747);
+            padding: 12px 0;
+            gap: 20px
+        }
+
+            .toggle-row:last-child {
+                border-bottom: 0
+            }
+
+        .toggle-title {
+            font-weight: 600
+        }
+
+        .toggle-desc {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 3px
+        }
+
+        .switch {
+            appearance: none;
+            width: 38px;
+            height: 21px;
+            border-radius: 20px;
+            background: var(--pos-surface, #475569);
+            position: relative;
+            cursor: pointer;
+            flex-shrink: 0
+        }
+
+            .switch:checked {
+                background: var(--blue)
+            }
+
+            .switch:before {
+                content: "";
+                position: absolute;
+                width: 15px;
+                height: 15px;
+                background: white;
+                border-radius: 50%;
+                top: 3px;
+                left: 3px;
+                transition: .2s
+            }
+
+            .switch:checked:before {
+                left: 20px
+            }
+
+        .tablewrap {
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 8px
+        }
+
+        .printertable {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 680px
+        }
+
+            .printertable th {
+                background: var(--pos-surface, #27272A);
+                color: var(--pos-muted, #aab8c9);
+                text-align: left;
+                font-size: 11px;
+                padding: 10px
+            }
+
+            .printertable td {
+                padding: 9px;
+                border-top: 1px solid var(--border)
+            }
+
+            .printertable select, .printertable input {
+                background: var(--pos-soft, #18181B);
+                color: var(--text);
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                padding: 7px;
+                width: 100%
+            }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding-top: 10px;
+            margin-top: 10px;
+            border-top: 1px solid var(--border);
+            flex-shrink: 0
+        }
+
+        button {
+            border: 0;
+            border-radius: 7px;
+            padding: 10px 18px;
+            font-weight: 700;
+            cursor: pointer;
+            color: white
+        }
+
+        .btn-secondary {
+            background: var(--pos-surface, #475569)
+        }
+
+        .btn-primary {
+            background: var(--blue)
+        }
+
+        .btn-success {
+            background: var(--green)
+        }
+
+        .btn-danger {
+            background: var(--red)
+        }
+
+        .status {
+            color: var(--pos-green-ink, #86efac);
+            font-size: 12px;
+            display: none;
+            margin-right: auto;
+            align-self: center
+        }
+
+        .notice {
+            padding: 11px;
+            border: 1px solid #285c83;
+            background: var(--pos-surface, #27272A);
+            color: var(--pos-ink, #bfdbfe);
+            border-radius: 7px;
+            font-size: 12px;
+            margin-bottom: 16px
+        }
+
+        @media(max-width:800px) {
+            .container {
+                height: calc(100vh - 62px)
+            }
+
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .sidebar {
+                display: flex;
+                overflow-x: auto
+            }
+
+            .nav {
+                white-space: nowrap
+            }
+
+            .formgrid {
+                grid-template-columns: 1fr
+            }
+
+            .full {
+                grid-column: auto
+            }
+
+            .container {
+                padding: 0 10px
+            }
+
+            .content {
+                padding: 14px
+            }
+
+            .pagehead {
+                align-items: flex-start;
+                gap: 12px;
+                flex-direction: column
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand"><div class="logo">▦</div><div>Legend Systems POS <small style="display:block;color:#8da1b7;font-size:10px;font-weight:400">TILL CONFIGURATION</small></div></div>
+        <div class="topmeta"><span class="pill">⚙ Settings</span><span class="pill">Terminal Setup</span></div>
+    </header>
+    <div class="container">
+        <div class="pagehead"><div><h1>Till Settings</h1><p>Configure this terminal's identity, printing and operational behaviour.</p></div><div class="pill">● Local Configuration</div></div>
+        <div class="layout">
+            <aside class="sidebar">
+                <div class="nav active" data-tab="general"><span class="ico">▣</span>General</div>
+                <div class="nav" data-tab="printers"><span class="ico">▤</span>Printers</div>
+                <div class="nav" data-tab="operational"><span class="ico">⚙</span>Operational</div>
+                <div class="nav" data-tab="api"><span class="ico">⌘</span>API & Connection</div>
+                <div class="nav" data-tab="other"><span class="ico">◇</span>Other</div>
+            </aside>
+            <main class="content">
+                <section class="section active" id="general">
+                    <div class="sectionhead"><h2>General Settings</h2><p>Identify this POS terminal and assign it to a store and till.</p></div>
+                    <div class="notice">This terminal is assigned to one company. All cashier logins and POS transactions use this saved company database. Changing the assignment requires signing in again.</div>
+                    <div class="formgrid">
+                        <div class="field"><label>Company Database</label><input id="companyDatabase" placeholder="e.g. demo" autocomplete="off" spellcheck="false" required><span class="hint">Enter the exact MySQL database name used by this company (letters, numbers and underscores).</span></div>
+                        <div class="field"><label>Till Number</label><input id="tillNumber" placeholder="e.g. 001"></div>
+                        <div class="field"><label>Store Number</label><input id="storeNumber" placeholder="e.g. 001"></div>
+                        <div class="field"><label>Terminal Name</label><input id="terminalName" placeholder="e.g. Front Counter 1"></div>
+                        <div class="field"><label>POS Name</label><input id="posName" value="Legend Systems POS"></div>
+                        <div class="field"><label>Default Sales Code</label><input id="defaultSalesCode" placeholder="Select or enter sales code"></div>
+                        <div class="field"><label>Start Field</label><select id="startField"><option>Item Code</option><option>Item Description</option><option>Customer Code</option></select></div>
+                    </div>
+                    <div class="card"><h3>Terminal Information</h3><div class="formgrid"><div class="field"><label>Terminal ID</label><input id="terminalId" placeholder="Automatically generated / assigned"></div><div class="field"><label>Configuration Mode</label><select id="configMode"><option>Local Till</option><option>Shared Configuration</option></select></div></div></div>
+                </section>
+                <section class="section" id="printers">
+                    <div class="sectionhead"><h2>Printer Configuration</h2><p>Assign printers and print behaviour for each document type.</p></div>
+                    <div class="notice">In Electron, the printer list can be populated from installed Windows printers. Printer selection can be saved per till.</div>
+                    <div class="tablewrap">
+                        <table class="printertable">
+                            <thead><tr><th>Document</th><th>Auto Print</th><th>Printer</th><th>Copies</th><th>A4</th></tr></thead>
+                            <tbody>
+                                <tr><td>Cash Sales</td><td><input type="checkbox" checked></td><td><select><option>Default Receipt Printer</option><option>Microsoft Print to PDF</option></select></td><td><input type="number" value="1" min="1"></td><td><input type="checkbox"></td></tr>
+                                <tr><td>Cash Returns</td><td><input type="checkbox" checked></td><td><select><option>Default Receipt Printer</option></select></td><td><input type="number" value="1" min="1"></td><td><input type="checkbox"></td></tr>
+                                <tr><td>Account Sales</td><td><input type="checkbox" checked></td><td><select><option>Default Receipt Printer</option></select></td><td><input type="number" value="1" min="1"></td><td><input type="checkbox"></td></tr>
+                                <tr><td>Customer Receipts</td><td><input type="checkbox" checked></td><td><select><option>Default Receipt Printer</option></select></td><td><input type="number" value="1" min="1"></td><td><input type="checkbox"></td></tr>
+                                <tr><td>Payout / Payin</td><td><input type="checkbox" checked></td><td><select><option>Default Receipt Printer</option></select></td><td><input type="number" value="1" min="1"></td><td><input type="checkbox"></td></tr>
+                                <tr><td>Quotations</td><td><input type="checkbox"></td><td><select><option>Default Receipt Printer</option></select></td><td><input type="number" value="1" min="1"></td><td><input type="checkbox"></td></tr>
+                                <tr><td>Layby Statements</td><td><input type="checkbox"></td><td><select><option>Default Receipt Printer</option></select></td><td><input type="number" value="1" min="1"></td><td><input type="checkbox"></td></tr>
+                                <tr><td>Layby Invoices</td><td><input type="checkbox" checked></td><td><select><option>Default Receipt Printer</option></select></td><td><input type="number" value="1" min="1"></td><td><input type="checkbox"></td></tr>
+                                <tr><td>Credit Vouchers</td><td><input type="checkbox" checked></td><td><select><option>Default Receipt Printer</option></select></td><td><input type="number" value="1" min="1"></td><td><input type="checkbox"></td></tr>
+                                <tr><td>Kitchen Printer</td><td><input type="checkbox" checked></td><td><select><option>Kitchen Printer</option><option>Default Receipt Printer</option></select></td><td><input type="number" value="1" min="1"></td><td><input type="checkbox"></td></tr>
+                                <tr><td>Cashup Slip</td><td><input type="checkbox"></td><td><select><option>Default Receipt Printer</option></select></td><td><input type="number" value="1" min="1"></td><td><input type="checkbox"></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card"><h3>Printer Options</h3><div class="toggle-row"><div><div class="toggle-title">Print cashup slip after cashup</div><div class="toggle-desc">Print a summary when the shift is finalised.</div></div><input class="switch" type="checkbox" id="printCashup"></div><div class="toggle-row"><div><div class="toggle-title">Print delivery note</div><div class="toggle-desc">Include a delivery note when configured for the transaction.</div></div><input class="switch" type="checkbox" id="printDelivery"></div></div>
+                </section>
+                <section class="section" id="operational">
+                    <div class="sectionhead"><h2>Operational Settings</h2><p>Configure how the cashier works on this terminal.</p></div>
+                    <div class="toggle-row"><div><div class="toggle-title">Proforma invoices only</div><div class="toggle-desc">Restrict this terminal to proforma transactions.</div></div><input class="switch" type="checkbox" id="proforma"></div>
+                    <div class="toggle-row"><div><div class="toggle-title">Select multiple items in item lookup</div><div class="toggle-desc">Allow selecting more than one item from lookup.</div></div><input class="switch" type="checkbox" id="multiItems"></div>
+                    <div class="toggle-row"><div><div class="toggle-title">Cash drop to another till</div><div class="toggle-desc">Allow cash to be transferred to another till.</div></div><input class="switch" type="checkbox" id="cashDrop"></div>
+                    <div class="toggle-row"><div><div class="toggle-title">Quick Scan</div><div class="toggle-desc">Use barcode-first entry behaviour.</div></div><input class="switch" type="checkbox" id="quickScan" checked></div>
+                    <div class="toggle-row"><div><div class="toggle-title">Hide quantities on item lookup</div><div class="toggle-desc">Hide stock quantity information from lookup.</div></div><input class="switch" type="checkbox" id="hideQty"></div>
+                    <div class="toggle-row"><div><div class="toggle-title">Operate as kiosk</div><div class="toggle-desc">Enable kiosk-style POS operation.</div></div><input class="switch" type="checkbox" id="kiosk"></div>
+                    <div class="toggle-row"><div><div class="toggle-title">Enable dark mode</div><div class="toggle-desc">Use the dark theme on this terminal.</div></div><input class="switch" type="checkbox" id="darkMode" checked></div>
+                </section>
+                <section class="section" id="api">
+                    <div class="sectionhead"><h2>API & Connection</h2><p>Configure the server connection used by this POS terminal.</p></div>
+                    <div class="formgrid"><div class="field full"><label>API Base URL</label><input id="apiUrl" placeholder="https://api.example.com"></div><div class="field"><label>Connection Timeout (seconds)</label><input id="timeout" type="number" value="8"></div><div class="field"><label>Connection Status</label><input id="connectionStatus" value="Not tested" readonly></div></div>
+                    <div class="actions" style="border:0;margin-top:10px;padding:0"><button class="btn-secondary" id="testApi">Test Connection</button></div>
+                </section>
+                <section class="section" id="other">
+                    <div class="sectionhead"><h2>Other Settings</h2><p>Additional terminal preferences and system information.</p></div>
+                    <div class="formgrid"><div class="field"><label>Cashier Display</label><select id="cashierDisplay"><option>Show cashier name</option><option>Show cashier code</option></select></div><div class="field"><label>Language</label><select id="language"><option>English</option></select></div><div class="field"><label>Currency</label><select id="currency"><option>ZAR - South African Rand</option></select></div><div class="field"><label>Decimal Places</label><select id="decimalPlaces"><option>2</option><option>3</option></select></div></div>
+                    <div class="card"><h3>System Information</h3><div class="formgrid"><div class="field"><label>Application Version</label><input value="Legend Systems POS" readonly></div><div class="field"><label>Platform</label><input value="Windows / Electron" readonly></div></div></div>
+                </section>
+                <div class="actions"><span class="status" id="savedStatus">Settings saved</span><button class="btn-secondary" id="cancel">Cancel</button><button class="btn-primary" id="save">Save Settings</button></div>
+            </main>
+        </div>
+    </div>
+    <script src="SettingsService/settings-storage.js"></script>
+    <script src="js/pos-api.js?v=dedicated-pos-v2"></script>
+    <script>
+        const tabs = document.querySelectorAll('.nav'), sections = document.querySelectorAll('.section');
+        tabs.forEach(t => t.addEventListener('click', () => { tabs.forEach(x => x.classList.remove('active')); sections.forEach(x => x.classList.remove('active')); t.classList.add('active'); document.getElementById(t.dataset.tab).classList.add('active') }));
+        const ids = ['companyDatabase', 'tillNumber', 'storeNumber', 'terminalName', 'posName', 'defaultSalesCode', 'startField', 'terminalId', 'configMode', 'printCashup', 'printDelivery', 'proforma', 'multiItems', 'cashDrop', 'quickScan', 'hideQty', 'kiosk', 'darkMode', 'apiUrl', 'timeout', 'cashierDisplay', 'language', 'currency', 'decimalPlaces'];
+        function closeSettings() { try { parent.postMessage({ type: 'CLOSE_TILL_SETTINGS' }, '*') } catch (e) { } }
+
+        function collectSettings() {
+            const data = {};
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) data[id] = el.type === 'checkbox' ? el.checked : el.value;
+            });
+            data.printers = [...document.querySelectorAll('.printertable tbody tr')].map(row => ({
+                document: row.cells[0].innerText,
+                auto: row.cells[1].querySelector('input').checked,
+                printer: row.cells[2].querySelector('select').value,
+                copies: row.cells[3].querySelector('input').value,
+                a4: row.cells[4].querySelector('input').checked
+            }));
+            return data;
+        }
+
+        const themeToggle = document.getElementById('darkMode');
+        themeToggle.addEventListener('change', () => window.PosTheme.setDark(themeToggle.checked));
+        const saveButton = document.getElementById('save');
+        const testButton = document.getElementById('testApi');
+
+        function showStatus(message, failed = false) {
+            const status = document.getElementById('savedStatus');
+            status.textContent = message;
+            status.style.display = 'inline';
+            status.style.color = failed ? 'var(--pos-red-ink, #fca5a5)' : '';
+        }
+
+        async function verifyAndMaybeSave(save) {
+            if (saveButton.disabled || testButton.disabled) return;
+            const data = collectSettings();
+            const status = document.getElementById('connectionStatus');
+            saveButton.disabled = testButton.disabled = true;
+            status.value = 'Testing connection…';
+            try {
+                const config = window.POSApi.terminal(data);
+                await window.POSApi.checkCompany(config);
+                status.value = `Connected: ${config.companyDatabase}`;
+                status.style.borderColor = '#16a34a';
+
+                if (!save) {
+                    showStatus('Connection verified. Save Settings to continue.');
+                    return;
+                }
+
+                data.companyDatabase = config.companyDatabase;
+                data.apiUrl = config.apiUrl;
+                const result = await window.POSSettingsStorage.save(data);
+                if (result?.success === false) {
+                    throw new Error(result.message || 'Till settings could not be saved.');
+                }
+
+                window.POSApi.clearSession();
+                window.POSApi.takeSetupError();
+                if (window.parent !== window) {
+                    window.parent.postMessage({ type: 'TILL_SETTINGS_SAVED', settings: data }, '*');
+                } else {
+                    window.location.replace('login.html');
+                }
+            } catch (error) {
+                status.value = 'Settings incomplete';
+                status.style.borderColor = '#dc2626';
+                showStatus(error.message || 'Could not verify the connection or save till settings.', true);
+            } finally {
+                saveButton.disabled = testButton.disabled = false;
+            }
+        }
+
+        function getNativePrinterBridge() {
+            if (window.posNativePrinter?.getPrinters) return window.posNativePrinter;
+            try { if (window.parent?.posNativePrinter?.getPrinters) return window.parent.posNativePrinter; } catch (e) { }
+            try { if (window.top?.posNativePrinter?.getPrinters) return window.top.posNativePrinter; } catch (e) { }
+            return null;
+        }
+
+        async function loadWindowsPrinters(savedPrinters = []) {
+            const printerBridge = getNativePrinterBridge();
+            if (!printerBridge) return;
+            try {
+                const installed = await printerBridge.getPrinters();
+                document.querySelectorAll('.printertable tbody tr').forEach((row, index) => {
+                    const select = row.cells[2].querySelector('select');
+                    const savedName = savedPrinters[index]?.printer || select.value || '';
+                    select.innerHTML = '';
+                    const defaultOption = document.createElement('option');
+                    defaultOption.value = 'Default Receipt Printer';
+                    defaultOption.textContent = 'Default Windows Printer';
+                    select.appendChild(defaultOption);
+                    installed.forEach(printer => {
+                        const option = document.createElement('option');
+                        option.value = printer.name;
+                        option.textContent = printer.displayName + (printer.isDefault ? ' (Windows default)' : '');
+                        select.appendChild(option);
+                    });
+                    if (savedName && [...select.options].some(option => option.value === savedName)) {
+                        select.value = savedName;
+                    } else {
+                        select.value = 'Default Receipt Printer';
+                    }
+                });
+            } catch (error) {
+                console.error('Unable to retrieve installed Windows printers:', error);
+                const status = document.getElementById('savedStatus');
+                status.textContent = 'Could not load Windows printers';
+                status.style.display = 'inline';
+            }
+        }
+
+        async function load() {
+            try {
+                const d = await window.POSSettingsStorage.load();
+                if (!d || typeof d !== 'object') return;
+                ids.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && id !== 'darkMode' && d[id] !== undefined) {
+                        if (el.type === 'checkbox') el.checked = !!d[id];
+                        else el.value = d[id];
+                    }
+                });
+                await loadWindowsPrinters(d.printers || []);
+                if (d.printers) d.printers.forEach((p, i) => {
+                    const row = document.querySelectorAll('.printertable tbody tr')[i];
+                    if (row) {
+                        row.cells[1].querySelector('input').checked = !!p.auto;
+                        const printerSelect = row.cells[2].querySelector('select');
+                        if ([...printerSelect.options].some(option => option.value === p.printer)) {
+                            printerSelect.value = p.printer;
+                        }
+                        row.cells[3].querySelector('input').value = p.copies || 1;
+                        row.cells[4].querySelector('input').checked = !!p.a4;
+                    }
+                });
+            } catch (e) {
+                console.error('Unable to load till settings', e);
+                const status = document.getElementById('savedStatus');
+                status.textContent = 'Could not load saved settings';
+                status.style.display = 'inline';
+            }
+        }
+
+        const cancelButton = document.getElementById('cancel');
+        cancelButton.hidden = window.parent === window;
+        cancelButton.onclick = closeSettings;
+        const apiInput = document.getElementById('apiUrl');
+        saveButton.disabled = testButton.disabled = true;
+        load().then(() => {
+            if (!apiInput.value) apiInput.value = window.POSApi.defaultUrl;
+            const startupError = window.POSApi.takeSetupError();
+            if (startupError) showStatus(startupError, true);
+            saveButton.disabled = testButton.disabled = false;
+        });
+        saveButton.onclick = () => verifyAndMaybeSave(true);
+        testButton.onclick = () => verifyAndMaybeSave(false);
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSettings(); });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1344 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Service Booking | Legend Systems ERP</title>
+    <style>
+        :root {
+            --navy: #172f55;
+            --gold: #d39a2d;
+            --ink: #34445b;
+            --muted: #74849a;
+            --line: #dce5ef;
+            --bg: #edf1f6;
+            --green: #16815c;
+            --blue: #3b70a8
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #e9edf2;
+            color: var(--ink);
+            font: 12px "Segoe UI",Arial,sans-serif
+        }
+
+        .app {
+            min-height: 100vh;
+            padding: 18px 23px 42px;
+            background: #edf1f6
+        }
+
+        .shell {
+            max-width: 1800px;
+            margin: auto
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #1c36500a
+        }
+
+        .pagehead {
+            padding: 13px 16px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .eyebrow {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #c18a27;
+            text-transform: uppercase
+        }
+
+        h1 {
+            font-size: 19px;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin: 4px 0
+        }
+
+        p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .record {
+            border: 1px solid #c8e8d9;
+            background: #f1fbf6;
+            color: var(--green);
+            border-radius: 20px;
+            padding: 6px 11px;
+            font-size: 9px;
+            font-weight: 700
+        }
+
+        .toolbar {
+            padding: 7px 9px;
+            margin-bottom: 11px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap
+        }
+
+        .toolbtn {
+            border: 1px solid #edf0f4;
+            background: #f5f7fa;
+            color: #263d5c;
+            border-radius: 6px;
+            padding: 7px 9px;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer
+        }
+
+            .toolbtn:hover {
+                background: #eaf0f7
+            }
+
+        .red {
+            color: #cf4b58
+        }
+
+        .green {
+            color: var(--green)
+        }
+
+        .store-picker {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: auto;
+            flex: 0 0 420px;
+            min-width: 0;
+            color: #52647d;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+            .store-picker select {
+                flex: 1 1 auto;
+                width: 0;
+                min-width: 0;
+                max-width: none;
+                border: 1px solid #ccd8e6;
+                border-radius: 7px;
+                padding: 7px 24px 7px 8px;
+                background: #fff;
+                color: #263d5c;
+                font: inherit;
+                font-weight: 600;
+            }
+
+        .search {
+            margin-left: 0;
+            flex: 0 0 260px;
+            width: 260px;
+            min-width: 180px;
+            border: 1px solid #ccd8e6;
+            border-radius: 8px;
+            padding: 8px 10px;
+            font-size: 10px
+        }
+
+        .schedulehead {
+            display: grid;
+            grid-template-columns: minmax(530px,1.35fr) minmax(350px,1fr);
+            gap: 12px;
+            margin-bottom: 12px
+        }
+
+        .calendar-card, .booking-card {
+            padding: 13px
+        }
+
+        .paneltitle {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px
+        }
+
+            .paneltitle h2 {
+                font-size: 12px;
+                color: light-dark(var(--erp-text), var(--navy));
+                margin: 0
+            }
+
+            .paneltitle small {
+                font-size: 9px;
+                color: var(--muted)
+            }
+
+        .calnav {
+            display: flex;
+            align-items: center;
+            gap: 6px
+        }
+
+            .calnav button {
+                border: 1px solid var(--line);
+                background: #fff;
+                border-radius: 6px;
+                padding: 5px 9px;
+                color: light-dark(var(--erp-text), var(--navy));
+                cursor: pointer
+            }
+
+            .calnav strong {
+                font-size: 10px;
+                color: light-dark(var(--erp-text), var(--navy));
+                min-width: 110px;
+                text-align: center
+            }
+
+        .week {
+            display: grid;
+            grid-template-columns: repeat(7,minmax(0,1fr));
+            gap: 5px
+        }
+
+        .day {
+            border: 1px solid #e2e9f1;
+            border-radius: 7px;
+            padding: 7px 5px;
+            text-align: center;
+            cursor: pointer;
+            background: #fbfcfe;
+            min-height: 61px
+        }
+
+            .day span {
+                display: block;
+                color: #77869b;
+                font-size: 9px
+            }
+
+            .day b {
+                display: block;
+                font-size: 14px;
+                color: #334b68;
+                margin: 4px 0
+            }
+
+            .day small {
+                display: block;
+                font-size: 8px;
+                color: #7b8da4
+            }
+
+            .day.selected {
+                background: #172f55;
+                border-color: #172f55
+            }
+
+                .day.selected span, .day.selected b, .day.selected small {
+                    color: white
+                }
+
+            .day.today:not(.selected) {
+                border-color: #d5a448;
+                background: #fffaf0
+            }
+
+        .slots {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            margin-top: 10px
+        }
+
+        .slot {
+            border: 1px solid #dce5ef;
+            border-radius: 5px;
+            padding: 5px 7px;
+            color: #536781;
+            font-size: 9px;
+            background: #fff;
+            cursor: pointer
+        }
+
+            .slot.booked {
+                background: #edf3fa;
+                border-color: #cfdeed;
+                color: #345e89
+            }
+
+            .slot.chosen {
+                background: #fff4df;
+                border-color: #d7a74b;
+                color: #805b17
+            }
+
+        .legend {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+            color: light-dark(var(--erp-muted), #7a899c);
+            font-size: 8px
+        }
+
+            .legend i {
+                display: inline-block;
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                margin-right: 4px
+            }
+
+        .booking-card {
+            border-top: 3px solid var(--gold)
+        }
+
+            .booking-card .paneltitle {
+                margin-bottom: 8px
+            }
+
+        .booking-number {
+            font-size: 10px;
+            font-weight: 800;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .booking-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 14px
+        }
+
+        .summary-item label {
+            display: block;
+            color: #8794a5;
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 3px
+        }
+
+        .summary-item strong {
+            font-size: 10px;
+            color: #344b67
+        }
+
+        .summary-item .muted {
+            font-size: 9px;
+            color: light-dark(var(--erp-muted), #71829a)
+        }
+
+        .service-summary {
+            grid-column: 1/-1;
+            border-top: 1px solid #edf1f5;
+            padding-top: 8px;
+            margin-top: 1px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px
+        }
+
+        .status {
+            display: inline-block;
+            border-radius: 15px;
+            padding: 4px 8px;
+            font-size: 8px;
+            font-weight: 800;
+            background: #e7f4ed;
+            color: #18734e
+        }
+
+        .booking-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px
+        }
+
+        .primary {
+            background: var(--navy);
+            color: #fff;
+            border-color: var(--navy)
+        }
+
+        .goldbtn {
+            background: #fff8e9;
+            color: #805c12;
+            border-color: #efdfba
+        }
+
+        .section {
+            padding: 12px 13px;
+            margin-bottom: 12px
+        }
+
+            .section h3 {
+                font-size: 12px;
+                color: light-dark(var(--erp-text), var(--navy));
+                margin: 0 0 10px
+            }
+
+        .formgrid {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(120px,1fr));
+            gap: 9px 12px
+        }
+
+        .field label {
+            display: block;
+            color: #52647d;
+            font-size: 9px;
+            margin-bottom: 5px
+        }
+
+        .field input, .field select, .field textarea {
+            height: 29px;
+            width: 100%;
+            border: 1px solid #cbd8e7;
+            border-radius: 6px;
+            padding: 5px 8px;
+            background: #fff;
+            color: #34465e;
+            font-size: 10px
+        }
+
+        .field textarea {
+            height: 56px;
+            resize: vertical
+        }
+
+
+        .customer-picker {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            min-width: 0;
+            width: 100%;
+        }
+
+            .customer-picker input[type="text"] {
+                flex: 1 1 auto;
+                min-width: 0;
+                width: 100%;
+                height: 27px;
+                border: 1px solid #cbd8e7;
+                border-radius: 6px;
+                padding: 4px 7px;
+                background: #fff;
+                color: #34465e;
+                font-size: 10px;
+            }
+
+        .lookup-btn {
+            flex: 0 0 auto;
+            height: 27px;
+            padding: 0 9px;
+            border: 1px solid #c99535;
+            border-radius: 6px;
+            background: #fff8e9;
+            color: #805c12;
+            font-size: 9px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+            .lookup-btn:hover {
+                background: #fff0cf;
+            }
+
+        .customer-lookup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(15,32,56,.58);
+        }
+
+            .customer-lookup-overlay.show {
+                display: flex;
+            }
+
+        .customer-lookup-window {
+
+
+            border: 1px solid #d8e1ec;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 18px 55px rgba(0,0,0,.25);
+        }
+
+            .customer-lookup-window iframe {
+                display: block;
+
+                border: 0;
+                background: #fff;
+            }
+
+        .modal-customer-picker {
+            margin-top: 5px;
+        }
+
+            .modal-customer-picker input[type="text"] {
+                height: 32px;
+            }
+
+        .tabsbox {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            overflow: hidden
+        }
+
+        .tabbar {
+            display: flex;
+            overflow: auto;
+            background: #f6f8fa;
+            border-bottom: 1px solid var(--line);
+            padding: 5px 5px 0;
+            gap: 3px
+        }
+
+        .tab {
+            border: 1px solid transparent;
+            border-bottom: 0;
+            background: transparent;
+            color: #536782;
+            padding: 10px 13px 9px;
+            min-width: 90px;
+            font-size: 9px;
+            font-weight: 700;
+            white-space: nowrap;
+            border-radius: 6px 6px 0 0;
+            cursor: pointer
+        }
+
+            .tab.active {
+                background: #fff;
+                border-color: var(--line);
+                border-bottom: 2px solid var(--gold);
+                color: light-dark(var(--erp-text), var(--navy))
+            }
+
+        .tabcontent {
+            padding: 13px;
+            min-height: 120px
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 8px
+        }
+
+            .options label {
+                font-size: 9px;
+                color: #536781
+            }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+            .table th, .table td {
+                text-align: left;
+                padding: 8px;
+                border-bottom: 1px solid #edf1f5;
+                font-size: 9px
+            }
+
+            .table th {
+                color: #77869a;
+                background: #f8fafc;
+                text-transform: uppercase
+            }
+
+        .foot {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: #f0f1eb;
+            border-top: 1px solid #e0e3dc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 24px;
+            color: light-dark(var(--erp-muted), #8491a1);
+            font-size: 9px
+        }
+
+        .modalbg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #152b4b77;
+            z-index: 5;
+            align-items: center;
+            justify-content: center;
+            padding: 15px
+        }
+
+            .modalbg.show {
+                display: flex
+            }
+
+        .modal {
+            background: #fff;
+            border-radius: 12px;
+            padding: 18px
+        }
+
+            .modal h3 {
+                margin: 0 0 12px;
+                color: light-dark(var(--erp-text), var(--navy))
+            }
+
+        .modalgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+            .modalgrid input, .modalgrid select {
+                width: 100%;
+                padding: 8px;
+                border: 1px solid var(--line);
+                border-radius: 6px;
+                font-size: 10px
+            }
+
+        .toast {
+            display: none;
+            position: fixed;
+            right: 20px;
+            bottom: 42px;
+            background: var(--navy);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 7px
+        }
+
+            .toast.show {
+                display: block
+            }
+
+        @media(max-width:950px) {
+            .schedulehead {
+                grid-template-columns: 1fr
+            }
+
+            .formgrid {
+                grid-template-columns: repeat(2,1fr)
+            }
+        }
+
+        @media(max-width:760px) {
+            .store-picker {
+                margin-left: 0;
+                flex: 1 1 220px;
+                min-width: 180px;
+            }
+
+                .store-picker select {
+                    max-width: none;
+                }
+        }
+
+        @media(max-width:560px) {
+            .app {
+                padding: 9px 8px 40px
+            }
+
+            .week {
+                gap: 3px
+            }
+
+            .day {
+                padding: 6px 2px
+            }
+
+                .day b {
+                    font-size: 12px
+                }
+
+            .formgrid, .booking-summary, .service-summary {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .search {
+                margin-left: 0;
+                flex: 1
+            }
+
+            .options {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .pagehead {
+                align-items: flex-start
+            }
+        }
+
+        /* Full-screen booking workspace */
+        html, body {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .app {
+            height: calc(100vh - 30px);
+            min-height: 0;
+            padding: 10px 16px 8px;
+            overflow: hidden;
+        }
+
+        .shell {
+            width: 100%;
+            max-width: none;
+            height: 100%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .pagehead {
+            flex: 0 0 auto;
+            padding: 8px 13px;
+            margin: 0;
+        }
+
+        h1 {
+            font-size: 17px;
+        }
+
+        .toolbar {
+            flex: 0 0 auto;
+            padding: 5px 7px;
+            margin: 0;
+            gap: 5px;
+        }
+
+        .toolbtn {
+            padding: 6px 8px;
+        }
+
+        .schedulehead {
+            flex: 0 0 auto;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+            gap: 8px;
+            margin: 0;
+        }
+
+        .calendar-card, .booking-card {
+            padding: 9px 11px;
+        }
+
+        .paneltitle {
+            margin-bottom: 6px;
+        }
+
+        .day {
+            min-height: 48px;
+            padding: 5px 3px;
+        }
+
+            .day b {
+                margin: 2px 0;
+                font-size: 12px;
+            }
+
+        .slots {
+            margin-top: 6px;
+            gap: 4px;
+        }
+
+        .slot {
+            padding: 4px 6px;
+        }
+
+        .legend {
+            margin-top: 5px;
+        }
+
+        .booking-summary {
+            gap: 5px 10px;
+        }
+
+        .service-summary {
+            padding-top: 5px;
+            gap: 5px;
+        }
+
+        .booking-actions {
+            margin-top: 6px;
+        }
+
+        .section {
+            flex: 0 0 auto;
+            padding: 8px 11px;
+            margin: 0;
+        }
+
+            .section h3 {
+                margin-bottom: 7px;
+            }
+
+        /* Four fields across; each label sits beside its control. */
+        .formgrid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 7px 12px;
+        }
+
+        .field {
+            min-width: 0;
+            display: grid;
+            grid-template-columns: minmax(76px, 38%) minmax(0, 1fr);
+            align-items: center;
+            gap: 6px;
+        }
+
+            .field label {
+                margin: 0;
+                line-height: 1.2;
+                font-size: 9px;
+            }
+
+            .field input, .field select {
+                min-width: 0;
+                height: 27px;
+                padding: 4px 6px;
+            }
+
+            .field textarea {
+                min-width: 0;
+            }
+
+        .tabsbox {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .tabbar {
+            flex: 0 0 auto;
+        }
+
+        .tabcontent {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: auto;
+            padding: 9px 12px;
+        }
+
+        /* Notes editor fills the complete tab content area */
+        .notes-editor {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 100%;
+            box-sizing: border-box;
+            border: 1px solid #cbd8e7;
+            border-radius: 6px;
+            padding: 10px;
+            background: #fff;
+            color: #34465e;
+            font: inherit;
+            font-size: 10px;
+            resize: none;
+        }
+
+        .foot {
+            height: 30px;
+        }
+
+        @media (max-width: 1100px) {
+            .formgrid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .schedulehead {
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            }
+        }
+
+        @media (max-width: 760px) {
+            html, body {
+                height: auto;
+                min-height: 100%;
+                overflow: auto;
+            }
+
+            .app {
+                height: auto;
+                min-height: calc(100vh - 30px);
+                overflow: visible;
+            }
+
+            .shell {
+                height: auto;
+            }
+
+            .schedulehead {
+                grid-template-columns: 1fr;
+            }
+
+            .tabsbox {
+                flex: 0 0 auto;
+            }
+
+            .tabcontent {
+                overflow: visible;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .formgrid {
+                grid-template-columns: 1fr;
+            }
+
+            .field {
+                grid-template-columns: 105px minmax(0, 1fr);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div class="app">
+        <main class="shell">
+            <header class="card pagehead"><div><div class="eyebrow">Service Management / Scheduling</div><h1>Service Booking</h1><p>Manage appointments, service requirements, technician availability and booking progress.</p></div><span class="record">● Service booking record</span></header>
+            <nav class="card toolbar"><button class="toolbtn" onclick="if(window.history.length>1)window.history.back()"><span class="red">✖</span> Close</button><button class="toolbtn" id="add"><span class="green">✚</span> Add</button><button class="toolbtn" id="delete">▣ Delete</button><button class="toolbtn" id="save"><span class="green">▣</span> Save</button><button class="toolbtn" id="reject">↶ Reject</button><button class="toolbtn" id="first">|◀ First</button><button class="toolbtn" id="prev">◀ Prev</button><button class="toolbtn" id="next">▶ Next</button><button class="toolbtn" id="last">▶| Last</button><label class="store-picker" for="storeSelect">Store <select id="storeSelect" aria-label="Select store"><option value="">Loading stores...</option></select></label><input class="search" id="search" placeholder="Search booking no. or customer..."></nav>
+            <section class="schedulehead">
+                <div class="card calendar-card"><div class="paneltitle"><div><h2>Booking Calendar</h2><small>Select a date and available appointment slot</small></div><div class="calnav"><button id="backWeek">‹</button><strong id="monthLabel">November 2026</strong><button id="forwardWeek">›</button></div></div><div class="week" id="week"></div><div class="slots" id="slots"></div><div class="legend"><span><i style="background:#3b70a8"></i>Booked</span><span><i style="background:#d39a2d"></i>Selected slot</span><span><i style="background:#16815c"></i>Available</span></div></div>
+                <div class="card booking-card">
+                    <div class="paneltitle"><div><h2>Selected Booking Details</h2><small class="booking-number" id="bookingNo">No booking selected</small></div><span class="status" id="statusBadge">—</span></div><div class="booking-summary">
+                        <div class="summary-item"><label>Customer</label><strong id="sumCustomer">—</strong><div class="muted" id="sumPhone">—</div></div>
+                        <div class="summary-item"><label>Service Type</label><strong id="sumService">—</strong><div class="muted" id="sumAsset">—</div></div>
+                        <div class="summary-item"><label>Appointment</label><strong id="sumDate">—</strong><div class="muted" id="sumDuration">—</div></div>
+                        <div class="summary-item"><label>Assigned Technician</label><strong id="sumTech">—</strong><div class="muted" id="sumLocation">—</div></div>
+                        <div class="service-summary"><div class="summary-item"><label>Service Description</label><strong id="sumNotes">—</strong></div><div class="summary-item"><label>Estimated Service Cost</label><strong id="sumAmount">—</strong></div></div>
+                    </div><div class="booking-actions"><button class="toolbtn primary" id="editBooking">Edit Booking Details</button><button class="toolbtn goldbtn" id="confirmBooking">Confirm Booking</button></div>
+                </div>
+            </section>
+            <section class="card section">
+                <h3>Service Details</h3><div class="formgrid">
+                    <div class="field customer-field"><label>Customer</label><div class="customer-picker"><input id="customerName" type="text" placeholder="Search and select customer" readonly><input id="customerId" type="hidden"><button type="button" class="lookup-btn" id="searchCustomer">Search</button></div></div>
+                    <div class="field"><label>Contact Number</label><input id="phone"></div><div class="field"><label>Service Type</label><select id="service"><option>General Service</option><option>Repairs</option><option>Diagnostics</option><option>Installation</option><option>Maintenance</option></select></div><div class="field"><label>Service Item / Job</label><input id="item" placeholder="Service or equipment"></div>
+                    <div class="field"><label>Service Location</label><select id="location"><option>Workshop</option><option>Customer Site</option><option>Remote</option></select></div><div class="field"><label>Asset / Vehicle / Serial No.</label><input id="asset"></div><div class="field"><label>Technician</label><select id="tech"><option>Thabo Mokoena</option><option>Jason Smith</option><option>Nomsa Dlamini</option><option>Peter Ncube</option><option>Unassigned</option></select></div><div class="field"><label>Booking Status</label><select id="status"><option>Pending</option><option>Confirmed</option><option>In Progress</option><option>Completed</option><option>Cancelled</option></select></div>
+                    <div class="field"><label>Appointment Date</label><input id="date" type="date"></div><div class="field"><label>Start Time</label><input id="time" type="time"></div><div class="field"><label>Estimated Duration</label><select id="duration"><option>30 minutes</option><option>1 hour</option><option>1.5 hours</option><option>2 hours</option><option>3 hours</option><option>Half day</option><option>Full day</option></select></div><div class="field"><label>Estimated Amount (R)</label><input id="amount" type="number" step=".01"></div>
+                </div>
+            </section>
+            <section class="tabsbox"><div class="tabbar" id="tabs"><button class="tab active" data-tab="notes">Job Description & Notes</button><button class="tab" data-tab="checklist">Service Checklist</button><button class="tab" data-tab="parts">Parts / Materials</button><button class="tab" data-tab="history">Booking History</button><button class="tab" data-tab="attachments">Attachments</button></div><div class="tabcontent" id="tabcontent"></div></section>
+        </main>
+    </div><footer class="foot"><span>Legend Systems ERP</span><span>Enterprise Management Platform</span></footer>
+    <div class="customer-lookup-overlay" id="customerLookupOverlay" aria-hidden="true"><div class="customer-lookup-window erp-modal"><iframe id="customerLookupFrame" title="Customer lookup"></iframe></div></div>
+    <div class="modalbg" id="modal"><div class="modal erp-modal"><h3>New Service Booking</h3><div class="modalgrid"><label>Customer<div class="customer-picker modal-customer-picker"><input id="mCustomerName" type="text" placeholder="Search and select customer" readonly><input id="mCustomerId" type="hidden"><button type="button" class="lookup-btn" id="searchModalCustomer">Search</button></div></label><label>Phone<input id="mPhone"></label><label>Service Date<input id="mDate" type="date"></label><label>Start Time<input id="mTime" type="time"></label><label>Technician<select id="mTech"><option>Thabo Mokoena</option><option>Jason Smith</option><option>Nomsa Dlamini</option><option>Peter Ncube</option></select></label><label>Service Type<select id="mService"><option>General Service</option><option>Repairs</option><option>Diagnostics</option><option>Installation</option><option>Maintenance</option></select></label></div><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:15px"><button class="toolbtn" id="cancel">Cancel</button><button class="toolbtn primary" id="modalSave">Save Booking</button></div></div></div><div class="toast" id="toast"></div>
+    <script>
+        // Service Booking runs inside the BackOffice shell. Always use the shell's
+        // central API configuration so the selected database is sent consistently.
+        const API_HOST = window.parent && window.parent !== window
+            ? window.parent
+            : window;
+
+        if (typeof API_HOST.apiUrl !== 'function' ||
+            typeof API_HOST.getApiHeaders !== 'function') {
+            throw new Error('Central API configuration is unavailable. Ensure api-config.js is loaded before Service Booking.');
+        }
+
+        const API_BASE = API_HOST.apiUrl('api').replace(/\/+$/, '');
+        const byId = id => document.getElementById(id);
+        const pad = n => String(n).padStart(2, '0');
+        const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+        const first = (o, ...keys) => keys.map(k => o?.[k]).find(v => v !== undefined && v !== null);
+        const dateOnly = v => !v ? '' : String(v).slice(0, 10);
+        const timeOnly = v => !v ? '' : String(v).slice(0, 5);
+        const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        let STORE = String(
+            window.BACKOFFICE_STORE ||
+            window.BackOfficeConfig?.store ||
+            API_HOST.BACKOFFICE_STORE ||
+            API_HOST.BackOfficeConfig?.store ||
+            sessionStorage.getItem('selectedStore') ||
+            localStorage.getItem('selectedStore') ||
+            ''
+        ).trim();
+        let stores = [];
+        let selectedCustomer = null;
+        let selectedModalCustomer = null;
+        let customerLookupTarget = "main";
+        let bookings = [], customers = [], technicians = [], serviceTypes = [], idx = -1;
+        let selected = new Date(), selectedSlot = '08:00', tab = 'notes', currentDetail = null, requestSeq = 0;
+        const statusLabels = { PENDING: 'Pending', CONFIRMED: 'Confirmed', IN_PROGRESS: 'In Progress', COMPLETED: 'Completed', REJECTED: 'Rejected', CANCELLED: 'Cancelled' };
+        const durations = [30, 60, 90, 120, 180, 240, 480];
+        let toastTimer;
+        function notify(message) { byId('toast').textContent = message; byId('toast').classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => byId('toast').classList.remove('show'), 3500); }
+
+        async function api(path, options = {}) {
+            const headers = API_HOST.getApiHeaders({ ...(options.headers || {}) });
+            if (options.body !== undefined && !(options.body instanceof FormData) &&
+                !Object.keys(headers).some(key => key.toLowerCase() === 'content-type')) {
+                headers['Content-Type'] = 'application/json';
+            }
+
+            // API_BASE already ends in /api; accept existing /api/... call sites
+            // without duplicating the route prefix.
+            const resourcePath = String(path || '').replace(/^\/?api\/?/i, '').replace(/^\/+/, '');
+            const response = await window.backOfficeFetch(`${API_BASE}/${resourcePath}`, { ...options, headers });
+            let result;
+            const raw = await response.text();
+            try { result = raw ? JSON.parse(raw) : null; } catch { result = raw; }
+
+            if (response.status === 401) {
+                throw new Error('401 Unauthorized: Your BackOffice session may have expired. Please sign in again.');
+            }
+            if (!response.ok || result?.success === false) {
+                throw new Error(`${response.status} ${response.statusText} — ${first(result, 'message', 'title', 'error') || path}`);
+            }
+            return result?.data ?? result;
+        }
+
+        const list = v => Array.isArray(v) ? v : Array.isArray(v?.items) ? v.items : Array.isArray(v?.bookings) ? v.bookings : Array.isArray(v?.results) ? v.results : [];
+
+        async function loadStores() {
+            const data = await api('/api/stores');
+            stores = list(data);
+            const select = byId('storeSelect');
+            const configuredStore = STORE;
+            // Populate directly with real stores; do not show a blank "Select store" option.
+            select.replaceChildren();
+
+            stores.forEach(store => {
+                const code = String(first(store, 'code', 'Code') ?? '').trim();
+                if (!code) return;
+                const name = String(first(store, 'displayName', 'DisplayName', 'alias', 'Alias', 'description', 'Description') || code);
+                select.add(new Option(`${code} - ${name}`, code));
+            });
+
+            if (!stores.length || select.options.length === 0) {
+                throw Error('No stores were returned by /api/stores. Check tblmultistore.');
+            }
+
+            const exists = [...select.options].some(option => option.value === configuredStore);
+            STORE = exists ? configuredStore : String(select.options[0].value);
+            select.value = STORE;
+            sessionStorage.setItem('selectedStore', STORE);
+            localStorage.setItem('selectedStore', STORE);
+            window.BACKOFFICE_STORE = STORE;
+
+            select.onchange = async () => {
+                const nextStore = select.value.trim();
+                if (!nextStore || nextStore === STORE) return;
+                STORE = nextStore;
+                window.BACKOFFICE_STORE = STORE;
+                sessionStorage.setItem('selectedStore', STORE);
+                localStorage.setItem('selectedStore', STORE);
+                bookings = [];
+                customers = [];
+                idx = -1;
+                currentDetail = null;
+                renderEmpty();
+                await busy('storeSelect', async () => {
+                    await loadLookups();
+                    await refreshBookings();
+                    notify(`Store ${STORE} loaded`);
+                });
+            };
+        }
+        function normalize(b) {
+            return {
+                id: Number(first(b, 'id', 'ID', 'bookingId', 'BookingID') || 0), no: first(b, 'bookingNo', 'BookingNo', 'no') || '',
+                customerId: first(b, 'customerId', 'CustomerID'), customerCode: first(b, 'customerCode', 'CustomerCode') || '',
+                customer: first(b, 'customerName', 'CustomerName', 'customer') || '', phone: first(b, 'contactPhone', 'ContactPhone', 'phone') || '',
+                serviceTypeId: first(b, 'serviceTypeId', 'ServiceTypeID'), service: first(b, 'serviceTitle', 'ServiceTitle', 'serviceName', 'ServiceName', 'service') || '',
+                item: first(b, 'assetType', 'AssetType', 'item') || '', asset: first(b, 'assetReference', 'AssetReference', 'asset') || '',
+                location: first(b, 'serviceLocation', 'ServiceLocation', 'location') || 'Workshop',
+                technicianId: first(b, 'technicianId', 'TechnicianID'), tech: first(b, 'technicianName', 'TechnicianName', 'tech') || '',
+                status: String(first(b, 'bookingStatus', 'BookingStatus', 'status') || 'PENDING').toUpperCase().replaceAll(' ', '_'),
+                date: dateOnly(first(b, 'appointmentDate', 'AppointmentDate', 'date')), time: timeOnly(first(b, 'startTime', 'StartTime', 'time')),
+                duration: Number(first(b, 'durationMinutes', 'DurationMinutes', 'duration') || 60), amount: Number(first(b, 'estimatedAmount', 'EstimatedAmount', 'amount') || 0),
+                notes: first(b, 'jobDescription', 'JobDescription', 'notes') || '',
+                checklist: list(first(b, 'checklist', 'checklistItems', 'checklistEntries')), parts: list(first(b, 'parts', 'materials')), history: list(first(b, 'history', 'activities')), attachments: list(first(b, 'attachments', 'files'))
+            };
+        }
+        const current = () => bookings[idx] || null;
+        const displayDuration = minutes => minutes >= 60 ? `${minutes / 60} hour${minutes === 60 ? '' : 's'}` : `${minutes} minutes`;
+        function selectOptions(id, data, placeholder, idKeys, labelKeys, allowEmpty = true) {
+            const el = byId(id), old = el.value; el.replaceChildren();
+            if (allowEmpty) el.add(new Option(placeholder, ''));
+            data.forEach(x => el.add(new Option(String(first(x, ...labelKeys) || ''), String(first(x, ...idKeys) ?? ''))));
+            if ([...el.options].some(o => o.value === old)) el.value = old;
+        }
+        function populateLookups() {
+            const tId = ['id', 'ID', 'technicianId', 'TechnicianID'], sId = ['id', 'ID', 'serviceTypeId', 'ServiceTypeID'];
+            const tName = ['displayName', 'fullName', 'name', 'employeeName', 'technicianName', 'TechnicianName'];
+            selectOptions('tech', technicians, 'Unassigned', tId, tName);
+            selectOptions('mTech', technicians, 'Unassigned', tId, tName);
+            selectOptions('service', serviceTypes, 'Select service', sId, ['serviceName', 'ServiceName', 'name']);
+            selectOptions('mService', serviceTypes, 'Select service', sId, ['serviceName', 'ServiceName', 'name']);
+            byId('status').innerHTML = Object.entries(statusLabels).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+            byId('duration').innerHTML = durations.map(n => `<option value="${n}">${displayDuration(n)}</option>`).join('');
+        }
+        async function loadLookups() {
+            const query = STORE ? `?store=${encodeURIComponent(STORE)}&limit=500` : '?limit=500';
+            const results = await Promise.allSettled([
+                api('/api/service-booking-lookups/technicians?limit=500'),
+                api('/api/service-types')
+            ]);
+            customers = [];
+            technicians = results[0].status === 'fulfilled' ? list(results[0].value) : [];
+            serviceTypes = results[1].status === 'fulfilled' ? list(results[1].value) : [];
+            populateLookups();
+            const errors = results.filter(x => x.status === 'rejected').map(x => x.reason.message);
+            if (errors.length) notify('Some lookup data could not load: ' + errors.join('; '));
+        }
+        function weekBounds() { const start = new Date(selected); start.setDate(start.getDate() - ((start.getDay() + 6) % 7)); const end = new Date(start); end.setDate(end.getDate() + 6); return { start: iso(start), end: iso(end) }; }
+        async function refreshBookings(preferredId = null) {
+            if (!STORE) throw Error('Store code is missing. Set window.BACKOFFICE_STORE or BackOfficeConfig.store before loading Service Booking.');
+            const seq = ++requestSeq, { start, end } = weekBounds();
+            const qs = new URLSearchParams({ store: STORE, fromDate: start, toDate: end });
+            const search = byId('search').value.trim(); if (search) qs.set('search', search);
+            const data = list(await api('/api/service-bookings?' + qs.toString())); if (seq !== requestSeq) return;
+            const oldId = preferredId ?? current()?.id; bookings = data.map(normalize);
+            idx = Math.max(0, bookings.findIndex(b => b.id === oldId)); if (!bookings.length) idx = -1;
+            await load();
+        }
+        function renderEmpty() {
+            for (const id of ['bookingNo', 'sumCustomer', 'sumPhone', 'sumService', 'sumAsset', 'sumDate', 'sumDuration', 'sumTech', 'sumLocation', 'sumNotes', 'sumAmount']) byId(id).textContent = id === 'bookingNo' ? 'No booking selected' : '—';
+            byId('statusBadge').textContent = '—';
+            for (const id of ['customerName', 'customerId', 'phone', 'service', 'item', 'location', 'asset', 'tech', 'date', 'time', 'duration', 'amount']) byId(id).value = ''; selectedCustomer = null;
+            byId('status').value = 'PENDING'; drawCalendar(); drawTab();
+        }
+        async function load() {
+            const b = current(); if (!b) { currentDetail = null; renderEmpty(); return; }
+            const id = b.id;
+            try { const detail = normalize(await api('/api/service-bookings/' + id)); if (current()?.id !== id) return; currentDetail = detail; bookings[idx] = { ...b, ...detail }; }
+            catch (e) { currentDetail = b; notify('Booking details: ' + e.message); }
+            const v = current();
+            const values = { bookingNo: v.no, sumCustomer: v.customer, sumPhone: v.phone, sumService: v.service, sumAsset: v.asset || '—', sumDate: (v.date || '—') + ' · ' + (v.time || '—'), sumDuration: 'Estimated ' + displayDuration(v.duration), sumTech: v.tech || 'Unassigned', sumLocation: v.location, sumNotes: v.notes || '—', sumAmount: 'R ' + v.amount.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) };
+            Object.entries(values).forEach(([k, val]) => byId(k).textContent = val);
+            byId('statusBadge').textContent = statusLabels[v.status] || v.status;
+            byId('statusBadge').style.background = v.status === 'CONFIRMED' ? '#e7f4ed' : v.status === 'PENDING' ? '#fff3dc' : '#e9f1fb';
+            byId('statusBadge').style.color = v.status === 'CONFIRMED' ? '#18734e' : v.status === 'PENDING' ? '#99640e' : '#2e6399';
+            byId('customerName').value = v.customer ? `${v.customerCode ? v.customerCode + ' - ' : ''}${v.customer}` : '';
+            byId('customerId').value = String(v.customerId ?? '');
+            selectedCustomer = v.customerId ? { id: v.customerId, code: v.customerCode, description: v.customer } : null;
+            byId('phone').value = v.phone; byId('service').value = String(v.serviceTypeId ?? '');
+            byId('item').value = v.item; byId('location').value = v.location; byId('asset').value = v.asset; byId('tech').value = String(v.technicianId ?? '');
+            byId('status').value = v.status; byId('date').value = v.date; byId('time').value = v.time; byId('duration').value = String(v.duration); byId('amount').value = v.amount;
+            selected = new Date(v.date + 'T00:00:00'); selectedSlot = v.time || '08:00'; drawCalendar(); drawTab();
+        }
+        function drawCalendar() {
+            const start = new Date(selected); start.setDate(start.getDate() - ((start.getDay() + 6) % 7));
+            byId('monthLabel').textContent = selected.toLocaleDateString('en-ZA', { month: 'long', year: 'numeric' });
+            byId('week').innerHTML = Array.from({ length: 7 }, (_, i) => { const d = new Date(start); d.setDate(d.getDate() + i); const ds = iso(d), count = bookings.filter(b => b.date === ds).length; return `<div class="day ${ds === iso(selected) ? 'selected' : ''} ${ds === iso(new Date()) ? 'today' : ''}" data-date="${ds}"><span>${d.toLocaleDateString('en-ZA', { weekday: 'short' })}</span><b>${d.getDate()}</b><small>${count} booking${count === 1 ? '' : 's'}</small></div>` }).join('');
+            document.querySelectorAll('.day').forEach(el => el.onclick = async () => { selected = new Date(el.dataset.date + 'T00:00:00'); drawCalendar(); }); drawSlots();
+        }
+        function renderSlots() {
+            const times = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00'];
+            const toMinutes = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+            byId('slots').innerHTML = times.map(t => { const m = toMinutes(t); const occupied = bookings.some(b => b.date === iso(selected) && !['CANCELLED', 'REJECTED'].includes(b.status) && m >= toMinutes(b.time) && m < toMinutes(b.time) + b.duration); return `<button class="slot ${occupied ? 'booked' : ''} ${selectedSlot === t ? 'chosen' : ''}" data-time="${t}">${t} · ${occupied ? 'Booked' : 'Available'}</button>` }).join('');
+            document.querySelectorAll('.slot').forEach(el => el.onclick = () => { selectedSlot = el.dataset.time; const found = bookings.findIndex(b => b.date === iso(selected) && b.time === selectedSlot); if (found >= 0) { idx = found; load().catch(showError); } else { byId('date').value = iso(selected); byId('time').value = selectedSlot; renderSlots(); } });
+        }
+        function drawTab() {
+            document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+            const b = current(); const box = byId('tabcontent'); box.replaceChildren();
+            if (tab === 'notes') { const area = document.createElement('textarea'); area.id = 'notes'; area.className = 'notes-editor'; area.value = b?.notes || ''; area.placeholder = 'Enter job description and notes'; box.append(area); return; }
+            const rows = b?.[tab] || [];
+            if (tab === 'checklist') { const wrap = document.createElement('div'); wrap.className = 'options'; if (!rows.length) wrap.textContent = 'No checklist items recorded.'; rows.forEach(x => { const label = document.createElement('label'); const input = document.createElement('input'); input.type = 'checkbox'; input.checked = !!first(x, 'isCompleted', 'IsCompleted'); input.disabled = true; label.append(input, ' ' + String(first(x, 'checklistItem', 'ChecklistItem', 'description') || '')); wrap.append(label) }); box.append(wrap); return; }
+            if (tab === 'attachments') { box.textContent = 'Attachment upload and download require dedicated attachment API endpoints.'; return; }
+            const table = document.createElement('table'); table.className = 'table'; const head = document.createElement('thead'); const tr = document.createElement('tr'); const cols = tab === 'parts' ? [['productCode', 'ProductCode'], ['description', 'Description'], ['quantity', 'Quantity'], ['unitCost', 'UnitCost']] : [['performedAt', 'PerformedAt'], ['activityType', 'ActivityType'], ['performedBy', 'PerformedBy'], ['activityDescription', 'ActivityDescription']];
+            cols.forEach((_, i) => { const th = document.createElement('th'); th.textContent = (tab === 'parts' ? ['Item Code', 'Description', 'Quantity', 'Unit Cost'] : ['Date / Time', 'Activity', 'User', 'Details'])[i]; tr.append(th) }); head.append(tr); table.append(head); const body = document.createElement('tbody');
+            if (!rows.length) { const r = document.createElement('tr'), c = document.createElement('td'); c.colSpan = 4; c.textContent = 'No records available.'; r.append(c); body.append(r) }
+            rows.forEach(x => { const r = document.createElement('tr'); cols.forEach(keys => { const c = document.createElement('td'); c.textContent = String(first(x, ...keys) ?? ''); r.append(c) }); body.append(r) }); table.append(body); box.append(table);
+        }
+        function payload(fromModal = false) {
+            const prefix = fromModal ? 'm' : ''; const id = x => byId(prefix + x);
+            const customerId = Number(fromModal ? byId('mCustomerId').value : byId('customerId').value);
+            const activeCustomer = fromModal ? selectedModalCustomer : selectedCustomer;
+            const c = activeCustomer && Number(activeCustomer.id) === customerId ? activeCustomer : null;
+            const serviceTypeId = Number(fromModal ? byId('mService').value : byId('service').value);
+            const technicianId = Number(fromModal ? byId('mTech').value : byId('tech').value);
+            const service = serviceTypes.find(x => Number(first(x, 'id', 'ID')) === serviceTypeId);
+            const b = current();
+            return {
+                store: STORE, customerId, customerCode: String(first(c, 'code', 'Code', 'customerCode', 'CustomerCode') || ''),
+                contactPhone: fromModal ? byId('mPhone').value : byId('phone').value, serviceTypeId: serviceTypeId || null,
+                serviceTitle: String(first(service, 'serviceName', 'ServiceName') || (!fromModal ? byId('item').value : '') || 'Service Booking'),
+                technicianId: technicianId || null, serviceLocation: fromModal ? 'Workshop' : byId('location').value,
+                assetType: fromModal ? '' : byId('item').value, assetReference: fromModal ? '' : byId('asset').value,
+                bookingStatus: fromModal ? 'PENDING' : byId('status').value, priority: 'NORMAL',
+                appointmentDate: fromModal ? byId('mDate').value : byId('date').value,
+                startTime: (fromModal ? byId('mTime').value : byId('time').value) + ':00',
+                durationMinutes: fromModal ? Number(first(service, 'defaultDurationMinutes', 'DefaultDurationMinutes') || 60) : Number(byId('duration').value || 60),
+                estimatedAmount: fromModal ? Number(first(service, 'defaultEstimatedAmount', 'DefaultEstimatedAmount') || 0) : Number(byId('amount').value || 0),
+                currencyCode: 'ZAR', jobDescription: fromModal ? '' : (byId('notes')?.value ?? b?.notes ?? ''),
+                customerInstructions: '', internalNotes: '', contactName: '', contactEmail: ''
+            };
+        }
+        function validate(p) { if (!p.store) throw Error('Store is not selected. Configure BACKOFFICE_STORE.'); if (!p.customerId) throw Error('Select a customer.'); if (!p.serviceTypeId) throw Error('Select a service type.'); if (!p.appointmentDate || !/^\d\d:\d\d:\d\d$/.test(p.startTime)) throw Error('Enter an appointment date and time.'); }
+        function showError(e) { notify(e?.message || String(e)); console.error('Service booking:', e); }
+        async function busy(button, fn) { const el = byId(button); el.disabled = true; try { await fn(); } catch (e) { showError(e); } finally { el.disabled = false; } }
+        async function saveBooking() {
+            const b = current(); if (!b) throw Error('Select a booking first.'); const p = payload(); validate(p); const requestedStatus = p.bookingStatus; delete p.bookingStatus;
+            await api('/api/service-bookings/' + b.id, { method: 'PUT', body: JSON.stringify(p) });
+            if (requestedStatus !== b.status) await api('/api/service-bookings/' + b.id + '/status', { method: 'PATCH', body: JSON.stringify({ status: requestedStatus, bookingStatus: requestedStatus }) });
+            await refreshBookings(b.id); notify('Booking saved successfully');
+        }
+        async function changeStatus(status) { const b = current(); if (!b) throw Error('Select a booking first.'); await api('/api/service-bookings/' + b.id + '/status', { method: 'PATCH', body: JSON.stringify({ status, bookingStatus: status }) }); await refreshBookings(b.id); notify('Booking status updated'); }
+        document.querySelectorAll('.tab').forEach(t => t.onclick = () => { if (tab === 'notes' && byId('notes') && current()) current().notes = byId('notes').value; tab = t.dataset.tab; drawTab() });
+        function openCustomerLookup(target = "main") {
+            if (!STORE) { notify('Select a store before searching for a customer.'); return; }
+            customerLookupTarget = target;
+            window.BACKOFFICE_STORE = STORE;
+            window.BACKOFFICE_ACCESS_TOKEN = authToken();
+            byId('customerLookupFrame').src = `customer_lookup.html?storeCode=${encodeURIComponent(STORE)}&apiBaseUrl=${encodeURIComponent(API_HOST.apiUrl('').replace(/\/+$/, ''))}`;
+            byId('customerLookupOverlay').classList.add('show');
+            byId('customerLookupOverlay').setAttribute('aria-hidden', 'false');
+        }
+        function closeCustomerLookup() {
+            byId('customerLookupOverlay').classList.remove('show');
+            byId('customerLookupOverlay').setAttribute('aria-hidden', 'true');
+            byId('customerLookupFrame').src = 'about:blank';
+        }
+        byId('searchCustomer').onclick = () => openCustomerLookup('main');
+        byId('searchModalCustomer').onclick = () => openCustomerLookup('modal');
+        window.addEventListener('message', async event => {
+            const lookupFrame = byId('customerLookupFrame');
+            if (event.source !== lookupFrame.contentWindow || !event.data) return;
+            if (event.origin !== window.location.origin) return;
+
+            if (event.data.type === 'customer-lookup:close') {
+                closeCustomerLookup();
+                return;
+            }
+
+            if (event.data.type !== 'customer-lookup:selected' || !event.data.customer) return;
+
+            const raw = event.data.customer;
+            const customerCode = String(
+                raw.code ?? raw.Code ?? raw.customerCode ?? raw.CustomerCode ?? ''
+            ).trim();
+
+            if (!customerCode) {
+                notify('The customer lookup did not return a customer code.');
+                console.error('Invalid customer lookup selection:', raw);
+                return;
+            }
+
+            try {
+                // The existing customer_lookup page returns the customer code.
+                // Resolve that code through the booking lookup API, which returns
+                // tblcustomers.ID as well. This avoids changing the working
+                // customer lookup or the existing CustomersController.
+                let customerId = Number(
+                    raw.id ?? raw.ID ?? raw.customerId ?? raw.CustomerID ?? raw.customer_id ?? 0
+                );
+
+                let resolved = null;
+
+                if (!customerId) {
+                    const qs = new URLSearchParams({
+                        store: STORE,
+                        search: customerCode,
+                        limit: '50'
+                    });
+
+                    const matches = list(await api('/api/service-booking-lookups/customers?' + qs.toString()));
+                    resolved = matches.find(x =>
+                        String(first(x, 'code', 'Code', 'customerCode', 'CustomerCode') ?? '')
+                            .trim().toLowerCase() === customerCode.toLowerCase()
+                    );
+
+                    customerId = Number(first(resolved, 'id', 'ID', 'customerId', 'CustomerID') || 0);
+                }
+
+                if (!customerId) {
+                    throw new Error(
+                        `Customer ${customerCode} was selected, but its database ID could not be resolved for store ${STORE}. Check that GET /api/service-booking-lookups/customers returns the customer ID.`
+                    );
+                }
+
+                const pickedCustomer = {
+                    id: customerId,
+                    code: customerCode,
+                    description: String(
+                        first(resolved, 'description', 'Description', 'customerName', 'CustomerName') ??
+                        raw.description ?? raw.Description ?? raw.customerName ?? raw.CustomerName ?? ''
+                    ),
+                    cellphone: String(
+                        first(resolved, 'cellphone', 'Cellphone', 'mobile', 'phone', 'tel', 'Tel') ??
+                        raw.cellphone ?? raw.Cellphone ?? raw.mobile ?? raw.phone ?? raw.tel ?? raw.Tel ?? ''
+                    )
+                };
+
+                if (customerLookupTarget === 'modal') {
+                    selectedModalCustomer = pickedCustomer;
+                    byId('mCustomerId').value = String(customerId);
+                    byId('mCustomerName').value = `${pickedCustomer.code ? pickedCustomer.code + ' - ' : ''}${pickedCustomer.description}`;
+                    byId('mPhone').value = pickedCustomer.cellphone;
+                } else {
+                    selectedCustomer = pickedCustomer;
+                    byId('customerId').value = String(customerId);
+                    byId('customerName').value = `${pickedCustomer.code ? pickedCustomer.code + ' - ' : ''}${pickedCustomer.description}`;
+                    byId('phone').value = pickedCustomer.cellphone;
+                }
+
+                closeCustomerLookup();
+                notify('Customer selected successfully');
+            } catch (error) {
+                notify(error.message || 'Unable to resolve the selected customer.');
+                console.error('Customer selection error:', error, raw);
+            }
+        });
+        byId('backWeek').onclick = () => busy('backWeek', async () => { selected.setDate(selected.getDate() - 7); await refreshBookings() });
+        byId('forwardWeek').onclick = () => busy('forwardWeek', async () => { selected.setDate(selected.getDate() + 7); await refreshBookings() });
+        byId('save').onclick = () => busy('save', saveBooking);
+        byId('confirmBooking').onclick = () => busy('confirmBooking', () => changeStatus('CONFIRMED'));
+        byId('reject').onclick = () => busy('reject', () => changeStatus('REJECTED'));
+        byId('editBooking').onclick = () => { byId('customerName').focus(); notify('Edit the fields below, then select Save') };
+        byId('add').onclick = () => { selectedModalCustomer = null; byId('mCustomerId').value = ''; byId('mCustomerName').value = ''; byId('modal').classList.add('show'); byId('mDate').value = iso(selected); byId('mTime').value = selectedSlot };
+        byId('cancel').onclick = () => byId('modal').classList.remove('show');
+        byId('modalSave').onclick = () => busy('modalSave', async () => { const p = payload(true); validate(p); const result = await api('/api/service-bookings', { method: 'POST', body: JSON.stringify(p) }); byId('modal').classList.remove('show'); selected = new Date(p.appointmentDate + 'T00:00:00'); await refreshBookings(Number(first(result, 'id', 'ID', 'bookingId', 'BookingID') || 0) || null); notify('Booking created successfully') });
+        byId('delete').onclick = () => busy('delete', async () => { const b = current(); if (!b) throw Error('Select a booking first.'); if (!confirm(`Delete booking ${b.no}?`)) return; await api('/api/service-bookings/' + b.id, { method: 'DELETE' }); await refreshBookings(); notify('Booking deleted') });
+        const navigate = i => { if (i >= 0 && i < bookings.length) { idx = i; load().catch(showError) } };
+        byId('first').onclick = () => navigate(0); byId('last').onclick = () => navigate(bookings.length - 1);
+        byId('prev').onclick = () => navigate(idx - 1); byId('next').onclick = () => navigate(idx + 1);
+        let searchTimer; byId('search').oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(() => refreshBookings().catch(showError), 350) };
+        // Use slot occupancy across all technicians as an indicator only; server validates the selected technician's availability.
+        drawSlots = renderSlots;
+        (async () => {
+            try {
+                if (!API_BASE) throw Error('Could not determine the API base URL.');
+                await loadStores();
+                await loadLookups();
+                await refreshBookings();
+            } catch (e) {
+                showError(e);
+                renderEmpty();
+            }
+        })();
+    </script>
+</body>
+</html>

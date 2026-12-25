@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+
+<html data-report-selector="standard" lang="en">
+<head>
+<script>
+(() => {
+ const page = location.pathname.split('/').pop().toLowerCase();
+ function key() {
+   let company = '', user = '';
+   try { const p = window.parent; const h = new Headers(p.getApiHeaders?.() || {}); company = h.get('X-Company') || p.BackOfficeConfig?.companyDatabase || localStorage.getItem('companyDatabase') || localStorage.getItem('selectedCompany') || ''; const token = (h.get('Authorization') || '').replace(/^Bearer\s+/i,''); if(token) { const claims=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); user=claims.sub || claims.nameid || claims.unique_name || ''; } } catch (_) {}
+   return 'backoffice.report.filters.v2:' + encodeURIComponent(company) + ':' + encodeURIComponent(user) + ':' + page;
+ }
+ let saved = {}; try { saved=JSON.parse(localStorage.getItem(key()) || '{}') || {}; } catch (_) {}
+ const touched = new Set(), applied = new WeakMap();
+ const controls = () => Array.from(document.querySelectorAll('input,select,textarea')).filter(e => (e.id || e.name) && !['hidden','password','file','button','submit','reset'].includes(e.type) && !/lookupterm|searchterm|searchtext|password|token/i.test(e.id || e.name));
+ const id = e => e.id || (e.name + (e.type==='radio' ? ':'+e.value : ''));
+ const now = new Date(); const today = [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+ function restore(initial=false) {
+   for(const e of controls()) {
+     const k=id(e); if(touched.has(k)) continue;
+     const has=Object.prototype.hasOwnProperty.call(saved,k), v=saved[k];
+     if(e.tagName==='SELECT') {
+       if(!has || !Array.from(e.options).some(o=>o.value===String(v) && !o.disabled)) continue;
+       if(e.value!==String(v)) e.value=String(v);
+     } else if(e.type==='checkbox'||e.type==='radio') {
+       if(has && !applied.has(e)) { const changed=e.checked!==Boolean(v); e.checked=Boolean(v); applied.set(e,true); if(changed) e.dispatchEvent(new Event('change',{bubbles:true})); }
+     } else if(e.type==='date'||e.type==='datetime-local') {
+       const value=has ? String(v) : (e.type==='date'?today:today+'T00:00'); if(e.value!==value) e.value=value;
+     } else if(has && !applied.has(e)) { e.value=String(v); applied.set(e,true); }
+   }
+ }
+ function save() { try { const state={}; for(const e of controls()) state[id(e)]=['checkbox','radio'].includes(e.type)?e.checked:e.value; localStorage.setItem(key(),JSON.stringify(state)); } catch (_) {} }
+ window.__reportSettingsPost = function(target, payload, ...args) {
+   const type=String(payload?.type || '');
+   const result=target.postMessage(payload,...args);
+   if(/^(BACKOFFICE_REPORT_REQUEST|BACKOFFICE_REPORT_PARAMETERS|BACKOFFICE_OPEN_REPORT|report-dialog:submit)$/.test(type)||/^BACKOFFICE_.*_SUBMIT$/.test(type)) save();
+   return result;
+ };
+ for(const event of ['input','change']) document.addEventListener(event,e=>{if(e.isTrusted && e.target.matches?.('input,select,textarea')) touched.add(id(e.target));},true);
+ function start(){ restore(true); let queued=false; new MutationObserver(()=>{if(!queued){queued=true;queueMicrotask(()=>{queued=false;restore();});}}).observe(document.body,{childList:true,subtree:true}); window.addEventListener('load',()=>restore()); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
+})();
+</script>
+<script src="../js/api-config.js?v=20261210-central-batch"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Slow Moving Items</title>
+<style>
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: Arial,Helvetica,sans-serif;
+            background: #f7f8fa;
+            color: #183153
+        }
+
+        .dialog {
+            min-width: 0;
+            min-height: 0;
+            background: #f8fafc;
+            border: 1px solid #d9b35b;
+            border-top: 4px solid #d9b35b;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #dbe4ef;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            flex-shrink: 0
+        }
+
+        .headerText {
+            min-width: 0
+        }
+
+        .title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #183153
+        }
+
+        .subtitle {
+            font-size: 10px;
+            color: #60738f;
+            margin-top: 3px
+        }
+
+        .close {
+            width: 26px;
+            height: 26px;
+            min-width: 26px;
+            border: 1px solid #c9d7e9;
+            background: #fff;
+            border-radius: 6px;
+            color: #183153;
+            font-size: 18px;
+            line-height: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex-shrink: 0
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 92px minmax(0,1fr);
+            align-items: center;
+            gap: 8px;
+            min-height: 28px
+        }
+
+        .label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #526987
+        }
+
+        select, input {
+            height: 28px;
+            width: 100%;
+            min-width: 0;
+            border: 1px solid #c5d5e8;
+            border-radius: 7px;
+            background: #fff;
+            padding: 4px 8px;
+            font-size: 11px;
+            color: #183153;
+            outline: none
+        }
+
+            select:focus, input:focus {
+                border-color: #8baed6;
+                box-shadow: 0 0 0 1px rgba(139,174,214,.2)
+            }
+
+        .pair {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+            gap: 8px;
+            min-width: 0
+        }
+
+        .checkboxRow {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-left: 92px;
+            font-size: 11px;
+            color: #183153
+        }
+
+            .checkboxRow input {
+                width: 15px;
+                height: 15px;
+                margin: 0;
+                accent-color: #183153
+            }
+
+        .footer {
+            margin-top: auto;
+            padding-top: 10px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-shrink: 0
+        }
+
+        .action {
+            height: 30px;
+            min-width: 82px;
+            border: 1px solid #c5d5e8;
+            border-radius: 7px;
+            background: #fff;
+            color: #183153;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0 14px
+        }
+
+        .ok {
+            background: #183153;
+            color: #fff;
+            border-color: #183153
+        }
+
+        .cancel {
+            background: #f4e7c7;
+            border-color: #d9b35b;
+            color: #183153
+        }
+
+        .action:hover, .close:hover {
+            filter: brightness(.97)
+        }
+
+        @media(max-width:440px) {
+            .row {
+                grid-template-columns: 70px minmax(0,1fr)
+            }
+
+            .checkboxRow {
+                margin-left: 70px
+            }
+
+            .pair {
+                gap: 5px
+            }
+        }
+    </style>
+<link href="/css/erp-theme.css?v=3" rel="stylesheet"/>
+<script src="/js/erp-theme.js?v=1"></script>
+
+
+<style>
+html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;overflow:hidden!important;scrollbar-gutter:auto!important;box-sizing:border-box!important;background:transparent!important}
+html body .page,html body .workspace{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;background:transparent!important}
+html body #boSelectorPanel{--bo-bg:#f8fafc;--bo-fg:#183153;--bo-field:#fff;--bo-border:#cbd8e7;position:fixed!important;inset:0!important;box-sizing:border-box!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:12px 18px 14px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--bo-bg)!important;color:var(--bo-fg)!important;display:flex!important;flex-direction:column!important;gap:0!important;overflow:hidden!important;scrollbar-width:none;scrollbar-gutter:auto!important;font:12px Arial,Helvetica,sans-serif!important}
+html[data-theme=dark] body #boSelectorPanel,body[data-theme=dark] #boSelectorPanel{--bo-error:#fca5a5;--bo-bg:#172936;--bo-fg:#e3edf5;--bo-field:#223542;--bo-border:#354a59;color-scheme:dark}
+#boSelectorPanel *{box-sizing:border-box}
+#boSelectorPanel > :is(.top-accent,.accent),#boSelectorPanel .subtitle,#boSelectorPanel :is(.heading,.header,.card-heading) p{display:none!important}
+html body #boSelectorPanel .bo-heading{position:relative!important;display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important;min-height:30px!important;flex:0 0 auto!important;width:100%!important;margin:0 0 10px!important;padding:0 32px 8px!important;border:0!important;border-bottom:1px solid var(--bo-border)!important;background:transparent!important}
+#boSelectorPanel .bo-heading :is(h1,h2,.title,.heading){font-size:14px!important;font-weight:700!important;line-height:20px!important;text-transform:uppercase!important;color:var(--bo-fg)!important;margin:0!important;padding:0!important;border:0!important}
+#boSelectorPanel .bo-heading :is(.close,.close-button,.close-dialog){position:absolute!important;right:0!important;top:0!important;width:26px!important;height:26px!important;min-width:26px!important;padding:0!important;margin:0!important;background:var(--bo-field)!important;color:var(--bo-fg)!important;border:1px solid var(--bo-border)!important;border-radius:6px!important}
+html body #boSelectorPanel > :is(form,.form,.form-body){display:flex!important;flex-direction:column!important;flex:1 0 auto!important;min-height:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;gap:7px!important;overflow:visible!important}
+html body #boSelectorPanel :is(.grid,.fields,.form-grid,.row,.output){grid-template-columns:var(--bo-label,100px) minmax(0,1fr)!important;gap:7px 10px!important;align-items:center!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-height:30px!important;overflow:visible!important}
+#boSelectorPanel :is(.row,.output){display:grid!important}
+#boSelectorPanel :is(.label,.field-label){font-size:12px!important;color:var(--bo-fg)!important;margin:0!important;padding:0!important}
+#boSelectorPanel :is(.pair,.range,.controls){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;min-width:0!important;width:100%!important;max-width:none!important}
+html body #boSelectorPanel :is(select,input:not([type=checkbox]):not([type=radio]):not([type=hidden])){height:30px!important;min-height:30px!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;font-size:12px!important;background:var(--bo-field)!important;color:var(--bo-fg)!important;border:1px solid var(--bo-border)!important;border-radius:6px!important}
+html body #boSelectorPanel select[multiple]{height:76px!important;min-height:76px!important}
+html body #boSelectorPanel :is(input,select,button):is(:focus,:focus-visible){outline:none!important;box-shadow:none!important}
+#boSelectorPanel :is(input,select):focus-visible{border-color:#7895a8!important}
+#boSelectorPanel :is(.search-button,.searchBtn,.search-btn,.lookup,.searchbox button){height:26px!important;top:2px!important;color:var(--bo-fg)!important;background:var(--bo-field)!important}
+#boSelectorPanel :is(.check,.check-wrap,.checkbox-row,.checkboxRow){font-size:12px!important;color:var(--bo-fg)!important;white-space:normal!important}
+#boSelectorPanel :is(.checks,.options,.age-options){flex-wrap:wrap!important;gap:8px 12px!important}
+html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;flex:0 0 auto!important;gap:8px!important;width:100%!important;max-width:none!important;margin:auto 0 0!important;padding:12px 0 0!important;border:0!important;background:transparent!important}
+#boSelectorPanel .bo-actions button{height:30px!important;min-width:92px!important;margin:0!important;border-radius:7px!important;font-size:12px!important;font-weight:600!important;cursor:pointer}
+#boSelectorPanel .bo-actions button:not(.cancel){background:#13b981!important;border:1px solid #13b981!important;color:white!important;order:0}
+#boSelectorPanel .bo-actions button.cancel{background:var(--bo-field)!important;border:1px solid var(--bo-border)!important;color:var(--bo-fg)!important;order:1}
+#boSelectorPanel button:disabled{opacity:.55!important;cursor:not-allowed!important}
+#boSelectorPanel [hidden]{display:none!important}
+@media(max-width:420px){html body #boSelectorPanel{padding:10px!important;--bo-label:75px!important}#boSelectorPanel .bo-heading{padding-inline:28px!important}}
+
+#boSelectorPanel{--bo-label:100px}</style><script>(()=>{function size(){try{const f=window.frameElement,h=f?.closest('dialog');if(!h)return;const apply=(e,o)=>Object.entries(o).forEach(([k,v])=>e.style.setProperty(k,v,'important'));apply(h,{width:'580px',height:'285px','max-width':'calc(100vw - 24px)','max-height':'calc(100vh - 24px)','min-width':'0','min-height':'0',padding:'0',border:'0',overflow:'hidden','scrollbar-gutter':'auto','box-sizing':'border-box'});apply(f,{position:'absolute',inset:'0',width:'100%',height:'100%','max-width':'none','max-height':'none','min-width':'0','min-height':'0',margin:'0',padding:'0',border:'0',display:'block','box-sizing':'border-box'});}catch(e){console.warn('Report selector sizing:',e)}}size();document.addEventListener('DOMContentLoaded',size);window.addEventListener('load',size);})();</script><style>
+html body #boSelectorPanel .pair{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;}
+html body #boSelectorPanel > .form{flex:0 0 auto!important;}
+html body #boSelectorPanel .range-head{min-height:16px!important;font-size:11px!important;}
+#boSelectorPanel input[type=date]{padding:0 8px!important;color-scheme:inherit;}
+</style></head>
+<body>
+<div aria-label="Slow Moving Items" class="dialog" id="boSelectorPanel" role="dialog">
+<div class="header bo-heading">
+<div class="headerText">
+<div class="title">SLOW MOVING ITEMS</div>
+<div class="subtitle">Select report output, store and last sale date</div>
+</div>
+<button aria-label="Close" class="close" onclick="closeDialog()" type="button">×</button>
+</div>
+<div class="form">
+<div class="row">
+<label class="label" for="printTo">Print To</label>
+<select id="printTo"><option value="screen">Print to Screen</option><option value="printer">Printer</option><option value="pdf">PDF</option></select>
+</div>
+
+<div class="row">
+<span class="label">Store</span>
+<div class="pair">
+<select aria-label="Store From" id="storeFrom"><option value="">Loading stores...</option></select>
+<select aria-label="Store To" id="storeTo"><option value="">Loading stores...</option></select>
+</div>
+</div>
+
+<div class="row"><label class="label" for="lastSaleDate">Last Sale Date</label><div class="pair"><input id="lastSaleDate" type="date" required/><span></span></div></div>
+<div class="row"><label class="label" for="selection">Selection</label><select id="selection"><option value="both">Both</option><option value="positive">Positive Stock</option><option value="negative">Negative Stock</option></select></div>
+</div>
+<div aria-live="polite" id="formMessage" role="status" style="font-size:10px;color:#b42318;margin-top:6px;min-height:0"></div>
+<div class="footer bo-actions">
+<button class="action ok" onclick="submitForm()" type="button">OK</button>
+<button class="action cancel" onclick="closeDialog()" type="button">Cancel</button>
+</div>
+</div>
+<script>
+        (function () {
+            'use strict';
+
+            const byId = id => document.getElementById(id);
+            const storeFrom = byId('storeFrom');
+            const storeTo = byId('storeTo');
+            const message = byId('formMessage');
+            const ok = document.querySelector('.action.ok');
+            ok.disabled = true;
+
+            function getApiBase() {
+                try {
+                    if (window.parent && typeof window.parent.apiUrl === 'function') {
+                        return window.parent.apiUrl('api').replace(/\/+$/, '');
+                    }
+                } catch (e) { }
+                try {
+                    const cfg = window.parent && window.parent.BackOfficeConfig;
+                    if (cfg && cfg.apiBaseUrl) return cfg.apiBaseUrl.replace(/\/+$/, '');
+                    if (window.parent && window.parent.API_BASE_URL) {
+                        return String(window.parent.API_BASE_URL).replace(/\/+$/, '');
+                    }
+                } catch (e) { }
+                return 'https://localhost:7361/api';
+            }
+
+            function getHeaders() {
+                let headers = { 'Accept': 'application/json' };
+                try {
+                    if (window.parent && typeof window.parent.getApiHeaders === 'function') {
+                        headers = Object.assign(headers, window.parent.getApiHeaders());
+                    } else {
+                        const storage = window.parent && window.parent.localStorage;
+                        const token = storage && (storage.getItem('legend_systems_token') ||
+                            storage.getItem('token') || storage.getItem('jwt'));
+                        if (token) headers.Authorization = /^Bearer /i.test(token) ? token : 'Bearer ' + token;
+                        const company = storage && (storage.getItem('legend_systems_company_database') ||
+                            storage.getItem('company_database') || storage.getItem('company'));
+                        if (company) headers['X-Company'] = company;
+                    }
+                } catch (e) { }
+                return headers;
+            }
+
+            function showMessage(text, isError) {
+                message.textContent = text || '';
+                message.style.color = isError ? 'var(--bo-error, #b42318)' : 'var(--bo-fg, #526987)';
+            }
+
+            function normalizeStores(payload) {
+                let rows = Array.isArray(payload) ? payload :
+                    (payload && (payload.data || payload.stores || payload.items));
+                if (rows && !Array.isArray(rows) && Array.isArray(rows.data)) rows = rows.data;
+                if (!Array.isArray(rows)) return [];
+                return rows.map(s => {
+                    const code = s.code ?? s.Code ?? s.storeCode ?? s.StoreCode ?? s.id ?? s.ID;
+                    const name = [s.alias, s.Alias, s.displayName, s.DisplayName, s.description, s.Description, s.name, s.Name].find(v => v != null && String(v).trim()) ?? '';
+                    return { code: code == null ? '' : String(code), name: String(name || '') };
+                }).filter(s => s.code);
+            }
+
+            async function loadStores() {
+                storeFrom.innerHTML = '<option value="">Loading stores...</option>';
+                storeTo.innerHTML = '<option value="">Loading stores...</option>';
+                try {
+                    const response = await window.backOfficeFetch(getApiBase() + '/stores', {
+                        method: 'GET',
+                        headers: getHeaders(),
+                        credentials: 'include'
+                    });
+                    if (!response.ok) throw new Error('Unable to load stores (HTTP ' + response.status + ').');
+                    const payload = await response.json();
+                    const stores = normalizeStores(payload).sort((a,b) => a.code.localeCompare(b.code));
+                    if (!stores.length) throw new Error('No stores were returned by the API.');
+
+                    function populate(select, selected) {
+                        select.innerHTML = '';
+                        stores.forEach(store => {
+                            const option = document.createElement('option');
+                            option.value = store.code;
+                            option.textContent = store.code + (store.name ? ' - ' + store.name : '');
+                            select.appendChild(option);
+                        });
+                        select.value = selected;
+                    }
+                    populate(storeFrom, stores[0].code);
+                    populate(storeTo, stores[stores.length - 1].code);
+                    ok.disabled = false;
+                    showMessage('', false);
+                } catch (error) {
+                    storeFrom.innerHTML = '<option value="">Stores unavailable</option>';
+                    storeTo.innerHTML = '<option value="">Stores unavailable</option>';
+                    showMessage(error.message || 'Failed to load stores.', true);
+                }
+            }
+
+            function closeDialog() {
+                try {
+                    window.dispatchEvent(new CustomEvent('inventory-slow-moving:cancel'));
+                    const frame = window.frameElement;
+                    if (frame) {
+                        const dialog = frame.closest('dialog');
+                        if (dialog && dialog.open) {
+                            dialog.close();
+                            frame.src = 'about:blank';
+                            return;
+                        }
+                        const modal = frame.closest('.modal');
+                        if (modal && window.parent && window.parent.bootstrap &&
+                            window.parent.bootstrap.Modal) {
+                            window.parent.bootstrap.Modal.getOrCreateInstance(modal).hide();
+                            frame.src = 'about:blank';
+                            return;
+                        }
+                    }
+                } catch (e) { }
+
+                try {
+                    if (window.parent && window.parent !== window) {
+                        [
+                            { type: 'BACKOFFICE_CLOSE_MODAL', modal: 'inventory-slow-moving' },
+                            { type: 'BACKOFFICE_CLOSE_REPORT', report: 'inventory-slow-moving', action: 'close' },
+                            { type: 'CLOSE_REPORT_DIALOG', report: 'inventory-slow-moving' },
+                            { type: 'CLOSE_MODAL', modal: 'inventory-slow-moving' }
+                        ].forEach(data => window.__reportSettingsPost(window.parent, data, window.location.origin));
+                        return;
+                    }
+                } catch (e) { }
+                try { window.close(); } catch (e) { }
+            }
+
+            function submitForm() {
+                if (ok.disabled) return;
+                if (!storeFrom.value || !storeTo.value) {
+                    showMessage('Please select both stores.', true);
+                    return;
+                }
+                if (storeFrom.selectedIndex > storeTo.selectedIndex) {
+                    showMessage('From store cannot be later than To store.', true);
+                    return;
+                }
+                if (window.parent === window) {
+                    showMessage('Open this report from the BackOffice report menu.', true);
+                    return;
+                }
+                const lastSaleDate = byId('lastSaleDate').value;
+                const selection = byId('selection').value;
+                if (!lastSaleDate || !byId('lastSaleDate').checkValidity()) {
+                    showMessage('Please select a valid last sale date.', true); return;
+                }
+                ok.disabled = true;
+                window.__reportSettingsPost(window.parent, {
+                    type: 'BACKOFFICE_REPORT_REQUEST',
+                    report: 'inventory-slow-moving',
+                    printTo: byId('printTo').value,
+                    storeFrom: storeFrom.value,
+                    storeTo: storeTo.value,
+                    lastSaleDate, selection
+                }, window.location.origin);
+                setTimeout(() => { ok.disabled = false; }, 2000);
+            }
+
+            window.closeDialog = closeDialog;
+            window.submitForm = submitForm;
+
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape') closeDialog();
+                if (event.key === 'Enter' && !event.isComposing && !['BUTTON','SELECT'].includes(event.target.tagName)) {
+                    event.preventDefault();
+                    submitForm();
+                }
+            });
+
+            loadStores();
+        })();
+    </script>
+</body>
+</html>

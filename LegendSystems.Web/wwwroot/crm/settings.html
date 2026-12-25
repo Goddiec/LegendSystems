@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/api-config.js?v=20261210-central-batch"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM Settings</title>
+  <link rel="stylesheet" href="settings.css">
+  <script src="settings.js" defer></script>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+</head>
+<body>
+<main class="page">
+  <header class="page-header">
+    <div><div class="eyebrow">CUSTOMER RELATIONSHIP MANAGEMENT</div><h1>CRM Settings</h1><p class="subtitle">Configure your CRM workspace, customer records, sales processes, communication and automation preferences.</p></div>
+    <div class="header-actions"><span class="save-status" id="saveStatus">All changes saved</span><button class="btn btn-primary" id="saveAllBtn">Save changes</button></div>
+  </header>
+
+  <div class="settings-layout">
+    <aside class="settings-nav panel">
+      <div class="nav-title">SETTINGS</div>
+      <button class="nav-link active" data-section="general"><span>⚙</span> General</button>
+      <button class="nav-link" data-section="records"><span>▤</span> Customer records</button>
+      <button class="nav-link" data-section="sales"><span>◈</span> Sales pipeline</button>
+      <button class="nav-link" data-section="communication"><span>✉</span> Communication</button>
+      <button class="nav-link" data-section="automation"><span>↻</span> Automation</button>
+      <button class="nav-link" data-section="loyalty"><span>✦</span> Loyalty programme</button>
+      <button class="nav-link" data-section="security"><span>♙</span> Security &amp; access</button>
+      <button class="nav-link" data-section="integrations"><span>⌘</span> Integrations</button>
+      <button class="nav-link" data-section="notifications"><span>♧</span> Notifications</button>
+    </aside>
+
+    <section class="settings-content">
+      <section class="settings-section panel active" id="section-general">
+        <div class="section-heading"><div><h2>General settings</h2><p>Basic CRM workspace information and regional preferences.</p></div></div>
+        <div class="form-grid">
+          <label>CRM workspace name<input data-setting="workspaceName" value="BackOffice CRM"></label>
+          <label>Default language<select data-setting="language"><option>English</option><option>isiZulu</option><option>Sesotho</option><option>Shona</option></select></label>
+          <label>Default currency<select data-setting="currency"><option value="ZAR">South African Rand (ZAR)</option><option value="USD">US Dollar (USD)</option><option value="GBP">British Pound (GBP)</option></select></label>
+          <label>Time zone<select data-setting="timezone"><option>Africa/Johannesburg</option><option>UTC</option><option>Africa/Harare</option></select></label>
+          <label>Date format<select data-setting="dateFormat"><option>DD/MM/YYYY</option><option>YYYY-MM-DD</option><option>MM/DD/YYYY</option></select></label>
+          <label>Default reporting period<select data-setting="reportPeriod"><option>Last 30 days</option><option>Last 7 days</option><option>Last 90 days</option><option>This year</option></select></label>
+        </div>
+        <div class="setting-divider"></div>
+        <div class="setting-row"><div><strong>Enable multi-store CRM</strong><p>Allow customer records and CRM activity to be associated with different stores.</p></div><label class="switch"><input type="checkbox" data-setting="multiStore" checked><span></span></label></div>
+        <div class="setting-row"><div><strong>Require customer ownership</strong><p>Require a responsible employee to be assigned to customer records.</p></div><label class="switch"><input type="checkbox" data-setting="customerOwner"><span></span></label></div>
+      </section>
+
+      <section class="settings-section panel" id="section-records">
+        <div class="section-heading"><div><h2>Customer records</h2><p>Set customer numbering, required information and duplicate handling.</p></div></div>
+        <div class="form-grid">
+          <label>Customer number prefix<input data-setting="customerPrefix" value="CUS-"></label>
+          <label>Next customer number<input data-setting="nextCustomerNumber" type="number" min="1" value="10001"></label>
+          <label>Default customer type<select data-setting="customerType"><option>Business</option><option>Individual</option><option>Both</option></select></label>
+          <label>Duplicate matching rule<select data-setting="duplicateRule"><option>Email and mobile</option><option>Email only</option><option>Mobile only</option><option>Tax number</option></select></label>
+          <label>Default customer status<select data-setting="customerStatus"><option>Active</option><option>Prospect</option><option>Pending verification</option></select></label>
+          <label>Default record owner<select data-setting="recordOwner"><option>Current user</option><option>Store manager</option><option>Unassigned</option></select></label>
+        </div>
+        <div class="setting-divider"></div>
+        <div class="setting-row"><div><strong>Warn about possible duplicate customers</strong><p>Show a warning when a new record matches existing customer details.</p></div><label class="switch"><input type="checkbox" data-setting="duplicateWarning" checked><span></span></label></div>
+        <div class="setting-row"><div><strong>Require customer email address</strong><p>Make email address mandatory when creating a customer record.</p></div><label class="switch"><input type="checkbox" data-setting="requireEmail"><span></span></label></div>
+        <div class="setting-row"><div><strong>Require customer mobile number</strong><p>Make a mobile number mandatory when creating a customer record.</p></div><label class="switch"><input type="checkbox" data-setting="requireMobile" checked><span></span></label></div>
+      </section>
+
+      <section class="settings-section panel" id="section-sales">
+        <div class="section-heading"><div><h2>Sales pipeline</h2><p>Configure opportunity defaults and sales process behaviour.</p></div></div>
+        <div class="form-grid">
+          <label>Opportunity number prefix<input data-setting="opportunityPrefix" value="OPP-"></label>
+          <label>Default opportunity probability<select data-setting="probability"><option value="10">10%</option><option value="25">25%</option><option value="50" selected>50%</option><option value="75">75%</option></select></label>
+          <label>Default sales pipeline<select data-setting="pipeline"><option>Standard sales pipeline</option><option>New business</option><option>Account expansion</option></select></label>
+          <label>Default opportunity owner<select data-setting="opportunityOwner"><option>Current user</option><option>Sales manager</option><option>Unassigned</option></select></label>
+          <label>Opportunity inactivity warning (days)<input data-setting="inactivityDays" type="number" min="1" value="14"></label>
+          <label>Default forecast category<select data-setting="forecastCategory"><option>Pipeline</option><option>Best case</option><option>Commit</option></select></label>
+        </div>
+        <div class="setting-divider"></div>
+        <div class="setting-row"><div><strong>Require a close date</strong><p>Require an expected close date for every opportunity.</p></div><label class="switch"><input type="checkbox" data-setting="requireCloseDate" checked><span></span></label></div>
+        <div class="setting-row"><div><strong>Automatically create follow-up task</strong><p>Create a follow-up task when an opportunity is moved to a new stage.</p></div><label class="switch"><input type="checkbox" data-setting="stageFollowup"><span></span></label></div>
+        <div class="setting-row"><div><strong>Allow opportunities to be reopened</strong><p>Allow closed opportunities to return to an active pipeline stage.</p></div><label class="switch"><input type="checkbox" data-setting="reopenOpportunity" checked><span></span></label></div>
+      </section>
+
+      <section class="settings-section panel" id="section-communication">
+        <div class="section-heading"><div><h2>Communication</h2><p>Set default communication channels and customer contact preferences.</p></div></div>
+        <div class="form-grid">
+          <label>Default email sender name<input data-setting="senderName" value="BackOffice CRM"></label>
+          <label>Reply-to email address<input data-setting="replyEmail" type="email" placeholder="crm@yourcompany.co.za"></label>
+          <label>Default communication channel<select data-setting="defaultChannel"><option>Email</option><option>WhatsApp</option><option>SMS</option><option>Phone</option></select></label>
+          <label>Preferred contact time<select data-setting="contactTime"><option>Any time during business hours</option><option>Morning</option><option>Afternoon</option></select></label>
+        </div>
+        <div class="setting-divider"></div>
+        <div class="setting-row"><div><strong>Respect customer opt-out preferences</strong><p>Prevent marketing messages from being sent to customers who have opted out.</p></div><label class="switch"><input type="checkbox" data-setting="respectOptOut" checked><span></span></label></div>
+        <div class="setting-row"><div><strong>Log outgoing communications</strong><p>Keep a CRM activity record of messages sent to customers.</p></div><label class="switch"><input type="checkbox" data-setting="logMessages" checked><span></span></label></div>
+        <div class="setting-row"><div><strong>Log incoming customer replies</strong><p>Add received customer replies to the communication history when supported by the connected channel.</p></div><label class="switch"><input type="checkbox" data-setting="logReplies" checked><span></span></label></div>
+      </section>
+
+      <section class="settings-section panel" id="section-automation">
+        <div class="section-heading"><div><h2>Automation</h2><p>Control workflow execution defaults and automatic task creation.</p></div></div>
+        <div class="form-grid">
+          <label>Default task reminder<select data-setting="taskReminder"><option>At due time</option><option>15 minutes before</option><option>1 hour before</option><option>1 day before</option></select></label>
+          <label>Overdue task escalation (days)<input data-setting="escalationDays" type="number" min="1" value="2"></label>
+          <label>Automation execution time<input data-setting="automationTime" type="time" value="08:00"></label>
+          <label>Default automation owner<select data-setting="automationOwner"><option>Record owner</option><option>Workflow creator</option><option>CRM administrator</option></select></label>
+        </div>
+        <div class="setting-divider"></div>
+        <div class="setting-row"><div><strong>Enable CRM workflow automation</strong><p>Allow active workflows to execute their configured actions.</p></div><label class="switch"><input type="checkbox" data-setting="automationEnabled" checked><span></span></label></div>
+        <div class="setting-row"><div><strong>Automatically assign new leads</strong><p>Apply the configured lead assignment rules when new leads are created.</p></div><label class="switch"><input type="checkbox" data-setting="autoAssignLeads"><span></span></label></div>
+        <div class="setting-row"><div><strong>Create tasks for overdue follow-ups</strong><p>Generate a task for follow-ups that pass their due date.</p></div><label class="switch"><input type="checkbox" data-setting="overdueTasks" checked><span></span></label></div>
+      </section>
+
+      <section class="settings-section panel" id="section-loyalty">
+        <div class="section-heading"><div><h2>Loyalty programme</h2><p>Configure points earning, redemption and membership rules.</p></div></div>
+        <div class="form-grid">
+          <label>Programme name<input data-setting="loyaltyName" value="BackOffice Rewards"></label>
+          <label>Points earned per spend<input data-setting="pointsPerSpend" type="number" min="0" value="1"></label>
+          <label>Spend amount per points unit (ZAR)<input data-setting="spendPerPoint" type="number" min="0.01" step="0.01" value="10"></label>
+          <label>Points required for redemption<input data-setting="redeemPoints" type="number" min="1" value="100"></label>
+          <label>Redemption value (ZAR)<input data-setting="redeemValue" type="number" min="0.01" step="0.01" value="10"></label>
+          <label>Points expiry period (months)<input data-setting="pointsExpiry" type="number" min="0" value="12"></label>
+        </div>
+        <div class="setting-divider"></div>
+        <div class="setting-row"><div><strong>Enable loyalty programme</strong><p>Allow eligible customers to earn and redeem loyalty points.</p></div><label class="switch"><input type="checkbox" data-setting="loyaltyEnabled" checked><span></span></label></div>
+        <div class="setting-row"><div><strong>Allow points redemption at POS</strong><p>Allow loyalty points to be redeemed during point-of-sale transactions.</p></div><label class="switch"><input type="checkbox" data-setting="posRedemption" checked><span></span></label></div>
+      </section>
+
+      <section class="settings-section panel" id="section-security">
+        <div class="section-heading"><div><h2>Security &amp; access</h2><p>Manage CRM access safeguards and record visibility defaults.</p></div></div>
+        <div class="form-grid">
+          <label>Default record visibility<select data-setting="recordVisibility"><option>Based on user permissions</option><option>Store only</option><option>All stores</option><option>Owner only</option></select></label>
+          <label>Session timeout (minutes)<input data-setting="sessionTimeout" type="number" min="5" value="30"></label>
+          <label>Export permission<select data-setting="exportPermission"><option>Permission required</option><option>All CRM users</option><option>Managers and administrators</option></select></label>
+          <label>Audit history retention (months)<input data-setting="auditRetention" type="number" min="1" value="24"></label>
+        </div>
+        <div class="setting-divider"></div>
+        <div class="setting-row"><div><strong>Record changes in audit trail</strong><p>Keep a history of CRM record creation, edits and status changes.</p></div><label class="switch"><input type="checkbox" data-setting="auditTrail" checked><span></span></label></div>
+        <div class="setting-row"><div><strong>Restrict cross-store customer access</strong><p>Limit customer visibility according to assigned store permissions.</p></div><label class="switch"><input type="checkbox" data-setting="restrictStore"><span></span></label></div>
+        <div class="setting-row"><div><strong>Require approval for bulk exports</strong><p>Require an authorised user to approve bulk customer data exports.</p></div><label class="switch"><input type="checkbox" data-setting="exportApproval"><span></span></label></div>
+      </section>
+
+      <section class="settings-section panel" id="section-integrations">
+        <div class="section-heading"><div><h2>Integrations</h2><p>Review external services used by CRM communication and business processes.</p></div></div>
+        <div class="integration-list">
+          <div class="integration-item"><div class="integration-logo whatsapp">W</div><div class="integration-main"><strong>WhatsApp Business</strong><small>Connect a supported WhatsApp provider to manage conversations.</small></div><span class="connection pending">Not configured</span><button class="btn btn-small" data-integration="WhatsApp Business">Configure</button></div>
+          <div class="integration-item"><div class="integration-logo email">✉</div><div class="integration-main"><strong>Email service</strong><small>Configure the service used to send and track CRM emails.</small></div><span class="connection pending">Not configured</span><button class="btn btn-small" data-integration="Email service">Configure</button></div>
+          <div class="integration-item"><div class="integration-logo sms">SMS</div><div class="integration-main"><strong>SMS gateway</strong><small>Connect an SMS provider for customer notifications.</small></div><span class="connection pending">Not configured</span><button class="btn btn-small" data-integration="SMS gateway">Configure</button></div>
+          <div class="integration-item"><div class="integration-logo erp">ERP</div><div class="integration-main"><strong>Legend Systems ERP</strong><small>Customer, sales and store data integration.</small></div><span class="connection connected">Core system</span><button class="btn btn-small" data-integration="Legend Systems ERP">Details</button></div>
+        </div>
+      </section>
+
+      <section class="settings-section panel" id="section-notifications">
+        <div class="section-heading"><div><h2>Notifications</h2><p>Choose which CRM events should generate notifications.</p></div></div>
+        <div class="notification-head"><span>Notification event</span><span>In-app</span><span>Email</span></div>
+        <div class="notification-row"><div><strong>New lead assigned</strong><small>When a new lead is assigned to you.</small></div><label class="check"><input type="checkbox" data-setting="notifyLeadApp" checked></label><label class="check"><input type="checkbox" data-setting="notifyLeadEmail"></label></div>
+        <div class="notification-row"><div><strong>Opportunity stage changed</strong><small>When an opportunity you own moves to another stage.</small></div><label class="check"><input type="checkbox" data-setting="notifyOpportunityApp" checked></label><label class="check"><input type="checkbox" data-setting="notifyOpportunityEmail"></label></div>
+        <div class="notification-row"><div><strong>Customer case updated</strong><small>When a support case is assigned or updated.</small></div><label class="check"><input type="checkbox" data-setting="notifyCaseApp" checked></label><label class="check"><input type="checkbox" data-setting="notifyCaseEmail"></label></div>
+        <div class="notification-row"><div><strong>Contract renewal approaching</strong><small>When a customer contract is approaching its renewal date.</small></div><label class="check"><input type="checkbox" data-setting="notifyRenewalApp" checked></label><label class="check"><input type="checkbox" data-setting="notifyRenewalEmail" checked></label></div>
+        <div class="notification-row"><div><strong>Overdue follow-up</strong><small>When an assigned customer follow-up becomes overdue.</small></div><label class="check"><input type="checkbox" data-setting="notifyOverdueApp" checked></label><label class="check"><input type="checkbox" data-setting="notifyOverdueEmail"></label></div>
+      </section>
+    </section>
+  </div>
+  <footer class="page-footer"><span>CRM configuration</span><span>Changes are saved locally in this demo page.</span></footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+</body></html>

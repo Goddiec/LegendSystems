@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script src="js/pos-theme.js?v=1"></script>
+    <script src="js/pos-api.js?v=dedicated-pos-v2"></script>
+    <link rel="stylesheet" href="css/pos-theme.css?v=1">
+    <title>Quotation List | Legend Systems POS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/item-list.css">
+    <link rel="stylesheet" href="css/customer-list.css">
+    <style>
+        .transactionTable .numeric {
+            text-align: right
+        }
+
+        .transactionTable .actionCol {
+            width: 90px;
+            text-align: center
+        }
+
+        .transactionActions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px
+        }
+
+            .transactionActions button {
+                border: 1px solid var(--border,#dbe2ea);
+                background: var(--surface,#fff);
+                color: var(--text,#334155);
+                border-radius: 8px;
+                padding: 9px 13px;
+                font-weight: 600;
+                cursor: pointer
+            }
+
+                .transactionActions button:disabled {
+                    opacity: .45;
+                    cursor: not-allowed
+                }
+
+            .transactionActions .danger {
+                color: var(--pos-red-ink, #dc2626)
+            }
+
+            .transactionActions .primary {
+                background: #2563eb;
+                color: #fff;
+                border-color: #2563eb
+            }
+
+        .transactionTable tbody tr.selected {
+            background: #2563eb !important;
+            color: #fff !important
+        }
+
+            .transactionTable tbody tr.selected td {
+                background: #2563eb !important;
+                color: #fff !important
+            }
+
+            .transactionTable tbody tr.selected:hover {
+                background: #1d4ed8 !important
+            }
+
+                .transactionTable tbody tr.selected:hover td {
+                    background: #1d4ed8 !important;
+                    color: #fff !important
+                }
+
+        .transactionTable tbody tr {
+            cursor: pointer
+        }
+
+        .transactionStatus {
+            font-size: 12px;
+            color: var(--muted,#64748b);
+            margin-left: auto
+        }
+
+        .transactionToolbar {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+            .transactionToolbar .itemSearchInputWrap {
+                flex: 1
+            }
+
+        .refreshTransaction {
+            border: 1px solid var(--border,#dbe2ea);
+            background: var(--surface,#fff);
+            color: var(--text,#334155);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+            .refreshTransaction:hover {
+                background: var(--hover,#eef2f7);
+                border-color: #94a3b8
+            }
+
+            .refreshTransaction:disabled {
+                opacity: .6;
+                cursor: wait
+            }
+
+        .transactionTable {
+            table-layout: fixed
+        }
+
+            .transactionTable th:nth-child(1) {
+                width: 150px
+            }
+
+            .transactionTable th:nth-child(2) {
+                width: 220px
+            }
+
+            .transactionTable th:nth-child(3) {
+                width: 150px
+            }
+
+            .transactionTable th:nth-child(4) {
+                width: 125px
+            }
+
+            .transactionTable th:nth-child(5) {
+                width: 115px
+            }
+
+            .transactionTable th:nth-child(6) {
+                width: 150px
+            }
+
+            .transactionTable th:nth-child(7) {
+                width: 70px
+            }
+
+            .transactionTable th:nth-child(8) {
+                width: 90px
+            }
+
+            .transactionTable td {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap
+            }
+
+            .transactionTable .actionCol {
+                text-align: center
+            }
+
+        .selectTransaction {
+            border: 1px solid var(--border,#dbe2ea);
+            background: var(--surface,#fff);
+            border-radius: 6px;
+            padding: 5px 9px;
+            cursor: pointer
+        }
+
+            .selectTransaction:hover {
+                background: #2563eb;
+                color: #fff;
+                border-color: #2563eb
+            }
+
+        .transactionEmptyError {
+            color: var(--pos-muted, #64748b);
+            max-width: 700px;
+            margin: auto
+        }
+
+            .transactionEmptyError strong {
+                display: block;
+                margin-bottom: 6px
+            }
+
+            .transactionEmptyError span {
+                display: block;
+                white-space: normal;
+                overflow-wrap: anywhere
+            }
+
+        @media(max-width:700px) {
+            .transactionActions button {
+                flex: 1 1 calc(50% - 8px)
+            }
+
+            .transactionToolbar {
+                flex-wrap: wrap
+            }
+        }
+
+        /* Legend Systems POS styled notification dialog */
+        .posNoticeBackdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0,0,0,.58);
+            backdrop-filter: blur(2px);
+        }
+
+            .posNoticeBackdrop.show {
+                display: flex;
+            }
+
+        .posNoticeDialog {
+            width: min(100%, 440px);
+            overflow: hidden;
+            background: var(--pos-surface, #242629);
+            color: var(--pos-ink, #f4f5f7);
+            border: 1px solid var(--pos-border, #414449);
+            border-radius: 13px;
+            box-shadow: 0 22px 65px rgba(0,0,0,.48);
+            animation: posNoticeIn .16s ease-out;
+        }
+
+        @keyframes posNoticeIn {
+            from {
+                opacity: 0;
+                transform: translateY(7px) scale(.985);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .posNoticeHeader {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 21px 22px 14px;
+        }
+
+        .posNoticeIcon {
+            flex: 0 0 44px;
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: rgba(245, 180, 35, .16);
+            color: var(--pos-red-ink, #ffc533);
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .posNoticeTitle {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 750;
+        }
+
+        .posNoticeMessage {
+            padding: 0 22px 20px 22px;
+            color: var(--pos-muted, #b9bec7);
+            font-size: 14px;
+            line-height: 1.55;
+            white-space: pre-line;
+        }
+
+        .posNoticeFooter {
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px;
+            padding: 14px 22px;
+            border-top: 1px solid var(--pos-border, #3d4147);
+            background: rgba(0,0,0,.08);
+        }
+
+        .posNoticeButton {
+            min-width: 76px;
+            padding: 9px 17px;
+            border: 1px solid #0877ed;
+            border-radius: 7px;
+            background: #0877ed;
+            color: #fff;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+            .posNoticeButton:hover {
+                background: #0068d9;
+            }
+
+        .posNoticeClose {
+            margin-left: auto;
+            border: 0;
+            background: transparent;
+            color: var(--pos-muted, #aeb4bd);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+            .posNoticeClose:hover {
+                color: #fff;
+            }
+
+
+        .printerModalBackdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.68);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 20px
+        }
+
+            .printerModalBackdrop.show {
+                display: flex
+            }
+
+        .printerModal {
+            width: min(520px,100%);
+            background: var(--pos-surface, #202326);
+            color: var(--pos-ink, #f4f6f8);
+            border: 1px solid var(--pos-border, #3d444d);
+            border-radius: 14px;
+            box-shadow: 0 24px 70px rgba(0,0,0,.5);
+            overflow: hidden
+        }
+
+        .printerModalHeader {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--pos-border, #3a414a)
+        }
+
+        .printerModalIcon {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            background: #163b57;
+            color: #45b6ff;
+            display: grid;
+            place-items: center;
+            font-size: 21px
+        }
+
+        .printerModalHeader h2 {
+            font-size: 17px;
+            margin: 0;
+            flex: 1
+        }
+
+        .printerModalClose {
+            border: 0;
+            background: transparent;
+            color: var(--pos-muted, #aeb8c2);
+            font-size: 24px;
+            cursor: pointer
+        }
+
+        .printerModalBody {
+            padding: 20px;
+            display: grid;
+            gap: 14px
+        }
+
+            .printerModalBody label {
+                font-size: 12px;
+                font-weight: 700;
+                color: var(--pos-muted, #b6c0cb);
+                display: block;
+                margin-bottom: 7px
+            }
+
+            .printerModalBody select {
+                width: 100%;
+                padding: 12px;
+                border-radius: 8px;
+                border: 1px solid var(--pos-border, #46515e);
+                background: var(--pos-soft, #151c24);
+                color: var(--pos-ink, #f5f7fa);
+                outline: none
+            }
+
+        .printerModalHint {
+            font-size: 12px;
+            color: var(--pos-muted, #9aa6b2);
+            line-height: 1.5
+        }
+
+        .printerModalFooter {
+            padding: 14px 20px;
+            border-top: 1px solid var(--pos-border, #3a414a);
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px
+        }
+
+            .printerModalFooter button {
+                border: 1px solid var(--pos-border, #46515e);
+                border-radius: 8px;
+                padding: 10px 16px;
+                font-weight: 700;
+                cursor: pointer;
+                background: var(--pos-surface, #303943);
+                color: var(--pos-ink, #f5f7fa)
+            }
+
+            .printerModalFooter .printNow {
+                background: #087fbd;
+                border-color: #087fbd;
+                color: white
+            }
+
+            .printerModalFooter button:disabled {
+                opacity: .5;
+                cursor: not-allowed
+            }
+
+        .paginationControls button.active {
+            background: #2563eb !important;
+            border-color: #2563eb !important;
+            color: #fff !important;
+            font-weight: 800;
+            box-shadow: 0 0 0 2px rgba(37,99,235,.22);
+            cursor: default;
+        }
+
+        .paginationControls button:not(.active):not(:disabled):hover {
+            background: var(--pos-hover, #334155);
+            border-color: #64748b;
+            color: var(--pos-ink, #fff);
+        }
+
+        .paginationControls button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        .quotation-loading-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 20000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(8,15,25,.78);
+            backdrop-filter: blur(3px);
+        }
+
+            .quotation-loading-overlay.show {
+                display: flex;
+            }
+
+        .quotation-loading-card {
+            min-width: 250px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 26px 32px;
+            border: 1px solid #3b4b60;
+            border-radius: 14px;
+            background: var(--pos-surface, #1d2938);
+            color: var(--pos-ink, #f1f5f9);
+            box-shadow: 0 18px 55px rgba(0,0,0,.4);
+            text-align: center;
+        }
+
+            .quotation-loading-card strong {
+                font-size: 15px;
+            }
+
+            .quotation-loading-card span {
+                color: var(--pos-muted, #aab8c9);
+                font-size: 12px;
+            }
+
+        .quotation-loading-spinner {
+            width: 38px;
+            height: 38px;
+            border: 4px solid #3b4b60;
+            border-top-color: #2695ed;
+            border-radius: 50%;
+            animation: quotationSpin .8s linear infinite;
+        }
+
+        @keyframes quotationSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body class="itemSearchPage customerSearchPage">
+    <div class="itemSearchApp">
+        <header class="itemSearchHeader">
+            <div class="itemSearchBrand">
+                <div class="itemSearchMark">▦</div>
+                <div><strong>QUOTATION LIST</strong><small>Legend Systems POS Quotations</small></div>
+            </div>
+            <button class="itemSearchClose" onclick="closeQuotationListPage()" title="Close">×</button>
+        </header>
+        <main class="itemSearchContent">
+            <div class="itemSearchTitle">
+                <div><h1>Select a Quotation</h1><p>View quotations that have not yet been converted into invoices.</p></div>
+                <div class="itemSearchCount" id="transactionCount">0 quotations</div>
+            </div>
+            <div class="itemSearchToolbar transactionToolbar">
+                <div class="itemSearchInputWrap">
+                    <span>⌕</span>
+                    <input id="transactionSearch" type="search" placeholder="Search quotation number, customer or description..." autocomplete="off">
+                    <button id="clearTransactionSearch" title="Clear search">×</button>
+                </div>
+                <button class="refreshTransaction" id="refreshTransactions"><span>↻</span> Refresh Quotations</button>
+            </div>
+            <div class="itemTableWrap">
+                <table class="itemTable transactionTable">
+                    <thead><tr><th>Quotation No.</th><th>Description</th><th>Customer</th><th>Quotation Date</th><th>Time</th><th class="numeric">Total Amount</th><th>Till</th><th class="actionCol">Select</th></tr></thead>
+                    <tbody id="transactionTableBody"></tbody>
+                </table>
+                <div class="itemEmpty" id="transactionEmpty" style="display:none"><div>⌕</div><strong>No quotations found</strong><span>There are no unused quotations for this store and till.</span></div>
+            </div>
+            <footer class="itemPagination">
+                <div id="transactionPageInfo">Showing 0–0 of 0 quotations</div>
+                <div class="paginationControls">
+                    <button id="transactionFirstPage" title="First page">«</button>
+                    <button id="transactionPrevPage">‹ Previous</button>
+                    <span id="transactionPageNumbers"></span>
+                    <button id="transactionNextPage">Next ›</button>
+                    <button id="transactionLastPage" title="Last page">»</button>
+                </div>
+            </footer>
+            <div class="transactionActions">
+                <button class="primary" onclick="closeQuotationListPage()">Close</button>
+                <span id="transactionStatus" class="transactionStatus"></span>
+            </div>
+        </main>
+    </div>
+
+
+    <div id="quotationLoadingOverlay" class="quotation-loading-overlay" aria-hidden="true">
+        <div class="quotation-loading-card">
+            <div class="quotation-loading-spinner"></div>
+            <strong id="quotationLoadingTitle">Loading quotations</strong>
+            <span id="quotationLoadingMessage">Please wait while we retrieve your quotations...</span>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = (window.POSApi?.baseUrl || sessionStorage.getItem('legend_systems_pos_api') || 'https://localhost:7361');
+        const params = new URLSearchParams(window.location.search);
+        const STORE_CODE = sessionStorage.getItem('legend_systems_pos_store') || '';
+        const TILL_CODE = sessionStorage.getItem('legend_systems_pos_till') || '';
+        const PAGE_SIZE = 20;
+        let currentPage = 1, totalPages = 1, totalRecords = 0, quotations = [], selectedQuotationId = '';
+
+        function getStoredPosToken() {
+            const keys = ['legend_systems_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token'];
+            for (const key of keys) {
+                const token = sessionStorage.getItem(key) || localStorage.getItem(key);
+                if (token && String(token).trim()) return String(token).trim();
+            }
+            for (const storage of [sessionStorage, localStorage]) {
+                for (const key of ['legend_systems_pos_auth', 'auth', 'user', 'loginData']) {
+                    try {
+                        const value = JSON.parse(storage.getItem(key) || '{}');
+                        const token = value.token || value.accessToken || value.access_token || value.jwt ||
+                            value.data?.token || value.data?.accessToken;
+                        if (token) return String(token).trim();
+                    } catch { }
+                }
+            }
+            return '';
+        }
+
+        function getCompanyDatabase() {
+            const keys = [
+                'legend_systems_pos_company',
+                'companyDatabase',
+                'company_database',
+                'legend_systems_company_database'
+            ];
+
+            for (const storage of [sessionStorage, localStorage]) {
+                for (const key of keys) {
+                    const value = storage.getItem(key);
+                    if (value && value.trim()) return value.trim();
+                }
+            }
+
+            try {
+                const parent = window.parent;
+                const parentValue =
+                    parent.POS_COMPANY_DATABASE ||
+                    parent.companyDatabase ||
+                    parent.BackOfficeAuth?.companyDatabase;
+
+                if (parentValue) return String(parentValue).trim();
+            } catch (error) {
+                // Parent window may be inaccessible; rely on this page's storage.
+            }
+
+            throw new Error('Company database is not selected. Please sign in again.');
+        }
+
+        function authHeaders() {
+            const companyDatabase = getCompanyDatabase();
+
+            if (!/^[A-Za-z0-9_]{1,64}$/.test(companyDatabase)) {
+                throw new Error('The selected company database name is invalid.');
+            }
+
+            const token = getStoredPosToken();
+            const headers = {
+                Accept: 'application/json',
+                'X-Company': companyDatabase
+            };
+
+            if (token) {
+                headers.Authorization = /^Bearer\\s/i.test(token)
+                    ? token
+                    : `Bearer ${token}`;
+            }
+
+            return headers;
+        }
+
+
+        function setQuotationLoading(show, message = 'Please wait while we retrieve your quotations...') {
+            const overlay = document.getElementById('quotationLoadingOverlay');
+            const refresh = document.getElementById('refreshTransactions');
+            if (!overlay) return;
+            overlay.classList.toggle('show', !!show);
+            overlay.setAttribute('aria-hidden', show ? 'false' : 'true');
+            document.getElementById('quotationLoadingMessage').textContent = message;
+            document.getElementById('quotationLoadingTitle').textContent =
+                currentPage > 1 ? `Loading page ${currentPage}` : 'Loading quotations';
+            document.getElementById('transactionTableBody').setAttribute('aria-busy', show ? 'true' : 'false');
+            if (refresh) refresh.disabled = !!show;
+        }
+
+        async function loadQuotations() {
+            const tbody = document.getElementById('transactionTableBody');
+            const status = document.getElementById('transactionStatus');
+            const refresh = document.getElementById('refreshTransactions');
+            status.textContent = `Loading page ${currentPage}...`;
+            setQuotationLoading(true);
+            refresh.disabled = true;
+            document.getElementById('transactionEmpty').style.display = 'none';
+            tbody.innerHTML = '';
+            try {
+                const url = `${API_BASE_URL}/api/pos/TransactionList/quotations?store=${encodeURIComponent(STORE_CODE)}&till=${encodeURIComponent(TILL_CODE)}&page=${currentPage}&pageSize=${PAGE_SIZE}`;
+                const response = await fetch(url, { headers: authHeaders() });
+                const raw = await response.text();
+                let data = {};
+                try { data = raw ? JSON.parse(raw) : {}; } catch { data = { message: raw }; }
+
+                if (response.status === 401 || response.status === 403) {
+                    sessionStorage.removeItem('legend_systems_pos_token');
+                    window.parent.postMessage({ type: 'POS_AUTH_REQUIRED' }, '*');
+                    throw new Error('Authentication required. Please sign in again.');
+                }
+                if (!response.ok) throw new Error(data.message || `HTTP ${response.status}`);
+
+                quotations = data.quotations || data.Quotations || [];
+                currentPage = data.currentPage || data.CurrentPage || currentPage;
+                totalRecords = data.totalRecords ?? data.TotalRecords ?? 0;
+                totalPages = data.totalPages || data.TotalPages || 1;
+                renderQuotations();
+                status.textContent = '';
+            } catch (error) {
+                document.getElementById('transactionEmpty').style.display = 'block';
+                document.getElementById('transactionEmpty').innerHTML =
+                    `<div>!</div><strong>Unable to load quotations</strong><span class="transactionEmptyError">${escapeHtml(error.message)}</span>`;
+                status.textContent = 'Load failed';
+            } finally {
+                refresh.disabled = false;
+                setQuotationLoading(false);
+            }
+        }
+
+        function renderQuotations() {
+            const search = document.getElementById('transactionSearch').value.trim().toLowerCase();
+            const filtered = quotations.filter(q =>
+                String(q.docNumber ?? q.DocNumber ?? '').toLowerCase().includes(search) ||
+                String(q.description ?? q.Description ?? '').toLowerCase().includes(search) ||
+                String(q.customer ?? q.Customer ?? '').toLowerCase().includes(search));
+            const tbody = document.getElementById('transactionTableBody');
+            const empty = document.getElementById('transactionEmpty');
+            document.getElementById('transactionCount').textContent = `${totalRecords} quotations`;
+            empty.style.display = filtered.length ? 'none' : 'block';
+            tbody.innerHTML = filtered.map(q => {
+                const id = q.id ?? q.ID;
+                const doc = q.docNumber ?? q.DocNumber ?? '';
+                const desc = q.description ?? q.Description ?? '';
+                const customer = q.customer ?? q.Customer ?? '';
+                const date = q.saleDate ?? q.SaleDate;
+                const time = q.saleTime ?? q.SaleTime ?? '';
+                const amount = q.totalAmount ?? q.TotalAmount ?? 0;
+                const till = q.till ?? q.Till ?? '';
+                const selected = selectedQuotationId === String(id);
+                return `<tr data-id="${escapeHtml(id)}" class="${selected ? 'selected' : ''}" onclick="selectQuotation('${String(id).replace(/'/g, "\\'")}')">
+                            <td>${escapeHtml(doc)}</td><td>${escapeHtml(desc)}</td><td>${escapeHtml(customer)}</td>
+                            <td>${formatDate(date)}</td><td>${escapeHtml(time)}</td>
+                            <td class="numeric">${formatCurrency(amount)}</td><td>${escapeHtml(till)}</td>
+                            <td class="actionCol"><button class="selectTransaction" type="button" onclick="event.stopPropagation();loadQuotation('${String(id).replace(/'/g, "\\'")}')">Select</button></td>
+                        </tr>`;
+            }).join('');
+
+            if (filtered.length && !selectedQuotationId) {
+                selectedQuotationId = String(filtered[0].id ?? filtered[0].ID);
+                tbody.querySelector('tr')?.classList.add('selected');
+            }
+
+            const from = totalRecords ? ((currentPage - 1) * PAGE_SIZE + 1) : 0;
+            const to = Math.min(currentPage * PAGE_SIZE, totalRecords);
+            document.getElementById('transactionPageInfo').textContent =
+                `Showing ${from}–${to} of ${totalRecords} quotations`;
+            renderPagination();
+        }
+
+        function selectQuotation(id) {
+            const quotation = quotations.find(q => String(q.id ?? q.ID) === String(id));
+            if (!quotation) return;
+            selectedQuotationId = String(id);
+            document.querySelectorAll('#transactionTableBody tr').forEach(row =>
+                row.classList.toggle('selected', row.dataset.id === String(id)));
+            document.getElementById('transactionStatus').textContent =
+                `Selected quotation ${quotation.docNumber ?? quotation.DocNumber ?? ''}`;
+        }
+
+        function loadQuotation(id) {
+            const quotation = quotations.find(q => String(q.id ?? q.ID) === String(id));
+            if (!quotation) return;
+            const documentNumber = String(quotation.docNumber ?? quotation.DocNumber ?? '').trim();
+            if (!documentNumber) {
+                document.getElementById('transactionStatus').textContent = 'Quotation number is missing.';
+                return;
+            }
+            window.parent.postMessage({
+                type: 'BACKOFFICE_POS_LOAD_QUOTATION',
+                documentNumber,
+                storeCode: STORE_CODE
+            }, '*');
+            closeQuotationListPage();
+        }
+
+        function renderPagination() {
+            const container = document.getElementById('transactionPageNumbers');
+            container.innerHTML = '';
+            const visiblePages = 5;
+            const start = Math.max(1, Math.min(currentPage - 2, totalPages - visiblePages + 1));
+            const end = Math.min(totalPages, start + visiblePages - 1);
+            for (let p = start; p <= end; p++) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = p;
+                button.className = p === currentPage ? 'active' : '';
+                button.setAttribute('aria-current', p === currentPage ? 'page' : 'false');
+                button.title = p === currentPage ? `Current page ${p}` : `Go to page ${p}`;
+                button.onclick = () => goPage(p);
+                container.append(button);
+            }
+            document.getElementById('transactionFirstPage').disabled = currentPage <= 1;
+            document.getElementById('transactionPrevPage').disabled = currentPage <= 1;
+            document.getElementById('transactionNextPage').disabled = currentPage >= totalPages;
+            document.getElementById('transactionLastPage').disabled = currentPage >= totalPages;
+        }
+
+        function goPage(page) {
+            if (page < 1 || page > totalPages) return;
+            currentPage = page;
+            loadQuotations();
+        }
+        function formatDate(value) {
+            if (!value) return '';
+            const date = new Date(value);
+            return isNaN(date) ? String(value) : date.toLocaleDateString();
+        }
+        function formatCurrency(value) {
+            return Number(value || 0).toLocaleString('en-ZA', { style: 'currency', currency: 'ZAR' });
+        }
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, c =>
+                ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        function closeQuotationListPage() {
+            window.parent.postMessage({ type: 'CLOSE_QUOTATION_LIST' }, '*');
+        }
+
+        document.getElementById('transactionSearch').addEventListener('input', renderQuotations);
+        document.getElementById('clearTransactionSearch').onclick = () => {
+            document.getElementById('transactionSearch').value = '';
+            renderQuotations();
+        };
+        document.getElementById('refreshTransactions').onclick = () => loadQuotations();
+        document.getElementById('transactionFirstPage').onclick = () => goPage(1);
+        document.getElementById('transactionPrevPage').onclick = () => goPage(currentPage - 1);
+        document.getElementById('transactionNextPage').onclick = () => goPage(currentPage + 1);
+        document.getElementById('transactionLastPage').onclick = () => goPage(totalPages);
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeQuotationListPage();
+        });
+        loadQuotations();
+    </script>
+</body>
+</html>

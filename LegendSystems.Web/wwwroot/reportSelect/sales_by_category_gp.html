@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html data-report-selector="standard" lang="en">
+<head>
+<script>
+(() => {
+ const page = location.pathname.split('/').pop().toLowerCase();
+ function key() {
+   let company = '', user = '';
+   try { const p = window.parent; const h = new Headers(p.getApiHeaders?.() || {}); company = h.get('X-Company') || p.BackOfficeConfig?.companyDatabase || localStorage.getItem('companyDatabase') || localStorage.getItem('selectedCompany') || ''; const token = (h.get('Authorization') || '').replace(/^Bearer\s+/i,''); if(token) { const claims=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); user=claims.sub || claims.nameid || claims.unique_name || ''; } } catch (_) {}
+   return 'backoffice.report.filters.v2:' + encodeURIComponent(company) + ':' + encodeURIComponent(user) + ':' + page;
+ }
+ let saved = {}; try { saved=JSON.parse(localStorage.getItem(key()) || '{}') || {}; } catch (_) {}
+ const touched = new Set(), applied = new WeakMap();
+ const controls = () => Array.from(document.querySelectorAll('input,select,textarea')).filter(e => (e.id || e.name) && !['hidden','password','file','button','submit','reset'].includes(e.type) && !/lookupterm|searchterm|searchtext|password|token/i.test(e.id || e.name));
+ const id = e => e.id || (e.name + (e.type==='radio' ? ':'+e.value : ''));
+ const now = new Date(); const today = [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+ function restore(initial=false) {
+   for(const e of controls()) {
+     const k=id(e); if(touched.has(k)) continue;
+     const has=Object.prototype.hasOwnProperty.call(saved,k), v=saved[k];
+     if(e.tagName==='SELECT') {
+       if(!has || !Array.from(e.options).some(o=>o.value===String(v) && !o.disabled)) continue;
+       if(e.value!==String(v)) e.value=String(v);
+     } else if(e.type==='checkbox'||e.type==='radio') {
+       if(has && !applied.has(e)) { const changed=e.checked!==Boolean(v); e.checked=Boolean(v); applied.set(e,true); if(changed) e.dispatchEvent(new Event('change',{bubbles:true})); }
+     } else if(e.type==='date'||e.type==='datetime-local') {
+       const value=has ? String(v) : (e.type==='date'?today:today+'T00:00'); if(e.value!==value) e.value=value;
+     } else if(has && !applied.has(e)) { e.value=String(v); applied.set(e,true); }
+   }
+ }
+ function save() { try { const state={}; for(const e of controls()) state[id(e)]=['checkbox','radio'].includes(e.type)?e.checked:e.value; localStorage.setItem(key(),JSON.stringify(state)); } catch (_) {} }
+ window.__reportSettingsPost = function(target, payload, ...args) {
+   const type=String(payload?.type || '');
+   const result=target.postMessage(payload,...args);
+   if(/^(BACKOFFICE_REPORT_REQUEST|BACKOFFICE_REPORT_PARAMETERS|BACKOFFICE_OPEN_REPORT|report-dialog:submit)$/.test(type)||/^BACKOFFICE_.*_SUBMIT$/.test(type)) save();
+   return result;
+ };
+ for(const event of ['input','change']) document.addEventListener(event,e=>{if(e.isTrusted && e.target.matches?.('input,select,textarea')) touched.add(id(e.target));},true);
+ function start(){ restore(true); let queued=false; new MutationObserver(()=>{if(!queued){queued=true;queueMicrotask(()=>{queued=false;restore();});}}).observe(document.body,{childList:true,subtree:true}); window.addEventListener('load',()=>restore()); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
+})();
+</script>
+<script src="../js/api-config.js?v=20261210-central-batch"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Sales by Category GP</title>
+<style>
+        :root {
+            --navy: #19345d;
+            --gold: #d6a12b;
+            --border: #c9d9ef;
+            --muted: #647b9a
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: Arial,Helvetica,sans-serif;
+            background: transparent;
+            color: #243b5e
+        }
+
+        .page {
+            padding: 0;
+            overflow: hidden
+        }
+
+        .dialog {
+            min-height: 0;
+            position: relative;
+            background: #fff;
+            border: 1px solid #e5d4a7;
+            border-top: 3px solid var(--gold);
+            border-radius: 13px;
+            padding: 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column
+        }
+
+        .heading {
+            padding-bottom: 7px;
+            border-bottom: 1px solid #e4ebf4;
+            margin-bottom: 8px;
+            position: relative;
+            padding-right: 28px;
+            flex: none
+        }
+
+            .heading h1 {
+                font-size: 13px;
+                line-height: 16px;
+                margin: 0;
+                font-weight: 700;
+                color: light-dark(var(--erp-text), var(--navy))
+            }
+
+            .heading p {
+                font-size: 9px;
+                color: var(--muted);
+                margin: 3px 0 0
+            }
+
+        .close {
+            position: absolute;
+            right: 0;
+            top: -1px;
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            padding: 0;
+            border: 1px solid #d9e4f2;
+            border-radius: 6px;
+            background: #f7f9fc;
+            color: #19345d;
+            font-size: 14px;
+            cursor: pointer
+        }
+
+            .close:hover {
+                background: #eaf1fb
+            }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: 105px minmax(0,1fr) minmax(0,1fr);
+            gap: 6px 8px;
+            align-items: center
+        }
+
+        .label {
+            font-size: 9px;
+            font-weight: 700;
+            color: #526b8c
+        }
+
+        .control {
+            width: 100%;
+            height: 25px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: #fff;
+            color: #304867;
+            padding: 0 9px;
+            font-size: 10px;
+            outline: none;
+            min-width: 0
+        }
+
+            .control:focus {
+                border-color: #89a9d4;
+                box-shadow: 0 0 0 2px #e9f1fb
+            }
+
+        .print {
+            grid-column: 2/4
+        }
+
+        .message {
+            display: none;
+            margin-top: 7px;
+            padding: 5px 7px;
+            border: 1px solid #f3b6b6;
+            border-radius: 6px;
+            background: #fff2f2;
+            color: #b42323;
+            font-size: 9px;
+            max-height: 34px;
+            overflow: auto;
+            flex: none
+        }
+
+        .actions {
+            margin-top: auto;
+            padding-top: 10px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+            flex: none
+        }
+
+        .button {
+            height: 25px;
+            min-width: 92px;
+            padding: 0 15px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .ok {
+            border: 1px solid var(--navy);
+            background: var(--navy);
+            color: #fff
+        }
+
+            .ok:hover {
+                background: #203e6a
+            }
+
+        .cancel {
+            border: 1px solid #efdfba;
+            background: #fff8e9;
+            color: #805c12
+        }
+
+            .cancel:hover {
+                background: #fff0cf
+            }
+
+        @media(max-width:430px) {
+            .fields {
+                grid-template-columns: 75px minmax(0,1fr) minmax(0,1fr);
+                gap: 6px 5px
+            }
+
+            .label {
+                font-size: 8px
+            }
+
+            .control {
+                font-size: 9px
+            }
+
+            .button {
+                min-width: 75px
+            }
+        }
+    </style>
+<link href="/css/erp-theme.css?v=3" rel="stylesheet"/>
+<script src="/js/erp-theme.js?v=1"></script>
+
+
+<style>
+html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;overflow:hidden!important;scrollbar-gutter:auto!important;box-sizing:border-box!important;background:transparent!important}
+html body .page,html body .workspace{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;background:transparent!important}
+html body #boSelectorPanel{--bo-bg:#f8fafc;--bo-fg:#183153;--bo-field:#fff;--bo-border:#cbd8e7;position:fixed!important;inset:0!important;box-sizing:border-box!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:12px 18px 14px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--bo-bg)!important;color:var(--bo-fg)!important;display:flex!important;flex-direction:column!important;gap:0!important;overflow:auto!important;scrollbar-width:thin;scrollbar-gutter:auto!important;font:12px Arial,Helvetica,sans-serif!important}
+html[data-theme=dark] body #boSelectorPanel,body[data-theme=dark] #boSelectorPanel{--bo-bg:#172936;--bo-fg:#e3edf5;--bo-field:#223542;--bo-border:#354a59;color-scheme:dark}
+#boSelectorPanel *{box-sizing:border-box}
+#boSelectorPanel > :is(.top-accent,.accent),#boSelectorPanel .subtitle,#boSelectorPanel :is(.heading,.header,.card-heading) p{display:none!important}
+html body #boSelectorPanel .bo-heading{position:relative!important;display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important;min-height:30px!important;flex:0 0 auto!important;width:100%!important;margin:0 0 10px!important;padding:0 32px 8px!important;border:0!important;border-bottom:1px solid var(--bo-border)!important;background:transparent!important}
+#boSelectorPanel .bo-heading :is(h1,h2,.title,.heading){font-size:14px!important;font-weight:700!important;line-height:20px!important;text-transform:uppercase!important;color:var(--bo-fg)!important;margin:0!important;padding:0!important;border:0!important}
+#boSelectorPanel .bo-heading :is(.close,.close-button,.close-dialog){position:absolute!important;right:0!important;top:0!important;width:26px!important;height:26px!important;min-width:26px!important;padding:0!important;margin:0!important;background:var(--bo-field)!important;color:var(--bo-fg)!important;border:1px solid var(--bo-border)!important;border-radius:6px!important}
+html body #boSelectorPanel > :is(form,.form,.form-body){display:flex!important;flex-direction:column!important;flex:1 0 auto!important;min-height:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;gap:7px!important;overflow:visible!important}
+html body #boSelectorPanel :is(.grid,.fields,.form-grid,.row,.output){grid-template-columns:var(--bo-label,100px) minmax(0,1fr)!important;gap:7px 10px!important;align-items:center!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-height:30px!important;overflow:visible!important}
+#boSelectorPanel :is(.row,.output){display:grid!important}
+#boSelectorPanel :is(.label,.field-label){font-size:12px!important;color:var(--bo-fg)!important;margin:0!important;padding:0!important}
+#boSelectorPanel :is(.pair,.range,.controls){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;min-width:0!important;width:100%!important;max-width:none!important}
+html body #boSelectorPanel :is(select,input:not([type=checkbox]):not([type=radio]):not([type=hidden])){height:30px!important;min-height:30px!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;font-size:12px!important;background:var(--bo-field)!important;color:var(--bo-fg)!important;border:1px solid var(--bo-border)!important;border-radius:6px!important}
+html body #boSelectorPanel select[multiple]{height:76px!important;min-height:76px!important}
+html body #boSelectorPanel :is(input,select,button):is(:focus,:focus-visible){outline:none!important;box-shadow:none!important}
+#boSelectorPanel :is(input,select):focus-visible{border-color:#7895a8!important}
+#boSelectorPanel :is(.search-button,.searchBtn,.search-btn,.lookup,.searchbox button){height:26px!important;top:2px!important;color:var(--bo-fg)!important;background:var(--bo-field)!important}
+#boSelectorPanel :is(.check,.check-wrap,.checkbox-row,.checkboxRow){font-size:12px!important;color:var(--bo-fg)!important;white-space:normal!important}
+#boSelectorPanel :is(.checks,.options,.age-options){flex-wrap:wrap!important;gap:8px 12px!important}
+html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;flex:0 0 auto!important;gap:8px!important;width:100%!important;max-width:none!important;margin:auto 0 0!important;padding:12px 0 0!important;border:0!important;background:transparent!important}
+#boSelectorPanel .bo-actions button{height:30px!important;min-width:92px!important;margin:0!important;border-radius:7px!important;font-size:12px!important;font-weight:600!important;cursor:pointer}
+#boSelectorPanel .bo-actions button:not(.cancel){background:#13b981!important;border:1px solid #13b981!important;color:white!important;order:0}
+#boSelectorPanel .bo-actions button.cancel{background:var(--bo-field)!important;border:1px solid var(--bo-border)!important;color:var(--bo-fg)!important;order:1}
+#boSelectorPanel button:disabled{opacity:.55!important;cursor:not-allowed!important}
+#boSelectorPanel [hidden]{display:none!important}
+@media(max-width:420px){html body #boSelectorPanel{padding:10px!important;--bo-label:75px!important}#boSelectorPanel .bo-heading{padding-inline:28px!important}}
+
+#boSelectorPanel{--bo-label:100px}</style><script>(()=>{function size(){try{const f=window.frameElement,h=f?.closest('dialog');if(!h)return;const apply=(e,o)=>Object.entries(o).forEach(([k,v])=>e.style.setProperty(k,v,'important'));apply(h,{width:'550px',height:'297px','max-width':'calc(100vw - 24px)','max-height':'calc(100vh - 24px)','min-width':'0','min-height':'0',padding:'0',border:'0',overflow:'hidden','scrollbar-gutter':'auto','box-sizing':'border-box'});apply(f,{position:'absolute',inset:'0',width:'100%',height:'100%','max-width':'none','max-height':'none','min-width':'0','min-height':'0',margin:'0',padding:'0',border:'0',display:'block','box-sizing':'border-box'});}catch(e){console.warn('Report selector sizing:',e)}}size();document.addEventListener('DOMContentLoaded',size);window.addEventListener('load',size);})();</script></head>
+<body>
+<main class="page">
+<section aria-label="Sales by Category GP report" class="dialog" id="boSelectorPanel">
+<div class="heading bo-heading">
+<h1>Sales by Category GP</h1>
+<p>Select the print destination, store, category and date ranges.</p>
+<button aria-label="Close" class="close" id="closeButton" type="button">×</button>
+</div>
+<form class="form" id="reportForm">
+<div class="fields">
+<label class="label" for="printTo">Print To</label>
+<select class="control print" id="printTo"><option value="screen">Print to Screen</option><option value="printer">Printer</option><option value="pdf">PDF</option></select>
+<label class="label" for="storeFrom">Store</label>
+<select class="control" id="storeFrom"><option value="">Loading stores...</option></select>
+<select class="control" id="storeTo"><option value="">Loading stores...</option></select>
+<label class="label" for="categoryFrom">Category</label>
+<select class="control" id="categoryFrom"><option value="">Loading categories...</option></select>
+<select class="control" id="categoryTo"><option value="">Loading categories...</option></select>
+<label class="label" for="dateFrom">Date</label>
+<input class="control" id="dateFrom" type="date"/>
+<input class="control" id="dateTo" type="date"/>
+</div>
+<div class="message" id="message"></div>
+<div class="actions bo-actions">
+<button class="button ok" type="submit">OK</button>
+<button class="button cancel" id="cancelButton" type="button">Cancel</button>
+</div>
+</form>
+</section>
+</main>
+<script>
+        (() => {
+            const $ = id => document.getElementById(id);
+            const reportName = "sales-by-category-gp";
+            function readStorage(keys) {
+                for (const key of keys) {
+                    try {
+                        const value = localStorage.getItem(key) || sessionStorage.getItem(key);
+                        if (value && value !== "null" && value !== "undefined") return value;
+                    } catch { }
+                }
+                return "";
+            }
+
+            function getApiRoot() {
+                try {
+                    if (window.parent !== window && typeof window.parent.apiUrl === "function") {
+                        const value = window.parent.apiUrl("api");
+                        if (value) return String(value).replace(/\/+$/, "").replace(/\/api$/i, "");
+                    }
+                } catch { }
+                const configured = window.BACKOFFICE_API_BASE_URL ||
+                    window.BackOfficeConfig?.apiBaseUrl ||
+                    window.API_BASE_URL ||
+                    readStorage(["legend_systems_api_url", "legend_systems_api_url"]);
+                return String(configured || `${location.protocol}//${location.hostname}:7261`)
+                    .replace(/\/+$/, "").replace(/\/api$/i, "");
+            }
+
+            const API_BASE = getApiRoot();
+            const STORE_ENDPOINT = window.BACKOFFICE_STORES_API || `${API_BASE}/api/stores`;
+            const CATEGORY_ENDPOINT = `${API_BASE}/api/categories/main`;
+
+            function getHeaders() {
+                try {
+                    if (window.parent !== window && typeof window.parent.getApiHeaders === "function") {
+                        return { Accept: "application/json", ...window.parent.getApiHeaders() };
+                    }
+                } catch { }
+
+                const headers = { Accept: "application/json" };
+                const token = window.BackOfficeAuth?.token ||
+                    window.BACKOFFICE_ACCESS_TOKEN ||
+                    window.BackOfficeConfig?.accessToken ||
+                    readStorage(["legend_systems_token", "accessToken", "token", "jwt", "authToken", "access_token"]);
+                if (token) headers.Authorization = /^Bearer\s/i.test(token) ? token : `Bearer ${token}`;
+
+                let company = "";
+                try {
+                    const parentAuth = window.parent !== window ? window.parent.BackOfficeAuth : null;
+                    company = parentAuth?.getCompany?.() ||
+                        window.BackOfficeAuth?.getCompany?.() ||
+                        window.BackOfficeConfig?.company ||
+                        readStorage(["companyDatabase", "companyDb", "database", "selectedCompany", "companyCode"]);
+                } catch { }
+                if (company) headers["X-Company"] = company;
+                return headers;
+            }
+
+            function unwrap(data) { return data?.data ?? data?.items ?? data?.results ?? data; }
+            function asArray(data) { const d = unwrap(data); return Array.isArray(d) ? d : (d?.data && Array.isArray(d.data) ? d.data : []); }
+            async function api(url) {
+                const response = await window.backOfficeFetch(url, { method: "GET", headers: getHeaders(), credentials: "include" });
+                if (!response.ok) {
+                    let detail = "";
+                    try { detail = (await response.text()).slice(0, 250); } catch { }
+                    throw new Error(`Request failed (${response.status})${detail ? ": " + detail : ""}`);
+                }
+                return response.json();
+            }
+            function setOptions(select, items, mapper) {
+                select.replaceChildren();
+                items.map(mapper).filter(x => x && x.value !== "").forEach(x => select.add(new Option(x.label, x.value)));
+                if (!select.options.length) select.add(new Option("No records available", ""));
+            }
+            function storeMapper(s) {
+                const code = s.code ?? s.Code ?? s.storeCode ?? s.StoreCode ?? s.id ?? s.ID ?? s.store_id ?? s.StoreID;
+                const name = s.description ?? s.Description ?? s.storeName ?? s.StoreName ?? s.name ?? s.Name ?? code;
+                return { value: String(code ?? ""), label: String(code && name && String(name) !== String(code) ? `${code} - ${name}` : name ?? code ?? "") };
+            }
+            function categoryMapper(c) {
+                const id = c.id ?? c.ID ?? c.categoryId ?? c.CategoryID ?? c.code ?? c.Code ?? c.categoryCode ?? c.CategoryCode;
+                const name = c.description ?? c.Description ?? c.categoryName ?? c.CategoryName ?? c.name ?? c.Name ?? id;
+                return { value: String(name ?? ""), label: String(name ?? "") };
+            }
+            async function loadStores() {
+                const data = asArray(await api(STORE_ENDPOINT));
+                const stores = data.map(storeMapper).filter(x => x.value);
+                setOptions($("storeFrom"), stores, x => x); setOptions($("storeTo"), stores, x => x);
+                if (stores.length) { $("storeFrom").selectedIndex = 0; $("storeTo").selectedIndex = stores.length - 1; }
+            }
+            async function loadCategories() {
+                const data = asArray(await api(CATEGORY_ENDPOINT));
+                const categories = data.map(categoryMapper).filter(x => x.value).sort((a, b) => a.value.localeCompare(b.value));
+                setOptions($("categoryFrom"), categories, x => x); setOptions($("categoryTo"), categories, x => x);
+                if (categories.length) { $("categoryFrom").selectedIndex = 0; $("categoryTo").selectedIndex = categories.length - 1; }
+            }
+            function showMessage(text) { const m = $("message"); m.textContent = text; m.style.display = "block"; }
+            function closePage() {
+                try { window.__reportSettingsPost(parent, { type: "report-dialog:cancel", report: reportName }, "*"); } catch { }
+                try { window.__reportSettingsPost(parent, { type: "report-dialog:close", report: reportName }, "*"); } catch { }
+                try {
+                    const frames = parent.document.querySelectorAll("iframe");
+                    for (const frame of frames) {
+                        if (frame.contentWindow === window) {
+                            const dialog = frame.closest("dialog");
+                            if (dialog?.open) { dialog.close(); return; }
+                            const modal = frame.closest(".modal, .modal-dialog, .modal-container, [role='dialog']");
+                            if (modal) { modal.remove(); return; }
+                        }
+                    }
+                } catch { }
+            }
+            $("cancelButton").addEventListener("click", closePage);
+            $("closeButton").addEventListener("click", closePage);
+            document.addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); closePage(); } });
+            $("reportForm").addEventListener("submit", e => {
+                e.preventDefault();
+                if (!$("storeFrom").value || !$("storeTo").value) {
+                    showMessage("Please make sure the stores have loaded.");
+                    return;
+                }
+                if (!$("categoryFrom").value || !$("categoryTo").value) {
+                    showMessage("Please make sure the categories have loaded.");
+                    return;
+                }
+                if ($("dateFrom").value && $("dateTo").value && $("dateFrom").value > $("dateTo").value) {
+                    showMessage("Date From cannot be later than Date To.");
+                    return;
+                }
+                window.__reportSettingsPost(parent, {
+                    type: "report-dialog:submit", report: reportName, payload: {
+                        report: reportName,
+                        printTo: $("printTo").value,
+                        storeFrom: $("storeFrom").value,
+                        storeTo: $("storeTo").value,
+                        categoryFrom: $("categoryFrom").value,
+                        categoryTo: $("categoryTo").value,
+                        dateFrom: $("dateFrom").value,
+                        dateTo: $("dateTo").value
+                    }
+                }, "*");
+            });
+            const today = new Date(); const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+            $("dateFrom").value = localDate; $("dateTo").value = localDate;
+            Promise.all([loadStores(), loadCategories()]).catch(err => showMessage(err.message || "Unable to load report filters."));
+        })();
+    </script>
+</body>
+</html>

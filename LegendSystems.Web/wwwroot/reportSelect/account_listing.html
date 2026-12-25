@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+(() => {
+ const page = location.pathname.split('/').pop().toLowerCase();
+ function key() {
+   let company = '', user = '';
+   try { const p = window.parent; const h = new Headers(p.getApiHeaders?.() || {}); company = h.get('X-Company') || p.BackOfficeConfig?.companyDatabase || localStorage.getItem('companyDatabase') || localStorage.getItem('selectedCompany') || ''; const token = (h.get('Authorization') || '').replace(/^Bearer\s+/i,''); if(token) { const claims=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); user=claims.sub || claims.nameid || claims.unique_name || ''; } } catch (_) {}
+   return 'backoffice.report.filters.v2:' + encodeURIComponent(company) + ':' + encodeURIComponent(user) + ':' + page;
+ }
+ let saved = {}; try { saved=JSON.parse(localStorage.getItem(key()) || '{}') || {}; } catch (_) {}
+ const touched = new Set(), applied = new WeakMap();
+ const controls = () => Array.from(document.querySelectorAll('input,select,textarea')).filter(e => (e.id || e.name) && !['hidden','password','file','button','submit','reset'].includes(e.type) && !/lookupterm|searchterm|searchtext|password|token/i.test(e.id || e.name));
+ const id = e => e.id || (e.name + (e.type==='radio' ? ':'+e.value : ''));
+ const now = new Date(); const today = [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+ function restore(initial=false) {
+   for(const e of controls()) {
+     const k=id(e); if(touched.has(k)) continue;
+     const has=Object.prototype.hasOwnProperty.call(saved,k), v=saved[k];
+     if(e.tagName==='SELECT') {
+       if(!has || !Array.from(e.options).some(o=>o.value===String(v) && !o.disabled)) continue;
+       if(e.value!==String(v)) e.value=String(v);
+     } else if(e.type==='checkbox'||e.type==='radio') {
+       if(has && !applied.has(e)) { const changed=e.checked!==Boolean(v); e.checked=Boolean(v); applied.set(e,true); if(changed) e.dispatchEvent(new Event('change',{bubbles:true})); }
+     } else if(e.type==='date'||e.type==='datetime-local') {
+       const value=has ? String(v) : (e.type==='date'?today:today+'T00:00'); if(e.value!==value) e.value=value;
+     } else if(has && !applied.has(e)) { e.value=String(v); applied.set(e,true); }
+   }
+ }
+ function save() { try { const state={}; for(const e of controls()) state[id(e)]=['checkbox','radio'].includes(e.type)?e.checked:e.value; localStorage.setItem(key(),JSON.stringify(state)); } catch (_) {} }
+ window.__reportSettingsPost = function(target, payload, ...args) {
+   const type=String(payload?.type || '');
+   const result=target.postMessage(payload,...args);
+   if(/^(BACKOFFICE_REPORT_REQUEST|BACKOFFICE_REPORT_PARAMETERS|BACKOFFICE_OPEN_REPORT|report-dialog:submit)$/.test(type)||/^BACKOFFICE_.*_SUBMIT$/.test(type)) save();
+   return result;
+ };
+ for(const event of ['input','change']) document.addEventListener(event,e=>{if(e.isTrusted && e.target.matches?.('input,select,textarea')) touched.add(id(e.target));},true);
+ function start(){ restore(true); let queued=false; new MutationObserver(()=>{if(!queued){queued=true;queueMicrotask(()=>{queued=false;restore();});}}).observe(document.body,{childList:true,subtree:true}); window.addEventListener('load',()=>restore()); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
+})();
+</script>
+    <script src="../js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Ledger Listing</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: Arial,Helvetica,sans-serif;
+            background: #f7f8fa;
+            color: #183153
+        }
+
+        .account-listing-panel {
+            min-width: 0;
+            min-height: 0;
+            background: var(--erp-surface, #f8fafc);
+            border: 1px solid #d9b35b;
+            border-top: 4px solid #d9b35b;
+            border-radius: 12px;
+            padding: 10px 12px 16px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1px solid #dbe4ef;
+            padding-bottom: 6px;
+            margin-bottom: 8px;
+            flex-shrink: 0
+        }
+
+        .headerText {
+            min-width: 0
+        }
+
+        .title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #183153
+        }
+
+        .subtitle {
+            font-size: 10px;
+            color: #60738f;
+            margin-top: 3px
+        }
+
+        .close {
+            width: 26px;
+            height: 26px;
+            min-width: 26px;
+            border: 1px solid #c9d7e9;
+            background: #fff;
+            border-radius: 6px;
+            color: #183153;
+            font-size: 18px;
+            line-height: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex-shrink: 0
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 92px minmax(0,1fr);
+            align-items: center;
+            gap: 8px;
+            min-height: 26px
+        }
+
+        .label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #526987
+        }
+
+        select, input {
+            height: 26px;
+            width: 100%;
+            min-width: 0;
+            border: 1px solid #c5d5e8;
+            border-radius: 7px;
+            background: #fff;
+            padding: 4px 8px;
+            font-size: 11px;
+            color: #183153;
+            outline: none
+        }
+
+            select:focus, input:focus {
+                border-color: #8baed6;
+                box-shadow: 0 0 0 1px rgba(139,174,214,.2)
+            }
+
+        .pair {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+            gap: 8px;
+            min-width: 0
+        }
+
+        .footer {
+            margin-top: auto;
+            padding-top: 8px;
+            padding-bottom: 2px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2
+        }
+
+        .action {
+            height: 28px;
+            min-width: 82px;
+            flex-shrink: 0;
+            border: 1px solid #c5d5e8;
+            border-radius: 7px;
+            background: #fff;
+            color: #183153;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0 14px
+        }
+
+        .ok {
+            background: #183153;
+            color: #fff;
+            border-color: #183153
+        }
+
+        .cancel {
+            background: #f4e7c7;
+            border-color: #d9b35b;
+            color: #183153
+        }
+
+        .action:hover, .close:hover {
+            filter: brightness(.97)
+        }
+
+        @media(max-width:440px) {
+            .row {
+                grid-template-columns: 70px minmax(0,1fr)
+            }
+
+            .pair {
+                gap: 5px
+            }
+
+            .label {
+                font-size: 10px
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style>
+        html, body {
+            width: 100% !important;
+            height: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: transparent;
+        }
+
+        body {
+            display: block !important;
+            overflow: hidden !important;
+        }
+
+            body #accountListingPanel {
+                position: relative !important;
+                box-sizing: border-box !important;
+                width: 100% !important;
+                max-width: none !important;
+                height: 100vh !important;
+                max-height: none !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 12px 18px 58px !important;
+                border-left: 0 !important;
+                border-right: 0 !important;
+                scrollbar-width: none !important;
+                scrollbar-gutter: auto !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 0 !important;
+                overflow: hidden !important;
+            }
+
+        #accountListingPanel > .header {
+            position: relative !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex: 0 0 30px !important;
+            min-height: 30px !important;
+            margin: 0 0 10px !important;
+            padding: 0 32px 8px !important;
+        }
+
+        #accountListingPanel .headerText {
+            text-align: center;
+        }
+
+        #accountListingPanel .title {
+            text-transform: uppercase;
+            font-size: 14px !important;
+        }
+
+        #accountListingPanel .close {
+            position: absolute !important;
+            right: 0 !important;
+            top: 0 !important;
+            width: 26px !important;
+            height: 26px !important;
+        }
+
+        #accountListingPanel > .form {
+            display: flex !important;
+            flex-direction: column !important;
+            flex: 0 0 auto !important;
+            gap: 7px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            width: 100% !important;
+        }
+
+        #accountListingPanel .row {
+            display: grid !important;
+            grid-template-columns: 80px minmax(0,1fr) !important;
+            align-items: center !important;
+            gap: 10px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            min-height: 30px !important;
+            width: 100% !important;
+            max-width: none !important;
+        }
+
+        #accountListingPanel .label {
+            margin: 0 !important;
+            padding: 0 !important;
+            font-size: 12px !important;
+        }
+
+        #accountListingPanel select, #accountListingPanel input {
+            box-sizing: border-box !important;
+            height: 30px !important;
+            min-height: 30px !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            font-size: 12px !important;
+        }
+
+        #accountListingPanel .pair {
+            display: grid !important;
+            grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+            gap: 8px !important;
+            width: 100% !important;
+        }
+
+        #accountListingPanel input[type=date] {
+            width: 100% !important;
+            max-width: none !important;
+        }
+
+        #accountListingPanel > .footer {
+            display: flex !important;
+            position: absolute !important;
+            bottom: 14px !important;
+            right: 18px !important;
+            left: 18px !important;
+            flex: 0 0 auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            justify-content: flex-end !important;
+            align-items: center !important;
+            gap: 8px !important;
+            width: auto !important;
+        }
+
+        #accountListingPanel .action {
+            min-width: 92px !important;
+            height: 30px !important;
+            margin: 0 !important;
+        }
+
+        @media(max-width:400px) {
+            body #accountListingPanel {
+                padding: 10px 10px 54px !important;
+            }
+
+            #accountListingPanel > .footer {
+                left: 10px !important;
+                right: 10px !important;
+                bottom: 10px !important;
+            }
+
+            #accountListingPanel .row {
+                grid-template-columns: 62px minmax(0,1fr) !important;
+                gap: 6px !important;
+            }
+
+            #accountListingPanel input[type=date] {
+                width: 100% !important;
+                padding: 2px !important;
+            }
+        }
+
+        html body #accountListingPanel > .form, html body #accountListingPanel .pair, html body #accountListingPanel .row, html body #accountListingPanel select {
+            max-width: none !important;
+        }
+
+        @media(max-height:220px) {
+            body #accountListingPanel > .footer {
+                position: static !important;
+                margin-top: 12px !important;
+            }
+
+            body #accountListingPanel {
+                padding-bottom: 10px !important;
+            }
+        }
+
+        html body #accountListingPanel {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+
+        #accountListingPanel::-webkit-scrollbar {
+            display: none;
+        }
+
+        html body #accountListingPanel > .header, html body #accountListingPanel > .form {
+            box-sizing: border-box !important;
+            width: 100% !important;
+            max-width: none !important;
+            align-self: stretch !important;
+        }
+
+        @media(max-height:220px) {
+            html body #accountListingPanel {
+                overflow: auto !important;
+            }
+        }
+    </style>
+    <script>
+        // Size only this report's host dialog, without changing other selectors.
+        function sizeAccountListingDialog() {
+            try {
+                const frame = window.frameElement;
+                const host = frame && frame.closest('dialog');
+                if (!host || host.id !== 'ledgerAccountListingDialog') return;
+                const styles = { width: '550px', height: '242px', 'max-width': 'calc(100vw - 24px)', 'max-height': 'calc(100vh - 24px)', 'min-width': '0', 'min-height': '0', padding: '0', overflow: 'hidden', 'box-sizing': 'border-box', 'scrollbar-gutter': 'auto', 'border': '0' };
+                Object.entries(styles).forEach(([key, value]) => host.style.setProperty(key, value, 'important'));
+                frame.style.setProperty('position', 'absolute', 'important');
+                frame.style.setProperty('inset', '0', 'important');
+                frame.style.setProperty('width', '100%', 'important');
+                frame.style.setProperty('min-width', '0', 'important');
+                frame.style.setProperty('max-height', 'none', 'important');
+                frame.style.setProperty('min-height', '0', 'important');
+                frame.style.setProperty('scrollbar-gutter', 'auto', 'important');
+                frame.setAttribute('scrolling', 'no');
+                frame.style.setProperty('height', '100%', 'important');
+                frame.style.setProperty('display', 'block', 'important');
+                frame.style.setProperty('border', '0', 'important');
+                frame.style.setProperty('margin', '0', 'important');
+                frame.style.setProperty('padding', '0', 'important');
+                frame.style.setProperty('max-width', 'none', 'important');
+                frame.style.setProperty('box-sizing', 'border-box', 'important');
+                host.style.setProperty('border', '0', 'important');
+                host.style.setProperty('scrollbar-gutter', 'auto', 'important');
+            } catch (_) { }
+        }
+        sizeAccountListingDialog();
+        document.addEventListener('DOMContentLoaded', sizeAccountListingDialog);
+        window.addEventListener('load', sizeAccountListingDialog);
+    </script>
+    <style>
+        html, body {
+            scrollbar-gutter: auto !important;
+            overflow: hidden !important;
+            border: 0 !important;
+        }
+
+            html body #accountListingPanel {
+                position: fixed !important;
+                inset: 0 !important;
+                width: auto !important;
+                height: auto !important;
+                max-width: none !important;
+                max-height: none !important;
+                padding: 12px 18px 14px !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+            }
+
+                html body #accountListingPanel > .header {
+                    border-top: 3px solid transparent !important;
+                }
+
+                html body #accountListingPanel > .footer {
+                    position: static !important;
+                    margin-top: auto !important;
+                    width: 100% !important;
+                }
+
+        @media(max-width:400px) {
+            html body #accountListingPanel {
+                padding: 10px !important;
+            }
+        }
+
+        @media(max-height:220px) {
+            html body #accountListingPanel {
+                overflow: auto !important;
+            }
+
+                html body #accountListingPanel > .footer {
+                    margin-top: 12px !important;
+                }
+        }
+    </style>
+    <style>
+        :root[data-theme="dark"] #accountListingPanel {
+            background: #172936 !important;
+        }
+
+        :root[data-theme="light"] #accountListingPanel {
+            background: #f8fafc !important;
+        }
+    </style>
+    <style id="listing-focus-fix">
+        /* Remove the external focus ring; retain the normal control border. */
+        html body #accountListingPanel :is(input, select):is(:focus, :focus-visible, :focus-within) {
+            outline: none !important;
+            box-shadow: none !important;
+            border-color: var(--listing-focus-border, #8baed6) !important;
+        }
+
+        :root[data-theme="dark"] #accountListingPanel {
+            --listing-focus-border: #496578;
+        }
+    </style>
+    <style>
+        #accountListingPanel .input-search {
+            position: relative;
+            min-width: 0;
+            width: 100%;
+        }
+
+            #accountListingPanel .input-search input {
+                padding-right: 32px !important;
+            }
+
+        #accountListingPanel .search-button {
+            position: absolute;
+            right: 3px;
+            top: 3px;
+            width: 26px;
+            height: 24px;
+            padding: 0;
+            border: 0;
+            border-left: 1px solid var(--erp-border,#c5d5e8);
+            background: transparent;
+            color: inherit;
+            cursor: pointer;
+            font-size: 17px;
+            line-height: 22px;
+        }
+
+            #accountListingPanel .search-button:hover {
+                background: rgba(127,127,127,.12);
+            }
+
+            #accountListingPanel .search-button:focus-visible {
+                outline: 1px solid currentColor;
+                outline-offset: -2px;
+            }
+
+        #accountListingPanel .input-search input {
+            border-radius: 7px;
+        }
+    </style>
+</head>
+<body>
+    <section id="accountListingPanel" class="account-listing-panel" role="dialog" aria-modal="true" aria-label="General Ledger Listing">
+        <header class="header">
+            <div><div class="title">General Ledger Listing</div></div>
+            <button class="close" id="closeButton" aria-label="Close">×</button>
+        </header>
+        <div class="form">
+            <div class="row">
+                <label class="label" for="printTo">Print To</label>
+                <select class="control" id="printTo"><option>Print to Screen</option><option>Printer</option><option>PDF</option></select>
+            </div>
+            <div class="row">
+                <label class="label">Store</label>
+                <div class="pair">
+                    <select class="control" id="storeFrom" aria-label="Store From"><option value="">Loading stores...</option></select>
+                    <select class="control" id="storeTo" aria-label="Store To"><option value="">Loading stores...</option></select>
+                </div>
+            </div><div class="row">
+                <label class="label">GL Account</label>
+                <div class="pair">
+                    <div class="input-search"><input class="control" id="glFrom" value="1000000"><button class="search-button" type="button" data-target="glFrom" aria-label="Search GL Account From">⌕</button></div>
+                    <div class="input-search"><input class="control" id="glTo" value="9999999"><button class="search-button" type="button" data-target="glTo" aria-label="Search GL Account To">⌕</button></div>
+                </div>
+            </div>
+        </div>
+        <div class="footer"><button class="action ok" id="okButton">OK</button><button class="action cancel" id="cancelButton">Cancel</button></div>
+    </section>
+    <script>
+        (function () {
+            const storeFrom = document.getElementById('storeFrom');
+            const storeTo = document.getElementById('storeTo');
+
+            function getApiRoot() {
+                try {
+                    const parent = window.parent;
+                    if (parent && parent !== window && typeof parent.apiUrl === 'function') {
+                        return parent.apiUrl('api').replace(/\/+$/, '');
+                    }
+                    if (parent && parent !== window && parent.BackOfficeConfig && parent.BackOfficeConfig.apiBaseUrl) {
+                        return parent.BackOfficeConfig.apiBaseUrl.replace(/\/+$/, '') + '/api';
+                    }
+                } catch (_) { }
+
+                const configured = window.API_BASE_URL ||
+                    (window.BackOfficeConfig && window.BackOfficeConfig.apiBaseUrl) ||
+                    localStorage.getItem('legend_systems_api_url');
+
+                if (!configured) return '';
+                return configured.replace(/\/+$/, '').replace(/\/api$/i, '') + '/api';
+            }
+
+            function getApiHeaders() {
+                let headers = { 'Accept': 'application/json' };
+                try {
+                    const parent = window.parent;
+                    if (parent && parent !== window && typeof parent.getApiHeaders === 'function') {
+                        headers = Object.assign(headers, parent.getApiHeaders());
+                    }
+                } catch (_) { }
+
+                try {
+                    const token = window.getBackOfficeSessionToken() || localStorage.getItem('authToken');
+                    if (token && !headers.Authorization) headers.Authorization = 'Bearer ' + token;
+                } catch (_) { }
+
+                return headers;
+            }
+
+            function setStoreMessage(message, disabled) {
+                [storeFrom, storeTo].forEach(select => {
+                    select.innerHTML = '';
+                    const option = document.createElement('option');
+                    option.value = '';
+                    option.textContent = message;
+                    select.appendChild(option);
+                    select.disabled = !!disabled;
+                });
+            }
+
+            async function loadStores() {
+                setStoreMessage('Loading stores...', true);
+
+                const apiRoot = getApiRoot();
+                if (!apiRoot) {
+                    setStoreMessage('Stores unavailable', true);
+                    console.error('Store loading failed: API base URL is not configured.');
+                    return;
+                }
+
+                try {
+                    const response = await window.backOfficeFetch(apiRoot + '/stores', {
+                        method: 'GET',
+                        headers: getApiHeaders(),
+                        credentials: 'include'
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Store API returned HTTP ' + response.status);
+                    }
+
+                    const result = await response.json();
+                    const stores = Array.isArray(result) ? result : result && result.data;
+
+                    if (!result || (result.success === false) || !Array.isArray(stores) || stores.length === 0) {
+                        throw new Error((result && result.message) || 'No stores were returned by the API.');
+                    }
+
+                    const normalized = stores.map(store => {
+                        const code = store.code ?? store.Code ?? store.storeCode ?? store.StoreCode;
+                        const name = store.displayName ?? store.DisplayName ??
+                            store.alias ?? store.Alias ??
+                            store.description ?? store.Description ?? '';
+                        return { code: code == null ? '' : String(code), name: String(name || '') };
+                    }).filter(store => store.code);
+
+                    if (!normalized.length) throw new Error('The store API returned no valid store codes.');
+
+                    [storeFrom, storeTo].forEach(select => {
+                        select.innerHTML = '';
+                        normalized.forEach(store => {
+                            const option = document.createElement('option');
+                            option.value = store.code;
+                            option.textContent = store.name ? store.code + ' - ' + store.name : store.code;
+                            select.appendChild(option);
+                        });
+                        select.disabled = false;
+                    });
+
+                    // A range defaults from the first store through the last store.
+                    storeFrom.selectedIndex = 0;
+                    storeTo.selectedIndex = normalized.length - 1;
+                } catch (error) {
+                    console.error('Unable to load stores:', error);
+                    setStoreMessage('Stores unavailable', true);
+                }
+            }
+
+            function closePage() {
+                try {
+                    const frame = window.frameElement, parent = window.parent;
+                    if (parent && parent !== window) {
+                        try {
+                            const doc = parent.document; let dlg = frame && frame.closest('dialog');
+                            if (!dlg || !dlg.open) {
+                                for (const candidate of doc.querySelectorAll('dialog[open]')) {
+                                    if (frame && candidate.contains(frame)) { dlg = candidate; break; }
+                                }
+                            }
+                            if (dlg && dlg.open) { dlg.close(); if (frame) frame.src = 'about:blank'; return; }
+                        } catch (_) { }
+                        window.__reportSettingsPost(parent, { type: 'BACKOFFICE_CLOSE_MODAL', modal: 'accountlisting' }, '*');
+                        window.__reportSettingsPost(parent, { type: 'BACKOFFICE_CLOSE_MODAL', modal: 'account-listing' }, '*');
+                        window.__reportSettingsPost(parent, { type: 'BACKOFFICE_CLOSE_REPORT', report: 'account-listing', action: 'close' }, '*');
+                    }
+                } catch (_) { }
+            }
+
+            document.getElementById('closeButton').addEventListener('click', closePage);
+            document.getElementById('cancelButton').addEventListener('click', closePage);
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') { e.preventDefault(); closePage(); }
+            });
+
+            let lookupDialog = null;
+            let lookupFrame = null;
+            let lookupStyle = null;
+            let lookupChannel = null;
+
+            function getHostDocument() {
+                let host = window;
+                try {
+                    while (host.parent && host.parent !== host) host = host.parent;
+                    return host.document;
+                } catch (_) {
+                    throw new Error('Unable to display the account lookup above the Account Listing window.');
+                }
+            }
+
+            function closeLedgerLookup() {
+                try {
+                    if (lookupDialog) {
+                        if (lookupDialog.open && typeof lookupDialog.close === 'function')
+                            lookupDialog.close();
+                        lookupDialog.remove();
+                    }
+                    if (lookupStyle) lookupStyle.remove();
+                } catch (_) { }
+
+                lookupDialog = null;
+                lookupFrame = null;
+                lookupStyle = null;
+                if (lookupChannel) lookupChannel.close();
+                lookupChannel = null;
+            }
+
+            function openLedgerLookup(targetId) {
+                try {
+                    const hostDocument = getHostDocument();
+                    // Account Listing is hosted in wwwroot/reportSelect;
+                    // ledgeraccount_lookup.html is directly inside wwwroot.
+                    const url = new URL('../ledgeraccount_lookup.html', window.location.href);
+                    url.searchParams.set('target', targetId);
+                    url.searchParams.set('storeCode', (targetId === 'glTo' ? storeTo : storeFrom).value);
+
+                    if (lookupChannel) lookupChannel.close();
+                    const channelName = 'backoffice-account-listing-lookup-' +
+                        Date.now() + '-' + Math.random().toString(36).slice(2);
+                    url.searchParams.set('channel', channelName);
+
+                    if (!('BroadcastChannel' in window))
+                        throw new Error('This browser does not support the account lookup communication channel.');
+
+                    lookupChannel = new BroadcastChannel(channelName);
+                    lookupChannel.onmessage = event => {
+                        const data = event.data;
+                        if (data?.type === 'ledger-account-lookup:selected' && data.account) {
+                            const input = document.getElementById(targetId);
+                            input.value = String(data.account.number ?? data.account.Number ?? '');
+                            if (targetId === 'glFrom') document.getElementById('glTo').value = input.value;
+                            input.dispatchEvent(new Event('change', { bubbles: true }));
+                            closeLedgerLookup();
+                        } else if (data?.type === 'ledger-account-lookup:close') {
+                            closeLedgerLookup();
+                        }
+                    };
+
+                    const dialog = hostDocument.createElement('dialog');
+                    dialog.id = 'backOfficeAccountListingLedgerLookupDialog';
+                    dialog.className = "erp-modal";
+                    dialog.style.cssText = [
+                        'position:fixed', 'inset:0', 'margin:auto',
+                        'padding:0',
+                        'border:0', 'border-radius:12px', 'overflow:hidden',
+                        'background:#fff', 'box-shadow:0 24px 70px rgba(0,0,0,.38)'
+                    ].join(';');
+
+                    const frame = hostDocument.createElement('iframe');
+                    frame.title = 'General Ledger Account Listing';
+                    frame.style.cssText = 'display:block;border:0;background:#fff;';
+
+                    const style = hostDocument.createElement('style');
+                    style.textContent = `
+                                #backOfficeAccountListingLedgerLookupDialog::backdrop {
+                                    background:rgba(15,23,42,.62);
+                                    backdrop-filter:blur(3px);
+                                }
+                            `;
+
+                    dialog.appendChild(frame);
+                    hostDocument.head.appendChild(style);
+                    hostDocument.body.appendChild(dialog);
+
+                    if (typeof dialog.showModal === 'function') {
+                        dialog.showModal();
+                    } else {
+                        dialog.style.cssText += ';position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;z-index:2147483647;';
+                        dialog.setAttribute('open', '');
+                    }
+
+                    lookupDialog = dialog;
+                    lookupFrame = frame;
+                    lookupStyle = style;
+                    lookupFrame.src = url.toString();
+                } catch (error) {
+                    if (lookupChannel) lookupChannel.close();
+                    lookupChannel = null;
+                    alert(error.message || 'Unable to open the ledger account lookup.');
+                }
+            }
+
+            document.querySelectorAll('.search-button').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    if (!storeFrom.value) {
+                        alert('Please select a From Store before searching for a ledger account.');
+                        return;
+                    }
+                    openLedgerLookup(btn.dataset.target);
+                });
+            });
+
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape' && lookupDialog) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    closeLedgerLookup();
+                }
+            }, true);
+
+            document.getElementById('okButton').addEventListener('click', () => {
+                if (storeFrom.disabled || storeTo.disabled || !storeFrom.value || !storeTo.value) {
+                    alert('Stores have not loaded. Please check your connection and try again.');
+                    return;
+                }
+
+                const payload = {
+                    type: 'BACKOFFICE_REPORT_REQUEST',
+                    report: 'account-listing',
+                    printTo: document.getElementById('printTo').value,
+                    storeFrom: storeFrom.value,
+                    storeTo: storeTo.value,
+                    glFrom: document.getElementById('glFrom').value.trim(),
+                    glTo: document.getElementById('glTo').value.trim()
+                };
+                if (!payload.glFrom || !payload.glTo || payload.glFrom > payload.glTo || payload.storeFrom > payload.storeTo) {
+                    alert('Select a valid store and GL account range.');
+                    return;
+                }
+                window.__reportSettingsPost(window.parent, payload, window.location.origin);
+            });
+
+            loadStores();
+        })();
+    </script>
+</body>
+</html>

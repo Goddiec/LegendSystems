@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Legend Systems ERP | Supplier Document Conversion</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --gold: #c99535;
+            --page: #f1f4f8;
+            --border: #e2e8f0;
+            --muted: #718096;
+            --text: #1e293b
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden
+        }
+
+        body {
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text);
+            background: var(--page)
+        }
+
+        .page {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 13px
+        }
+
+        .header {
+            position: relative;
+            flex: 0 0 auto;
+            padding: 24px 17px 12px;
+            min-height: 68px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 2px 9px #18181B0b;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 20px;
+            font-weight: 750
+        }
+
+            .header:before {
+                content: "PURCHASING & SUPPLIER PROCESSING";
+                position: absolute;
+                top: 9px;
+                left: 17px;
+                color: var(--gold);
+                font-size: 9px;
+                font-weight: 800;
+                letter-spacing: 1.6px
+            }
+
+            .header small {
+                display: block;
+                margin-top: 3px;
+                color: var(--muted);
+                font-size: 10px;
+                font-weight: 500
+            }
+
+        .context {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 9px;
+            padding: 11px 13px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--gold);
+            border-radius: 9px
+        }
+
+        .context-label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 650
+        }
+
+        .context-value {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: #243653;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 11px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px
+        }
+
+        .selected-doc {
+            flex: 1;
+            min-width: 0
+        }
+
+            .selected-doc span {
+                display: block;
+                color: var(--muted);
+                font-size: 10px;
+                margin-bottom: 4px
+            }
+
+            .selected-doc strong {
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 12px
+            }
+
+        .btn {
+            height: 32px;
+            padding: 0 13px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #f4f6f9;
+            color: #34445b;
+            font: 650 11px "Segoe UI",Arial,sans-serif;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+            .btn:hover {
+                background: #eaf0f7
+            }
+
+            .btn.primary {
+                background: var(--navy);
+                color: #fff;
+                border-color: var(--navy)
+            }
+
+            .btn:disabled {
+                opacity: .45;
+                cursor: not-allowed
+            }
+
+        .table-card {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            min-height: 130px;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px
+        }
+
+        .table-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 750
+        }
+
+            .table-heading small {
+                margin-left: 9px;
+                color: var(--muted);
+                font-weight: 500
+            }
+
+            .table-heading span:last-child {
+                color: var(--muted);
+                font-size: 10px;
+                font-weight: 500
+            }
+
+        .table-wrap {
+            flex: 1;
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+            font-size: 11px
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            padding: 9px 8px;
+            text-align: left;
+            background: #edf2f7;
+            color: light-dark(var(--erp-text), var(--navy));
+            border-bottom: 1px solid #cbd5e1;
+            white-space: nowrap
+        }
+
+        tbody td {
+            height: 36px;
+            padding: 6px 8px;
+            border-bottom: 1px solid #edf0f4;
+            color: #475569
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fafbfd
+        }
+
+        tbody tr:hover {
+            background: #f2f6fb
+        }
+
+        .num {
+            text-align: right
+        }
+
+        .qty-input {
+            width: 82px;
+            height: 27px;
+            text-align: right;
+            padding: 3px 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font: 11px "Segoe UI",Arial
+        }
+
+        .empty {
+            padding: 42px 15px;
+            text-align: center;
+            color: var(--muted);
+            line-height: 1.6
+        }
+
+            .empty strong {
+                display: block;
+                margin-bottom: 4px;
+                color: #34445b;
+                font-size: 12px
+            }
+
+        .summary {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+            padding: 9px 12px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px
+        }
+
+        .metric span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 3px
+        }
+
+        .metric strong {
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 12px
+        }
+
+        .summary-note {
+            margin-left: auto;
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .footer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 0 0 auto;
+            padding: 9px 10px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px
+        }
+
+            .footer .spacer {
+                flex: 1
+            }
+
+        .note {
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .footer .action-btn {
+            width: 140px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10px
+        }
+
+        .lookup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(15,23,42,.58);
+            align-items: stretch;
+            justify-content: stretch;
+            padding: 0
+        }
+
+            .lookup-overlay.show {
+                display: flex
+            }
+
+        .lookup-dialog {
+
+
+            background: #fff;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: none
+        }
+
+            .lookup-dialog iframe {
+                display: block;
+
+                border: 0
+            }
+
+        @media(max-width:700px) {
+            .context {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+
+            .page {
+                padding: 8px
+            }
+
+            .footer {
+                flex-wrap: wrap
+            }
+
+                .footer .spacer {
+                    display: none
+                }
+
+            .summary-note {
+                margin-left: 0
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <style id="supplier-link-workspace-fix">
+        :root {
+            --navy: #edf4f8;
+            --gold: #d7a94d;
+            --page: #172733;
+            --border: #354b5b;
+            --muted: #b9c9d5;
+            --text: #edf4f8;
+        }
+
+        html body {
+            background: #172733 !important;
+            color: #edf4f8 !important;
+            color-scheme: dark;
+        }
+
+        body .page {
+            background: transparent !important;
+        }
+
+            body .page > :is(.header,.context,.toolbar,.table-card,.summary,.footer) {
+                background: #192c3a !important;
+                color: #edf4f8 !important;
+                border: 1px solid #354b5b !important;
+                box-shadow: none !important;
+            }
+
+            body .page > .header {
+                padding: 27px 17px 13px !important;
+            }
+
+        body .header::before {
+            color: #d7a94d !important;
+            top: 10px;
+        }
+
+        body .page > .context {
+            background: #203545 !important;
+            border-left: 3px solid #c99535 !important;
+        }
+
+        body .context-value, body .selected-doc strong, body .table-heading,
+        body .empty strong, body .metric strong {
+            color: #f4f7fa !important;
+        }
+
+            body .context-label, body .header small, body .selected-doc span,
+            body .table-heading small, body #quantityHint, body .empty,
+            body .metric span, body .summary-note, body .note {
+                color: #b9c9d5 !important;
+            }
+
+        body .table-heading {
+            border-color: #354b5b !important;
+        }
+
+        body .table-wrap, body table {
+            background: #172733 !important;
+        }
+
+        body thead th {
+            background: #263d4d !important;
+            color: #f4f7fa !important;
+            border-color: #40596a !important;
+        }
+
+        body tbody td {
+            color: #edf4f8 !important;
+            border-color: #354b5b !important;
+            background: transparent !important;
+        }
+
+        body tbody tr:nth-child(even) {
+            background: #1c303e !important;
+        }
+
+        body tbody tr[data-index]:hover {
+            background: #25485e !important;
+        }
+
+        body .qty-input {
+            background: #172733 !important;
+            color: #f4f7fa !important;
+            border: 1px solid #40596a !important;
+        }
+
+            body .qty-input:focus {
+                outline: 1px solid #d7a94d;
+            }
+
+        body input[type=checkbox] {
+            accent-color: #1687b9;
+        }
+
+        body .btn {
+            background: #263d4d !important;
+            color: #edf4f8 !important;
+            border: 1px solid #40596a !important;
+        }
+
+            body .btn.primary {
+                background: #087eaf !important;
+                color: #fff !important;
+                border-color: #1687b9 !important;
+            }
+
+            body .btn:not(:disabled):hover {
+                filter: brightness(1.15);
+            }
+
+            body .btn:disabled {
+                opacity: .55 !important;
+            }
+
+        body .lookup-dialog {
+            background: #172733 !important;
+        }
+    </style>
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <main class="page">
+        <header class="header" id="pageHeader">SUPPLIER DOCUMENT LINKING<small id="pageSubheading">Select a source document and transfer its items to the current supplier document.</small></header>
+        <section class="context"><div><span class="context-label">Document Type</span><div class="context-value" id="targetType">—</div></div><div><span class="context-label">Current Document Number</span><div class="context-value" id="targetNumber">—</div></div><div><span class="context-label">Supplier</span><div class="context-value" id="supplierName">—</div></div><div><span class="context-label">Store</span><div class="context-value" id="storeCode">—</div></div></section>
+        <section class="toolbar"><div class="selected-doc"><span id="sourceLabel">Selected Source Document</span><strong id="selectedDocument">No document selected</strong></div><button class="btn primary" id="searchButton" type="button">Search Documents</button><button class="btn" id="clearButton" type="button" disabled>Clear</button></section>
+        <section class="table-card"><div class="table-heading"><div>Document Items <small id="lineCount">0 items</small></div><span id="quantityHint">Enter the quantity to transfer</span></div><div class="table-wrap"><table><thead><tr><th style="width:38px"><input type="checkbox" id="selectAll" aria-label="Select all items" disabled></th><th>Item Code</th><th>Description</th><th class="num">Document Qty</th><th class="num">Previously Linked</th><th class="num">Outstanding Qty</th><th class="num">Transfer Now</th><th class="num">Unit Price</th><th class="num">Line Total</th></tr></thead><tbody id="itemRows"><tr><td colspan="9"><div class="empty"><strong>No document selected</strong>Click Search Documents and select a source document. Its items will appear here.</div></td></tr></tbody></table></div></section>
+        <section class="summary"><div class="metric"><span>Selected items</span><strong id="selectedCount">0</strong></div><div class="metric"><span>Quantity to transfer</span><strong id="selectedQty">0.000</strong></div><div class="metric"><span>Selected value</span><strong id="selectedValue">R 0.00</strong></div><div class="summary-note">Unselected quantities remain available on the source document for later processing.</div></section>
+        <footer class="footer"><span class="note">Only the selected quantities will be transferred to the new supplier document.</span><span class="spacer"></span><button class="btn action-btn" id="closeButton" type="button">Close</button><button class="btn primary action-btn" id="linkButton" type="button" disabled>Link Selected Items</button></footer>
+    </main><div class="lookup-overlay" id="listingOverlay" aria-hidden="true"><div class="lookup-dialog erp-modal"><iframe id="listingFrame" title="Select Purchase Order" src="about:blank"></iframe></div></div>
+    <script>
+        (function () {
+            'use strict'; const $ = id => document.getElementById(id), p = new URLSearchParams(location.search); const sourceType = p.get('sourceDocumentType') || 'Purchase Order', targetType = p.get('targetDocumentType') || '', supplierCode = p.get('supplierCode') || '', supplierName = p.get('supplierName') || supplierCode, storeCode = p.get('storeCode') || ''; let sourceDocument = null, items = [];
+            $('targetType').textContent = targetType; $('targetNumber').textContent = p.get('documentNumber') || 'New document'; $('supplierName').textContent = supplierName + ' (' + supplierCode + ')'; $('storeCode').textContent = storeCode || '—'; $('sourceLabel').textContent = 'Selected ' + sourceType; $('pageHeader').childNodes[0].textContent = 'SUPPLIER DOCUMENT LINKING'; $('pageSubheading').textContent = 'Choose a ' + sourceType + ' and select the quantities to transfer to ' + targetType + '.'; $('quantityHint').textContent = 'Enter the quantity to transfer to ' + targetType;
+            let currencySymbol = 'R';
+            let currencyCulture = 'en-ZA';
+
+            function readCurrencyParameter(parameters, name) {
+                if (!parameters || typeof parameters !== 'object') return null;
+
+                const key = Object.keys(parameters).find(
+                    item => String(item).trim().toLowerCase() === String(name).toLowerCase()
+                );
+
+                const value = key === undefined ? null : parameters[key];
+
+                return value === undefined || value === null || String(value).trim() === ''
+                    ? null
+                    : String(value).trim();
+            }
+
+            function loadCurrencyCulture() {
+                let frame = window;
+                const visited = [];
+
+                // Read the selected company's currency settings from the BackOffice shell.
+                while (frame && !visited.includes(frame)) {
+                    visited.push(frame);
+
+                    try {
+                        const parameters = frame.BackOfficeParameters || {};
+                        const symbol = readCurrencyParameter(parameters, 'CurrencySymbol');
+                        const culture = readCurrencyParameter(parameters, 'culture_info')
+                            || readCurrencyParameter(parameters, 'CultureInfo')
+                            || readCurrencyParameter(parameters, 'cultureInfo');
+
+                        if (symbol) currencySymbol = symbol;
+
+                        if (culture) {
+                            currencyCulture = culture.replace(/_/g, '-');
+                        }
+
+                        if (symbol || culture) break;
+
+                        if (frame === frame.parent) break;
+                        frame = frame.parent;
+                    } catch (error) {
+                        break;
+                    }
+                }
+
+                try {
+                    new Intl.NumberFormat(currencyCulture);
+                } catch {
+                    currencyCulture = 'en-ZA';
+                }
+            }
+
+            function money(n) {
+                const value = Number(n ?? 0);
+                const amount = new Intl.NumberFormat(currencyCulture, {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }).format(Number.isFinite(value) ? value : 0);
+
+                return currencySymbol ? `${currencySymbol} ${amount}` : amount;
+            }
+
+            loadCurrencyCulture();
+
+            function fmt(n) { return Number(n || 0).toFixed(3) } function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+            function close() { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'supplier-document-link:close' }, '*'); else window.close() } function closeListing() { const o = $('listingOverlay'); o.classList.remove('show'); o.setAttribute('aria-hidden', 'true'); $('listingFrame').src = 'about:blank' }
+            // Resolve the real BackOffice shell, even when this page and the
+            // document listing are nested inside multiple iframe levels.
+            function getCentralApiHost() {
+                let frame = window;
+                const visited = [];
+
+                while (frame && !visited.includes(frame)) {
+                    visited.push(frame);
+
+                    try {
+                        if (typeof frame.apiUrl === 'function' &&
+                            typeof frame.getApiHeaders === 'function') {
+                            return frame;
+                        }
+
+                        if (frame === frame.parent) break;
+                        frame = frame.parent;
+                    } catch (error) {
+                        break;
+                    }
+                }
+
+                try {
+                    const opener = window.opener;
+                    if (opener && typeof opener.apiUrl === 'function' &&
+                        typeof opener.getApiHeaders === 'function') {
+                        return opener;
+                    }
+                } catch (error) {
+                    // An inaccessible opener is not a usable configuration host.
+                }
+
+                throw new Error(
+                    'Central BackOffice API configuration is unavailable. ' +
+                    'Ensure api-config.js is loaded in index.html before opening this page.'
+                );
+            }
+
+            const API_HOST = getCentralApiHost();
+
+            // Bridge the shell's central API helpers to the nested listing iframe.
+            // This ensures its requests use the selected company's database in X-Company.
+            if (typeof window.apiUrl !== 'function') {
+                window.apiUrl = endpoint => API_HOST.apiUrl(endpoint);
+            }
+            if (typeof window.getApiHeaders !== 'function') {
+                window.getApiHeaders = extraHeaders => API_HOST.getApiHeaders(extraHeaders || {});
+            }
+
+            function getCentralApiBase() {
+                return String(API_HOST.apiUrl('api')).replace(/\/+$/, '');
+            }
+
+            function openListing() {
+                const q = new URLSearchParams({
+                    sourceDocumentType: sourceType,
+                    targetDocumentType: targetType,
+                    documentNumber: p.get('documentNumber') || '',
+                    supplierCode,
+                    supplierName,
+                    storeCode,
+                    apiBase: getCentralApiBase()
+                });
+
+                $('listingFrame').src = new URL(
+                    'purchase_order_listing.html?' + q.toString(),
+                    location.href
+                ).toString();
+
+                $('listingOverlay').classList.add('show');
+                $('listingOverlay').setAttribute('aria-hidden', 'false');
+            }
+            function empty(title, msg) { $('itemRows').innerHTML = '<tr><td colspan="9"><div class="empty"><strong>' + esc(title) + '</strong>' + esc(msg) + '</div></td></tr>'; $('lineCount').textContent = '0 items' }
+            function render() {
+                if (!sourceDocument) { empty('No document selected', 'Click Search Documents and select a source document. Its items will appear here.'); $('selectAll').disabled = true; update(); return } if (!items.length) { empty('No items found', 'The selected source document has no item lines.'); $('selectAll').disabled = true; update(); return }
+                $('lineCount').textContent = items.length + ' items'; $('itemRows').innerHTML = items.map((x, i) => `<tr data-index="${i}"><td><input class="line-check" type="checkbox" ${Number(x.transferNow) > 0 ? 'checked' : ''}></td><td>${esc(x.itemCode)}</td><td>${esc(x.description)}</td><td class="num">${fmt(x.quantity)}</td><td class="num">${fmt(x.previouslyLinked)}</td><td class="num">${fmt(x.outstandingQty)}</td><td class="num"><input class="qty-input" type="number" min="0" max="${Number(x.outstandingQty) || 0}" step="0.001" value="${Number(x.transferNow || 0)}"></td><td class="num">${money(x.unitPrice)}</td><td class="num line-total">${money(Number(x.transferNow || 0) * Number(x.unitPrice || 0))}</td></tr>`).join('');
+                $('itemRows').querySelectorAll('tr[data-index]').forEach(row => { const i = Number(row.dataset.index), check = row.querySelector('.line-check'), input = row.querySelector('.qty-input'); check.addEventListener('change', () => { input.value = check.checked ? Number(items[i].outstandingQty || 0) : 0; items[i].transferNow = Number(input.value); row.querySelector('.line-total').textContent = money(items[i].transferNow * Number(items[i].unitPrice || 0)); update() }); input.addEventListener('input', () => { const v = Math.max(0, Math.min(Number(input.value) || 0, Number(items[i].outstandingQty) || 0)); items[i].transferNow = v; check.checked = v > 0; row.querySelector('.line-total').textContent = money(v * Number(items[i].unitPrice || 0)); update() }) }); $('selectAll').disabled = false; $('selectAll').checked = items.every(x => Number(x.transferNow || 0) >= Number(x.outstandingQty || 0)); update()
+            }
+            function update() { let count = 0, totalQty = 0, total = 0; items.forEach(x => { const q = Number(x.transferNow) || 0; if (q > 0) { count++; totalQty += q; total += q * (Number(x.unitPrice) || 0) } }); $('selectedCount').textContent = count; $('selectedQty').textContent = fmt(totalQty); $('selectedValue').textContent = money(total); $('linkButton').disabled = !sourceDocument || count === 0; $('clearButton').disabled = !sourceDocument }
+            $('searchButton').addEventListener('click', openListing); $('listingOverlay').addEventListener('mousedown', e => { if (e.target === $('listingOverlay')) closeListing() }); $('clearButton').addEventListener('click', () => { sourceDocument = null; items = []; $('selectedDocument').textContent = 'No document selected'; render() }); $('selectAll').addEventListener('change', e => { items.forEach(x => x.transferNow = e.target.checked ? Number(x.outstandingQty) || 0 : 0); render() }); $('closeButton').addEventListener('click', close);
+            $('linkButton').addEventListener('click', () => { const selected = items.filter(x => Number(x.transferNow) > 0); if (!selected.length || !sourceDocument) return; window.parent.postMessage({ type: 'supplier-document-link:selected-items', sourceDocumentType: sourceType, targetDocumentType: targetType, sourceDocument, items: selected, destination: { documentNumber: p.get('documentNumber') || '', supplierCode, storeCode } }, '*') });
+            window.addEventListener('message', e => { if (!e.data) return; if (e.source === $('listingFrame').contentWindow && e.data.type === 'supplier-source:selected') { sourceDocument = e.data.document || null; items = (Array.isArray(e.data.items) ? e.data.items : []).map(x => ({ ...x, transferNow: 0 })); $('selectedDocument').textContent = sourceDocument?.documentNumber || 'No document selected'; render(); closeListing() } if (e.source === $('listingFrame').contentWindow && e.data.type === 'supplier-source:cancel') closeListing() });
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('listingOverlay').classList.contains('show')) closeListing(); else close() } }); render();
+        })();
+    </script>
+</body>
+</html>

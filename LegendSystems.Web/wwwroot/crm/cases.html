@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cases &amp; Support | CRM</title>
+    <link rel="stylesheet" href="cases.css">
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="../css/erp-modal.css">
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <div><div class="eyebrow">CRM / CUSTOMER SERVICE</div><h1>Cases &amp; Support</h1><p class="subtitle">Manage customer issues, service requests and support resolution from one place.</p></div>
+            <div class="header-actions"><button class="btn btn-light" id="exportBtn">Export CSV</button><button class="btn btn-primary" id="newCaseBtn"><span>＋</span> New Case</button></div>
+        </header>
+
+        <section class="kpi-grid">
+            <article class="kpi-card"><div class="kpi-top"><span>Open cases</span><span class="kpi-icon blue">▣</span></div><strong id="openCases">0</strong><small>Cases requiring action</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Unassigned</span><span class="kpi-icon orange">◎</span></div><strong id="unassignedCases">0</strong><small>Awaiting an owner</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Overdue cases</span><span class="kpi-icon red">!</span></div><strong id="overdueCases">0</strong><small>Past their target resolution</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Resolved this month</span><span class="kpi-icon green">✓</span></div><strong id="resolvedCases">0</strong><small>Successfully closed</small></article>
+        </section>
+
+        <section class="overview-grid">
+            <article class="panel"><div class="panel-heading"><div><h2>Case status overview</h2><p>Current support workload</p></div></div><div class="status-bar" id="statusBar"></div><div class="status-legend" id="statusLegend"></div></article>
+            <article class="panel"><div class="panel-heading"><div><h2>Cases by priority</h2><p>Identify issues that need attention first</p></div></div><div class="priority-list" id="priorityList"></div></article>
+        </section>
+
+        <section class="panel cases-panel">
+            <div class="panel-heading table-heading">
+                <div><h2>Support case register</h2><p>Track ownership, response deadlines and case progress</p></div>
+                <div class="table-tools">
+                    <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search cases..."></div>
+                    <select id="statusFilter" aria-label="Filter status"><option value="">All statuses</option><option>New</option><option>Open</option><option>In Progress</option><option>Waiting on Customer</option><option>Resolved</option><option>Closed</option></select>
+                    <select id="priorityFilter" aria-label="Filter priority"><option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select>
+                    <select id="categoryFilter" aria-label="Filter category"><option value="">All categories</option><option>Product</option><option>Delivery</option><option>Billing</option><option>Technical</option><option>Account</option><option>Other</option></select>
+                </div>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>CASE</th><th>CUSTOMER</th><th>CATEGORY</th><th>PRIORITY</th><th>ASSIGNED TO</th><th>CREATED</th><th>RESOLVE BY</th><th>STATUS</th><th></th></tr></thead><tbody id="caseRows"></tbody></table><div class="empty-state" id="emptyState" hidden>No cases match your filters.</div></div>
+            <div class="table-footer"><span id="rowCount">0 cases</span><span>Support case overview</span></div>
+        </section>
+
+        <section class="bottom-grid">
+            <article class="panel"><div class="panel-heading"><div><h2>Cases needing attention</h2><p>Overdue and critical open cases</p></div></div><div id="attentionList" class="attention-list"></div></article>
+            <article class="panel"><div class="panel-heading"><div><h2>Recent case activity</h2><p>Latest updates to support cases</p></div></div><div id="recentList" class="recent-list"></div></article>
+        </section>
+    </main>
+
+    <div class="modal-backdrop" id="caseModal" hidden>
+        <section class="modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header"><div><h2 id="modalTitle">Create support case</h2><p>Capture the customer issue and assign responsibility.</p></div><button class="icon-btn" id="closeModal" aria-label="Close">×</button></div>
+            <form id="caseForm">
+                <div class="form-grid">
+                    <label>Case subject<input name="subject" required maxlength="140" placeholder="Briefly describe the issue"></label>
+                    <label>Customer<input name="customer" required placeholder="Customer or account name"></label>
+                    <label>Category<select name="category"><option>Product</option><option>Delivery</option><option>Billing</option><option>Technical</option><option>Account</option><option>Other</option></select></label>
+                    <label>Priority<select name="priority"><option>Medium</option><option>Low</option><option>High</option><option>Critical</option></select></label>
+                    <label>Status<select name="status"><option>New</option><option>Open</option><option>In Progress</option><option>Waiting on Customer</option><option>Resolved</option><option>Closed</option></select></label>
+                    <label>Assigned to<input name="assignee" placeholder="Leave blank if unassigned"></label>
+                    <label>Created date<input name="createdDate" type="date" required></label>
+                    <label>Resolve by<input name="dueDate" type="date" required></label>
+                    <label>Contact email<input name="email" type="email" placeholder="customer@example.com"></label>
+                    <label>Contact number<input name="phone" type="tel" placeholder="+27 ..."></label>
+                    <label class="full">Case description<textarea name="description" rows="3" required placeholder="Describe the customer's issue and any relevant details..."></textarea></label>
+                    <label class="full">Internal notes<textarea name="notes" rows="2" placeholder="Internal support notes..."></textarea></label>
+                </div>
+                <div class="modal-actions"><button type="button" class="btn btn-light" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Save case</button></div>
+            </form>
+        </section>
+    </div>
+    <script src="cases.js"></script>
+</body>
+</html>

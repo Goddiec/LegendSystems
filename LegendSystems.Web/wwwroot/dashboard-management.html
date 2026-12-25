@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Legend Systems ERP | Dashboard Management</title>
+    <style>
+        :root {
+            --navy: #183653;
+            --navy2: #274e70;
+            --gold: #c69a42;
+            --bg: #f3f5f8;
+            --line: #dce3eb;
+            --text: #293849;
+            --muted: #748295;
+            --green: #23845b;
+            --red: #c34d4d;
+            --blue: #3b78aa;
+            --shadow: 0 2px 8px rgba(24,54,83,.07)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font: 13px 'Segoe UI',Arial,sans-serif;
+            color: var(--text)
+        }
+
+        .page {
+            max-width: 1700px;
+            margin: auto;
+            padding: 18px 22px 28px
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            padding: 15px 17px;
+            box-shadow: var(--shadow)
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            background: #edf3f8;
+            border-radius: 9px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 22px
+        }
+
+        h1 {
+            font-size: 18px;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin: 0
+        }
+
+        .sub {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            border: 1px solid #cfd8e2;
+            background: #fff;
+            color: #34465a;
+            border-radius: 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font: 600 11px 'Segoe UI'
+        }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: #fff
+            }
+
+            .btn.gold {
+                background: #fff9ed;
+                border-color: #e7d4ac;
+                color: #8a6420
+            }
+
+        .goldline {
+            height: 3px;
+            background: var(--gold);
+            border-radius: 3px;
+            margin: 10px 2px 14px
+        }
+
+        .intro {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 12px;
+            margin: 0 1px 13px
+        }
+
+            .intro h2 {
+                font-size: 15px;
+                color: light-dark(var(--erp-text), var(--navy));
+                margin: 0
+            }
+
+            .intro p {
+                font-size: 11px;
+                color: var(--muted);
+                margin: 4px 0 0
+            }
+
+        .badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #fff4df;
+            color: #986b20
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: minmax(0,1.65fr) minmax(280px,.8fr);
+            gap: 13px;
+            align-items: start
+        }
+
+        .panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 13px;
+            overflow: hidden
+        }
+
+        .panel-head {
+            padding: 11px 14px;
+            border-bottom: 1px solid #e9eef3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px
+        }
+
+        .panel-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .panel-sub {
+            font-size: 10px;
+            color: #8491a1;
+            margin-top: 3px
+        }
+
+        .panel-body {
+            padding: 14px
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 13px
+        }
+
+        .field label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: .35px;
+            margin-bottom: 5px
+        }
+
+        .field select, .field input {
+            width: 100%;
+            height: 36px;
+            border: 1px solid #ccd6e1;
+            border-radius: 5px;
+            background: #fff;
+            padding: 7px 9px;
+            color: #34465a;
+            font: 12px 'Segoe UI'
+        }
+
+        .hint {
+            font-size: 10px;
+            color: light-dark(var(--erp-muted), #8793a1);
+            line-height: 1.5;
+            margin-top: 5px
+        }
+
+        .switch-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 11px 0;
+            border-bottom: 1px solid #edf0f4
+        }
+
+            .switch-row:last-child {
+                border: 0
+            }
+
+        .switch-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #34495e
+        }
+
+        .switch-desc {
+            font-size: 10px;
+            color: light-dark(var(--erp-muted), #8793a1);
+            margin-top: 3px;
+            line-height: 1.4
+        }
+
+        .switch {
+            position: relative;
+            width: 38px;
+            height: 21px;
+            flex: 0 0 auto
+        }
+
+            .switch input {
+                opacity: 0;
+                width: 0;
+                height: 0
+            }
+
+        .slider {
+            position: absolute;
+            inset: 0;
+            background: #cbd5df;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: .2s
+        }
+
+            .slider:before {
+                content: '';
+                position: absolute;
+                width: 15px;
+                height: 15px;
+                left: 3px;
+                top: 3px;
+                background: #fff;
+                border-radius: 50%;
+                transition: .2s;
+                box-shadow: 0 1px 3px #0002
+            }
+
+        .switch input:checked + .slider {
+            background: var(--green)
+        }
+
+            .switch input:checked + .slider:before {
+                transform: translateX(17px)
+            }
+
+        .table-wrap {
+            overflow: auto
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 570px
+        }
+
+        th {
+            text-align: left;
+            background: #f7f9fb;
+            color: #718096;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: .35px;
+            padding: 9px 10px;
+            white-space: nowrap
+        }
+
+        td {
+            padding: 9px 10px;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 11px
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0
+        }
+
+        .dashboard-name {
+            font-weight: 700;
+            color: #34495e
+        }
+
+        .small {
+            font-size: 10px;
+            color: light-dark(var(--erp-muted), #8793a1);
+            margin-top: 3px
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 7px;
+            border-radius: 4px;
+            font-size: 9px;
+            font-weight: 700
+        }
+
+            .status.ready {
+                background: #e9f6ef;
+                color: #218052
+            }
+
+            .status.map {
+                background: #fff5df;
+                color: #a86b18
+            }
+
+            .status.off {
+                background: #f0f2f5;
+                color: #697789
+            }
+
+        .info-box {
+            padding: 11px 12px;
+            border: 1px solid #e4eaf0;
+            background: #f8fafc;
+            border-radius: 6px;
+            font-size: 10px;
+            color: #68798c;
+            line-height: 1.55
+        }
+
+            .info-box strong {
+                color: light-dark(var(--erp-text), var(--navy))
+            }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 8px;
+            margin-bottom: 13px
+        }
+
+        .stat {
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            padding: 11px;
+            background: #fff
+        }
+
+        .stat-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            color: light-dark(var(--erp-muted), #8793a1);
+            font-weight: 700
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 750;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin-top: 5px
+        }
+
+        .stat-foot {
+            font-size: 9px;
+            color: light-dark(var(--erp-muted), #8793a1);
+            margin-top: 3px
+        }
+
+        .savebar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            background: #fbfcfe;
+            border-top: 1px solid #edf1f5
+        }
+
+        .save-note {
+            font-size: 10px;
+            color: light-dark(var(--erp-muted), #8793a1)
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #203d59;
+            color: #fff;
+            padding: 11px 15px;
+            border-radius: 6px;
+            box-shadow: 0 5px 18px #0002;
+            display: none;
+            z-index: 20
+        }
+
+        .empty-note {
+            padding: 16px;
+            text-align: center;
+            color: light-dark(var(--erp-muted), #8793a1);
+            font-size: 11px
+        }
+
+        @media(max-width:1000px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:650px) {
+            .page {
+                padding: 9px
+            }
+
+            .header, .intro {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr
+            }
+
+            .summary {
+                grid-template-columns: 1fr
+            }
+
+            .savebar {
+                align-items: flex-start;
+                flex-direction: column
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+</head>
+<body>
+    <main class="page">
+        <header class="header"><div class="brand"><div class="brand-icon">▥</div><div><h1>Dashboard Management</h1><div class="sub">Configure dashboard access, landing pages and workspace preferences</div></div></div><div class="actions"><button class="btn" id="resetBtn">↺ Reset changes</button><button class="btn gold" id="previewBtn">Preview selection</button><button class="btn primary" id="saveBtn">Save configuration</button></div></header><div class="goldline"></div>
+        <div class="intro"><div><h2>Dashboard administration</h2><p>Control which dashboards users can access and what they see when they sign in.</p></div><span class="badge">ADMINISTRATOR CONFIGURATION</span></div>
+        <section class="summary"><div class="stat"><div class="stat-label">Dashboard options</div><div class="stat-value" id="dashboardCount">10</div><div class="stat-foot">Available in the current navigation</div></div><div class="stat"><div class="stat-label">Access enabled</div><div class="stat-value" id="enabledCount">—</div><div class="stat-foot">Based on the configuration below</div></div><div class="stat"><div class="stat-label">Default landing page</div><div class="stat-value" id="defaultSummary" style="font-size:14px">Welcome Page</div><div class="stat-foot">For the selected assignment</div></div></section>
+        <div class="grid">
+            <div>
+                <section class="panel"><div class="panel-head"><div><div class="panel-title">1. Landing page assignment</div><div class="panel-sub">Choose the dashboard users should see after a successful login.</div></div></div><div class="panel-body"><div class="form-grid"><div class="field"><label for="scopeType">Apply configuration to</label><select id="scopeType"><option value="role">Role / User Group</option><option value="user">Individual User</option><option value="company">Company default</option></select><div class="hint">Individual user settings can override their role's defaults.</div></div><div class="field" id="scopeTargetWrap"><label for="scopeTarget">Select role</label><select id="scopeTarget"><option value="All Users">All Users (default)</option><option value="Management">Management</option><option value="Finance">Finance</option><option value="Inventory">Inventory</option><option value="Sales">Sales</option><option value="Procurement">Procurement</option><option value="Branch Supervisor">Branch Supervisor</option></select></div><div class="field"><label for="defaultDashboard">Default dashboard</label><select id="defaultDashboard"><option value="Dashboard">Welcome Page</option><option value="Treasury Dashboard">Treasury Dashboard</option><option value="Products Dashboard">Products Dashboard</option><option value="Inventory Dashboard">Inventory Dashboard</option><option value="Sales Dashboard">Sales Dashboard</option><option value="Finance Dashboard">Finance Dashboard</option><option value="Procurement Dashboard">Procurement Dashboard</option><option value="Manufacturing Dashboard">Manufacturing Dashboard</option><option value="HR Dashboard">HR Dashboard</option><option value="CRM Dashboard">CRM Dashboard</option></select><div class="hint">The selected page is used only when the user has permission to open it.</div></div><div class="field"><label for="fallbackDashboard">Fallback if access is denied</label><select id="fallbackDashboard"><option value="Dashboard">Welcome Page</option><option value="Products Dashboard">Products Dashboard</option><option value="Inventory Dashboard">Inventory Dashboard</option><option value="Sales Dashboard">Sales Dashboard</option></select><div class="hint">A safe landing page is used when the preferred dashboard is unavailable.</div></div></div><div style="margin-top:14px" class="switch-row"><div><div class="switch-title">Remember the user's last opened page</div><div class="switch-desc">When enabled, the last page overrides the configured default on the next sign-in.</div></div><label class="switch"><input type="checkbox" id="rememberLast"><span class="slider"></span></label></div><div class="switch-row"><div><div class="switch-title">Use role default for users without an individual setting</div><div class="switch-desc">Recommended to keep dashboard behaviour consistent across each team.</div></div><label class="switch"><input type="checkbox" id="inheritRole" checked><span class="slider"></span></label></div></div></section>
+                <section class="panel"><div class="panel-head"><div><div class="panel-title">2. Dashboard access and availability</div><div class="panel-sub">Enable the dashboard options that should be available to this assignment.</div></div><span class="section-note">Permission enforcement remains mandatory</span></div><div class="table-wrap"><table><thead><tr><th>Dashboard</th><th>Permission requirement</th><th>Assigned access</th><th>Permission gate</th></tr></thead><tbody id="dashboardRows"></tbody></table></div><div class="panel-body"><div class="info-box"><strong>Important:</strong> Enabling a dashboard here must never grant a permission by itself. The user's existing ERP permissions remain the authority. A dashboard is displayed only when both this configuration and the user's actual permission allow it. Dashboard-specific permission keys must be mapped in the API before enforcing this table.</div></div></section>
+                <section class="panel"><div class="panel-head"><div><div class="panel-title">3. Workspace preferences</div><div class="panel-sub">Set sensible defaults for dashboard behaviour.</div></div></div><div class="panel-body"><div class="form-grid"><div class="field"><label for="defaultPeriod">Default reporting period</label><select id="defaultPeriod"><option value="current-month">Current month</option><option value="previous-month">Previous month</option><option value="current-quarter">Current quarter</option><option value="current-year">Current financial year</option><option value="last-30-days">Last 30 days</option></select></div><div class="field"><label for="defaultStore">Default branch scope</label><select id="defaultStore"><option value="user-assigned">User's assigned branch(es)</option><option value="all-stores">All branches (permission required)</option><option value="last-selected">Remember last selected branch</option></select></div><div class="field"><label for="refreshInterval">Automatic refresh</label><select id="refreshInterval"><option value="0">Off</option><option value="5">Every 5 minutes</option><option value="10">Every 10 minutes</option><option value="15">Every 15 minutes</option><option value="30">Every 30 minutes</option></select></div><div class="field"><label for="dashboardLayout">Dashboard layout</label><select id="dashboardLayout"><option value="standard">Standard</option><option value="compact">Compact</option><option value="wide">Wide / large screens</option></select></div></div><div class="switch-row"><div><div class="switch-title">Show dashboard quick links</div><div class="switch-desc">Display shortcuts to pages the user is authorised to access.</div></div><label class="switch"><input type="checkbox" id="quickLinks" checked><span class="slider"></span></label></div><div class="switch-row"><div><div class="switch-title">Show dashboard notifications and alerts</div><div class="switch-desc">Display operational alerts relevant to the user's permissions and branch scope.</div></div><label class="switch"><input type="checkbox" id="showAlerts" checked><span class="slider"></span></label></div></div><div class="savebar"><span class="save-note">Assignments are saved centrally and intersected with the user's existing ERP permissions.</span><button class="btn primary" id="saveBottom">Save configuration</button></div></section>
+            </div><aside>
+                <section class="panel"><div class="panel-head"><div><div class="panel-title">Configuration summary</div><div class="panel-sub">Review before applying</div></div></div><div class="panel-body"><div class="switch-row"><div><div class="switch-title">Assignment scope</div><div class="switch-desc" id="summaryScope">Role / User Group</div></div></div><div class="switch-row"><div><div class="switch-title">Landing page</div><div class="switch-desc" id="summaryLanding">Welcome Page</div></div></div><div class="switch-row"><div><div class="switch-title">Fallback page</div><div class="switch-desc" id="summaryFallback">Welcome Page</div></div></div><div class="switch-row"><div><div class="switch-title">Remember last page</div><div class="switch-desc" id="summaryRemember">No</div></div></div><div class="switch-row"><div><div class="switch-title">Reporting period</div><div class="switch-desc" id="summaryPeriod">Current month</div></div></div></div></section>
+                <section class="panel"><div class="panel-head"><div><div class="panel-title">Recommended controls</div><div class="panel-sub">Administration checklist</div></div></div><div class="panel-body"><div class="switch-row"><div><div class="switch-title">Permission-aware routing</div><div class="switch-desc">Never open a dashboard unless the user has its required permission.</div></div><span class="status ready">Required</span></div><div class="switch-row"><div><div class="switch-title">Role defaults with user overrides</div><div class="switch-desc">Keep central defaults while allowing controlled individual preferences.</div></div><span class="status ready">Recommended</span></div><div class="switch-row"><div><div class="switch-title">Audit configuration changes</div><div class="switch-desc">Record who changed the landing page, scope and date.</div></div><span class="status map">API needed</span></div><div class="switch-row"><div><div class="switch-title">Server-side enforcement</div><div class="switch-desc">Validate access again in the application/API, not only in the page.</div></div><span class="status map">API needed</span></div></div></section>
+                <div class="info-box"><strong>Implementation note</strong><br>Dashboard defaults should be stored centrally against company + role/user, not only in browser storage. This ensures the same setup follows a user across PCs and Electron installations.</div>
+            </aside>
+        </div>
+    </main><div class="toast" id="toast"></div>
+    <script>const dashboards=[
+ {name:'Welcome Page',key:'Dashboard',permission:'Base dashboard',state:'ready'},
+ {name:'Treasury Dashboard',key:'Treasury Dashboard',permission:'ERPFinancialDash',state:'ready'},
+ {name:'Products Dashboard',key:'Products Dashboard',permission:'Not yet mapped',state:'map'},
+ {name:'Inventory Dashboard',key:'Inventory Dashboard',permission:'Not yet mapped',state:'map'},
+ {name:'Sales Dashboard',key:'Sales Dashboard',permission:'Not yet mapped',state:'map'},
+ {name:'Finance Dashboard',key:'Finance Dashboard',permission:'Not yet mapped',state:'map'},
+ {name:'Procurement Dashboard',key:'Procurement Dashboard',permission:'Not yet mapped',state:'map'},
+ {name:'Manufacturing Dashboard',key:'Manufacturing Dashboard',permission:'Not yet mapped',state:'map'},
+ {name:'HR Dashboard',key:'HR Dashboard',permission:'Not yet mapped',state:'map'},
+ {name:'CRM Dashboard',key:'CRM Dashboard',permission:'Not yet mapped',state:'map'}
+];
+const $=id=>document.getElementById(id);
+const apiHost=window.parent && window.parent!==window ? window.parent : window;
+function apiUrl(path){
+ if(typeof apiHost.apiUrl==='function') return apiHost.apiUrl('api/dashboard-management/'+path);
+ const auth=apiHost.BackOfficeAuth||{};
+ const base=(auth.apiBaseUrl||apiHost.API_BASE_URL||'').replace(/\/$/,'');
+ if(!base) throw new Error('The central API URL is not available in the BackOffice shell.');
+ return base+(base.endsWith('/api')?'':'/api')+'/dashboard-management/'+path;
+}
+function apiHeaders(json=true){
+ let headers={};
+ if(typeof apiHost.getApiHeaders==='function') headers=apiHost.getApiHeaders()||{};
+ else {
+  const auth=apiHost.BackOfficeAuth||{};
+  if(auth.token) headers.Authorization='Bearer '+auth.token;
+  const company=auth.companyDatabase||sessionStorage.getItem('legend_systems_company_database')||localStorage.getItem('legend_systems_company_database');
+  if(company) headers['X-Company']=company;
+ }
+ if(json) headers['Content-Type']='application/json';
+ return headers;
+}
+async function apiRequest(path,options={}){
+ const response=await apiHost.apiFetch(apiUrl(path),{...options,headers:{...apiHeaders(options.body!==undefined),...(options.headers||{})}});
+ let result={}; try{result=await response.json()}catch{}
+ if(!response.ok||result.success===false) throw new Error(result.message||('API request failed ('+response.status+')'));
+ return result.data??result;
+}
+let selectedDashboards=['Dashboard'];
+function renderRows(){
+ $('dashboardRows').innerHTML=dashboards.map((d,i)=>{
+  const enabled=d.state==='ready';
+  const checked=selectedDashboards.some(x=>x.toLowerCase()===d.key.toLowerCase());
+  return `<tr><td><div class="dashboard-name">${d.name}</div><div class="small">${d.key}</div></td><td>${d.permission}</td><td><label class="switch"><input type="checkbox" class="dashboard-access" data-dashboard="${d.key}" ${checked?'checked':''} ${enabled?'':'disabled'}><span class="slider"></span></label></td><td><span class="status ${enabled?'ready':'map'}">${enabled?'ERP permission checked':'Permission mapping required'}</span></td></tr>`;
+ }).join('');
+ $('dashboardRows').querySelectorAll('.dashboard-access').forEach(el=>el.addEventListener('change',()=>{
+  const key=el.dataset.dashboard;
+  selectedDashboards=selectedDashboards.filter(x=>x.toLowerCase()!==key.toLowerCase());
+  if(el.checked)selectedDashboards.push(key);
+  if(!selectedDashboards.includes($('defaultDashboard').value))$('defaultDashboard').value='Dashboard';
+  if(!selectedDashboards.includes($('fallbackDashboard').value))$('fallbackDashboard').value='Dashboard';
+  updateSummary();
+ }));
+}
+function updateSummary(){const scope=$('scopeType').value,target=$('scopeTarget').selectedOptions[0]?.text||'Not selected',def=$('defaultDashboard'),fb=$('fallbackDashboard');$('scopeTargetWrap').style.display=scope==='company'?'none':'block';$('scopeTargetWrap').querySelector('label').textContent=scope==='user'?'Select user':'Select role';$('summaryScope').textContent=scope==='company'?'Company default':`${scope==='user'?'User':'Role'} · ${target}`;$('summaryLanding').textContent=def.options[def.selectedIndex].text;$('summaryFallback').textContent=fb.options[fb.selectedIndex].text;$('summaryRemember').textContent=$('rememberLast').checked?'Yes':'No';$('summaryPeriod').textContent=$('defaultPeriod').options[$('defaultPeriod').selectedIndex].text;$('defaultSummary').textContent=def.options[def.selectedIndex].text;$('enabledCount').textContent=selectedDashboards.length+' / '+dashboards.length;}
+function collect(){return {allowedDashboards:selectedDashboards,scopeType:$('scopeType').value,scopeTarget:$('scopeType').value==='company'?null:$('scopeTarget').value,defaultDashboard:$('defaultDashboard').value,fallbackDashboard:$('fallbackDashboard').value,rememberLast:$('rememberLast').checked,inheritRole:$('inheritRole').checked,defaultPeriod:$('defaultPeriod').value,defaultStore:$('defaultStore').value,refreshInterval:Number($('refreshInterval').value),dashboardLayout:$('dashboardLayout').value,quickLinks:$('quickLinks').checked,showAlerts:$('showAlerts').checked};}
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3200)}
+async function loadLookups(){
+ const data=await apiRequest('lookups',{method:'GET'}); const select=$('scopeTarget');
+ select.innerHTML='';
+ if($('scopeType').value==='user'){
+  data.users.forEach(x=>{const o=document.createElement('option');o.value=String(x.id);o.textContent=`${x.displayName} (${x.username})`;select.appendChild(o)});
+ }else{
+  const all=document.createElement('option');all.value='';all.textContent='All users in this role';select.appendChild(all);
+  data.roles.forEach(x=>{const o=document.createElement('option');o.value=String(x.id);o.textContent=x.name;select.appendChild(o)});
+ }
+}
+async function loadConfiguration(){
+ const scope=$('scopeType').value;const target=scope==='company'?'':$('scopeTarget').value;
+ if(scope!=='company'&&!target)return;
+ const qs=new URLSearchParams({scopeType:scope});if(target)qs.set('scopeTarget',target);
+ const x=await apiRequest('configuration?'+qs.toString(),{method:'GET'});
+ selectedDashboards=Array.isArray(x.allowedDashboards)?x.allowedDashboards:['Dashboard'];renderRows();const map={defaultDashboard:'defaultDashboard',fallbackDashboard:'fallbackDashboard',rememberLast:'rememberLast',inheritRole:'inheritRole',defaultPeriod:'defaultPeriod',defaultStore:'defaultStore',refreshInterval:'refreshInterval',dashboardLayout:'dashboardLayout',quickLinks:'quickLinks',showAlerts:'showAlerts'};
+ Object.entries(map).forEach(([source,id])=>{const el=$(id);if(!el||x[source]===undefined||x[source]===null)return;if(el.type==='checkbox')el.checked=!!x[source];else el.value=String(x[source]);});updateSummary();
+}
+async function refreshScope(){try{await loadLookups();await loadConfiguration();updateSummary()}catch(e){toast('Could not load dashboard settings: '+e.message)}}
+async function save(){const value=collect();if(!value.allowedDashboards.includes(value.defaultDashboard)||!value.allowedDashboards.includes(value.fallbackDashboard)){toast('Default and fallback dashboards must be assigned.');return;}try{await apiRequest('configuration',{method:'PUT',body:JSON.stringify(value)});toast('Dashboard configuration saved to the company database.');updateSummary()}catch(e){toast('Save failed: '+e.message)}}
+$('scopeType').addEventListener('change',refreshScope);
+$('scopeTarget').addEventListener('change',()=>{loadConfiguration().catch(e=>toast(e.message));updateSummary()});
+['defaultDashboard','fallbackDashboard','rememberLast','defaultPeriod'].forEach(id=>$(id).addEventListener('change',updateSummary));
+$('saveBtn').addEventListener('click',save);$('saveBottom').addEventListener('click',save);
+$('resetBtn').addEventListener('click',()=>refreshScope());
+$('previewBtn').addEventListener('click',()=>{const d=$('defaultDashboard');const match=dashboards.find(x=>x.key===d.value);if(match&&match.state!=='ready'){toast('This dashboard still needs its permission mapping.');return;}toast('Preview: '+d.options[d.selectedIndex].text+' (access is checked at sign-in).')});
+renderRows();refreshScope();</script>
+</body>
+</html>

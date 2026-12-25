@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legend Systems ERP | User Group Maintenance</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy-deep: #18181B;
+            --navy-mid: #243d63;
+            --gold: light-dark(var(--erp-warning-text), #c99535);
+            --gold-light: #f7edda;
+            --page: #f2f5f9;
+            --surface: #ffffff;
+            --surface-soft: light-dark(var(--erp-muted), #f8fafc);
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text: #1e293b;
+            --muted: light-dark(var(--erp-muted), #718096);
+            --green: #16845b;
+            --red: #c74755;
+            --control-height: 32px;
+            --radius-sm: 6px;
+            --radius-md: 9px;
+            --radius-lg: 13px;
+            --shadow-soft: 0 2px 8px rgba(22, 39, 66, .045);
+            --shadow-card: 0 4px 16px rgba(22, 39, 66, .055);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            font: 12px "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background: var(--page);
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        .product-page {
+            min-height: 100vh;
+            height: 100vh;
+            overflow: auto;
+            overflow-x: hidden;
+            padding: 16px 19px;
+            background: var(--page);
+        }
+
+        /* Page heading */
+        .p-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 15px 17px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .p-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0 0 5px;
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .p-head h1 {
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 21px;
+            line-height: 1.25;
+            font-weight: 750;
+            letter-spacing: -.35px;
+        }
+
+        .p-sub {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .p-status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 30px;
+            padding: 6px 12px;
+            border: 1px solid #b8dfca;
+            border-radius: 20px;
+            background: #e8f6ee;
+            color: #126b45;
+            font-size: 10px;
+            font-weight: 750;
+            white-space: nowrap;
+            flex: 0 0 auto;
+        }
+
+        /* Toolbar */
+        .p-toolbar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0 0;
+            padding: 8px 9px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .p-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 31px;
+            padding: 0 9px;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            background: #f4f6f9;
+            color: #34445b;
+            font-size: 11px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background .16s ease, border-color .16s ease, transform .16s ease;
+        }
+
+            .p-btn:hover {
+                background: #eaf0f7;
+                border-color: #d6dfeb;
+            }
+
+            .p-btn:active, .p-small-btn:active {
+                transform: translateY(1px);
+            }
+
+        .p-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 18px;
+            height: 18px;
+            border-radius: 5px;
+            background: #64748b;
+            color: #fff;
+            font-size: 12px;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .p-close .p-icon, .p-delete .p-icon {
+            background: var(--red);
+        }
+
+        .p-add .p-icon, .p-save .p-icon {
+            background: var(--green);
+        }
+
+        .p-reject {
+            background: #f4f5f7;
+            border-color: #e1e6ed;
+        }
+
+        .p-search {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: auto;
+            width: min(320px, 100%);
+            min-width: 220px;
+            height: 34px;
+            padding: 3px 4px 3px 9px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            background: #fff;
+            color: var(--muted);
+            transition: border-color .15s ease, box-shadow .15s ease;
+        }
+
+            .p-search:focus-within {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 3px rgba(201, 149, 53, .12);
+            }
+
+            .p-search input {
+                flex: 1 1 auto;
+                width: 100%;
+                min-width: 0;
+                height: 26px;
+                padding: 3px 5px;
+                border: 0 !important;
+                outline: 0;
+                box-shadow: none !important;
+                background: transparent;
+            }
+
+            .p-search button {
+                display: inline-grid;
+                place-items: center;
+                flex: 0 0 28px;
+                width: 28px;
+                height: 26px;
+                padding: 0;
+                border: 0;
+                border-radius: 5px;
+                background: var(--navy);
+                color: light-dark(var(--erp-text), #fff);
+                font-size: 15px;
+                font-weight: 700;
+                cursor: pointer;
+            }
+
+                .p-search button:hover {
+                    background: var(--navy-mid);
+                }
+
+        /* Consistent compact controls */
+        .product-page input,
+        .product-page select,
+        .product-page textarea {
+            width: 100%;
+            min-width: 0;
+            height: var(--control-height);
+            padding: 5px 8px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm) !important;
+            background: #fff;
+            color: var(--text);
+            outline: none;
+            box-shadow: none;
+            transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+        }
+
+            .product-page input:hover,
+            .product-page select:hover,
+            .product-page textarea:hover {
+                border-color: #aab8ca;
+            }
+
+            .product-page input:focus,
+            .product-page select:focus,
+            .product-page textarea:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 3px rgba(201, 149, 53, .13);
+            }
+
+            .product-page input:disabled,
+            .product-page input[readonly] {
+                background: #f3f6f9;
+                color: #64748b;
+                border-color: #e2e8f0;
+            }
+
+        .product-page textarea {
+            height: auto;
+            min-height: 62px;
+            resize: vertical;
+        }
+
+        .p-search input {
+            height: 28px;
+            padding-left: 2px;
+            border: 0;
+            box-shadow: none !important;
+        }
+
+            .p-search input:focus {
+                border: 0;
+            }
+
+        /* Top-level form layout */
+        .p-main-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 17px;
+            padding: 12px 0 13px;
+        }
+
+            .p-main-grid > div {
+                min-width: 0;
+                padding: 12px 13px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-lg);
+                background: var(--surface);
+                box-shadow: var(--shadow-soft);
+            }
+
+        .p-section-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0 0 10px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .p-fields {
+            display: grid;
+            grid-template-columns: 100px minmax(0, 1fr);
+            gap: 7px 9px;
+            align-items: center;
+        }
+
+            .p-fields label, .p-field label {
+                color: #52627a;
+                font-size: 11px;
+                font-weight: 600;
+            }
+
+        .p-inline {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 7px;
+            align-items: center;
+        }
+
+            .p-inline.two {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        .p-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            color: #52627a;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+            .p-check input,
+            .p-check-grid input {
+                width: 14px !important;
+                height: 14px !important;
+                min-height: 14px;
+                margin: 0;
+                padding: 0;
+                accent-color: var(--gold);
+            }
+
+        .p-actions {
+            display: flex;
+            gap: 7px;
+            margin-top: 8px;
+        }
+
+        .p-small-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 29px;
+            height: 29px;
+            padding: 0 10px;
+            border: 1px solid var(--navy);
+            border-radius: var(--radius-sm);
+            background: var(--navy);
+            color: light-dark(var(--erp-text), #fff);
+            font-size: 10px;
+            font-weight: 650;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background .15s ease, border-color .15s ease, transform .15s ease;
+        }
+
+            .p-small-btn:hover {
+                background: var(--navy-mid);
+                border-color: var(--navy-mid);
+            }
+
+            .p-small-btn.alt {
+                border-color: var(--border-strong);
+                background: #fff;
+                color: #34445b;
+            }
+
+                .p-small-btn.alt:hover {
+                    background: #f3f6fa;
+                }
+
+        /* Tabs */
+        .p-tabs-title {
+            margin: 0 0 7px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .p-tabs {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            padding: 5px 5px 0;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            background: #f5f7fa;
+            scrollbar-width: thin;
+        }
+
+        .p-tab {
+            flex: 1 0 auto;
+            min-width: 88px;
+            min-height: 34px;
+            padding: 6px 9px;
+            border: 1px solid transparent;
+            border-bottom: 2px solid transparent;
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            background: transparent;
+            color: #53627a;
+            font-size: 11px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background .15s ease, color .15s ease;
+        }
+
+            .p-tab:hover {
+                background: #eaf0f7;
+                color: light-dark(var(--erp-text), var(--navy));
+            }
+
+            .p-tab.active {
+                border-color: var(--border);
+                border-bottom: 2px solid var(--gold);
+                background: #fff;
+                color: light-dark(var(--erp-text), var(--navy));
+            }
+
+        .p-panel {
+            display: none;
+            padding: 13px 12px 10px;
+            border: 1px solid var(--border);
+            border-top: 0;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+            .p-panel.active {
+                display: block;
+            }
+
+        .p-grid-two {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 16px;
+        }
+
+        .p-card {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+            .p-card h3 {
+                margin: 0 0 10px;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 12px;
+                font-weight: 750;
+            }
+
+        .p-field {
+            display: grid;
+            grid-template-columns: 125px minmax(0, 1fr);
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 7px;
+        }
+
+            .p-field input, .p-field select {
+                max-width: 430px;
+            }
+
+        .p-field-pair-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 14px;
+            align-items: center;
+            margin-bottom: 7px;
+        }
+
+        .p-field.p-field-pair {
+            grid-template-columns: 125px minmax(0, 1fr);
+            gap: 8px;
+            margin-bottom: 0;
+            min-width: 0;
+        }
+
+        .p-field-pair-row > .p-field:nth-child(2) {
+            grid-template-columns: 70px minmax(0, 1fr);
+        }
+
+        .p-field.p-field-pair input {
+            width: 100%;
+            max-width: none;
+            min-width: 0;
+        }
+
+        .p-check-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px 13px;
+            padding: 11px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface-soft);
+        }
+
+            .p-check-grid label {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                color: #43536e;
+                font-size: 11px;
+            }
+
+        /* Tables */
+        .p-table-wrap {
+            width: 100%;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+        }
+
+        .product-page table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 11px;
+        }
+
+        .product-page th {
+            padding: 8px 9px;
+            background: var(--navy);
+            color: light-dark(var(--erp-text), #fff);
+            text-align: left;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+            .product-page th:first-child {
+                border-top-left-radius: 5px;
+            }
+
+            .product-page th:last-child {
+                border-top-right-radius: 5px;
+            }
+
+        .product-page td {
+            padding: 7px 9px;
+            border-bottom: 1px solid #e7ecf2;
+            white-space: nowrap;
+        }
+
+        .product-page tbody tr:nth-child(even) {
+            background: #f7f9fb;
+        }
+
+        .product-page tbody tr:hover {
+            background: #eef4fa;
+        }
+
+        .product-page tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .product-page tfoot td {
+            background: #edf2f8;
+            font-weight: 750;
+        }
+
+        .p-table-actions {
+            display: flex;
+            gap: 7px;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+
+        .p-green {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff;
+        }
+
+            .p-green:hover {
+                background: #116b49;
+                border-color: #116b49;
+            }
+
+        .p-red {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+        }
+
+            .p-red:hover {
+                background: #a93644;
+                border-color: #a93644;
+            }
+
+        .p-reorder {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(90px, 130px));
+            gap: 9px;
+            margin-bottom: 12px;
+        }
+
+            .p-reorder label {
+                display: block;
+                margin-bottom: 5px;
+                color: #52627c;
+                font-size: 10px;
+                font-weight: 650;
+            }
+
+        .p-image-box {
+            display: grid;
+            place-items: center;
+            min-height: 250px;
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius-md);
+            background: #f8fafc;
+            color: light-dark(var(--erp-muted), #8793a5);
+        }
+
+            .p-image-box img {
+                display: none;
+                max-width: 100%;
+                max-height: 320px;
+                object-fit: contain;
+            }
+
+        .p-note {
+            margin: 0 0 9px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .p-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 11px 0 2px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Classification toolbar */
+        .classification-toolbar {
+            display: grid;
+            grid-template-columns: minmax(90px, 1fr) 32px auto auto;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+            width: 100%;
+        }
+
+            .classification-toolbar input {
+                width: 100%;
+                min-width: 0;
+                max-width: none;
+            }
+
+            .classification-toolbar button {
+                height: 29px;
+                min-height: 29px;
+                min-width: 0;
+                padding: 0 9px;
+                white-space: nowrap;
+                font-size: 10px;
+            }
+
+            .classification-toolbar .classification-search {
+                width: 32px;
+                padding: 0;
+            }
+
+        fieldset.p-card {
+            min-width: 0;
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+            fieldset.p-card legend {
+                padding: 0 6px;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-weight: 700;
+            }
+
+        @media (max-width: 1100px) {
+            .p-field-pair-row {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 7px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .p-main-grid, .p-grid-two {
+                grid-template-columns: 1fr;
+            }
+
+            .p-toolbar .p-search {
+                width: 100%;
+                min-width: 0;
+                margin-left: 0;
+                flex: 1 1 100%;
+            }
+
+            .p-reorder {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .classification-toolbar {
+                grid-template-columns: minmax(80px, 1fr) 32px;
+            }
+
+                .classification-toolbar button[data-action="active-stores"],
+                .classification-toolbar button[data-action="alternative-barcodes"] {
+                    grid-row: 2;
+                }
+        }
+
+        @media (max-width: 560px) {
+            .product-page {
+                padding: 10px;
+            }
+
+            .p-head {
+                padding: 12px;
+                align-items: flex-start;
+            }
+
+                .p-head h1 {
+                    font-size: 18px;
+                }
+
+            .p-status {
+                display: none;
+            }
+
+            .p-fields, .p-field {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+
+            .p-check-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .p-toolbar {
+                gap: 5px;
+            }
+
+            .p-btn {
+                padding: 0 7px;
+            }
+
+            .p-field-pair-row > .p-field:nth-child(2) input {
+                width: 100%;
+                max-width: none;
+            }
+
+            .p-panel {
+                padding: 10px 8px;
+            }
+        }
+
+        /* Keep paired secondary inputs within their available column */
+        .p-field-pair-row > .p-field:nth-child(2) input {
+            width: 100%;
+            max-width: 175px;
+        }
+
+        /* User-group permission layout, using the Product Maintenance visual system */
+        .group-summary {
+            padding: 12px 13px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-soft);
+            margin: 12px 0
+        }
+
+            .group-summary .p-fields {
+                max-width: 620px
+            }
+
+        .group-permissions {
+            padding: 13px 12px 12px;
+            border: 1px solid var(--border);
+            border-top: 0;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            background: #fff;
+            box-shadow: var(--shadow-soft)
+        }
+
+        .permission-set {
+            display: grid;
+            grid-template-columns: repeat(5,minmax(0,1fr));
+            gap: 10px;
+            align-items: start
+        }
+
+        .permission-column {
+            min-width: 0;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface-soft)
+        }
+
+        .permission {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            padding: 5px 4px;
+            border-bottom: 1px solid #e9edf3;
+            color: #43536e;
+            font-size: 11px;
+            line-height: 1.35;
+            cursor: pointer
+        }
+
+            .permission:last-child {
+                border-bottom: 0
+            }
+
+            .permission input {
+                flex: 0 0 14px;
+                width: 14px !important;
+                height: 14px !important;
+                min-height: 14px;
+                margin: 0;
+                accent-color: var(--gold)
+            }
+
+            .permission span {
+                min-width: 0;
+                overflow-wrap: anywhere
+            }
+
+            .permission.hidden, .permissions.hidden {
+                display: none !important
+            }
+
+        .status {
+            margin-top: 10px;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface-soft);
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .p-toolbar .p-search {
+            flex: 0 1 260px
+        }
+
+        .p-toolbar .p-btn {
+            white-space: nowrap
+        }
+
+        @media(max-width:1100px) {
+            .permission-set {
+                grid-template-columns: repeat(3,minmax(0,1fr))
+            }
+        }
+
+        @media(max-width:760px) {
+            .permission-set {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+        }
+
+        @media(max-width:560px) {
+            .permission-set {
+                grid-template-columns: 1fr
+            }
+
+            .group-summary .p-fields {
+                grid-template-columns: 1fr;
+                gap: 5px
+            }
+
+            .group-permissions {
+                padding: 10px 8px
+            }
+        }
+
+        .bo-loading {
+            position: fixed;
+            inset: 0;
+            z-index: 99990;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15,29,49,.42);
+            backdrop-filter: blur(2px)
+        }
+
+            .bo-loading.show {
+                display: flex
+            }
+
+        .bo-loading-card {
+            min-width: 210px;
+            padding: 22px 28px;
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+            background: #fff;
+            box-shadow: 0 15px 45px rgba(15,29,49,.2);
+            text-align: center;
+            color: #172b4d;
+            font-weight: 700
+        }
+
+        .bo-spinner {
+            width: 34px;
+            height: 34px;
+            margin: 0 auto 12px;
+            border: 3px solid #e8edf4;
+            border-top-color: #c99535;
+            border-right-color: light-dark(var(--erp-border), #172b4d);
+            border-radius: 50%;
+            animation: boSpin .8s linear infinite
+        }
+
+        @keyframes boSpin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .bo-dialog-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 99991;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(15,29,49,.42)
+        }
+
+            .bo-dialog-backdrop.show {
+                display: flex
+            }
+
+        .bo-dialog {
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+            background: #fff;
+            box-shadow: 0 18px 50px rgba(15,29,49,.24)
+        }
+
+            .bo-dialog h3 {
+                margin: 0 0 8px;
+                color: #172b4d;
+                font-size: 15px
+            }
+
+            .bo-dialog p {
+                margin: 0;
+                color: #52627a;
+                line-height: 1.5
+            }
+
+        .bo-dialog-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 18px
+        }
+
+            .bo-dialog-actions button {
+                min-height: 32px;
+                padding: 0 13px;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                background: #f4f6f9;
+                color: #34445b;
+                font-weight: 650;
+                cursor: pointer
+            }
+
+            .bo-dialog-actions .danger {
+                border-color: #b9384a;
+                background: #b9384a;
+                color: #fff
+            }
+
+        .p-btn:disabled {
+            opacity: .45;
+            cursor: not-allowed
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="userGroupThemeOverrides">
+        /* Keep the record indicator readable against the dark ERP header. */
+        #userGroupPage .p-head .p-status {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-width: 132px !important;
+            min-height: 32px !important;
+            padding: 6px 12px !important;
+            border: 1px solid #39765f !important;
+            border-radius: 18px !important;
+            background: light-dark(#e1f3eb, #173f35) !important;
+            color: light-dark(var(--erp-success-text), #baf1d5) !important;
+            opacity: 1 !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+        }
+
+        /* Search sits at the far right of the toolbar, with no theme-generated
+           white input pill or native search decoration. */
+        #userGroupPage .p-toolbar {
+            display: flex !important;
+            align-items: center !important;
+            flex-wrap: wrap !important;
+        }
+
+            #userGroupPage .p-toolbar .p-search {
+                display: flex !important;
+                align-items: center !important;
+                gap: 5px !important;
+                flex: 0 1 320px !important;
+                width: 320px !important;
+                min-width: 250px !important;
+                height: 36px !important;
+                margin-left: auto !important;
+                padding: 3px 4px 3px 10px !important;
+                overflow: hidden !important;
+                border: 1px solid light-dark(var(--erp-border), #405b6c) !important;
+                border-radius: 7px !important;
+                background: light-dark(var(--erp-input), #203746) !important;
+                box-shadow: none !important;
+            }
+
+                #userGroupPage .p-toolbar .p-search:focus-within {
+                    border-color: #c99535 !important;
+                    box-shadow: 0 0 0 2px rgba(201,149,53,.16) !important;
+                }
+
+                #userGroupPage .p-toolbar .p-search input,
+                #userGroupPage .p-toolbar .p-search input[type="search"] {
+                    display: block !important;
+                    flex: 1 1 auto !important;
+                    width: 1% !important;
+                    min-width: 0 !important;
+                    max-width: none !important;
+                    height: 28px !important;
+                    margin: 0 !important;
+                    padding: 4px 5px !important;
+                    border: 0 !important;
+                    border-radius: 0 !important;
+                    outline: 0 !important;
+                    background: transparent !important;
+                    background-color: transparent !important;
+                    color: light-dark(var(--erp-text), #f4f8fb) !important;
+                    -webkit-appearance: none !important;
+                    appearance: none !important;
+                    box-shadow: none !important;
+                }
+
+                    #userGroupPage .p-toolbar .p-search input::placeholder {
+                        color: light-dark(var(--erp-muted), #aebfcb) !important;
+                        opacity: 1 !important;
+                    }
+
+                    #userGroupPage .p-toolbar .p-search input::-webkit-search-decoration,
+                    #userGroupPage .p-toolbar .p-search input::-webkit-search-cancel-button,
+                    #userGroupPage .p-toolbar .p-search input::-webkit-search-results-button,
+                    #userGroupPage .p-toolbar .p-search input::-webkit-search-results-decoration {
+                        -webkit-appearance: none !important;
+                        appearance: none !important;
+                    }
+
+                #userGroupPage .p-toolbar .p-search button#permissionSearchBtn {
+                    display: inline-grid !important;
+                    place-items: center !important;
+                    flex: 0 0 30px !important;
+                    width: 30px !important;
+                    min-width: 30px !important;
+                    height: 28px !important;
+                    min-height: 28px !important;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    border: 1px solid #3278a8 !important;
+                    border-radius: 5px !important;
+                    background: light-dark(var(--erp-primary), #087fbd) !important;
+                    color: #fff !important;
+                    line-height: 1 !important;
+                    font-size: 15px !important;
+                    font-weight: 700 !important;
+                    box-shadow: none !important;
+                    cursor: pointer !important;
+                }
+
+                    #userGroupPage .p-toolbar .p-search button#permissionSearchBtn:hover {
+                        background: #0a91d5 !important;
+                        border-color: #45a4d4 !important;
+                    }
+
+        @media (max-width: 900px) {
+            #userGroupPage .p-toolbar .p-search {
+                flex: 1 1 100% !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                margin-left: 0 !important;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <main class="product-page" id="userGroupPage">
+        <header class="p-head">
+            <div><p class="p-eyebrow">Security & Access Management</p><h1>User Group Maintenance</h1><p class="p-sub">Manage ERP and POS permissions assigned to each user group.</p></div>
+            <span class="p-status">● User group record</span>
+        </header>
+        <div class="p-toolbar">
+            <button class="p-btn p-close" id="closeBtn"><span class="p-icon">×</span>Close</button>
+            <button class="p-btn p-add" id="addBtn"><span class="p-icon">＋</span>Add</button>
+            <button class="p-btn p-delete" id="deleteBtn"><span class="p-icon">▤</span>Delete</button>
+            <button class="p-btn p-save" id="saveBtn"><span class="p-icon">▣</span>Save</button>
+            <button class="p-btn p-reject" id="rejectBtn"><span class="p-icon">↶</span>Reject</button>
+            <button class="p-btn" id="firstBtn">|◀ First</button><button class="p-btn" id="prevBtn">◀ Prev</button>
+            <button class="p-btn" id="nextBtn">▶ Next</button><button class="p-btn" id="lastBtn">▶| Last</button>
+            <button class="p-btn" id="allBtn">▦ All</button><button class="p-btn" id="noneBtn">▦ None</button>
+            <div class="p-search"><input id="permissionSearch" type="search" aria-label="Search permissions" placeholder="Search permissions..."><button type="button" id="permissionSearchBtn" aria-label="Search permissions" title="Search permissions">⌕</button></div>
+        </div>
+        <section class="group-summary">
+            <h2 class="p-section-title">User Group Details</h2>
+            <div class="p-fields"><label for="groupName">Group Name</label><input id="groupName" value="ADMINISTRATOR" autocomplete="off"></div>
+        </section>
+        <h2 class="p-tabs-title">Group Permissions</h2>
+        <nav class="p-tabs" role="tablist" aria-label="Permission categories">
+            <button class="p-tab active tab" role="tab" aria-selected="true" data-tab="erp">ERP Permissions</button>
+            <button class="p-tab tab" role="tab" aria-selected="false" data-tab="pos">POS Permissions</button>
+        </nav>
+        <section class="group-permissions">
+            <div id="erpPermissions" class="permission-set permissions"><div class="permission-column"><label class="permission"><input type="checkbox" data-permission="Process Cashbook" checked><span>Process Cashbook</span></label><label class="permission"><input type="checkbox" data-permission="Edit Inventory Item" checked><span>Edit Inventory Item</span></label><label class="permission"><input type="checkbox" data-permission="Inventory Journal" checked><span>Inventory Journal</span></label><label class="permission"><input type="checkbox" data-permission="Journal Entry" checked><span>Journal Entry</span></label><label class="permission"><input type="checkbox" data-permission="Process Stocktake" checked><span>Process Stocktake</span></label><label class="permission"><input type="checkbox" data-permission="Show Inventory Quantities" checked><span>Show Inventory Quantities</span></label><label class="permission"><input type="checkbox" data-permission="Edit Customer Category" checked><span>Edit Customer Category</span></label><label class="permission"><input type="checkbox" data-permission="Process Tax Invoice" checked><span>Process Tax Invoice</span></label><label class="permission"><input type="checkbox" data-permission="Activate CRM" checked><span>Activate CRM</span></label><label class="permission"><input type="checkbox" data-permission="Activate Marketing" checked><span>Allow Job Card</span></label><label class="permission"><input type="checkbox" data-permission="Activate Air Time" checked><span>Allow Employee Self Service</span></label><label class="permission"><input type="checkbox" data-permission="Activate KIP" checked><span>Allow Accounts Payable</span></label><label class="permission"><input type="checkbox" data-permission="Activate AI" checked><span>Allow Accounts Receivable</span></label><label class="permission"><input type="checkbox" data-permission="Allow Copy Invoice" checked><span>Allow Copy Invoice</span></label><label class="permission"><input type="checkbox" data-permission="Customer Documents" checked><span>Customer Documents</span></label><label class="permission"><input type="checkbox" data-permission="Customer Analysis Sales" checked><span>Customer Analysis Sales</span></label><label class="permission"><input type="checkbox" data-permission="Customer Detailed Ledger" checked><span>Customer Detailed Ledger</span></label><label class="permission"><input type="checkbox" data-permission="Customer Balances" checked><span>Customer Balances</span></label><label class="permission"><input type="checkbox" data-permission="Outstanding Quotes" checked><span>Outstanding Quotes</span></label><label class="permission"><input type="checkbox" data-permission="Monthly Periodic" checked><span>Monthly Periodic</span></label><label class="permission"><input type="checkbox" data-permission="Customer Listing" checked><span>Customer Listing</span></label><label class="permission"><input type="checkbox" data-permission="Customer Credit Limit" checked><span>Customer Credit Limit</span></label></div><div class="permission-column"><label class="permission"><input type="checkbox" data-permission="Process Credit Note"><span>Process Credit Note</span></label><label class="permission"><input type="checkbox" data-permission="Process Quotation" checked><span>Process Quotation</span></label><label class="permission"><input type="checkbox" data-permission="Process Sales Order" checked><span>Process Sales Order</span></label><label class="permission"><input type="checkbox" data-permission="Customer Discount" checked><span>Customer Discount</span></label><label class="permission"><input type="checkbox" data-permission="Customer Line Discount" checked><span>Customer Line Discount</span></label><label class="permission"><input type="checkbox" data-permission="Edit Supplier" checked><span>Edit Supplier</span></label><label class="permission"><input type="checkbox" data-permission="Edit Supplier Category" checked><span>Edit Supplier Category</span></label><label class="permission"><input type="checkbox" data-permission="Process Purchase Order" checked><span>Process Purchase Order</span></label><label class="permission"><input type="checkbox" data-permission="Activate Order App" checked><span>Activate Order App</span></label><label class="permission"><input type="checkbox" data-permission="Activate Logistics" checked><span>Allow Booking Service</span></label><label class="permission"><input type="checkbox" data-permission="Activate Support" checked><span>Allow Material Requirements Planning</span></label><label class="permission"><input type="checkbox" data-permission="Activate Production" checked><span>Activate Production</span></label><label class="permission"><input type="checkbox" data-permission="Activate POS" checked><span>Allow Sales Workspace</span></label><label class="permission"><input type="checkbox" data-permission="Hide Cost Price"><span>Hide Cost Price</span></label><label class="permission"><input type="checkbox" data-permission="Update Pending Tax Invoices" checked><span>Update Pending Tax Invoices</span></label><label class="permission"><input type="checkbox" data-permission="Allow Useful Functionality"><span>Allow Manufacturing Center</span></label><label class="permission"><input type="checkbox" data-permission="Allow AI Chat" checked><span>Allow Quality Control Center</span></label><label class="permission"><input type="checkbox" data-permission="Allow AI Insight" checked><span>Allow Container Planner</span></label><label class="permission"><input type="checkbox" data-permission="Allow Viewing Categorized Invoices"><span>Allow Smart Workflow Automation</span></label><label class="permission"><input type="checkbox" data-permission="View Financial Dashboard" checked><span>View Dashboard</span></label></div><div class="permission-column"><label class="permission"><input type="checkbox" data-permission="Process Supplier Invoice" checked><span>Process Supplier Invoice</span></label><label class="permission"><input type="checkbox" data-permission="Process Goods Rec Note" checked><span>Process Goods Rec Note</span></label><label class="permission"><input type="checkbox" data-permission="Process Return & Debit" checked><span>Process Return & Debit</span></label><label class="permission"><input type="checkbox" data-permission="Supplier Discount" checked><span>Supplier Discount</span></label><label class="permission"><input type="checkbox" data-permission="Supplier Line Discount" checked><span>Supplier Line Discount</span></label><label class="permission"><input type="checkbox" data-permission="Edit GL Account" checked><span>Edit GL Account</span></label><label class="permission"><input type="checkbox" data-permission="Edit Budgets" checked><span>Edit Budgets</span></label><label class="permission"><input type="checkbox" data-permission="Approve GL Account" checked><span>Approve GL Account</span></label><label class="permission"><input type="checkbox" data-permission="Disallow Price Change"><span>Allow Price Change</span></label><label class="permission"><input type="checkbox" data-permission="View All Transactions" checked><span>View All Transactions</span></label><label class="permission"><input type="checkbox" data-permission="Procurement Management" checked><span>Employee Management</span></label><label class="permission"><input type="checkbox" data-permission="Hold / Unhold Invoices" checked><span>Payroll Management</span></label><label class="permission"><input type="checkbox" data-permission="Bank Reconciliation" checked><span>Bank Reconciliation</span></label><label class="permission"><input type="checkbox" data-permission="Close Cashup with variances" checked><span>Close Cashup with variances</span></label><label class="permission"><input type="checkbox" data-permission="Delete Document"><span>Delete Document</span></label></div><div class="permission-column"><label class="permission"><input type="checkbox" data-permission="Edit Item Category" checked><span>Edit Item Category</span></label><label class="permission"><input type="checkbox" data-permission="Process Price Change" checked><span>Process Price Change</span></label><label class="permission"><input type="checkbox" data-permission="Reports" checked><span>Reports</span></label><label class="permission"><input type="checkbox" data-permission="Zoom Supplier" checked><span>Zoom Supplier</span></label><label class="permission"><input type="checkbox" data-permission="Zoom Customer" checked><span>Zoom Customer</span></label><label class="permission"><input type="checkbox" data-permission="Zoom GL Account" checked><span>Zoom GL Account</span></label><label class="permission"><input type="checkbox" data-permission="Zoom Inventory Item" checked><span>Zoom Inventory Item</span></label><label class="permission"><input type="checkbox" data-permission="Edit Customer Account" checked><span>Edit Customer Account</span></label><label class="permission"><input type="checkbox" data-permission="Bulk Inventory Management" checked><span>Bulk Inventory Management</span></label><label class="permission"><input type="checkbox" data-permission="Allow Lookup for all Customers" checked><span>Allow Lookup for all Customers</span></label><label class="permission"><input type="checkbox" data-permission="Allow Invoice Discount" checked><span>Allow Invoice Discount</span></label><label class="permission"><input type="checkbox" data-permission="Allow Line Discount" checked><span>Allow Line Discount</span></label><label class="permission"><input type="checkbox" data-permission="Change Sales Rep"><span>Edit Sales Rep</span></label></div><div class="permission-column"><label class="permission"><input type="checkbox" data-permission="Company Parameters" checked><span>Company Parameters</span></label><label class="permission"><input type="checkbox" data-permission="User Account" checked><span>User Account</span></label><label class="permission"><input type="checkbox" data-permission="User Groups" checked><span>User Groups</span></label><label class="permission"><input type="checkbox" data-permission="Run Year End" checked><span>Run Year End</span></label><label class="permission"><input type="checkbox" data-permission="Import Pastel DB" checked><span>Import Pastel DB</span></label><label class="permission"><input type="checkbox" data-permission="Restore MySQL DB" checked><span>Restore MySQL DB</span></label><label class="permission"><input type="checkbox" data-permission="Edit Stores" checked><span>Edit Stores</span></label><label class="permission"><input type="checkbox" data-permission="Edit Document Processing Dates" checked><span>Edit Document Processing Dates</span></label><label class="permission"><input type="checkbox" data-permission="Issue Float" checked><span>Issue Float</span></label><label class="permission"><input type="checkbox" data-permission="Cashup" checked><span>Cashup</span></label><label class="permission"><input type="checkbox" data-permission="Bind Cashup"><span>Bind Cashup</span></label><label class="permission"><input type="checkbox" data-permission="Allow Used Reference" checked><span>Allow Used Reference</span></label><label class="permission"><input type="checkbox" data-permission="MRP Management" checked><span>Audit Trail</span></label><label class="permission"><input type="checkbox" data-permission="Add / Edit Serial Numbers"><span>Add / Edit Serial Numbers</span></label></div><div class="permission-column"><label class="permission"><input type="checkbox" data-permission="Process IBT" checked><span>Process IBT</span></label><label class="permission"><input type="checkbox" data-permission="Reports General Ledger"><span>Reports General Ledger</span></label><label class="permission"><input type="checkbox" data-permission="Reports Customers" checked><span>Reports Customers</span></label><label class="permission"><input type="checkbox" data-permission="Reports Suppliers" checked><span>Reports Suppliers</span></label><label class="permission"><input type="checkbox" data-permission="Reports Inventory" checked><span>Reports Inventory</span></label><label class="permission"><input type="checkbox" data-permission="Reports POS" checked><span>Reports POS</span></label><label class="permission"><input type="checkbox" data-permission="Reports Laybye" checked><span>Reports Laybye</span></label><label class="permission"><input type="checkbox" data-permission="Reports Payouts" checked><span>Reports Payouts</span></label><label class="permission"><input type="checkbox" data-permission="View Security Audit"><span>View Security Audit</span></label><label class="permission"><input type="checkbox" data-permission="Export Audit Trail"><span>Export Audit Trail</span></label><label class="permission"><input type="checkbox" data-permission="View Audit Details"><span>View Audit Details</span></label><label class="permission"><input type="checkbox" data-permission="View Audit Trail"><span>View Audit Trail</span></label><label class="permission"><input type="checkbox" data-permission="Reports System Audit Trail" checked><span>Allow Warehouse</span></label><label class="permission"><input type="checkbox" data-permission="Reports Void Item Listing" checked><span>Reports Void Item Listing</span></label><label class="permission"><input type="checkbox" data-permission="Reports User Listing" checked><span>Reports User Listing</span></label><label class="permission"><input type="checkbox" data-permission="Reports Cash-up Summary" checked><span>Reports Cash-up Summary</span></label><label class="permission"><input type="checkbox" data-permission="Change Price on GRN" checked><span>Allow Approval Centre</span></label><label class="permission"><input type="checkbox" data-permission="Enable / Disable Customers"><span>View Financials</span></label></div></div>
+            <div id="posPermissions" class="permissions pos hidden"><div class="permission-column"><label class="permission"><input type="checkbox" data-permission="Cash Sales" checked><span>Cash Sales</span></label><label class="permission"><input type="checkbox" data-permission="Card Sales" checked><span>Card Sales</span></label><label class="permission"><input type="checkbox" data-permission="Account Sales" checked><span>Account Sales</span></label><label class="permission"><input type="checkbox" data-permission="Payout" checked><span>Payout</span></label><label class="permission"><input type="checkbox" data-permission="Refund Tax Shift" checked><span>Allow Transactiion List</span></label><label class="permission"><input type="checkbox" data-permission="Line Discount" checked><span>Line Discount</span></label><label class="permission"><input type="checkbox" data-permission="Sales Discount" checked><span>Sales Discount</span></label></div><div class="permission-column"><label class="permission"><input type="checkbox" data-permission="Price Over Ride" checked><span>Allow Layby</span></label><label class="permission"><input type="checkbox" data-permission="Select Price" checked><span>Select Price</span></label><label class="permission"><input type="checkbox" data-permission="Cash Withdrawal" checked><span>Cash Withdrawal</span></label><label class="permission"><input type="checkbox" data-permission="Show Cashup Totals" checked><span>Show Cashup Totals</span></label><label class="permission"><input type="checkbox" data-permission="Access Cashup" checked><span>Access Cashup</span></label><label class="permission"><input type="checkbox" data-permission="Void Line" checked><span>Void Line</span></label><label class="permission"><input type="checkbox" data-permission="Void Sale" checked><span>Void Sale</span></label></div><div class="permission-column"><label class="permission"><input type="checkbox" data-permission="Toggle Printer" checked><span>Account Payments</span></label><label class="permission"><input type="checkbox" data-permission="Reprint Document" checked><span>Allow Sell Airtime</span></label><label class="permission"><input type="checkbox" data-permission="Allow Save Sale" checked><span>Allow Save Sale</span></label><label class="permission"><input type="checkbox" data-permission="Exit POS" checked><span>Allow Resume Sale</span></label><label class="permission"><input type="checkbox" data-permission="Split Tender" checked><span>Split Tender</span></label><label class="permission"><input type="checkbox" data-permission="Allow Price Change" checked><span>Allow Price Change</span></label><label class="permission"><input type="checkbox" data-permission="Open Drawer" checked><span>Open Drawer</span></label></div><div class="permission-column"><label class="permission"><input type="checkbox" data-permission="Allow Negative Stock"><span>Allow Price Check</span></label><label class="permission"><input type="checkbox" data-permission="Process Credit Note"><span>Process Credit Note</span></label><label class="permission"><input type="checkbox" data-permission="Reprint Invoice" checked><span>Reprint Invoice</span></label><label class="permission"><input type="checkbox" data-permission="Copy Invoice" checked><span>POS Settings</span></label></div></div>
+            <div class="status" id="statusText">Ready</div>
+        </section>
+    </main>
+
+    <div class="bo-loading" id="boLoading" aria-live="polite" aria-label="Loading">
+        <div class="bo-loading-card"><div class="bo-spinner"></div><div id="boLoadingText">Please wait...</div></div>
+    </div>
+    <div class="bo-dialog-backdrop" id="boDialog" role="dialog" aria-modal="true" aria-labelledby="boDialogTitle">
+        <div class="bo-dialog erp-modal erp-modal--compact">
+            <h3 id="boDialogTitle">Confirm action</h3><p id="boDialogMessage"></p>
+            <div class="bo-dialog-actions"><button type="button" id="boDialogCancel">Cancel</button><button type="button" class="danger" id="boDialogConfirm">Confirm</button></div>
+        </div>
+    </div>
+    <script>(() => {
+            'use strict';
+            // Resolve the central BackOffice API configuration from this page,
+            // its parent/nested frames, or its opener when launched as a popup.
+            function getCentralApiHost() {
+                const candidates = [];
+                let frame = window;
+                const visited = new Set();
+
+                while (frame && !visited.has(frame)) {
+                    visited.add(frame);
+                    candidates.push(frame);
+
+                    try {
+                        if (frame === frame.parent) break;
+                        frame = frame.parent;
+                    } catch (error) {
+                        break;
+                    }
+                }
+
+                try {
+                    if (window.opener && !visited.has(window.opener)) {
+                        candidates.push(window.opener);
+                        let openerFrame = window.opener;
+                        while (openerFrame && !visited.has(openerFrame)) {
+                            visited.add(openerFrame);
+                            try {
+                                if (openerFrame === openerFrame.parent) break;
+                                openerFrame = openerFrame.parent;
+                                if (openerFrame && !visited.has(openerFrame)) candidates.push(openerFrame);
+                            } catch (error) {
+                                break;
+                            }
+                        }
+                    }
+                } catch (error) {
+                    // Ignore an inaccessible popup opener and continue with frame candidates.
+                }
+
+                for (const candidate of candidates) {
+                    try {
+                        if (typeof candidate.apiUrl === 'function' &&
+                            typeof candidate.getApiHeaders === 'function' &&
+                            typeof candidate.apiFetch === 'function') {
+                            return candidate;
+                        }
+                    } catch (error) {
+                        // Skip inaccessible frame candidates.
+                    }
+                }
+
+                throw new Error('Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening User Group Maintenance.');
+            }
+
+            const API_HOST = getCentralApiHost();
+            const API_ROOT = String(API_HOST.apiUrl('api')).replace(/\/+$/, '');
+
+            const API = `${API_ROOT}/usergroups`;
+            const $ = id => document.getElementById(id);
+            const name = $('groupName'), status = $('statusText');
+            const erp = $('erpPermissions'), pos = $('posPermissions');
+            const loading = $('boLoading');
+            let currentId = null, currentCode = null, savedRecord = null, isNew = false;
+            let loadingCount = 0;
+
+            const permissionMap = {
+                'Process Cashbook': 'ERPProcessCashbook', 'Edit Inventory Item': 'ERPEditItem', 'Inventory Journal': 'ERPProcessInventoryJournal',
+                'Journal Entry': 'ERPJournalEntry', 'Process Stocktake': 'ERPStocktake', 'Show Inventory Quantities': 'ERPShowQty',
+                'Edit Customer Category': 'ERPCustomerCategory', 'Process Tax Invoice': 'ERPTaxinvoice', 'Activate CRM': 'ERPCRM',
+                'Activate Marketing': 'ERPMarketing', 'Activate Air Time': 'ERPAirTime', 'Activate KIP': 'ERPKIP', 'Activate AI': 'ERPAI',
+                'Allow Copy Invoice': 'ERPCopyInvoice', 'Customer Documents': 'ERPCustomerDoc', 'Customer Analysis Sales': 'ERPCustomerAnalysis',
+                'Customer Detailed Ledger': 'ERPCustomerDetailedLedger', 'Customer Balances': 'ERPCustomerBalance', 'Outstanding Quotes': 'ERPOutstandingQuote',
+                'Monthly Periodic': 'ERPCustomerMonthly', 'Customer Listing': 'ERPCustomerList', 'Customer Credit Limit': 'ERPCreditLimit',
+                'Process Credit Note': 'ERPCreditNote', 'Process Quotation': 'ERPQuotation', 'Process Sales Order': 'ERPSalesOrder',
+                'Customer Discount': 'ERPCustomerDicount', 'Customer Line Discount': 'ERPCustomerLineDiscount', 'Edit Supplier': 'ERPEditSupplier',
+                'Edit Supplier Category': 'ERPSupplierCategory', 'Process Purchase Order': 'ERPPurchaseOrder', 'Activate Order App': 'ERPOrderApp',
+                'Activate Logistics': 'ERPLogistics', 'Activate Support': 'ERPSupport', 'Activate Production': 'ERPProudction', 'Activate POS': 'ERPPOS',
+                'Hide Cost Price': 'ERPHideCostPrice', 'Update Pending Tax Invoices': 'ERPEditTaxInvoice', 'Allow Useful Functionality': 'ERPUpSell',
+                'Allow AI Chat': 'ERPAIChat', 'Allow AI Insight': 'ERPAIInsight', 'Allow Viewing Categorized Invoices': 'ERPProforma',
+                'View Financial Dashboard': 'ERPFinancialDash', 'Process Supplier Invoice': 'ERPSupplierInvoice', 'Process Goods Rec Note': 'ERPGRN',
+                'Process Return & Debit': 'ERPReturnDebit', 'Supplier Discount': 'ERPSupplierDiscount', 'Supplier Line Discount': 'ERPSupplierLineDiscount',
+                'Edit GL Account': 'ERPEditGL', 'Edit Budgets': 'ERPBudget', 'Approve GL Account': 'ERPApproveGL', 'Disallow Price Change': 'ERPEditSellingPrice',
+                'View All Transactions': 'ERPAllTransactions', 'Procurement Management': 'ERPProcurementManagement', 'Hold / Unhold Invoices': 'ERPRemoveOnHold',
+                'Bank Reconciliation': 'ERPBankRecon', 'Close Cashup with variances': 'ERPCloseCashup', 'Delete Document': 'ERPDeleteDoc',
+                'Edit Item Category': 'ERPItemCategory', 'Process Price Change': 'ERPPriceChange', 'Reports': 'ERPReports', 'Zoom Supplier': 'ERPZoomSupplier',
+                'Zoom Customer': 'ERPZoomCustomer', 'Zoom GL Account': 'ERPZoomGL', 'Zoom Inventory Item': 'ERPZoomItem', 'Edit Customer Account': 'ERPEditCustomer',
+                'Bulk Inventory Management': 'ERPBulkEdit', 'Allow Lookup for all Customers': 'ERPAllCustomers', 'Allow Invoice Discount': 'ERPGlobalDiscount',
+                'Allow Line Discount': 'ERPLineDiscount', 'Change Sales Rep': 'ERPChangeRep', 'Company Parameters': 'ERPParameters', 'User Account': 'ERPUserAccount',
+                'User Groups': 'ERPUserGroups', 'Run Year End': 'ERPRunYearEnd', 'Import Pastel DB': 'ERPImportPasteldb', 'Restore MySQL DB': 'ERPRestoreBackup',
+                'Edit Stores': 'ERPEditStore', 'Edit Document Processing Dates': 'ERPEditProcessDates', 'Issue Float': 'ERPFloat', 'Cashup': 'ERPCashup',
+                'Bind Cashup': 'ERPBlindCashup', 'Allow Used Reference': 'ERPReference', 'MRP Management': 'ERPMRP', 'Add / Edit Serial Numbers': 'ERPSerialAddEdit',
+                'Process IBT': 'ERPProcessIBT', 'Reports General Ledger': 'ERPReportsGeneralLedger', 'Reports Customers': 'ERPReportsCustomers',
+                'Reports Suppliers': 'ERPReportsSuppliers', 'Reports Inventory': 'ERPReportsInventory', 'Reports POS': 'ERPReportsPOS',
+                'Reports Laybye': 'ERPReportsLaybye', 'Reports Payouts': 'ERPReportsPayouts', 'Reports System Audit Trail': 'ERPReportsSystemAuditTrail', 'View Audit Trail': 'ERPViewAuditTrail', 'View Audit Details': 'ERPViewAuditDetails', 'Export Audit Trail': 'ERPExportAuditTrail', 'View Security Audit': 'ERPViewSecurityAudit',
+                'Reports Void Item Listing': 'ERPReportsVoidItemListing', 'Reports User Listing': 'ERPReportsUserListing', 'Reports Cash-up Summary': 'ERPReportsCashupSummary',
+                'Change Price on GRN': 'ERPGRNPriceChange', 'Enable / Disable Customers': 'ERPEnableDisableCust',
+                'Cash Sales': 'POSCashSales', 'Card Sales': 'POSCardSales', 'Account Sales': 'POSAccountSales', 'Payout': 'POSPayout',
+                'Refund Tax Shift': 'POSRefundTaxShift', 'Line Discount': 'POSLineDiscount', 'Sales Discount': 'POSSalesDiscount',
+                'Price Over Ride': 'POSPriceOverRide', 'Select Price': 'POSSelectPrice', 'Cash Withdrawal': 'POSCashWithdrawal',
+                'Show Cashup Totals': 'POSShowCashupTotals', 'Access Cashup': 'POSAccessCashup', 'Void Line': 'POSVoidLine', 'Void Sale': 'POSVoidSale',
+                'Toggle Printer': 'POSTogglePrinter', 'Reprint Document': 'POSReprintDocument', 'Allow Save Sale': 'POSAllowSaveSale', 'Exit POS': 'POSExitPOS',
+                'Split Tender': 'POSSplitTender', 'Allow Price Change': 'POSAllowPriceChange', 'Open Drawer': 'POSOpenDrawer',
+                'Allow Negative Stock': 'POSAllowNegativeStock', 'Reprint Invoice': 'POSReprintInvoice', 'Copy Invoice': 'POSCopyInvoice'
+            };
+            const checks = () => [...document.querySelectorAll('.permission input[data-permission]')];
+            const permissionKey = checkbox => {
+                const label = checkbox.dataset.permission;
+                if (checkbox.closest('#posPermissions')) {
+                    if (label === 'Line Discount') return 'POSLineDiscount';
+                    if (label === 'Process Credit Note') return 'POSCreditNote';
+                }
+                if (checkbox.closest('#erpPermissions') && label === 'Line Discount') return 'ERPLineDiscount';
+                return permissionMap[label];
+            };
+            function setStatus(message) { status.textContent = message; }
+            function showLoading(message = 'Please wait...') { loadingCount++; $('boLoadingText').textContent = message; loading.classList.add('show'); }
+            function hideLoading() { loadingCount = Math.max(0, loadingCount - 1); if (!loadingCount) loading.classList.remove('show'); }
+            function headers(json = false, extraHeaders = {}) {
+                const centralHeaders = API_HOST.getApiHeaders({
+                    Accept: 'application/json',
+                    ...extraHeaders
+                });
+
+                if (json) centralHeaders['Content-Type'] = 'application/json';
+                return centralHeaders;
+            }
+            async function api(path, options = {}) {
+                const response = await API_HOST.apiFetch(`${API}${path}`, {
+                    ...options,
+                    headers: headers(!!options.body, options.headers || {})
+                });
+                const text = await response.text(); let result = {}; try { result = text ? JSON.parse(text) : {}; } catch { result = { message: text }; }
+                if (!response.ok) throw new Error(result.message || result.title || `Request failed (${response.status})`);
+                if (result && result.success === false) throw new Error(result.message || 'The request could not be completed.');
+                return result;
+            }
+            function payloadData(result) { return result?.data ?? result; }
+            function snapshot() {
+                const data = { id: currentId, code: currentCode, name: name.value.trim() };
+                checks().forEach(c => { const key = permissionKey(c); if (key) data[key] = c.checked; });
+                return data;
+            }
+            function clearForm() { currentId = null; currentCode = null; name.value = ''; checks().forEach(c => c.checked = false); savedRecord = null; isNew = true; }
+            function applyRecord(record) {
+                if (!record) return;
+                currentId = Number(record.id ?? record.Id) || null;
+                currentCode = record.code ?? record.Code ?? null;
+                name.value = record.name ?? record.Name ?? '';
+                checks().forEach(c => { const key = permissionKey(c); if (key && Object.prototype.hasOwnProperty.call(record, key)) c.checked = !!record[key]; else c.checked = false; });
+                savedRecord = snapshot(); isNew = false;
+            }
+            async function loadById(id, message = 'Loading user group...') {
+                if (!id) { clearForm(); setStatus('No user group record is available.'); return false; }
+                showLoading(message);
+                try { const result = await api(`/${encodeURIComponent(id)}`); const record = payloadData(result); applyRecord(record); setStatus(`Loaded user group: ${name.value}`); return true; }
+                catch (e) { console.error(e); setStatus(`Could not load user group: ${e.message}`); return false; }
+                finally { hideLoading(); }
+            }
+            async function navigate(endpoint) {
+                showLoading('Loading user group...');
+                try {
+                    const result = await api(endpoint); const basic = payloadData(result);
+                    if (!basic || basic.exists === false || !(basic.id ?? basic.Id)) { setStatus('No user group found in that direction.'); return; }
+                    await loadById(basic.id ?? basic.Id);
+                } catch (e) { console.error(e); setStatus(`Navigation failed: ${e.message}`); }
+                finally { hideLoading(); }
+            }
+            function confirmDialog(title, message, confirmText = 'Confirm') {
+                return new Promise(resolve => {
+                    $('boDialogTitle').textContent = title; $('boDialogMessage').textContent = message; $('boDialogConfirm').textContent = confirmText;
+                    const backdrop = $('boDialog'); backdrop.classList.add('show');
+                    const finish = value => { backdrop.classList.remove('show'); $('boDialogCancel').removeEventListener('click', cancel); $('boDialogConfirm').removeEventListener('click', yes); backdrop.removeEventListener('click', outside); resolve(value); };
+                    const cancel = () => finish(false), yes = () => finish(true), outside = e => { if (e.target === backdrop) finish(false); };
+                    $('boDialogCancel').addEventListener('click', cancel); $('boDialogConfirm').addEventListener('click', yes); backdrop.addEventListener('click', outside);
+                });
+            }
+            function filter(q) { const term = q.toLowerCase(); document.querySelectorAll('.permission').forEach(el => el.classList.toggle('hidden', !!term && !el.textContent.toLowerCase().includes(term))); }
+
+            document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+                document.querySelectorAll('.tab').forEach(x => { const selected = x === t; x.classList.toggle('active', selected); x.setAttribute('aria-selected', selected ? 'true' : 'false'); });
+                const active = t.dataset.tab; erp.classList.toggle('hidden', active !== 'erp'); pos.classList.toggle('hidden', active !== 'pos'); $('permissionSearch').value = ''; filter('');
+            }));
+            $('permissionSearch').addEventListener('input', e => filter(e.target.value));
+            $('permissionSearchBtn').addEventListener('click', () => {
+                filter($('permissionSearch').value);
+                setStatus($('permissionSearch').value.trim()
+                    ? 'Permissions filtered. Clear the search to show all permissions.'
+                    : 'All permissions are visible.');
+                $('permissionSearch').focus();
+            });
+            $('permissionSearch').addEventListener('keydown', e => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    $('permissionSearchBtn').click();
+                }
+                if (e.key === 'Escape') {
+                    e.target.value = '';
+                    filter('');
+                    setStatus('Permission search cleared.');
+                }
+            });
+            $('allBtn').onclick = () => { checks().forEach(c => c.checked = true); setStatus('All permissions selected. Save to apply changes.'); };
+            $('noneBtn').onclick = () => { checks().forEach(c => c.checked = false); setStatus('All permissions cleared. Save to apply changes.'); };
+            $('addBtn').onclick = () => { clearForm(); setStatus('New user group — enter a group name, select permissions and Save.'); name.focus(); };
+            $('saveBtn').onclick = async () => {
+                if (loadingCount || $('saveBtn').disabled) return;
+                const data = snapshot();
+                if (!data.name) { setStatus('Group name is required.'); name.focus(); return; }
+                const creating = isNew || !currentId;
+                $('saveBtn').disabled = true;
+                showLoading(creating ? 'Creating user group...' : 'Saving user group...');
+                try {
+                    if (creating) {
+                        const created = await api('/create', { method: 'POST', body: JSON.stringify(data) });
+                        if (created.alreadyExists) { setStatus(created.message || 'User group already exists.'); return; }
+                        if (!created.id) throw new Error('Creation response did not include a group ID. Refresh before retrying.');
+                        currentId = Number(created.id);
+                        currentCode = created.code;
+                        isNew = false;
+                    } else {
+                        await api('/update', { method: 'POST', body: JSON.stringify(data) });
+                    }
+                    savedRecord = snapshot();
+                    const refreshed = await loadById(currentId, 'Refreshing saved user group...');
+                    setStatus(refreshed ? 'User group saved successfully.' : 'User group saved, but could not refresh. Reload the group to verify permissions.');
+                } catch (e) { console.error(e); setStatus(`Could not save user group: ${e.message}`); }
+                finally { hideLoading(); $('saveBtn').disabled = false; }
+            };
+            $('rejectBtn').onclick = async () => {
+                if (isNew || !currentId) { clearForm(); setStatus('New user group changes discarded.'); return; }
+                await loadById(currentId, 'Restoring saved user group...');
+            };
+            $('deleteBtn').onclick = async () => {
+                if (!currentId) { setStatus('Select a saved user group before deleting.'); return; }
+                const ok = await confirmDialog('Delete user group', `Are you sure you want to delete user group "${name.value}"?`, 'Delete group'); if (!ok) return;
+                showLoading('Deleting user group...');
+                try { await api('/delete', { method: 'POST', body: JSON.stringify({ id: currentId, name: name.value }) }); clearForm(); setStatus('User group deleted successfully.'); await navigate('/first'); }
+                catch (e) { console.error(e); setStatus(`Could not delete user group: ${e.message}`); }
+                finally { hideLoading(); }
+            };
+            $('firstBtn').onclick = () => navigate('/first');
+            $('lastBtn').onclick = () => navigate('/last');
+            $('prevBtn').onclick = () => currentId ? navigate(`/previous/${currentId}`) : navigate('/first');
+            $('nextBtn').onclick = () => currentId ? navigate(`/next/${currentId}`) : navigate('/first');
+            $('closeBtn').onclick = () => { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'BACKOFFICE_CLOSE_MODULE', module: 'usergroups' }, window.location.origin); else setStatus('Close this page to return to BackOffice.'); };
+
+            async function initialize() {
+                // The controller exposes the first record as a basic navigation DTO; fetch its full permissions next.
+                await navigate('/first');
+                if (!currentId) setStatus('No user groups found. Click Add to create the first group.');
+            }
+            initialize();
+        })();</script>
+</body>
+</html>

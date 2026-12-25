@@ -1,0 +1,53 @@
+﻿.customerTable th:nth-child(1) {
+    width: 16%
+}
+
+.customerTable th:nth-child(2) {
+    width: 35%
+}
+
+.customerTable th:nth-child(3) {
+    width: 15%
+}
+
+.customerTable th:nth-child(4) {
+    width: 15%
+}
+
+.customerTable th:nth-child(5) {
+    width: 12%
+}
+
+.customerTable th.actionCol {
+    width: 7%;
+    text-align: center
+}
+
+.customerTable td.numeric {
+    text-align: right;
+    font-variant-numeric: tabular-nums
+}
+
+.customerBalance {
+    font-weight: 700
+}
+
+.customerCredit {
+    color: var(--pos-blue-ink, #75b9ed)
+}
+
+.customerSelectBtn {
+    height: 29px;
+    min-width: 62px;
+    border: 1px solid #1685d1;
+    border-radius: 6px;
+    background: #087ac8;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer
+}
+
+    .customerSelectBtn:hover {
+        background: #1596e8
+    }

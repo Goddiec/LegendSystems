@@ -1,0 +1,3 @@
+# Keep migration resources and compiled checksum literals identical in every checkout.
+/BackOffice.API/Database/AuthMigrations/*.sql text eol=lf
+/BackOffice.API/Migrations/*.cs text eol=lf

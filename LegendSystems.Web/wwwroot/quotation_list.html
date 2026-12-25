@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Legend Systems ERP | Select Document</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --gold: #c99535;
+            --page: #f1f4f8;
+            --border: #e2e8f0;
+            --muted: #718096;
+            --text: #1e293b
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--page);
+            color: var(--text);
+            font: 12px "Segoe UI",Arial,sans-serif
+        }
+
+        .page {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 0
+        }
+
+        .header {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 17px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 19px;
+            font-weight: 750
+        }
+
+            .header small {
+                display: block;
+                color: var(--muted);
+                font-size: 10px;
+                font-weight: 500;
+                margin-top: 4px
+            }
+
+        .toolbar {
+            display: flex;
+            align-items: end;
+            gap: 10px;
+            padding: 11px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1
+        }
+
+            .field label {
+                font-weight: 700;
+                color: #52617a;
+                font-size: 10px
+            }
+
+        input {
+            height: 33px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px 9px;
+            font: 11px "Segoe UI",Arial;
+            width: 100%
+        }
+
+        .btn {
+            height: 33px;
+            padding: 0 14px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #f4f6f9;
+            color: #34445b;
+            font: 650 11px "Segoe UI",Arial;
+            cursor: pointer
+        }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: #fff
+            }
+
+        .card {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            overflow: hidden
+        }
+
+        .heading {
+            padding: 11px 13px;
+            border-bottom: 1px solid var(--border);
+            font-weight: 750;
+            color: light-dark(var(--erp-text), var(--navy));
+            display: flex;
+            justify-content: space-between
+        }
+
+        .wrap {
+            overflow: auto;
+            flex: 1
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 800px;
+            font-size: 11px
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            background: #edf2f7;
+            color: light-dark(var(--erp-text), var(--navy));
+            text-align: left;
+            padding: 10px 9px;
+            border-bottom: 1px solid #cbd5e1
+        }
+
+        td {
+            padding: 9px;
+            border-bottom: 1px solid #edf0f4;
+            color: #475569
+        }
+
+        tbody tr {
+            cursor: pointer
+        }
+
+            tbody tr:nth-child(even) {
+                background: #fafbfd
+            }
+
+            tbody tr:hover {
+                background: #eef4fb
+            }
+
+        .empty {
+            text-align: center;
+            padding: 55px 15px;
+            color: var(--muted);
+            line-height: 1.6
+        }
+
+            .empty strong {
+                display: block;
+                color: #34445b;
+                margin-bottom: 4px
+            }
+
+        .footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 10px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 10px;
+            margin-right: auto;
+            align-self: center
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+</head>
+<body>
+    <main class="page"><header class="header">SELECT DOCUMENT<small>Search and select a source document to load its items into the conversion window.</small></header><section class="toolbar"><div class="field"><label for="searchText">Document number, reference or customer</label><input id="searchText" placeholder="Enter document number, reference or customer"></div><button class="btn primary" id="searchBtn">Search</button></section><section class="card"><div class="heading"><span>Document List</span><span id="resultCount">0 documents</span></div><div class="wrap"><table><thead><tr><th>Document No.</th><th>Date</th><th>Customer Code</th><th>Customer Name</th><th>Reference</th><th>Document Total</th><th>Outstanding</th><th>Status</th></tr></thead><tbody id="rows"><tr><td colspan="8"><div class="empty"><strong>No documents loaded</strong>Enter your search and click Search. The document search API will be connected next.</div></td></tr></tbody></table></div></section><footer class="footer"><span class="hint" id="actionStatus" aria-live="polite">Double-click a document row or select it and click Use Document.</span><button class="btn" id="cancelBtn">Cancel</button><button class="btn primary" id="useBtn" disabled>Use Document</button></footer></main>
+    <script>
+        (function () {
+            'use strict';
+            let selected = null;
+            const $ = id => document.getElementById(id);
+            const params = new URLSearchParams(location.search);
+            const sourceType = params.get('sourceDocumentType') || 'Quotation';
+            const targetType = params.get('targetDocumentType') || '';
+            const customerCode = params.get('customerCode') || '';
+            const storeCode = params.get('storeCode') || '';
+            function getCentralApiHost() {
+                let frame = window;
+                const visited = [];
+
+                while (frame && !visited.includes(frame)) {
+                    visited.push(frame);
+                    try {
+                        if (typeof frame.apiUrl === 'function' &&
+                            typeof frame.getApiHeaders === 'function') {
+                            return frame;
+                        }
+                        if (frame === frame.parent) break;
+                        frame = frame.parent;
+                    } catch (_) {
+                        break;
+                    }
+                }
+
+                try {
+                    const opener = window.opener;
+                    if (opener && typeof opener.apiUrl === 'function' &&
+                        typeof opener.getApiHeaders === 'function') {
+                        return opener;
+                    }
+                } catch (_) { }
+
+                throw new Error('Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening this page.');
+            }
+
+            const API_HOST = getCentralApiHost();
+            const apiBase = API_HOST.apiUrl('api').replace(/\/+$/, '');
+            const endpoint = sourceType.toLowerCase() === 'tax invoice' ? 'invoices' : 'quotations';
+
+            // Bridge the central configuration for any nested pages opened from this document.
+            if (typeof window.apiUrl !== 'function') {
+                window.apiUrl = endpoint => API_HOST.apiUrl(endpoint);
+            }
+            if (typeof window.getApiHeaders !== 'function') {
+                window.getApiHeaders = extraHeaders => API_HOST.getApiHeaders(extraHeaders || {});
+            }
+
+            document.querySelector('.header').firstChild.textContent = 'SELECT ' + sourceType.toUpperCase();
+            document.querySelector('.header small').textContent = 'Select a ' + sourceType + (targetType ? ' to link to ' + targetType + '.' : '.');
+
+            function headers() {
+                return API_HOST.getApiHeaders({ Accept: 'application/json' });
+            }
+            function choose(q) {
+                selected = q;
+                $('useBtn').disabled = !q;
+                document.querySelectorAll('#rows tr[data-id]').forEach(r => {
+                    const active = !!q && r.dataset.id === String(q.documentNumber || '');
+                    r.dataset.selected = active ? 'true' : 'false';
+                    r.style.outline = active ? '2px solid #c99535' : 'none';
+                });
+                if (q) $('actionStatus').textContent = 'Selected ' + (q.documentNumber || 'document') + '. Click Use Document to load its items.';
+            }
+            async function search() {
+                const term = $('searchText').value.trim();
+                $('searchBtn').disabled = true;
+                $('rows').innerHTML = '<tr><td colspan="8"><div class="empty"><strong>Loading documents…</strong>Please wait.</div></td></tr>';
+                try {
+                    if (!customerCode || !storeCode) throw new Error('Customer and store must be selected before linking documents.');
+                    const url = new URL(apiBase + '/documentlinks/' + endpoint);
+                    url.searchParams.set('customerCode', customerCode);
+                    url.searchParams.set('storeCode', storeCode);
+                    if (term) url.searchParams.set('search', term);
+                    const response = await window.backOfficeFetch(url, { headers: headers(), cache: 'no-store' });
+                    const result = await response.json();
+                    if (!response.ok || result.success !== true) throw new Error(result.message || 'Unable to load documents.');
+                    window.setDocumentResults(result.data || []);
+                } catch (error) {
+                    $('rows').innerHTML = '<tr><td colspan="8"><div class="empty"><strong>Unable to load documents</strong>' + esc(error.message) + '</div></td></tr>';
+                    $('resultCount').textContent = '0 documents';
+                } finally { $('searchBtn').disabled = false; }
+            }
+            function notifyParent(message) {
+                if (window.parent && window.parent !== window) { window.parent.postMessage(message, '*'); return true; }
+                return false;
+            }
+            async function use() {
+                // Recover the selected record from the highlighted row as well as in-memory state.
+                if (!selected) {
+                    const row = document.querySelector('#rows tr[data-selected="true"]');
+                    if (row) selected = (window.__documentRows || [])[Number(row.dataset.index)] || null;
+                }
+                if (!selected) { $('actionStatus').textContent = 'Please click a document row first to select it.'; return; }
+                $('useBtn').disabled = true;
+                $('actionStatus').textContent = 'Loading items from ' + selected.documentNumber + '…';
+                try {
+                    const url = new URL(apiBase + '/documentlinks/' + encodeURIComponent(selected.documentNumber) + '/lines');
+                    url.searchParams.set('documentType', sourceType.toLowerCase() === 'tax invoice' ? 'invoice' : 'quotation');
+                    url.searchParams.set('customerCode', customerCode);
+                    url.searchParams.set('storeCode', storeCode);
+                    const response = await window.backOfficeFetch(url, { headers: headers(), cache: 'no-store' });
+                    const result = await response.json();
+                    if (!response.ok || result.success !== true) throw new Error(result.message || 'Unable to load document items.');
+                    const sourceLines = Array.isArray(result.data) ? result.data : (Array.isArray(result.lines) ? result.lines : []);
+                    if (!sourceLines.length) throw new Error('The selected document was found, but the API returned no item lines.');
+                    const lines = sourceLines.map(line => ({
+                        lineId: line.lineId,
+                        itemCode: line.itemCode,
+                        description: line.description,
+                        quotedQty: Number(line.quotedQty ?? line.quantity ?? 0),
+                        previouslyInvoiced: Number(line.previouslyInvoiced || 0),
+                        outstandingQty: Number(line.outstandingQty ?? line.quantity ?? 0),
+                        unitPrice: Number(line.exclPrice ?? line.unitPrice ?? 0),
+                        inclPrice: Number(line.inclPrice || 0),
+                        taxPercent: Number(line.taxPercent || 0),
+                        taxCode: line.taxCode || '',
+                        discountPercent: Number(line.discountPercent || 0),
+                        costPrice: Number(line.costPrice || 0),
+                        unit: line.unit || 'EA',
+                        lineType: line.lineType || 'I',
+                        invoiceNow: 0
+                    }));
+                    const payload = { ...selected, items: lines };
+                    $('actionStatus').textContent = 'Loaded ' + lines.length + ' item line(s). Sending them to the conversion page…';
+                    if (!notifyParent({ type: 'quotation:selected', quotation: payload, items: lines })) throw new Error('The conversion page could not be reached.');
+                    $('actionStatus').textContent = 'Items sent successfully. Returning to the conversion page…';
+                } catch (error) {
+                    $('actionStatus').textContent = 'Unable to use document: ' + error.message;
+                    $('useBtn').disabled = false;
+                }
+            }
+            $('searchBtn').addEventListener('click', search);
+            $('searchText').addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
+            $('useBtn').addEventListener('click', use);
+            $('cancelBtn').addEventListener('click', () => { if (!notifyParent({ type: 'quotation:cancel' })) window.close(); });
+            window.setDocumentResults = function (list) {
+                const rows = $('rows');
+                if (!Array.isArray(list) || !list.length) {
+                    rows.innerHTML = '<tr><td colspan="8"><div class="empty"><strong>No documents found</strong>No matching ' + esc(sourceType.toLowerCase()) + ' documents are available for this customer and store.</div></td></tr>';
+                    $('resultCount').textContent = '0 documents'; choose(null); return;
+                }
+                $('resultCount').textContent = list.length + ' documents';
+                window.__documentRows = list;
+                rows.innerHTML = list.map((q, i) => `<tr data-id="${esc(q.documentNumber)}" data-index="${i}"><td>${esc(q.documentNumber)}</td><td>${esc(q.date)}</td><td>${esc(q.customerCode)}</td><td>${esc(q.customerName)}</td><td>${esc(q.reference)}</td><td>${money(q.total)}</td><td>${money(q.outstanding)}</td><td>${esc(q.status)}</td></tr>`).join('');
+                rows.querySelectorAll('tr[data-index]').forEach(r => {
+                    const q = list[Number(r.dataset.index)];
+                    r.addEventListener('click', () => choose(q));
+                    r.addEventListener('dblclick', () => { choose(q); use(); });
+                });
+                choose(null);
+            };
+            function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+            function money(v) { return 'R' + Number(v || 0).toFixed(2); }
+            document.addEventListener('keydown', e => { if (e.key === 'Escape') { if (!notifyParent({ type: 'quotation:cancel' })) window.close(); } });
+            search();
+        })();
+    </script>
+</body>
+</html>

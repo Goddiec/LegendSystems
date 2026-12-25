@@ -1,0 +1,412 @@
+﻿* {
+    box-sizing: border-box
+}
+
+html, body.itemSearchPage {
+    height: 100%;
+    margin: 0;
+    background: var(--pos-surface, #151b22);
+    color: var(--pos-ink, #edf3f8);
+    font: 13px "Segoe UI",Arial,sans-serif;
+    overflow: hidden
+}
+
+.itemSearchApp {
+    height: 100vh;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden
+}
+
+.itemSearchHeader {
+    height: 62px;
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    background: var(--pos-surface, #111820);
+    border-bottom: 1px solid var(--pos-border, #334251)
+}
+
+.itemSearchBrand {
+    display: flex;
+    align-items: center;
+    gap: 11px
+}
+
+.itemSearchMark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg,#0b91e5,#075a98);
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    font-weight: bold
+}
+
+.itemSearchBrand strong {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 1px
+}
+
+.itemSearchBrand small {
+    display: block;
+    color: var(--pos-muted, #91a5b9);
+    font-size: 10px;
+    margin-top: 3px
+}
+
+.itemSearchClose {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--pos-border, #435364);
+    border-radius: 7px;
+    background: var(--pos-surface, #26323e);
+    color: var(--pos-ink, #e7eef5);
+    font-size: 22px;
+    cursor: pointer
+}
+
+.itemSearchContent {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 1500px;
+    width: 100%;
+    margin: 0 auto;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden
+}
+
+.itemSearchTitle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between
+}
+
+    .itemSearchTitle h1 {
+        margin: 0;
+        font-size: 23px;
+        font-weight: 700
+    }
+
+    .itemSearchTitle p {
+        margin: 6px 0 0;
+        color: var(--pos-muted, #9aabba);
+        font-size: 12px
+    }
+
+.itemSearchCount {
+    padding: 8px 12px;
+    border: 1px solid var(--pos-border, #354554);
+    border-radius: 8px;
+    background: var(--pos-surface, #202b36);
+    color: var(--pos-ink, #b9c9d8);
+    font-size: 11px
+}
+
+.itemSearchToolbar {
+    display: flex;
+    gap: 10px;
+    align-items: center
+}
+
+.itemSearchInputWrap {
+    height: 42px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    background: var(--pos-surface, #202a34);
+    border: 1px solid #405164;
+    border-radius: 8px
+}
+
+    .itemSearchInputWrap > span {
+        font-size: 22px;
+        color: var(--pos-blue-ink, #75b9e9)
+    }
+
+    .itemSearchInputWrap input {
+        flex: 1;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: #fff;
+        font-size: 12px
+    }
+
+        .itemSearchInputWrap input::placeholder {
+            color: var(--pos-muted, #8092a3)
+        }
+
+    .itemSearchInputWrap button {
+        border: 0;
+        background: transparent;
+        color: var(--pos-muted, #9caebb);
+        font-size: 20px;
+        cursor: pointer
+    }
+
+.itemSearchToolbar select {
+    height: 42px;
+    padding: 0 12px;
+    border: 1px solid #405164;
+    border-radius: 8px;
+    background: var(--pos-soft, #202a34);
+    color: var(--pos-ink, #e5edf5);
+    outline: none
+}
+
+.itemTableWrap {
+    background: var(--pos-surface, #1d2731);
+    border: 1px solid var(--pos-border, #374655);
+    border-radius: 10px;
+    overflow: hidden;
+    min-height: 0;
+    flex: 1;
+    position: relative
+}
+
+.itemTable {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed
+}
+
+    .itemTable thead {
+        background: var(--pos-soft, #2a3744)
+    }
+
+    .itemTable th {
+        height: 44px;
+        padding: 0 14px;
+        text-align: left;
+        color: var(--pos-ink, #d9e4ee);
+        font-size: 11px;
+        font-weight: 700;
+        border-bottom: 1px solid var(--pos-border, #415262)
+    }
+
+        .itemTable th.numeric, .itemTable td.numeric {
+            text-align: right
+        }
+
+        .itemTable th:nth-child(1) {
+            width: 15%
+        }
+
+        .itemTable th:nth-child(2) {
+            width: 39%
+        }
+
+        .itemTable th:nth-child(3) {
+            width: 13%
+        }
+
+        .itemTable th:nth-child(4) {
+            width: 13%
+        }
+
+        .itemTable th:nth-child(5) {
+            width: 13%
+        }
+
+        .itemTable th.actionCol {
+            width: 7%;
+            text-align: center
+        }
+
+    .itemTable td {
+        height: 48px;
+        padding: 0 14px;
+        border-bottom: 1px solid var(--pos-border, #2d3a46);
+        color: var(--pos-ink, #cbd7e2);
+        font-size: 12px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap
+    }
+
+    .itemTable tbody tr:hover {
+        background: var(--pos-hover, #253544)
+    }
+
+.itemCode {
+    color: var(--pos-blue-ink, #64b8f3);
+    font-weight: 700;
+    letter-spacing: .2px
+}
+
+.itemDescription {
+    color: var(--pos-ink, #f0f4f8);
+    font-weight: 500
+}
+
+.stockQty {
+    font-variant-numeric: tabular-nums
+}
+
+.stockLow {
+    color: var(--pos-red-ink, #ffb56b) !important
+}
+
+.stockAvailable {
+    color: var(--pos-green-ink, #62d99b) !important
+}
+
+.itemSelectBtn {
+    height: 29px;
+    min-width: 62px;
+    border: 1px solid #1685d1;
+    border-radius: 6px;
+    background: #087ac8;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer
+}
+
+    .itemSelectBtn:hover {
+        background: #1596e8
+    }
+
+.itemEmpty {
+    position: absolute;
+    inset: 44px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--pos-muted, #94a6b6)
+}
+
+    .itemEmpty div {
+        font-size: 32px;
+        color: var(--pos-muted, #5c7d98)
+    }
+
+    .itemEmpty strong {
+        font-size: 14px;
+        color: var(--pos-ink, #d8e2eb)
+    }
+
+    .itemEmpty span {
+        font-size: 11px
+    }
+
+.itemPagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--pos-muted, #9aabba);
+    font-size: 11px
+}
+
+.paginationControls {
+    display: flex;
+    align-items: center;
+    gap: 5px
+}
+
+    .paginationControls button {
+        height: 32px;
+        min-width: 32px;
+        padding: 0 10px;
+        border: 1px solid var(--pos-border, #394a5a);
+        border-radius: 6px;
+        background: var(--pos-surface, #202b36);
+        color: var(--pos-ink, #d9e4ed);
+        cursor: pointer
+    }
+
+        .paginationControls button:hover:not(:disabled) {
+            background: var(--pos-hover, #2e4253);
+            border-color: #5b7891
+        }
+
+        .paginationControls button:disabled {
+            opacity: .35;
+            cursor: not-allowed
+        }
+
+#pageNumbers {
+    display: flex;
+    gap: 4px
+}
+
+    #pageNumbers button {
+        min-width: 32px;
+        padding: 0
+    }
+
+        #pageNumbers button.active {
+            background: #087ac8;
+            border-color: #087ac8;
+            color: white
+        }
+
+@media(max-width:850px) {
+    .itemSearchContent {
+        padding: 12px
+    }
+
+    .itemTableWrap {
+        overflow: auto
+    }
+
+    .itemTable {
+        min-width: 850px
+    }
+
+    .itemPagination {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start
+    }
+
+    .itemSearchTitle h1 {
+        font-size: 19px
+    }
+}
+
+/* Modal lookup: fixed viewport, no internal page scrollbar */
+.itemSearchPage .itemSearchApp, .itemSearchPage .itemSearchContent {
+    overflow: hidden
+}
+
+.itemSearchPage .itemSearchClose {
+    flex-shrink: 0
+}
+
+/* Double-click an item row to add it to the sale */
+.itemTable tbody tr {
+    cursor: pointer;
+}
+
+    .itemTable tbody tr:hover {
+        background: rgba(0, 123, 255, .10);
+    }
+
+.itemSelectBtn {
+    cursor: pointer;
+}
+
+.loadingCell {
+    padding: 24px;
+    text-align: center;
+    color: var(--muted,#9fb3c8)
+}
+
+.errorCell {
+    color: var(--pos-red-ink, #ff6576)
+}

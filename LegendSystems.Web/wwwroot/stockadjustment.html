@@ -1,0 +1,2880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Legend Systems ERP | Stock Adjustment</title>
+    <style>
+        :root {
+            --navy: #18181B;
+            --navy2: #27272A;
+            --gold: #9333EA;
+            --page: #eef0e9;
+            --surface: #fffefa;
+            --surface2: #f7f7f3;
+            --border: #e5e0d4;
+            --text: #17243b;
+            --muted: #748096;
+            --green: #10b981;
+            --red: #ef476f;
+            --purple: #9878e8;
+            --shadow: 0 8px 24px rgba(17,31,57,.06)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0
+        }
+
+        body {
+            padding: 14px;
+            background: var(--page);
+            color: var(--text);
+            font: 12px "Segoe UI",Arial,sans-serif
+        }
+
+        button, input, select, textarea {
+            font: inherit
+        }
+
+        .page {
+            width: 100%;
+            height: calc(100vh - 28px);
+            min-height: 420px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden
+        }
+
+        .heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 17px 10px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .heading-left {
+            min-width: 0
+        }
+
+        .eyebrow {
+            display: block;
+            margin-bottom: 4px;
+            color: #bd8b22;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            text-transform: uppercase
+        }
+
+        h1 {
+            font-size: 19px;
+            line-height: 1.2;
+            margin: 0;
+            color: var(--navy);
+            font-weight: 750
+        }
+
+        .heading-note {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .status {
+            padding: 6px 11px;
+            border: 1px solid #ccebd9;
+            border-radius: 18px;
+            background: #e8f7ef;
+            color: #167a55;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+            padding: 8px 16px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .tool {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 30px;
+            padding: 0 9px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            background: #fff;
+            color: #344158;
+            font-weight: 650;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+            .tool:hover {
+                background: #f3f5f8;
+                border-color: #dce1e9
+            }
+
+            .tool.primary {
+                background: var(--green);
+                color: #fff
+            }
+
+            .tool.danger {
+                background: var(--red);
+                color: #fff
+            }
+
+            .tool.accent {
+                background: var(--purple);
+                color: #fff
+            }
+
+            .tool .ico {
+                width: 18px;
+                height: 18px;
+                display: inline-grid;
+                place-items: center;
+                border-radius: 5px;
+                background: #e9edf3;
+                color: var(--navy2);
+                font-size: 11px;
+                font-weight: 800
+            }
+
+            .tool.primary .ico, .tool.danger .ico, .tool.accent .ico {
+                background: #ffffff30;
+                color: #fff
+            }
+
+        .search {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            min-width: 180px;
+            width: min(270px,100%);
+            height: 30px;
+            border: 1px solid #cfd4dc;
+            border-radius: 7px;
+            padding: 0 8px;
+            background: #fff
+        }
+
+            .search input {
+                border: 0 !important;
+                box-shadow: none !important;
+                height: 26px !important;
+                padding: 0 !important
+            }
+
+            .search span {
+                color: #748096;
+                font-size: 17px
+            }
+
+        .content {
+            padding: 12px 16px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+            min-height: 0
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: minmax(280px,1fr) minmax(230px,1fr);
+            gap: 14px;
+            padding: 0 0 10px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .field {
+            display: grid;
+            grid-template-columns: 65px minmax(0,1fr);
+            gap: 8px;
+            align-items: center;
+            min-width: 0
+        }
+
+        label {
+            color: #43516a;
+            font-size: 12px;
+            white-space: nowrap
+        }
+
+        input, select {
+            height: 32px;
+            width: 100%;
+            min-width: 0;
+            padding: 5px 9px;
+            border: 1px solid #cfd4dc;
+            border-radius: 7px;
+            background: #fff;
+            color: #24334c;
+            outline: none
+        }
+
+            input:focus, select:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 2px #9333EA22
+            }
+
+            input[readonly] {
+                background: #f8f9fb;
+                color: #657187
+            }
+
+        .batch-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px
+        }
+
+        .batch-title {
+            font-size: 13px;
+            font-weight: 750;
+            color: var(--navy)
+        }
+
+        .batch-tag {
+            padding: 4px 9px;
+            border-radius: 12px;
+            background: var(--gold-soft,#fbf4df);
+            color: #8b6418;
+            border: 1px solid #f0dfb4;
+            font-size: 10px;
+            font-weight: 750
+        }
+
+        .grid-wrap {
+            flex: 1;
+            min-height: 100px;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fff
+        }
+
+        table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: fixed
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            background: var(--navy2);
+            color: #fff;
+            text-align: left;
+            font-weight: 650;
+            font-size: 11px;
+            padding: 9px 7px;
+            border-right: 1px solid #ffffff24;
+            line-height: 1.25
+        }
+
+        tbody td {
+            padding: 4px 4px;
+            border-bottom: 1px solid #edf0f3;
+            border-right: 1px solid #f0f1f3;
+            background: #fff
+        }
+
+        tbody tr:hover td {
+            background: #faf8f1
+        }
+
+        tbody tr.selected td {
+            background: #fbf4df
+        }
+
+        tbody input {
+            height: 28px;
+            border-radius: 5px;
+            padding: 4px 6px;
+            font-size: 11px;
+            border-color: #e0e4e9
+        }
+
+            tbody input.num {
+                text-align: right;
+                font-variant-numeric: tabular-nums
+            }
+
+            tbody input[readonly] {
+                background: #f7f8fa
+            }
+
+            tbody input.contra:disabled {
+                background: #f1f3f5;
+                color: #596579;
+                opacity: 1;
+                cursor: not-allowed;
+            }
+
+        .c-code {
+            width: 112px
+        }
+
+        .c-desc {
+            width: auto
+        }
+
+        .c-contra {
+            width: 95px
+        }
+
+        .c-ref {
+            width: 105px
+        }
+
+        .c-small {
+            width: 76px
+        }
+
+        .c-value {
+            width: 95px
+        }
+
+        .c-edit {
+            width: 52px
+        }
+
+        .row-edit {
+            width: 100%;
+            height: 27px;
+            border: 1px solid #dce1e9;
+            border-radius: 5px;
+            background: #f5f6f8;
+            color: #34445f;
+            cursor: pointer
+        }
+
+        .row-delete {
+            width: 100%;
+            height: 27px;
+            border: 1px solid #f0caca;
+            border-radius: 5px;
+            background: #fff3f3;
+            color: #b42318;
+            font-size: 10px;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        .grid-wrap:focus {
+            outline: none;
+            outline-offset: 0;
+        }
+
+        tbody input.code[readonly], tbody input.desc[readonly] {
+            background: #f7f8fa;
+            color: #34445f;
+            cursor: default;
+        }
+
+        .bottom {
+            display: grid;
+            grid-template-columns: 110px minmax(180px,1fr) 190px;
+            gap: 7px;
+            align-items: center
+        }
+
+            .bottom input {
+                height: 31px
+            }
+
+            .bottom .total {
+                text-align: right;
+                font-weight: 750;
+                color: var(--navy);
+                background: #f8f9fb
+            }
+
+        .footer {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding-top: 2px
+        }
+
+            .footer .tool {
+                min-width: 125px;
+                min-height: 32px
+            }
+
+            .footer .cancel {
+                margin-left: auto
+            }
+
+        .hint {
+            color: var(--muted);
+            font-size: 10px;
+            margin-left: 3px
+        }
+
+        @media(max-width:760px) {
+            body {
+                padding: 7px
+            }
+
+            .page {
+                height: calc(100vh - 14px)
+            }
+
+            .heading {
+                padding: 10px
+            }
+
+            .toolbar {
+                padding: 7px 10px
+            }
+
+            .content {
+                padding: 10px
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+                gap: 7px
+            }
+
+            .bottom {
+                grid-template-columns: 1fr 1fr
+            }
+
+                .bottom .total {
+                    grid-column: 1/-1
+                }
+
+            .footer {
+                flex-wrap: wrap
+            }
+
+                .footer .tool {
+                    flex: 1;
+                    min-width: 105px
+                }
+
+                .footer .cancel {
+                    margin-left: 0
+                }
+
+            .search {
+                order: 2;
+                margin-left: 0;
+                width: 100%
+            }
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: #fff
+            }
+
+            .page {
+                height: auto;
+                min-height: 0;
+                border: 0;
+                box-shadow: none
+            }
+
+            .toolbar, .footer, .search, .c-edit, .batch-tag {
+                display: none !important
+            }
+
+            .grid-wrap {
+                overflow: visible;
+                border: 1px solid #999
+            }
+
+            table {
+                min-width: 0
+            }
+
+            thead th {
+                position: static
+            }
+        }
+
+        /* Legend Systems ERP reference styling - aligned with Process Cashbook */
+        :root {
+            --navy: #172b4d;
+            --navy2: #243d63;
+            --gold: #c99535;
+            --page: #f2f5f9;
+            --surface: #ffffff;
+            --surface2: #f8fafc;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #718096;
+            --green: #16845b;
+            --red: #c74755;
+            --purple: #7457c5;
+            --shadow: 0 3px 12px rgba(22,39,66,.05);
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text);
+            background: var(--page);
+        }
+
+        body {
+            padding: 10px;
+        }
+
+        .page {
+            width: 100%;
+            height: calc(100vh - 20px);
+            min-height: 520px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            background: var(--page);
+        }
+
+        .heading {
+            display: none !important;
+        }
+
+        .toolbar {
+            min-height: 48px;
+            padding: 8px 12px;
+            gap: 6px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tool {
+            min-height: 31px;
+            padding: 0 11px;
+            gap: 6px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #f4f6f9;
+            color: #34445b;
+            font-size: 11px;
+            font-weight: 650;
+        }
+
+            .tool:hover {
+                background: #edf1f6;
+                border-color: #cbd5e1;
+            }
+
+            .tool.primary {
+                background: #16845b;
+                border-color: #16845b;
+                color: #fff;
+            }
+
+            .tool.danger {
+                background: #c74755;
+                border-color: #c74755;
+                color: #fff;
+            }
+
+            .tool.accent {
+                background: #f3f0ff;
+                border-color: #ded5ff;
+                color: #6545bd;
+            }
+
+            .tool .ico {
+                width: 17px;
+                height: 17px;
+                border-radius: 4px;
+                font-size: 10px;
+            }
+
+        .search {
+            height: 31px;
+            min-width: 190px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+
+            .search input {
+                height: 27px !important;
+                font-size: 11px;
+            }
+
+        .content {
+            padding: 10px 12px 12px;
+            gap: 9px;
+            background: var(--page);
+        }
+
+        .filters {
+            grid-template-columns: minmax(280px,1fr) minmax(220px,1fr);
+            gap: 10px;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(22,39,66,.04);
+        }
+
+        .field {
+            grid-template-columns: 65px minmax(0,1fr);
+            gap: 7px;
+        }
+
+        label {
+            color: #43536b;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        input, select {
+            height: 32px;
+            padding: 5px 9px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #fff;
+            color: #24334c;
+            font-size: 11px;
+        }
+
+            input:focus, select:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 2px #c9953520;
+            }
+
+            input[readonly] {
+                background: #f1f5f9;
+                color: #64748b;
+            }
+
+        .batch-heading {
+            padding: 1px 2px;
+            min-height: 25px;
+        }
+
+        .batch-title {
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: .25px;
+        }
+
+        .batch-tag {
+            padding: 4px 9px;
+            border: 1px solid #ead9b5;
+            border-radius: 6px;
+            background: #fbf5e8;
+            color: #8b6418;
+            font-size: 10px;
+            font-weight: 750;
+        }
+
+        .grid-wrap {
+            min-height: 150px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            box-shadow: 0 2px 8px rgba(22,39,66,.035);
+            background: #fff;
+        }
+
+        table {
+            min-width: 1050px;
+            font-size: 11px;
+        }
+
+        thead th {
+            padding: 9px 8px;
+            background: #f1f5f9;
+            color: var(--navy);
+            font-size: 10px;
+            font-weight: 750;
+            border-right: 1px solid #e5eaf1;
+            border-bottom: 1px solid #dbe3ee;
+        }
+
+        tbody td {
+            padding: 4px;
+            border-bottom: 1px solid #e8edf3;
+            border-right: 1px solid #edf1f5;
+        }
+
+        tbody tr:hover td {
+            background: #f8fafc;
+        }
+
+        tbody tr.selected td {
+            background: #e9eff8;
+        }
+
+        tbody input {
+            height: 29px;
+            padding: 4px 6px;
+            border: 1px solid #d9e1eb;
+            border-radius: 5px;
+            font-size: 11px;
+        }
+
+            tbody input:focus {
+                border-color: var(--gold);
+            }
+
+            tbody input[readonly] {
+                background: #f1f5f9;
+                color: #64748b;
+            }
+
+        .row-edit {
+            height: 28px;
+            border: 1px solid #d5deea;
+            border-radius: 5px;
+            background: #f4f6f9;
+            color: var(--navy);
+            font-size: 10px;
+            font-weight: 650;
+        }
+
+        .bottom {
+            grid-template-columns: 110px minmax(180px,1fr) 190px;
+            gap: 7px;
+            padding: 8px 9px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(22,39,66,.04);
+        }
+
+            .bottom input {
+                height: 31px;
+            }
+
+            .bottom .total {
+                color: var(--navy);
+                background: #f1f5f9;
+            }
+
+        .footer {
+            gap: 6px;
+            padding: 8px 9px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(22,39,66,.04);
+        }
+
+            .footer .tool {
+                min-width: 100px;
+                min-height: 31px;
+            }
+
+            .footer .cancel {
+                margin-left: auto;
+            }
+
+        .hint {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        @media(max-width:760px) {
+            body {
+                padding: 5px;
+            }
+
+            .page {
+                height: calc(100vh - 10px);
+                min-height: 480px;
+            }
+
+            .toolbar {
+                padding: 7px 9px;
+            }
+
+            .content {
+                padding: 8px;
+                gap: 8px;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .bottom {
+                grid-template-columns: 1fr 1fr;
+            }
+
+                .bottom .total {
+                    grid-column: 1/-1;
+                }
+
+            .footer .tool {
+                flex: 1;
+                min-width: 105px;
+            }
+
+            .footer .cancel {
+                margin-left: 0;
+            }
+
+            .search {
+                order: 2;
+                margin-left: 0;
+                width: 100%;
+            }
+
+            .hint {
+                width: 100%;
+                margin: 2px 0;
+            }
+        }
+
+        /* Restore the page heading to match Product Maintenance */
+        .heading {
+            display: flex !important;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            min-height: 96px;
+            height: auto;
+            flex: 0 0 auto;
+            margin: 14px 14px 10px;
+            padding: 15px 17px;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #c99535;
+            border-radius: 13px;
+            background: #fff;
+            box-shadow: 0 3px 10px rgba(23,43,77,.045);
+        }
+
+        .heading-left {
+            min-width: 0;
+        }
+
+        .eyebrow {
+            display: block;
+            margin: 0 0 4px;
+            color: #c99535;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+        }
+
+        .heading h1 {
+            margin: 0;
+            color: #172b4d;
+            font-size: 21px;
+            line-height: 1.25;
+            font-weight: 800;
+            letter-spacing: -.3px;
+        }
+
+        .heading-note {
+            margin: 4px 0 0;
+            color: #718096;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            min-height: 28px;
+            padding: 0 12px;
+            border: 1px solid #c8ead9;
+            border-radius: 20px;
+            background: #effaf4;
+            color: #16845b;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        @media(max-width:760px) {
+            .heading {
+                display: flex !important;
+                min-height: 82px;
+                margin: 8px 8px 8px;
+                padding: 12px;
+            }
+
+                .heading h1 {
+                    font-size: 18px;
+                }
+        }
+
+
+        .item-code-cell {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            min-width: 150px;
+        }
+
+            .item-code-cell .code {
+                min-width: 0;
+                width: 100%;
+            }
+
+        .item-lookup-btn {
+            flex: 0 0 30px;
+            width: 30px;
+            height: 29px;
+            border: 1px solid #d5deea;
+            border-radius: 6px;
+            background: #f7f9fc;
+            color: #17345b;
+            cursor: pointer;
+            font-size: 20px;
+            line-height: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .item-lookup-btn:hover {
+                background: #eaf0f8;
+                border-color: #b9c8dc;
+            }
+
+        .item-lookup-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(13, 27, 48, .48);
+            backdrop-filter: blur(3px);
+        }
+
+            .item-lookup-overlay.show {
+                display: flex;
+            }
+
+        .item-lookup-window {
+            background: #fff;
+            border: 1px solid #d9e0e9;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 24px 70px rgba(10, 25, 45, .28);
+        }
+
+            .item-lookup-window iframe {
+                display: block;
+                border: 0;
+                background: #fff;
+            }
+
+        .customer-loading-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100010;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15,29,52,.34);
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .2s ease, visibility .2s ease;
+        }
+
+            .customer-loading-overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+
+        .customer-loading-card {
+            min-width: 210px;
+            padding: 24px 30px;
+            background: #fff;
+            border: 1px solid rgba(255,255,255,.7);
+            border-radius: 16px;
+            box-shadow: 0 18px 55px rgba(8,22,45,.22);
+            text-align: center;
+        }
+
+        .customer-loading-spinner {
+            width: 34px;
+            height: 34px;
+            margin: 0 auto 13px;
+            border: 3px solid #e5eaf1;
+            border-top-color: #c99535;
+            border-right-color: #172b4d;
+            border-radius: 50%;
+            animation: customerSpin .8s linear infinite;
+        }
+
+        .customer-loading-title {
+            margin: 0 0 7px;
+            color: #172b4d;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .customer-loading-message {
+            margin: 0;
+            color: #718096;
+            font-size: 11px;
+        }
+
+        @keyframes customerSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        tbody input.avg:disabled {
+            background: #edf1f5;
+            color: #596579;
+            opacity: 1;
+            cursor: not-allowed;
+        }
+    </style>
+
+    <style>
+        /* BackOffice confirmation popup - matching Process Customer */
+        .confirm-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15,27,46,.38);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100020; /* Must appear above the Settings modal and loading layer. */
+            padding: 18px;
+        }
+
+            .confirm-overlay.show {
+                display: flex;
+            }
+
+        .confirm-dialog {
+            background: #fff;
+            border: 1px solid #dbe3ee;
+            border-radius: 10px;
+            box-shadow: 0 18px 55px rgba(15,27,46,.22);
+            overflow: hidden;
+            animation: confirmIn .14s ease-out;
+        }
+
+        @keyframes confirmIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px) scale(.985);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .confirm-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 17px 10px;
+        }
+
+        .confirm-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #fff4e5;
+            color: #bd7b16;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex: none;
+        }
+
+        .confirm-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #172b4d;
+        }
+
+        .confirm-message {
+            padding: 0 17px 17px 57px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        .confirm-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 11px 15px;
+            background: #f8fafc;
+            border-top: 1px solid #e8edf3;
+        }
+
+            .confirm-actions button {
+                height: 31px;
+                padding: 0 13px;
+                border-radius: 6px;
+                font: 600 11px "Segoe UI",Arial,sans-serif;
+                cursor: pointer;
+            }
+
+        .confirm-cancel {
+            background: #fff;
+            border: 1px solid #d7e0eb;
+            color: #334155;
+        }
+
+        .confirm-ok {
+            background: #c74755;
+            border: 1px solid #c74755;
+            color: #fff;
+        }
+
+        .confirm-actions button:focus-visible {
+            outline: 2px solid #8aa9d6;
+            outline-offset: 2px;
+        }
+    </style>
+
+
+    <style>
+        /* Dedicated batch print layout */
+        #stockAdjustmentPrint {
+            display: none;
+        }
+
+        @media print {
+            @page {
+                size: landscape;
+                margin: 12mm;
+            }
+
+            body {
+                padding: 0 !important;
+                background: #fff !important;
+                color: #111 !important;
+            }
+
+                body > * {
+                    display: none !important;
+                }
+
+            #stockAdjustmentPrint {
+                display: block !important;
+                font: 10pt Arial,sans-serif;
+                color: #111;
+            }
+
+                #stockAdjustmentPrint h1 {
+                    font-size: 18pt;
+                    margin: 0 0 5px;
+                    color: #172b4d;
+                }
+
+                #stockAdjustmentPrint .print-subtitle {
+                    color: #555;
+                    margin-bottom: 16px;
+                }
+
+                #stockAdjustmentPrint .print-meta {
+                    display: grid;
+                    grid-template-columns: repeat(3,1fr);
+                    gap: 8px;
+                    margin: 12px 0 16px;
+                }
+
+                    #stockAdjustmentPrint .print-meta div {
+                        border: 1px solid #bbb;
+                        padding: 7px;
+                    }
+
+                #stockAdjustmentPrint table {
+                    width: 100%;
+                    min-width: 0;
+                    border-collapse: collapse;
+                    table-layout: auto;
+                    font-size: 8pt;
+                }
+
+                #stockAdjustmentPrint th {
+                    background: #e9eef5 !important;
+                    color: #172b4d !important;
+                    font-weight: bold;
+                }
+
+                #stockAdjustmentPrint th, #stockAdjustmentPrint td {
+                    border: 1px solid #999;
+                    padding: 6px 5px;
+                    text-align: left;
+                }
+
+                    #stockAdjustmentPrint td.num, #stockAdjustmentPrint th.num {
+                        text-align: right;
+                    }
+
+                #stockAdjustmentPrint tfoot td {
+                    font-weight: bold;
+                    background: #f2f5f9 !important;
+                }
+
+                #stockAdjustmentPrint .print-footer {
+                    margin-top: 24px;
+                    display: flex;
+                    justify-content: space-between;
+                    color: #555;
+                    font-size: 8pt;
+                }
+        }
+    </style>
+
+
+    <style>
+        /* Legend Systems ERP settings modal */
+        .stock-settings-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(12,24,43,.52);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100005
+        }
+
+            .stock-settings-overlay.show {
+                display: flex
+            }
+
+        .stock-settings-dialog {
+            background: #fff;
+            border: 1px solid #dce3ec;
+            border-radius: 14px;
+            box-shadow: 0 24px 70px rgba(8,22,43,.28);
+            overflow: hidden;
+            color: #172b4d;
+            animation: settingsModalIn .18s ease-out
+        }
+
+        @keyframes settingsModalIn {
+            from {
+                opacity: 0;
+                transform: translateY(9px) scale(.985)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        .stock-settings-titlebar {
+            min-height: 76px;
+            background: linear-gradient(120deg,#18181B,#1d3152);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            color: #fff;
+            border-bottom: 3px solid #9333EA
+        }
+
+            .stock-settings-titlebar .title-left {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                min-width: 0
+            }
+
+            .stock-settings-titlebar .app-mark {
+                width: 38px;
+                height: 38px;
+                display: grid;
+                place-items: center;
+                border-radius: 10px;
+                background: rgba(147,51,234,.16);
+                border: 1px solid rgba(147,51,234,.45);
+                color: #C4B5FD;
+                font-size: 18px;
+                flex: none
+            }
+
+        .stock-settings-heading {
+            font-size: 15px;
+            font-weight: 750;
+            letter-spacing: .1px;
+            color: #fff
+        }
+
+        .stock-settings-subtitle {
+            font-size: 11px;
+            color: #c4cede;
+            margin-top: 4px
+        }
+
+        .stock-settings-close {
+            width: 30px;
+            height: 30px;
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 7px;
+            background: rgba(255,255,255,.08);
+            color: #fff;
+            font-size: 20px;
+            line-height: 1;
+            cursor: pointer
+        }
+
+            .stock-settings-close:hover {
+                background: rgba(255,255,255,.17)
+            }
+
+        .stock-settings-body {
+            padding: 20px;
+            font-size: 12px
+        }
+
+        .stock-settings-section-title {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.15px;
+            text-transform: uppercase;
+            color: #a87920;
+            margin: 0 0 12px
+        }
+
+        .stock-settings-row {
+            display: grid;
+            grid-template-columns: 105px minmax(0,1fr);
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 18px
+        }
+
+            .stock-settings-row label.row-label, .stock-settings-store label {
+                font-weight: 650;
+                color: #43516a
+            }
+
+        .stock-settings-account {
+            display: grid;
+            grid-template-columns: 145px minmax(0,1fr);
+            gap: 8px
+        }
+
+            .stock-settings-account input, .stock-settings-store input {
+                height: 36px;
+                border: 1px solid #d4dce7;
+                border-radius: 7px;
+                padding: 7px 10px;
+                font-size: 12px;
+                min-width: 0;
+                color: #24334c;
+                background: #fff
+            }
+
+                .stock-settings-account input:focus, .stock-settings-store input:focus {
+                    outline: none;
+                    border-color: #c99a39;
+                    box-shadow: 0 0 0 3px rgba(147,51,234,.13)
+                }
+
+        .stock-settings-account-code-wrap {
+            position: relative
+        }
+
+            .stock-settings-account-code-wrap input {
+                width: 100%;
+                padding-right: 35px
+            }
+
+        .stock-settings-lookup {
+            position: absolute;
+            right: 4px;
+            top: 4px;
+            width: 28px;
+            height: 28px;
+            border: 0;
+            border-radius: 5px;
+            background: #f0f3f7;
+            color: #263b5c;
+            cursor: pointer;
+            font-size: 17px
+        }
+
+            .stock-settings-lookup:hover {
+                background: #e4eaf2
+            }
+
+        .stock-settings-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 0 0 18px
+        }
+
+        .stock-settings-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            padding: 12px;
+            border: 1px solid #e1e7ef;
+            border-radius: 8px;
+            background: #fbfcfe;
+            min-height: 58px;
+            cursor: pointer;
+            color: #34445e;
+            line-height: 1.4
+        }
+
+            .stock-settings-check:hover {
+                border-color: #d6b66e;
+                background: #fffdf8
+            }
+
+            .stock-settings-check input {
+                width: 16px;
+                height: 16px;
+                accent-color: #172b4d;
+                margin: 1px 0 0;
+                flex: none
+            }
+
+            .stock-settings-check span {
+                font-weight: 600
+            }
+
+        .stock-settings-store {
+            display: grid;
+            grid-template-columns: 105px minmax(0,170px);
+            align-items: center;
+            gap: 10px;
+            padding-top: 16px;
+            border-top: 1px solid #edf0f4
+        }
+
+        .stock-settings-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 22px;
+            padding-top: 15px;
+            border-top: 1px solid #edf0f4
+        }
+
+            .stock-settings-actions button {
+                min-width: 96px;
+                height: 35px;
+                border-radius: 7px;
+                padding: 0 16px;
+                font-size: 11px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: background .15s,border-color .15s
+            }
+
+        .stock-settings-save {
+            background: #172b4d;
+            border: 1px solid #172b4d;
+            color: #fff
+        }
+
+            .stock-settings-save:hover {
+                background: #243d64
+            }
+
+        .stock-settings-cancel {
+            background: #fff;
+            border: 1px solid #d5dde8;
+            color: #43516a
+        }
+
+            .stock-settings-cancel:hover {
+                background: #f3f6fa
+            }
+
+        @media(max-width:560px) {
+            .stock-settings-body {
+                padding: 16px
+            }
+
+            .stock-settings-row {
+                grid-template-columns: 1fr;
+                gap: 6px
+            }
+
+            .stock-settings-account {
+                grid-template-columns: 120px minmax(0,1fr)
+            }
+
+            .stock-settings-options {
+                grid-template-columns: 1fr
+            }
+
+            .stock-settings-store {
+                grid-template-columns: 1fr 150px
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="stock-adjustment-dark-theme-fix">
+        /* Stock Adjustment: correct the Normal Batch badge and bottom batch summary
+        so they follow the ERP dark theme instead of retaining white/light surfaces. */
+        html[data-theme="dark"] .page .status,
+        body[data-theme="dark"] .page .status,
+        html[data-bs-theme="dark"] .page .status,
+        body[data-bs-theme="dark"] .page .status,
+        html.dark .page .status,
+        body.dark .page .status,
+        html.dark-mode .page .status,
+        body.dark-mode .page .status,
+        .dark .page .status,
+        .dark-mode .page .status {
+            background: #203b42 !important;
+            color: #9be3bd !important;
+            border: 1px solid #315b59 !important;
+        }
+
+        html[data-theme="dark"] .page .bottom,
+        body[data-theme="dark"] .page .bottom,
+        html[data-bs-theme="dark"] .page .bottom,
+        body[data-bs-theme="dark"] .page .bottom,
+        html.dark .page .bottom,
+        body.dark .page .bottom,
+        html.dark-mode .page .bottom,
+        body.dark-mode .page .bottom,
+        .dark .page .bottom,
+        .dark-mode .page .bottom {
+            background: #192b39 !important;
+            border: 1px solid #344a5b !important;
+            box-shadow: none !important;
+        }
+
+            html[data-theme="dark"] .page .bottom input,
+            body[data-theme="dark"] .page .bottom input,
+            html[data-bs-theme="dark"] .page .bottom input,
+            body[data-bs-theme="dark"] .page .bottom input,
+            html.dark .page .bottom input,
+            body.dark .page .bottom input,
+            html.dark-mode .page .bottom input,
+            body.dark-mode .page .bottom input,
+            .dark .page .bottom input,
+            .dark-mode .page .bottom input {
+                background: #263a49 !important;
+                color: #f1f5f9 !important;
+                border: 1px solid #405667 !important;
+            }
+
+                html[data-theme="dark"] .page .bottom input::placeholder,
+                body[data-theme="dark"] .page .bottom input::placeholder,
+                html[data-bs-theme="dark"] .page .bottom input::placeholder,
+                body[data-bs-theme="dark"] .page .bottom input::placeholder,
+                html.dark .page .bottom input::placeholder,
+                body.dark .page .bottom input::placeholder,
+                html.dark-mode .page .bottom input::placeholder,
+                body.dark-mode .page .bottom input::placeholder,
+                .dark .page .bottom input::placeholder,
+                .dark-mode .page .bottom input::placeholder {
+                    color: #a8b7c6 !important;
+                    opacity: 1;
+                }
+
+            html[data-theme="dark"] .page .bottom .total,
+            body[data-theme="dark"] .page .bottom .total,
+            html[data-bs-theme="dark"] .page .bottom .total,
+            body[data-bs-theme="dark"] .page .bottom .total,
+            html.dark .page .bottom .total,
+            body.dark .page .bottom .total,
+            html.dark-mode .page .bottom .total,
+            body.dark-mode .page .bottom .total,
+            .dark .page .bottom .total,
+            .dark-mode .page .bottom .total {
+                background: #203544 !important;
+                color: #f8fafc !important;
+                font-weight: 750;
+            }
+
+        /* Some ERP builds expose the theme on a data attribute on a wrapper. */
+        [data-theme="dark"] .page .status,
+        [data-bs-theme="dark"] .page .status {
+            background: #203b42 !important;
+            color: #9be3bd !important;
+            border-color: #315b59 !important;
+        }
+
+        [data-theme="dark"] .page .bottom,
+        [data-bs-theme="dark"] .page .bottom {
+            background: #192b39 !important;
+            border-color: #344a5b !important;
+            box-shadow: none !important;
+        }
+
+            [data-theme="dark"] .page .bottom input,
+            [data-bs-theme="dark"] .page .bottom input {
+                background: #263a49 !important;
+                color: #f1f5f9 !important;
+                border-color: #405667 !important;
+            }
+
+            [data-theme="dark"] .page .bottom .total,
+            [data-bs-theme="dark"] .page .bottom .total {
+                background: #203544 !important;
+                color: #f8fafc !important;
+            }
+    </style>
+
+    <link rel="stylesheet" href="css/erp-modal.css">
+
+    <style id="stock-adjustment-visual-fix">
+        .page .heading .eyebrow {
+            background: transparent !important;
+            padding: 0 !important;
+            box-shadow: none !important;
+            border: 0 !important;
+            color: #b98528 !important;
+        }
+
+        .page .grid-wrap, .page .grid-wrap:focus, .page .grid-wrap:focus-visible, .page .grid-wrap:focus-within,
+        .page #rows:focus, .page #rows:focus-visible {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+            .page .grid-wrap:focus, .page .grid-wrap:focus-within {
+                border-color: var(--border) !important;
+            }
+
+            .page .grid-wrap .c-desc {
+                width: 24%;
+            }
+
+            .page .grid-wrap .c-code {
+                width: 150px;
+            }
+
+        :is([data-theme="dark"], [data-bs-theme="dark"], .dark, .dark-mode) .page .heading .eyebrow {
+            color: #C4B5FD !important;
+            background: transparent !important;
+        }
+
+        .page .batch-heading .batch-title {
+            color: #000 !important;
+            background: transparent !important;
+        }
+
+        :is([data-theme="dark"], [data-bs-theme="dark"], .dark, .dark-mode) .page .batch-heading .batch-title {
+            color: #f1f5f9 !important;
+            background: transparent !important;
+        }
+
+        :is([data-theme="dark"], [data-bs-theme="dark"], .dark, .dark-mode) .page .grid-wrap {
+            border-color: #344a5b !important;
+        }
+
+            :is([data-theme="dark"], [data-bs-theme="dark"], .dark, .dark-mode) .page .grid-wrap thead th {
+                background: #223644 !important;
+                color: #f1f5f9 !important;
+            }
+    </style>
+    <style id="stock-adjustment-compact-grid">
+        @media screen {
+            .page #gridWrap {
+                --line-bg: #fff;
+                --line-selected: #e9eff8;
+                --line-input: #f4f7fa;
+                --line-border: #dce4eb;
+                --line-text: #172b3a;
+                --line-head: #e9eff5;
+            }
+
+            :is([data-theme="dark"],[data-bs-theme="dark"],.dark,.dark-mode) .page #gridWrap {
+                --line-bg: #192b38;
+                --line-selected: #254252;
+                --line-input: #172a37;
+                --line-border: #405563;
+                --line-text: #eaf1f6;
+                --line-head: #263d4c;
+            }
+
+            .page #gridWrap thead th {
+                padding: 7px 7px !important;
+                font-size: 11px;
+                line-height: 14px;
+                border-right: 0 !important;
+                background: var(--line-head) !important;
+                color: var(--line-text) !important;
+            }
+
+            .page #gridWrap tbody td {
+                display: table-cell;
+                height: 36px;
+                padding: 3px 5px !important;
+                vertical-align: middle;
+                border-right: 0 !important;
+                border-bottom: 1px solid var(--line-border) !important;
+                background: var(--line-bg) !important;
+            }
+
+            .page #gridWrap tbody tr:is(:hover,.selected) td {
+                background: var(--line-selected) !important;
+            }
+
+            .page #gridWrap tbody input {
+                box-sizing: border-box;
+                width: 100%;
+                min-width: 0;
+                height: 27px !important;
+                padding: 3px 6px !important;
+                font-size: 11px;
+                border-radius: 4px;
+                background: var(--line-input) !important;
+                color: var(--line-text) !important;
+                border: 1px solid var(--line-border) !important;
+            }
+
+                .page #gridWrap tbody input:focus-visible {
+                    outline: 1px solid #b98528;
+                    outline-offset: -1px;
+                }
+
+            .page #gridWrap tbody .item-code-cell {
+                position: relative;
+                min-width: 0;
+            }
+
+            .page #gridWrap .item-code-cell .code {
+                padding-right: 29px !important;
+                cursor: pointer;
+            }
+
+            .page #gridWrap .item-lookup-btn {
+                position: absolute;
+                right: 6px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 26px;
+                height: 25px;
+                padding: 0;
+                border: 0 !important;
+                background: transparent !important;
+                color: var(--line-text) !important;
+                box-shadow: none !important;
+                border-radius: 3px;
+            }
+
+                .page #gridWrap .item-lookup-btn:hover {
+                    background: var(--line-selected) !important;
+                }
+
+            .page #gridWrap .row-delete {
+                height: 26px;
+                border-radius: 4px;
+                padding: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: transparent !important;
+                color: var(--line-text) !important;
+                border: 1px solid var(--line-border) !important;
+            }
+
+                .page #gridWrap .row-delete:hover {
+                    color: #d84b4b !important;
+                }
+        }
+    </style>
+    <style id="stock-confirm-theme-fix">
+        #deleteConfirmOverlay {
+            --cf-bg: #ffffff;
+            --cf-text: #17243b;
+            --cf-muted: #475569;
+            --cf-footer: #f4f6f8;
+            --cf-border: #dbe3eb;
+            --cf-button: #ffffff;
+            --cf-hover: #e9eef4;
+        }
+
+        :is([data-theme="dark"],[data-bs-theme="dark"],.dark,.dark-mode) #deleteConfirmOverlay {
+            --cf-bg: #192b38;
+            --cf-text: #f1f5f9;
+            --cf-muted: #c4d2de;
+            --cf-footer: #203544;
+            --cf-border: #405563;
+            --cf-button: #263a49;
+            --cf-hover: #344c5e;
+        }
+
+        #deleteConfirmOverlay .confirm-dialog {
+            background: var(--cf-bg) !important;
+            color: var(--cf-text) !important;
+            border: 1px solid var(--cf-border) !important;
+        }
+
+        #deleteConfirmOverlay .confirm-head {
+            background: var(--cf-bg) !important;
+        }
+
+        #deleteConfirmOverlay .confirm-title {
+            color: var(--cf-text) !important;
+        }
+
+        #deleteConfirmOverlay .confirm-message {
+            color: var(--cf-muted) !important;
+            background: var(--cf-bg) !important;
+        }
+
+        #deleteConfirmOverlay .confirm-actions {
+            background: var(--cf-footer) !important;
+            border-top: 1px solid var(--cf-border) !important;
+        }
+
+            #deleteConfirmOverlay .confirm-actions .confirm-cancel {
+                background: var(--cf-button) !important;
+                color: var(--cf-text) !important;
+                border: 1px solid var(--cf-border) !important;
+            }
+
+                #deleteConfirmOverlay .confirm-actions .confirm-cancel:hover {
+                    background: var(--cf-hover) !important;
+                }
+
+            #deleteConfirmOverlay .confirm-actions .confirm-ok {
+                background: #b83c49 !important;
+                color: #fff !important;
+                border: 1px solid #b83c49 !important;
+            }
+
+                #deleteConfirmOverlay .confirm-actions .confirm-ok:hover {
+                    background: #a32f3b !important;
+                }
+    </style>
+</head>
+<body>
+    <div id="pageLoadingOverlay" class="customer-loading-overlay active" role="status" aria-live="polite" aria-hidden="false" aria-busy="true">
+        <div class="customer-loading-card">
+            <div class="customer-loading-spinner" aria-hidden="true"></div>
+            <h2 class="customer-loading-title">Please wait</h2>
+            <p id="pageLoadingMessage" class="customer-loading-message">Loading Stock Adjustment...</p>
+        </div>
+    </div>
+    <main class="page">
+        <header class="heading">
+            <div class="heading-left"><span class="eyebrow">Inventory Management</span><h1>Stock Adjustment</h1><p class="heading-note">Process inventory quantity and value adjustments using a normal batch.</p></div>
+            <span class="status">Normal Batch</span>
+        </header>
+        <section class="content">
+            <div class="filters">
+                <div class="field"><label for="period">Period</label><select id="period"><option value="">Loading financial periods...</option></select></div>
+                <div class="field"><label for="store">Store</label><select id="store"><option value="">Loading stores...</option></select></div>
+            </div>
+            <div class="batch-heading"><div class="batch-title">NORMAL BATCH</div><span class="batch-tag">STOCK ADJUSTMENT</span></div>
+            <div class="grid-wrap" id="gridWrap" tabindex="0" aria-label="Stock adjustment lines. Press Enter to add an item.">
+                <table>
+                    <thead><tr><th class="c-code">Item Code</th><th class="c-desc">Description</th><th class="c-contra">Contra Account</th><th class="c-ref">Reference</th><th class="c-small">Qty at Period</th><th class="c-small">Quantity In</th><th class="c-small">Quantity Out</th><th class="c-small">Current Avg</th><th class="c-small">Unit Cost</th><th class="c-small">New Avg</th><th class="c-small">New Quantity</th><th class="c-value">New Value</th><th class="c-edit">Delete</th></tr></thead>
+                    <tbody id="rows" aria-label="Stock adjustment lines"></tbody>
+                </table>
+            </div>
+            <div class="bottom">
+                <input id="rowCount" readonly value="0 items" aria-label="Item count">
+                <input id="batchReference" placeholder="Batch reference / description">
+                <input id="totalValue" class="total" readonly value="R0.00" aria-label="Total value">
+            </div>
+            <footer class="footer">
+                <button class="tool primary" id="postBatchButton" onclick="postBatch()"><span class="ico">↑</span>Post Batch</button>
+                <button class="tool danger" onclick="deleteSelected()"><span class="ico">−</span>Delete [Del]</button>
+                <button class="tool accent" onclick="settings()"><span class="ico">⚙</span>Settings [F3]</button>
+                <button class="tool accent" onclick="printBatch()"><span class="ico">▤</span>Print Batch [F6]</button>
+                <span class="hint" id="status">Ready for stock adjustments</span>
+                <button class="tool danger cancel" onclick="clearBatch()">Cancel [Esc]</button>
+            </footer>
+        </section>
+    </main>
+
+    <section id="stockAdjustmentPrint" aria-hidden="true"></section>
+
+    <div id="itemLookupModal" class="item-lookup-overlay" aria-hidden="true">
+        <div class="item-lookup-window erp-modal">
+            <iframe id="itemLookupFrame" title="Item Lookup"></iframe>
+        </div>
+    </div>
+
+
+    <div id="stockSettingsModal" class="stock-settings-overlay" aria-hidden="true">
+        <section class="stock-settings-dialog erp-modal" role="dialog" aria-modal="true" aria-labelledby="stockSettingsTitle">
+            <div class="stock-settings-titlebar">
+                <div class="title-left">
+                    <span class="app-mark">⚙</span>
+                    <div><div class="stock-settings-heading" id="stockSettingsTitle">Inventory Journal Settings</div><div class="stock-settings-subtitle">Configure accounts, costing and supporting documents</div></div>
+                </div>
+                <button type="button" class="stock-settings-close" onclick="closeStockSettings()" aria-label="Close">×</button>
+            </div>
+            <div class="stock-settings-body">
+                <div class="stock-settings-section-title">General configuration</div>
+                <div class="stock-settings-row">
+                    <label class="row-label" for="settingsGlAccount">GL Account</label>
+                    <div class="stock-settings-account">
+                        <div class="stock-settings-account-code-wrap">
+                            <input id="settingsGlAccount" type="text" maxlength="20" value="2100015" aria-label="GL account">
+                            <button type="button" class="stock-settings-lookup" title="Account lookup" onclick="lookupSettingsAccount()">⌕</button>
+                        </div>
+                        <input id="settingsGlDescription" type="text" value="ADJUSTMENTS - DAMAGES" aria-label="GL account description">
+                    </div>
+                </div>
+                <div class="stock-settings-section-title">Processing options</div>
+                <div class="stock-settings-options">
+                    <label class="stock-settings-check"><input id="settingsUseActualCost" type="checkbox"> <span>Use Actual Cost</span></label>
+                    <label class="stock-settings-check"><input id="settingsPrintSupporting" type="checkbox" checked> <span>Print Supporting Document</span></label>
+                    <label class="stock-settings-check"><input id="settingsMainStoreCost" type="checkbox" checked> <span>Use the Main Store Cost Price</span></label>
+                </div>
+                <div class="stock-settings-store"><label for="settingsStore">Store</label><input id="settingsStore" type="text" maxlength="3" value="001"></div>
+                <div class="stock-settings-actions">
+                    <button type="button" class="stock-settings-cancel" onclick="closeStockSettings()">Cancel</button>
+                    <button type="button" class="stock-settings-save" onclick="saveStockSettings()">Save Settings</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="confirm-overlay" id="deleteConfirmOverlay" aria-hidden="true">
+        <div class="confirm-dialog erp-modal erp-modal--compact" role="alertdialog" aria-modal="true"
+             aria-labelledby="deleteConfirmTitle" aria-describedby="deleteConfirmMessage">
+            <div class="confirm-head">
+                <div class="confirm-icon" aria-hidden="true">!</div>
+                <div class="confirm-title" id="deleteConfirmTitle">Confirm action</div>
+            </div>
+            <div class="confirm-message" id="deleteConfirmMessage">Are you sure you want to continue?</div>
+            <div class="confirm-actions">
+                <button type="button" class="confirm-cancel" id="deleteConfirmCancel">Cancel</button>
+                <button type="button" class="confirm-ok" id="deleteConfirmOk">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const tbody = document.getElementById('rows'); let selected = null;
+
+        // Financial period is fixed while adjustment lines exist. It becomes
+        // selectable again only after every line has been removed.
+        function updatePeriodAvailability() {
+            const periodSelect = document.getElementById('period');
+            if (!periodSelect) return;
+            const hasRows = [...tbody.rows].some(tr => tr.querySelector('.code')?.value.trim());
+            periodSelect.disabled = hasRows;
+            periodSelect.title = hasRows
+                ? 'Clear all adjustment lines before changing the financial period.'
+                : 'Select the financial period for this adjustment batch.';
+            const field = periodSelect.closest('.field');
+            if (field) field.classList.toggle('period-locked', hasRows);
+        }
+        function showPageLoading(message = "Loading Stock Adjustment...") {
+            const overlay = document.getElementById("pageLoadingOverlay");
+            if (!overlay) return;
+            document.getElementById("pageLoadingMessage").textContent = message;
+            overlay.classList.add("active");
+            overlay.setAttribute("aria-hidden", "false");
+            overlay.setAttribute("aria-busy", "true");
+        }
+        function hidePageLoading() {
+            const overlay = document.getElementById("pageLoadingOverlay");
+            if (!overlay) return;
+            overlay.classList.remove("active");
+            overlay.setAttribute("aria-hidden", "true");
+            overlay.setAttribute("aria-busy", "false");
+        }
+
+        const num = (tr, cls) => Number(tr.querySelector('.' + cls)?.value) || 0;
+        function getTodayReferenceDate() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            return `${yyyy}${mm}${dd}`;
+        }
+        function addRow(d = {}, focusCode = true) {
+            const tr = document.createElement('tr'); if (d.id) { tr.dataset.journalId = d.id; tr.dataset.saved = 'true'; } tr.innerHTML = `
+<td class="item-code-cell">
+                                    <input class="code" placeholder="Select item" value="${d.code || ''}" readonly title="Select an item using the lookup button">
+                                    <button class="item-lookup-btn" type="button" title="Search items" aria-label="Search items"
+                                        onclick="openStockAdjustmentItemLookup(this.closest('tr'))"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button>
+</td>
+<td><input class="desc" placeholder="Item description" value="${d.desc || ''}" readonly title="Description is loaded from the selected item"></td>
+<td><input class="contra" placeholder="Account" value="${d.contra || ''}" disabled title="Contra account is loaded from the item group"></td>
+<td><input class="reference" placeholder="Reference" value="${d.reference ?? getTodayReferenceDate()}"></td>
+<td><input class="period num" type="number" value="${d.period ?? 0}" readonly></td>
+<td><input class="qtyin num" type="number" min="0" step="0.0001" value="${d.qtyin ?? 0}"></td>
+<td><input class="qtyout num" type="number" min="0" step="0.0001" value="${d.qtyout ?? 0}"></td>
+<td><input class="avg num money" type="number" min="0" step="0.01" value="${Number(d.avg ?? 0).toFixed(2)}" disabled title="Current average cost is read-only"></td>
+<td><input class="unitcost num money" type="number" min="0" step="0.01" value="${Number(d.unitcost ?? 0).toFixed(2)}"></td>
+<td><input class="newavg num money" readonly value="0.00"></td><td><input class="newqty num" readonly value="0.0000"></td><td><input class="newvalue num money" type="text" readonly value="R 0.00"></td>
+<td><button class="row-delete" type="button" onclick="selectRow(this.closest('tr')); deleteSelected()" title="Delete this adjustment line" aria-label="Delete this adjustment line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7"/></svg></button></td>`;
+            tr.querySelectorAll('input').forEach(x => x.addEventListener('input', () => {
+                if (x.classList.contains('qtyin') || x.classList.contains('qtyout')) {
+                    if (Number(x.value) < 0) x.value = '0';
+                    if (Number(x.value) > 0) {
+                        const opposite = x.classList.contains('qtyin') ? '.qtyout' : '.qtyin';
+                        tr.querySelector(opposite).value = '0';
+                    }
+                }
+                selectRow(tr); tr.dataset.saved = 'false'; calculate(); scheduleLineAutoSave(tr);
+                if (x.classList.contains('qtyin') || x.classList.contains('qtyout')) ensureDefaultRow();
+            })); tr.addEventListener('click', () => selectRow(tr)); tbody.appendChild(tr); selectRow(tr); calculate(); if (focusCode) tr.querySelector('.code').focus(); return tr
+        }
+        function ensureDefaultRow() {
+            const last = tbody.lastElementChild;
+            if (last && (!last.querySelector('.code')?.value.trim() ||
+                (num(last, 'qtyin') <= 0 && num(last, 'qtyout') <= 0))) return;
+            // Append a single blank line without moving keyboard focus or selection.
+            const previous = selected;
+            const row = addRow({}, false);
+            row.classList.remove('selected');
+            selected = null;
+            if (previous && tbody.contains(previous)) selectRow(previous);
+        }
+        function selectRow(tr) { if (!tr) return; if (selected) selected.classList.remove('selected'); selected = tr; tr.classList.add('selected') }
+        function calculate() {
+            let total = 0, count = 0;
+            [...tbody.rows].forEach(tr => {
+                const period = num(tr, 'period');
+                const qin = num(tr, 'qtyin');
+                const qout = num(tr, 'qtyout');
+                const cost = num(tr, 'unitcost');
+                // Closing quantity includes the period balance. The adjustment value
+                // represents only this transaction: receipts positive, issues negative.
+                const qty = period + qin - qout;
+                const value = (qin - qout) * cost;
+                tr.querySelector('.avg').value = Number(num(tr, 'avg')).toFixed(2);
+                tr.querySelector('.unitcost').value = cost.toFixed(2);
+                tr.querySelector('.newavg').value = cost.toFixed(2);
+                tr.querySelector('.newqty').value = qty.toFixed(4);
+                tr.querySelector('.newvalue').value = 'R ' + value.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                if (tr.querySelector('.code').value.trim()) { total += value; count++; }
+            });
+            document.getElementById('totalValue').value = 'R ' + total.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('rowCount').value = count + ' item' + (count === 1 ? '' : 's');
+            updatePeriodAvailability();
+        }
+        // Custom confirmation popup, styled consistently with Process Customer.
+        const confirmOverlay = document.getElementById('deleteConfirmOverlay');
+        const confirmTitle = document.getElementById('deleteConfirmTitle');
+        const confirmMessage = document.getElementById('deleteConfirmMessage');
+        const confirmOk = document.getElementById('deleteConfirmOk');
+        const confirmCancel = document.getElementById('deleteConfirmCancel');
+        let confirmResolver = null;
+        let confirmPreviousFocus = null;
+
+        function showConfirm(title, message, okText = 'Delete', showCancel = true) {
+            confirmTitle.textContent = title || 'Confirm action';
+            confirmMessage.textContent = message || '';
+            confirmOk.textContent = okText;
+            confirmCancel.style.display = showCancel ? '' : 'none';
+            confirmPreviousFocus = document.activeElement;
+            confirmOverlay.classList.add('show');
+            confirmOverlay.setAttribute('aria-hidden', 'false');
+            confirmOk.focus();
+            return new Promise(resolve => { confirmResolver = resolve; });
+        }
+
+        function finishConfirm(value) {
+            confirmOverlay.classList.remove('show');
+            confirmOverlay.setAttribute('aria-hidden', 'true');
+            if (confirmResolver) {
+                confirmResolver(value);
+                confirmResolver = null;
+            }
+            if (confirmPreviousFocus?.focus) confirmPreviousFocus.focus();
+        }
+
+        confirmOk.addEventListener('click', () => finishConfirm(true));
+        confirmCancel.addEventListener('click', () => finishConfirm(false));
+        confirmOverlay.addEventListener('click', event => {
+            if (event.target === confirmOverlay) finishConfirm(false);
+        });
+        document.addEventListener('keydown', event => {
+            if (!confirmOverlay.classList.contains('show')) return;
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                finishConfirm(false);
+            } else if (event.key === 'Enter') {
+                event.preventDefault();
+                finishConfirm(true);
+            }
+        });
+
+        async function deleteSelected() { if (!selected) { await showConfirm('No line selected', 'Please select an adjustment line first.', 'OK', false); return } const row = selected; const id = Number(row.dataset.journalId || 0); if (id && !(await showConfirm('Delete adjustment line', 'Delete this pending adjustment line?', 'Delete'))) return; if (id) { try { const storeCode = String(store.value || '').substring(0, 3); await apiDelete(`${API_BASE}/journals/stock-adjustments/line/${id}?store=${encodeURIComponent(storeCode)}`); } catch (e) { await showConfirm('Unable to delete line', e.message, 'OK', false); return; } } const timer = lineSaveTimers.get(row); if (timer) clearTimeout(timer); row.remove(); selected = null; ensureDefaultRow(); calculate(); status.textContent = 'Adjustment line deleted.' }
+        function filterRows(q) { q = q.toLowerCase();[...tbody.rows].forEach(tr => tr.style.display = tr.innerText.toLowerCase().includes(q) ? '' : 'none') }
+        function saveDraft() { const data = { period: period.value, store: store.value, reference: batchReference.value, rows: [...tbody.rows].map(tr => [...tr.querySelectorAll('input')].map(x => x.value)) }; localStorage.setItem('legend_systems_stock_adjustment_draft', JSON.stringify(data)); status.textContent = 'Draft saved in this browser' }
+        async function settings() {
+            const selectedStore = String(store.value || '').trim().substring(0, 3);
+            if (!selectedStore) {
+                await showConfirm('Store required', 'Select a store before loading inventory journal settings.', 'OK', false);
+                return;
+            }
+
+            showPageLoading('Loading inventory journal settings...');
+            try {
+                const result = await apiGet(`${API_BASE}/journals/stock-adjustments/settings?store=${encodeURIComponent(selectedStore)}`);
+                const cfg = result?.data || {};
+                document.getElementById('settingsGlAccount').value = cfg.accountNumber || '';
+                document.getElementById('settingsGlDescription').value = cfg.description || '';
+                document.getElementById('settingsUseActualCost').checked = !!cfg.useActualCost;
+                document.getElementById('settingsPrintSupporting').checked = !!cfg.printSupportingDocument;
+                document.getElementById('settingsStore').value = cfg.mainStore || selectedStore;
+                document.getElementById('settingsMainStoreCost').checked = !!cfg.useMainStoreCost;
+
+                const modal = document.getElementById('stockSettingsModal');
+                modal.classList.add('show');
+                modal.setAttribute('aria-hidden', 'false');
+                setTimeout(() => document.getElementById('settingsGlAccount').focus(), 0);
+            } catch (error) {
+                await showConfirm('Unable to load settings', error.message, 'OK', false);
+            } finally {
+                hidePageLoading();
+            }
+        }
+
+        function closeStockSettings() {
+            const modal = document.getElementById('stockSettingsModal');
+            modal.classList.remove('show');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        async function saveStockSettings() {
+            const account = document.getElementById('settingsGlAccount').value.trim();
+            const mainStore = document.getElementById('settingsStore').value.trim().substring(0, 3);
+            const selectedStore = String(store.value || '').trim().substring(0, 3);
+            const useMainStoreCost = document.getElementById('settingsMainStoreCost').checked;
+
+            if (!account) { await showConfirm('Missing GL account', 'Please enter the adjustment GL account.', 'OK', false); return; }
+            if (!selectedStore) { await showConfirm('Missing store', 'Select a store on the Stock Adjustment page.', 'OK', false); return; }
+            if (useMainStoreCost && mainStore.length !== 3) { await showConfirm('Missing main store', 'Enter a valid three-character main store code.', 'OK', false); return; }
+
+            const noButton = document.getElementById('deleteConfirmCancel');
+            const previousNoText = noButton.textContent;
+            noButton.textContent = 'No';
+            const updateExisting = await showConfirm(
+                'Inventory Journal Settings',
+                'Do you want to change the contra account for your existing pending transactions in this store?',
+                'Yes', true
+            );
+            noButton.textContent = previousNoText;
+
+            const payload = {
+                adjustmentAccount: account,
+                useActualCost: document.getElementById('settingsUseActualCost').checked,
+                printSupportingDocument: document.getElementById('settingsPrintSupporting').checked,
+                useMainStoreCost,
+                mainStore,
+                store: selectedStore,
+                updateExistingJournals: updateExisting
+            };
+
+            showPageLoading('Saving inventory journal settings...');
+            try {
+                const result = await apiPost(`${API_BASE}/journals/stock-adjustments/settings`, payload);
+                closeStockSettings();
+                const updated = Number(result?.data?.updatedJournals || 0);
+                hidePageLoading();
+                await showConfirm(
+                    'Settings saved',
+                    `${result?.message || 'Inventory journal settings updated successfully.'}${updateExisting ? ` ${updated} of your pending journal line(s) updated.` : ''}`,
+                    'OK', false
+                );
+                status.textContent = 'Inventory journal settings saved.';
+            } catch (error) {
+                hidePageLoading();
+                await showConfirm('Unable to save settings', error.message, 'OK', false);
+            }
+        }
+        document.getElementById('stockSettingsModal').addEventListener('click', event => { if (event.target.id === 'stockSettingsModal') closeStockSettings(); });
+        function lookupSettingsAccount() {
+            // Account lookup can be connected to the existing GL account lookup page/API when available.
+            showConfirm('GL account lookup', 'Enter the GL account code and description in the fields provided. Account lookup integration can be connected when the BackOffice GL lookup endpoint is available.', 'OK', false);
+        }
+        async function clearBatch() {
+            if ([...tbody.rows].some(tr => tr.querySelector('.code')?.value.trim()) && !(await showConfirm('Clear adjustment batch', 'Are you sure you want to clear this stock adjustment batch?', 'Clear batch'))) return;
+            tbody.innerHTML = '';
+            selected = null;
+            batchReference.value = '';
+            ensureDefaultRow();
+            calculate();
+            status.textContent = 'Batch cleared';
+        }
+
+        // Apply the correct period state immediately on page load.
+        updatePeriodAvailability();
+
+        // Resolve the central BackOffice API configuration from this page or
+        // any ancestor frame. The central helper supplies both the API URL
+        // and the selected company's database name in X-Company.
+        function getCentralApiHost() {
+            let frame = window;
+            const visited = [];
+
+            while (frame && !visited.includes(frame)) {
+                visited.push(frame);
+                try {
+                    if (typeof frame.apiUrl === "function" &&
+                        typeof frame.getApiHeaders === "function") {
+                        return frame;
+                    }
+
+                    if (frame === frame.parent) break;
+                    frame = frame.parent;
+                } catch (error) {
+                    break;
+                }
+            }
+
+            try {
+                const opener = window.opener;
+                if (opener &&
+                    typeof opener.apiUrl === "function" &&
+                    typeof opener.getApiHeaders === "function") {
+                    return opener;
+                }
+            } catch (error) { }
+
+            throw new Error(
+                "Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening Stock Adjustment."
+            );
+        }
+
+        const API_HOST = getCentralApiHost();
+        const API_BASE = API_HOST.apiUrl("api").replace(/\/+$/, "");
+
+        function apiHeaders(extraHeaders = {}) {
+            return API_HOST.getApiHeaders({
+                Accept: "application/json",
+                ...extraHeaders
+            });
+        }
+
+        async function apiGet(url) {
+            const response = await API_HOST.apiFetch(url, {
+                method: "GET",
+                headers: apiHeaders(),
+                credentials: "same-origin"
+            });
+
+            let result;
+            try { result = await response.json(); }
+            catch { throw new Error(`Invalid response from ${url}`); }
+
+            if (!response.ok || result?.success === false) {
+                throw new Error(result?.message || `Request failed (${response.status})`);
+            }
+
+            return result;
+        }
+
+        async function apiPost(url, body) {
+            const response = await API_HOST.apiFetch(url, {
+                method: "POST",
+                headers: apiHeaders({ "Content-Type": "application/json" }),
+                body: JSON.stringify(body),
+                credentials: "same-origin"
+            });
+            const raw = await response.text();
+            let result;
+            try { result = JSON.parse(raw); }
+            catch {
+                console.error('Unexpected POST response', url, response.status, response.headers.get('content-type'));
+                throw new Error(`HTTP ${response.status}: unexpected API response. Check the API server logs. Verify whether the transaction was committed before retrying.`);
+            }
+            if (!response.ok || result?.success === false) {
+                throw new Error(result?.message || result?.title || `Request failed (HTTP ${response.status})`);
+            }
+            return result;
+        }
+
+        async function apiDelete(url) {
+            const response = await API_HOST.apiFetch(url, {
+                method: "DELETE",
+                headers: apiHeaders(),
+                credentials: "same-origin"
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok || data.success === false) {
+                throw new Error(data.message || `Request failed (${response.status})`);
+            }
+            return data;
+        }
+
+        async function loadPeriods() {
+            const periodSelect = document.getElementById("period");
+            periodSelect.innerHTML = '<option value="">Loading this financial year...</option>';
+
+            try {
+                const result = await apiGet(`${API_BASE}/periods/current-year`);
+                const periods = result?.data?.periods || [];
+
+                periodSelect.innerHTML = "";
+
+                if (!periods.length) {
+                    periodSelect.innerHTML = '<option value="">No periods available for this financial year</option>';
+                    throw new Error("No current financial-year periods were returned by the API.");
+                }
+
+                periods.forEach(p => {
+                    const option = document.createElement("option");
+                    option.value = `${p.periodType}|${p.periodNumber}`;
+                    option.textContent = p.label
+                        || `${p.periodNumber} - ${p.startDate} - ${p.endDate} ${p.description || ""}`;
+                    option.dataset.isCurrent = p.isCurrent ? "true" : "false";
+                    option.dataset.startDate = p.startDate || "";
+                    option.dataset.endDate = p.endDate || "";
+                    option.dataset.periodNumber = String(p.periodNumber ?? "");
+                    periodSelect.appendChild(option);
+                });
+
+                // Select the period whose date range contains today's date.
+                const currentOption = [...periodSelect.options].find(
+                    option => option.dataset.isCurrent === "true"
+                );
+
+                if (currentOption) {
+                    currentOption.selected = true;
+                } else {
+                    periodSelect.selectedIndex = 0;
+                    document.getElementById("status").textContent =
+                        "Current month is not configured in the financial periods. First period selected.";
+                }
+
+                // Previous-year periods remain available separately from /api/periods/last-year.
+            } catch (error) {
+                console.error("Current financial period loading failed:", error);
+                periodSelect.innerHTML = '<option value="">Unable to load financial-year periods</option>';
+                document.getElementById("status").textContent = error.message;
+            }
+        }
+
+        // Reusable for reports that need previous-year comparisons.
+        // Returns the previous financial year's periods without adding them
+        // to the Stock Adjustment current-period dropdown.
+        async function getLastYearPeriods() {
+            const result = await apiGet(`${API_BASE}/periods/last-year`);
+            return result?.data?.periods || [];
+        }
+
+        async function loadStores() {
+            const storeSelect = document.getElementById("store");
+            storeSelect.innerHTML = '<option value="">Loading stores...</option>';
+
+            try {
+                const result = await apiGet(`${API_BASE}/stores`);
+                const stores = result?.data || [];
+
+                storeSelect.innerHTML = "";
+
+                if (!stores.length) {
+                    storeSelect.innerHTML = '<option value="">No stores available</option>';
+                    throw new Error("No stores were returned by the API.");
+                }
+
+                stores.forEach(s => {
+                    const option = document.createElement("option");
+                    option.value = s.code ?? s.Code ?? "";
+                    const alias = s.alias ?? s.Alias ?? "";
+                    const description = s.description ?? s.Description ?? "";
+                    const displayName = s.displayName ?? s.DisplayName ?? (alias || description);
+                    option.textContent = `${option.value} - ${displayName}`;
+                    storeSelect.appendChild(option);
+                });
+
+                if (storeSelect.options.length) storeSelect.selectedIndex = 0;
+            } catch (error) {
+                console.error("Store loading failed:", error);
+                storeSelect.innerHTML = '<option value="">Unable to load stores</option>';
+                document.getElementById("status").textContent = error.message;
+            }
+        }
+
+        async function loadAdjustmentFilters() {
+            showPageLoading("Loading financial periods and stores...");
+            document.getElementById("status").textContent = "Loading financial periods and stores...";
+            try {
+                await Promise.all([loadPeriods(), loadStores()]);
+
+                const periodReady = document.getElementById("period").value !== "";
+                const storeReady = document.getElementById("store").value !== "";
+
+                document.getElementById("status").textContent =
+                    periodReady && storeReady
+                        ? "Financial periods and stores loaded"
+                        : "Some filters could not be loaded. Check the API connection.";
+
+                if (periodReady && storeReady) {
+                    showPageLoading("Loading your pending stock adjustments...");
+                    await loadPendingAdjustments();
+                }
+            } catch (error) {
+                document.getElementById("status").textContent = error.message;
+            } finally {
+                hidePageLoading();
+            }
+        }
+
+        document.getElementById("period").addEventListener("change", () => {
+            // The selected period is available as periodType|periodNumber.
+            // Use it when loading stock balances and posting the adjustment.
+        });
+
+        document.getElementById("store").addEventListener("change", async () => {
+            showPageLoading("Loading pending adjustments for the selected store...");
+            if (tbody.rows.length) {
+                tbody.innerHTML = "";
+                selected = null;
+                updatePeriodAvailability();
+                calculate();
+            }
+            try {
+                await loadPendingAdjustments();
+            } catch (e) {
+                document.getElementById("status").textContent = e.message;
+            } finally {
+                ensureDefaultRow();
+                hidePageLoading();
+            }
+        });
+
+
+        function selectedPeriodInfo() {
+            const option = period.options[period.selectedIndex];
+            const parts = String(period.value || "").split("|");
+            return {
+                periodNumber: String(option?.dataset.periodNumber || parts[1] || "").padStart(2, "0").substring(0, 2),
+                isCurrent: option?.dataset.isCurrent === "true", endDate: option?.dataset.endDate || ""
+            };
+        }
+
+        function collectAdjustmentRows(onlyUnsaved = false) {
+            return [...tbody.rows].filter(tr => tr.querySelector('.code')?.value.trim() && (!onlyUnsaved || tr.dataset.saved !== 'true')).map(tr => ({
+                itemCode: tr.querySelector('.code').value.trim(),
+                description: tr.querySelector('.desc').value.trim(),
+                contraAccount: tr.querySelector('.contra').value.trim(),
+                reference: tr.querySelector('.reference').value.trim(),
+                periodQty: num(tr, 'period'), qtyIn: num(tr, 'qtyin'), qtyOut: num(tr, 'qtyout'),
+                average: num(tr, 'avg'), unitCost: num(tr, 'unitcost'), newQty: num(tr, 'newqty'), value: (num(tr, 'qtyin') - num(tr, 'qtyout')) * num(tr, 'unitcost')
+            }));
+        }
+
+        const lineSaveTimers = new WeakMap();
+        const lineSaveQueues = new WeakMap();
+
+        // Serialize saves per row so a slower, older request cannot overwrite newer edits.
+        function saveAdjustmentLine(tr) {
+            if (!tr) return Promise.resolve(false);
+            const previous = lineSaveQueues.get(tr) || Promise.resolve(true);
+            const next = previous.catch(() => false).then(() => saveAdjustmentLineNow(tr));
+            lineSaveQueues.set(tr, next);
+            return next;
+        }
+
+        async function saveAdjustmentLineNow(tr) {
+            if (!tr || !tbody.contains(tr)) return false;
+            const code = tr.querySelector('.code')?.value.trim();
+            const row = collectAdjustmentRows(false).find(r => r.itemCode === code);
+            if (!row || !row.itemCode) return false;
+            tr.dataset.saved = 'false';
+            if (row.qtyIn === 0 && row.qtyOut === 0) {
+                status.textContent = 'Enter Quantity In or Quantity Out before saving.';
+                return false;
+            }
+            if (row.qtyIn < 0 || row.qtyOut < 0 || (row.qtyIn > 0 && row.qtyOut > 0)) {
+                tr.dataset.saved = 'false';
+                status.textContent = 'Enter a positive quantity in only one adjustment direction.';
+                return false;
+            }
+            if (!row.contraAccount) {
+                status.textContent = `Cannot save ${row.itemCode}: adjustment contra account is missing.`;
+                return false;
+            }
+            const storeCode = String(store.value || '').substring(0, 3);
+            const p = selectedPeriodInfo();
+            if (!storeCode || !p.periodNumber) {
+                status.textContent = 'Select a store and financial period before saving.';
+                return false;
+            }
+            tr.dataset.saving = 'true';
+            try {
+                const result = await apiPost(`${API_BASE}/journals/stock-adjustments/line`, {
+                    id: Number(tr.dataset.journalId || 0), period: p.periodNumber, isCurrent: p.isCurrent,
+                    periodEnd: p.endDate, store: storeCode, row
+                });
+                const id = result?.data?.id ?? result?.id;
+                if (!id && !Number(tr.dataset.journalId || 0)) throw new Error('The API did not return the saved journal line ID.');
+                if (id) tr.dataset.journalId = String(id);
+                tr.dataset.saved = 'true';
+                status.textContent = `${row.itemCode} saved.`;
+                return true;
+            } catch (error) {
+                console.error('Adjustment line save failed:', error);
+                status.textContent = `Save failed for ${row.itemCode}: ${error.message}`;
+                return false;
+            } finally { delete tr.dataset.saving; }
+        }
+
+        function scheduleLineAutoSave(tr, delay = 650) {
+            if (!tr || !tr.querySelector('.code')?.value.trim()) return;
+            const previous = lineSaveTimers.get(tr);
+            if (previous) clearTimeout(previous);
+            lineSaveTimers.delete(tr);
+            if (num(tr, 'qtyin') === 0 && num(tr, 'qtyout') === 0) return;
+            lineSaveTimers.set(tr, setTimeout(() => {
+                lineSaveTimers.delete(tr);
+                saveAdjustmentLine(tr);
+            }, delay));
+        }
+
+        async function saveBatch() {
+            const rows = [...tbody.rows].filter(tr => tr.querySelector('.code')?.value.trim());
+            if (!rows.length) {
+                status.textContent = 'There are no adjustment lines to save. Press Enter in the table to add an item.';
+                return;
+            }
+            const invalid = rows.find(tr => !tr.querySelector('.contra')?.value.trim());
+            if (invalid) {
+                selectRow(invalid);
+                status.textContent = `Cannot save ${invalid.querySelector('.code')?.value}: adjustment contra account is missing.`;
+                return;
+            }
+
+            const button = document.querySelector('button.tool.primary');
+            if (button) button.disabled = true;
+            status.textContent = 'Saving stock adjustment batch...';
+            let saved = 0;
+            try {
+                for (const tr of rows) {
+                    const timer = lineSaveTimers.get(tr);
+                    if (timer) clearTimeout(timer);
+                    lineSaveTimers.delete(tr);
+                    if (await saveAdjustmentLine(tr)) saved++;
+                }
+                if (saved === rows.length) status.textContent = `Batch saved successfully. ${saved} line(s) inserted or updated.`;
+                else status.textContent = `Batch partially saved: ${saved} of ${rows.length} line(s). Check the error above and try again.`;
+            } finally {
+                if (button) button.disabled = false;
+            }
+        }
+
+        async function postBatch() {
+            const rows = [...tbody.rows].filter(tr => tr.querySelector('.code')?.value.trim());
+            if (!rows.length) {
+                await showConfirm('Nothing to post', 'There are no stock adjustment lines in this batch.', 'OK', false);
+                return;
+            }
+            const invalidQuantity = rows.find(tr => (num(tr, 'qtyin') === 0 && num(tr, 'qtyout') === 0) || num(tr, 'qtyin') < 0 || num(tr, 'qtyout') < 0 || (num(tr, 'qtyin') > 0 && num(tr, 'qtyout') > 0));
+            if (invalidQuantity) {
+                selectRow(invalidQuantity);
+                await showConfirm('Invalid adjustment quantity', 'Enter a positive quantity in only one direction: Quantity In or Quantity Out. Remove any unused selected item before posting.', 'OK', false);
+                return;
+            }
+            // Flush every row first, including edits whose debounce timer has not fired yet.
+            if (rows.some(tr => !tr.querySelector('.contra')?.value.trim())) {
+                await showConfirm('Missing contra account', 'Every adjustment requires a valid contra account.', 'OK', false);
+                return;
+            }
+            await saveBatch();
+            const notSaved = rows.find(tr => !tr.dataset.journalId || tr.dataset.saved !== 'true');
+            if (notSaved) {
+                await showConfirm('Batch not ready', 'One or more adjustment lines could not be saved. Resolve the save error before posting.', 'OK', false);
+                return;
+            }
+            const storeCode = String(store.value || '').substring(0, 3);
+            if (!storeCode) {
+                await showConfirm('Store required', 'Select a store before posting this batch.', 'OK', false);
+                return;
+            }
+            const confirmed = await showConfirm(
+                'Post stock adjustment batch',
+                `You are about to post ${rows.length} pending adjustment line(s) for store ${storeCode}. This action updates inventory and the general ledger and cannot be reversed from this screen. Continue?`,
+                'Post batch'
+            );
+            if (!confirmed) return;
+
+            const button = document.getElementById('postBatchButton');
+            if (button) button.disabled = true;
+            showPageLoading('Posting stock adjustment batch...');
+            status.textContent = 'Posting stock adjustment batch...';
+            try {
+                const result = await apiPost(`${API_BASE}/journals/stock-adjustments/post`, { store: storeCode });
+                const posted = result?.data?.posted ?? rows.length;
+                tbody.innerHTML = '';
+                selected = null;
+                batchReference.value = '';
+                ensureDefaultRow();
+                calculate();
+                status.textContent = result?.message || `${posted} stock adjustment line(s) posted successfully.`;
+                // Remove the blocking loader before opening the result dialog.
+                hidePageLoading();
+                await showConfirm('Posting completed', result?.message || `${posted} stock adjustment line(s) posted successfully.`, 'OK', false);
+                await loadPendingAdjustments();
+            } catch (error) {
+                console.error('Stock adjustment posting failed:', error);
+                status.textContent = `Posting failed: ${error.message}`;
+                // Errors must also be visible above the page, not behind the loader.
+                hidePageLoading();
+                await showConfirm('Posting failed', error.message, 'OK', false);
+            } finally {
+                hidePageLoading();
+                if (button) button.disabled = false;
+            }
+        }
+
+        function printBatch() {
+            const rows = [...tbody.rows].filter(tr => tr.querySelector('.code')?.value.trim());
+            if (!rows.length) {
+                showConfirm('Nothing to print', 'There are no stock adjustment lines in this batch.', 'OK', false);
+                return;
+            }
+            const periodOption = period.options[period.selectedIndex];
+            const storeOption = store.options[store.selectedIndex];
+            const periodText = periodOption?.textContent?.trim() || period.value || '-';
+            const storeText = storeOption?.textContent?.trim() || store.value || '-';
+            const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+            const money = value => Number(value || 0).toLocaleString('en-ZA', { style: 'currency', currency: 'ZAR' });
+            const bodyRows = rows.map(tr => {
+                const get = selector => tr.querySelector(selector)?.value ?? '';
+                return `<tr>
+                                            <td>${safe(get('.code'))}</td><td>${safe(get('.desc'))}</td><td>${safe(get('.contra'))}</td>
+                                            <td>${safe(get('.reference'))}</td><td class="num">${num(tr, 'period').toFixed(4)}</td>
+                                            <td class="num">${num(tr, 'qtyin').toFixed(4)}</td><td class="num">${num(tr, 'qtyout').toFixed(4)}</td>
+                                            <td class="num">${money(num(tr, 'unitcost'))}</td><td class="num">${num(tr, 'newqty').toFixed(4)}</td>
+                                            <td class="num">${money((num(tr, 'qtyin') - num(tr, 'qtyout')) * num(tr, 'unitcost'))}</td>
+                                        </tr>`;
+            }).join('');
+            const total = rows.reduce((sum, tr) => sum + (num(tr, 'qtyin') - num(tr, 'qtyout')) * num(tr, 'unitcost'), 0);
+            const printHost = document.getElementById('stockAdjustmentPrint');
+            printHost.innerHTML = `
+                                        <h1>Stock Adjustment Batch</h1>
+                                        <div class="print-subtitle">Legend Systems ERP · Normal Inventory Adjustment</div>
+                                        <div class="print-meta">
+                                            <div><strong>Store:</strong> ${safe(storeText)}</div>
+                                            <div><strong>Financial period:</strong> ${safe(periodText)}</div>
+                                            <div><strong>Batch reference:</strong> ${safe(batchReference.value || '-')}</div>
+                                            <div><strong>Number of lines:</strong> ${rows.length}</div>
+                                            <div><strong>Printed:</strong> ${new Date().toLocaleString('en-ZA')}</div>
+                                            <div><strong>Status:</strong> ${rows.every(tr => tr.dataset.saved === 'true') ? 'Saved / Pending' : 'Unsaved changes'}</div>
+                                        </div>
+                                        <table><thead><tr>
+                                            <th>Item Code</th><th>Description</th><th>Contra Account</th><th>Reference</th>
+                                            <th class="num">Qty at Period</th><th class="num">Qty In</th><th class="num">Qty Out</th>
+                                            <th class="num">Unit Cost</th><th class="num">New Qty</th><th class="num">Adjustment Value</th>
+                                        </tr></thead><tbody>${bodyRows}</tbody>
+                                        <tfoot><tr><td colspan="9" style="text-align:right">Batch Total</td><td class="num">${money(total)}</td></tr></tfoot></table>
+                                        <div class="print-footer"><span>Prepared by: __________________________</span><span>Authorised by: __________________________</span></div>`;
+            window.print();
+        }
+
+        async function loadPendingAdjustments() {
+            const storeCode = String(store.value || '').substring(0, 3);
+            if (!storeCode) return;
+            const result = await apiGet(`${API_BASE}/journals/stock-adjustments/pending?store=${encodeURIComponent(storeCode)}`);
+            const records = result?.data || [];
+            tbody.innerHTML = ''; selected = null;
+            updatePeriodAvailability();
+            records.forEach(r => addRow({ id: r.id ?? r.ID, code: r.account ?? r.Account, desc: r.description ?? r.Description, contra: r.contra ?? r.Contra, reference: r.reference ?? r.Reference, period: r.periodQty ?? r.PeriodQty, qtyin: r.qtyIn ?? r.QtyIn, qtyout: r.qtyOut ?? r.QtyOut, avg: r.average ?? r.Average, unitcost: r.unitCost ?? r.UnitCost }, false));
+            [...tbody.rows].forEach(tr => { tr.dataset.saved = 'true'; tr.classList.remove('selected'); });
+            selected = null;
+            ensureDefaultRow();
+            calculate();
+            // Do not automatically focus the grid when loading pending lines.
+        }
+
+        let lookupTargetRow = null;
+
+        function openStockAdjustmentItemLookup(row) {
+            if (!row) return;
+            lookupTargetRow = row;
+
+            const modal = document.getElementById("itemLookupModal");
+            const frame = document.getElementById("itemLookupFrame");
+            if (!modal || !frame) {
+                document.getElementById("status").textContent = "Item lookup window is unavailable.";
+                return;
+            }
+
+            // Reload each time so the lookup uses the currently selected store.
+            frame.src = "itemlist_lookup.html";
+            modal.classList.add("show");
+            modal.setAttribute("aria-hidden", "false");
+        }
+
+        function closeStockAdjustmentItemLookup() {
+            const modal = document.getElementById("itemLookupModal");
+            const frame = document.getElementById("itemLookupFrame");
+            if (modal) {
+                modal.classList.remove("show");
+                modal.setAttribute("aria-hidden", "true");
+            }
+            if (frame) frame.src = "about:blank";
+            const target = lookupTargetRow;
+            lookupTargetRow = null;
+            if (target && tbody.contains(target) && !target.querySelector(".code")?.value.trim()) {
+                const timer = lineSaveTimers.get(target);
+                if (timer) clearTimeout(timer);
+                target.remove();
+                if (selected === target) selected = null;
+                ensureDefaultRow();
+                calculate();
+            }
+        }
+
+        function setRowValue(row, selector, value) {
+            const input = row?.querySelector(selector);
+            if (!input) return;
+            input.value = value ?? "";
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+
+        async function addSelectedLookupItem(item) {
+            if (!item) return;
+
+            const code = String(item.itemCode ?? "").trim();
+            if (!code) return;
+
+            // Do not add the same inventory item twice; select the existing row instead.
+            const existingRow = [...tbody.rows].find(
+                row => row.querySelector(".code")?.value.trim().toLowerCase() === code.toLowerCase()
+            );
+
+            if (existingRow && existingRow !== lookupTargetRow) {
+                selectRow(existingRow);
+                document.getElementById("status").textContent =
+                    `${code} is already in this batch. Existing row selected.`;
+                closeStockAdjustmentItemLookup();
+                existingRow.querySelector(".qtyin")?.focus();
+                return;
+            }
+
+            let row = lookupTargetRow;
+            if (!row || !tbody.contains(row)) {
+                addRow();
+                row = selected;
+            }
+
+            setRowValue(row, ".code", code);
+            setRowValue(row, ".desc", item.description ?? "");
+            const adjustmentContra = String(
+                item.contraAccount ?? item.ContraAccount ?? item.adjustments ??
+                item.Adjustments ?? item.adjustmentAccount ?? item.AdjustmentAccount ?? ""
+            ).trim();
+            setRowValue(row, ".contra", adjustmentContra);
+
+            // The lookup supplies current on-hand quantity. Use it as the initial
+            // quantity reference; the user can adjust the transaction quantities.
+            setRowValue(row, ".period", Number(item.qtyOnHand ?? 0));
+            // Prefer the store's current cost (cost_this_13). If the lookup API
+            // only supplies last_purchase_amnt, use that as the available cost.
+            const rawStoreCost = item.cost_this_13 ?? item.costThis13 ?? item.CostThis13 ??
+                item.averageCost ?? item.average_cost ?? item.unitCost ?? item.UnitCost ??
+                item.last_purchase_amnt ?? item.lastPurchaseAmnt ?? item.LastPurchaseAmnt ??
+                item.last_purchase_amount ?? 0;
+            const parsedStoreCost = Number(rawStoreCost);
+            const storeCost = Number.isFinite(parsedStoreCost) ? parsedStoreCost : 0;
+            setRowValue(row, ".avg", storeCost);
+            setRowValue(row, ".unitcost", storeCost);
+
+            const pendingTimer = lineSaveTimers.get(row);
+            if (pendingTimer) clearTimeout(pendingTimer);
+            lineSaveTimers.delete(row);
+            selectRow(row);
+            calculate();
+            closeStockAdjustmentItemLookup();
+            row.querySelector(".qtyin")?.focus();
+            if (!adjustmentContra) {
+                document.getElementById("status").textContent =
+                    `${code} added, but its inventory group has no adjustment contra account in the item lookup response. Check the item lookup API JOIN to tblgroups.adjustments.`;
+                console.warn("Stock adjustment contra account missing from lookup item:", item);
+                return;
+            }
+
+            document.getElementById("status").textContent =
+                `${code} added. Enter Quantity In or Quantity Out.`;
+            if (num(row, 'qtyin') > 0 || num(row, 'qtyout') > 0) await saveAdjustmentLine(row);
+        }
+
+        window.addEventListener("message", event => {
+            const frame = document.getElementById("itemLookupFrame");
+            if (!frame || event.source !== frame.contentWindow || !event.data) return;
+
+            if (event.data.type === "item-lookup:selected") {
+                addSelectedLookupItem(event.data.item).catch(error => { console.error(error); status.textContent = error.message; });
+            } else if (event.data.type === "item-lookup:close") {
+                closeStockAdjustmentItemLookup();
+            }
+        });
+
+
+        // Enter is handled at document level because an empty tbody cannot receive focus.
+        // The grid wrapper is focusable, so the user can press Enter even before adding a row.
+        const gridWrap = document.getElementById("gridWrap");
+        gridWrap?.addEventListener("click", event => {
+            if (event.target === gridWrap) gridWrap.focus();
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key !== "Enter" && event.code !== "NumpadEnter") return;
+            const modal = document.getElementById("itemLookupModal");
+            if (modal?.classList.contains("show")) return;
+
+            const inGrid = event.target === gridWrap || gridWrap?.contains(event.target);
+            if (!inGrid) return;
+
+            event.preventDefault();
+            event.stopPropagation();
+
+            const currentRow = event.target.closest?.("tr");
+            if (currentRow && !currentRow.querySelector(".code")?.value.trim()) {
+                selectRow(currentRow);
+                openStockAdjustmentItemLookup(currentRow);
+                return;
+            }
+
+            // Enter on an existing populated line adds the next line; Enter on the
+            // empty grid does the same. The new line immediately opens item lookup.
+            const row = [...tbody.rows].find(tr => !tr.querySelector(".code")?.value.trim()) || addRow({}, false);
+            openStockAdjustmentItemLookup(row);
+        }, true);
+
+        // Escape closes the lookup before the normal batch-clear shortcut runs.
+        document.getElementById("itemLookupModal").addEventListener("click", event => {
+            if (event.target.id === "itemLookupModal") closeStockAdjustmentItemLookup();
+        });
+
+        document.addEventListener('keydown', e => { if (e.key === 'F3') { e.preventDefault(); settings() } if (e.key === 'F6') { e.preventDefault(); printBatch() } if (e.key === 'Delete' && selected) { e.preventDefault(); deleteSelected() } if (e.key === 'Escape') { const settingsModal = document.getElementById('stockSettingsModal'); const lookup = document.getElementById('itemLookupModal'); if (settingsModal.classList.contains('show')) { e.preventDefault(); closeStockSettings(); } else if (lookup.classList.contains('show')) { e.preventDefault(); closeStockAdjustmentItemLookup(); } else { clearBatch(); } } }); ensureDefaultRow(); calculate(); loadAdjustmentFilters();</script>
+</body>
+</html>

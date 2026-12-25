@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script src="js/pos-theme.js?v=1"></script>
+    <script src="js/pos-api.js?v=dedicated-pos-v2"></script>
+    <link rel="stylesheet" href="css/pos-theme.css?v=1">
+    <title>Airtime & Utilities | Legend Systems POS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --at-bg: #151d26;
+            --at-panel: #1c2835;
+            --at-panel2: #202f3e;
+            --at-border: #34485b;
+            --at-text: #edf4fb;
+            --at-muted: #9fb1c2;
+            --at-blue: #087ac8;
+            --at-blue2: #1595e8;
+            --at-green: #21c66b;
+            --at-shadow: 0 18px 50px rgba(0,0,0,.28)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: var(--at-bg);
+            color: var(--at-text);
+            font: 12px "Segoe UI",Arial,sans-serif
+        }
+
+        .airtime-shell {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: var(--at-bg)
+        }
+
+        .airtime-header {
+            height: 58px;
+            flex: 0 0 58px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            background: linear-gradient(110deg,var(--pos-soft, #182b3c),var(--pos-soft, #111a24));
+            border-bottom: 1px solid var(--at-border);
+            box-shadow: 0 2px 12px #0005
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0
+        }
+
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg,#087ac8,#075a98);
+            box-shadow: 0 0 0 1px #3b9be5;
+            color: #fff;
+            font-size: 18px
+        }
+
+        .brand-title {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .55px
+        }
+
+        .brand-subtitle {
+            font-size: 10px;
+            color: var(--pos-muted, #91a5b9);
+            margin-top: 3px
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .connection {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--pos-muted, #a9c0d2);
+            font-size: 10px
+        }
+
+            .connection i {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: #f0b429;
+                box-shadow: 0 0 7px #f0b429
+            }
+
+        .close-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid #40566b;
+            border-radius: 7px;
+            background: var(--pos-surface, #202f3e);
+            color: var(--pos-ink, #dbe7f1);
+            font-size: 19px;
+            cursor: pointer
+        }
+
+            .close-btn:hover {
+                background: #8f2d2d;
+                border-color: #a94444;
+                color: #fff
+            }
+
+        .page-content {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            padding: 17px 19px 18px
+        }
+
+        .page-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+            .page-heading h1 {
+                font-size: 19px;
+                margin: 0 0 5px;
+                font-weight: 750;
+                letter-spacing: -.25px
+            }
+
+            .page-heading p {
+                margin: 0;
+                color: var(--at-muted);
+                font-size: 11px
+            }
+
+        .amount-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 13px;
+            border: 1px solid var(--at-border);
+            border-radius: 8px;
+            background: var(--at-panel);
+            color: var(--pos-ink, #b9d8ee);
+            white-space: nowrap
+        }
+
+            .amount-pill strong {
+                font-size: 16px;
+                color: #fff
+            }
+
+        .transaction-fields {
+            display: grid;
+            grid-template-columns: minmax(160px,1.1fr) minmax(130px,.8fr) minmax(130px,.8fr) minmax(160px,1fr) auto;
+            gap: 10px;
+            align-items: end;
+            padding: 13px;
+            background: var(--at-panel);
+            border: 1px solid var(--at-border);
+            border-radius: 10px
+        }
+
+        .field {
+            min-width: 0
+        }
+
+            .field label {
+                display: block;
+                margin: 0 0 6px 2px;
+                color: var(--pos-muted, #aebdca);
+                font-size: 10px;
+                font-weight: 650
+            }
+
+            .field input, .field select {
+                width: 100%;
+                height: 34px;
+                padding: 0 10px;
+                border: 1px solid #40566b;
+                border-radius: 6px;
+                background: var(--pos-soft, #0f1822);
+                color: var(--pos-ink, #eef5fb);
+                font: 11px "Segoe UI",Arial;
+                outline: none
+            }
+
+                .field input:focus, .field select:focus {
+                    border-color: var(--at-blue2);
+                    box-shadow: 0 0 0 2px #168bd633
+                }
+
+        .field-actions {
+            display: flex;
+            gap: 7px
+        }
+
+        .btn {
+            height: 34px;
+            padding: 0 13px;
+            border-radius: 6px;
+            border: 1px solid #40566b;
+            background: var(--pos-surface, #263747);
+            color: var(--pos-ink, #e6eef6);
+            font: 600 11px "Segoe UI",Arial;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+            .btn:hover {
+                border-color: #168bd6;
+                background: var(--pos-hover, #30485d)
+            }
+
+            .btn.primary {
+                background: var(--at-blue);
+                border-color: var(--at-blue);
+                color: #fff
+            }
+
+                .btn.primary:hover {
+                    background: var(--at-blue2)
+                }
+
+            .btn:disabled {
+                opacity: .5;
+                cursor: not-allowed
+            }
+
+        .catalog-layout {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            gap: 13px;
+            align-items: stretch
+        }
+
+        .provider-section {
+            min-width: 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+            .section-heading h2 {
+                margin: 0;
+                font-size: 12px;
+                font-weight: 750
+            }
+
+            .section-heading span {
+                font-size: 10px;
+                color: var(--at-muted)
+            }
+
+        .provider-list {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            grid-auto-rows: minmax(64px,auto);
+            align-content: start;
+            align-items: start;
+            gap: 8px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 1px 4px 4px 1px
+        }
+
+        .provider {
+            min-height: 62px;
+            height: auto;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 7px;
+            border: 1px solid var(--at-border);
+            border-radius: 8px;
+            background: var(--at-panel);
+            color: var(--pos-ink, #dce7f0);
+            text-align: left;
+            cursor: pointer;
+            transition: .15s;
+            min-width: 0
+        }
+
+            .provider:hover {
+                background: var(--pos-hover, #26394a);
+                border-color: #4b6b87;
+                transform: translateY(-1px)
+            }
+
+            .provider.active {
+                background: #103c5c;
+                border-color: #168bd6;
+                box-shadow: inset 0 0 0 1px #168bd6,0 0 0 2px #168bd622
+            }
+
+        .provider-icon {
+            width: 32px;
+            height: 32px;
+            flex: 0 0 32px;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            background: var(--pos-surface, #293c4d);
+            color: var(--pos-blue-ink, #73c9ff);
+            font-weight: 800;
+            font-size: 11px
+        }
+
+        .provider.active .provider-icon {
+            background: #087ac8;
+            color: #fff
+        }
+
+        .provider-name {
+            font-size: 10px;
+            font-weight: 700;
+            line-height: 1.25;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .provider-caption {
+            display: block;
+            margin-top: 3px;
+            color: var(--pos-muted, #91a5b9);
+            font-size: 9px;
+            font-weight: 400
+        }
+
+        .catalog-panel {
+            min-width: 0;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--at-border);
+            border-radius: 10px;
+            background: var(--at-panel);
+            overflow: hidden
+        }
+
+        .catalog-header {
+            height: 45px;
+            flex: 0 0 45px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 14px;
+            border-bottom: 1px solid var(--at-border)
+        }
+
+            .catalog-header h2 {
+                margin: 0;
+                font-size: 12px;
+                font-weight: 750
+            }
+
+            .catalog-header span {
+                font-size: 10px;
+                color: var(--at-muted)
+            }
+
+
+        .product-type-select-wrap {
+            flex: 0 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 9px 13px;
+            border-bottom: 1px solid var(--at-border);
+            background: var(--pos-soft, #192532);
+        }
+
+            .product-type-select-wrap label {
+                color: var(--pos-muted, #aebdca);
+                font-size: 10px;
+                font-weight: 650;
+                white-space: nowrap;
+            }
+
+        .product-type-select {
+            width: min(260px, 55%);
+            height: 32px;
+            padding: 0 32px 0 10px;
+            border: 1px solid #40566b;
+            border-radius: 6px;
+            background: var(--pos-soft, #223343);
+            color: var(--pos-ink, #edf4fb);
+            font: 600 10px "Segoe UI", Arial, sans-serif;
+            outline: none;
+            cursor: pointer;
+        }
+
+            .product-type-select:focus {
+                border-color: var(--at-blue2);
+                box-shadow: 0 0 0 2px #168bd633;
+            }
+
+            .product-type-select option {
+                background: var(--pos-soft, #1c2835);
+                color: var(--pos-ink, #edf4fb);
+            }
+
+        .catalog-body {
+            flex: 1;
+            min-height: 0;
+            overflow: auto;
+            padding: 13px
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill,minmax(155px,1fr));
+            gap: 10px;
+            align-content: start
+        }
+
+        .product-card {
+            min-height: 112px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 12px;
+            border: 1px solid #3b5064;
+            border-radius: 8px;
+            background: linear-gradient(145deg,var(--pos-surface, #263747),var(--pos-surface, #1c2936));
+            color: var(--pos-ink, #edf4fb);
+            text-align: left;
+            cursor: pointer;
+            transition: .15s
+        }
+
+            .product-card:hover {
+                border-color: #168bd6;
+                box-shadow: 0 5px 16px #0003;
+                transform: translateY(-2px)
+            }
+
+            .product-card .product-type {
+                font-size: 9px;
+                color: var(--pos-muted, #8fa8bc);
+                text-transform: uppercase;
+                letter-spacing: .55px
+            }
+
+            .product-card strong {
+                font-size: 12px
+            }
+
+            .product-card .product-bottom {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px
+            }
+
+            .product-card .price {
+                font-size: 12px;
+                font-weight: 800;
+                color: var(--pos-green-ink, #76d6a4)
+            }
+
+            .product-card .arrow {
+                width: 24px;
+                height: 24px;
+                border-radius: 6px;
+                background: #087ac8;
+                display: grid;
+                place-items: center;
+                color: #fff
+            }
+
+        .empty-state {
+            height: 100%;
+            min-height: 145px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-align: center;
+            color: var(--at-muted)
+        }
+
+        .empty-icon {
+            width: 42px;
+            height: 42px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #40566b;
+            border-radius: 12px;
+            background: var(--pos-surface, #223343);
+            color: var(--pos-blue-ink, #77caff);
+            font-size: 19px
+        }
+
+        .empty-state strong {
+            font-size: 12px;
+            color: var(--pos-ink, #dce7f0)
+        }
+
+        .empty-state span {
+            font-size: 10px;
+            max-width: 340px;
+            line-height: 1.5
+        }
+
+        .footer-note {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--pos-muted, #8196a9);
+            font-size: 9px
+        }
+
+        .notice {
+            position: fixed;
+            right: 20px;
+            bottom: 18px;
+            z-index: 20;
+            max-width: min(420px,90vw);
+            padding: 11px 15px;
+            border: 1px solid #40566b;
+            border-radius: 8px;
+            background: var(--pos-surface, #202f3e);
+            color: var(--pos-ink, #edf4fb);
+            box-shadow: var(--at-shadow);
+            display: none
+        }
+
+            .notice.show {
+                display: block
+            }
+
+        @media(max-width:950px) {
+            .catalog-layout {
+                flex: 1;
+                grid-template-columns: 1fr;
+                grid-template-rows: auto minmax(260px,1fr);
+                overflow: auto
+            }
+
+            .provider-list {
+                flex: none;
+                max-height: 190px;
+                grid-template-columns: repeat(4,minmax(0,1fr));
+                overflow-y: auto
+            }
+
+            .transaction-fields {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+
+            .field-actions {
+                grid-column: 1/-1
+            }
+
+            .page-content {
+                overflow: auto
+            }
+
+            .catalog-panel {
+                min-height: 260px
+            }
+        }
+
+        @media(max-width:560px) {
+            .airtime-header {
+                padding: 0 12px
+            }
+
+            .page-content {
+                padding: 12px;
+                gap: 10px
+            }
+
+            .provider-list {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                max-height: 180px
+            }
+
+            .transaction-fields {
+                grid-template-columns: 1fr
+            }
+
+            .field-actions {
+                grid-column: auto
+            }
+
+            .page-heading {
+                align-items: flex-start
+            }
+
+            .amount-pill {
+                padding: 6px 8px
+            }
+
+                .amount-pill strong {
+                    font-size: 13px
+                }
+        }
+
+        .browse-layout {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1.35fr) minmax(360px, .9fr);
+            gap: 13px;
+            align-items: stretch;
+        }
+
+            .browse-layout:not(.has-entry) {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+        .browse-panel {
+            min-width: 0;
+            min-height: 0;
+            width: auto;
+        }
+
+        .browse-header {
+            min-height: 58px;
+            height: auto;
+            flex: 0 0 auto;
+            gap: 12px;
+        }
+
+        .browse-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+            .browse-title-wrap > div {
+                min-width: 0;
+            }
+
+        .browse-back-btn {
+            height: 32px;
+            padding: 0 12px;
+            border: 1px solid #40566b;
+            border-radius: 6px;
+            background: var(--pos-surface, #263747);
+            color: var(--pos-ink, #edf4fb);
+            font: 600 11px "Segoe UI",Arial,sans-serif;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+            .browse-back-btn:hover {
+                border-color: var(--at-blue2);
+                background: var(--pos-hover, #30485d);
+            }
+
+            .browse-back-btn[hidden] {
+                display: none !important;
+            }
+
+        .browse-body {
+            padding: 15px;
+        }
+
+        .browse-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill,minmax(175px,1fr));
+            gap: 11px;
+            align-content: start;
+        }
+
+        .browse-card {
+            min-height: 112px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px;
+            border: 1px solid #3b5064;
+            border-radius: 9px;
+            background: linear-gradient(145deg,var(--pos-surface, #263747),var(--pos-surface, #1c2936));
+            color: var(--pos-ink, #edf4fb);
+            text-align: left;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+            .browse-card:hover {
+                border-color: var(--at-blue2);
+                background: linear-gradient(145deg,var(--pos-hover, #29465d),var(--pos-hover, #1d3447));
+                box-shadow: 0 5px 16px #0003;
+                transform: translateY(-2px);
+            }
+
+        .browse-card-icon {
+            width: 42px;
+            height: 42px;
+            flex: 0 0 42px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: #087ac8;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .browse-card-content {
+            min-width: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+            .browse-card-content strong {
+                font-size: 12px;
+                line-height: 1.3;
+            }
+
+            .browse-card-content small {
+                color: var(--pos-muted, #9fb1c2);
+                font-size: 10px;
+            }
+
+        .browse-card-arrow {
+            color: var(--pos-blue-ink, #72caff);
+            font-size: 21px;
+            line-height: 1;
+        }
+
+        .browse-product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill,minmax(165px,1fr));
+            gap: 10px;
+            align-content: start;
+        }
+
+            .browse-product-grid .product-card {
+                min-height: 112px;
+            }
+
+        @media(max-width:650px) {
+            .browse-grid, .browse-product-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .browse-header {
+                align-items: flex-start;
+                padding: 8px 10px;
+            }
+        }
+
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill,minmax(165px,1fr));
+            gap: 10px;
+            align-content: start;
+        }
+
+        .category-card {
+            min-height: 112px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 12px;
+            border: 1px solid #3b5064;
+            border-radius: 8px;
+            background: linear-gradient(145deg,var(--pos-surface, #263747),var(--pos-surface, #1c2936));
+            color: var(--pos-ink, #edf4fb);
+            text-align: left;
+            cursor: pointer;
+            transition: .15s;
+        }
+
+            .category-card:hover {
+                border-color: #168bd6;
+                box-shadow: 0 5px 16px #0003;
+                transform: translateY(-2px);
+            }
+
+            .category-card .category-kind {
+                font-size: 9px;
+                color: var(--pos-muted, #8fa8bc);
+                text-transform: uppercase;
+                letter-spacing: .55px;
+            }
+
+            .category-card strong {
+                font-size: 12px;
+            }
+
+            .category-card .category-bottom {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .category-card .category-count {
+                font-size: 10px;
+                color: var(--pos-muted, #9fb1c2);
+            }
+
+            .category-card .arrow {
+                width: 24px;
+                height: 24px;
+                border-radius: 6px;
+                background: #087ac8;
+                display: grid;
+                place-items: center;
+                color: #fff;
+            }
+
+
+        .airtime-shell {
+            position: relative;
+        }
+
+        .airtime-loading-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            border-radius: inherit;
+            background: rgba(12, 20, 31, .88);
+            backdrop-filter: blur(3px);
+            opacity: 1;
+            visibility: visible;
+            transition: opacity .18s ease, visibility .18s ease;
+        }
+
+            .airtime-loading-overlay.hidden {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none;
+            }
+
+        .airtime-loading-card {
+            width: min(340px, 90%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 28px 24px;
+            border: 1px solid #354b60;
+            border-radius: 12px;
+            background: var(--pos-surface, #1c2937);
+            box-shadow: 0 16px 50px rgba(0,0,0,.35);
+            text-align: center;
+        }
+
+        .airtime-loading-logo {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: #087ac8;
+            color: #fff;
+            font-size: 25px;
+            margin-bottom: 3px;
+        }
+
+        .airtime-loading-spinner {
+            width: 30px;
+            height: 30px;
+            border: 3px solid #40566b;
+            border-top-color: #22a5f5;
+            border-radius: 50%;
+            animation: airtimeSpin .75s linear infinite;
+        }
+
+        .airtime-loading-card strong {
+            color: var(--pos-ink, #edf4fb);
+            font-size: 13px;
+        }
+
+        .airtime-loading-card span {
+            color: var(--pos-muted, #a9bac9);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        @keyframes airtimeSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .airtime-loading-spinner {
+                animation-duration: 1.8s;
+            }
+
+            .airtime-loading-overlay {
+                transition: none;
+            }
+        }
+
+
+
+        .page-heading {
+            align-items: center;
+        }
+
+        .page-heading-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            flex: 0 0 auto;
+        }
+
+            .page-heading-actions .btn {
+                height: 36px;
+                padding: 0 15px;
+            }
+
+        .airtime-hidden-controls {
+            display: none !important;
+        }
+
+        @media (max-width: 620px) {
+            .page-heading-actions {
+                gap: 6px;
+            }
+
+                .page-heading-actions .amount-pill {
+                    padding: 7px 8px;
+                    gap: 5px;
+                }
+        }
+
+
+        .browse-body {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden !important;
+            min-height: 0;
+        }
+
+        .browse-paged-grid {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: grid;
+            align-content: start;
+            gap: 10px;
+            overflow: hidden;
+        }
+
+        .browse-pagination {
+            flex: 0 0 42px;
+            min-height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 8px;
+            border-top: 1px solid var(--pos-border, #34495d);
+            margin-top: 8px;
+        }
+
+        .browse-pagination-info {
+            color: var(--pos-muted, #9fb1c2);
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .browse-pagination-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .browse-page-button {
+            min-width: 32px;
+            height: 30px;
+            padding: 0 10px;
+            border: 1px solid #40566b;
+            border-radius: 6px;
+            background: var(--pos-surface, #263747);
+            color: var(--pos-ink, #e6eef6);
+            font: 600 10px "Segoe UI",Arial,sans-serif;
+            cursor: pointer;
+        }
+
+            .browse-page-button:hover:not(:disabled) {
+                border-color: #168bd6;
+                background: var(--pos-hover, #30485d);
+            }
+
+            .browse-page-button:disabled {
+                opacity: .35;
+                cursor: not-allowed;
+            }
+
+        .browse-page-number {
+            min-width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #168bd6;
+            border-radius: 6px;
+            background: #075f9e;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .browse-empty-state {
+            flex: 1;
+            display: grid;
+            place-items: center;
+        }
+
+        @media(max-width:650px) {
+            .browse-pagination {
+                gap: 6px;
+            }
+
+            .browse-page-button {
+                min-width: 28px;
+                padding: 0 7px;
+            }
+        }
+
+
+        .product-entry-panel {
+            grid-column: 2;
+            min-width: 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            overflow: auto;
+            padding: 16px;
+            border: 1px solid #3b5870;
+            border-radius: 12px;
+            background: linear-gradient(180deg, var(--pos-surface, #1d2c3b) 0%, var(--pos-surface, #172431) 100%);
+            box-shadow: 0 10px 28px rgba(0,0,0,.18);
+        }
+
+            .product-entry-panel[hidden] {
+                display: none !important;
+            }
+
+        .entry-panel-header, .transaction-list-header, .transaction-list-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .entry-eyebrow {
+            color: var(--pos-blue-ink, #7fb9df);
+            font-size: 9px;
+            font-weight: 750;
+            letter-spacing: .8px;
+        }
+
+        .entry-panel-header h2 {
+            margin: 4px 0;
+            color: var(--pos-ink, #edf4fb);
+            font-size: 17px;
+            font-weight: 750;
+        }
+
+        .entry-panel-header p {
+            margin: 0;
+            color: var(--pos-muted, #9fb1c2);
+            font-size: 10px;
+        }
+
+        .entry-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 12px;
+            padding: 14px;
+            border: 1px solid #354b60;
+            border-radius: 9px;
+            background: rgba(15,25,36,.72);
+        }
+
+        .entry-field {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+            .entry-field[hidden] {
+                display: none !important;
+            }
+
+            .entry-field label {
+                color: var(--pos-muted, #aebdca);
+                font-size: 9px;
+                font-weight: 700;
+            }
+
+            .entry-field input, .entry-field select {
+                width: 100%;
+                min-width: 0;
+                height: 37px;
+                box-sizing: border-box;
+                padding: 0 10px;
+                border: 1px solid #40566b;
+                border-radius: 6px;
+                outline: none;
+                background: var(--pos-soft, #0f1924);
+                color: var(--pos-ink, #edf4fb);
+                font: 11px "Segoe UI",Arial,sans-serif;
+            }
+
+                .entry-field input:focus, .entry-field select:focus {
+                    border-color: #168bd6;
+                }
+
+            .entry-field small {
+                min-height: 11px;
+                color: var(--pos-muted, #8fa8bc);
+                font-size: 9px;
+            }
+
+        .entry-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .transaction-list-panel {
+            min-height: 150px;
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding: 12px;
+            border: 1px solid #354b60;
+            border-radius: 8px;
+            background: var(--pos-surface, #192633);
+        }
+
+        .transaction-list-header h3 {
+            margin: 0 0 3px;
+            color: var(--pos-ink, #edf4fb);
+            font-size: 12px;
+        }
+
+        .transaction-list-header span, .transaction-list-footer span {
+            color: var(--pos-muted, #91a5b8);
+            font-size: 9px;
+        }
+
+        .transaction-list-header strong {
+            color: var(--pos-green-ink, #71d7a4);
+            font-size: 15px;
+        }
+
+        .transaction-grid-wrap {
+            min-height: 55px;
+            overflow: auto;
+            border: 1px solid #354b60;
+            border-radius: 6px;
+        }
+
+        .transaction-grid {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 10px;
+        }
+
+            .transaction-grid th {
+                padding: 9px 8px;
+                background: var(--pos-surface, #263747);
+                color: var(--pos-ink, #a9c2d6);
+                text-align: left;
+                font-size: 9px;
+                white-space: nowrap;
+            }
+
+            .transaction-grid td {
+                padding: 9px 8px;
+                border-top: 1px solid var(--pos-border, #304456);
+                color: var(--pos-ink, #e5edf5);
+            }
+
+            .transaction-grid .numeric {
+                text-align: right;
+            }
+
+            .transaction-grid .action-col {
+                width: 65px;
+                text-align: center;
+            }
+
+            .transaction-grid .transaction-empty-row td {
+                padding: 18px;
+                color: var(--pos-muted, #8fa8bc);
+                text-align: center;
+            }
+
+        .transaction-remove {
+            border: 1px solid #75434b;
+            border-radius: 5px;
+            padding: 4px 8px;
+            background: var(--pos-surface, #3c252b);
+            color: var(--pos-red-ink, #ffb6bd);
+            cursor: pointer;
+            font-size: 10px;
+        }
+
+        .transaction-list-footer {
+            padding-top: 3px;
+        }
+
+        @media(max-width:1050px) {
+            .browse-layout,
+            .browse-layout:not(.has-entry) {
+                grid-template-columns: minmax(0,1fr);
+                grid-template-rows: minmax(280px, 1fr) auto;
+                overflow: auto;
+            }
+
+            .product-entry-panel {
+                grid-column: 1;
+                min-height: 360px;
+                max-height: 58vh;
+            }
+        }
+
+        @media(max-width:850px) {
+            .entry-form-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .transaction-list-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="airtime-shell">
+        <div id="airtimeLoadingOverlay" class="airtime-loading-overlay" aria-live="polite" aria-busy="true">
+            <div class="airtime-loading-card">
+                <div class="airtime-loading-logo">◷</div>
+                <div class="airtime-loading-spinner"></div>
+                <strong id="airtimeLoadingTitle">Connecting to Smartcall</strong>
+                <span id="airtimeLoadingMessage">Loading service providers and product categories...</span>
+            </div>
+        </div>
+
+        <header class="airtime-header">
+            <div class="brand">
+                <div class="brand-icon">◷</div>
+                <div><div class="brand-title">Legend Systems POS</div><div class="brand-subtitle">AIRTIME &amp; UTILITY SALES</div></div>
+            </div>
+            <div class="header-right">
+                <div class="connection"><i></i><span>Connecting to Smartcall...</span></div>
+                <button class="close-btn" type="button" onclick="closeAirtimePage()" aria-label="Close Airtime">×</button>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <div class="page-heading">
+                <div>
+                    <h1>Airtime &amp; Utilities</h1>
+                    <p>Select a service provider, choose a product and enter the customer details.</p>
+                </div>
+                <div class="page-heading-actions">
+                    <button class="btn primary" type="button" id="refreshButton">↻ Refresh</button>
+                    <div class="amount-pill">
+                        <span>Transaction total</span>
+                        <strong id="amountDisplay">R 0.00</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="airtime-hidden-controls" aria-hidden="true">
+                <input id="cellNo" type="tel" autocomplete="off">
+                <select id="accountType"><option value="SUBS">SUBS</option></select>
+                <input id="amount" type="number" min="0" step="0.01" value="0.00">
+                <input id="meterReference" type="text">
+                <button type="button" id="ricaButton" tabindex="-1">RICA</button>
+            </div>
+
+            <div class="catalog-layout browse-layout">
+                <section class="catalog-panel browse-panel">
+                    <div class="catalog-header browse-header">
+                        <div class="browse-title-wrap">
+                            <button type="button" id="browseBackButton" class="browse-back-btn" hidden>
+                                <span aria-hidden="true">←</span> Main menu
+                            </button>
+                            <div>
+                                <h2 id="catalogTitle">Select a Provider</h2>
+                                <span id="catalogSubtitle">Choose a network to view its product categories</span>
+                            </div>
+                        </div>
+                        <span id="browseCount">Loading...</span>
+                    </div>
+                    <div class="catalog-body browse-body" id="productPanel">
+                        <div class="empty-state">
+                            <div class="empty-icon">↻</div>
+                            <strong>Loading Smartcall categories...</strong>
+                            <span>Retrieving providers and product categories.</span>
+                        </div>
+                    </div>
+                </section>
+                <section id="productEntryPanel" class="product-entry-panel" hidden>
+                    <div class="entry-panel-header">
+                        <div>
+                            <span class="entry-eyebrow">PRODUCT DETAILS</span>
+                            <h2 id="entryProductName">Selected product</h2>
+                            <p id="entryProductMeta">Complete the required details before adding this item.</p>
+                        </div>
+                        <button type="button" class="btn" id="entryBackButton">← Back to products</button>
+                    </div>
+
+                    <div class="entry-form-grid">
+                        <div class="entry-field" id="entryCellField">
+                            <label for="entryCellNo">CELLPHONE NUMBER</label>
+                            <input id="entryCellNo" type="tel" inputmode="numeric" autocomplete="off" placeholder="e.g. 082 123 4567">
+                        </div>
+                        <div class="entry-field" id="entryAccountField">
+                            <label for="entryAccountType">ACCOUNT TYPE</label>
+                            <select id="entryAccountType">
+                                <option value="SUBS">SUBS</option>
+                                <option value="PREPAID">PREPAID</option>
+                            </select>
+                        </div>
+                        <div class="entry-field" id="entryAmountField">
+                            <label for="entryAmount">AMOUNT (ZAR)</label>
+                            <input id="entryAmount" type="number" min="0" step="0.01" value="0.00">
+                            <small id="entryAmountHint"></small>
+                        </div>
+                        <div class="entry-field" id="entryReferenceField">
+                            <label for="entryReference">METER / REFERENCE</label>
+                            <input id="entryReference" type="text" autocomplete="off" placeholder="Enter meter or reference">
+                        </div>
+                    </div>
+
+                    <div class="entry-actions">
+                        <button type="button" class="btn" id="entryCancelButton">Cancel</button>
+                        <button type="button" class="btn primary" id="addToTransactionButton">+ Add to Transaction</button>
+                    </div>
+
+                </section>
+            </div>
+
+            <div class="footer-note"><span>Store: <b id="storeLabel">001</b> &nbsp;·&nbsp; Till: <b id="tillLabel">001</b></span><span>Products are loaded through LegendSystems.API.</span></div>
+        </main>
+    </div>
+    <div class="notice" id="notice" role="status"></div>
+    <script>
+        const params = new URLSearchParams(location.search);
+        const STORE_CODE = params.get('storeCode') || window.POS_STORE_NUMBER || '001';
+        const TILL_NUMBER = params.get('tillNumber') || window.POS_TILL_NUMBER || '001';
+
+        // Resolve the active company database using the same settings as the main POS.
+        // The iframe can receive the company through the URL, browser storage or parent window.
+        function getCompanyDatabase() {
+            const queryCompany =
+                params.get('companyDatabase') ||
+                params.get('company') ||
+                params.get('x-company');
+
+            if (queryCompany && queryCompany.trim()) return queryCompany.trim();
+
+            const keys = [
+                'legend_systems_pos_company',
+                'companyDatabase',
+                'company_database',
+                'BACKOFFICE_COMPANY_DATABASE'
+            ];
+
+            for (const storage of [sessionStorage, localStorage]) {
+                for (const key of keys) {
+                    try {
+                        const value = (storage.getItem(key) || '').trim();
+                        if (value) return value;
+                    } catch { }
+                }
+            }
+
+            try {
+                const parentCompany =
+                    window.parent.POS_COMPANY_DATABASE ||
+                    window.parent.companyDatabase ||
+                    window.parent.BACKOFFICE_COMPANY_DATABASE;
+
+                if (parentCompany && String(parentCompany).trim()) {
+                    return String(parentCompany).trim();
+                }
+            } catch (error) {
+                console.warn('Could not read company database from parent POS:', error);
+            }
+
+            return '';
+        }
+
+        const COMPANY_DATABASE = getCompanyDatabase();
+
+        // Prefer the API URL configured by the main POS; keep the existing fallback.
+        function getApiBaseUrl() {
+            try {
+                if (window.parent && typeof window.parent.apiUrl === 'function') {
+                    const value = window.parent.apiUrl('api');
+                    if (value) return String(value).replace(/\/api\/?$/i, '').replace(/\/+$/, '');
+                }
+            } catch (error) {
+                console.warn('Could not read API URL from parent POS:', error);
+            }
+
+            return String(
+                window.BACKOFFICE_API_URL ||
+                localStorage.getItem('legend_systems_api_url') ||
+                (window.POSApi?.baseUrl || sessionStorage.getItem('legend_systems_pos_api') || 'https://localhost:7361')
+            ).replace(/\/api\/?$/i, '').replace(/\/+$/, '');
+        }
+
+        const API_BASE_URL = getApiBaseUrl();
+
+        document.getElementById('storeLabel').textContent = STORE_CODE;
+        document.getElementById('tillLabel').textContent = TILL_NUMBER;
+
+        console.info('Airtime POS context:', {
+            storeCode: STORE_CODE,
+            tillNumber: TILL_NUMBER,
+            companyDatabase: COMPANY_DATABASE,
+            apiBaseUrl: API_BASE_URL
+        });
+
+        let smartcallNetworks = [];
+        let selectedNetwork = null;
+        let selectedProductType = null;
+        let selectedProduct = null;
+        let currentNetworkProducts = [];
+
+        const productPanel = document.getElementById('productPanel');
+        const backButton = document.getElementById('browseBackButton');
+
+        let airtimeLoadingFailSafe = null;
+
+        function showAirtimeLoading(title, message) {
+            const overlay = document.getElementById('airtimeLoadingOverlay');
+            const titleElement = document.getElementById('airtimeLoadingTitle');
+            const messageElement = document.getElementById('airtimeLoadingMessage');
+
+            if (titleElement) titleElement.textContent = title;
+            if (messageElement) messageElement.textContent = message;
+            if (overlay) overlay.classList.remove('hidden');
+
+            clearTimeout(airtimeLoadingFailSafe);
+            airtimeLoadingFailSafe = setTimeout(() => {
+                hideAirtimeLoading();
+                const status = document.querySelector('.connection span');
+                if (status) status.textContent = 'Smartcall request timed out';
+                showNotice('Loading took too long. Please click Refresh to try again.');
+            }, 25000);
+        }
+
+        function hideAirtimeLoading() {
+            clearTimeout(airtimeLoadingFailSafe);
+            airtimeLoadingFailSafe = null;
+            const overlay = document.getElementById('airtimeLoadingOverlay');
+            if (overlay) overlay.classList.add('hidden');
+        }
+
+        function closeAirtimePage() {
+            window.parent.postMessage({ type: 'CLOSE_AIRTIME' }, '*');
+        }
+
+        function showNotice(message) {
+            const el = document.getElementById('notice');
+            el.textContent = message;
+            el.classList.add('show');
+            clearTimeout(showNotice.timer);
+            showNotice.timer = setTimeout(() => el.classList.remove('show'), 4000);
+        }
+
+        function getBackOfficeToken() {
+            const keys = ['legend_systems_pos_token', 'access_token', 'accessToken',
+                'authToken', 'jwtToken', 'token', 'jwt', 'posToken'];
+            for (const key of keys) {
+                const value = localStorage.getItem(key) || sessionStorage.getItem(key);
+                if (value && value.trim()) return value.trim();
+            }
+            for (const key of ['legend_systems_pos_auth', 'auth', 'user', 'loginData']) {
+                for (const storage of [localStorage, sessionStorage]) {
+                    const raw = storage.getItem(key);
+                    if (!raw) continue;
+                    try {
+                        const obj = JSON.parse(raw);
+                        const token = obj.token || obj.accessToken || obj.access_token ||
+                            obj.jwt || obj.jwtToken;
+                        if (token) return token;
+                    } catch { }
+                }
+            }
+            return '';
+        }
+
+        async function apiRequest(path) {
+            const token = getBackOfficeToken();
+            if (!token) throw new Error('BackOffice login token not found. Please sign in again.');
+
+            if (!COMPANY_DATABASE) {
+                throw new Error(
+                    'Company database is not configured. Please check the active company in Till Settings and restart the POS.'
+                );
+            }
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 20000);
+
+            let response;
+            try {
+                response = await fetch(`${API_BASE_URL}${path}`, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Authorization': `Bearer ${token}`,
+                        'X-Company': COMPANY_DATABASE
+                    },
+                    signal: controller.signal
+                });
+            } catch (error) {
+                if (error.name === 'AbortError') {
+                    throw new Error('Smartcall request timed out after 20 seconds. Check that LegendSystems.API is running and reachable.');
+                }
+                throw new Error(`Could not reach LegendSystems.API: ${error.message}`);
+            } finally {
+                clearTimeout(timeoutId);
+            }
+            const body = await response.text();
+            let result;
+            try { result = body ? JSON.parse(body) : {}; }
+            catch { result = { message: body }; }
+
+            if (!response.ok) throw new Error(result.message || result.title ||
+                `BackOffice API returned HTTP ${response.status}.`);
+            if (result.success === false) throw new Error(result.message || 'Smartcall request failed.');
+            return result.data !== undefined ? result.data : result;
+        }
+
+        function normaliseNetworks(data) {
+            const networks = Array.isArray(data?.networks) ? data.networks : [];
+            return networks.map(network => ({
+                id: String(network.id),
+                name: network.description || `Network ${network.id}`,
+                raw: network,
+                productTypes: Array.isArray(network.productTypes) ? network.productTypes : []
+            }));
+        }
+
+        function getUniqueProductCount(type) {
+            const seen = new Set();
+            (type?.products || []).forEach(product => {
+                const productId = String(product?.id ?? '').trim();
+                const key = productId || `${product?.name || ''}`;
+                seen.add(key);
+            });
+            return seen.size;
+        }
+
+        function normaliseProducts(network, typeName = null) {
+            const products = [];
+            const seenProductIds = new Set();
+
+            (network.productTypes || []).forEach(type => {
+                const currentType = type.description || 'Other';
+                if (typeName && currentType.toLowerCase() !== typeName.toLowerCase()) return;
+
+                (type.products || []).forEach(product => {
+                    // Smartcall can return the same product ID twice, with only
+                    // smsIndicator differing. Show that product once in the catalogue.
+                    const productId = String(product.id ?? '').trim();
+                    const duplicateKey = productId || `${currentType}|${product.name || ''}`;
+                    if (seenProductIds.has(duplicateKey)) return;
+                    seenProductIds.add(duplicateKey);
+
+                    products.push({
+                        id: product.id,
+                        name: product.name || `Product ${product.id}`,
+                        type: currentType,
+                        typeCode: type.code || '',
+                        fixedAmount: type.fixedAmount === true,
+                        minAmount: Number(product.minAmount ?? 0),
+                        maxAmount: Number(product.maxAmount ?? 0),
+                        discountPercentage: Number(product.discountPercentage ?? 0),
+                        retailValue: Number(product.retailValue ?? 0),
+                        pinIndicator: product.pinIndicator === true,
+                        smsIndicator: product.smsIndicator === true,
+                        recharge: product.recharge === true,
+                        payment: product.payment === true,
+                        raw: product
+                    });
+                });
+            });
+            return products;
+        }
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, char => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[char]);
+        }
+
+        function setBrowseHeader(title, subtitle, count) {
+            document.getElementById('catalogTitle').textContent = title;
+            document.getElementById('catalogSubtitle').textContent = subtitle;
+            document.getElementById('browseCount').textContent = count || '';
+        }
+
+        let pagedItems = [];
+        let pagedCardFactory = null;
+        let pagedMinCardWidth = 165;
+        let currentPage = 0;
+        let pageSize = 1;
+        let pageResizeObserver = null;
+
+        function calculatePageSize(minCardWidth) {
+            const styles = getComputedStyle(productPanel);
+            const horizontalPadding =
+                parseFloat(styles.paddingLeft || 0) + parseFloat(styles.paddingRight || 0);
+            const verticalPadding =
+                parseFloat(styles.paddingTop || 0) + parseFloat(styles.paddingBottom || 0);
+
+            const availableWidth = Math.max(1, productPanel.clientWidth - horizontalPadding);
+            const availableHeight = Math.max(1,
+                productPanel.clientHeight - verticalPadding - 52);
+
+            const gap = 10;
+            const cardHeight = 112;
+            const columns = Math.max(1,
+                Math.floor((availableWidth + gap) / (minCardWidth + gap)));
+            const rows = Math.max(1,
+                Math.floor((availableHeight + gap) / (cardHeight + gap)));
+
+            return Math.max(1, columns * rows);
+        }
+
+        function renderPagedItems(resetPage = false) {
+            if (!pagedCardFactory) return;
+
+            if (resetPage) currentPage = 0;
+
+            pageSize = calculatePageSize(pagedMinCardWidth);
+            const totalPages = Math.max(1, Math.ceil(pagedItems.length / pageSize));
+            currentPage = Math.min(currentPage, totalPages - 1);
+
+            const firstIndex = currentPage * pageSize;
+            const visibleItems = pagedItems.slice(firstIndex, firstIndex + pageSize);
+
+            productPanel.innerHTML = '';
+
+            const grid = document.createElement('div');
+            grid.className = 'browse-paged-grid';
+            grid.style.gridTemplateColumns =
+                `repeat(${Math.max(1, Math.floor((productPanel.clientWidth - 30 + 10) / (pagedMinCardWidth + 10)))}, minmax(0, 1fr))`;
+
+            visibleItems.forEach((item, index) => {
+                grid.appendChild(pagedCardFactory(item, firstIndex + index));
+            });
+
+            productPanel.appendChild(grid);
+
+            if (totalPages > 1) {
+                const pager = document.createElement('div');
+                pager.className = 'browse-pagination';
+
+                const info = document.createElement('span');
+                info.className = 'browse-pagination-info';
+                info.textContent =
+                    `Showing ${firstIndex + 1}–${Math.min(firstIndex + visibleItems.length, pagedItems.length)} of ${pagedItems.length}`;
+
+                const actions = document.createElement('div');
+                actions.className = 'browse-pagination-actions';
+
+                const previous = document.createElement('button');
+                previous.type = 'button';
+                previous.className = 'browse-page-button';
+                previous.textContent = '‹ Prev';
+                previous.disabled = currentPage === 0;
+                previous.addEventListener('click', () => {
+                    currentPage--;
+                    renderPagedItems();
+                });
+
+                const page = document.createElement('span');
+                page.className = 'browse-page-number';
+                page.textContent = `${currentPage + 1} / ${totalPages}`;
+
+                const next = document.createElement('button');
+                next.type = 'button';
+                next.className = 'browse-page-button';
+                next.textContent = 'Next ›';
+                next.disabled = currentPage >= totalPages - 1;
+                next.addEventListener('click', () => {
+                    currentPage++;
+                    renderPagedItems();
+                });
+
+                actions.append(previous, page, next);
+                pager.append(info, actions);
+                productPanel.appendChild(pager);
+            }
+        }
+
+        function renderTileGrid(items) {
+            pagedItems = items;
+            pagedMinCardWidth = 165;
+            pagedCardFactory = item => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'category-card';
+
+                const kind = document.createElement('span');
+                kind.className = 'category-kind';
+                kind.textContent = 'PRODUCT CATEGORY';
+
+                const name = document.createElement('strong');
+                name.textContent = item.name;
+
+                const bottom = document.createElement('span');
+                bottom.className = 'category-bottom';
+
+                const count = document.createElement('span');
+                count.className = 'category-count';
+                count.textContent = item.detail;
+
+                const arrow = document.createElement('span');
+                arrow.className = 'arrow';
+                arrow.textContent = '›';
+
+                bottom.append(count, arrow);
+                card.append(kind, name, bottom);
+                card.addEventListener('click', item.onClick);
+                return card;
+            };
+
+            renderPagedItems(true);
+        }
+
+        function showProviderCategories() {
+            selectedNetwork = null;
+            selectedProductType = null;
+            selectedProduct = null;
+            currentNetworkProducts = [];
+            backButton.hidden = true;
+
+            setBrowseHeader('Select a Provider',
+                'Choose a network to view its product categories',
+                `${smartcallNetworks.length} providers`);
+
+            renderTileGrid(smartcallNetworks.map(network => ({
+                name: network.name,
+                detail: `${network.productTypes.length} product categories`,
+                icon: network.name.substring(0, 3).toUpperCase(),
+                onClick: () => showProductCategories(network)
+            })));
+        }
+
+        function showProductCategories(network) {
+            selectedNetwork = network;
+            selectedProductType = null;
+            selectedProduct = null;
+            currentNetworkProducts = normaliseProducts(network);
+            backButton.hidden = false;
+            backButton.innerHTML = '<span aria-hidden="true">←</span> Main menu';
+
+            setBrowseHeader(network.name, 'Choose a product category',
+                `${network.productTypes.length} categories`);
+
+            const categories = (network.productTypes || []).map(type => ({
+                name: type.description || 'Other',
+                detail: `${getUniqueProductCount(type)} ${getUniqueProductCount(type) === 1 ? 'product' : 'products'}`,
+                icon: (type.description || 'Other').substring(0, 3).toUpperCase(),
+                onClick: () => showCategoryProducts(type)
+            }));
+
+            if (!categories.length) {
+                showEmptyState('No categories available',
+                    'Smartcall did not return product categories for this provider.');
+                return;
+            }
+            renderTileGrid(categories);
+        }
+
+        function showCategoryProducts(type) {
+            selectedProductType = type.description || 'Other';
+            selectedProduct = null;
+            currentNetworkProducts = normaliseProducts(selectedNetwork, selectedProductType);
+            backButton.hidden = false;
+            backButton.innerHTML = '<span aria-hidden="true">←</span> Back to categories';
+
+            setBrowseHeader(`${selectedNetwork.name} – ${selectedProductType}`,
+                'Select a product', `${currentNetworkProducts.length} products`);
+            renderProducts(currentNetworkProducts);
+        }
+
+        function showEmptyState(title, description) {
+            productPanel.innerHTML = `<div class="empty-state">
+                        <div class="empty-icon">▦</div>
+                        <strong>${escapeHtml(title)}</strong>
+                        <span>${escapeHtml(description)}</span>
+                    </div>`;
+        }
+
+        function renderProducts(products) {
+            if (!products.length) {
+                pagedCardFactory = null;
+                productPanel.innerHTML = '';
+                showEmptyState('No products found',
+                    'There are no products available in this category.');
+                return;
+            }
+
+            pagedItems = products;
+            pagedMinCardWidth = 155;
+            pagedCardFactory = product => {
+                const card = document.createElement('button');
+                card.type = 'button';
+                card.className = 'product-card' +
+                    (selectedProduct?.id === product.id ? ' selected' : '');
+
+                const type = document.createElement('span');
+                type.className = 'product-type';
+                type.textContent = product.type;
+
+                const name = document.createElement('strong');
+                name.textContent = product.name;
+
+                const bottom = document.createElement('span');
+                bottom.className = 'product-bottom';
+
+                const price = document.createElement('span');
+                price.className = 'price';
+
+                if (product.fixedAmount && product.retailValue > 0) {
+                    price.textContent = `R ${product.retailValue.toLocaleString('en-ZA',
+                        { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                } else if (product.minAmount > 0 || product.maxAmount > 0) {
+                    price.textContent =
+                        `R ${product.minAmount.toFixed(2)} – R ${product.maxAmount.toFixed(2)}`;
+                } else {
+                    price.textContent = `Product ID: ${product.id}`;
+                }
+
+                const arrow = document.createElement('span');
+                arrow.className = 'arrow';
+                arrow.textContent = '›';
+
+                bottom.append(price, arrow);
+                card.append(type, name, bottom);
+                card.addEventListener('click', () => selectProduct(product));
+                return card;
+            };
+
+            renderPagedItems(true);
+        }
+
+        function updateAmount() {
+            const amountInput = document.getElementById('amount');
+            const amountDisplay = document.getElementById('amountDisplay');
+
+            if (!amountInput || !amountDisplay) return;
+
+            const parsedAmount = Number.parseFloat(amountInput.value);
+            const amount = Number.isFinite(parsedAmount) ? parsedAmount : 0;
+
+            amountDisplay.textContent = `R ${amount.toLocaleString('en-ZA', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            })}`;
+        }
+
+        function formatZar(value) {
+            return `R ${Number(value || 0).toLocaleString('en-ZA', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            })}`;
+        }
+
+        function updateAmount() {
+            const amountInput = document.getElementById('amount');
+            const amountDisplay = document.getElementById('amountDisplay');
+            const parsedAmount = Number.parseFloat(amountInput?.value || 0);
+            const amount = Number.isFinite(parsedAmount) ? parsedAmount : 0;
+            if (amountDisplay) amountDisplay.textContent = formatZar(amount);
+            return amount;
+        }
+
+        function isUtilityReferenceProduct(product) {
+            const network = (selectedNetwork?.name || '').toLowerCase();
+            const category = (selectedProductType || product.type || '').toLowerCase();
+            const name = (product.name || '').toLowerCase();
+            return product.payment === true ||
+                network.includes('electricity') ||
+                category.includes('electric') ||
+                category.includes('payment') ||
+                name.includes('electricity') ||
+                name.includes('token');
+        }
+
+        function openProductEntry(product) {
+            selectedProduct = product;
+            const entryPanel = document.getElementById('productEntryPanel');
+            const catalog = document.querySelector('.catalog-layout');
+            const utilityReference = isUtilityReferenceProduct(product);
+            const requiresCell = !utilityReference;
+            const productTypeText = `${selectedProductType || product.type || ''} ${product.name || ''} ${selectedNetwork?.name || ''}`.toLowerCase();
+            const isAirtimeProduct = productTypeText.includes('airtime');
+            const fixed = product.fixedAmount === true && product.retailValue > 0;
+
+            document.getElementById('entryProductName').textContent = product.name;
+            document.getElementById('entryProductMeta').textContent =
+                `${selectedNetwork?.name || ''} · ${product.type || selectedProductType || ''} · Product ID ${product.id}`;
+
+            document.getElementById('entryCellField').hidden = !requiresCell;
+            document.getElementById('entryAccountField').hidden = utilityReference || isAirtimeProduct;
+            document.getElementById('entryReferenceField').hidden = !utilityReference;
+
+            const amountInput = document.getElementById('entryAmount');
+            amountInput.value = fixed ? product.retailValue.toFixed(2) : '';
+            amountInput.min = product.minAmount || 0;
+            amountInput.max = product.maxAmount || '';
+            amountInput.readOnly = fixed;
+
+            document.getElementById('entryAmountHint').textContent = fixed
+                ? 'Fixed product amount'
+                : `Allowed amount: ${formatZar(product.minAmount)} – ${formatZar(product.maxAmount)}`;
+
+            document.getElementById('entryCellNo').value = '';
+            document.getElementById('entryReference').value = '';
+            document.getElementById('entryAccountType').value = 'SUBS';
+
+            window.selectedSmartcallProduct = {
+                networkId: selectedNetwork?.id,
+                networkName: selectedNetwork?.name,
+                productId: product.id,
+                productName: product.name,
+                typeCode: product.typeCode,
+                fixedAmount: product.fixedAmount,
+                minAmount: product.minAmount,
+                maxAmount: product.maxAmount,
+                discountPercentage: product.discountPercentage,
+                retailValue: product.retailValue,
+                recharge: product.recharge,
+                payment: product.payment,
+                pinIndicator: product.pinIndicator,
+                smsIndicator: product.smsIndicator,
+                raw: product.raw
+            };
+
+            catalog.hidden = false;
+            catalog.classList.add('has-entry');
+            entryPanel.hidden = false;
+            entryPanel.querySelector('.entry-form-grid').hidden = false;
+            entryPanel.querySelector('.entry-actions').hidden = false;
+            document.getElementById('entryProductName').textContent = product.name;
+            if (requiresCell) document.getElementById('entryCellNo').focus();
+            else document.getElementById('entryReference').focus();
+        }
+
+        function closeProductEntry(returnToProducts = true) {
+            document.getElementById('productEntryPanel').hidden = true;
+            document.querySelector('.catalog-layout').hidden = false;
+            document.querySelector('.catalog-layout').classList.remove('has-entry');
+            if (returnToProducts && selectedNetwork && selectedProductType) {
+                renderProducts(currentNetworkProducts);
+            }
+        }
+
+        function addProductToTransaction() {
+            if (!selectedProduct || !selectedNetwork) {
+                showNotice('Please select a product first.');
+                return;
+            }
+
+            const utilityReference = isUtilityReferenceProduct(selectedProduct);
+            const cellNo = document.getElementById('entryCellNo').value.trim();
+            const reference = document.getElementById('entryReference').value.trim();
+            const amount = Number.parseFloat(document.getElementById('entryAmount').value);
+            const accountType = document.getElementById('entryAccountType').value;
+            const min = Number(selectedProduct.minAmount || 0);
+            const max = Number(selectedProduct.maxAmount || 0);
+
+            if (!utilityReference && !cellNo) {
+                showNotice('Please enter the cellphone number.');
+                document.getElementById('entryCellNo').focus();
+                return;
+            }
+            if (utilityReference && !reference) {
+                showNotice('Please enter the meter or reference number.');
+                document.getElementById('entryReference').focus();
+                return;
+            }
+            if (!Number.isFinite(amount) || amount <= 0) {
+                showNotice('Please enter a valid amount.');
+                document.getElementById('entryAmount').focus();
+                return;
+            }
+            if (selectedProduct.fixedAmount && selectedProduct.retailValue > 0 &&
+                Math.abs(amount - selectedProduct.retailValue) > 0.001) {
+                showNotice(`This product requires an amount of ${formatZar(selectedProduct.retailValue)}.`);
+                return;
+            }
+            if (min > 0 && amount < min) {
+                showNotice(`Minimum amount for this product is ${formatZar(min)}.`);
+                return;
+            }
+            if (max > 0 && amount > max) {
+                showNotice(`Maximum amount for this product is ${formatZar(max)}.`);
+                return;
+            }
+
+            const service = {
+                networkId: selectedNetwork.id,
+                networkName: selectedNetwork.name,
+                productId: selectedProduct.id,
+                productName: selectedProduct.name,
+                productType: selectedProduct.type || selectedProductType || '',
+                typeCode: selectedProduct.typeCode || '',
+                customerReference: utilityReference ? reference : cellNo,
+                cellphoneNumber: utilityReference ? '' : cellNo,
+                meterReference: utilityReference ? reference : '',
+                accountType: utilityReference ? '' : accountType,
+                amount,
+                rawProduct: selectedProduct.raw || null
+            };
+
+            // The parent POS receives the service and adds it to the main sale cart.
+            window.parent.postMessage({
+                type: 'BACKOFFICE_POS_SMARTCALL_ADD_SERVICE',
+                service
+            }, '*');
+
+            closeAirtimePage();
+        }
+
+        function selectProduct(product) {
+            openProductEntry(product);
+        }
+
+        function goBack() {
+            if (!selectedNetwork) return;
+            if (selectedProductType) {
+                showProductCategories(selectedNetwork);
+            } else {
+                showProviderCategories();
+            }
+        }
+
+        async function loadNetworks() {
+            const status = document.querySelector('.connection span');
+            const statusDot = document.querySelector('.connection i');
+            const refreshButton = document.getElementById('refreshButton');
+
+            refreshButton.disabled = true;
+            showAirtimeLoading(
+                'Connecting to Smartcall',
+                'Loading service providers and product categories...'
+            );
+            status.textContent = 'Loading Smartcall catalogue...';
+            statusDot.style.background = '#f0b429';
+            statusDot.style.boxShadow = '0 0 7px #f0b429';
+            setBrowseHeader('Loading providers...', 'Contacting Smartcall through LegendSystems.API', '');
+
+            showEmptyState('Loading providers...',
+                'Contacting Smartcall through LegendSystems.API.');
+
+            try {
+                const data = await apiRequest('/api/pos/smartcall/networks');
+                smartcallNetworks = normaliseNetworks(data);
+                if (!smartcallNetworks.length) throw new Error('Smartcall returned no providers.');
+
+                status.textContent = 'Smartcall catalogue connected';
+                statusDot.style.background = '#21c66b';
+                statusDot.style.boxShadow = '0 0 7px #21c66b';
+                showProviderCategories();
+            } catch (error) {
+                status.textContent = 'Smartcall connection failed';
+                statusDot.style.background = '#ef4444';
+                statusDot.style.boxShadow = '0 0 7px #ef4444';
+                setBrowseHeader('Catalogue unavailable', 'Unable to load Smartcall providers', '');
+                backButton.hidden = true;
+                showEmptyState('Could not load Smartcall categories', error.message);
+                showNotice(error.message);
+            } finally {
+                refreshButton.disabled = false;
+                hideAirtimeLoading();
+            }
+        }
+
+        function startAirtimePage() {
+            try {
+                const cellNoInput = document.getElementById('cellNo');
+                const amountInput = document.getElementById('amount');
+                const refreshButton = document.getElementById('refreshButton');
+                const ricaButton = document.getElementById('ricaButton');
+
+                if (!productPanel || !backButton || !cellNoInput ||
+                    !amountInput || !refreshButton || !ricaButton) {
+                    throw new Error('Airtime page initialisation failed: a required page element is missing.');
+                }
+
+                backButton.addEventListener('click', goBack);
+                amountInput.addEventListener('input', updateAmount);
+
+                document.getElementById('entryBackButton').addEventListener('click', () => closeProductEntry(true));
+                document.getElementById('entryCancelButton').addEventListener('click', () => closeProductEntry(true));
+                document.getElementById('addToTransactionButton').addEventListener('click', addProductToTransaction);
+                document.getElementById('entryAmount').addEventListener('input', () => {
+                    const value = Number.parseFloat(document.getElementById('entryAmount').value || 0);
+                    document.getElementById('entryAmountHint').textContent =
+                        Number.isFinite(value) && value > 0 ? `Line amount: ${formatZar(value)}` : 'Enter the amount for this purchase';
+                });
+
+                if (pageResizeObserver) pageResizeObserver.disconnect();
+                if ('ResizeObserver' in window) {
+                    pageResizeObserver = new ResizeObserver(() => {
+                        if (pagedCardFactory) renderPagedItems();
+                    });
+                    pageResizeObserver.observe(productPanel);
+                } else {
+                    window.addEventListener('resize', () => {
+                        if (pagedCardFactory) renderPagedItems();
+                    });
+                }
+                refreshButton.addEventListener('click', loadNetworks);
+                ricaButton.addEventListener('click', () =>
+                    showNotice('RICA integration will be added after catalogue testing.'));
+
+                loadNetworks();
+            } catch (error) {
+                console.error('Airtime page initialisation error:', error);
+
+                const status = document.querySelector('.connection span');
+                if (status) status.textContent = 'Airtime page error';
+
+                // Always release the full-screen loader if page setup itself fails.
+                // Previously this catch path left the overlay visible indefinitely.
+                hideAirtimeLoading();
+
+                const loadingTitle = document.getElementById('airtimeLoadingTitle');
+                const loadingMessage = document.getElementById('airtimeLoadingMessage');
+                if (loadingTitle) loadingTitle.textContent = 'Airtime page could not start';
+                if (loadingMessage) loadingMessage.textContent = error.message;
+
+                showNotice(error.message);
+                showEmptyState('Airtime page could not start', error.message);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', startAirtimePage, { once: true });
+        } else {
+            startAirtimePage();
+        }
+    </script>
+</body>
+</html>

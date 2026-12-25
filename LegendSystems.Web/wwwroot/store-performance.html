@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Store Performance & Growth Intelligence</title>
+    <script src="/js/erp-theme.js?v=1"></script>
+    <style>
+        :root {
+            --bg: #101c29;
+            --panel: #172735;
+            --line: #2a3d4d;
+            --text: #eaf1f7;
+            --muted: #9bafc1;
+            --gold: #dfb65c;
+            --green: #56c9a0;
+            --red: #f38c91;
+            --blue: #65a9ed
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 14px 'Segoe UI',Arial,sans-serif
+        }
+
+            html[data-theme="light"] body, body[data-theme="light"], body.light {
+                --bg: #edf2f6;
+                --panel: white;
+                --line: #dce4eb;
+                --text: #203246;
+                --muted: #64748b;
+                --gold: #a77820;
+                --green: #087c59;
+                --red: #bd3947;
+                --blue: #276cba
+            }
+
+        header {
+            padding: 16px 24px;
+            background: #14283f;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-bottom: 2px solid #c6a04f
+        }
+
+            header b {
+                letter-spacing: 1px
+            }
+
+            header small {
+                color: #b3c4d6
+            }
+
+        main {
+            max-width: 1800px;
+            margin: auto;
+            padding: 24px
+        }
+
+        h1 {
+            font-size: 25px;
+            margin: 0 0 5px
+        }
+
+        h2 {
+            font-size: 16px;
+            margin: 0 0 14px
+        }
+
+        p {
+            color: var(--muted);
+            margin: 5px 0 12px
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .between {
+            justify-content: space-between
+        }
+
+        .spacer {
+            flex: 1
+        }
+
+        button, select, input {
+            font: inherit;
+            color: var(--text);
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            padding: 9px 12px
+        }
+
+        button {
+            cursor: pointer
+        }
+
+            button:hover {
+                border-color: var(--gold)
+            }
+
+            button.primary {
+                background: #d9ae56;
+                color: #182331;
+                border-color: #d9ae56;
+                font-weight: 600
+            }
+
+        .filters {
+            margin: 20px 0
+        }
+
+        .grid {
+            display: grid;
+            gap: 14px
+        }
+
+        .kpis {
+            grid-template-columns: repeat(6,minmax(0,1fr))
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 16px;
+            min-width: 0
+        }
+
+        .kpi strong {
+            display: block;
+            font-size: 25px;
+            margin: 10px 0
+        }
+
+        .muted, small {
+            color: var(--muted)
+        }
+
+        .green {
+            color: var(--green)
+        }
+
+        .red {
+            color: var(--red)
+        }
+
+        .gold {
+            color: var(--gold)
+        }
+
+        .blue {
+            color: var(--blue)
+        }
+
+        .split {
+            grid-template-columns: 1.65fr 1fr;
+            margin-top: 14px
+        }
+
+        .bar {
+            height: 8px;
+            background: var(--line);
+            border-radius: 8px;
+            overflow: hidden
+        }
+
+            .bar i {
+                display: block;
+                height: 100%;
+                background: var(--green);
+                border-radius: 8px
+            }
+
+        .chartrow {
+            display: grid;
+            grid-template-columns: 120px 1fr 75px;
+            gap: 12px;
+            align-items: center;
+            margin: 13px 0
+        }
+
+            .chartrow .bar {
+                height: 16px
+            }
+
+        .tablewrap {
+            overflow: auto;
+            max-height: 510px
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            white-space: nowrap
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        th {
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            position: sticky;
+            top: 0;
+            background: var(--panel)
+        }
+
+        tbody tr:hover {
+            background: var(--bg);
+            cursor: pointer
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 5px;
+            background: var(--bg);
+            font-size: 12px
+        }
+
+        .section {
+            margin-top: 14px
+        }
+
+        .action {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line)
+        }
+
+            .action:last-child {
+                border: 0
+            }
+
+            .action b {
+                display: block;
+                margin-bottom: 5px
+            }
+
+        .tabs button.active {
+            color: var(--gold);
+            border-color: var(--gold)
+        }
+
+        dialog {
+            background: var(--panel);
+            color: var(--text);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            width: min(700px,94vw);
+            padding: 24px
+        }
+
+            dialog::backdrop {
+                background: #0009
+            }
+
+        label {
+            display: block;
+            margin: 10px 0 4px
+        }
+
+        footer {
+            margin-top: 20px;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        @media(max-width:1200px) {
+            .kpis {
+                grid-template-columns: repeat(3,1fr)
+            }
+        }
+
+        @media(max-width:760px) {
+            main {
+                padding: 12px
+            }
+
+            .split {
+                grid-template-columns: 1fr
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2,1fr)
+            }
+
+            .kpi strong {
+                font-size: 20px
+            }
+
+            .chartrow {
+                grid-template-columns: 90px 1fr 65px
+            }
+
+            header {
+                padding: 12px
+            }
+        }
+
+        html {
+            color-scheme: dark
+        }
+
+            html[data-theme="light"] {
+                color-scheme: light
+            }
+
+                html[data-theme="light"] body header, body[data-theme="light"] header {
+                    background: #fff;
+                    color: #203246
+                }
+
+                    html[data-theme="light"] body header small, body[data-theme="light"] header small {
+                        color: #64748b
+                    }
+
+        th {
+            z-index: 1
+        }
+
+        input::placeholder {
+            color: var(--muted)
+        }
+
+        /* Match the shared Products Dashboard visual standard. */
+        :root {
+            --bg: #111e2a;
+            --panel: #192a36;
+            --line: #354956;
+            --text: #edf4fa;
+            --muted: #b1c4d3;
+            --control: #223744;
+            --thead: #223744;
+            --hover: #213542;
+            --gold: #d6ad58;
+            --green: #54c49a;
+            --red: #f28c95;
+            --blue: #0787c1
+        }
+
+        html[data-theme="light"] body, body[data-theme="light"], body.light {
+            --bg: #fff;
+            --panel: #fff;
+            --line: #d3d8dd;
+            --text: #172733;
+            --muted: #596976;
+            --control: #e8eef3;
+            --thead: #eaf0f5;
+            --hover: #f2f6f9;
+            --gold: #9a7021;
+            --green: #087b50;
+            --red: #b92f42;
+            --blue: #087daf
+        }
+
+        body {
+            font-size: 12px;
+            line-height: 1.45
+        }
+
+        main {
+            max-width: none;
+            padding: 20px 22px 24px
+        }
+
+        header, html[data-theme="light"] body header, body[data-theme="light"] header {
+            background: var(--panel);
+            color: var(--text);
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            padding: 12px 14px;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+            header b {
+                font-size: 19px;
+                letter-spacing: .2px;
+                display: block
+            }
+
+            header small, html[data-theme="light"] body header small, body[data-theme="light"] header small {
+                color: var(--muted);
+                font-size: 10px;
+                display: block
+            }
+
+        .brand-icon {
+            background: var(--control);
+            border-radius: 6px;
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            font-size: 18px
+        }
+
+        .brand {
+            flex: 1;
+            min-width: 180px
+        }
+
+        .header-actions {
+            gap: 6px
+        }
+
+        .gold-rule {
+            height: 2px;
+            background: #c99b43;
+            margin: 8px 0 14px
+        }
+
+        .overview {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        h1 {
+            font-size: 16px;
+            margin: 0 0 4px
+        }
+
+        h2 {
+            font-size: 13px;
+            margin: 0 0 8px
+        }
+
+        p {
+            font-size: 11px;
+            margin: 4px 0 10px
+        }
+
+        .filters {
+            margin: 0;
+            gap: 7px;
+            align-items: end
+        }
+
+        .filter {
+            min-width: 125px
+        }
+
+            .filter label {
+                font-size: 11px;
+                font-weight: 600;
+                text-transform: uppercase;
+                margin: 0 0 3px
+            }
+
+            .filter select {
+                width: 100%
+            }
+
+        .scope-line {
+            margin: 6px 0 10px
+        }
+
+        button, select, input {
+            border-radius: 4px;
+            padding: 7px 10px;
+            font-size: 12px;
+            background: var(--control);
+            min-height: 32px
+        }
+
+        select, input {
+            background: var(--panel)
+        }
+
+        button.primary {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: white
+        }
+
+        button.export {
+            color: var(--text)
+        }
+
+        html:not([data-theme="light"]) button.export {
+            background: #514022;
+            color: #f8df9f;
+            border-color: #786039
+        }
+
+        .grid {
+            gap: 10px
+        }
+
+        .panel {
+            border-radius: 6px;
+            padding: 12px
+        }
+
+        .kpi {
+            border-left: 3px solid var(--line);
+            min-height: 90px
+        }
+
+            .kpi small:first-child {
+                text-transform: uppercase;
+                font-size: 10px;
+                font-weight: 600
+            }
+
+            .kpi strong {
+                font-size: clamp(17px,1.55vw,24px);
+                margin: 5px 0;
+                overflow-wrap: anywhere
+            }
+
+            .kpi small {
+                font-size: 10px
+            }
+
+        .split {
+            margin-top: 10px;
+            grid-template-columns: minmax(0,1.65fr) minmax(0,1fr)
+        }
+
+        .section {
+            margin-top: 10px
+        }
+
+        .chartrow {
+            margin: 10px 0;
+            grid-template-columns: 110px minmax(0,1fr) 55px
+        }
+
+            .chartrow .bar {
+                height: 12px
+            }
+
+        .action {
+            padding: 9px 0
+        }
+
+        .tablewrap {
+            max-height: none;
+            overflow: auto
+        }
+
+        th {
+            background: var(--thead);
+            color: var(--text);
+            font-size: 10px
+        }
+
+        th, td {
+            padding: 9px 8px
+        }
+
+        tbody tr:hover {
+            background: var(--hover)
+        }
+
+        .pill {
+            background: var(--control)
+        }
+
+        dialog {
+            border-radius: 7px;
+            border-top: 3px solid #c99b43
+        }
+
+        footer {
+            font-size: 10px
+        }
+
+        .split table {
+            white-space: normal
+        }
+
+        .split td {
+            vertical-align: top
+        }
+
+        input:focus-visible, select:focus-visible, button:focus-visible {
+            outline: 2px solid var(--blue);
+            outline-offset: 2px
+        }
+
+        @media(max-width:1200px) {
+            .kpis {
+                grid-template-columns: repeat(3,minmax(0,1fr))
+            }
+        }
+
+        @media(max-width:760px) {
+            main {
+                padding: 12px
+            }
+
+            .split {
+                grid-template-columns: 1fr
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+
+            .filters {
+                width: 100%
+            }
+
+            .filter {
+                flex: 1
+            }
+
+            .chartrow {
+                grid-template-columns: 90px minmax(0,1fr) 50px
+            }
+
+            .header-actions {
+                flex-wrap: wrap
+            }
+        }
+
+        .target-summary {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin: 4px 0 12px
+        }
+
+            .target-summary strong {
+                display: block;
+                font-size: 19px
+            }
+
+            .target-summary small {
+                font-size: 10px
+            }
+
+        .target-region {
+            display: grid;
+            grid-template-columns: minmax(85px,1fr) minmax(80px,1.5fr) minmax(100px,1fr);
+            gap: 10px;
+            align-items: center;
+            padding: 7px 0;
+            border-top: 1px solid var(--line)
+        }
+
+            .target-region .amount {
+                text-align: right;
+                font-variant-numeric: tabular-nums
+            }
+
+            .target-region .bar {
+                margin-top: 4px
+            }
+
+                .target-region .bar i {
+                    background: var(--blue)
+                }
+
+            .target-region small {
+                display: block
+            }
+
+            .target-region b {
+                overflow-wrap: anywhere
+            }
+
+        .target-region-list {
+            max-height: 240px;
+            overflow: auto
+        }
+
+        .target-note {
+            margin-bottom: 0
+        }
+
+        .att-summary {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 8px;
+            margin: 8px 0 10px
+        }
+
+            .att-summary button {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 3px;
+                text-align: left;
+                padding: 8px;
+                background: var(--bg);
+                min-width: 0
+            }
+
+            .att-summary strong {
+                font-size: 19px
+            }
+
+            .att-summary small {
+                font-size: 10px
+            }
+
+        .att-list {
+            max-height: 240px;
+            overflow: auto
+        }
+
+        .att-item {
+            display: grid;
+            grid-template-columns: 4px minmax(0,1fr) auto;
+            gap: 9px;
+            align-items: start;
+            padding: 9px 2px;
+            border-top: 1px solid var(--line)
+        }
+
+            .att-item .stripe {
+                height: 100%;
+                min-height: 36px;
+                background: currentColor;
+                border-radius: 3px
+            }
+
+            .att-item p {
+                margin: 3px 0 0
+            }
+
+            .att-item button {
+                font-size: 10px;
+                min-height: 26px;
+                padding: 4px 7px
+            }
+
+            .att-item b {
+                overflow-wrap: anywhere
+            }
+
+        .att-foot {
+            margin: 7px 0 0;
+            font-size: 10px;
+            color: var(--muted)
+        }
+
+        .opportunity-table {
+            max-height: 340px;
+            overflow: auto
+        }
+
+            .opportunity-table table {
+                min-width: 540px
+            }
+
+            .opportunity-table td {
+                white-space: normal;
+                vertical-align: top
+            }
+
+                .opportunity-table td:first-child {
+                    width: 24%
+                }
+
+                .opportunity-table td:nth-child(2) {
+                    width: 23%
+                }
+
+            .opportunity-table small {
+                display: block
+            }
+
+        .opportunity-store {
+            background: transparent;
+            border: 0;
+            padding: 0;
+            color: var(--text);
+            font-weight: 700;
+            text-align: left;
+            cursor: pointer
+        }
+
+            .opportunity-store:hover {
+                text-decoration: underline
+            }
+
+        .opportunity-table th {
+            position: sticky;
+            top: 0;
+            z-index: 1
+        }
+
+        /* Wider store selector and compact performance summary. */
+        .filters .store-filter {
+            flex: 0 1 260px;
+            width: 260px;
+            min-width: 220px;
+            max-width: 100%
+        }
+
+            .filters .store-filter select {
+                width: 100%;
+                min-width: 0;
+                text-overflow: ellipsis
+            }
+        /* Align both summary cards and use the available height for their lists. */
+        .performance-summary {
+            align-items: stretch
+        }
+
+            .performance-summary > .panel {
+                display: flex;
+                flex-direction: column;
+                min-width: 0;
+                min-height: 0;
+                height: 370px;
+                box-sizing: border-box
+            }
+
+            .performance-summary #regions, .performance-summary #attention {
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                min-height: 0
+            }
+
+            .performance-summary .target-region-list, .performance-summary .att-list {
+                flex: 1;
+                min-height: 0;
+                max-height: none;
+                overflow: auto
+            }
+
+            .performance-summary .target-summary, .performance-summary .att-summary, .performance-summary .bar, .performance-summary .target-note, .performance-summary .att-foot {
+                flex-shrink: 0
+            }
+
+            .performance-summary .target-note {
+                margin: 7px 0 0
+            }
+
+        @media(max-width:760px) {
+            .filters .store-filter {
+                flex: 1 1 220px;
+                width: auto;
+                min-width: 0
+            }
+
+            .performance-summary > .panel {
+                height: auto
+            }
+
+            .performance-summary .target-region-list, .performance-summary .att-list {
+                flex: auto;
+                max-height: 240px
+            }
+        }
+
+        .dashboard-tabs {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            border-bottom: 1px solid var(--line);
+            margin: 0 0 14px;
+            padding: 0 0 2px;
+            scrollbar-width: thin
+        }
+
+            .dashboard-tabs button {
+                flex: 0 0 auto;
+                border: 1px solid transparent;
+                border-radius: 5px 5px 0 0;
+                background: transparent;
+                color: var(--muted);
+                padding: 10px 18px;
+                font-weight: 600;
+                white-space: nowrap
+            }
+
+                .dashboard-tabs button[aria-selected="true"] {
+                    color: var(--text);
+                    background: var(--panel);
+                    border-color: var(--line);
+                    box-shadow: inset 0 -3px 0 #0789bd
+                }
+
+                .dashboard-tabs button:hover {
+                    background: var(--panel);
+                    color: var(--text)
+                }
+
+                .dashboard-tabs button:focus-visible {
+                    outline: 2px solid var(--blue);
+                    outline-offset: -2px
+                }
+
+        .dashboard-tab-panel[hidden] {
+            display: none !important
+        }
+
+        .tab-placeholder {
+            min-height: 180px;
+            margin-bottom: 12px
+        }
+
+            .tab-placeholder h2 {
+                margin-bottom: 8px
+            }
+    </style>
+    <style>
+        #treasurySettings {
+            margin-left: auto;
+            align-self: center;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            background: var(--control);
+            color: var(--text);
+            padding: 7px 12px
+        }
+
+            #treasurySettings[hidden] {
+                display: none !important
+            }
+    </style>
+</head>
+<body>
+    <main><header><div class="brand-icon" aria-hidden="true">▣</div><div class="brand"><b>Legend Systems ERP</b><small>Store performance dashboard · Revenue, targets and growth opportunities</small></div><div class="row header-actions"><button onclick="loadStores()">↻ Refresh</button><button id="export" class="export" onclick="exportCSV()">↓ Export</button><button class="primary" id="manage" disabled onclick="manageTargets()">Manage targets</button></div></header><div class="gold-rule"></div><nav class="dashboard-tabs" role="tablist" aria-label="Performance dashboards"><button type="button" role="tab" id="tab-stores" aria-controls="panel-stores" aria-selected="true" tabindex="0">Store Performance</button><button type="button" role="tab" id="tab-products" aria-controls="panel-products" aria-selected="false" tabindex="-1">Products</button><button type="button" role="tab" id="tab-customers" aria-controls="panel-customers" aria-selected="false" tabindex="-1">Customers</button><button type="button" role="tab" id="tab-suppliers" aria-controls="panel-suppliers" aria-selected="false" tabindex="-1">Suppliers</button><button type="button" role="tab" id="tab-finance" aria-controls="panel-finance" aria-selected="false" tabindex="-1">Finance</button><button type="button" role="tab" id="tab-sales" aria-controls="panel-sales" aria-selected="false" tabindex="-1">Sales</button><button type="button" role="tab" id="tab-purchase" aria-controls="panel-purchase" aria-selected="false" tabindex="-1">Purchase</button><button type="button" role="tab" id="tab-treasury" aria-controls="panel-treasury" aria-selected="false" tabindex="-1">Treasury</button><button type="button" id="treasurySettings" hidden title="Configure treasury settings">⚙ Settings</button></nav><div id="panel-stores" class="dashboard-tab-panel" role="tabpanel" aria-labelledby="tab-stores"><div class="overview"><div><h1>Store Performance & Growth Intelligence</h1><p>Executive overview of store revenue, target achievement and growth opportunities</p></div><div class="row filters"><div class="filter"><label for="period">Reporting period</label><select id="period"></select></div><div class="filter"><label for="region">Region</label><select id="region" disabled><option value="">All regions</option></select></div><div class="filter store-filter"><label for="cohort">Branch / Store</label><select id="cohort" disabled><option value="">All Stores</option></select></div><button class="primary" onclick="page=0;render()">Apply Filters</button></div></div><div class="row between scope-line"><small id="scope"></small><small class="gold"><span id="liveLabel">LIVE STORES & TARGETS</span></small></div><div id="kpis" class="grid kpis"></div><div class="grid split performance-summary"><section class="panel regional-panel"><div class="row between"><h2>Regional target allocation</h2><small id="periodCaption">Selected accounting period</small></div><div id="regions"></div><p class="target-note">Full period allocations · *Regional revenue / elapsed target (includes stores without targets).</p></section><section class="panel"><h2>Management attention</h2><div id="attention"></div></section></div><section class="panel section"><div class="row between"><div><h2>Store performance leaderboard</h2><p>Click a store to view its details. Rank by revenue, achievement, growth or profit.</p></div><div class="row"><input id="search" placeholder="Search stores…"><select id="status" disabled><option>All statuses</option><option>On track</option><option>At risk</option><option>Critical</option><option>Exceptional</option><option>No target</option></select><select id="rank" disabled><option value="revenue">Rank by revenue</option><option value="achievement">Rank by target %</option><option value="growth">Rank by growth</option><option value="profit">Rank by gross profit</option></select></div></div><div class="tablewrap"><table><thead><tr><th>Rank</th><th>Store</th><th>Revenue excl. tax</th><th>Period target</th><th>Achievement</th><th>Growth</th><th>GP %</th><th>Projected revenue</th><th>Health (pending)</th><th>Status</th></tr></thead><tbody id="stores"></tbody></table></div><div class="row between" style="margin-top:12px"><small id="count"></small><div class="row"><button id="prev" onclick="page--;render()">Previous</button><span id="page"></span><button id="next" onclick="page++;render()">Next</button></div></div></section><div class="grid split"><section class="panel"><h2>Store growth & marketing opportunities</h2><p>Store-level recommendations based on revenue, targets and growth</p><div class="tablewrap opportunity-table"><table><thead><tr><th>Store</th><th>Signal</th><th>Suggested action</th></tr></thead><tbody id="storeOpportunities"></tbody></table></div></section><section class="panel"><h2>Business action centre</h2><p>Prioritised interventions for management</p><div id="actions"></div></section></div><footer>Legend Systems ERP · Live assigned stores · Revenue excludes VAT · Calendar-day projection.</footer></div><section id="panel-products" class="dashboard-tab-panel panel tab-placeholder" role="tabpanel" aria-labelledby="tab-products" hidden><h2>Products Performance</h2><p>Product sales, stock availability and growth opportunities.</p><small>Data integration pending.</small></section><section id="panel-customers" class="dashboard-tab-panel panel tab-placeholder" role="tabpanel" aria-labelledby="tab-customers" hidden><h2>Customers Performance</h2><p>Customer revenue, retention and account performance.</p><small>Data integration pending.</small></section><section id="panel-suppliers" class="dashboard-tab-panel panel tab-placeholder" role="tabpanel" aria-labelledby="tab-suppliers" hidden><h2>Suppliers Performance</h2><p>Supplier performance, delivery and purchasing trends.</p><small>Data integration pending.</small></section><section id="panel-finance" class="dashboard-tab-panel panel tab-placeholder" role="tabpanel" aria-labelledby="tab-finance" hidden><h2>Finance Performance</h2><p>Profitability, cash flow and financial performance.</p><small>Data integration pending.</small></section><section id="panel-sales" class="dashboard-tab-panel panel tab-placeholder" role="tabpanel" aria-labelledby="tab-sales" hidden><h2>Sales Performance</h2><p>Sales trends, revenue and target achievement.</p><small>Data integration pending.</small></section><section id="panel-purchase" class="dashboard-tab-panel panel tab-placeholder" role="tabpanel" aria-labelledby="tab-purchase" hidden><h2>Purchase Performance</h2><p>Purchasing trends, spend and order performance.</p><small>Data integration pending.</small></section><section id="panel-treasury" class="dashboard-tab-panel" role="tabpanel" aria-labelledby="tab-treasury" hidden><iframe scrolling="no" id="treasuryFrame" title="Group Working Capital &amp; Intercompany Treasury Dashboard" style="display:block;width:100%;height:620px;border:0;border-radius:6px;background:var(--panel)"></iframe></section></main><dialog id="detail"></dialog>
+    <script src="js/api-config.js"></script>
+    <script>
+        const $ = id => document.getElementById(id);
+        let sales = null, salesError = "", salesTicket = 0;
+        let targets = new Map(), targetError = "", saving = false;
+        let periods = [], periodError = "";
+        const selectedPeriod = () => periods.find(p => String(p.periodNumber - 1) === $('period').value);
+        let stores = [], page = 0, loading = false, error = '', company = '', generation = 0;
+        const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        function regionStores() { const r = $('region').value; return stores.filter(s => !r || s.region === r); }
+        function scopedStores() { const code = $('cohort').value; return regionStores().filter(s => !code || s.code === code); }
+        function populateRegions(value) { const el = $('region'); const regions = [...new Set(stores.map(s => s.region))].sort((a, b) => a.localeCompare(b)); el.replaceChildren(new Option('All regions', '')); for (const r of regions) el.add(new Option(r, r)); el.value = regions.includes(value) ? value : ''; el.disabled = loading || !regions.length; }
+        function populateStores(code) { const el = $('cohort'), available = regionStores(); el.replaceChildren(new Option('All Stores', '')); for (const s of available) el.add(new Option(`(${s.code}) ${s.name}`, s.code)); el.value = available.some(s => s.code === code) ? code : ''; el.disabled = loading || !available.length; }
+        function filtered() { const q = $('search').value.trim().toLowerCase(), status = $('status').value, key = $('rank').value; return scopedStores().filter(s => (s.code + ' ' + s.name).toLowerCase().includes(q) && (status === 'All statuses' || metrics(s).status === status)).sort((a, b) => (metrics(b)[key] ?? -Infinity) - (metrics(a)[key] ?? -Infinity) || a.code.localeCompare(b.code)); }
+        const fmt = n => Number(n).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        function selectedTarget(s) { const t = targets.get(s.code); const p = selectedPeriod(); return !periodError && p && t?.hasTargetRecord ? t.periodTargets[p.periodNumber - 1] : null; }
+        function renderRegionalTargets(scoped) {
+            const el = $('regions');
+            if (loading || error || targetError || periodError || !selectedPeriod() || !scoped.length) { el.textContent = loading ? 'Loading targets…' : error || targetError || periodError || (!selectedPeriod() ? 'No financial period selected.' : 'No stores in the selected scope.'); return; }
+            const groups = new Map(); let total = 0, configured = 0;
+            for (const s of scoped) { const g = groups.get(s.region) || { name: s.region, count: 0, configured: 0, total: 0 }; const value = Number(selectedTarget(s) ?? 0); g.count++; if (value > 0) { g.configured++; configured++; } g.total += value; g.actual = (g.actual || 0) + (metrics(s).revenue ?? 0); g.elapsed = (g.elapsed || 0) + (metrics(s).elapsedTarget ?? 0); total += value; groups.set(s.region, g); }
+            const coverage = 100 * configured / scoped.length;
+            el.innerHTML = `<div class="target-summary"><div><small>Total allocated target</small><strong>${fmt(total)}</strong></div><div><small>Stores with targets</small><strong class="green">${configured} / ${scoped.length}</strong></div><div><small>Without targets</small><strong class="${configured === scoped.length ? 'green' : 'gold'}">${scoped.length - configured}</strong></div><div><small>Setup coverage</small><strong>${coverage.toFixed(1)}%</strong></div></div><div class="target-region-list">${[...groups.values()].sort((a, b) => b.total - a.total || a.name.localeCompare(b.name)).map(g => { const share = total > 0 ? Math.max(0, Math.min(100, 100 * g.total / total)) : 0; return `<div class="target-region"><div><b>${esc(g.name)}</b><small>${g.configured} of ${g.count} stores set</small></div><div><small>${share.toFixed(1)}% of allocated target</small><div class="bar" role="progressbar" aria-label="Share of allocated target" aria-valuenow="${share.toFixed(1)}"><i style="width:${share}%"></i></div></div><div class="amount"><b>${fmt(g.total)}</b><small class="${g.count === g.configured ? 'green' : 'gold'}">${g.count - g.configured} missing</small>${sales && sales.elapsed > 0 ? `<small>Revenue ${fmt(g.actual)} · ${g.elapsed > 0 ? pct(100 * g.actual / g.elapsed) : '—'}*</small>` : ''}</div></div>`; }).join('')}</div>`;
+        }
+        function metrics(s) {
+            const target = selectedTarget(s), valid = sales && sales.elapsed > 0 && !salesError, rows = valid ? sales.rows.filter(r => r.storeCode === s.code) : [];
+            const revenue = valid ? rows.reduce((a, r) => a + r.revenue, 0) : null, prior = valid && sales.comparable ? rows.reduce((a, r) => a + r.previousRevenue, 0) : null;
+            const profit = valid && sales.showGp ? revenue - rows.reduce((a, r) => a + r.cost, 0) : null;
+            const elapsedTarget = valid && target > 0 ? target * sales.elapsed / sales.days : null, achievement = elapsedTarget > 0 ? 100 * revenue / elapsedTarget : null;
+            const growth = prior > 0 ? 100 * (revenue - prior) / prior : null, projected = valid ? revenue * sales.days / sales.elapsed : null;
+            const status = !valid ? 'Pending data' : targetError ? 'Unavailable' : !(target > 0) ? 'No target' : achievement >= 110 ? 'Exceptional' : achievement >= 100 ? 'On track' : achievement >= 85 ? 'At risk' : 'Critical';
+            return { revenue, profit, growth, achievement, projected, status, elapsedTarget, gp: profit !== null && revenue > 0 ? 100 * profit / revenue : null, documents: valid ? rows.reduce((a, r) => a + r.documents, 0) : null };
+        }
+        const amount = v => v == null ? '—' : fmt(v), pct = v => v == null ? '—' : v.toFixed(1) + '%';
+        const tone = m => m.status === 'Critical' ? 'red' : m.status === 'At risk' ? 'gold' : ['Exceptional', 'On track'].includes(m.status) ? 'green' : '';
+        async function loadRevenue() { const ticket = ++salesTicket, g = generation, p = selectedPeriod(), c = company; sales = null; salesError = ''; render(); if (!p || !c || loading || error) return; try { const r = await window.apiFetch(window.apiUrl('api/store-performance?periodNumber=' + p.periodNumber), { method: 'GET', cache: 'no-store' }); const j = await r.json(); if (ticket !== salesTicket || g !== generation || window.getSelectedCompanyDb() !== c) return; if (!r.ok || !j.success || !Array.isArray(j.data?.rows)) throw Error(j.message || 'Revenue unavailable'); if (j.data.startDate !== p.startDate || j.data.endDate !== p.endDate) throw Error('Financial calendar changed. Refresh the dashboard.'); const currencies = new Set(j.data.rows.map(x => x.currency)); if (currencies.size > 1 || currencies.has('Unknown')) throw Error('Mixed or unknown transaction currencies: consolidation requires verified exchange-rate rules.'); sales = j.data; } catch (e) { if (ticket === salesTicket && g === generation) salesError = e.message; } finally { if (ticket === salesTicket && g === generation) render(); } }
+        function attentionFilter(status) { $('status').value = status; page = 0; render(); $('stores').closest('section').scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+        function renderAttention(scoped, ready) {
+            const el = $('attention'), problem = error || targetError || periodError || salesError;
+            if (loading || problem || !selectedPeriod() || !scoped.length) { el.textContent = loading ? 'Loading management indicators…' : problem || 'No stores or financial period selected.'; return; }
+            const entries = scoped.map(s => ({ s, m: metrics(s) })), missing = entries.filter(x => !(selectedTarget(x.s) > 0)), critical = entries.filter(x => x.m.status === 'Critical'), risk = entries.filter(x => x.m.status === 'At risk');
+            const coverage = 100 * (entries.length - missing.length) / entries.length;
+            const cards = [['Critical stores', ready ? critical.length : '—', 'red', 'Critical'], ['At risk', ready ? risk.length : '—', 'gold', 'At risk'], ['Without targets', missing.length, 'gold', 'No target']];
+            const items = [];
+            const add = (x, tone, title, detail, action) => items.push(`<div class="att-item"><span class="stripe ${tone}"></span><div><b class="${tone}">${esc(x.s.name)} · ${esc(title)}</b><p>${esc(detail)}</p><p>${esc(action)}</p></div><button onclick="openStore(${stores.indexOf(x.s)})">View</button></div>`);
+            if (ready) {
+                [...critical, ...risk].sort((a, b) => a.m.achievement - b.m.achievement).forEach(x => add(x, x.m.status === 'Critical' ? 'red' : 'gold', pct(x.m.achievement) + ' of target', 'Elapsed revenue shortfall: ' + fmt(Math.max(0, x.m.elapsedTarget - x.m.revenue)), 'Review sales activity, stock availability and pricing.'));
+                entries.filter(x => x.m.growth !== null && x.m.growth <= -15).sort((a, b) => a.m.growth - b.m.growth).forEach(x => add(x, 'red', 'Revenue decline ' + pct(x.m.growth), 'Compared with the previous comparable period.', 'Investigate demand and product availability before increasing advertising.'));
+                entries.filter(x => x.m.achievement !== null && x.m.achievement >= 200).sort((a, b) => b.m.achievement - a.m.achievement).forEach(x => add(x, 'blue', 'Target review ' + pct(x.m.achievement), 'Revenue is at least twice the elapsed target.', 'Check whether the target remains realistic.'));
+            }
+            if (missing.length) items.push(`<div class="att-item"><span class="stripe gold"></span><div><b class="gold">${missing.length} stores without targets</b><p>${esc(missing.slice(0, 3).map(x => x.s.name).join(', '))}${missing.length > 3 ? ' and ' + (missing.length - 3) + ' more' : ''}</p><p>Allocate positive sales targets for the selected period.</p></div><button onclick="manageTargets()" ${$('manage').disabled ? 'disabled' : ''}>Manage</button></div>`);
+            el.innerHTML = `<div class="att-summary">${cards.map(([label, value, tone, status]) => `<button ${ready ? '' : 'disabled'} onclick="attentionFilter('${status}')"><small>${label}</small><strong class="${tone}">${value}</strong></button>`).join('')}</div><div class="row between"><small>Target setup coverage</small><b>${coverage.toFixed(1)}%</b></div><div class="bar" style="margin:5px 0 9px"><i style="width:${coverage}%"></i></div><div class="att-list">${items.join('') || '<p>' + (ready ? 'No management alerts under the current rules.' : 'Sales indicators are not yet available for this period.') + '</p>'}</div><p class="att-foot">Rule-based recommendations · Verify causes before taking action.</p>`;
+        }
+        function storeOpportunity(s) {
+            const m = metrics(s);
+            if (m.revenue === null) return null;
+            if (m.documents === 0) return { priority: 0, tone: 'red', signal: 'No sales documents', action: 'Confirm the store is trading and sales are being captured before spending on advertising.' };
+            if (m.revenue <= 0) return { priority: 1, tone: 'red', signal: 'No positive net revenue', action: 'Review returns, sales activity and transaction accuracy before marketing.' };
+            if (m.growth !== null && m.growth <= -15) return { priority: 2, tone: 'red', signal: 'Revenue decline ' + pct(m.growth), action: 'Investigate customer demand and local competition; consider a targeted local campaign if weak demand is confirmed.' };
+            if (m.status === 'Critical' || m.status === 'At risk') return { priority: 3, tone: tone(m), signal: pct(m.achievement) + ' of target', action: 'Review sales activity and local demand. Test a small local promotion if demand is weak and operations are ready.' };
+            if (m.gp !== null && m.gp <= 0) return { priority: 4, tone: 'red', signal: 'Non-positive GP ' + pct(m.gp), action: 'Review pricing and costs before increasing advertising or offering discounts.' };
+            if (m.achievement !== null && m.achievement >= 200) return { priority: 5, tone: 'gold', signal: pct(m.achievement) + ' of target', action: 'Review target accuracy and share successful store practices with other branches.' };
+            if (m.status === 'No target') return { priority: 6, tone: 'gold', signal: 'No target', action: 'Set a realistic revenue target using historical sales before allocating marketing budget.' };
+            if (m.growth !== null && m.growth >= 10) return { priority: 7, tone: 'green', signal: 'Revenue growth ' + pct(m.growth), action: 'Review successful local initiatives and consider a measured campaign to sustain growth.' };
+            if (m.status === 'On track' || m.status === 'Exceptional') return { priority: 8, tone: 'green', signal: pct(m.achievement) + ' of target', action: 'Maintain current sales strategy and monitor performance before increasing marketing spend.' };
+            return { priority: 9, tone: '', signal: 'Monitor performance', action: 'Review comparable sales trends before deciding on marketing investment.' };
+        }
+        function renderStoreOpportunities(scoped, ready) {
+            const el = $('storeOpportunities'), problem = error || periodError || targetError || salesError;
+            if (loading || problem || !ready || !scoped.length) { el.innerHTML = `<tr><td colspan="3">${esc(loading ? 'Loading store recommendations…' : problem || (!scoped.length ? 'No stores in the selected scope.' : 'Sales data is not available for this period.'))}</td></tr>`; return; }
+            const entries = scoped.map(s => ({ s, o: storeOpportunity(s) })).filter(x => x.o).sort((a, b) => a.o.priority - b.o.priority || (metrics(a.s).achievement ?? Infinity) - (metrics(b.s).achievement ?? Infinity) || a.s.code.localeCompare(b.s.code));
+            el.innerHTML = entries.map(({ s, o }) => `<tr><td><button class="opportunity-store" onclick="openStore(${stores.indexOf(s)})">${esc(s.name)}</button><small>${esc(s.code + ' · ' + s.region)}</small></td><td><b class="${o.tone}">${esc(o.signal)}</b></td><td>${esc(o.action)}</td></tr>`).join('') || '<tr><td colspan="3">No store recommendations available.</td></tr>';
+        }
+        function render() {
+            const b = filtered(), scoped = scopedStores(), fp = selectedPeriod(), ms = scoped.map(metrics), ready = !!sales && sales.elapsed > 0 && !salesError; page = Math.max(0, Math.min(page, Math.ceil(b.length / 12) - 1));
+            const sum = k => ms.reduce((a, m) => a + (m[k] ?? 0), 0), configured = scoped.filter(s => selectedTarget(s) > 0).length;
+            $('periodCaption').textContent = fp ? `${fp.startDate} – ${fp.endDate} · FY ${fp.financialYear}` : 'Financial period unavailable';
+            $('scope').textContent = loading ? 'Loading assigned stores…' : error || `${scoped.length} of ${stores.length} assigned stores · ${company}`;
+            $('liveLabel').textContent = ready ? 'LIVE SALES · ' + (sales.rows[0]?.currency || 'No transactions') : 'LIVE STORES & TARGETS';
+            $('kpis').innerHTML = [['Assigned stores', loading || error ? '—' : scoped.length, 'Selected store scope'], ['Network revenue', ready ? fmt(sum('revenue')) : '—', 'Excluding VAT'], ['Gross profit', ready && sales.showGp ? fmt(sum('profit')) : '—', ready && !sales.showGp ? 'Restricted' : 'Selected period'], ['Period target', targetError || periodError || !fp || loading || error ? '—' : fmt(scoped.reduce((a, s) => a + (selectedTarget(s) ?? 0), 0)), 'Full period target'], ['Critical stores', ready && !targetError ? ms.filter(m => m.status === 'Critical').length : '—', 'Below 85% of elapsed target'], ['Period-end projection', ready ? fmt(sum('projected')) : '—', 'Calendar-day run rate']].map(([l, v, d]) => `<div class="panel kpi"><small>${l}</small><strong>${v}</strong><small>${d}</small></div>`).join('');
+            $('stores').innerHTML = b.slice(page * 12, page * 12 + 12).map((s, i) => { const m = metrics(s); return `<tr data-index="${stores.indexOf(s)}" tabindex="0"><td>${ready ? page * 12 + i + 1 : '—'}</td><td><b>${esc(s.name)}</b><br><small>${esc(s.code)} · ${esc(s.region)}</small></td><td>${amount(m.revenue)}</td><td>${amount(selectedTarget(s))}</td><td class="${tone(m)}">${pct(m.achievement)}</td><td>${pct(m.growth)}</td><td>${pct(m.gp)}</td><td>${amount(m.projected)}</td><td>—</td><td><span class="pill ${tone(m)}">${m.status}</span></td></tr>`; }).join('') || `<tr><td colspan="10">${esc(loading ? 'Loading stores…' : error || 'No matching assigned stores.')}</td></tr>`;
+            $('count').textContent = b.length + ' matching stores'; $('page').textContent = (page + 1) + ' / ' + Math.max(1, Math.ceil(b.length / 12));
+            $('manage').disabled = loading || saving || !!error || !!targetError || !!periodError || !fp || !scoped.some(s => targets.has(s.code)); renderRegionalTargets(scoped);
+            const struggling = scoped.filter(s => ['Critical', 'At risk'].includes(metrics(s).status)).sort((a, b) => metrics(a).achievement - metrics(b).achievement);
+            renderAttention(scoped, ready);
+            $('actions').innerHTML = struggling.slice(0, 8).map(s => `<div class="action"><b class="${tone(metrics(s))}">${esc(s.name)} · ${pct(metrics(s).achievement)}</b>Review sales traffic, stock availability and pricing before approving marketing spend.</div>`).join('') || 'No below-target stores identified from available data.';
+            renderStoreOpportunities(scoped, ready);
+            document.querySelectorAll('#stores tr[data-index]').forEach(tr => { const open = () => openStore(Number(tr.dataset.index)); tr.onclick = open; tr.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } } });
+            $('status').disabled = !ready; $('rank').disabled = !ready; $('prev').disabled = page === 0; $('next').disabled = (page + 1) * 12 >= b.length; $('export').disabled = loading || !!error || !!periodError || !!targetError || !fp || !b.length;
+        }
+        async function loadStores() {
+            const previousPeriod = $('period').value, previousCompany = company, previousStore = $('cohort').value, previousRegion = $('region').value; const ticket = ++generation; salesTicket++; sales = null; salesError = ""; stores = []; targets = new Map(); targetError = ''; periods = []; periodError = ''; $('period').replaceChildren(new Option('Loading periods…', '')); $('period').disabled = true; page = 0; error = ''; loading = true; company = ''; populateRegions(''); populateStores(''); if ($('detail').open) $('detail').close(); render();
+            try {
+                company = window.getSelectedCompanyDb(); if (!company) throw Error('Select a company first.'); const selected = company;
+                const response = await window.apiFetch(window.apiUrl('api/stores'), { method: 'GET', cache: 'no-store' });
+                if (!response.ok) throw Error('Unable to load stores (HTTP ' + response.status + ').'); const result = await response.json();
+                if (ticket !== generation) return; if (window.getSelectedCompanyDb() !== selected) { loadStores(); return; }
+                if (result.success !== true || !Array.isArray(result.data)) throw Error('Invalid store response.');
+                stores = result.data.map(s => { const code = String(s.code ?? s.Code ?? '').trim(); return { code, region: String(s.storeRegion ?? s.StoreRegion ?? '').trim() || 'Unassigned', name: String(s.displayName ?? s.DisplayName ?? '').trim() || String(s.alias ?? s.Alias ?? '').trim() || String(s.description ?? s.Description ?? '').trim() || code }; }).filter(s => s.code).sort((a, b) => a.code.localeCompare(b.code));
+                try { const r = await window.apiFetch(window.apiUrl('api/periods/current-year'), { method: 'GET', cache: 'no-store' }); const j = await r.json(); if (ticket !== generation || window.getSelectedCompanyDb() !== selected) return; if (!r.ok || j.success !== true || !Array.isArray(j.data?.periods)) throw Error(j.message || 'Unable to load financial periods.'); periods = j.data.periods.filter(p => Number.isInteger(p.periodNumber) && p.periodNumber >= 1 && p.periodNumber <= 13 && p.startDate && p.endDate).sort((a, b) => a.periodNumber - b.periodNumber); if (!periods.length) throw Error('No configured financial periods.'); const el = $('period'); el.replaceChildren(new Option('Select financial period', '')); for (const p of periods) el.add(new Option(p.label || `${p.periodNumber} - ${p.description} (${p.startDate} – ${p.endDate})`, String(p.periodNumber - 1))); const preferred = selected === previousCompany && periods.some(p => String(p.periodNumber - 1) === previousPeriod) ? periods.find(p => String(p.periodNumber - 1) === previousPeriod) : periods.find(p => p.isCurrent) || periods.find(p => p.isConfiguredCurrent); el.value = preferred ? String(preferred.periodNumber - 1) : ''; el.disabled = false; } catch (e) { if (ticket === generation) { periodError = e.message; periods = []; $('period').replaceChildren(new Option('Periods unavailable', '')); } }
+                try { const r = await window.apiFetch(window.apiUrl('api/storetargets'), { method: 'GET', cache: 'no-store' }); const j = await r.json(); if (!r.ok || j.success !== true || !Array.isArray(j.data)) throw Error(j.message || 'Unable to load targets (HTTP ' + r.status + ').'); if (ticket !== generation || window.getSelectedCompanyDb() !== selected) return; targets = new Map(j.data.filter(t => Array.isArray(t.periodTargets) && t.periodTargets.length === 13 && Array.isArray(t.futureTargets) && t.futureTargets.length === 13).map(t => [String(t.storeCode).trim(), t])); } catch (e) { if (ticket === generation) targetError = e.message; }
+            } catch (e) { if (ticket === generation) error = e.message || 'Unable to load stores.'; } finally { if (ticket === generation) { loading = false; populateRegions(company === previousCompany ? previousRegion : ''); populateStores(company === previousCompany ? previousStore : ''); render(); loadRevenue(); } }
+        }
+        function manageTargets() { if (saving || loading || targetError || periodError || !selectedPeriod()) return; const d = $('detail'); d.innerHTML = `<div class="row between"><h2>Manage revenue targets</h2><button onclick="$('detail').close()">Close</button></div><p>Company: ${esc(company)} · Select an assigned active store.</p><label for="targetStore">Store</label><select id="targetStore" style="width:100%">${scopedStores().filter(s => targets.has(s.code)).map(s => `<option value="${esc(s.code)}">${esc(s.code + ' · ' + s.name)}</option>`).join('')}</select><div id="targetEditor"></div>`; $('targetStore').onchange = drawEditor; if (targets.has($('cohort').value)) $('targetStore').value = $('cohort').value; drawEditor(); if (!d.open) d.showModal(); }
+        function drawEditor() { const t = targets.get($('targetStore').value); if (!t) return; $('targetEditor').innerHTML = `<p>Enter full accounting-period amounts in company currency. Periods follow the financial year, not necessarily January to December.</p><form id="targetForm"><div class="tablewrap" style="max-height:48vh"><table><thead><tr><th>Period</th><th>Current year</th><th>Next year</th></tr></thead><tbody>${Array.from({ length: 13 }, (_, i) => `<tr><td>${esc(periods.find(p => p.periodNumber === i + 1)?.label || `Period ${String(i + 1).padStart(2, '0')} (not configured)`)}</td>${['periodTargets', 'futureTargets'].map(k => `<td><input aria-label="${k} period ${i + 1}" type="number" min="0" step="0.01" required name="${k}" value="${esc(t[k][i])}" style="width:100%;min-width:100px"></td>`).join('')}</tr>`).join('')}</tbody></table></div><p id="targetTotal"></p><p id="saveMessage" role="status"></p><div class="row" style="justify-content:flex-end"><button type="submit" class="primary">Save targets</button></div></form>`; const f = $('targetForm'); const totals = () => { $('targetTotal').textContent = ['periodTargets', 'futureTargets'].map((k, i) => (i ? 'Next year: ' : 'Current year: ') + fmt([...f.querySelectorAll(`[name=${k}]`)].reduce((a, b) => a + Number(b.value), 0))).join(' · '); }; f.oninput = totals; totals(); f.onsubmit = saveTargets; }
+        async function saveTargets(e) { e.preventDefault(); if (saving) return; const f = e.currentTarget, selected = company, ticket = generation, code = $('targetStore').value; if (window.getSelectedCompanyDb() !== selected || !targets.has(code)) return; const values = k => [...f.querySelectorAll(`[name=${k}]`)].map(x => Number(x.value)); const payload = { storeCode: code, periodTargets: values('periodTargets'), futureTargets: values('futureTargets') }; saving = true; const controls = [...$('detail').querySelectorAll('button,input,select')]; controls.forEach(x => x.disabled = true); try { const r = await window.apiFetch(window.apiUrl('api/storetargets/save'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); const j = await r.json(); if (!r.ok || j.success !== true) throw Error(j.message || 'Save failed (HTTP ' + r.status + ').'); if (ticket !== generation || window.getSelectedCompanyDb() !== selected) return; targets.set(code, { ...targets.get(code), ...payload, hasTargetRecord: true }); $('saveMessage').textContent = j.message || 'Targets saved.'; render(); } catch (err) { if (ticket === generation && $('saveMessage')) $('saveMessage').textContent = err.message; } finally { saving = false; controls.forEach(x => x.disabled = false); render(); } }
+        function openStore(i) { const s = stores[i]; if (!s) return; $('detail').innerHTML = `<div class="row between"><h2>${esc(s.name)} · Store analysis</h2><button onclick="$('detail').close()">Close</button></div><p>Store code: ${esc(s.code)}</p><p>Region: ${esc(s.region)}</p><p>Selected period target: ${selectedTarget(s) == null ? 'Unavailable' : fmt(selectedTarget(s))}</p><p>Revenue: ${amount(metrics(s).revenue)} · GP: ${amount(metrics(s).profit)} · Achievement: ${pct(metrics(s).achievement)} · Documents: ${metrics(s).documents ?? '—'}</p>${!periodError && selectedPeriod() && targets.has(s.code) ? '<button id="editSelected" class="primary">Manage targets</button>' : ''}`; $('detail').showModal(); if ($('editSelected')) $('editSelected').onclick = () => { manageTargets(); $('targetStore').value = s.code; drawEditor(); }; }
+        function exportCSV() { const cell = v => '"' + String(v).replace(/^[\s]*[=+@-]/, "'$&").replace(/"/g, '""') + '"'; const rows = [['Store code', 'Store name', 'Region', 'Financial year', 'Accounting period', 'Start date', 'End date', 'Full period target', 'Revenue excl VAT', 'Gross profit', 'Achievement %', 'Growth %', 'Projected revenue', 'Status'], ...filtered().map(s => [s.code, s.name, s.region, selectedPeriod()?.financialYear, selectedPeriod()?.periodNumber, selectedPeriod()?.startDate, selectedPeriod()?.endDate, selectedTarget(s) ?? '', metrics(s).revenue ?? '', metrics(s).profit ?? '', metrics(s).achievement ?? '', metrics(s).growth ?? '', metrics(s).projected ?? '', metrics(s).status])]; const url = URL.createObjectURL(new Blob([rows.map(r => r.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' })); const a = document.createElement('a'); a.href = url; a.download = 'assigned-stores.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+        $('period').onchange = () => { page = 0; loadRevenue(); }; $('status').onchange = $('rank').onchange = () => { page = 0; render(); }; $('region').onchange = () => { populateStores($('cohort').value); page = 0; render(); }; $('cohort').onchange = () => { page = 0; render(); }; $('detail').addEventListener('cancel', e => { if (saving) e.preventDefault(); }); $('search').oninput = () => { page = 0; render() }; loadStores();
+        const watcher = setInterval(() => { try { if (window.getSelectedCompanyDb() !== company) loadStores(); } catch { } }, 500); window.addEventListener('pagehide', () => { clearInterval(watcher); generation++; }, { once: true });
+    </script>
+    <script>
+        // The workspace toggle is authoritative when embedded in BackOffice.
+        (function () {
+            const root = document.documentElement;
+            let parentDocument;
+            try { if (window.parent !== window) parentDocument = window.parent.document; } catch (e) { }
+            function sync() {
+                if (!parentDocument) return;
+                const toggle = parentDocument.getElementById('erpLightModeToggle');
+                const mode = toggle ? (toggle.checked ? 'light' : 'dark') : (parentDocument.documentElement.getAttribute('data-theme') || parentDocument.body?.getAttribute('data-theme'));
+                if (mode === 'light' || mode === 'dark') {
+                    if (root.getAttribute('data-theme') !== mode) root.setAttribute('data-theme', mode);
+                    if (document.body) { document.body.setAttribute('data-theme', mode); document.body.classList.toggle('light', mode === 'light'); }
+                }
+            }
+            if (parentDocument) {
+                parentDocument.addEventListener('change', sync, true);
+                const observer = new MutationObserver(sync);
+                observer.observe(parentDocument.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+                if (parentDocument.body) observer.observe(parentDocument.body, { attributes: true, attributeFilter: ['data-theme', 'class'] });
+                const timer = setInterval(sync, 500);
+                window.addEventListener('pagehide', () => { clearInterval(timer); observer.disconnect(); parentDocument.removeEventListener('change', sync, true); }, { once: true });
+                sync();
+            }
+        })();
+    </script>
+    <script>
+(function () {
+  'use strict';
+  const tabs = [...document.querySelectorAll('.dashboard-tabs [role="tab"]')];
+  const actions = document.querySelector('.header-actions');
+  const frame = document.getElementById('treasuryFrame');
+  const settings = document.getElementById('treasurySettings');
+  const panel = document.getElementById('panel-treasury');
+  if (!tabs.length || !frame || !panel) return;
+
+  // Treasury is now maintained in one file. Do not embed a snapshot in srcdoc.
+  const source = new URL('treasury-dashboard.html', document.baseURI);
+  let lastCompany = null;
+  let observer = null;
+  let active = false;
+
+  function getCompany() {
+    try { return String(window.getSelectedCompanyDb?.() || '').trim(); }
+    catch { return ''; }
+  }
+
+  function loadTreasury(force = false) {
+    const company = getCompany();
+    if (!force && frame.dataset.loadedCompany === company && frame.getAttribute('src')) return;
+    const target = new URL(source);
+    // Unique URL only on company switch to create a fresh authenticated iframe.
+    if (company) target.searchParams.set('company_context', company);
+    frame.src = target.href;
+    frame.dataset.loadedCompany = company;
+    lastCompany = company;
+  }
+
+  function resizeFrame() {
+    if (!active) return;
+    try {
+      const doc = frame.contentDocument;
+      if (!doc) return;
+      const height = Math.ceil(Math.max(
+        doc.body?.scrollHeight || 0,
+        doc.documentElement?.scrollHeight || 0,
+        650
+      ));
+      if (height > 0 && Math.abs(frame.offsetHeight - height) > 2) frame.style.height = height + 'px';
+    } catch (e) {
+      console.warn('[Treasury] Could not measure iframe height', e);
+    }
+  }
+
+  frame.addEventListener('load', () => {
+    observer?.disconnect();
+    observer = null;
+    resizeFrame();
+    try {
+      if (frame.contentDocument?.body && window.ResizeObserver) {
+        observer = new ResizeObserver(resizeFrame);
+        observer.observe(frame.contentDocument.body);
+      }
+    } catch (e) { console.warn('[Treasury] Resize observer unavailable', e); }
+  });
+
+  function activate(tab, focus) {
+    for (const item of tabs) {
+      const selected = item === tab;
+      item.setAttribute('aria-selected', String(selected));
+      item.tabIndex = selected ? 0 : -1;
+      const section = document.getElementById(item.getAttribute('aria-controls'));
+      if (section) section.hidden = !selected;
+    }
+    active = tab.id === 'tab-treasury';
+    if (actions) actions.style.display = tab.id === 'tab-stores' ? '' : 'none';
+    if (settings) settings.hidden = true; // Treasury sources are managed in Company Settings.
+    if (active) { loadTreasury(); resizeFrame(); }
+    if (focus) tab.focus();
+  }
+
+  for (const [i, tab] of tabs.entries()) {
+    tab.addEventListener('click', () => activate(tab, false));
+    tab.addEventListener('keydown', event => {
+      let next = -1;
+      if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (i + tabs.length - 1) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      if (next < 0) return;
+      event.preventDefault(); activate(tabs[next], true);
+    });
+  }
+  const timer = setInterval(() => {
+    if (active && getCompany() !== lastCompany) loadTreasury(true);
+  }, 1000);
+  window.addEventListener('pagehide', () => { clearInterval(timer); observer?.disconnect(); }, { once: true });
+})();
+</script>
+</body>
+</html>

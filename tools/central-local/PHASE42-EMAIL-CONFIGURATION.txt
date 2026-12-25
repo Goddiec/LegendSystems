@@ -1,0 +1,81 @@
+PHASE 4.2 — CENTRAL EMAIL CONFIGURATION
+
+V005 is sufficient. Email settings, approved endpoints and bounded history
+use Windows DPAPI under %LOCALAPPDATA%\BackOffice\CentralAuth-Testing.
+
+INITIAL OWNER GMAIL SETUP
+
+Enable Google 2-Step Verification and create a Google App Password.
+Stop Visual Studio debugging and leave the local MySQL server running.
+From PowerShell 7 at the BackOffice-CentralAuth checkout root, run:
+
+   .\tools\central-local\BackOffice-CentralLocal.ps1 -Action InitializeOwnerGmail -LiveEmailApproved
+
+Enter the local MySQL administrator credential privately. Enter your Gmail
+address and optionally a Gmail plus-address for disposable registration and
+recovery. Paste the Google App Password into the masked prompt. The script
+sends a six-digit verification code to the Gmail address. Enter it into the
+masked prompt. After successful verification, sign in with that Gmail address
+and your existing ERP owner password. Your owner account and role are preserved.
+Previous sessions, recovery challenges and unfinished TOTP setup are invalidated.
+
+VISUAL STUDIO 2022
+
+Close all Visual Studio windows before launching from PowerShell:
+
+   $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+   $devenv = & $vswhere -latest -version '[17.0,18.0)' -find 'Common7\IDE\devenv.exe' | Select-Object -First 1
+   $env:BACKOFFICE_CENTRAL_LIVE_EMAIL_TEST = '1'
+   Start-Process -FilePath $devenv -ArgumentList ('"' + (Resolve-Path .\LegendSystems.sln).Path + '"')
+   Remove-Item Env:BACKOFFICE_CENTRAL_LIVE_EMAIL_TEST
+
+Select Debug and Development API + Web, then press F5. Open
+https://localhost:7055/central-admin-login.html. Set breakpoints in
+CentralAdminController.TestEmail or in CentralEmailManagement.TestAsync
+or Save. CentralLocalTesting configures the routing at Development API startup.
+
+PORTAL
+
+Open Settings > Email Configuration as the Platform Owner. Changes require
+a fresh second-factor sign-in. Test Connection checks STARTTLS and the SMTP
+certificate. Send Test Email tests credentials and sends a confirmation code
+to the approved owner's inbox. Enter that code within five minutes and choose
+Save Settings. Failed tests and invalid codes preserve the previous settings.
+The password field starts blank. Leave it blank to keep the existing password
+for the same SMTP server, port and username.
+
+When moving to company SMTP, approve the exact STARTTLS endpoint privately:
+
+   .\tools\central-local\BackOffice-CentralLocal.ps1 -Action ApproveSmtpEndpoint -LiveEmailApproved
+
+Restart the Development API, then enter the company sender and credentials in the portal.
+The verified owner's inbox remains the test recipient.
+
+Email Delivery History records time, purpose and outcome. SMTP acceptance
+does not confirm inbox delivery. Register with the approved Gmail plus-address,
+verify it from Gmail, and approve the disposable account in the portal before
+testing recovery. The encrypted local mailbox handles all other addresses
+and authenticator enrollment. Reopen Visual Studio without the environment
+flag to disable Testing SMTP traffic.
+
+## Administrator OTP delivery status
+
+Ordinary Development API + Web uses the encrypted local local mailbox when the
+live-email flag is absent. Under this profile, sign-in identifies that mailbox
+and the masked recipient. To retrieve the code privately, run from the isolated
+checkout in PowerShell 7:
+
+  $recipient = Read-Host 'Verified administrator email'
+  .\tools\central-local\BackOffice-CentralLocal.ps1 -Action ReadMail -MailKind PlatformCode -Email $recipient
+
+For separately approved live sending, set BACKOFFICE_CENTRAL_LIVE_EMAIL_TEST=1
+for the Development API process before launch. The API reads
+the selected protected configuration on startup and announces the transport in
+the Visual Studio Output window. A failed profile load or recipient mismatch
+fails administrator email delivery instead of falling back to the mailbox.
+
+Administrator login and resend wait for the SMTP submission result. SMTP
+acceptance does not prove inbox receipt. For a rejection, the API returns 503
+and invalidates the failed code while keeping the send counter and cooldown.
+History records accepted or failed submission, without the OTP or credentials.
+The local mailbox continues supporting isolated registration and recovery.

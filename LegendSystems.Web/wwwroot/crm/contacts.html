@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Contacts | Legend Systems ERP</title>
+    <link rel="stylesheet" href="contacts.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="../css/erp-modal.css">
+</head>
+<body>
+    <main class="contacts-page">
+        <section class="page-heading">
+            <div>
+                <div class="eyebrow">CRM / CUSTOMER MANAGEMENT</div>
+                <h1>Contacts</h1>
+                <p>Manage people, communication details and relationships linked to your business accounts.</p>
+            </div>
+            <div class="heading-actions">
+                <button class="btn btn-outline" id="exportContactsBtn"><i data-lucide="download"></i> Export</button>
+                <button class="btn btn-primary" id="addContactBtn"><i data-lucide="plus"></i> Add Contact</button>
+            </div>
+        </section>
+
+        <section class="toolbar">
+            <div class="filters">
+                <label class="filter-control"><i data-lucide="store"></i><select id="storeFilter"><option value="all">All stores</option><option>Johannesburg</option><option>Pretoria</option><option>Durban</option><option>Cape Town</option></select></label>
+                <label class="filter-control"><i data-lucide="building-2"></i><select id="accountFilter"><option value="all">All accounts</option><option>Brightway Supplies</option><option>Nkosi Trading</option><option>PM Industrial</option><option>Mathe Retail Group</option><option>Adams Distribution</option></select></label>
+                <label class="filter-control"><i data-lucide="user-round"></i><select id="ownerFilter"><option value="all">All owners</option><option>John Doe</option><option>Sarah Nkosi</option><option>Thabo Mokoena</option><option>Peter Maseko</option></select></label>
+                <label class="filter-control"><i data-lucide="activity"></i><select id="statusFilter"><option value="all">All statuses</option><option>Active</option><option>Inactive</option></select></label>
+            </div>
+            <div class="updated-label"><span class="live-dot"></span> Demo data · Updated just now</div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-top"><span>Total contacts</span><span class="stat-icon blue"><i data-lucide="users"></i></span></div>
+                <div class="stat-value" id="totalContacts">2,486</div>
+                <div class="stat-foot"><span class="trend positive"><i data-lucide="trending-up"></i> 10.8%</span><span>vs. previous period</span></div>
+                <div class="sparkline spark-blue"><svg viewBox="0 0 120 34"><path d="M1 28 C14 23 18 26 29 18 S44 22 54 14 S70 18 81 10 S98 13 119 2" /></svg></div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>Active contacts</span><span class="stat-icon green"><i data-lucide="user-check"></i></span></div>
+                <div class="stat-value" id="activeContacts">2,192</div>
+                <div class="stat-foot"><span class="trend positive"><i data-lucide="trending-up"></i> 7.3%</span><span>88.2% of contacts</span></div>
+                <div class="sparkline spark-green"><svg viewBox="0 0 120 34"><path d="M1 29 C13 25 18 28 27 19 S42 24 51 16 S67 19 78 11 S96 15 119 3" /></svg></div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>Decision makers</span><span class="stat-icon purple"><i data-lucide="briefcase-business"></i></span></div>
+                <div class="stat-value" id="decisionMakers">684</div>
+                <div class="stat-foot"><span class="trend positive"><i data-lucide="trending-up"></i> 4.6%</span><span>Key account contacts</span></div>
+                <div class="sparkline spark-purple"><svg viewBox="0 0 120 34"><path d="M1 26 C13 20 19 25 29 17 S44 20 54 13 S70 17 81 9 S98 12 119 2" /></svg></div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>Without account link</span><span class="stat-icon orange"><i data-lucide="unlink"></i></span></div>
+                <div class="stat-value" id="unlinkedContacts">42</div>
+                <div class="stat-foot"><span class="trend negative"><i data-lucide="alert-circle"></i> Needs review</span><span>Unassigned relationships</span></div>
+                <div class="sparkline spark-orange"><svg viewBox="0 0 120 34"><path d="M1 29 C13 27 19 21 29 24 S43 15 54 18 S68 11 80 14 S99 7 119 2" /></svg></div>
+            </article>
+        </section>
+
+        <section class="overview-grid">
+            <article class="panel role-panel">
+                <div class="panel-header"><div><h2>Contact roles</h2><p>Contacts grouped by their role in the account</p></div><span class="subtle-tag">2,486 contacts</span></div>
+                <div class="role-content">
+                    <div class="role-donut"><div><strong>2,486</strong><span>Total contacts</span></div></div>
+                    <div class="role-legend">
+                        <div><i class="dot dot-blue"></i><span>Decision maker</span><strong>684</strong><small>27.5%</small></div>
+                        <div><i class="dot dot-green"></i><span>Buyer / Procurement</span><strong>592</strong><small>23.8%</small></div>
+                        <div><i class="dot dot-purple"></i><span>Finance</span><strong>438</strong><small>17.6%</small></div>
+                        <div><i class="dot dot-orange"></i><span>Operations</span><strong>426</strong><small>17.1%</small></div>
+                        <div><i class="dot dot-gray"></i><span>Other</span><strong>346</strong><small>13.9%</small></div>
+                    </div>
+                </div>
+            </article>
+            <article class="panel communication-panel">
+                <div class="panel-header"><div><h2>Contact information coverage</h2><p>Completeness of contact communication details</p></div></div>
+                <div class="coverage-list">
+                    <div class="coverage-item"><div class="coverage-label"><span>Email addresses</span><strong>94%</strong></div><div class="coverage-track"><i style="width:94%;background:#4778e8"></i></div><small>2,337 contacts with email</small></div>
+                    <div class="coverage-item"><div class="coverage-label"><span>Phone numbers</span><strong>88%</strong></div><div class="coverage-track"><i style="width:88%;background:#21a67a"></i></div><small>2,188 contacts with phone</small></div>
+                    <div class="coverage-item"><div class="coverage-label"><span>Linked to an account</span><strong>98%</strong></div><div class="coverage-track"><i style="width:98%;background:#8064d8"></i></div><small>2,444 contacts linked</small></div>
+                    <div class="coverage-item"><div class="coverage-label"><span>Assigned contact owner</span><strong>91%</strong></div><div class="coverage-track"><i style="width:91%;background:#e5a13b"></i></div><small>2,262 contacts assigned</small></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel contacts-panel">
+            <div class="panel-header list-header">
+                <div><h2>Contact register</h2><p>View and manage individual customer and business contacts</p></div>
+                <div class="list-tools">
+                    <label class="search-box"><i data-lucide="search"></i><input id="contactSearch" type="search" placeholder="Search contacts..." /></label>
+                    <button class="btn btn-outline btn-small" id="resetFiltersBtn"><i data-lucide="rotate-ccw"></i> Reset</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>CONTACT</th><th>ACCOUNT</th><th>JOB TITLE / ROLE</th><th>EMAIL</th><th>PHONE</th><th>STORE</th><th>OWNER</th><th>STATUS</th><th></th></tr></thead>
+                    <tbody id="contactsTableBody">
+                        <tr data-status="Active" data-store="Johannesburg" data-owner="John Doe" data-account="Brightway Supplies"><td><div class="contact-person"><span class="avatar avatar-blue">TM</span><div><strong>Thabo Mokoena</strong><small>Primary contact</small></div></div></td><td>Brightway Supplies</td><td><strong>Managing Director</strong><small>Decision maker</small></td><td>thabo@brightway.co.za</td><td>+27 82 555 0142</td><td>Johannesburg</td><td>John Doe</td><td><span class="status status-active">Active</span></td><td><button class="row-more" aria-label="Contact actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                        <tr data-status="Active" data-store="Pretoria" data-owner="Sarah Nkosi" data-account="Nkosi Trading"><td><div class="contact-person"><span class="avatar avatar-pink">SN</span><div><strong>Sarah Nkosi</strong><small>Primary contact</small></div></div></td><td>Nkosi Trading</td><td><strong>Procurement Manager</strong><small>Buyer / Procurement</small></td><td>sarah@nkositrading.co.za</td><td>+27 83 440 2210</td><td>Pretoria</td><td>Sarah Nkosi</td><td><span class="status status-active">Active</span></td><td><button class="row-more" aria-label="Contact actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                        <tr data-status="Active" data-store="Durban" data-owner="Thabo Mokoena" data-account="PM Industrial"><td><div class="contact-person"><span class="avatar avatar-green">PM</span><div><strong>Peter Maseko</strong><small>Accounts contact</small></div></div></td><td>PM Industrial</td><td><strong>Finance Manager</strong><small>Finance</small></td><td>peter@pmindustrial.co.za</td><td>+27 72 330 1098</td><td>Durban</td><td>Thabo Mokoena</td><td><span class="status status-active">Active</span></td><td><button class="row-more" aria-label="Contact actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                        <tr data-status="Active" data-store="Cape Town" data-owner="John Doe" data-account="Mathe Retail Group"><td><div class="contact-person"><span class="avatar avatar-purple">LM</span><div><strong>Linda Mathe</strong><small>Primary contact</small></div></div></td><td>Mathe Retail Group</td><td><strong>Chief Executive Officer</strong><small>Decision maker</small></td><td>linda@matherg.co.za</td><td>+27 81 222 7631</td><td>Cape Town</td><td>John Doe</td><td><span class="status status-active">Active</span></td><td><button class="row-more" aria-label="Contact actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                        <tr data-status="Inactive" data-store="Johannesburg" data-owner="Peter Maseko" data-account="Khumalo Projects"><td><div class="contact-person"><span class="avatar avatar-orange">DK</span><div><strong>David Khumalo</strong><small>Former primary contact</small></div></div></td><td>Khumalo Projects</td><td><strong>Operations Director</strong><small>Operations</small></td><td>david@khumaloprojects.co.za</td><td>+27 79 112 9004</td><td>Johannesburg</td><td>Peter Maseko</td><td><span class="status status-inactive">Inactive</span></td><td><button class="row-more" aria-label="Contact actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                        <tr data-status="Active" data-store="Pretoria" data-owner="Sarah Nkosi" data-account="Adams Distribution"><td><div class="contact-person"><span class="avatar avatar-teal">ZA</span><div><strong>Zanele Adams</strong><small>Primary contact</small></div></div></td><td>Adams Distribution</td><td><strong>Sales Director</strong><small>Decision maker</small></td><td>zanele@adamsdist.co.za</td><td>+27 84 663 1090</td><td>Pretoria</td><td>Sarah Nkosi</td><td><span class="status status-active">Active</span></td><td><button class="row-more" aria-label="Contact actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-footer"><span id="contactCount">Showing 6 sample contacts</span><span class="demo-note">Sample data · API integration pending</span></div>
+        </section>
+
+        <section class="bottom-grid">
+            <article class="panel birthdays-panel">
+                <div class="panel-header"><div><h2>Contact reminders</h2><p>Upcoming contact dates and relationship follow-ups</p></div><span class="subtle-tag">3 reminders</span></div>
+                <div class="reminder-list">
+                    <div class="reminder-row"><span class="reminder-icon purple"><i data-lucide="cake"></i></span><div><strong>Linda Mathe</strong><small>Birthday · Mathe Retail Group</small></div><time>18 Nov</time></div>
+                    <div class="reminder-row"><span class="reminder-icon blue"><i data-lucide="calendar-check"></i></span><div><strong>Call Thabo Mokoena</strong><small>Brightway Supplies · Relationship follow-up</small></div><time>Today</time></div>
+                    <div class="reminder-row"><span class="reminder-icon green"><i data-lucide="mail"></i></span><div><strong>Send account update</strong><small>Nkosi Trading · Sarah Nkosi</small></div><time>Tomorrow</time></div>
+                </div>
+            </article>
+            <article class="panel activity-panel">
+                <div class="panel-header"><div><h2>Recent contact activity</h2><p>Latest changes made by your team</p></div></div>
+                <div class="updates-list">
+                    <div class="update-row"><span class="update-icon green"><i data-lucide="user-plus"></i></span><div><strong>New contact added</strong><small>Zanele Adams · Adams Distribution</small></div><time>Today, 09:20</time></div>
+                    <div class="update-row"><span class="update-icon blue"><i data-lucide="phone"></i></span><div><strong>Phone number updated</strong><small>Peter Maseko · PM Industrial</small></div><time>Yesterday</time></div>
+                    <div class="update-row"><span class="update-icon orange"><i data-lucide="user-minus"></i></span><div><strong>Contact marked inactive</strong><small>David Khumalo · Khumalo Projects</small></div><time>12 Nov 2026</time></div>
+                </div>
+            </article>
+        </section>
+        <footer class="page-footer"><span>Legend Systems ERP</span><span>Customer Relationship Management · Contacts</span></footer>
+    </main>
+
+    <div class="toast" id="toast"><i data-lucide="check-circle-2"></i><span id="toastText">Action completed</span></div>
+    <div class="modal-backdrop" id="contactModal">
+        <div class="modal erp-modal">
+            <div class="modal-heading"><div><h2>Add contact</h2><p>Create a person record and link it to a business account.</p></div><button class="icon-button" id="closeContactModal" aria-label="Close"><i data-lucide="x"></i></button></div>
+            <form id="contactForm">
+                <div class="form-row"><label>First name *<input name="firstName" required placeholder="First name"></label><label>Last name *<input name="lastName" required placeholder="Last name"></label></div>
+                <div class="form-row"><label>Account<select name="account"><option value="">No account linked</option><option>Brightway Supplies</option><option>Nkosi Trading</option><option>PM Industrial</option><option>Mathe Retail Group</option><option>Adams Distribution</option></select></label><label>Job title<input name="jobTitle" placeholder="e.g. Finance Manager"></label></div>
+                <div class="form-row"><label>Contact role<select name="role"><option>Decision maker</option><option>Buyer / Procurement</option><option>Finance</option><option>Operations</option><option>Other</option></select></label><label>Department<input name="department" placeholder="Department"></label></div>
+                <div class="form-row"><label>Email address<input name="email" type="email" placeholder="name@company.co.za"></label><label>Mobile number<input name="phone" placeholder="+27"></label></div>
+                <div class="form-row"><label>Store / Branch<select name="store"><option>Johannesburg</option><option>Pretoria</option><option>Durban</option><option>Cape Town</option></select></label><label>Contact owner<select name="owner"><option>John Doe</option><option>Sarah Nkosi</option><option>Thabo Mokoena</option><option>Peter Maseko</option></select></label></div>
+                <label>Notes<textarea name="notes" rows="3" placeholder="Additional contact information"></textarea></label>
+                <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelContactModal">Cancel</button><button type="submit" class="btn btn-primary">Save contact</button></div>
+            </form>
+        </div>
+    </div>
+    <script src="contacts.js"></script>
+</body>
+</html>

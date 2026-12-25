@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legend Systems ERP | Select User Account</title>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <style>
+        :root {
+            --dlg-bg: #172a36;
+            --dlg-panel: #1b303d;
+            --dlg-raised: #203746;
+            --dlg-control: #263d4b;
+            --dlg-border: #3b5362;
+            --dlg-line: #344b59;
+            --dlg-text: #f4f7fb;
+            --dlg-muted: #b9c8d4;
+            --dlg-gold: #dba847;
+            --dlg-blue: #0789c8;
+            --dlg-blue-hover: #079bdc;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: transparent;
+            color: var(--dlg-text);
+            font: 12px "Segoe UI",Arial,sans-serif
+        }
+
+        body {
+            padding: 0
+        }
+
+        .selector {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: var(--dlg-bg);
+            border: 1px solid var(--dlg-border);
+            border-top: 3px solid var(--dlg-gold);
+            border-radius: 9px;
+            box-shadow: 0 12px 36px rgba(0,0,0,.28)
+        }
+
+        .selector-header {
+            min-height: 47px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 7px 12px;
+            background: var(--dlg-panel);
+            border-bottom: 1px solid var(--dlg-line)
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0
+        }
+
+        .header-icon {
+            width: 28px;
+            height: 28px;
+            flex: 0 0 28px;
+            display: grid;
+            place-items: center;
+            border-radius: 7px;
+            background: #f7f0df;
+            color: #98702c;
+            font-size: 16px
+        }
+
+        .header-title {
+            min-width: 0
+        }
+
+            .header-title strong {
+                display: block;
+                color: #fff;
+                font-size: 12px;
+                font-weight: 800;
+                letter-spacing: .35px
+            }
+
+            .header-title span {
+                display: block;
+                margin-top: 2px;
+                color: var(--dlg-muted);
+                font-size: 10px;
+                letter-spacing: .7px;
+                text-transform: uppercase
+            }
+
+        .close-btn {
+            width: 28px;
+            height: 28px;
+            flex: 0 0 28px;
+            padding: 0;
+            border: 1px solid #435d6d;
+            border-radius: 6px;
+            background: #294252;
+            color: #fff;
+            font-size: 15px;
+            cursor: pointer
+        }
+
+            .close-btn:hover {
+                background: #3a5668
+            }
+
+        .search-row {
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 11px;
+            background: var(--dlg-panel)
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 0;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 10px;
+            border: 1px solid var(--dlg-border);
+            border-radius: 7px;
+            background: var(--dlg-control)
+        }
+
+            .search-box:focus-within {
+                border-color: var(--dlg-gold);
+                box-shadow: 0 0 0 2px rgba(219,168,71,.12)
+            }
+
+            .search-box input {
+                width: 100%;
+                height: 30px;
+                min-width: 0;
+                padding: 0;
+                border: 0;
+                outline: 0;
+                background: transparent;
+                color: #fff;
+                font: 12px "Segoe UI",Arial,sans-serif;
+                box-shadow: none
+            }
+
+                .search-box input::placeholder {
+                    color: #aebdc8;
+                    opacity: 1
+                }
+
+        .search-icon {
+            color: #9eb2c0;
+            font-size: 17px;
+            line-height: 1
+        }
+
+        .record-count {
+            flex: 0 0 auto;
+            min-width: 78px;
+            text-align: right;
+            color: #e0e8ee;
+            font-size: 11px;
+            white-space: nowrap
+        }
+
+        .grid-wrap {
+            flex: 1;
+            min-height: 0;
+            overflow: auto;
+            margin: 0 10px;
+            border: 1px solid var(--dlg-border);
+            border-radius: 6px;
+            background: var(--dlg-bg)
+        }
+
+        table {
+            width: 100%;
+            min-width: 620px;
+            border-collapse: collapse;
+            table-layout: fixed
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            padding: 9px 10px;
+            background: #203746;
+            color: #f5f8fb;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 800;
+            border-bottom: 1px solid #536b7a
+        }
+
+        tbody td {
+            height: 29px;
+            padding: 6px 10px;
+            border-bottom: 1px solid var(--dlg-line);
+            color: #e8eff4;
+            font-size: 11px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        tbody tr {
+            cursor: pointer
+        }
+
+            tbody tr:nth-child(even) {
+                background: #1a2e3a
+            }
+
+            tbody tr:hover {
+                background: #294657
+            }
+
+            tbody tr.selected {
+                background: #284d60;
+                outline: 1px solid #7aa9c0;
+                outline-offset: -1px
+            }
+
+        .code {
+            font-weight: 700;
+            color: #f1c978;
+            font-variant-numeric: tabular-nums
+        }
+
+        .center {
+            text-align: center
+        }
+
+        .empty {
+            height: 100px;
+            text-align: center;
+            color: var(--dlg-muted);
+            cursor: default
+        }
+
+        .footer {
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 10px;
+            background: var(--dlg-panel);
+            border-top: 1px solid var(--dlg-line)
+        }
+
+        .footer-hint {
+            color: #d0dbe3;
+            font-size: 10px;
+            line-height: 1.35
+        }
+
+        .footer-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 7px;
+            flex-wrap: wrap
+        }
+
+        .pager {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-right: 4px;
+            color: #e6edf2;
+            font-size: 11px;
+            white-space: nowrap
+        }
+
+            .pager button, .footer-btn {
+                height: 30px;
+                min-width: 29px;
+                padding: 0 10px;
+                border: 1px solid #405969;
+                border-radius: 6px;
+                background: #263e4d;
+                color: #f4f7fb;
+                font: 600 11px "Segoe UI",Arial,sans-serif;
+                cursor: pointer
+            }
+
+                .pager button:disabled, .footer-btn:disabled {
+                    opacity: .35;
+                    cursor: not-allowed
+                }
+
+                .footer-btn.primary {
+                    min-width: 116px;
+                    background: var(--dlg-blue);
+                    border-color: var(--dlg-blue);
+                    color: #fff
+                }
+
+                    .footer-btn.primary:hover {
+                        background: var(--dlg-blue-hover)
+                    }
+
+                    .footer-btn.primary:disabled {
+                        opacity: .42;
+                        cursor: not-allowed;
+                        filter: saturate(.55)
+                    }
+
+                .footer-btn.cancel {
+                    min-width: 96px
+                }
+
+        .status-line {
+            min-height: 0;
+            padding: 0 11px;
+            color: #ffc0c8;
+            font-size: 10px
+        }
+
+        @media(max-width:600px) {
+            .footer {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .footer-actions {
+                width: 100%;
+                justify-content: space-between
+            }
+
+            .footer-hint {
+                max-width: 100%
+            }
+
+            .record-count {
+                min-width: 60px
+            }
+        }
+    </style>
+
+    <style id="user-listing-theme-fix">
+        :root {
+            --dlg-bg: #fff;
+            --dlg-panel: #f8fafc;
+            --dlg-control: #fff;
+            --dlg-border: #cbd5e1;
+            --dlg-line: #e2e8f0;
+            --dlg-text: #172b4d;
+            --dlg-muted: #526477;
+            --dlg-gold: #c99535;
+            --dlg-blue: #176b99;
+            --dlg-blue-hover: #12577e;
+            --dlg-head: #eaf0f6;
+            --dlg-alt: #f8fafc;
+            --dlg-hover: #edf4fa;
+            --dlg-selected: #dcebf8;
+            --dlg-code: #172b4d;
+            --dlg-error: #b42335;
+            --dlg-button: #edf2f7;
+            --dlg-disabled: #e2e8f0;
+        }
+
+        :is(html,body):is([data-theme="dark"],[data-bs-theme="dark"],.dark,.dark-mode),
+        [data-theme="dark"] .selector, [data-bs-theme="dark"] .selector,
+        .dark .selector, .dark-mode .selector {
+            --dlg-bg: #172a36;
+            --dlg-panel: #1b303d;
+            --dlg-control: #263d4b;
+            --dlg-border: #435b6b;
+            --dlg-line: #344b59;
+            --dlg-text: #f4f7fb;
+            --dlg-muted: #bdcbd8;
+            --dlg-gold: #dba847;
+            --dlg-blue: #087eb7;
+            --dlg-blue-hover: #096b9b;
+            --dlg-head: #203746;
+            --dlg-alt: #1a2e3a;
+            --dlg-hover: #294657;
+            --dlg-selected: #284d60;
+            --dlg-code: #f1c978;
+            --dlg-error: #ffc0c8;
+            --dlg-button: #263e4d;
+            --dlg-disabled: #304654;
+        }
+
+        body .selector {
+            background: var(--dlg-bg) !important;
+            color: var(--dlg-text) !important;
+            border-color: var(--dlg-border) !important;
+            border-top-color: var(--dlg-gold) !important;
+        }
+
+        .selector :is(.selector-header,.search-row,.footer) {
+            background: var(--dlg-panel) !important;
+            color: var(--dlg-text) !important;
+            border-color: var(--dlg-line) !important;
+        }
+
+        .selector .header-title strong {
+            color: var(--dlg-text) !important;
+        }
+
+        .selector :is(.header-title span,.footer-hint,.record-count,.pager,.search-icon,.empty) {
+            color: var(--dlg-muted) !important;
+        }
+
+        .selector .search-box {
+            background: var(--dlg-control) !important;
+            border-color: var(--dlg-border) !important;
+        }
+
+            .selector .search-box input {
+                background: transparent !important;
+                color: var(--dlg-text) !important;
+                border: 0 !important;
+                box-shadow: none !important;
+            }
+
+                .selector .search-box input::placeholder {
+                    color: var(--dlg-muted) !important;
+                    opacity: 1;
+                }
+
+        .selector .grid-wrap, .selector table {
+            background: var(--dlg-bg) !important;
+            border-color: var(--dlg-border) !important;
+        }
+
+        .selector thead th {
+            background: var(--dlg-head) !important;
+            color: var(--dlg-text) !important;
+            border-color: var(--dlg-border) !important;
+        }
+
+        .selector tbody tr td {
+            background: var(--dlg-bg) !important;
+            color: var(--dlg-text) !important;
+            border-color: var(--dlg-line) !important;
+        }
+
+        .selector tbody tr:nth-child(even) td {
+            background: var(--dlg-alt) !important;
+        }
+
+        .selector tbody tr:hover td {
+            background: var(--dlg-hover) !important;
+        }
+
+        .selector tbody tr.selected td {
+            background: var(--dlg-selected) !important;
+        }
+
+        .selector tbody td.code {
+            color: var(--dlg-code) !important;
+        }
+
+        .selector tbody td.empty {
+            color: var(--dlg-muted) !important;
+        }
+
+        .selector :is(.close-btn,.pager button,.footer-btn) {
+            background: var(--dlg-button) !important;
+            color: var(--dlg-text) !important;
+            border-color: var(--dlg-border) !important;
+        }
+
+            .selector :is(.close-btn,.pager button,.footer-btn):hover:not(:disabled) {
+                background: var(--dlg-hover) !important;
+            }
+
+        .selector .footer-btn.primary {
+            background: var(--dlg-blue) !important;
+            border-color: var(--dlg-blue) !important;
+            color: #fff !important;
+        }
+
+            .selector .footer-btn.primary:hover:not(:disabled) {
+                background: var(--dlg-blue-hover) !important;
+            }
+
+        .selector :is(.pager button,.footer-btn):disabled {
+            background: var(--dlg-disabled) !important;
+            color: var(--dlg-muted) !important;
+            border-color: var(--dlg-border) !important;
+            opacity: 1 !important;
+            filter: none !important;
+        }
+
+        .selector .status-line {
+            color: var(--dlg-error);
+            background: var(--dlg-bg) !important;
+        }
+
+        .selector :is(button,input):focus-visible {
+            outline: 2px solid var(--dlg-gold) !important;
+            outline-offset: 2px;
+        }
+
+        .selector .grid-wrap {
+            scrollbar-color: var(--dlg-border) var(--dlg-bg);
+        }
+    </style>
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <section class="selector erp-modal-document" role="dialog" aria-modal="true" aria-label="Select a user account">
+        <header class="selector-header erp-modal-header">
+            <div class="header-left">
+                <div class="header-icon" aria-hidden="true">♙</div>
+                <div class="header-title">
+                    <strong>USER ACCOUNT</strong>
+                    <span>Select a user account</span>
+                </div>
+            </div>
+            <button type="button" class="close-btn" id="closeBtn" aria-label="Close">×</button>
+        </header>
+
+        <div class="search-row">
+            <label class="search-box">
+                <input id="searchInput" type="search" autocomplete="off"
+                       placeholder="Search by user code, username or name..." aria-label="Search user accounts">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+            </label>
+            <span class="record-count" id="recordCount">Loading users...</span>
+        </div>
+
+        <div class="grid-wrap" id="gridWrap">
+            <table aria-label="User account list">
+                <thead>
+                    <tr>
+                        <th style="width:16%">User Code</th>
+                        <th style="width:22%">Username</th>
+                        <th style="width:34%">Name</th>
+                        <th style="width:18%">User Group</th>
+                        <th style="width:10%" class="center">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="usersBody">
+                    <tr><td colspan="5" class="empty">Loading user accounts...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="status-line" id="statusText" role="status" aria-live="polite"></div>
+        <footer class="footer erp-modal-footer">
+            <div class="footer-hint">Click a row to select. Double-click or press Enter to confirm.</div>
+            <div class="footer-actions">
+                <div class="pager">
+                    <button type="button" id="prevBtn" aria-label="Previous page" disabled>‹</button>
+                    <span id="pageLabel">Page 1 of 1</span>
+                    <button type="button" id="nextBtn" aria-label="Next page" disabled>›</button>
+                </div>
+                <button type="button" class="footer-btn primary" id="selectBtn" disabled>Select User</button>
+                <button type="button" class="footer-btn cancel" id="cancelBtn">Cancel</button>
+            </div>
+        </footer>
+    </section>
+
+    <script>(() => {
+            "use strict";
+            const $ = id => document.getElementById(id);
+            const PAGE_SIZE = 25;
+            let users = [];
+            let selectedCode = "";
+            let currentPage = 1;
+
+            function getCentralApiHost() {
+                let frame = window;
+                while (frame) {
+                    try {
+                        if (typeof frame.apiUrl === "function" && typeof frame.getApiHeaders === "function") return frame;
+                        if (frame === frame.parent) break;
+                        frame = frame.parent;
+                    } catch { break; }
+                }
+                try {
+                    frame = window.opener;
+                    while (frame) {
+                        if (typeof frame.apiUrl === "function" && typeof frame.getApiHeaders === "function") return frame;
+                        if (frame === frame.parent) break;
+                        frame = frame.parent;
+                    }
+                } catch { /* opener unavailable or cross-origin */ }
+                throw new Error("Central API configuration is unavailable. Open this page from BackOffice.");
+            }
+
+            function escapeHtml(value) {
+                return String(value ?? "").replace(/[&<>"']/g, ch => ({
+                    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+                }[ch]));
+            }
+            function field(user, ...names) {
+                for (const name of names) {
+                    if (user?.[name] !== undefined && user?.[name] !== null) return user[name];
+                }
+                return "";
+            }
+            function setStatus(message, isError = false) {
+                $("statusText").textContent = message;
+                $("statusText").style.color = isError ? "var(--dlg-error)" : "var(--dlg-muted)";
+            }
+
+            let API_HOST, API_ROOT;
+            try {
+                API_HOST = getCentralApiHost();
+                API_ROOT = `${API_HOST.apiUrl("api").replace(/\/+$/, "")}/useraccounts`;
+            } catch (error) {
+                $("recordCount").textContent = "0 users";
+                $("usersBody").innerHTML = `<tr><td colspan="5" class="empty">${escapeHtml(error.message)}</td></tr>`;
+                setStatus(error.message, true);
+                return;
+            }
+
+            async function loadUsers(search = "") {
+                $("recordCount").textContent = "Loading...";
+                $("usersBody").innerHTML = '<tr><td colspan="5" class="empty">Loading user accounts...</td></tr>';
+                setStatus("");
+                $("selectBtn").disabled = true;
+                try {
+                    const url = `${API_ROOT}/list${search ? `?search=${encodeURIComponent(search)}` : ""}`;
+                    const response = await window.backOfficeFetch(url, {
+                        method: "GET",
+                        headers: API_HOST.getApiHeaders({ Accept: "application/json" })
+                    });
+                    const raw = await response.text();
+                    let result;
+                    try { result = raw ? JSON.parse(raw) : {}; } catch { result = { message: raw }; }
+                    if (!response.ok) throw new Error(result?.message || result?.title || `HTTP ${response.status}`);
+                    users = Array.isArray(result) ? result : (result?.data ?? []);
+                    currentPage = 1;
+                    selectedCode = "";
+                    renderUsers();
+                    $("recordCount").textContent = `${users.length} users`;
+                    setStatus(users.length ? "" : "No user accounts matched your search.");
+                } catch (error) {
+                    console.error("Load user listing failed:", error);
+                    users = [];
+                    $("recordCount").textContent = "0 users";
+                    $("usersBody").innerHTML = `<tr><td colspan="5" class="empty">${escapeHtml(error.message)}</td></tr>`;
+                    updatePager();
+                    setStatus(`Unable to load users: ${error.message}`, true);
+                }
+            }
+
+            function getCode(user) {
+                return String(field(user, "Number", "number", "Code", "code", "userCode", "UserCode") ?? "").trim();
+            }
+            function renderUsers() {
+                const pageCount = Math.max(1, Math.ceil(users.length / PAGE_SIZE));
+                currentPage = Math.min(currentPage, pageCount);
+                const start = (currentPage - 1) * PAGE_SIZE;
+                const pageUsers = users.slice(start, start + PAGE_SIZE);
+
+                if (!pageUsers.length) {
+                    $("usersBody").innerHTML = '<tr><td colspan="5" class="empty">No user accounts found.</td></tr>';
+                } else {
+                    $("usersBody").innerHTML = pageUsers.map(user => {
+                        const code = getCode(user);
+                        const username = field(user, "userName", "UserName", "username", "Username");
+                        const name = field(user, "description", "Description", "name", "Name", "fullName", "FullName");
+                        const group = field(user, "userGroup", "UserGroup", "groupName", "GroupName", "user_group");
+                        const blocked = field(user, "blocked", "Blocked", "isBlocked", "IsBlocked");
+                        const status = blocked === true || blocked === 1 || blocked === "1" ? "Blocked" : "Active";
+                        return `<tr data-code="${escapeHtml(code)}" class="${selectedCode === code ? "selected" : ""}">
+                        <td class="code">${escapeHtml(code)}</td>
+                        <td>${escapeHtml(username)}</td>
+                        <td>${escapeHtml(name)}</td>
+                        <td>${escapeHtml(group)}</td>
+                        <td class="center">${status}</td>
+                    </tr>`;
+                    }).join("");
+                    $("usersBody").querySelectorAll("tr[data-code]").forEach(row => {
+                        row.addEventListener("click", () => chooseRow(row.dataset.code));
+                        row.addEventListener("dblclick", () => {
+                            chooseRow(row.dataset.code);
+                            selectUser();
+                        });
+                    });
+                }
+                updatePager();
+            }
+
+            function updatePager() {
+                const pageCount = Math.max(1, Math.ceil(users.length / PAGE_SIZE));
+                $("pageLabel").textContent = `Page ${currentPage} of ${pageCount}`;
+                $("prevBtn").disabled = currentPage <= 1;
+                $("nextBtn").disabled = currentPage >= pageCount;
+            }
+
+            function chooseRow(code) {
+                selectedCode = String(code ?? "").trim();
+                $("usersBody").querySelectorAll("tr[data-code]").forEach(row => {
+                    row.classList.toggle("selected", row.dataset.code === selectedCode);
+                });
+                $("selectBtn").disabled = selectedCode.length === 0;
+                setStatus(selectedCode ? `Selected user ${selectedCode}. Click Select User to load this account.` : "");
+            }
+
+            function closeParentModal() {
+                try {
+                    if (window.parent && window.parent !== window) {
+                        if (typeof window.parent.onBackOfficeUserListingClose === "function") {
+                            window.parent.onBackOfficeUserListingClose();
+                            return true;
+                        }
+                        const modal = window.parent.document.getElementById("userListingModal");
+                        const frame = window.parent.document.getElementById("userListingFrame");
+                        if (modal) {
+                            modal.classList.remove("is-open");
+                            modal.setAttribute("aria-hidden", "true");
+                            if (frame) frame.src = "about:blank";
+                            return true;
+                        }
+                        window.parent.postMessage({ type: "BACKOFFICE_USER_LISTING_CLOSE" }, "*");
+                        return true;
+                    }
+                } catch (error) {
+                    console.warn("Parent modal close fallback:", error);
+                    try {
+                        window.parent.postMessage({ type: "BACKOFFICE_USER_LISTING_CLOSE" }, "*");
+                        return true;
+                    } catch { /* no parent available */ }
+                }
+                return false;
+            }
+
+            async function selectUser() {
+                if (!selectedCode) {
+                    setStatus("Select a user row first, then click Select User.", true);
+                    return;
+                }
+
+                const code = String(selectedCode).trim();
+                $("selectBtn").disabled = true;
+                setStatus(`Loading user ${code}...`);
+
+                // Preferred: await the parent page loading the selected record.
+                try {
+                    if (window.parent && window.parent !== window &&
+                        typeof window.parent.onBackOfficeUserSelected === "function") {
+                        const loaded = await window.parent.onBackOfficeUserSelected(code);
+                        if (loaded) return; // parent closes the modal after successful API load
+                        $("selectBtn").disabled = false;
+                        setStatus(`Could not load user ${code}. The account page has the error details.`, true);
+                        return;
+                    }
+                } catch (error) {
+                    console.warn("Direct parent selection callback failed:", error);
+                    $("selectBtn").disabled = false;
+                    setStatus(`Could not load user ${code}: ${error.message}`, true);
+                    return;
+                }
+
+                // Fallback for a separately hosted listing window.
+                try {
+                    if (window.parent && window.parent !== window) {
+                        window.parent.postMessage({ type: "BACKOFFICE_USER_SELECTED", code }, "*");
+                        setStatus(`Sent user ${code} to User Account Maintenance.`);
+                        return;
+                    }
+                    if (window.opener && !window.opener.closed) {
+                        window.opener.postMessage({ type: "BACKOFFICE_USER_SELECTED", code }, "*");
+                        setStatus(`Sent user ${code} to User Account Maintenance.`);
+                        return;
+                    }
+                } catch (error) {
+                    console.warn("Could not return selected user:", error);
+                }
+
+                $("selectBtn").disabled = false;
+                setStatus("Could not return the selected user. Open this listing from User Account Maintenance.", true);
+            }
+
+            function closeListing() {
+                if (closeParentModal()) return;
+                try {
+                    if (window.opener && !window.opener.closed) {
+                        window.opener.postMessage({ type: "BACKOFFICE_USER_LISTING_CLOSE" }, "*");
+                    }
+                } catch { /* standalone fallback */ }
+                window.close();
+            }
+
+            $("searchInput").addEventListener("keydown", event => {
+                if (event.key === "Enter") loadUsers($("searchInput").value.trim());
+            });
+            $("searchInput").addEventListener("input", () => {
+                if (!$("searchInput").value.trim()) loadUsers("");
+            });
+            $("prevBtn").addEventListener("click", () => {
+                if (currentPage > 1) { currentPage--; renderUsers(); }
+            });
+            $("nextBtn").addEventListener("click", () => {
+                if (currentPage < Math.ceil(users.length / PAGE_SIZE)) { currentPage++; renderUsers(); }
+            });
+            $("selectBtn").addEventListener("click", selectUser);
+            $("cancelBtn").addEventListener("click", closeListing);
+            $("closeBtn").addEventListener("click", closeListing);
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape") closeListing();
+                if (event.key === "Enter" && selectedCode && document.activeElement !== $("searchInput")) selectUser();
+            });
+
+            loadUsers();
+        })();</script>
+</body>
+</html>
