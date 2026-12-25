@@ -1,0 +1,4534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IQora ERP | Dashboard</title>
+    <link rel="icon" href="/brand/iqora-icon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#132645">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="/js/api-config.js?v=iqora-production-routing-1"></script>
+    <link rel="stylesheet" href="css/central-workspace.css?v=20261212-switch-theme">
+    <link rel="stylesheet" href="/css/report-workspace.css?v=1">
+    <script src="/js/report-workspace-integration.js?v=8" defer></script>
+
+    <style id="management-dashboard-menu-style">
+        /* Match the existing Edit Inventory submenu: one full-width item per row. */
+        #dashboards.submenu {
+            display: none;
+            flex-direction: column;
+            flex-wrap: nowrap;
+            align-items: stretch;
+            justify-content: flex-start;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 6px 0 8px;
+            gap: 0;
+        }
+
+            #dashboards.submenu.open {
+                display: flex;
+            }
+
+        #dashboards .submenu-item {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            min-width: 0;
+            box-sizing: border-box;
+            flex: 0 0 auto;
+            text-align: left;
+            white-space: normal;
+            padding: 10px 14px 10px 48px;
+            margin: 0;
+        }
+
+        #dashboards .submenu-divider {
+            display: block;
+            width: auto;
+            height: 1px;
+            margin: 7px 14px 7px 46px;
+            background: rgba(170, 190, 215, .18);
+            flex: 0 0 auto;
+        }
+
+        /*
+         * GLOBAL SIDEBAR CHILD-LINK STYLE
+         * Apply the same clean, text-only treatment to every submenu,
+         * including nested report categories throughout the application.
+         */
+        .sidebar .submenu .submenu-item,
+        .sidebar .report-submenu .submenu-item {
+            background: transparent !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            color: inherit;
+            transition: color .18s ease, padding-left .18s ease;
+        }
+
+            .sidebar .submenu .submenu-item:hover,
+            .sidebar .submenu .submenu-item:focus-visible,
+            .sidebar .submenu .submenu-item.active,
+            .sidebar .report-submenu .submenu-item:hover,
+            .sidebar .report-submenu .submenu-item:focus-visible,
+            .sidebar .report-submenu .submenu-item.active {
+                background: transparent !important;
+                box-shadow: none !important;
+                color: var(--theme-accent, #e9b83e) !important;
+            }
+
+        #settings [data-page="Dashboard Management"] {
+            color: #e9b83e;
+            font-weight: 700;
+        }
+    </style>
+
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="database-setup-progress-style">
+        .sidebar-footer {
+            gap: 7px;
+        }
+
+        .setup-progress-wrap {
+            flex: 1 1 110px;
+            min-width: 72px;
+            max-width: 190px;
+            margin: 0 4px;
+            color: #dce8f5;
+            font-size: 9px;
+            line-height: 1.2;
+        }
+
+            .setup-progress-wrap[hidden] {
+                display: none !important;
+            }
+
+        .setup-progress-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 5px;
+            margin-bottom: 4px;
+        }
+
+        #setupProgressMessage {
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            opacity: .9;
+        }
+
+        #setupProgressText {
+            flex: 0 0 auto;
+            color: #f0c45a;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .setup-progress-track {
+            width: 100%;
+            height: 5px;
+            overflow: hidden;
+            border-radius: 10px;
+            background: rgba(180, 200, 220, .2);
+        }
+
+        .setup-progress-bar {
+            width: 0;
+            height: 100%;
+            border-radius: inherit;
+            background: #17a6df;
+            transition: width .25s ease;
+        }
+
+        .setup-progress-wrap[data-state="complete"] .setup-progress-bar {
+            background: #22b879;
+        }
+
+        .setup-progress-wrap[data-state="error"] .setup-progress-bar {
+            background: #e05252;
+        }
+
+        @media (max-width: 600px) {
+            .setup-progress-wrap {
+                max-width: 115px;
+            }
+        }
+
+        .sidebar .sidebar-footer {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+            .sidebar .sidebar-footer .setup-progress-wrap {
+                flex: 1 1 65px;
+                min-width: 28px;
+                max-width: 110px;
+                margin: 0;
+            }
+
+            .sidebar .sidebar-footer .system-online-label, .sidebar .sidebar-footer .version {
+                flex-shrink: 0;
+                white-space: nowrap;
+            }
+
+        .setup-progress-top {
+            gap: 2px;
+        }
+
+        #setupProgressMessage {
+            min-width: 0;
+        }
+
+        .setup-progress-track {
+            height: 6px;
+        }
+    </style>
+
+    <style id="company-header-refinement">
+        .app-header .header-right .company-header-card {
+            display: flex !important;
+            flex-direction: row;
+            align-items: center;
+            gap: 10px;
+            width: clamp(180px, 17vw, 260px);
+            min-width: 0;
+            height: 48px;
+            padding: 6px 10px;
+            border: 1px solid var(--erp-border, #394862);
+            border-radius: 10px;
+            background: var(--erp-surface-raised, #1d3045);
+        }
+
+        .company-header-card:has(#workspace-company:not([hidden])):hover {
+            border-color: var(--erp-primary, #0785c9);
+        }
+
+        .company-header-card .company-header-icon {
+            display: grid;
+            place-items: center;
+            flex: 0 0 32px;
+            height: 32px;
+            border-radius: 7px;
+            background: var(--erp-surface-soft, #30485f);
+            color: var(--erp-text, #edf4fa);
+        }
+
+        .company-header-icon svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .company-header-content {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .company-header-card .header-label {
+            font-size: 9px;
+            line-height: 12px;
+            letter-spacing: .7px;
+            color: var(--erp-muted, #aab8d0) !important;
+            white-space: nowrap;
+        }
+
+        .company-header-card #companyName {
+            font-size: 13px;
+            line-height: 19px;
+            font-weight: 650;
+            color: var(--erp-text, #fff) !important;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .company-header-card:has(#workspace-company:not([hidden])) #companyName {
+            display: none !important;
+        }
+
+        .company-header-card #workspace-company[hidden] {
+            display: none !important;
+        }
+
+        .company-header-card #workspace-company:not([hidden]) {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            max-width: none;
+            height: 22px;
+            min-height: 0;
+            margin: 0;
+            padding: 0 22px 0 0;
+            border: 0 !important;
+            border-radius: 3px;
+            background: transparent !important;
+            box-shadow: none !important;
+            color: var(--erp-text, #fff) !important;
+            font-size: 13px;
+            font-weight: 650;
+            line-height: 20px;
+            text-overflow: ellipsis;
+            cursor: pointer;
+        }
+
+        .company-header-card #workspace-company option {
+            background: var(--erp-surface, #192936);
+            color: var(--erp-text, #fff);
+        }
+
+        .company-header-card #workspace-company:focus-visible {
+            outline: 2px solid var(--erp-primary, #0785c9);
+            outline-offset: 2px;
+        }
+
+        .company-header-card #workspace-company:disabled {
+            cursor: wait;
+            opacity: .65;
+        }
+
+        @media (max-width: 1180px) {
+            .app-header .header-right .company-header-card {
+                width: clamp(145px, 20vw, 230px);
+            }
+
+            .app-header .header-right {
+                min-width: 0;
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .app-header .header-right .company-header-card {
+                width: clamp(115px, 28vw, 190px);
+                padding: 5px 7px;
+                gap: 6px;
+            }
+
+            .app-header .header-right {
+                min-width: 0;
+                gap: 6px;
+            }
+
+            .app-header .header-brand {
+                flex-shrink: 1;
+                min-width: 0;
+            }
+
+            .app-header .brand-info {
+                display: none;
+            }
+
+            .app-header .header-logout-btn span {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .company-header-card .company-header-icon {
+                display: none;
+            }
+
+            .app-header .header-right .company-header-card {
+                width: 115px;
+            }
+
+            .company-header-card .header-label {
+                font-size: 8px;
+                letter-spacing: .2px;
+            }
+
+            .app-header .header-brand {
+                display: none;
+            }
+        }
+    </style>
+
+    <style id="header-theme-switch-style">
+        .app-header .header-theme-switch {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            flex: 0 0 auto;
+            white-space: nowrap;
+            cursor: pointer;
+            color: #edf4fa !important;
+            font: 600 12px "Segoe UI", sans-serif;
+            padding: 6px 10px;
+            border-radius: 7px;
+        }
+
+            .app-header .header-theme-switch input {
+                appearance: auto !important;
+                width: 15px !important;
+                height: 15px !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                accent-color: #dba847;
+                cursor: pointer;
+            }
+
+            .app-header .header-theme-switch:hover {
+                background: rgba(255,255,255,.08);
+            }
+
+        .header-theme-switch .theme-short {
+            display: none;
+        }
+
+        @media(max-width: 1180px) {
+            .header-theme-switch .theme-long {
+                display: none;
+            }
+
+            .header-theme-switch .theme-short {
+                display: inline;
+            }
+        }
+
+        @media(max-width: 600px) {
+            .app-header .header-theme-switch {
+                padding: 4px;
+                gap: 4px;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="css/erp-modal.css">
+    <link rel="stylesheet" href="/css/report-selector-host.css">
+    <script src="/js/report-selector-host.js" defer></script>
+    <style id="company-switch-compact-layout">
+        /* Confirmation dialogs must size to content, not ERP workspace dimensions. */
+        html body dialog.company-switch-dialog[open] {
+            position: fixed !important;
+            inset: 50% auto auto 50% !important;
+            transform: translate(-50%, -50%) !important;
+            box-sizing: border-box !important;
+            width: min(620px, calc(100vw - 32px)) !important;
+            min-width: 0 !important;
+            max-width: calc(100vw - 32px) !important;
+            height: fit-content !important;
+            block-size: fit-content !important;
+            min-block-size: 0 !important;
+            min-height: 0 !important;
+            max-height: calc(100vh - 32px) !important;
+            max-height: calc(100dvh - 32px) !important;
+            margin: 0 !important;
+            padding: 24px !important;
+            overflow: auto !important;
+            border-radius: 12px !important;
+        }
+
+        dialog.company-switch-dialog[open] {
+            display: block !important;
+        }
+
+        .company-switch-dialog .cs-companies {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+            align-items: center;
+            gap: 14px;
+            margin: 20px 0 16px;
+        }
+
+            .company-switch-dialog .cs-companies strong {
+                overflow-wrap: anywhere;
+                white-space: normal;
+            }
+
+        .company-switch-dialog .cs-warning {
+            margin: 0 !important;
+            line-height: 1.55;
+        }
+
+        .company-switch-dialog .cs-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 20px 0 0 !important;
+            padding-bottom: 0 !important;
+        }
+
+            .company-switch-dialog .cs-actions button {
+                min-height: 40px;
+            }
+
+        @media (max-width: 480px) {
+            html body dialog.company-switch-dialog[open] {
+                padding: 16px !important;
+            }
+
+            .company-switch-dialog .cs-companies {
+                gap: 8px;
+            }
+
+            .company-switch-dialog .cs-actions button {
+                flex: 1 1 auto;
+            }
+        }
+    </style>
+    <style id="temporarily-hide-setup-progress">
+        /* Remove this rule to restore the database setup progress display. */
+        #setupProgressWrap {
+            display: none !important;
+        }
+    </style>
+
+    <style id="sidebar-downward-light-effect">
+        /* A soft white light travels down the menu, without blocking clicks. */
+        #sidebar > .sidebar-menu {
+            position: relative;
+            isolation: isolate;
+        }
+        #sidebar > .sidebar-menu::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            pointer-events: none;
+            background-image: linear-gradient(to bottom,
+                transparent 0%, rgba(255,255,255,.025) 25%,
+                rgba(255,255,255,.13) 50%,
+                rgba(255,255,255,.025) 75%, transparent 100%);
+            background-size: 100% 38%;
+            background-repeat: no-repeat;
+            animation: sidebarLightDown 9s linear infinite;
+        }
+        @keyframes sidebarLightDown {
+            0% { background-position: center -65%; }
+            85%, 100% { background-position: center 165%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #sidebar > .sidebar-menu::after { animation: none; background: none; }
+        }
+    </style>
+    <link rel="stylesheet" href="/brand/iqora.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         FULL WIDTH APPLICATION HEADER
+    ====================================== -->
+    <header class="app-header erp-shell-header">
+
+        <div class="header-brand">
+            <div class="brand-logo-shell">
+                <div class="brand-logo"><img class="iqora-mark" src="/brand/iqora-icon.svg" alt=""></div>
+                <span class="brand-logo-glow" aria-hidden="true"></span>
+            </div>
+
+            <div class="brand-info">
+                <span class="brand-kicker">BUSINESS MANAGEMENT PLATFORM</span>
+                <span class="brand-name iqora-header-lockup"><span class="iqora-name"><span>IQ</span>ora</span><strong>ERP</strong></span>
+                <span class="brand-subtitle">
+                    <span class="brand-status-dot" aria-hidden="true"></span>
+                    Business Workspace
+                </span>
+            </div>
+            <span class="brand-accent-line" aria-hidden="true"></span>
+        </div>
+
+        <button class="mobile-menu-btn" id="sidebarToggle" type="button">
+            ☰
+        </button>
+
+        <div class="header-right">
+            <label class="header-theme-switch" for="erpLightModeToggle" title="Use White (Light) Mode">
+                <input type="checkbox" id="erpLightModeToggle" aria-label="Use White (Light) Mode">
+                <span class="theme-long">Light Mode</span>
+                <span class="theme-short" aria-hidden="true">Light</span>
+                <span id="erpThemeModeLabel" hidden>Dark mode is active</span>
+            </label>
+
+
+            <div class="header-info company-header-card">
+                <div class="company-header-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 21h18M5 21V7l9-4v18M14 10h5v11M8 9h2M8 13h2M8 17h2M17 14h.01M17 17h.01" />
+                    </svg>
+                </div>
+                <div class="company-header-content">
+                    <span class="header-label">CURRENT COMPANY</span>
+                    <strong id="companyName">Company</strong>
+                    <select id="workspace-company" aria-label="Switch company" hidden></select>
+                </div>
+            </div>
+
+            <div class="header-info">
+                <span class="header-label">ACCESS ROLE</span>
+                <strong id="userRole">System Administrator</strong>
+            </div>
+
+            <div class="header-popover-wrap notification-wrap">
+                <button class="header-icon-btn" id="notificationBtn"
+                        type="button" title="Notifications" aria-label="Open notifications"
+                        aria-expanded="false" aria-controls="notificationPanel">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+                        <path d="M10 21h4" />
+                    </svg>
+                    <span class="notification-dot" aria-hidden="true"></span>
+                </button>
+                <section class="notification-panel" id="notificationPanel" aria-label="Notifications" hidden>
+                    <div class="notification-panel-head">
+                        <div>
+                            <span class="popover-eyebrow">WORKSPACE UPDATES</span>
+                            <strong>Notifications</strong>
+                        </div>
+                        <span class="notification-count">0 new</span>
+                    </div>
+                    <div class="notification-empty">
+                        <span class="notification-empty-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></svg>
+                        </span>
+                        <strong>You're all caught up</strong>
+                        <span>New system updates and alerts will appear here.</span>
+                    </div>
+                </section>
+            </div>
+
+            <div class="profile-container">
+
+                <button class="profile-button" id="profileBtn"
+                        type="button" aria-expanded="false"
+                        aria-label="Open user profile" title="User profile">
+                    <span class="profile-initials">--</span>
+                    <span class="profile-chevron" aria-hidden="true">⌄</span>
+                </button>
+
+                <div class="profile-dropdown" id="profileDropdown">
+
+                    <div class="profile-dropdown-header">
+                        <strong id="headerProfileName">Loading profile...</strong>
+                        <small id="headerProfileEmail"></small>
+                    </div>
+
+                    <button type="button" data-page="My Profile">
+                        My Profile
+                    </button>
+
+                    <button type="button" data-page="CompanySettings">
+                        Company Settings
+                    </button>
+
+                </div>
+            </div>
+
+            <button class="header-logout-btn" id="logoutBtn"
+                    type="button" title="Sign out" aria-label="Sign out">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 2.75v8.5" />
+                    <path d="M6.2 5.9a8.25 8.25 0 1 0 11.6 0" />
+                </svg>
+                <span>Sign out</span>
+            </button>
+
+        </div>
+    </header>
+
+
+    <!-- =====================================
+         APPLICATION LAYOUT
+    ====================================== -->
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar erp-shell-sidebar" id="sidebar">
+
+            <div class="sidebar-menu">
+
+                <div class="sidebar-section-title">
+                    MAIN WORKSPACE
+                </div>
+
+                <!-- BUSINESS INTELLIGENCE: primary landing page -->
+                <button class="nav-item" type="button" data-page="Dashboard"
+                        id="businessIntelligenceNav" title="Business Intelligence">
+                    <span class="nav-icon" aria-hidden="true">✦</span>
+                    <span>Business Intelligence</span>
+                </button>
+
+                <!-- MANAGEMENT DASHBOARDS -->
+                <!-- BUSINESS INTELLIGENCE: primary landing page -->
+                <button class="nav-item" type="button" data-page="DashboardMain"
+                        id="businessIntelligenceNav" title="Management Dashboards">
+                    <span class="nav-icon" aria-hidden="true">▥</span>
+                    <span>Dashboards</span>
+                </button>
+
+                <!--<div class="menu-group">
+
+                    <button class="nav-item menu-toggle" type="button"
+                            data-menu="dashboards" aria-expanded="false">
+                        <span class="nav-icon">▥</span>
+                        <span>Dashboard</span>
+                        <span class="menu-arrow">›</span>
+                    </button>
+
+                    <div class="submenu" id="dashboards">
+                        <button class="submenu-item" type="button"
+                                data-page="MainDashboard">
+                            Main Dashboard
+                        </button>
+                        <button class="submenu-item" type="button"
+                                data-page="Treasury Dashboard">
+                            Treasury Dashboard
+                        </button>
+                        <button class="submenu-item" type="button"
+                                data-page="ProductsDashboard">
+                            Products Dashboard
+                        </button>
+                        <button class="submenu-item" type="button"
+                                data-page="StorePerformance">
+                            Stores Performance
+                        </button>
+                        <button class="submenu-item" type="button"
+                                data-page="Sales Dashboard">
+                            Sales Dashboard
+                        </button>
+                        <button class="submenu-item" type="button"
+                                data-page="Finance Dashboard">
+                            Finance Dashboard
+                        </button>
+                        <button class="submenu-item" type="button"
+                                data-page="Procurement Dashboard">
+                            Procurement Dashboard
+                        </button>
+                        <button class="submenu-item" type="button"
+                                data-page="Manufacturing Dashboard">
+                            Manufacturing Dashboard
+                        </button>
+                        <button class="submenu-item" type="button"
+                                data-page="HR Dashboard">
+                            HR Dashboard
+                        </button>
+                        <button class="submenu-item" type="button"
+                                data-page="CRM Dashboard">
+                            CRM Dashboard
+                        </button>
+                    </div>
+                </div>-->
+
+
+                <!-- INVENTORY -->
+                <div class="menu-group">
+
+                    <button class="nav-item menu-toggle" type="button"
+                            data-menu="inventory" aria-expanded="false">
+
+                        <span class="nav-icon">▣</span>
+                        <span>Edit Inventory</span>
+                        <span class="menu-arrow">›</span>
+
+                    </button>
+
+                    <div class="submenu reports-menu" id="inventory">
+
+                        <button class="submenu-item" type="button" data-page="Products" data-permission="ERPEditItem">Product Accounts</button>
+
+                        <div class="report-group">
+                            <button class="submenu-item report-parent" type="button" aria-expanded="false">Category<span class="report-arrow">›</span></button>
+                            <div class="report-submenu">
+
+                                <button class="submenu-item" type="button" data-page="Category1">1st Category</button>
+                                <button class="submenu-item" type="button" data-page="Category2">2nd Category</button>
+                                <button class="submenu-item" type="button" data-page="Category3">3rd Category</button>
+                                <button class="submenu-item" type="button" data-page="Category4">4th Category</button>
+
+                            </div>
+                        </div>
+
+                        <button class="submenu-item" type="button" data-page="Stores" data-permission="ERPEditStore">Manage Stores</button>
+                        <button class="submenu-item" type="button" data-page="Stock Adjustments" data-permission="ERPProcessInventoryJournal">Stock Adjustments</button>
+                        <button class="submenu-item" type="button" data-page="Stock Transfers" data-permission="ERPProcessIBT">Stock Transfers (IBT)</button>
+                        <button class="submenu-item" type="button" data-page="Warehouses" data-permission="ERPReportsSystemAuditTrail">Warehouses</button>
+
+
+                    </div>
+                </div>
+
+
+
+                <!-- CUSTOMERS -->
+                <div class="menu-group">
+
+                    <button class="nav-item menu-toggle" type="button"
+                            data-menu="customers" aria-expanded="false">
+
+                        <span class="nav-icon">▤</span>
+                        <span>Edit Customer</span>
+                        <span class="menu-arrow">›</span>
+
+                    </button>
+
+                    <div class="submenu reports-menu" id="customers">
+
+                        <button class="submenu-item" type="button" data-page="Customers" data-permission="ERPEditCustomer">Customer Accounts</button>
+
+                        <div class="report-group">
+                            <button class="submenu-item report-parent" type="button" aria-expanded="false">
+                                Category<span class="report-arrow">›</span>
+                            </button>
+                            <div class="report-submenu">
+                                <!-- 1st Category reuses the existing Customer Category page and modal. -->
+                                <button class="submenu-item" type="button" data-page="CustomerCategory" data-permission="ERPCustomerCategory">1st Category</button>
+                                <button class="submenu-item" type="button" data-page="CustomerCategory2" data-permission="ERPCustomerCategory">2nd Category</button>
+                            </div>
+                        </div>
+
+                        <button class="submenu-item" type="button" data-page="SalesReps" data-permission="ERPChangeRep">Sales Rep</button>
+                        <button class="submenu-item" type="button" data-page="Customer Prices" data-permission="ERPCustomerDicount">Customer Prices</button>
+
+                    </div>
+                </div>
+
+
+                <!-- SUPPLIERS -->
+                <div class="menu-group">
+
+                    <button class="nav-item menu-toggle" type="button"
+                            data-menu="suppliers" aria-expanded="false">
+
+                        <span class="nav-icon">▧</span>
+                        <span>Edit Supplier</span>
+                        <span class="menu-arrow">›</span>
+
+                    </button>
+
+                    <div class="submenu" id="suppliers">
+
+                        <button class="submenu-item" type="button" data-page="Suppliers" data-permission="ERPEditSupplier">Supplier Accounts</button>
+                        <button class="submenu-item" type="button" data-page="SupplierCategory" data-permission="ERPSupplierCategory">Supplier Category</button>
+
+                    </div>
+                </div>
+
+
+                <!-- LEDGER -->
+                <div class="menu-group">
+
+                    <button class="nav-item menu-toggle" type="button"
+                            data-menu="ledger" aria-expanded="false">
+
+                        <span class="nav-icon">▣</span>
+                        <span>Edit Ledger</span>
+                        <span class="menu-arrow">›</span>
+
+                    </button>
+
+                    <div class="submenu" id="ledger">
+
+                        <button class="submenu-item" type="button" data-page="LedgerAccounts" data-permission="ERPEditGL">Ledger Accounts</button>
+                        <button class="submenu-item" type="button" data-page="JournalEntries" data-permission="ERPJournalEntry">Journal Entries</button>
+                        <button class="submenu-item" type="button" data-page="GeneralLedger" data-permission="ERPReportsGeneralLedger">General Ledger</button>
+
+                    </div>
+                </div>
+
+                <!--SALES-->
+                <div class="menu-group">
+
+                    <button class="nav-item menu-toggle" type="button"
+                            data-menu="sales" aria-expanded="false">
+
+                        <span class="nav-icon">▤</span>
+                        <span>Process Customer</span>
+                        <span class="menu-arrow">›</span>
+
+                    </button>
+
+                    <div class="submenu" id="sales">
+
+                        <button class="submenu-item" type="button" data-page="Quotations" data-permission="ERPQuotation">Quotations</button>
+                        <button class="submenu-item" type="button" data-page="Sales Orders" data-permission="ERPSalesOrder">Sales Orders</button>
+                        <button class="submenu-item" type="button" data-page="Invoices" data-permission="ERPTaxinvoice">Invoices</button>
+                        <button class="submenu-item" type="button" data-page="Credit Notes" data-permission="ERPCreditNote">Credit Notes</button>
+
+                    </div>
+                </div>
+
+                <!-- PURCHASES -->
+                <div class="menu-group">
+
+                    <button class="nav-item menu-toggle" type="button"
+                            data-menu="purchases" aria-expanded="false">
+
+                        <span class="nav-icon">♢</span>
+                        <span>Process Supplier</span>
+                        <span class="menu-arrow">›</span>
+
+                    </button>
+
+                    <div class="submenu" id="purchases">
+
+                        <button class="submenu-item" type="button" data-page="Purchase Orders" data-permission="ERPPurchaseOrder">Purchase Orders</button>
+                        <button class="submenu-item" type="button" data-page="Goods Received" data-permission="ERPGRN">Goods Received</button>
+                        <button class="submenu-item" type="button" data-page="Purchase Invoices" data-permission="ERPSupplierInvoice">Purchase Invoices</button>
+                        <button class="submenu-item" type="button" data-page="Purchase Returns" data-permission="ERPReturnDebit">Purchase Returns</button>
+
+                    </div>
+                </div>
+
+                <!-- HR -->
+                <!--<div class="menu-group">
+
+        <button class="nav-item menu-toggle" type="button"
+                data-menu="humanresources" aria-expanded="false">
+
+            <span class="nav-icon">▤</span>
+            <span>Human Resources</span>
+            <span class="menu-arrow">›</span>
+
+        </button>
+
+        <div class="submenu" id="humanresources">
+
+            <button class="submenu-item" type="button" data-page="Employee" data-permission="ERPProcurementManagement">Employee Management</button>
+            <button class="submenu-item" type="button" data-page="Payroll Management" data-permission="ERPRemoveOnHold">Payroll Management</button>-->
+                <!--<button class="submenu-item" type="button" data-page="Leave Management">Leave Management</button>-->
+                <!--<button class="submenu-item" type="button" data-page="Self Service" data-permission="ERPAirTime">Employee Self Service</button>
+
+        </div>
+    </div>-->
+                <!-- WORK SPACE -->
+                <div class="menu-group">
+
+                    <button class="nav-item menu-toggle" type="button"
+                            data-menu="workspace" aria-expanded="false">
+
+                        <span class="nav-icon">▤</span>
+                        <span>Work Space</span>
+                        <span class="menu-arrow">›</span>
+
+                    </button>
+
+                    <div class="submenu" id="workspace">
+
+                        <button class="submenu-item" type="button" data-page="Job Card" data-permission="ERPMarketing">Job Card</button>
+                        <button class="submenu-item" type="button" data-page="Work Space" data-permission="ERPPOS">Sales Workspace</button>
+                        <button class="submenu-item" type="button" data-page="Manufacturing Production" data-permission="ERPUpSell">Manufacturing Center</button>
+                        <button class="submenu-item" type="button" data-page="Quality Control Management" data-permission="ERPAIChat">Quality Control Center</button>
+                        <button class="submenu-item" type="button" data-page="Smart Workflow Automation" data-permission="ERPProforma">Smart Workflow Automation</button>
+                        <button class="submenu-item" type="button" data-page="Container Planner" data-permission="ERPAIInsight">Container Planner</button>
+                        <button class="submenu-item" type="button" data-page="MRP" data-permission="ERPSupport">Material Requirements Planning</button>
+                        <button class="submenu-item" type="button" data-page="Booking" data-permission="ERPLogistics">Booking Service</button>
+
+                    </div>
+                </div>
+
+                <!-- JOB CARD -->
+                <!--<button class="nav-item" type="button" data-page="Job Card">
+
+        <span class="nav-icon">▰</span>
+        <span>Job Card</span>
+
+    </button>-->
+                <!-- FINANCE -->
+                <div class="menu-group">
+
+                    <button class="nav-item menu-toggle" type="button"
+                            data-menu="finance" aria-expanded="false">
+
+                        <span class="nav-icon">％</span>
+                        <span>Finance</span>
+                        <span class="menu-arrow">›</span>
+
+                    </button>
+
+                    <div class="submenu" id="finance">
+
+                        <button class="submenu-item" type="button" data-page="CashBook" data-permission="ERPProcessCashbook">Cashbook</button>
+                        <button class="submenu-item" type="button" data-page="Bank Feeds" data-permission="ERPProcessCashbook">Bank Feeds</button>
+                        <button class="submenu-item" type="button" data-page="Accounts Payable" data-permission="ERPKIP">Accounts Payable</button>
+                        <button class="submenu-item" type="button" data-page="Accounts Receivable" data-permission="ERPAI">Accounts Receivable</button>
+                        <button class="submenu-item" type="button" data-page="Financial Statements" data-permission="ERPReportsGeneralLedger">Financial Statements</button>
+                        <button class="submenu-item" type="button" data-page="Approval Centre" data-permission="ERPGRNPriceChange">Approval Centre</button>
+
+                    </div>
+                </div>
+
+
+                <!-- REPORTS -->
+                <div class="menu-group">
+
+                    <button class="nav-item menu-toggle" type="button"
+                            data-menu="reports" data-permission="ERPReports" aria-expanded="false">
+
+                        <span class="nav-icon">▨</span>
+                        <span>Reports</span>
+                        <span class="menu-arrow">›</span>
+
+                    </button>
+
+                    <div class="submenu reports-menu" id="reports">
+
+                        <!-- Reports are designed in BackOffice.Reports.Design and viewed here. -->
+                        <button class="submenu-item report-link" type="button" data-page="Cashup Summary" data-description="">Cashup Summary</button>
+                        <!--<button class="submenu-item report-link" type="button" data-page="General Ledger" data-description="Account transactions, balances and ledger activity">2. General Ledger</button>-->
+                        <!--GODDIE-->
+                        <div class="report-group">
+                            <button class="submenu-item report-parent" type="button" aria-expanded="false">General Ledger <span class="report-arrow">›</span></button>
+                            <div class="report-submenu">
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">Financial Reports<span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="Trial Balance">Trial Balance</button>
+                                        <button class="submenu-item" type="button" data-page="Income Statement">Income Statement</button>
+                                        <button class="submenu-item" type="button" data-page="Balance Sheet">Balance Sheet</button>
+                                        <button class="submenu-item" type="button" data-page="Cash Movement">Cash Movement</button>
+                                    </div>
+                                </div>
+
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">Transactions<span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="Detailed Ledger">Detailed Ledger</button>
+                                        <button class="submenu-item" type="button" data-page="Cashbook Details">Cashbook Details</button>
+                                    </div>
+                                </div>
+
+                                <button class="submenu-item" type="button" data-page="Account Balances">Account Balances</button>
+
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">Listing<span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="LedgerAccountsList">Accounts</button>
+                                        <button class="submenu-item" type="button" data-page="LedgerCategory">Category</button>
+                                    </div>
+                                </div>
+
+                                <button class="submenu-item" type="button" data-page="TaxReport">Tax</button>
+
+                                <!--<button class="submenu-item" type="button" data-page="Unallocated Open Items">Unallocated Open Items</button>
+                    <button class="submenu-item" type="button" data-page="Budget vs Actual">Budget vs Actual</button>-->
+
+                            </div>
+                        </div>
+
+                        <div class="report-group">
+                            <button class="submenu-item report-parent" type="button" aria-expanded="false">Customers <span class="report-arrow">›</span></button>
+                            <div class="report-submenu">
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">Documents <span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="Tax Invoice Report">Tax Invoice</button>
+                                        <button class="submenu-item" type="button" data-page="Credit Note Report">Credit Note</button>
+                                        <button class="submenu-item" type="button" data-page="Quotation Report">Quotation</button>
+                                        <button class="submenu-item" type="button" data-page="Receipt Report">Receipt</button>
+                                        <button class="submenu-item" type="button" data-page="Sales Order Report">Sales Orders</button>
+                                    </div>
+                                </div>
+
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">Analyse Sales <span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="Sales Journals">Sales Journals</button>
+                                        <button class="submenu-item" type="button" data-page="Sales by Item">Sales by Item</button>
+                                        <button class="submenu-item" type="button" data-page="Sales by Category Store/GP">Sales by Category, Store/GP</button>
+                                        <button class="submenu-item" type="button" data-page="Sales by Sales Rep">Sales by Sales Rep</button>
+                                        <button class="submenu-item" type="button" data-page="Sales by Cashier">Sales by Cashier</button>
+                                        <button class="submenu-item" type="button" data-page="Sales by Customer">Sales by Customer</button>
+                                        <!--<button class="submenu-item" type="button" data-page="GL Transactions">GL Transactions (Delivery Items)</button>
+                            <button class="submenu-item" type="button" data-page="Sales By Stores GP">Sales By Stores GP</button>
+                            <button class="submenu-item" type="button" data-page="Sales Commission">Sales Commission</button>
+                            <button class="submenu-item" type="button" data-page="Sales Commision Monthly">Sales Commision Monthly</button>
+                            <button class="submenu-item" type="button" data-page="Sales by Item Individual">Sales by Item Individual</button>-->
+                                    </div>
+                                </div>
+
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">Detailed Ledger <span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="By Customer">By Customer</button>
+                                    </div>
+                                </div>
+
+                                <button class="submenu-item" type="button" data-page="Balances">Balances</button>
+
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">Outstanding Quotes <span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="Summary">Summary</button>
+                                        <button class="submenu-item" type="button" data-page="Details by Item">Details by Item</button>
+                                        <!--<button class="submenu-item" type="button" data-page="Details by Sales Code">Details by Sales Code</button>-->
+                                    </div>
+                                </div>
+
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">Monthly/Periodic <span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="Monthly Statement">Monthly Statement</button>
+                                        <button class="submenu-item" type="button" data-page="Age Analysis">Age Analysis</button>
+                                    </div>
+                                </div>
+
+                                <button class="submenu-item" type="button" data-page="Sales Analysis Codes">Sales Analysis Codes</button>
+
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">Listing <span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="Accounts">Accounts</button>
+                                        <button class="submenu-item" type="button" data-page="Category">Category</button>
+                                    </div>
+                                </div>
+
+                                <button class="submenu-item" type="button" data-page="Credit Limit Report">Credit Limit Report</button>
+                            </div>
+                        </div>
+
+                        <div class="report-group">
+                            <button class="submenu-item report-parent" type="button" aria-expanded="false">Suppliers <span class="report-arrow">›</span></button>
+                            <div class="report-submenu">
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">Documents <span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="Supplier Invoice Doc">Supplier Invoice</button>
+                                        <button class="submenu-item" type="button" data-page="Return & Debit Doc">Return & Debit</button>
+                                        <button class="submenu-item" type="button" data-page="Purchase Order Doc">Purchase Order</button>
+                                        <button class="submenu-item" type="button" data-page="Goods Received Note Doc">Goods Received Note</button>
+                                        <button class="submenu-item" type="button" data-page="Document Summary Doc">Document Summary</button>
+                                    </div>
+                                </div>
+
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">Analyse Purchase <span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="Purchase Journals">Purchase Journals</button>
+                                        <button class="submenu-item" type="button" data-page=" Supplier Document Analysis"> Supplier Document Analysis</button>
+                                    </div>
+                                </div>
+
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">Detailed Ledger <span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="By Supplier">By Supplier</button>
+                                    </div>
+                                </div>
+
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">Outstanding Orders/GRVs <span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="Summary">Summary</button>
+                                        <button class="submenu-item" type="button" data-page="Detailed by Supplier">Detailed by Supplier</button>
+                                        <button class="submenu-item" type="button" data-page="Detailed by Item">Detailed by Item</button>
+                                    </div>
+                                </div>
+
+                                <button class="submenu-item" type="button" data-page="SupplierBalances">Balances</button>
+
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">Monthly/Periodic <span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="Remittance">Remittance</button>
+                                        <button class="submenu-item" type="button" data-page="SupplierAgeAnalysis">Age Analysis</button>
+                                    </div>
+                                </div>
+
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">Listing <span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="SupplierAccounts">Accounts</button>
+                                        <button class="submenu-item" type="button" data-page="SupplierCategoryReport">Category</button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="report-group">
+                            <button class="submenu-item report-parent" type="button" aria-expanded="false">Inventory <span class="report-arrow">›</span></button>
+                            <div class="report-submenu">
+                                <button class="submenu-item" type="button" data-page="Reorder">Reorder</button>
+                                <button class="submenu-item" type="button" data-page="Activity Summary">Activity Summary</button>
+
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">History <span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="Item Sequence">Item Sequence</button>
+                                        <button class="submenu-item" type="button" data-page="Chronological per Item">Chronological per Item</button>
+                                    </div>
+                                </div>
+
+                                <button class="submenu-item" type="button" data-page="Quantities">Quantities</button>
+
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">Slow Moving <span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="Date Method">Date Method</button>
+                                        <button class="submenu-item" type="button" data-page="Fixed Quantity Method">Fixed Quantity Method</button>
+                                    </div>
+                                </div>
+
+                                <button class="submenu-item" type="button" data-page="Inventory Valuation">Inventory Valuation</button>
+
+                                <div class="report-group">
+                                    <button class="submenu-item report-parent" type="button" aria-expanded="false">Listing <span class="report-arrow">›</span></button>
+                                    <div class="report-submenu">
+                                        <button class="submenu-item" type="button" data-page="Item">Item</button>
+                                        <button class="submenu-item" type="button" data-page="Inventory Category Listing" data-permission="ERPReportsInventory">Category</button>
+                                        <button class="submenu-item" type="button" data-page="Recipe Items">Recipe Items</button>
+                                        <button class="submenu-item" type="button" data-page="BOM Items">BOM Items</button>
+                                        <button class="submenu-item" type="button" data-page="Price Listing">Price Listing</button>
+                                        <button class="submenu-item" type="button" data-page="Stock Aging">Stock Aging</button>
+                                    </div>
+                                </div>
+
+                                <button class="submenu-item" type="button" data-page="Stock Transfers Report">Stock Transfers (IBT)</button>
+                                <button class="submenu-item" type="button" data-page="Stock Variance">Stock Variance</button>
+                            </div>
+                        </div>
+
+                        <div class="report-group">
+                            <button class="submenu-item report-parent" type="button" aria-expanded="false">Transactions <span class="report-arrow">›</span></button>
+                            <div class="report-submenu">
+                                <button class="submenu-item" type="button" data-page="Transaction Summary">Transaction Summary</button>
+                                <button class="submenu-item" type="button" data-page="Returned Items">Returned Items</button>
+                                <button class="submenu-item" type="button" data-page="Day End Report">Day End Report</button>
+                                <button class="submenu-item" type="button" data-page="Detailed Transactions Audit Trail">Detailed Transactions Audit Trail</button>
+                                <button class="submenu-item" type="button" data-page="ExclusiveSalesAfterDiscountByRepStore">Exclusive Sales After Discount By Rep, Store</button>
+                                <!--<button class="submenu-item" type="button" data-page="Cost Higher Than Selling">Cost Higher Than Selling</button>-->
+                                <button class="submenu-item" type="button" data-page="Daily Turnover Listing">Daily Turnover Listing</button>
+                                <button class="submenu-item" type="button" data-page="Transaction Summary By Customer">Transaction Summary By Customer</button>
+                                <button class="submenu-item" type="button" data-page="Line Discount, Item, Category">Line Discount, Item, Category</button>
+                                <button class="submenu-item" type="button" data-page="YTD Turnover Comparision(Daily)">Daily YTD Turnover Comparision</button>
+                                <button class="submenu-item" type="button" data-page="YTD Turnover Comparision">YTD Turnover Comparision</button>
+                            </div>
+                        </div>
+
+                        <!--<button class="submenu-item report-link" type="button" data-page="Laybye Reports" data-description="Laybye balances, deposits and outstanding items">Laybye Reports</button>-->
+                        <button class="submenu-item report-link" type="button" data-page="Payout Summary Listing" data-description="Review payouts by date, store and user">Payout Summary Listing</button>
+                        <!--<button class="submenu-item report-link" type="button" data-page="System Audit Trail" data-description="Review system actions and user activity">System Audit Trail</button>
+            <button class="submenu-item report-link" type="button" data-page="Void Item Listing" data-description="Review voided transactions and items">Void Item Listing</button>-->
+                        <button class="submenu-item report-link" type="button" data-page="User Listing">User Listing</button>
+
+
+                    </div>
+                </div>
+
+
+                <!-- USERS -->
+                <div class="menu-group">
+
+                    <button class="nav-item menu-toggle" type="button"
+                            data-menu="users" aria-expanded="false">
+
+                        <span class="nav-icon">♙</span>
+                        <span>Users</span>
+                        <span class="menu-arrow">›</span>
+
+                    </button>
+
+                    <div class="submenu" id="users">
+
+                        <button class="submenu-item" type="button" data-page="System Users" data-permission="ERPUserAccount">System Users</button>
+                        <button class="submenu-item" type="button" data-page="Roles & Permissions" data-permission="ERPUserGroups">Roles & Permissions</button>
+
+                    </div>
+                </div>
+
+
+                <!-- SETTINGS -->
+                <div class="menu-group">
+
+                    <button class="nav-item menu-toggle" type="button"
+                            data-menu="settings" aria-expanded="false">
+
+                        <span class="nav-icon">⚙</span>
+                        <span>Settings</span>
+                        <span class="menu-arrow">›</span>
+
+                    </button>
+
+                    <div class="submenu" id="settings">
+
+                        <button class="submenu-item" type="button" data-page="CompanySettings" data-permission="ERPParameters">Company Settings</button>
+                        <button class="submenu-item" type="button" data-page="My Profile">My Profile</button>
+                        <button class="submenu-item" type="button" data-page="Audit Trail" data-permission="ERPViewAuditTrail">Audit Trail</button>
+                        <button class="submenu-item" type="button" data-page="Backup">Backup & Restore</button>
+                        <button class="submenu-item" type="button" data-page="ExportImport">Export/Import</button>
+                        <button class="submenu-item" type="button" data-page="YearEnd">Year End</button>
+                        <!--<button class="submenu-item" type="button" data-page="CreateCompany">Create Company</button>-->
+                        <!--<button class="submenu-item" type="button"
+                                data-page="Dashboard Management" data-permission="ERPUserGroups">
+                            Dashboard Management
+                        </button>-->
+
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- SIDEBAR FOOTER -->
+            <div class="sidebar-footer">
+
+                <span class="status-indicator" id="systemStatusIndicator"></span>
+                <span class="system-online-label">System Online</span>
+
+                <div id="setupProgressWrap" class="setup-progress-wrap"
+                     role="status" aria-live="polite" title="Database setup progress">
+                    <div class="setup-progress-top">
+                        <span id="setupProgressMessage">Ready</span>
+                        <strong id="setupProgressText">0%</strong>
+                    </div>
+                    <div class="setup-progress-track">
+                        <div id="setupProgressBar" class="setup-progress-bar"
+                             role="progressbar" aria-label="Database setup progress"
+                             aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+                    </div>
+                </div>
+
+                <span class="version">v1.0.0</span>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+        <main class="main-content" id="mainContent">
+
+            <!-- PAGE CONTENT -->
+            <!-- PAGE CONTENT -->
+            <p id="workspace-status" role="status"></p>
+            <div id="pageContent">
+
+                <!-- ALL PAGES, INCLUDING DASHBOARD, LOAD HERE -->
+                <section id="modulePage" class="module-page" hidden>
+                </section>
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <footer class="app-footer">
+
+                <span>IQora ERP</span>
+                <span>Enterprise Management Platform</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+
+    <style>
+        /* Dedicated header sign-out power button */
+        .header-logout-btn {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            margin-left: 2px;
+            border: 1.5px solid #dc5656;
+            border-radius: 9px;
+            background: rgba(220, 86, 86, 0.08);
+            color: #ff7777;
+            cursor: pointer;
+            transition: background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+        }
+
+            .header-logout-btn svg {
+                width: 21px;
+                height: 21px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            .header-logout-btn:hover {
+                background: #dc3545;
+                border-color: #dc3545;
+                color: #ffffff;
+                transform: translateY(-1px);
+            }
+
+            .header-logout-btn:focus-visible {
+                outline: 2px solid #ffffff;
+                outline-offset: 3px;
+            }
+
+        .app-dialog {
+            padding: 0;
+            border: 1px solid rgba(212, 175, 55, .45);
+            border-radius: 14px;
+            overflow: hidden;
+            background: #f5f6f8;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, .32);
+        }
+
+            .app-dialog::backdrop {
+                background: rgba(12, 22, 38, .62);
+                backdrop-filter: blur(2px);
+            }
+
+        #inventoryCategoryDialogFrame,
+        #customerPriceDialogFrame {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            border: 0;
+            background: transparent;
+        }
+
+        #inventoryCategoryDialogFrame2 {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: transparent;
+        }
+
+
+        /* FIX: Inventory Category 3 modal iframe sizing */
+        .app-dialog iframe,
+        dialog iframe {
+            display: block !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            border: 0 !important;
+            box-sizing: border-box !important;
+            background: transparent;
+            flex: 1 1 auto !important;
+        }
+
+        /* Ensure the modal fills its available space */
+        .app-dialog[open],
+        dialog[open].app-dialog {
+            display: flex !important;
+            flex-direction: column !important;
+            overflow: hidden !important;
+        }
+    </style>
+
+    <!-- CATEGORY MODALS: WinForms ShowDialog equivalent -->
+    <dialog id="inventoryCategoryDialog" class="app-dialog erp-modal" aria-label="Inventory Category">
+        <iframe id="inventoryCategoryDialogFrame" title="Inventory Category Maintenance"
+                src="about:blank" allow="clipboard-read; clipboard-write"></iframe>
+    </dialog>
+
+    <!-- INVENTORY CATEGORY 2 MODAL -->
+    <dialog id="inventoryCategoryDialog2"
+            class="app-dialog erp-modal"
+            aria-label="Inventory Category 2">
+
+        <iframe id="inventoryCategoryDialogFrame2"
+                title="Inventory Category 2 Maintenance"
+                src="about:blank"
+                allow="clipboard-read; clipboard-write">
+        </iframe>
+
+    </dialog>
+
+    <!-- INVENTORY CATEGORY 3 MODAL -->
+    <dialog id="inventoryCategoryDialog3"
+            class="app-dialog erp-modal"
+            aria-label="Inventory Category 3">
+
+        <iframe id="inventoryCategoryDialogFrame3"
+                title="Inventory Category 3 Maintenance"
+                src="about:blank"
+                allow="clipboard-read; clipboard-write">
+        </iframe>
+
+    </dialog>
+
+    <!-- INVENTORY CATEGORY 4 MODAL -->
+    <dialog id="inventoryCategoryDialog4"
+            class="app-dialog erp-modal"
+            aria-label="Inventory Category 4">
+
+        <iframe id="inventoryCategoryDialogFrame4"
+                title="Inventory Category 4 Maintenance"
+                src="about:blank"
+                allow="clipboard-read; clipboard-write">
+        </iframe>
+
+    </dialog>
+
+    <dialog id="customerCategoryDialog" class="app-dialog erp-modal" aria-label="Customer Category">
+        <iframe id="customerCategoryDialogFrame" title="Customer Category Maintenance"
+                src="about:blank" allow="clipboard-read; clipboard-write"></iframe>
+    </dialog>
+
+    <dialog id="customerPriceDialog" class="app-dialog erp-modal" aria-label="Customer Prices">
+        <iframe id="customerPriceDialogFrame" title="Customer Prices"
+                src="about:blank" allow="clipboard-read; clipboard-write"></iframe>
+    </dialog>
+
+    <dialog id="customerDocumentsDialog" class="app-dialog report-select-dialog erp-modal" aria-label="Customer Documents">
+        <iframe id="customerDocumentsDialogFrame" title="Customer Documents Report Criteria"
+                src="about:blank" allow="clipboard-read; clipboard-write"></iframe>
+    </dialog>
+
+    <!-- Sales Journals Modal -->
+    <dialog id="customerMonthlyStatementDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="customerMonthlyStatementDialogFrame" src="about:blank" title="Customer Monthly Statement"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="customerAgeAnalysisDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="customerAgeAnalysisDialogFrame" src="about:blank" title="Customer Monthly Statement"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="quoteByItemDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="quoteByItemDialogFrame" src="about:blank" title="Quatation By Item"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="quoteSummaryDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="quoteSummaryDialogFrame" src="about:blank" title="Quatation Summary"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="salesBySalesCashierDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="salesBySalesCashierDialogFrame" src="about:blank" title="Sales By Cashier"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="salesByCashierDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="salesByCashierDialogFrame" src="about:blank" title="Sales By Cashier"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="salesBySalesRepDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="salesBySalesRepDialogFrame" src="about:blank" title="Sales By Sales Rep"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="cashMovementDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="cashMovementDialogFrame" src="about:blank" title="Cash Movement"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="customerBalanceDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="customerBalanceDialogFrame" src="about:blank" title="CUstomer Balance"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <!--DOBBIE-->
+    <dialog id="cashupSummaryDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="cashupSummaryDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="payoutSummaryDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="payoutSummaryDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="userListingDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="userListingDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="dailyTurnoverMonthlyDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="dailyTurnoverMonthlyDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="lineDiscountDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="lineDiscountDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="transSummaryByCustomerDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="transSummaryByCustomerDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="dailyTurnoverListingDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="dailyTurnoverListingDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="ActivitySummaryDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="ActivitySummaryDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="ItemSequenceDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="ItemSequenceDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="ItemChronologyDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="ItemChronologyDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="ItemStockOnHandDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="ItemStockOnHandDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="InventoryValuationDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="InventoryValuationDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="SlowMovingDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="SlowMovingDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="StockVarianceDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="StockVarianceDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="ibtDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="ibtDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="ItemListingDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="ItemListingDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="InvItemOrderDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="InvItemOrderDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="YTDTurnoverMonthlyListingDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="YTDTurnoverMonthlyListingDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="YTDTurnoverListingDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="YTDTurnoverListingDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="exclusiveSalesDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="exclusiveSalesDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="transAuditTrialDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="transAuditTrialDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="dayEndDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="dayEndDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="returnedItemsDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="returnedItemsDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="transactionSummaryDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="transactionSummaryDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="supplierCatListDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="supplierCatListDialogFrame" src="about:blank" title="Supplier Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="supplierListDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="supplierListDialogFrame" src="about:blank" title="Supplier List"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="supplierAgeDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="supplierAgeDialogFrame" src="about:blank" title="Supplier Agr"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="supplierRemittanceDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="supplierRemittanceDialogFrame" src="about:blank" title="Supplier Remittance"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="supplierBalancesDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="supplierBalancesDialogFrame" src="about:blank" title="Supplier Balance"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="supplierDetailedLedgerDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="supplierDetailedLedgerDialogFrame" src="about:blank" title="Supplier Detailed Ledger"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="supplierPurchasesJournalDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="supplierPurchasesJournalDialogFrame" src="about:blank" title="Supplier Purchases Journal"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="supplierDocumentSummaryDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="supplierDocumentSummaryDialogFrame" src="about:blank" title="Supplier Document Summary"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="supplierDocumentDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="supplierDocumentDialogFrame" src="about:blank" title="Supplier Document"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="taxReportDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="taxReportDialogFrame" src="about:blank" title="Tax Report"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="inventoryCategoryListingDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="inventoryCategoryListingFrame" src="about:blank" title="Inventory Category Listing"></iframe>
+    </dialog>
+
+    <dialog id="ledgerCatListingDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="ledgerCatListingDialogFrame" src="about:blank" title="Ledger Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="ledgerAccountListingDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="ledgerAccountListingDialogFrame" src="about:blank" title="Ledger Account Listing"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="ledgerAccountBalanceDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="ledgerAccountBalanceDialogFrame" src="about:blank" title="Ledger Account Balance"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="cashBookSelectDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="cashBookSelectDialogFrame" src="about:blank" title="Cashbook Details"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="detailedLedgerDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="detailedLedgerDialogFrame" src="about:blank" title="Detailed Ledger"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="customerCreditLimitDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="customerCreditLimitDialogFrame" src="about:blank" title="Customer Credit Limit"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="customerCategoryListDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="customerCategoryListDialogFrame" src="about:blank" title="Customer Category"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="customerListingDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="customerListingDialogFrame" src="about:blank" title="Customer Listing"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="salesByItemSalesRepDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="salesByItemSalesRepDialogFrame" src="about:blank" title="Sales By Item Sales Rep"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="balanceSheetDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="balanceSheetDialogFrame" src="about:blank" title="Balance Sheet"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="detailedLedgerByCustomerDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="detailedLedgerByCustomerDialogFrame" src="about:blank" title="Detailed Ledger by Customer"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="salesByCategoryGPDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="salesByCategoryGPDialogFrame" src="about:blank" title="Sales by Category Store/GP"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="incomeStatementDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="incomeStatementDialogFrame" src="about:blank" title="Income Statement"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="trialBalanceDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="trialBalanceDialogFrame"
+                src="about:blank"
+                title="Trial Balance"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="salesJournalsDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="salesJournalsDialogFrame"
+                src="about:blank"
+                title="Sales Journals"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="salesByItemDialog" class="app-dialog report-select-dialog erp-modal">
+        <iframe id="salesByItemDialogFrame"
+                src="about:blank"
+                title="Sales By Item"
+                style="width:100%;height:100%;border:0;display:block;">
+        </iframe>
+    </dialog>
+
+    <dialog id="supplierCategoryDialog" class="app-dialog erp-modal" aria-label="Supplier Category">
+        <iframe id="supplierCategoryDialogFrame" title="Supplier Category Maintenance"
+                src="about:blank" allow="clipboard-read; clipboard-write"></iframe>
+    </dialog>
+
+    <style>
+        .app-dialog {
+            position: fixed;
+            inset: auto;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            margin: 0;
+            padding: 0;
+            border: 1px solid rgba(212,175,55,.45);
+            border-radius: 14px;
+            overflow: hidden;
+            background: #f5f6f8;
+            box-shadow: 0 24px 80px rgba(0,0,0,.32);
+        }
+
+            .app-dialog::backdrop {
+                background: rgba(12,22,38,.62);
+                backdrop-filter: blur(2px);
+            }
+
+        #inventoryCategoryDialogFrame, #customerCategoryDialogFrame, #supplierCategoryDialogFrame {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: transparent;
+        }
+
+        #customerDocumentsDialogFrame {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            background: transparent;
+        }
+
+        @media (max-width:640px) {
+            .app-dialog {
+                border-radius: 10px;
+            }
+        }
+    </style>
+
+    <!-- SCRIPTS -->
+    <script src="js/api-config.js?v=iqora-production-routing-1"></script>
+    <link rel="stylesheet" href="css/company-licensing.css">
+    <script src="js/workspace-licensing.js"></script>
+    <script src="js/central-workspace.js?v=20261213-subscription-packages"></script>
+    <script src="js/app.js?v=20261217-report-selectors"></script>
+    <script>
+        (() => {
+            "use strict";
+
+            const dialog = document.getElementById("supplierCategoryDialog");
+            const frame = document.getElementById("supplierCategoryDialogFrame");
+            if (!dialog || !frame) return;
+
+            function openSupplierCategoryModal() {
+                // Load only when first opened; refresh on subsequent openings so
+                // the list reflects the latest saved database records.
+                frame.src = "suppliercategory.html?v=20261114-final";
+                if (!dialog.open) dialog.showModal();
+            }
+
+            document.addEventListener("click", event => {
+                const target = event.target.closest('[data-page="SupplierCategory"]');
+                if (!target) return;
+
+                event.preventDefault();
+                event.stopPropagation();
+                event.stopImmediatePropagation();
+                openSupplierCategoryModal();
+            }, true);
+
+            // The embedded Supplier Category page sends this message when its
+            // close button is clicked. Only accept messages from this origin
+            // and from the exact Supplier Category iframe.
+            window.addEventListener("message", event => {
+                if (event.origin !== window.location.origin) return;
+                if (event.source !== frame.contentWindow) return;
+
+                if (event.data?.type === "BACKOFFICE_CLOSE_MODAL" &&
+                    event.data?.modal === "suppliercategory") {
+                    dialog.close();
+                }
+            });
+
+            dialog.addEventListener("close", () => {
+                frame.src = "about:blank";
+            });
+        })();</script>
+
+    <!-- LOAD THE AUTHENTICATED USER PROFILE INTO THE GLOBAL HEADER -->
+    <script>
+        (() => {
+            "use strict";
+
+            const API_BASE_URL = window.apiUrl('api');
+            const byId = id => document.getElementById(id);
+
+            // The login page loads the selected company's tblparameters record
+            // into sessionStorage before redirecting to this dashboard.
+            function loadHeaderCompanyName() {
+                try {
+                    const rawParameters = sessionStorage.getItem("backoffice_company_parameters");
+                    if (!rawParameters) return;
+
+                    const parameters = JSON.parse(rawParameters);
+                    const companyName = String(
+                        parameters.CompanyName || parameters.companyName || parameters.companyname || ""
+                    ).trim();
+
+                    if (!companyName) return;
+
+                    const brandCompanyElement = byId("brandCompanyName");
+                    if (brandCompanyElement) brandCompanyElement.textContent = companyName;
+
+                    const headerCompanyElement = byId("companyName");
+                    if (headerCompanyElement) headerCompanyElement.textContent = companyName;
+                } catch (error) {
+                    console.error("Unable to load the selected company name:", error);
+                }
+            }
+
+            loadHeaderCompanyName();
+
+            function getToken() {
+                try {
+                    const auth = window.BackOfficeAuth;
+                    return auth?.token ||
+                        window.getBackOfficeSessionToken() || null;
+                } catch {
+                    return null;
+                }
+            }
+
+            function getInitials(firstName, lastName, username) {
+                const first = String(firstName || "").trim();
+                const last = String(lastName || "").trim();
+
+                if (first && last) {
+                    return (first.charAt(0) + last.charAt(0)).toUpperCase();
+                }
+
+                const fullName = first || String(username || "").trim();
+                if (!fullName) return "U";
+
+                const parts = fullName.split(/\s+/).filter(Boolean);
+                if (parts.length >= 2) {
+                    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+                }
+
+                return fullName.substring(0, 2).toUpperCase();
+            }
+
+            function applyHeaderProfile(profile) {
+                const firstName = profile.firstName || profile.FirstName || "";
+                const lastName = profile.lastName || profile.LastName || "";
+                const username = profile.username || profile.userName || profile.Username || "";
+                const email = profile.email || profile.Email || "";
+                const role = profile.role || profile.roleName || profile.Role || "";
+                const fullName = [firstName, lastName].filter(Boolean).join(" ") || username || "User";
+                const initials = getInitials(firstName, lastName, username);
+
+                const avatar = byId("profileBtn");
+                if (avatar) {
+                    const initialsElement = avatar.querySelector(".profile-initials");
+                    if (initialsElement) initialsElement.textContent = initials;
+                    else avatar.textContent = initials;
+                    avatar.setAttribute("aria-label", `Signed in as ${fullName}`);
+                    avatar.title = fullName;
+                }
+
+                const nameElement = byId("headerProfileName");
+                if (nameElement) nameElement.textContent = fullName;
+
+                const emailElement = byId("headerProfileEmail");
+                if (emailElement) emailElement.textContent = email;
+
+                const roleElement = byId("userRole");
+                if (roleElement && role) roleElement.textContent = role;
+            }
+
+            async function loadHeaderProfile() {
+                if (window.BackOfficeWorkspace?.enabled) return;
+                const token = getToken();
+                if (!token) {
+                    console.warn("Header profile was not loaded: authentication token is missing.");
+                    return;
+                }
+
+                try {
+                    const response = await window.backOfficeFetch(`${API_BASE_URL}/profile/me`, {
+                        method: "GET",
+                        headers: window.getApiHeaders()
+                    });
+
+                    if (response.status === 401) {
+                        throw new Error("Your session has expired. Please sign in again.");
+                    }
+                    if (!response.ok) {
+                        throw new Error(`Profile request failed (HTTP ${response.status}).`);
+                    }
+
+                    const result = await response.json();
+                    if (result.success === false || !result.data) {
+                        throw new Error(result.message || "The profile API returned no user data.");
+                    }
+
+                    applyHeaderProfile(result.data);
+                } catch (error) {
+                    console.error("Unable to load the header profile:", error);
+
+                    // Use authenticated user claims as a fallback if available.
+                    const user = window.BackOfficeAuth?.user;
+                    if (user) applyHeaderProfile(user);
+                }
+            }
+
+            // app.js is loaded immediately before this script and establishes BackOfficeAuth.
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", loadHeaderProfile, { once: true });
+            } else {
+                loadHeaderProfile();
+            }
+        })();</script>
+
+
+    <!-- ACCESS DENIED MODAL -->
+    <div id="accessDeniedModal" class="access-modal-overlay">
+        <div class="access-modal erp-modal erp-modal--compact">
+            <button class="access-modal-close"
+                    onclick="closeAccessDeniedModal()">
+                ×
+            </button>
+
+            <div class="access-icon-wrap">
+                <div class="access-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 3L20 6V11C20 16 16.5 20 12 22C7.5 20 4 16 4 11V6L12 3Z"
+                              stroke="currentColor" stroke-width="1.7" />
+                        <path d="M12 8V13"
+                              stroke="currentColor" stroke-width="1.9"
+                              stroke-linecap="round" />
+                        <circle cx="12" cy="16" r="1"
+                                fill="currentColor" />
+                    </svg>
+                </div>
+            </div>
+
+            <div class="access-modal-content">
+                <span class="access-eyebrow">SECURITY NOTIFICATION</span>
+
+                <h2>Access Restricted</h2>
+
+                <p>
+                    You do not have permission to access this module.
+                    Please contact your system administrator or supervisor
+                    if you believe this is an error.
+                </p>
+
+                <div class="access-info">
+                    <span class="access-info-dot"></span>
+                    Your account permissions are protected by system security.
+                </div>
+            </div>
+
+            <div class="access-modal-footer">
+                <button class="access-understood-btn"
+                        onclick="closeAccessDeniedModal()">
+                    Understood
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Expose the close handler globally because the modal buttons use onclick.
+        // Remove the "show" class from the overlay so both buttons close the dialog.
+        window.closeAccessDeniedModal = function () {
+            const modal = document.getElementById("accessDeniedModal");
+            if (modal) {
+                modal.classList.remove("show");
+                modal.setAttribute("aria-hidden", "true");
+            }
+        };
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const modal = document.getElementById("accessDeniedModal");
+            if (modal) {
+                modal.setAttribute("aria-hidden", modal.classList.contains("show") ? "false" : "true");
+            }
+        });</script>
+
+    <style>
+        /* Consistent report popover design at every nesting level. */
+        .reports-menu.reports-menu {
+            position: relative;
+            overflow: visible;
+        }
+
+        .reports-menu .report-group {
+            position: relative;
+            width: 100%;
+        }
+
+        .reports-menu .report-parent {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            text-align: left;
+        }
+
+            .reports-menu .report-parent .report-copy {
+                flex: 1 1 auto;
+                min-width: 0;
+            }
+
+            .reports-menu .report-parent .report-chevron {
+                margin-left: auto;
+                flex: 0 0 auto;
+            }
+
+        .reports-menu .report-submenu {
+            display: none;
+            position: fixed;
+            width: 270px;
+            max-height: min(60vh, 460px);
+            overflow: auto;
+            padding: 6px;
+            background: #10213d;
+            color: #f4f7fc;
+            border: 1px solid #263d60;
+            border-radius: 10px;
+            box-shadow: 0 12px 30px rgba(8,18,35,.32);
+            z-index: 20000;
+        }
+
+        .reports-menu .report-group.open > .report-submenu {
+            display: block;
+        }
+
+        .reports-menu .report-submenu .submenu-item,
+        .reports-menu .report-submenu .report-parent {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            min-height: 36px;
+            margin: 0;
+            padding: 5px 8px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: #f4f7fc;
+            white-space: normal;
+            text-align: left;
+            font-size: 11px;
+            line-height: 1.2;
+            cursor: pointer;
+        }
+
+            .reports-menu .report-submenu .submenu-item:hover,
+            .reports-menu .report-submenu .report-parent:hover,
+            .reports-menu .report-submenu .report-group.open > .report-parent,
+            .reports-menu .report-submenu .report-parent.is-selected {
+                background: #263d60;
+                color: #ffffff;
+            }
+
+        .reports-menu .report-submenu .report-number {
+            flex: 0 0 20px;
+            width: 18px;
+            height: 18px;
+            display: grid;
+            place-items: center;
+            border-radius: 6px;
+            background: #294466;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .reports-menu .report-submenu .report-copy {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            gap: 3px;
+            min-width: 0;
+        }
+
+            .reports-menu .report-submenu .report-copy strong {
+                color: #ffffff;
+                font-size: 11px;
+                font-weight: 700;
+            }
+
+            .reports-menu .report-submenu .report-copy small {
+                color: #b8c7dc;
+                font-size: 9px;
+                line-height: 1.3;
+            }
+
+        .reports-menu .report-submenu .report-chevron {
+            flex: 0 0 auto;
+            color: #c4d2e5;
+            font-size: 16px;
+            margin-left: 4px;
+        }
+
+        .reports-menu .report-submenu .report-divider {
+            height: 1px;
+            margin: 5px 4px;
+            background: #e8edf3;
+        }
+
+        .reports-menu .report-submenu .report-group + .report-group {
+            margin-top: 2px;
+        }
+
+        @media(max-width:760px) {
+            .reports-menu .report-submenu {
+                width: min(270px,calc(100vw - 24px));
+            }
+        }
+
+
+
+        /*
+         * Match every nested report flyout to the sidebar surface.
+         * Keep the menu text-only and use the same gold hover colour as
+         * the other sidebar child links.
+         */
+        .reports-menu .report-submenu {
+            /* Exact dark surface tone sampled from the main workspace panel. */
+            background: #182935 !important;
+            color: #f4f7fc !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+
+            .reports-menu .report-submenu .submenu-item,
+            .reports-menu .report-submenu .report-parent {
+                background: transparent !important;
+                color: #f4f7fc !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                transition: color .18s ease !important;
+            }
+
+                .reports-menu .report-submenu .submenu-item *,
+                .reports-menu .report-submenu .report-parent * {
+                    color: inherit !important;
+                    transition: color .18s ease !important;
+                }
+
+                .reports-menu .report-submenu .submenu-item:hover,
+                .reports-menu .report-submenu .submenu-item:focus-visible,
+                .reports-menu .report-submenu .report-parent:hover,
+                .reports-menu .report-submenu .report-parent:focus-visible,
+                .reports-menu .report-submenu .report-group.open > .report-parent,
+                .reports-menu .report-submenu .report-parent.is-selected {
+                    background: transparent !important;
+                    color: var(--theme-accent, #e9b83e) !important;
+                    box-shadow: none !important;
+                }
+
+                    .reports-menu .report-submenu .submenu-item:hover *,
+                    .reports-menu .report-submenu .submenu-item:focus-visible *,
+                    .reports-menu .report-submenu .report-parent:hover *,
+                    .reports-menu .report-submenu .report-parent:focus-visible *,
+                    .reports-menu .report-submenu .report-group.open > .report-parent *,
+                    .reports-menu .report-submenu .report-parent.is-selected * {
+                        color: var(--theme-accent, #e9b83e) !important;
+                    }
+
+            /* Match report popups to the actual font used by the existing sidebar menus. */
+            .reports-menu .report-submenu,
+            .reports-menu .report-submenu *,
+            .reports-menu .report-submenu button,
+            .reports-menu .report-submenu strong,
+            .reports-menu .report-submenu small {
+                font-family: var(--backoffice-sidebar-font, inherit) !important;
+            }
+    </style>
+    <script>
+        (() => {
+            // Initialise nested flyout behaviour for every menu that uses the
+            // reports-menu structure (including Edit Inventory's Category menu).
+            const reportMenus = document.querySelectorAll('.reports-menu');
+            if (!reportMenus.length) return;
+
+            reportMenus.forEach(reports => {
+                const sidebarMenuItem = document.querySelector('.sidebar .submenu-item:not(.report-link)');
+                if (sidebarMenuItem) {
+                    const sidebarFont = window.getComputedStyle(sidebarMenuItem).fontFamily;
+                    reports.style.setProperty('--backoffice-sidebar-font', sidebarFont);
+                }
+
+                const descriptions = {
+                    'Customers': '',
+                    'Suppliers': '',
+                    'Inventory': '',
+                    'POS': '',
+                    'Store': '',
+                    'Documents': '',
+                    'Monthly / Periodic': ''
+                };
+
+                // Convert every leaf and every nested category to the same title + description row.
+                reports.querySelectorAll('.report-submenu .submenu-item[data-page]').forEach(button => {
+                    const raw = button.textContent.trim();
+                    const match = raw.match(/^(\d+)\.\s*(.*)$/);
+                    const number = match ? match[1] : null;
+                    const title = match ? match[2] : raw;
+                    const description = button.dataset.description;
+                    button.innerHTML = '';
+                    const copy = document.createElement('span');
+                    copy.className = 'report-copy';
+                    const strong = document.createElement('strong');
+                    strong.textContent = title;
+                    const small = document.createElement('small');
+                    small.textContent = description;
+                    copy.append(strong, small);
+
+                    if (number) {
+                        const badge = document.createElement('span');
+                        badge.className = 'report-number';
+                        badge.textContent = number;
+                        button.append(badge);
+                    }
+
+                    button.append(copy);
+                });
+
+                reports.querySelectorAll('.report-parent').forEach(button => {
+                    const raw = button.childNodes.length ? [...button.childNodes].map(n => n.textContent).join(' ').trim() : button.textContent.trim();
+                    const match = raw.match(/(\d+)\.\s*([^›]+)/);
+                    const number = match ? match[1] : null;
+                    const title = match ? match[2].trim() : raw.replace('›', '').trim();
+                    const description = descriptions[title] || '';
+                    button.innerHTML = '';
+
+                    const copy = document.createElement('span');
+                    copy.className = 'report-copy';
+                    const strong = document.createElement('strong');
+                    strong.textContent = title;
+                    const small = document.createElement('small');
+                    small.textContent = description;
+                    copy.append(strong, small);
+
+                    const arrow = document.createElement('span');
+                    arrow.className = 'report-chevron';
+                    arrow.textContent = '›';
+
+                    if (number) {
+                        const badge = document.createElement('span');
+                        badge.className = 'report-number';
+                        badge.textContent = number;
+                        button.append(badge);
+                    }
+
+                    button.append(copy, arrow);
+                    button.setAttribute('aria-expanded', 'false');
+                });
+
+                const closeDescendants = group => {
+                    group.querySelectorAll('.report-group.open').forEach(child => child.classList.remove('open'));
+                    group.querySelectorAll('.report-parent[aria-expanded="true"]').forEach(button => button.setAttribute('aria-expanded', 'false'));
+                };
+
+                reports.addEventListener('click', event => {
+                    // Selecting a normal (non-nested) report should close any open flyout menus.
+                    const reportItem = event.target.closest('.submenu-item[data-page], .report-link[data-page]');
+                    if (reportItem) {
+                        reports.querySelectorAll('.report-group.open').forEach(group => {
+                            group.classList.remove('open');
+                            closeDescendants(group);
+                        });
+                        reports.querySelectorAll('.report-parent[aria-expanded="true"]').forEach(button => {
+                            button.setAttribute('aria-expanded', 'false');
+                            button.classList.remove('is-selected');
+                        });
+                        return; // Let the existing page-navigation handler process the selected report.
+                    }
+
+                    const parent = event.target.closest('.report-parent');
+                    if (!parent) return;
+                    event.preventDefault();
+                    event.stopPropagation();
+
+                    const group = parent.closest('.report-group');
+                    const wasOpen = group.classList.contains('open');
+
+                    // Clear the previously selected report leaf when navigating to a category.
+                    reports.querySelectorAll('.submenu-item.active, .report-link.active').forEach(item => {
+                        item.classList.remove('active');
+                    });
+
+                    // Close sibling branches; all nested levels use the same popup geometry and styling.
+                    [...group.parentElement.children].forEach(sibling => {
+                        if (sibling !== group && sibling.classList.contains('report-group')) {
+                            sibling.classList.remove('open');
+                            closeDescendants(sibling);
+                            sibling.querySelectorAll(':scope > .report-parent').forEach(button => {
+                                button.classList.remove('is-selected');
+                                button.setAttribute('aria-expanded', 'false');
+                            });
+                        }
+                    });
+
+                    if (wasOpen) {
+                        group.classList.remove('open');
+                        parent.classList.remove('is-selected');
+                        parent.setAttribute('aria-expanded', 'false');
+                        closeDescendants(group);
+                        return;
+                    }
+
+                    group.classList.add('open');
+                    parent.classList.add('is-selected');
+                    parent.setAttribute('aria-expanded', 'true');
+
+                    const popup = group.querySelector(':scope > .report-submenu');
+                    const anchor = parent.getBoundingClientRect();
+                    const popupWidth = Math.min(270, window.innerWidth - 24);
+                    const popupHeight = Math.min(popup.scrollHeight || 300, window.innerHeight - 16);
+
+                    let left = anchor.right + 8;
+                    if (left + popupWidth > window.innerWidth - 8) {
+                        left = Math.max(8, anchor.left - popupWidth - 8);
+                    }
+
+                    let top = anchor.top;
+                    if (top + popupHeight > window.innerHeight - 8) {
+                        top = Math.max(8, window.innerHeight - popupHeight - 8);
+                    }
+                    popup.style.left = left + 'px';
+                    popup.style.top = top + 'px';
+                });
+
+                document.addEventListener('click', event => {
+                    if (!reports.contains(event.target)) {
+                        reports.querySelectorAll('.report-group.open').forEach(group => group.classList.remove('open'));
+                        reports.querySelectorAll('.report-parent[aria-expanded="true"]').forEach(button => button.setAttribute('aria-expanded', 'false'));
+                    }
+                });
+                window.addEventListener('resize', () => {
+                    reports.querySelectorAll('.report-group.open').forEach(group => group.classList.remove('open'));
+                    reports.querySelectorAll('.report-parent[aria-expanded="true"]').forEach(button => button.setAttribute('aria-expanded', 'false'));
+                });
+                document.addEventListener('keydown', event => {
+                    if (event.key === 'Escape') {
+                        reports.querySelectorAll('.report-group.open').forEach(group => group.classList.remove('open'));
+                        reports.querySelectorAll('.report-parent[aria-expanded="true"]').forEach(button => button.setAttribute('aria-expanded', 'false'));
+                    }
+                });
+            });
+        })();</script>
+
+
+
+    <!-- BackOffice CRM page loader
+         Additive integration: existing ERP scripts and navigation are left intact. -->
+    <style>
+        #modulePage.crm-page-host {
+            display: block;
+            width: 100%;
+            min-height: calc(100vh - 170px);
+            height: calc(100vh - 170px);
+            padding: 0;
+            overflow: hidden;
+        }
+
+        #crmPageFrame {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 500px;
+            border: 0;
+            border-radius: 10px;
+            background: #f5f7fb;
+        }
+    </style>
+
+    <script>
+        (() => {
+            "use strict";
+
+            const crmMenu = document.getElementById("crm");
+            const modulePage = document.getElementById("modulePage");
+
+            if (!crmMenu || !modulePage) return;
+
+            const crmPages = {
+                "Customer Lifecycle": "crm/lifecycle.html",
+                "Leads": "crm/leads.html",
+                "Accounts": "crm/accounts.html",
+                "Contacts": "crm/contacts.html",
+                "Opportunities": "crm/opportunities.html",
+                "Activities": "crm/activities.html",
+                "Campaigns": "crm/campaigns.html",
+                "Cases": "crm/cases.html",
+                "Journey Builder": "crm/journey-builder.html",
+                "Touchpoints": "crm/touchpoints.html",
+                "Knowledge Base": "crm/knowledge-base.html",
+                "Surveys & Feedback": "crm/surveys-feedback.html",
+                "Loyalty & Rewards": "crm/loyalty-rewards.html",
+                "Contracts & Renewals": "crm/contracts-renewals.html",
+                "CRM Reports": "crm/reports.html",
+                "CRM Settings": "crm/settings.html"
+            };
+
+            function openCrmPage(button) {
+                if (window.BackOfficeLicenceNavigation?.canOpen("CRM") === false) return;
+                const pageName = button.dataset.crmPage;
+                const pageUrl = button.dataset.crmUrl || crmPages[pageName];
+
+                if (!pageUrl) {
+                    console.error("No CRM page URL is configured for:", pageName);
+                    return;
+                }
+
+                const frame = document.createElement("iframe");
+                frame.id = "crmPageFrame";
+                frame.title = "CRM - " + pageName;
+                frame.src = new URL(pageUrl, document.baseURI).href;
+                frame.setAttribute("allow", "clipboard-read; clipboard-write");
+
+                // Use the existing central module host; do not replace the ERP shell.
+                modulePage.replaceChildren(frame);
+                modulePage.classList.add("crm-page-host");
+                modulePage.hidden = false;
+
+                // Keep the CRM navigation item selected.
+                document.querySelectorAll("#crm [data-crm-page]").forEach(item => {
+                    item.classList.toggle("active", item === button);
+                    item.classList.toggle("crm-active", item === button);
+                    if (item === button) item.setAttribute("aria-current", "page");
+                    else item.removeAttribute("aria-current");
+                });
+
+                // Open CRM's parent menu and close other top-level submenus.
+                const crmToggle = document.querySelector('.menu-toggle[data-menu="crm"]');
+                if (crmToggle) {
+                    crmToggle.classList.add("open");
+                    crmToggle.setAttribute("aria-expanded", "true");
+                }
+                crmMenu.classList.add("open");
+
+                document.querySelectorAll(".sidebar .menu-toggle").forEach(toggle => {
+                    if (toggle === crmToggle) return;
+                    toggle.classList.remove("open");
+                    toggle.setAttribute("aria-expanded", "false");
+                    const otherMenu = document.getElementById(toggle.dataset.menu);
+                    if (otherMenu) otherMenu.classList.remove("open");
+                });
+
+                document.title = "IQora ERP | CRM | " + pageName;
+
+                const url = new URL(window.location.href);
+                url.searchParams.set("page", "CRM");
+                url.searchParams.set("crmPage", pageName);
+                window.history.pushState(
+                    { backOfficeCrm: true, crmPage: pageName },
+                    "",
+                    url
+                );
+            }
+
+            // Capture CRM clicks before the existing generic data-page navigation.
+            document.addEventListener("click", event => {
+                const button = event.target.closest("#crm [data-crm-page]");
+                if (!button) return;
+
+                event.preventDefault();
+                event.stopPropagation();
+                event.stopImmediatePropagation();
+                openCrmPage(button);
+            }, true);
+
+            // Restore the selected CRM page when using browser Back/Forward.
+            window.addEventListener("popstate", event => {
+                const url = new URL(window.location.href);
+                if (url.searchParams.get("page") !== "CRM") return;
+
+                const pageName = event.state?.crmPage || url.searchParams.get("crmPage");
+                if (!pageName) return;
+
+                const button = [...crmMenu.querySelectorAll("[data-crm-page]")]
+                    .find(item => item.dataset.crmPage === pageName);
+
+                if (button) {
+                    const pageUrl = button.dataset.crmUrl || crmPages[pageName];
+                    if (pageUrl) {
+                        const frame = document.createElement("iframe");
+                        frame.id = "crmPageFrame";
+                        frame.title = "CRM - " + pageName;
+                        frame.src = new URL(pageUrl, document.baseURI).href;
+                        frame.setAttribute("allow", "clipboard-read; clipboard-write");
+                        modulePage.replaceChildren(frame);
+                        modulePage.classList.add("crm-page-host");
+                        modulePage.hidden = false;
+                        crmMenu.querySelectorAll("[data-crm-page]").forEach(item => {
+                            item.classList.toggle("active", item === button);
+                            item.classList.toggle("crm-active", item === button);
+                        });
+                    }
+                }
+            });
+
+            // Open a CRM deep link after refresh, if one is present.
+            const initialUrl = new URL(window.location.href);
+            if (initialUrl.searchParams.get("page") === "CRM") {
+                const pageName = initialUrl.searchParams.get("crmPage") || "Customer Lifecycle";
+                const button = [...crmMenu.querySelectorAll("[data-crm-page]")]
+                    .find(item => item.dataset.crmPage === pageName);
+
+                if (button) {
+                    // Reuse the same click path without synthesizing a DOM event.
+                    const pageUrl = button.dataset.crmUrl || crmPages[pageName];
+                    if (pageUrl) {
+                        const frame = document.createElement("iframe");
+                        frame.id = "crmPageFrame";
+                        frame.title = "CRM - " + pageName;
+                        frame.src = new URL(pageUrl, document.baseURI).href;
+                        frame.setAttribute("allow", "clipboard-read; clipboard-write");
+                        modulePage.replaceChildren(frame);
+                        modulePage.classList.add("crm-page-host");
+                        modulePage.hidden = false;
+                        button.classList.add("active", "crm-active");
+                    }
+                }
+            }
+        })();</script>
+
+
+    <!-- Handle close requests sent by embedded BackOffice module pages. -->
+    <script>
+        (() => {
+            "use strict";
+
+            window.addEventListener("message", event => {
+                // Only accept messages from this BackOffice site and the
+                // currently displayed module iframe.
+                if (event.origin !== window.location.origin) return;
+
+                const host = document.getElementById("modulePage");
+                const activeFrame = host?.querySelector("iframe");
+                if (!activeFrame || event.source !== activeFrame.contentWindow) return;
+
+                const data = event.data;
+                if (data?.type !== "backoffice:close-page" ||
+                    data?.page !== "jobcard") return;
+
+                // The Job Card navigation pushes a history entry. Going back
+                // restores the page that was open before Job Card.
+                const currentPage = new URL(window.location.href).searchParams.get("page");
+                if (currentPage === "Job Card" && window.history.state?.page === "Job Card") {
+                    window.history.back();
+                    return;
+                }
+
+                // Safe fallback if Job Card was opened without a history entry.
+                const dashboardLink = document.querySelector(
+                    '.nav-item[data-page="Dashboard"], [data-page="Dashboard"]'
+                );
+                if (dashboardLink) {
+                    dashboardLink.click();
+                } else {
+                    host.replaceChildren();
+                    host.hidden = true;
+                    host.style.display = "none";
+                    const dashboard = document.getElementById("dashboardPage");
+                    if (dashboard) {
+                        dashboard.hidden = false;
+                        dashboard.style.display = "block";
+                    }
+                }
+            });
+        })();</script>
+
+
+    <!-- Customer module permission gates: run before the general navigation handler. -->
+    <script>
+        (() => {
+            "use strict";
+
+            const permissionGates = [
+                {
+                    selector: '#customers [data-page="Customers"]',
+                    permission: "ERPEditCustomer",
+                    description: "Customer Accounts"
+                },
+                {
+                    selector: '#customers [data-page="CustomerCategory"], #customers [data-page="CustomerCategory2"]',
+                    permission: "ERPCustomerCategory",
+                    description: "Customer Category"
+                },
+                {
+                    selector: '#customers [data-page="SalesReps"]',
+                    permission: "ERPChangeRep",
+                    description: "Change Rep"
+                },
+                {
+                    selector: '#inventory [data-page="Products"]',
+                    permission: "ERPEditItem",
+                    description: "Edit Item"
+                },
+                {
+                    selector: '#inventory [data-page="ProductCategories"]',
+                    permission: "ERPItemCategory",
+                    description: "Product Categories"
+                },
+                {
+                    selector: '#inventory [data-page="Stores"]',
+                    permission: "ERPEditStore",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#inventory [data-page="Stock Adjustments"]',
+                    permission: "ERPProcessInventoryJournal",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#inventory [data-page="Stock Transfers"]',
+                    permission: "ERPProcessIBT",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#customers [data-page="Customer Prices"]',
+                    permission: "ERPCustomerDicount",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#suppliers [data-page="Suppliers"]',
+                    permission: "ERPEditSupplier",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#suppliers [data-page="SupplierCategory"]',
+                    permission: "ERPSupplierCategory",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#ledger [data-page="LedgerAccounts"]',
+                    permission: "ERPEditGL",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#ledger [data-page="JournalEntries"]',
+                    permission: "ERPJournalEntry",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#ledger [data-page="GeneralLedger"]',
+                    permission: "ERPReportsGeneralLedger",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#sales [data-page="Quotations"]',
+                    permission: "ERPQuotation",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#sales [data-page="Sales Orders"]',
+                    permission: "ERPSalesOrder",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#sales [data-page="Credit Notes"]',
+                    permission: "ERPCreditNote",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#sales [data-page="Invoices"]',
+                    permission: "ERPTaxinvoice",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#purchases [data-page="Purchase Invoices"]',
+                    permission: "ERPSupplierInvoice",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#purchases [data-page="Purchase Orders"]',
+                    permission: "ERPPurchaseOrder",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#purchases [data-page="Goods Received"]',
+                    permission: "ERPGRN",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#purchases [data-page="Purchase Returns"]',
+                    permission: "ERPReturnDebit",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#users [data-page="System Users"]',
+                    permission: "ERPUserAccount",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#users [data-page="Roles & Permissions"]',
+                    permission: "ERPUserGroups",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#settings [data-page="CompanySettings"]',
+                    permission: "ERPParameters",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#finance [data-page="CashBook"]',
+                    permission: "ERPProcessCashbook",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#finance [data-page="Accounts Payable"]',
+                    permission: "ERPKIP",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#finance [data-page="Accounts Receivable"]',
+                    permission: "ERPAI",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#finance [data-page="Journal Entry"]',
+                    permission: "ERPJournalEntry",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#finance [data-page="Financial Statements"]',
+                    permission: "ERPEnableDisableCust",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#finance [data-page="Approval Centre"]',
+                    permission: "ERPGRNPriceChange",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '.sidebar [data-menu="reports"]',
+                    permission: "ERPReports",
+                    description: "Reports"
+                },
+                {
+                    selector: '#reports',
+                    permission: "ERPReports",
+                    description: "Reports"
+                },
+                {
+                    selector: '.sidebar [data-menu="crm"]',
+                    permission: "ERPCRM",
+                    description: "CRM"
+                },
+                {
+                    selector: '#crm',
+                    permission: "ERPCRM",
+                    description: "CRM"
+                },
+                {
+                    selector: '#workspace [data-page="Job Card"]',
+                    permission: "ERPMarketing",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#workspace [data-page="Work Space"]',
+                    permission: "ERPPOS",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#workspace [data-page="Manufacturing Production"]',
+                    permission: "ERPUpSell",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#workspace [data-page="Quality Control Management"]',
+                    permission: "ERPAIChat",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#workspace [data-page="Container Planner"]',
+                    permission: "ERPAIInsight",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#workspace [data-page="Smart Workflow Automation"]',
+                    permission: "ERPProforma",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#workspace [data-page="MRP"]',
+                    permission: "ERPSupport",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#workspace [data-page="Booking"]',
+                    permission: "ERPLogistics",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#humanresources [data-page="Employee"]',
+                    permission: "ERPProcurementManagement",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#humanresources [data-page="Payroll Management"]',
+                    permission: "ERPRemoveOnHold",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#humanresources [data-page="Self Service"]',
+                    permission: "ERPAirTime",
+                    description: "Edit Store"
+                },
+                {
+                    selector: '#settings [data-page="Audit Trail"]',
+                    permission: "ERPViewAuditTrail",
+                    description: "View audit trail"
+                },
+                {
+                    selector: '#inventory [data-page="Warehouses"]',
+                    permission: "ERPReportsSystemAuditTrail",
+                    description: "Edit Store"
+                }
+            ];
+
+
+
+
+
+
+
+
+
+            document.addEventListener("click", event => {
+                const gate = permissionGates.find(item =>
+                    event.target.closest(item.selector)
+                );
+                if (!gate) return;
+                if (event.target.closest("[data-page][data-permission]")) return;
+
+                const permissions = window.BackOfficePermissions;
+                const allowed = !!permissions &&
+                    typeof permissions.has === "function" &&
+                    permissions.has(gate.permission);
+
+                if (allowed) return;
+
+                event.preventDefault();
+                event.stopPropagation();
+                event.stopImmediatePropagation();
+
+                if (permissions && typeof permissions.require === "function") {
+                    permissions.require(gate.permission);
+                } else {
+                    console.error(
+                        gate.description + " blocked: BackOfficePermissions is unavailable."
+                    );
+                }
+            }, true);
+        })();</script>
+
+    <!-- CUSTOMER AGE ANALYSIS MODAL CLOSE HANDLER -->
+    <script>
+        (() => {
+            const dialog = document.getElementById("customerAgeAnalysisDialog");
+            const frame = document.getElementById("customerAgeAnalysisDialogFrame");
+            if (!dialog || !frame) return;
+
+            window.addEventListener("message", event => {
+                if (event.origin !== window.location.origin) return;
+                if (event.source !== frame.contentWindow) return;
+
+                if (event.data?.type === "BACKOFFICE_CLOSE_MODAL" &&
+                    event.data?.modal === "customerageanalysis") {
+                    if (dialog.open) dialog.close();
+                }
+            });
+
+            dialog.addEventListener("close", () => {
+                frame.src = "about:blank";
+            });
+        })();</script>
+
+
+
+
+
+    <!-- Premium BackOffice brand treatment -->
+    <style>
+        .app-header .header-brand {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 375px;
+            min-width: 300px;
+            height: 100%;
+            box-sizing: border-box;
+            padding: 0 28px 0 30px;
+            overflow: hidden;
+            background: radial-gradient(circle at 12% 50%, rgba(244, 181, 45, .13), transparent 34%), linear-gradient(118deg, #172b4c 0%, #10213d 58%, #0d1b33 100%);
+            border-right: 1px solid rgba(255,255,255,.08);
+        }
+
+            .app-header .header-brand::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+                opacity: .16;
+                background-image: linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+                background-size: 24px 24px;
+                mask-image: linear-gradient(90deg, #000, transparent 82%);
+                pointer-events: none;
+            }
+
+        .app-header .brand-logo-shell {
+            position: relative;
+            flex: 0 0 48px;
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+        }
+
+        .app-header .brand-logo {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            place-items: center;
+            width: 43px;
+            height: 43px;
+            box-sizing: border-box;
+            border: 1.5px solid #e8ad28;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #29466e, #142746);
+            color: #ffc344;
+            font-size: 25px;
+            font-weight: 900;
+            font-family: inherit;
+            line-height: 1;
+            box-shadow: 0 5px 16px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.12);
+            transform: rotate(-3deg);
+        }
+
+        .app-header .brand-logo-glow {
+            position: absolute;
+            inset: 1px;
+            border-radius: 16px;
+            background: rgba(244,181,45,.18);
+            filter: blur(12px);
+        }
+
+        .app-header .brand-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            min-width: 0;
+            gap: 3px;
+        }
+
+        .app-header .brand-kicker {
+            color: #9fb0c9;
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1.65px;
+            line-height: 1.2;
+            white-space: nowrap;
+        }
+
+        .app-header .brand-name {
+            color: #fff;
+            font-size: 17px;
+            font-weight: 850;
+            letter-spacing: 1.25px;
+            line-height: 1.15;
+            white-space: nowrap;
+            text-shadow: 0 2px 8px rgba(0,0,0,.22);
+        }
+
+            .app-header .brand-name strong {
+                color: #ffc344;
+                font-weight: 900;
+            }
+
+        .app-header .brand-subtitle {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 1px;
+            color: #d2dced;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: .2px;
+            line-height: 1.2;
+        }
+
+        .app-header .brand-status-dot {
+            width: 6px;
+            height: 6px;
+            flex: 0 0 6px;
+            border-radius: 50%;
+            background: #36c58b;
+            box-shadow: 0 0 0 3px rgba(54,197,139,.13), 0 0 9px rgba(54,197,139,.55);
+        }
+
+        .app-header .brand-accent-line {
+            position: absolute;
+            left: 0;
+            top: 15px;
+            bottom: 15px;
+            width: 3px;
+            border-radius: 0 4px 4px 0;
+            background: linear-gradient(180deg, #ffd36a, #e7a51d);
+            box-shadow: 0 0 13px rgba(244,181,45,.42);
+        }
+
+        @media (max-width: 760px) {
+            .app-header .header-brand {
+                width: auto;
+                min-width: 0;
+                padding: 0 14px;
+                gap: 10px;
+            }
+
+            .app-header .brand-kicker {
+                display: none;
+            }
+
+            .app-header .brand-name {
+                font-size: 13px;
+                letter-spacing: .7px;
+            }
+
+            .app-header .brand-subtitle {
+                font-size: 9px;
+            }
+
+            .app-header .brand-logo-shell {
+                flex-basis: 40px;
+                width: 40px;
+                height: 40px;
+            }
+
+            .app-header .brand-logo {
+                width: 37px;
+                height: 37px;
+                font-size: 21px;
+                border-radius: 12px;
+            }
+        }
+    </style>
+
+    <!-- Premium enterprise header: consistent treatment for the complete top bar. -->
+    <style>
+        .app-header {
+            position: relative;
+            z-index: 1200;
+            min-height: 88px;
+            height: 88px;
+            display: flex;
+            align-items: stretch;
+            gap: 0;
+            padding: 0 22px 0 0;
+            box-sizing: border-box;
+            background: linear-gradient(112deg, #0d1b33 0%, #122541 58%, #10213d 100%);
+            border-bottom: 1px solid rgba(255,255,255,.10);
+            box-shadow: 0 7px 24px rgba(7,18,35,.18);
+        }
+
+            .app-header::after {
+                content: "";
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                height: 2px;
+                background: linear-gradient(90deg, #e9ad2b 0%, rgba(233,173,43,.28) 24%, transparent 68%);
+                pointer-events: none;
+            }
+
+            .app-header .header-brand {
+                flex: 0 0 372px;
+                width: 372px;
+                min-width: 290px;
+                border-right: 1px solid rgba(255,255,255,.10);
+                background: radial-gradient(ellipse at 18% 50%, rgba(239,177,43,.15), transparent 48%), linear-gradient(125deg, #172d4d, #0e1e37 80%);
+            }
+
+            .app-header .header-right {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 12px;
+                flex: 1 1 auto;
+                min-width: 0;
+                padding: 0 0 0 20px;
+            }
+
+            .app-header .header-info {
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 6px;
+                min-width: 150px;
+                max-width: 310px;
+                min-height: 48px;
+                padding: 0 16px;
+                border: 1px solid rgba(255,255,255,.075);
+                border-radius: 11px;
+                background: rgba(255,255,255,.045);
+                transition: background .18s ease, border-color .18s ease, transform .18s ease;
+            }
+
+                .app-header .header-info:hover {
+                    background: rgba(255,255,255,.075);
+                    border-color: rgba(240,184,57,.24);
+                    transform: translateY(-1px);
+                }
+
+            .app-header .header-label {
+                color: #8fa4c2;
+                font-size: 9px;
+                line-height: 1;
+                font-weight: 800;
+                letter-spacing: 1.35px;
+            }
+
+            .app-header .header-info strong {
+                display: block;
+                overflow: hidden;
+                color: #f5f7fb;
+                font-size: 11px;
+                font-weight: 750;
+                line-height: 1.25;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .app-header .header-icon-btn,
+            .app-header .profile-button,
+            .app-header .header-logout-btn {
+                position: relative;
+                flex: 0 0 auto;
+                height: 46px;
+                border-radius: 12px;
+                cursor: pointer;
+                transition: transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+            }
+
+            .app-header .header-icon-btn {
+                width: 48px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0;
+                border: 1px solid rgba(255,255,255,.13);
+                background: linear-gradient(145deg, rgba(255,255,255,.10), rgba(255,255,255,.045));
+                color: #e8effa;
+                box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 4px 12px rgba(0,0,0,.10);
+            }
+
+                .app-header .header-icon-btn svg {
+                    width: 20px;
+                    height: 20px;
+                    fill: none;
+                    stroke: currentColor;
+                    stroke-width: 1.7;
+                    stroke-linecap: round;
+                    stroke-linejoin: round;
+                }
+
+                .app-header .header-icon-btn:hover {
+                    transform: translateY(-2px);
+                    border-color: rgba(244,185,54,.55);
+                    background: rgba(239,177,43,.16);
+                    color: #ffd36a;
+                    box-shadow: 0 7px 18px rgba(0,0,0,.18);
+                }
+
+            .app-header .notification-dot {
+                position: absolute;
+                top: 9px;
+                right: 10px;
+                width: 7px;
+                height: 7px;
+                border: 2px solid #142541;
+                border-radius: 50%;
+                background: #f16a6a;
+                box-shadow: 0 0 0 3px rgba(241,106,106,.13);
+            }
+
+            .app-header .profile-container {
+                position: relative;
+                display: flex;
+                align-items: center;
+            }
+
+            .app-header .profile-button {
+                min-width: 52px;
+                width: auto;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                padding: 0 10px;
+                border: 1px solid rgba(255,255,255,.16);
+                background: linear-gradient(145deg, #ffffff, #e8eef7);
+                color: #132644;
+                box-shadow: 0 4px 12px rgba(0,0,0,.16), inset 0 1px 0 #fff;
+            }
+
+                .app-header .profile-button:hover {
+                    transform: translateY(-2px);
+                    border-color: #f1c35e;
+                    box-shadow: 0 7px 18px rgba(0,0,0,.2);
+                }
+
+            .app-header .profile-initials {
+                display: grid;
+                place-items: center;
+                min-width: 30px;
+                height: 30px;
+                font-size: 12px;
+                font-weight: 900;
+                letter-spacing: .2px;
+            }
+
+            .app-header .profile-chevron {
+                color: #63748d;
+                font-size: 15px;
+                line-height: 1;
+            }
+
+            .app-header .header-logout-btn {
+                width: auto;
+                min-width: 104px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 9px;
+                padding: 0 13px;
+                margin: 0 0 0 2px;
+                border: 1px solid rgba(239,91,99,.55);
+                background: linear-gradient(145deg, rgba(221,65,76,.16), rgba(221,65,76,.07));
+                color: #ff9298;
+                font-size: 11px;
+                font-weight: 800;
+                box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+            }
+
+                .app-header .header-logout-btn svg {
+                    width: 17px;
+                    height: 17px;
+                }
+
+                .app-header .header-logout-btn:hover {
+                    transform: translateY(-2px);
+                    background: linear-gradient(145deg, #d94350, #b92f3e);
+                    border-color: #f36b74;
+                    color: #fff;
+                    box-shadow: 0 7px 18px rgba(185,47,62,.28);
+                }
+
+            .app-header .header-popover-wrap {
+                position: relative;
+                display: flex;
+                align-items: center;
+            }
+
+            .app-header .notification-panel {
+                position: absolute;
+                top: calc(100% + 14px);
+                right: -8px;
+                z-index: 5000;
+                width: 330px;
+                padding: 0;
+                overflow: hidden;
+                border: 1px solid #dce4ef;
+                border-radius: 15px;
+                background: #fff;
+                color: #172b49;
+                box-shadow: 0 18px 48px rgba(5,18,38,.25);
+            }
+
+                .app-header .notification-panel[hidden] {
+                    display: none !important;
+                }
+
+        .notification-panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 17px 18px 14px;
+            border-bottom: 1px solid #edf1f6;
+            background: linear-gradient(135deg, #fbfcfe, #f2f6fb);
+        }
+
+            .notification-panel-head > div {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .notification-panel-head strong {
+                color: #142846;
+                font-size: 15px;
+                font-weight: 850;
+            }
+
+        .popover-eyebrow {
+            color: #b17b17;
+            font-size: 8px;
+            font-weight: 900;
+            letter-spacing: 1.35px;
+        }
+
+        .notification-count {
+            padding: 5px 8px;
+            border-radius: 20px;
+            background: #edf3fa;
+            color: #5d708b;
+            font-size: 9px;
+            font-weight: 800;
+        }
+
+        .notification-empty {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            gap: 8px;
+            padding: 27px 22px 30px;
+            text-align: center;
+        }
+
+        .notification-empty-icon {
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: #f2f6fb;
+            color: #7186a3;
+        }
+
+            .notification-empty-icon svg {
+                width: 22px;
+                height: 22px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.7;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+        .notification-empty strong {
+            color: #1a2e4c;
+            font-size: 12px;
+            font-weight: 850;
+        }
+
+        .notification-empty > span:last-child {
+            max-width: 230px;
+            color: #8290a4;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .app-header .profile-dropdown {
+            top: calc(100% + 13px);
+            right: 0;
+            min-width: 240px;
+            padding: 8px;
+            border: 1px solid #dce4ef;
+            border-radius: 14px;
+            background: #fff;
+            color: #172b49;
+            box-shadow: 0 18px 48px rgba(5,18,38,.25);
+        }
+
+        .app-header .profile-dropdown-header {
+            padding: 13px 12px;
+            border-bottom: 1px solid #edf1f6;
+            margin-bottom: 6px;
+        }
+
+            .app-header .profile-dropdown-header strong {
+                color: var(--erp-text, #172b49) !important;
+                font-size: 12px;
+            }
+
+            .app-header .profile-dropdown-header small {
+                display: block;
+                margin-top: 4px;
+                color: #7b8ba2;
+                font-size: 10px;
+            }
+
+        .app-header .profile-dropdown button {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 11px;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: #344965;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+            .app-header .profile-dropdown button:hover {
+                background: #f1f5fa;
+                color: #a87513;
+            }
+
+        .app-header button:focus-visible {
+            outline: 2px solid #f3bd45;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 1050px) {
+            .app-header {
+                padding-right: 12px;
+            }
+
+                .app-header .header-brand {
+                    flex-basis: 300px;
+                    width: 300px;
+                    min-width: 260px;
+                }
+
+                .app-header .header-right {
+                    gap: 8px;
+                    padding-left: 10px;
+                }
+
+                .app-header .header-info {
+                    min-width: 120px;
+                    padding: 0 10px;
+                }
+        }
+
+        @media (max-width: 760px) {
+            .app-header {
+                height: 72px;
+                min-height: 72px;
+                padding-right: 10px;
+            }
+
+                .app-header .header-brand {
+                    flex: 1 1 auto;
+                    width: auto;
+                    min-width: 0;
+                    padding: 0 12px;
+                }
+
+                .app-header .header-right {
+                    flex: 0 0 auto;
+                    gap: 7px;
+                    padding-left: 6px;
+                }
+
+                .app-header .header-info {
+                    display: none;
+                }
+
+                .app-header .header-icon-btn {
+                    width: 40px;
+                    height: 40px;
+                }
+
+                .app-header .profile-button {
+                    height: 40px;
+                    min-width: 42px;
+                    padding: 0 6px;
+                }
+
+                .app-header .profile-initials {
+                    min-width: 26px;
+                    height: 26px;
+                }
+
+                .app-header .profile-chevron {
+                    display: none;
+                }
+
+                .app-header .header-logout-btn {
+                    min-width: 40px;
+                    width: 40px;
+                    height: 40px;
+                    padding: 0;
+                }
+
+                    .app-header .header-logout-btn span {
+                        display: none;
+                    }
+
+                .app-header .brand-kicker {
+                    display: none;
+                }
+
+                .app-header .brand-name {
+                    font-size: 12px;
+                    letter-spacing: .5px;
+                }
+
+                .app-header .brand-subtitle {
+                    font-size: 9px;
+                }
+
+                .app-header .brand-logo-shell {
+                    flex-basis: 36px;
+                    width: 36px;
+                    height: 36px;
+                }
+
+                .app-header .brand-logo {
+                    width: 34px;
+                    height: 34px;
+                    font-size: 19px;
+                    border-radius: 11px;
+                }
+
+                .app-header .notification-panel {
+                    right: -92px;
+                    width: min(320px, calc(100vw - 20px));
+                }
+        }
+    </style>
+
+    <script>
+        (() => {
+            const button = document.getElementById("notificationBtn");
+            const panel = document.getElementById("notificationPanel");
+            if (!button || !panel) return;
+
+            const closePanel = () => {
+                panel.hidden = true;
+                button.setAttribute("aria-expanded", "false");
+            };
+
+            button.addEventListener("click", event => {
+                event.preventDefault();
+                event.stopPropagation();
+                const opening = panel.hidden;
+                panel.hidden = !opening;
+                button.setAttribute("aria-expanded", String(opening));
+            });
+
+            panel.addEventListener("click", event => event.stopPropagation());
+            document.addEventListener("click", event => {
+                if (!panel.contains(event.target) && !button.contains(event.target)) closePanel();
+            });
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape") closePanel();
+            });
+        })();</script>
+
+
+    <style id="backoffice-header-content-gap-fix">
+        /*
+         * The premium header is part of the normal document flow.
+         * Remove inherited top offsets from the workspace below it so the
+         * dashboard begins immediately beneath the header.
+         */
+        html,
+        body {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
+
+            body > .app-layout {
+                position: relative !important;
+                top: auto !important;
+                margin-top: 0 !important;
+                padding-top: 0 !important;
+                height: calc(100vh - 88px) !important;
+                min-height: 0 !important;
+            }
+
+        .app-header {
+            position: relative !important;
+            top: auto !important;
+            margin-bottom: 0 !important;
+            flex: 0 0 88px !important;
+        }
+
+        .app-layout > .main-content,
+        .main-content {
+            position: relative !important;
+            top: auto !important;
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+            min-height: 0 !important;
+        }
+
+        #pageContent,
+        #modulePage,
+        .module-page {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
+
+            #pageContent > iframe,
+            #modulePage > iframe,
+            .main-content > iframe {
+                display: block;
+                margin-top: 0 !important;
+                padding-top: 0 !important;
+            }
+
+        @media (max-width: 760px) {
+            body > .app-layout {
+                height: calc(100vh - 72px) !important;
+            }
+
+            .app-header {
+                flex-basis: 72px !important;
+            }
+        }
+    </style>
+
+
+    <style id="backoffice-compact-header">
+        /* Compact desktop header: reclaim vertical space above the workspace. */
+        .app-header {
+            height: 64px !important;
+            min-height: 64px !important;
+            flex: 0 0 64px !important;
+            padding-right: 12px !important;
+        }
+
+        body > .app-layout {
+            height: calc(100vh - 64px) !important;
+        }
+
+        .app-header .header-brand {
+            flex: 0 0 270px !important;
+            width: 270px !important;
+            min-width: 240px !important;
+            gap: 10px !important;
+            padding: 0 16px !important;
+        }
+
+        .app-header .brand-logo-shell {
+            flex: 0 0 36px !important;
+            width: 36px !important;
+            height: 36px !important;
+        }
+
+        .app-header .brand-logo {
+            width: 33px !important;
+            height: 33px !important;
+            border-radius: 10px !important;
+            font-size: 19px !important;
+        }
+
+        .app-header .brand-kicker {
+            font-size: 7px !important;
+            letter-spacing: 1.15px !important;
+        }
+
+        .app-header .brand-name {
+            font-size: 14px !important;
+            letter-spacing: .65px !important;
+        }
+
+        .app-header .brand-subtitle {
+            gap: 5px !important;
+            font-size: 8px !important;
+        }
+
+        .app-header .brand-accent-line {
+            top: 10px !important;
+            bottom: 10px !important;
+        }
+
+        .app-header .header-right {
+            gap: 8px !important;
+            padding-left: 12px !important;
+        }
+
+        .app-header .header-info {
+            min-width: 125px !important;
+            max-width: 260px !important;
+            min-height: 38px !important;
+            gap: 4px !important;
+            padding: 0 11px !important;
+            border-radius: 8px !important;
+        }
+
+        .app-header .header-label {
+            font-size: 7px !important;
+            letter-spacing: 1px !important;
+        }
+
+        .app-header .header-info strong {
+            font-size: 9px !important;
+            line-height: 1.15 !important;
+        }
+
+        .app-header .header-icon-btn,
+        .app-header .profile-button,
+        .app-header .header-logout-btn {
+            height: 38px !important;
+            border-radius: 9px !important;
+        }
+
+        .app-header .header-icon-btn {
+            width: 38px !important;
+        }
+
+            .app-header .header-icon-btn svg {
+                width: 17px !important;
+                height: 17px !important;
+            }
+
+        .app-header .profile-button {
+            min-width: 42px !important;
+            padding: 0 8px !important;
+        }
+
+        .app-header .profile-initials {
+            font-size: 11px !important;
+        }
+
+        .app-header .header-logout-btn {
+            width: auto !important;
+            min-width: 82px !important;
+            height: 38px !important;
+            padding: 0 10px !important;
+            gap: 6px !important;
+            font-size: 9px !important;
+        }
+
+            .app-header .header-logout-btn svg {
+                width: 15px !important;
+                height: 15px !important;
+            }
+
+        /* Slightly tighter popover typography to match the compact header. */
+        .notification-panel {
+            font-size: 11px;
+        }
+
+        .notification-panel-head strong {
+            font-size: 14px !important;
+        }
+
+        .notification-panel .popover-eyebrow,
+        .notification-count {
+            font-size: 8px !important;
+        }
+
+        @media (max-width: 1050px) {
+            .app-header .header-brand {
+                flex-basis: 235px !important;
+                width: 235px !important;
+                min-width: 210px !important;
+            }
+
+            .app-header .header-right {
+                gap: 6px !important;
+                padding-left: 8px !important;
+            }
+
+            .app-header .header-info {
+                min-width: 105px !important;
+                padding: 0 8px !important;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .app-header {
+                height: 58px !important;
+                min-height: 58px !important;
+                flex-basis: 58px !important;
+                padding-right: 8px !important;
+            }
+
+            body > .app-layout {
+                height: calc(100vh - 58px) !important;
+            }
+
+            .app-header .header-brand {
+                flex: 1 1 auto !important;
+                width: auto !important;
+                min-width: 0 !important;
+                padding: 0 10px !important;
+                gap: 8px !important;
+            }
+
+            .app-header .header-right {
+                gap: 5px !important;
+                padding-left: 5px !important;
+            }
+
+            .app-header .header-icon-btn,
+            .app-header .profile-button,
+            .app-header .header-logout-btn {
+                height: 34px !important;
+            }
+
+            .app-header .header-icon-btn {
+                width: 34px !important;
+            }
+
+            .app-header .profile-button {
+                min-width: 36px !important;
+            }
+
+            .app-header .header-logout-btn {
+                width: 34px !important;
+                min-width: 34px !important;
+                padding: 0 !important;
+            }
+
+            .app-header .brand-logo-shell {
+                flex-basis: 32px !important;
+                width: 32px !important;
+                height: 32px !important;
+            }
+
+            .app-header .brand-logo {
+                width: 30px !important;
+                height: 30px !important;
+                font-size: 17px !important;
+            }
+
+            .app-header .brand-name {
+                font-size: 11px !important;
+            }
+
+            .app-header .brand-subtitle {
+                font-size: 7px !important;
+            }
+        }
+    </style>
+
+
+    <style id="backoffice-sidebar-and-footer-alignment-fix">
+        /* Keep the sidebar flush against the compact top header. */
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden;
+        }
+
+            body > .app-layout {
+                display: flex !important;
+                align-items: stretch !important;
+                gap: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                position: relative !important;
+                top: 0 !important;
+                height: calc(100vh - 64px) !important;
+                min-height: 0 !important;
+                overflow: hidden !important;
+            }
+
+        .app-layout > .sidebar,
+        .sidebar {
+            align-self: stretch !important;
+            position: relative !important;
+            top: 0 !important;
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+            height: 100% !important;
+            min-height: 0 !important;
+        }
+
+        .sidebar-menu {
+            margin-top: 0 !important;
+            padding-top: 12px !important;
+        }
+
+        .sidebar-section-title {
+            margin-top: 0 !important;
+        }
+
+        /* Remove the redundant content footer strip; the sidebar status footer remains. */
+        .main-content > .app-footer,
+        .app-footer {
+            display: none !important;
+        }
+
+        .app-layout > .main-content,
+        .main-content {
+            height: 100% !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding-top: 0 !important;
+            overflow: auto !important;
+        }
+
+        #pageContent {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+            min-height: 100% !important;
+        }
+    </style>
+
+
+    <style id="backoffice-workspace-host-panel">
+        /*
+          The dashboard host panel belongs to index.html.
+          Stretch it through the available workspace while preserving a slim,
+          even gutter on both sides. Do not change the loaded dashboard layout.
+        */
+        .app-layout > .main-content,
+        .main-content {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            flex: 1 1 auto !important;
+            width: auto !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            box-sizing: border-box !important;
+            padding: 12px 16px !important;
+            margin: 0 !important;
+            background: #eef0eb !important;
+            overflow: auto !important;
+        }
+
+        #pageContent {
+            display: flex !important;
+            flex: 1 1 auto !important;
+            align-self: stretch !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            min-height: 0 !important;
+            box-sizing: border-box !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: #eef0eb !important;
+        }
+
+        #modulePage {
+            flex: 1 1 auto !important;
+            align-self: stretch !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            min-height: 0 !important;
+            box-sizing: border-box !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: #eef0eb !important;
+        }
+
+            #pageContent > iframe,
+            #modulePage > iframe,
+            .main-content > iframe {
+                display: block !important;
+                flex: 1 1 auto !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: none !important;
+                box-sizing: border-box !important;
+                margin: 0 !important;
+                border: 0 !important;
+                background: #eef0eb !important;
+            }
+
+        @media (max-width: 760px) {
+            .app-layout > .main-content,
+            .main-content {
+                padding: 8px !important;
+            }
+        }
+    </style>
+
+
+    <style id="backoffice-header-sidebar-divider-alignment">
+        /*
+           The small menu-toggle slot sits between the brand and header actions.
+           Draw the divider on the header itself at the actual sidebar boundary,
+           instead of on the brand element (which ends before that slot).
+        */
+        .app-header {
+            padding-left: 0 !important;
+        }
+
+            .app-header .header-brand {
+                flex: 0 0 186px !important;
+                width: 186px !important;
+                min-width: 186px !important;
+                max-width: 186px !important;
+                box-sizing: border-box !important;
+                border-right: 0 !important;
+                padding-left: 14px !important;
+                padding-right: 10px !important;
+                gap: 8px !important;
+            }
+
+
+            .app-header .brand-accent-line {
+                left: 0 !important;
+            }
+
+        @media (max-width: 1050px) and (min-width: 761px) {
+            .app-header .header-brand {
+                flex: 0 0 186px !important;
+                width: 186px !important;
+                min-width: 186px !important;
+                max-width: 186px !important;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .app-header .header-brand {
+                flex: 1 1 auto !important;
+                width: auto !important;
+                min-width: 0 !important;
+                max-width: none !important;
+            }
+        }
+    </style>
+
+
+    <style id="backoffice-brand-text-no-clipping">
+        /* Give the complete brand lockup enough horizontal room. */
+        .app-header .header-brand {
+            flex: 0 0 270px !important;
+            width: 270px !important;
+            min-width: 270px !important;
+            max-width: 270px !important;
+            padding-left: 14px !important;
+            padding-right: 14px !important;
+            gap: 9px !important;
+            overflow: visible !important;
+        }
+
+        .app-header .brand-logo-shell {
+            flex: 0 0 36px !important;
+            width: 36px !important;
+        }
+
+        .app-header .brand-info {
+            flex: 1 1 auto !important;
+            min-width: 0 !important;
+            overflow: visible !important;
+        }
+
+        .app-header .brand-kicker {
+            display: block !important;
+            max-width: none !important;
+            font-size: 6.5px !important;
+            letter-spacing: .85px !important;
+            white-space: nowrap !important;
+        }
+
+        .app-header .brand-name {
+            white-space: nowrap !important;
+            font-size: 14px !important;
+            letter-spacing: .65px !important;
+        }
+
+        @media (max-width: 760px) {
+            .app-header .header-brand {
+                flex: 1 1 auto !important;
+                width: auto !important;
+                min-width: 0 !important;
+                max-width: none !important;
+                overflow: hidden !important;
+            }
+        }
+    </style>
+
+
+    <script id="database-setup-shortcut-fix">
+        // ==========================================
+        // DATABASE SETUP (CTRL + S)
+        // ==========================================
+        // Run the authenticated SetupController for the selected company and
+        // display its live progress in the sidebar footer.
+        const setupProgressWrap = document.getElementById("setupProgressWrap");
+        const setupProgressBar = document.getElementById("setupProgressBar");
+        const setupProgressText = document.getElementById("setupProgressText");
+        const setupProgressMessage = document.getElementById("setupProgressMessage");
+        let setupRequestRunning = false;
+        let setupPollTimer = null;
+
+        function renderSetupProgress(progress) {
+            if (!setupProgressWrap || !setupProgressBar) return;
+
+            const total = Math.max(0, Number(progress?.total) || 0);
+            const step = Math.max(0, Number(progress?.step) || 0);
+            const percent = total > 0 ? Math.min(100, Math.round((step / total) * 100)) : 0;
+
+            setupProgressWrap.hidden = false;
+            setupProgressBar.style.width = percent + "%";
+            setupProgressBar.setAttribute("aria-valuenow", String(percent));
+            setupProgressText.textContent = percent + "%";
+            setupProgressMessage.textContent = progress?.message || "Preparing database update...";
+
+            setupProgressWrap.dataset.state = progress?.failed
+                ? "error"
+                : progress?.completed ? "complete" : "running";
+        }
+
+        async function runDatabaseSetup() {
+            if (setupRequestRunning) return;
+
+            if (typeof window.apiUrl !== "function" ||
+                typeof window.getApiHeaders !== "function") {
+                alert("The API configuration is not ready. Please refresh the page and try again.");
+                return;
+            }
+
+            const database = window.BackOfficeAuth?.companyDatabase;
+            if (!database) { alert("Select a company first."); return; }
+            if (!confirm(`Run all legacy setup scripts on ${database}? Some scripts drop or recreate objects and may erase data. Confirm this is a backup database.`)) return;
+            setupRequestRunning = true;
+            renderSetupProgress({ step: 0, total: 0, message: "Connecting to database setup service..." });
+
+            try {
+                const startResponse = await window.backOfficeFetch(window.apiUrl("api/setup/run"), {
+                    method: "POST",
+                    headers: { ...window.getApiHeaders(), "Content-Type": "application/json" },
+                    body: JSON.stringify({ database }),
+                    cache: "no-store"
+                });
+                const startResult = await startResponse.json().catch(() => ({}));
+
+                if (!startResponse.ok) {
+                    throw new Error(startResult.message || `Setup could not start (HTTP ${startResponse.status}).`);
+                }
+
+                const pollProgress = async () => {
+                    try {
+                        if (window.BackOfficeAuth?.companyDatabase !== database) throw new Error("Company changed. Setup continues on the original database.");
+                        const response = await window.backOfficeFetch(window.apiUrl("api/setup/progress"), {
+                            method: "GET",
+                            headers: window.getApiHeaders(),
+                            cache: "no-store"
+                        });
+                        const progress = await response.json().catch(() => ({}));
+
+                        if (!response.ok) {
+                            if (response.status === 404) {
+                                renderSetupProgress({ step: 0, total: 0, message: "Waiting for setup to begin..." });
+                                return;
+                            }
+                            throw new Error(progress.message || `Could not read setup progress (HTTP ${response.status}).`);
+                        }
+
+                        renderSetupProgress(progress);
+
+                        if (progress.completed) {
+                            setupRequestRunning = false;
+                            if (setupPollTimer) clearInterval(setupPollTimer);
+                            setupPollTimer = null;
+
+                            if (progress.failed) {
+                                alert("Database setup failed: " + (progress.message || "Unknown error."));
+                            } else {
+                                //alert("Database setup completed successfully.");
+                            }
+                        }
+                    } catch (error) {
+                        setupRequestRunning = false;
+                        if (setupPollTimer) clearInterval(setupPollTimer);
+                        setupPollTimer = null;
+                        renderSetupProgress({
+                            step: 0, total: 0,
+                            message: "Setup status error: " + (error.message || String(error)),
+                            failed: true, completed: true
+                        });
+                        alert(error.message || "Could not monitor database setup.");
+                    }
+                };
+
+                await pollProgress();
+                if (setupRequestRunning) setupPollTimer = setInterval(pollProgress, 1000);
+            } catch (error) {
+                setupRequestRunning = false;
+                renderSetupProgress({
+                    step: 0, total: 0,
+                    message: error.message || "Could not start database setup.",
+                    failed: true, completed: true
+                });
+                alert(error.message || "Could not start database setup.");
+            }
+        }
+
+        // Keyboard events do not bubble across iframe boundaries.
+        const setupBoundDocuments = new WeakSet();
+        const setupObservedFrames = new WeakSet();
+        function setupShortcut(event) {
+            if (!(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey ||
+                String(event.key).toLowerCase() !== "s") return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            if (!event.repeat) void runDatabaseSetup();
+        }
+        function bindSetupDocument(doc) {
+            if (!doc || setupBoundDocuments.has(doc)) return;
+            setupBoundDocuments.add(doc);
+            doc.defaultView.addEventListener("keydown", setupShortcut, true);
+            function scan() {
+                doc.querySelectorAll("iframe").forEach(frame => {
+                    const bindFrame = () => {
+                        try { bindSetupDocument(frame.contentDocument); }
+                        catch (_) { /* Cross-origin frames cannot be intercepted. */ }
+                    };
+                    if (!setupObservedFrames.has(frame)) {
+                        setupObservedFrames.add(frame);
+                        frame.addEventListener("load", bindFrame);
+                    }
+                    bindFrame();
+                });
+            }
+            scan();
+            new MutationObserver(scan).observe(doc.documentElement, { childList: true, subtree: true });
+        }
+        bindSetupDocument(document);</script>
+
+
+    <style id="backoffice-responsive-sidebar-width">
+        /*
+         * Preserve the normal desktop sidebar width on roomy screens.
+         * On narrower desktop/laptop screens, progressively reclaim space
+         * for the active ERP workspace without changing the menu structure.
+         */
+        .app-layout > .sidebar,
+        .app-layout > #sidebar {
+            flex: 0 0 auto;
+            flex-shrink: 0;
+            box-sizing: border-box;
+        }
+
+        .app-layout > .main-content,
+        .app-layout > #mainContent {
+            flex: 1 1 0 !important;
+            min-width: 0 !important;
+            width: auto !important;
+            max-width: none !important;
+        }
+
+        @media (max-width: 1350px) and (min-width: 1101px) {
+            .app-layout > .sidebar,
+            .app-layout > #sidebar {
+                width: 250px !important;
+                flex-basis: 250px !important;
+            }
+
+            .sidebar-menu {
+                padding-left: 10px !important;
+                padding-right: 10px !important;
+            }
+
+            .sidebar .nav-item {
+                min-width: 0 !important;
+                padding-left: 12px !important;
+                padding-right: 10px !important;
+            }
+        }
+
+        @media (max-width: 1100px) and (min-width: 901px) {
+            .app-layout > .sidebar,
+            .app-layout > #sidebar {
+                width: 220px !important;
+                flex-basis: 220px !important;
+            }
+
+            .sidebar-menu {
+                padding-left: 8px !important;
+                padding-right: 8px !important;
+            }
+
+            .sidebar .nav-item {
+                min-width: 0 !important;
+                gap: 8px !important;
+                padding-left: 10px !important;
+                padding-right: 8px !important;
+                font-size: 11px !important;
+            }
+
+            .sidebar .nav-icon {
+                flex: 0 0 18px !important;
+                width: 18px !important;
+            }
+
+            .sidebar-section-title {
+                padding-left: 10px !important;
+                font-size: 9px !important;
+            }
+        }
+
+        @media (max-width: 900px) and (min-width: 761px) {
+            .app-layout > .sidebar,
+            .app-layout > #sidebar {
+                width: 190px !important;
+                flex-basis: 190px !important;
+            }
+
+            .sidebar-menu {
+                padding-left: 6px !important;
+                padding-right: 6px !important;
+            }
+
+            .sidebar .nav-item {
+                min-width: 0 !important;
+                gap: 7px !important;
+                padding: 9px 7px !important;
+                font-size: 10px !important;
+            }
+
+            .sidebar .nav-icon {
+                flex: 0 0 16px !important;
+                width: 16px !important;
+                font-size: 12px !important;
+            }
+
+            .sidebar .menu-arrow {
+                margin-left: auto !important;
+            }
+
+            .sidebar-section-title {
+                padding-left: 8px !important;
+                font-size: 8px !important;
+                letter-spacing: 1px !important;
+            }
+
+            .sidebar-footer {
+                gap: 5px !important;
+                padding-left: 7px !important;
+                padding-right: 7px !important;
+            }
+
+                .sidebar-footer .system-online-label {
+                    font-size: 9px !important;
+                }
+
+                .sidebar-footer .version {
+                    font-size: 8px !important;
+                }
+        }
+
+        /* Keep the existing mobile/off-canvas sidebar behaviour unchanged. */
+        @media (max-width: 760px) {
+            .app-layout > .sidebar,
+            .app-layout > #sidebar {
+                /* Width/position are intentionally left to the existing mobile menu rules. */
+                flex-shrink: 0;
+            }
+
+            .app-layout > .main-content,
+            .app-layout > #mainContent {
+                min-width: 0 !important;
+            }
+        }
+    </style>
+
+</body>
+</html>

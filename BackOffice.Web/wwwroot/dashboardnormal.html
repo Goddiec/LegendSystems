@@ -1,0 +1,2772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IQora ERP | Welcome</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy-deep: #10213b;
+            --navy-mid: #243d63;
+            --gold: light-dark(var(--erp-warning-text), #c99535);
+            --gold-soft: light-dark(var(--erp-muted), #f7edda);
+            --page: #f3f5f8;
+            --surface: #fff;
+            --border: #e3e8ef;
+            --text: #1e293b;
+            --muted: light-dark(var(--erp-muted), #718096);
+            --green: #16845b;
+            --shadow: 0 5px 18px rgba(22,39,66,.06);
+            --radius: 13px
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            font: 13px "Segoe UI",Arial,sans-serif;
+            color: var(--text);
+            background: var(--page)
+        }
+
+        button {
+            font: inherit;
+            cursor: pointer
+        }
+
+        .app {
+            min-height: 100vh
+        }
+
+        .topbar {
+            height: 78px;
+            background: var(--navy-deep);
+            color: light-dark(var(--erp-text), #fff);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            gap: 20px
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .brand-mark {
+            width: 39px;
+            height: 39px;
+            border: 1.5px solid var(--gold);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 22px
+        }
+
+        .brand-name {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            color: light-dark(var(--erp-warning-text), #f3c76f)
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            margin-top: 3px;
+            color: light-dark(var(--erp-muted), #dbe3ef)
+        }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 24px
+        }
+
+        .top-meta small {
+            display: block;
+            color: light-dark(var(--erp-muted), #aab8cd);
+            font-size: 9px;
+            letter-spacing: 1px;
+            margin-bottom: 4px
+        }
+
+        .top-meta strong {
+            font-size: 11px
+        }
+
+        .avatar {
+            width: 37px;
+            height: 37px;
+            border-radius: 50%;
+            background: #f1f4f8;
+            color: light-dark(var(--erp-text), var(--navy));
+            display: grid;
+            place-items: center;
+            font-weight: 800
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 205px minmax(0,1fr);
+            min-height: calc(100vh - 78px)
+        }
+
+        .sidebar {
+            background: var(--navy-deep);
+            color: light-dark(var(--erp-text), #e6edf7);
+            padding: 22px 14px 16px;
+            display: flex;
+            flex-direction: column
+        }
+
+        .side-label {
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            color: light-dark(var(--erp-muted), #91a4c0);
+            font-weight: 800;
+            margin: 5px 10px 13px
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px 10px;
+            border-radius: 8px;
+            color: light-dark(var(--erp-muted), #dce5f2);
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 5px
+        }
+
+            .nav-link.active {
+                background: light-dark(var(--erp-surface), #354661);
+                border-left: 3px solid var(--gold);
+                padding-left: 7px;
+                color: light-dark(var(--erp-text), #fff)
+            }
+
+        .nav-icon {
+            width: 21px;
+            height: 21px;
+            border-radius: 6px;
+            background: light-dark(var(--erp-surface), #2c4263);
+            display: grid;
+            place-items: center;
+            font-size: 12px
+        }
+
+        .side-foot {
+            margin-top: auto;
+            border-top: 1px solid light-dark(var(--erp-border), #30415d);
+            padding: 15px 9px 0;
+            color: light-dark(var(--erp-muted), #aebbd0);
+            font-size: 10px;
+            display: flex;
+            justify-content: space-between
+        }
+
+        .online {
+            color: light-dark(var(--erp-success-text), #3bc58c)
+        }
+
+        main {
+            padding: 26px 30px 35px;
+            min-width: 0;
+            max-width: 1600px;
+            width: 100%;
+            margin: 0 auto
+        }
+
+        .welcome {
+            display: grid;
+            grid-template-columns: minmax(0,1.35fr) minmax(280px,.65fr);
+            gap: 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden
+        }
+
+        .welcome-copy {
+            padding: 30px 32px;
+            align-self: center
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.7px;
+            text-transform: uppercase;
+            margin: 0 0 10px
+        }
+
+        .welcome h1 {
+            font-size: 27px;
+            line-height: 1.2;
+            letter-spacing: -.5px;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin: 0
+        }
+
+        .welcome-copy p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.7;
+            max-width: 570px;
+            margin: 10px 0 20px
+        }
+
+        .primary {
+            background: var(--navy);
+            border: 1px solid var(--navy);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 11px
+        }
+
+            .primary:hover {
+                background: var(--navy-mid)
+            }
+
+        .secondary {
+            background: #fff;
+            border: 1px solid var(--border);
+            color: light-dark(var(--erp-text), var(--navy));
+            padding: 10px 14px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 11px
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 9px;
+            flex-wrap: wrap
+        }
+
+        .hero-art {
+            background: linear-gradient(135deg,#f8f4eb,#eef3f8);
+            min-height: 230px;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            position: relative
+        }
+
+        .art-board {
+            width: min(340px,100%);
+            height: 190px;
+            position: relative
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: #e7d4ae;
+            opacity: .55
+        }
+
+        .c1 {
+            width: 155px;
+            height: 155px;
+            right: 24px;
+            top: 14px
+        }
+
+        .c2 {
+            width: 76px;
+            height: 76px;
+            left: 22px;
+            bottom: 10px;
+            background: #cbd9e8
+        }
+
+        .desk {
+            position: absolute;
+            left: 18px;
+            right: 18px;
+            bottom: 25px;
+            height: 10px;
+            border-radius: 7px;
+            background: #b88a42
+        }
+
+            .desk:after {
+                content: "";
+                position: absolute;
+                right: 35px;
+                top: 8px;
+                width: 7px;
+                height: 42px;
+                background: #9b7744;
+                box-shadow: -175px 0 #9b7744
+            }
+
+        .person {
+            position: absolute;
+            left: 110px;
+            bottom: 37px;
+            width: 65px;
+            height: 85px;
+            background: #243d63;
+            border-radius: 30px 30px 10px 10px
+        }
+
+            .person:before {
+                content: "";
+                position: absolute;
+                width: 37px;
+                height: 37px;
+                border-radius: 50%;
+                background: #dba77e;
+                top: -31px;
+                left: 14px
+            }
+
+            .person:after {
+                content: "";
+                position: absolute;
+                width: 78px;
+                height: 45px;
+                background: #d7a13b;
+                border-radius: 25px 25px 8px 8px;
+                top: 17px;
+                left: -7px
+            }
+
+        .laptop {
+            position: absolute;
+            right: 55px;
+            bottom: 37px;
+            width: 76px;
+            height: 52px;
+            border: 6px solid #536b88;
+            border-bottom-width: 9px;
+            border-radius: 5px;
+            background: #fff
+        }
+
+            .laptop:after {
+                content: "";
+                position: absolute;
+                width: 90px;
+                height: 5px;
+                background: #536b88;
+                bottom: -13px;
+                left: -13px;
+                border-radius: 3px
+            }
+
+        .plant {
+            position: absolute;
+            left: 34px;
+            bottom: 35px;
+            width: 22px;
+            height: 35px;
+            border-bottom: 23px solid #c99535;
+            border-left: 9px solid transparent;
+            border-right: 9px solid transparent
+        }
+
+            .plant:before, .plant:after {
+                content: "";
+                position: absolute;
+                background: #5a9a7d;
+                width: 17px;
+                height: 27px;
+                border-radius: 100% 0 100% 0;
+                top: -8px;
+                left: -13px;
+                transform: rotate(-35deg)
+            }
+
+            .plant:after {
+                left: 5px;
+                transform: rotate(35deg)
+            }
+
+        .floating-card {
+            position: absolute;
+            right: 5px;
+            top: 8px;
+            background: #fff;
+            border: 1px solid #e4e9ef;
+            border-radius: 9px;
+            padding: 9px 12px;
+            box-shadow: var(--shadow);
+            font-size: 10px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 700
+        }
+
+            .floating-card span {
+                display: block;
+                color: var(--green);
+                font-size: 9px;
+                margin-top: 4px
+            }
+
+        .section-head {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 27px 0 12px
+        }
+
+            .section-head h2 {
+                font-size: 16px;
+                color: light-dark(var(--erp-text), var(--navy));
+                margin: 0
+            }
+
+            .section-head p {
+                font-size: 11px;
+                color: var(--muted);
+                margin: 5px 0 0
+            }
+
+        .text-link {
+            color: #9a6a17;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0,1.6fr) minmax(270px,.8fr);
+            gap: 17px
+        }
+
+        .guides {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 12px
+        }
+
+        .guide-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 13px;
+            min-height: 130px;
+            transition: transform .15s,border-color .15s
+        }
+
+            .guide-card:hover {
+                transform: translateY(-2px);
+                border-color: #d4b16c
+            }
+
+        .guide-icon {
+            flex: 0 0 39px;
+            width: 39px;
+            height: 39px;
+            border-radius: 10px;
+            background: #f7edda;
+            color: #9a6a17;
+            display: grid;
+            place-items: center;
+            font-size: 18px
+        }
+
+        .guide-card h3 {
+            font-size: 12px;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin: 2px 0 6px
+        }
+
+        .guide-card p {
+            font-size: 10.5px;
+            color: var(--muted);
+            line-height: 1.55;
+            margin: 0 0 11px
+        }
+
+        .guide-card button {
+            border: 0;
+            background: none;
+            padding: 0;
+            color: #9a6a17;
+            font-size: 10px;
+            font-weight: 800
+        }
+
+        .steps {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 17px;
+            box-shadow: var(--shadow)
+        }
+
+        .steps-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .steps h3 {
+            font-size: 13px;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin: 0
+        }
+
+        .progress-label {
+            font-size: 10px;
+            color: var(--muted)
+        }
+
+        .progress {
+            height: 6px;
+            border-radius: 9px;
+            background: #edf0f4;
+            margin: 13px 0 17px;
+            overflow: hidden
+        }
+
+            .progress span {
+                display: block;
+                height: 100%;
+                width: 0;
+                background: var(--gold);
+                transition: width .2s
+            }
+
+        .step {
+            display: flex;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #edf0f4;
+            align-items: flex-start
+        }
+
+            .step:last-of-type {
+                border-bottom: 0
+            }
+
+            .step input {
+                accent-color: var(--green);
+                margin-top: 2px
+            }
+
+            .step strong {
+                display: block;
+                font-size: 10.5px;
+                color: #34445b
+            }
+
+            .step small {
+                display: block;
+                font-size: 9.5px;
+                color: var(--muted);
+                margin-top: 4px;
+                line-height: 1.4
+            }
+
+        .steps-note {
+            font-size: 9.5px;
+            color: var(--muted);
+            line-height: 1.5;
+            margin: 12px 0 0;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 7px
+        }
+
+        .quick-strip {
+            margin-top: 17px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 14px 17px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: var(--shadow)
+        }
+
+            .quick-strip h3 {
+                margin: 0;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 12px
+            }
+
+            .quick-strip p {
+                margin: 4px 0 0;
+                color: var(--muted);
+                font-size: 10px
+            }
+
+        .quick-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            color: light-dark(var(--erp-muted), #8b98aa);
+            font-size: 9px;
+            padding: 18px 2px 0
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(16,33,59,.58);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 50
+        }
+
+            .modal-backdrop.open {
+                display: flex;
+                z-index: 50
+            }
+
+        .modal {
+            background: #fff;
+            border-radius: 13px;
+            padding: 23px;
+            box-shadow: 0 20px 60px #10213b33
+        }
+
+            .modal h2 {
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 18px;
+                margin: 0 0 8px
+            }
+
+            .modal p {
+                font-size: 12px;
+                color: var(--muted);
+                line-height: 1.65
+            }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 18px
+        }
+
+        @media(max-width:1000px) {
+            .layout {
+                grid-template-columns: 175px minmax(0,1fr)
+            }
+
+            main {
+                padding: 20px
+            }
+
+            .welcome {
+                grid-template-columns: 1fr 280px
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr
+            }
+
+            .steps {
+                max-width: none
+            }
+        }
+
+        @media(max-width:720px) {
+            .topbar {
+                height: 68px;
+                padding: 0 15px
+            }
+
+            .top-meta {
+                display: none
+            }
+
+            .layout {
+                display: block;
+                min-height: calc(100vh - 68px)
+            }
+
+            .sidebar {
+                display: none
+            }
+
+            main {
+                padding: 14px
+            }
+
+            .welcome {
+                grid-template-columns: 1fr
+            }
+
+            .welcome-copy {
+                padding: 24px
+            }
+
+            .hero-art {
+                min-height: 190px
+            }
+
+            .guides {
+                grid-template-columns: 1fr
+            }
+
+            .quick-strip {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .section-head {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .footer {
+                gap: 8px;
+                flex-wrap: wrap
+            }
+        }
+
+        /* Embedded ERP content mode: use only the welcome dashboard content.
+        The main application already provides its own blue header and sidebar. */
+        .topbar {
+            display: none !important;
+        }
+
+        .layout {
+            display: block !important;
+            min-height: 100vh !important;
+        }
+
+        .sidebar {
+            display: none !important;
+        }
+
+        main {
+            width: 100% !important;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 24px 26px 30px !important;
+        }
+
+        @media (max-width: 720px) {
+            main {
+                padding: 14px !important;
+            }
+        }
+
+        /* Full-viewport layout: no page scrollbar; keep the support strip pinned low. */
+        html, body {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden !important;
+        }
+
+        .app, .layout {
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+            min-height: 0 !important;
+            overflow: hidden;
+        }
+
+        main {
+            height: 100%;
+            min-height: 0;
+            overflow: hidden !important;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            padding: clamp(12px, 2vh, 22px) clamp(14px, 2vw, 28px) 9px !important;
+        }
+
+        .welcome {
+            flex: 0 0 clamp(205px, 27vh, 245px);
+            min-height: 0;
+            overflow: visible;
+        }
+
+        .welcome-copy {
+            padding: clamp(14px, 1.8vw, 24px) clamp(18px, 2.2vw, 28px);
+            min-width: 0;
+        }
+
+        .welcome h1 {
+            font-size: clamp(20px, 2vw, 27px);
+        }
+
+        .welcome-copy p {
+            margin: 8px 0 13px;
+            line-height: 1.5;
+        }
+
+        .hero-actions {
+            align-items: center;
+            min-height: 38px;
+            overflow: visible;
+        }
+
+            .hero-actions button {
+                flex: 0 0 auto;
+                min-height: 36px;
+                white-space: nowrap;
+                position: relative;
+            }
+
+        .hero-art {
+            min-height: 0;
+        }
+
+        .section-head {
+            flex: 0 0 auto;
+            margin: clamp(12px, 2vh, 22px) 0 10px;
+        }
+
+        .content-grid {
+            flex: 1 1 auto;
+            min-height: 0;
+            grid-template-columns: minmax(0, 1.6fr) minmax(250px, .8fr);
+            overflow: hidden;
+        }
+
+        .guides {
+            min-height: 0;
+            grid-template-rows: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .guide-card {
+            min-height: 0;
+            padding: clamp(10px, 1.2vw, 16px);
+            overflow: hidden;
+        }
+
+        .steps {
+            min-height: 0;
+            overflow: hidden;
+            padding: clamp(11px, 1.3vw, 17px);
+        }
+
+        .quick-strip {
+            flex: 0 0 auto;
+            margin-top: clamp(9px, 1.5vh, 15px);
+            min-height: 62px;
+            padding: 10px 15px;
+        }
+
+        .footer {
+            flex: 0 0 auto;
+            padding: 8px 2px 0;
+        }
+
+        @media (max-height: 700px) {
+            .welcome {
+                flex-basis: 190px;
+            }
+
+            .welcome-copy {
+                padding: 12px 18px;
+            }
+
+                .welcome-copy p {
+                    margin: 6px 0 9px;
+                    line-height: 1.35;
+                }
+
+            .hero-actions {
+                min-height: 34px;
+            }
+
+                .hero-actions button {
+                    min-height: 32px;
+                    padding-top: 7px;
+                    padding-bottom: 7px;
+                }
+
+            .hero-art {
+                padding: 8px;
+            }
+
+            .art-board {
+                transform: scale(.82);
+            }
+
+            .section-head {
+                margin-top: 10px;
+                margin-bottom: 7px;
+            }
+
+            .guide-card {
+                gap: 9px;
+            }
+
+                .guide-card p {
+                    margin-bottom: 6px;
+                    line-height: 1.35;
+                }
+
+            .step {
+                padding: 7px 0;
+            }
+
+            .steps-note {
+                margin-top: 7px;
+                padding: 7px;
+            }
+
+            .quick-strip {
+                margin-top: 7px;
+                min-height: 54px;
+            }
+
+            .footer {
+                padding-top: 5px;
+            }
+        }
+
+        @media (max-width: 760px) {
+            main {
+                padding: 10px !important;
+            }
+
+            .welcome {
+                flex-basis: 185px;
+                grid-template-columns: minmax(0, 1fr) 210px;
+            }
+
+            .welcome-copy {
+                padding: 13px;
+            }
+
+                .welcome-copy p {
+                    font-size: 10px;
+                    line-height: 1.4;
+                    margin: 6px 0 9px;
+                }
+
+            .hero-art {
+                min-height: 0;
+            }
+
+            .art-board {
+                transform: scale(.72);
+            }
+
+            .content-grid {
+                grid-template-columns: minmax(0, 1.35fr) minmax(205px, .85fr);
+                gap: 8px;
+            }
+
+            .guides {
+                gap: 7px;
+            }
+
+            .guide-card {
+                padding: 8px;
+                gap: 7px;
+            }
+
+            .guide-icon {
+                width: 28px;
+                height: 28px;
+                flex-basis: 28px;
+                font-size: 14px;
+            }
+
+            .guide-card h3 {
+                font-size: 10px;
+            }
+
+            .guide-card p {
+                font-size: 9px;
+            }
+
+            .steps {
+                padding: 9px;
+            }
+
+            .steps-note {
+                font-size: 8px;
+            }
+
+            .quick-strip {
+                padding: 8px 10px;
+            }
+
+            .quick-actions {
+                gap: 5px;
+            }
+
+                .quick-actions button {
+                    padding: 7px 8px;
+                    font-size: 9px;
+                }
+        }
+
+        @media (max-width: 520px) {
+            .welcome {
+                grid-template-columns: 1fr;
+                flex-basis: 155px;
+            }
+
+            .hero-art {
+                display: none;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .guides {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .steps {
+                display: none;
+            }
+
+            .guide-card {
+                flex-direction: column;
+            }
+
+            .section-head {
+                margin-top: 9px;
+            }
+
+            .quick-strip {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 6px;
+            }
+
+                .quick-strip p {
+                    display: none;
+                }
+
+            .footer {
+                font-size: 8px;
+            }
+        }
+
+        /* Refined welcome experience: clearer hierarchy, helpful labels and guided learning. */
+        .welcome {
+            border-color: #dfe6ef;
+            box-shadow: 0 10px 28px rgba(23,43,77,.075);
+            background: linear-gradient(115deg,#fff 0%,#fff 63%,#f8f5ee 100%)
+        }
+
+        .welcome-copy {
+            padding-top: clamp(18px,2.2vh,30px);
+            padding-bottom: clamp(18px,2.2vh,30px)
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 9px;
+            border-radius: 20px;
+            background: #fbf5e9;
+            color: #9a6a17;
+            letter-spacing: 1.2px
+        }
+
+        .welcome h1 {
+            font-size: clamp(22px,2.15vw,30px);
+            letter-spacing: -.7px
+        }
+
+        .welcome-copy p {
+            max-width: 620px;
+            color: #64748b
+        }
+
+        .primary, .secondary {
+            min-height: 38px;
+            padding: 0 15px;
+            box-shadow: 0 2px 4px rgba(16,33,59,.04)
+        }
+
+        .primary {
+            background: linear-gradient(135deg,#1c355b,light-dark(var(--erp-surface), #10213b))
+        }
+
+        .hero-art {
+            background: radial-gradient(circle at 65% 45%,#fff 0,#f8f3e9 48%,#edf2f8 100%)
+        }
+
+        .section-head h2 {
+            font-size: 17px;
+            letter-spacing: -.2px
+        }
+
+        .section-head p {
+            font-size: 11px
+        }
+
+        .guide-card {
+            position: relative;
+            min-height: 0;
+            padding: clamp(11px,1.25vw,17px);
+            border-radius: 12px;
+            box-shadow: 0 4px 13px rgba(22,39,66,.045);
+            align-items: flex-start
+        }
+
+            .guide-card:after {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 14px;
+                bottom: 14px;
+                width: 3px;
+                border-radius: 0 4px 4px 0;
+                background: #d9b36b;
+                opacity: 0;
+                transition: opacity .15s
+            }
+
+            .guide-card:hover:after {
+                opacity: 1
+            }
+
+        .guide-icon {
+            background: linear-gradient(145deg,#fbf3e4,#f4e6c9);
+            color: #936314;
+            box-shadow: inset 0 0 0 1px rgba(201,149,53,.08)
+        }
+
+        .card-kicker {
+            font-size: 8px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #a77a2a;
+            margin: 0 0 5px
+        }
+
+        .guide-card h3 {
+            font-size: 12px;
+            margin: 0 0 5px
+        }
+
+        .guide-card p {
+            font-size: 10px;
+            line-height: 1.5;
+            margin-bottom: 8px;
+            color: #64748b
+        }
+
+        .guide-card button {
+            font-size: 10px;
+            padding: 4px 0;
+            border-bottom: 1px solid #e6d3ad
+        }
+
+        .steps {
+            border-color: #e1e7ef;
+            box-shadow: 0 5px 16px rgba(22,39,66,.05)
+        }
+
+            .steps h3 {
+                font-size: 13px
+            }
+
+        .step {
+            padding: clamp(7px,1vh,11px) 0
+        }
+
+            .step strong {
+                font-size: 10px
+            }
+
+            .step small {
+                font-size: 9px
+            }
+
+        .steps-note {
+            border: 1px solid #edf0f4;
+            background: #f8fafc
+        }
+
+            .steps-note strong {
+                color: light-dark(var(--erp-text), var(--navy))
+            }
+
+        .quick-strip {
+            border-color: #e1e7ef;
+            box-shadow: 0 5px 16px rgba(22,39,66,.045)
+        }
+
+            .quick-strip h3 {
+                font-size: 12px
+            }
+
+            .quick-strip p {
+                max-width: 560px;
+                line-height: 1.4
+            }
+
+        .footer {
+            font-size: 9px
+        }
+
+        .modal {
+            padding: 25px;
+        }
+
+        .modal-eyebrow {
+            font-size: 9px;
+            letter-spacing: 1.3px;
+            color: #a77a2a;
+            font-weight: 800;
+            margin-bottom: 8px
+        }
+
+        .modal h2 {
+            font-size: 20px
+        }
+
+        .modal p {
+            line-height: 1.6
+        }
+
+        .modal-steps {
+            display: grid;
+            gap: 8px;
+            margin-top: 16px
+        }
+
+        .modal-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 9px 10px;
+            border: 1px solid #e9edf2;
+            border-radius: 8px;
+            background: #fbfcfd
+        }
+
+            .modal-step span {
+                flex: 0 0 23px;
+                width: 23px;
+                height: 23px;
+                border-radius: 50%;
+                display: grid;
+                place-items: center;
+                background: #f7edda;
+                color: #936314;
+                font-weight: 800;
+                font-size: 10px
+            }
+
+            .modal-step p {
+                margin: 2px 0 0;
+                font-size: 11px;
+                color: #475569
+            }
+
+        .modal-tip {
+            margin-top: 12px;
+            padding: 11px 12px;
+            border-radius: 8px;
+            background: #f7f9fc;
+            border-left: 3px solid var(--gold);
+            font-size: 10px;
+            line-height: 1.55;
+            color: #64748b
+        }
+
+            .modal-tip strong {
+                color: light-dark(var(--erp-text), var(--navy))
+            }
+
+        @media(max-width:760px) {
+            .card-kicker {
+                font-size: 7px
+            }
+
+            .guide-card p {
+                font-size: 9px
+            }
+
+            .welcome h1 {
+                font-size: 20px
+            }
+        }
+
+
+        /* Learning Centre library */
+        .learning-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(12,27,49,.58);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 22px;
+            z-index: 30
+        }
+
+            .learning-backdrop.open {
+                display: flex
+            }
+
+        .learning-window {
+            width: min(1120px,100%);
+            max-height: min(88vh,900px);
+            background: #f5f7fa;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 24px 80px rgba(9,24,46,.28);
+            display: flex;
+            flex-direction: column
+        }
+
+        .learning-head {
+            background: #fff;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px
+        }
+
+            .learning-head h2 {
+                margin: 0;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 20px
+            }
+
+            .learning-head p {
+                margin: 5px 0 0;
+                color: var(--muted);
+                font-size: 11px
+            }
+
+        .learning-close {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fff;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 19px
+        }
+
+        .learning-toolbar {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 14px 22px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap
+        }
+
+        .learning-search {
+            flex: 1;
+            min-width: 220px;
+            height: 36px;
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            padding: 0 11px;
+            outline: none;
+            background: #fff;
+            color: var(--text)
+        }
+
+        .learning-filter {
+            height: 36px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0 10px;
+            background: #fff;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .learning-body {
+            padding: 20px 22px;
+            overflow: auto
+        }
+
+        .learning-intro {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 15px
+        }
+
+            .learning-intro strong {
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 13px
+            }
+
+            .learning-intro span {
+                font-size: 10px;
+                color: var(--muted)
+            }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 12px
+        }
+
+        .resource-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 15px;
+            min-height: 160px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow)
+        }
+
+        .resource-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px
+        }
+
+        .resource-type {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .8px;
+            color: #936718;
+            background: var(--gold-soft);
+            padding: 5px 7px;
+            border-radius: 5px
+        }
+
+        .resource-category {
+            font-size: 9px;
+            color: var(--muted)
+        }
+
+        .resource-card h3 {
+            font-size: 12px;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin: 0 0 6px
+        }
+
+        .resource-card p {
+            font-size: 10px;
+            line-height: 1.55;
+            color: var(--muted);
+            margin: 0 0 13px
+        }
+
+        .resource-meta {
+            margin-top: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 9px;
+            color: var(--muted)
+        }
+
+        .resource-open {
+            border: 0;
+            background: none;
+            color: #956817;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 0
+        }
+
+        .learning-empty {
+            display: none;
+            padding: 35px;
+            text-align: center;
+            background: #fff;
+            border: 1px dashed var(--border-strong);
+            border-radius: 10px;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .learning-admin {
+            display: none;
+            align-items: center;
+            gap: 8px
+        }
+
+            .learning-admin.visible {
+                display: flex
+            }
+
+        .upload-btn {
+            height: 36px;
+            padding: 0 12px;
+            border: 1px solid var(--navy);
+            border-radius: 8px;
+            background: var(--navy);
+            color: light-dark(var(--erp-text), #fff);
+            font-size: 10px;
+            font-weight: 700
+        }
+
+        .upload-note {
+            margin-top: 15px;
+            padding: 11px 13px;
+            border-radius: 8px;
+            background: #fff8e9;
+            border: 1px solid #f0dfbd;
+            color: #77551a;
+            font-size: 10px;
+            line-height: 1.5
+        }
+
+        @media(max-width:850px) {
+            .resource-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+        }
+
+        @media(max-width:560px) {
+            .learning-backdrop {
+                padding: 8px
+            }
+
+            .learning-window {
+                max-height: 94vh
+            }
+
+            .learning-head, .learning-toolbar, .learning-body {
+                padding-left: 14px;
+                padding-right: 14px
+            }
+
+            .resource-grid {
+                grid-template-columns: 1fr
+            }
+
+            .learning-intro {
+                align-items: flex-start;
+                flex-direction: column
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+
+    <style id="erp-dashboard-theme-fix">
+        /* Dashboard welcome page: remove the remaining legacy white surfaces. */
+        body, .app, .layout, main, .main, .main-content {
+            color: light-dark(var(--erp-text), #edf4fa) !important;
+            background: light-dark(var(--erp-surface), #111d28) !important;
+        }
+
+        .welcome,
+        .welcome-copy,
+        .quick-strip {
+            color: light-dark(var(--erp-text), #edf4fa) !important;
+            background: light-dark(var(--erp-surface), #192936) !important;
+            border: 1px solid light-dark(var(--erp-border), #344957) !important;
+            box-shadow: none !important;
+        }
+
+        .welcome {
+            grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
+        }
+
+            .welcome h1,
+            .section h2,
+            .guide-card h3,
+            .steps h3,
+            .quick-strip h3,
+            .steps-note strong,
+            .learning-head h2,
+            .learning-window h1,
+            .learning-window h2,
+            .learning-window h3,
+            .modal h1,
+            .modal h2,
+            .modal h3 {
+                color: light-dark(var(--erp-text), #ffffff) !important;
+            }
+
+        .welcome-copy > p:not(.eyebrow),
+        .section-head p,
+        .guide-card p,
+        .steps small,
+        .quick-strip p,
+        .learning-window p {
+            color: light-dark(var(--erp-muted), #aebfce) !important;
+        }
+
+        .eyebrow,
+        .card-kicker,
+        .text-link {
+            color: light-dark(var(--erp-warning-text), #e0b65c) !important;
+        }
+
+        .guide-card,
+        .steps,
+        .steps-note {
+            color: light-dark(var(--erp-text), #edf4fa) !important;
+            background: light-dark(var(--erp-surface), #192936) !important;
+            border-color: light-dark(var(--erp-border), #344957) !important;
+        }
+
+        .quick-strip {
+            border-radius: 12px !important;
+        }
+
+        .hero-art {
+            /* Keep the original illustration artwork and its light canvas intact. */
+            background: linear-gradient(135deg, #f8f4eb, #eef3f8) !important;
+        }
+
+        .learning-window,
+        .learning-head,
+        .learning-toolbar,
+        .learning-content,
+        .learning-card,
+        .modal,
+        .modal-content {
+            color: light-dark(var(--erp-text), #edf4fa) !important;
+            background: light-dark(var(--erp-surface), #192936) !important;
+            border-color: light-dark(var(--erp-border), #344957) !important;
+        }
+
+        .learning-head {
+            background: light-dark(var(--erp-surface), #151e28) !important;
+        }
+
+        .footer {
+            color: light-dark(var(--erp-muted), #91a5b7) !important;
+            background: transparent !important;
+        }
+
+        .progress {
+            background: light-dark(var(--erp-surface), #293d4c) !important;
+        }
+
+        .step {
+            border-color: light-dark(var(--erp-border), #344957) !important;
+        }
+
+            .step strong {
+                color: light-dark(var(--erp-text), #edf4fa) !important;
+            }
+    </style>
+
+    <script src="/js/erp-theme.js?v=1"></script>
+
+
+    <style id="dashboard-hero-image-theme">
+        .hero-art {
+            min-width: 0;
+            min-height: 0;
+            padding: clamp(8px, 1.2vw, 18px);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: light-dark(var(--erp-surface), #172b3a) !important;
+            border-left: 1px solid rgba(255,255,255,.06);
+        }
+
+        .hero-art-image {
+            display: none;
+            width: 100%;
+            height: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            object-position: center;
+            border-radius: 8px;
+        }
+
+        html[data-dashboard-theme="dark"] .hero-art-light,
+        body[data-dashboard-theme="dark"] .hero-art-light {
+            display: none !important;
+        }
+
+        html[data-dashboard-theme="dark"] .hero-art-dark,
+        body[data-dashboard-theme="dark"] .hero-art-dark {
+            display: block !important;
+        }
+
+        html[data-dashboard-theme="light"] .hero-art,
+        body[data-dashboard-theme="light"] .hero-art {
+            background: #f4f6f8 !important;
+            border-left-color: #e3e8ef;
+        }
+
+        html[data-dashboard-theme="light"] .hero-art-light,
+        body[data-dashboard-theme="light"] .hero-art-light {
+            display: block !important;
+        }
+
+        html[data-dashboard-theme="light"] .hero-art-dark,
+        body[data-dashboard-theme="light"] .hero-art-dark {
+            display: none !important;
+        }
+    </style>
+
+
+    <style id="dashboard-page-scroll-fix">
+        /* Allow the complete welcome dashboard to scroll instead of clipping content. */
+        html,
+        body {
+            width: 100%;
+            height: auto !important;
+            min-height: 100%;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+        }
+
+        .app,
+        .layout {
+            width: 100%;
+            height: auto !important;
+            min-height: 100vh !important;
+            min-height: 100dvh !important;
+            overflow: visible !important;
+        }
+
+        .layout {
+            display: block !important;
+        }
+
+        main {
+            display: block !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 100vh;
+            overflow: visible !important;
+            padding-bottom: 30px !important;
+        }
+
+        .content-grid {
+            flex: initial !important;
+            min-height: auto !important;
+            overflow: visible !important;
+        }
+
+        .guides {
+            min-height: auto !important;
+            grid-template-rows: none !important;
+        }
+
+        .guide-card,
+        .steps {
+            min-height: fit-content;
+            overflow: visible !important;
+        }
+
+        .quick-strip,
+        .footer {
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 520px) {
+            .steps {
+                display: block !important;
+            }
+
+            .content-grid {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+
+            .guides {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+    </style>
+
+
+    <style id="dashboard-fill-space-and-small-screen-scroll">
+        /* Use available vertical space on larger screens, but never clip content. */
+        html, body {
+            width: 100%;
+            height: auto !important;
+            min-height: 100%;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+        }
+
+        .app, .layout {
+            width: 100%;
+            height: auto !important;
+            min-height: 100vh !important;
+            min-height: 100dvh !important;
+            overflow: visible !important;
+        }
+
+        .layout {
+            display: block !important;
+        }
+
+        main {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            height: auto !important;
+            min-height: 100vh !important;
+            min-height: 100dvh !important;
+            overflow: visible !important;
+            padding: clamp(14px, 2vw, 28px) clamp(14px, 2vw, 28px) 18px !important;
+        }
+
+        .welcome,
+        .section-head,
+        .quick-strip,
+        .footer {
+            flex: 0 0 auto;
+        }
+
+        .content-grid {
+            flex: 1 0 auto !important;
+            min-height: 340px !important;
+            overflow: visible !important;
+            align-items: stretch;
+        }
+
+        .guides {
+            min-height: 100%;
+            grid-template-rows: repeat(2, minmax(145px, 1fr)) !important;
+            align-content: stretch;
+        }
+
+        .guide-card,
+        .steps {
+            min-height: 145px;
+            height: 100%;
+            overflow: visible !important;
+        }
+
+        .quick-strip {
+            margin-top: clamp(12px, 1.7vh, 20px);
+        }
+
+        .footer {
+            margin-top: auto;
+            padding-bottom: 4px;
+        }
+
+        /* At compact heights, let the page grow and expose the browser scrollbar. */
+        @media (max-height: 760px) {
+            main {
+                min-height: 100dvh !important;
+            }
+
+            .content-grid {
+                min-height: 360px !important;
+            }
+
+            .guides {
+                grid-template-rows: repeat(2, minmax(155px, auto)) !important;
+            }
+
+            .guide-card,
+            .steps {
+                min-height: 155px;
+            }
+        }
+
+        /* Stack columns before they become cramped on smaller displays. */
+        @media (max-width: 900px) {
+            .welcome {
+                grid-template-columns: minmax(0, 1fr) minmax(200px, .7fr) !important;
+            }
+
+            .content-grid {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+
+            .guides {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+
+            .steps {
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            main {
+                padding: 12px !important;
+            }
+
+            .welcome {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+
+            .welcome-copy {
+                padding: 18px !important;
+            }
+
+            .hero-art {
+                display: none !important;
+            }
+
+            .guides {
+                grid-template-columns: minmax(0, 1fr) !important;
+                grid-template-rows: none !important;
+            }
+
+            .guide-card {
+                min-height: 125px;
+                flex-direction: row;
+            }
+
+            .content-grid {
+                min-height: 0 !important;
+            }
+
+            .steps {
+                min-height: 0;
+            }
+
+            .quick-strip {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .quick-actions {
+                width: 100%;
+            }
+
+                .quick-actions button {
+                    max-width: 100%;
+                    white-space: normal;
+                }
+        }
+    </style>
+
+    <link rel="stylesheet" href="css/erp-modal.css">
+    <style>
+        .intel {
+            margin: auto;
+            text-align: center;
+            padding: 32px 0;
+            color: inherit
+        }
+
+        .intel-brand {
+            width: 58px;
+            height: 58px;
+            border: 1px solid #c99535;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            margin: auto;
+            color: #c99535;
+            font-size: 32px;
+            font-weight: 700
+        }
+
+        .intel h1 {
+            font-size: clamp(25px,4vw,38px);
+            margin: 18px 0 8px
+        }
+
+        .intel h2 {
+            font-size: 20px;
+            font-weight: 500;
+            margin: 32px 0 18px
+        }
+
+        .intel p, .intel small {
+            color: inherit;
+            opacity: .75
+        }
+
+        .intel form {
+            border: 1px solid light-dark(#cbd5e1,#344957);
+            background: light-dark(#f5f7fa,#21313f);
+            border-radius: 22px;
+            padding: 14px;
+            text-align: left
+        }
+
+        .intel textarea {
+            width: 100%;
+            resize: vertical;
+            background: transparent !important;
+            color: inherit !important;
+            border: 0 !important;
+            box-shadow: none !important;
+            font: inherit;
+            font-size: 15px;
+            padding: 8px;
+            min-height: 58px
+        }
+
+            .intel textarea:focus {
+                outline: none
+            }
+
+        .intel form:focus-within {
+            border-color: #c99535
+        }
+
+        .intel-label {
+            position: absolute;
+            clip-path: inset(50%);
+            width: 1px;
+            height: 1px;
+            overflow: hidden
+        }
+
+        .intel-tools {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .intel button, .intel select {
+            font: inherit;
+            color: inherit;
+            background: transparent;
+            border: 1px solid light-dark(#cbd5e1,#344957);
+            border-radius: 20px;
+            padding: 9px 14px;
+            cursor: pointer
+        }
+
+            .intel select option {
+                background: light-dark(#fff,#21313f);
+                color: light-dark(#172b4d,#edf4fa)
+            }
+
+        .intel-tools button {
+            background: #c99535;
+            color: #10213b;
+            border: 0;
+            font-size: 20px;
+            width: 40px;
+            height: 40px;
+            padding: 0
+        }
+
+        .intel-chips {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 18px 0 30px
+        }
+
+        .intel button:hover {
+            border-color: #c99535
+        }
+
+        .intel button:focus-visible, .intel select:focus-visible {
+            outline: 2px solid #c99535;
+            outline-offset: 2px
+        }
+
+        .intel small {
+            display: block;
+            margin-top: 20px
+        }
+
+        .footer {
+            margin-top: auto !important
+        }
+    </style>
+    <style id="intelligence-focus-refinement">
+        #intel #intelForm {
+            border: 1px solid light-dark(#d2d9e2,#344957) !important;
+            box-shadow: none !important;
+            outline: none !important;
+            transition: border-color .15s;
+        }
+
+            #intel #intelForm:focus-within {
+                border-color: #c99535 !important;
+                box-shadow: none !important;
+                outline: none !important;
+            }
+
+        #intel #intelQuery, #intel #intelQuery:focus, #intel #intelQuery:focus-visible {
+            border: 0 !important;
+            outline: 0 !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            resize: none;
+        }
+
+        #intel .intel-modes {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+            #intel .intel-modes button {
+                width: auto;
+                height: auto;
+                min-height: 34px;
+                padding: 7px 15px;
+                font-size: 12px;
+                border: 1px solid transparent !important;
+                border-radius: 20px;
+                background: light-dark(#e8edf3,#2b3d4b) !important;
+                color: light-dark(#334155,#dce7ef) !important;
+                box-shadow: none !important;
+            }
+
+                #intel .intel-modes button[aria-pressed="true"] {
+                    background: light-dark(#172b4d,#c99535) !important;
+                    color: light-dark(#fff,#10213b) !important;
+                }
+
+                #intel .intel-modes button:focus-visible {
+                    outline: 1px solid #c99535 !important;
+                    outline-offset: 2px;
+                }
+
+        #intel .intel-tools {
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+        }
+
+            #intel .intel-tools > button[type=submit] {
+                margin-left: auto;
+            }
+
+        #intel #intelAttach {
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            font-size: 24px;
+            line-height: 1;
+        }
+
+        #intelAttachments {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+            #intelAttachments:empty, #intelFileStatus:empty {
+                display: none;
+            }
+
+            #intelAttachments .file-chip {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                max-width: 100%;
+                padding: 6px 10px;
+                margin-bottom: 8px;
+                border: 1px solid light-dark(#d2d9e2,#344957);
+                border-radius: 12px;
+                font-size: 12px;
+            }
+
+            #intelAttachments .file-name {
+                overflow-wrap: anywhere;
+            }
+
+            #intelAttachments button {
+                border: 0;
+                padding: 2px 6px;
+                background: transparent;
+                box-shadow: none;
+            }
+
+        #intelFileStatus {
+            font-size: 12px;
+            margin: 6px 0;
+        }
+    </style>
+    <style id="learning-workspace-page">
+        body.learning-active #intel {
+            display: none !important;
+        }
+
+        #learningCentre {
+            position: static !important;
+            inset: auto !important;
+            background: transparent !important;
+            padding: 0 !important;
+            z-index: auto !important;
+            display: none !important;
+        }
+
+            #learningCentre.open {
+                display: block !important;
+                flex: 1 0 auto;
+                width: 100%;
+                min-width: 0;
+            }
+
+            #learningCentre .learning-window {
+                width: 100% !important;
+                max-width: none !important;
+                height: auto !important;
+                min-height: 0 !important;
+                max-height: none !important;
+                box-shadow: none !important;
+                overflow: visible !important;
+                border: 1px solid light-dark(#d5dde5,#344957);
+                border-radius: 12px;
+            }
+
+            #learningCentre .learning-body {
+                overflow: visible !important;
+                padding: clamp(14px,2vw,28px);
+            }
+
+            #learningCentre .learning-close {
+                width: auto !important;
+                padding: 0 14px;
+                font-size: 13px;
+                font-weight: 600;
+                white-space: nowrap;
+            }
+
+            #learningCentre .resource-card {
+                background: light-dark(#fff,#192936) !important;
+                border-color: light-dark(#d5dde5,#344957) !important;
+                color: light-dark(#172b4d,#edf4fa) !important;
+                min-height: 180px;
+            }
+
+            #learningCentre .resource-type {
+                background: light-dark(#fff0ce,#49391c) !important;
+                color: light-dark(#704600,#ffe1a0) !important;
+                font-size: 11px !important;
+                font-weight: 750;
+                letter-spacing: .4px;
+            }
+
+            #learningCentre .resource-card h3 {
+                font-size: 16px;
+                color: light-dark(#172b4d,#edf4fa) !important;
+            }
+
+            #learningCentre .resource-card p, #learningCentre .resource-category, #learningCentre .resource-meta {
+                font-size: 12px;
+                color: light-dark(#475569,#bdcbd7) !important;
+            }
+
+            #learningCentre .resource-open {
+                background: transparent !important;
+                color: light-dark(#075985,#8dd5ff) !important;
+                font-size: 12px;
+            }
+
+            #learningCentre .learning-search, #learningCentre .learning-filter {
+                background: light-dark(#fff,#21313f) !important;
+                color: light-dark(#172b4d,#edf4fa) !important;
+                box-shadow: none !important;
+            }
+
+                #learningCentre .learning-search:focus {
+                    outline: none !important;
+                    border-color: #c99535 !important;
+                    box-shadow: none !important;
+                }
+
+            #learningCentre .upload-note {
+                background: light-dark(#fff8e9,#382e1d) !important;
+                color: light-dark(#77551a,#ffe1a0) !important;
+                border-color: light-dark(#f0dfbd,#69532d) !important;
+            }
+
+        @media(max-width:560px) {
+            #learningCentre .resource-grid {
+                grid-template-columns: 1fr;
+            }
+
+            #learningCentre .learning-search {
+                min-width: 0;
+                width: 100%;
+            }
+
+            #learningCentre .learning-head {
+                padding: 14px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/intelligence.css">
+    <style id="celebration-centered">
+        #intelPersonalization {
+            width: min(100%,690px);
+            margin: 12px auto;
+            text-align: center !important;
+        }
+
+            #intelPersonalization[hidden] {
+                display: none !important
+            }
+
+            #intelPersonalization .celebration-centered-card {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: center !important;
+                justify-content: center !important;
+                gap: 10px !important;
+                background: transparent !important;
+                border: 0 !important;
+                padding: 8px 12px 16px !important;
+                width: 100% !important;
+                text-align: center !important;
+            }
+
+                #intelPersonalization .celebration-centered-card button {
+                    border: 1px solid #c99535 !important;
+                    color: light-dark(#805711,#e8c778) !important;
+                    background: transparent !important;
+                    border-radius: 11px !important;
+                    margin: 4px auto !important;
+                }
+
+                #intelPersonalization .celebration-centered-card strong {
+                    font-size: clamp(18px,2.2vw,24px);
+                    color: light-dark(#805711,#e8c778);
+                }
+
+            #intelPersonalization .celebration-art-loop {
+                width: min(100%,340px);
+                height: clamp(105px,19vh,155px);
+                display: block;
+                margin: 0 auto;
+                overflow: visible;
+            }
+
+        .celebration-art-loop .balloon {
+            animation: celebration-float 3s ease-in-out infinite;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .celebration-art-loop .flame {
+            animation: celebration-flicker .65s ease-in-out infinite alternate;
+            transform-box: fill-box;
+            transform-origin: bottom;
+        }
+
+        .celebration-art-loop .confetti {
+            animation: celebration-fall 3.4s linear infinite;
+        }
+
+        @keyframes celebration-float {
+            0%,100% {
+                transform: translateY(0) rotate(-3deg)
+            }
+
+            50% {
+                transform: translateY(-9px) rotate(3deg)
+            }
+        }
+
+        @keyframes celebration-flicker {
+            from {
+                transform: scale(.8,1);
+                opacity: .8
+            }
+
+            to {
+                transform: scale(1.1,.8);
+                opacity: 1
+            }
+        }
+
+        @keyframes celebration-fall {
+            0% {
+                transform: translateY(-15px);
+                opacity: 0
+            }
+
+            15% {
+                opacity: 1
+            }
+
+            85% {
+                opacity: 1
+            }
+
+            100% {
+                transform: translateY(55px);
+                opacity: 0
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .celebration-art-loop * {
+                animation: none !important
+            }
+        }
+
+        #intelPersonalization .intel-featured-event {
+            gap: 5px !important;
+            padding: 4px 8px 8px !important;
+        }
+
+        .featured-event-art {
+            position: relative;
+            width: min(100%,300px);
+            height: clamp(85px,16vh,135px);
+            display: grid;
+            place-items: center;
+        }
+
+        .featured-event-symbol {
+            font-size: clamp(52px,9vh,90px);
+            line-height: 1;
+            animation: featured-float 3s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .featured-event-flag[hidden] {
+            display: none !important;
+        }
+
+        .featured-event-flag {
+            transform-origin: 12% center;
+            animation: cached-flag-wave 3.6s ease-in-out infinite;
+            width: clamp(88px,15vh,125px);
+            height: auto;
+            max-height: 100%;
+            object-fit: contain;
+            filter: url(#intelFlagFabric) drop-shadow(0 3px 5px #0003);
+            border-radius: 2px;
+        }
+
+        .featured-event-art:has(.featured-event-flag:not([hidden])) {
+            height: clamp(76px,13vh,105px);
+            width: min(100%,230px);
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .featured-event-flag {
+                filter: none !important;
+                transform: none !important;
+            }
+        }
+
+        .featured-event-spark {
+            position: absolute;
+            color: #d4ac59;
+            font-size: 12px;
+            font-style: normal;
+            animation: featured-spark 3s ease-in-out infinite;
+        }
+
+        #intelPersonalization .featured-event-date {
+            font-weight: 600;
+            color: light-dark(#805711,#e8c778);
+            margin: 0;
+        }
+
+        #intelPersonalization .intel-featured-event p {
+            margin: 0;
+        }
+
+        @keyframes cached-flag-wave {
+            0%,100% {
+                transform: translateY(0) rotate(-1deg)
+            }
+
+            50% {
+                transform: translateY(-2px) rotate(1deg)
+            }
+        }
+
+        @keyframes featured-float {
+            50% {
+                transform: translateY(-7px)
+            }
+        }
+
+        @keyframes featured-spark {
+            0%,100% {
+                opacity: .15;
+                transform: scale(.7)
+            }
+
+            50% {
+                opacity: .9;
+                transform: scale(1.1)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .featured-event-art * {
+                animation: none !important
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/brand/iqora.css">
+</head>
+<body>
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none" xmlns="http://www.w3.org/2000/svg"><defs><filter id="intelFlagFabric" x="-15%" y="-20%" width="130%" height="140%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.022 0.065" numOctaves="1" seed="8" result="fabric" /><feOffset in="fabric" dx="0" dy="0" result="movingFabric"><animate attributeName="dx" values="-18;0;18;0;-18" dur="3.6s" repeatCount="indefinite" /></feOffset><feDisplacementMap in="SourceGraphic" in2="movingFabric" scale="9" xChannelSelector="R" yChannelSelector="G" /></filter></defs></svg>
+    <div class="app">
+        <header class="topbar">
+            <div class="brand"><div class="brand-mark"><img class="iqora-mark" src="/brand/iqora-icon.svg" alt=""></div><div><div class="brand-name iqora-header-lockup"><span class="iqora-name"><span>IQ</span>ora</span><span>ERP</span></div><div class="brand-sub">Business Workspace</div></div></div>
+            <div class="top-right"><div class="top-meta"><small>WORKSPACE</small><strong>Getting Started</strong></div><div class="top-meta"><small>ACCESS LEVEL</small><strong>Standard User</strong></div><div class="avatar">U</div></div>
+        </header>
+        <div class="layout">
+            <aside class="sidebar">
+                <div class="side-label">YOUR WORKSPACE</div>
+                <div class="nav-link active"><span class="nav-icon">⌂</span>Welcome</div>
+                <div class="nav-link"><span class="nav-icon">▣</span>Getting Started</div>
+                <div class="nav-link"><span class="nav-icon">▤</span>Learning Centre</div>
+                <div class="nav-link"><span class="nav-icon">?</span>Help & Support</div>
+                <div class="side-foot"><span><span class="online">●</span> System Online</span><span>v1.0.0</span></div>
+            </aside>
+            <main>
+                <section class="intel" id="intel">
+                    <div id="intelIntro">
+                        <div class="intel-brand"><img class="iqora-mark" src="/brand/iqora-icon.svg" alt=""></div><h1 class="iqora-dashboard-name"><span class="iqora-name"><span>IQ</span>ora</span></h1><p class="iqora-dashboard-tagline">Your Intelligent Business Partner.</p><section id="intelPersonalization" aria-label="Personalization" hidden></section><h2>How can I help you today?</h2>
+                        <div class="intel-chips"><button data-q="How much did we sell today?">Sales performance</button><button data-q="Show the top products this month">Top products</button><button data-q="How much stock on hand do we have?">Stock on hand</button><button id="intelLibrary">Learning Centre</button></div>
+                    </div>
+                    <div id="intelResult" aria-live="polite" hidden></div>
+                    <form id="intelForm"><label for="intelQuery" class="intel-label">Ask or search your workspace</label><textarea id="intelQuery" autofocus rows="1" maxlength="1000" placeholder="Ask anything about your business..."></textarea><div id="intelAttachments" aria-live="polite"></div><div id="intelFileStatus" role="status"></div><div class="intel-tools"><div class="intel-modes"><button id="intelAttach" type="button" aria-label="Add files and more" title="Add files and more">+</button><input id="intelFiles" type="file" multiple hidden accept=".txt,.csv"></div><div class="intel-modes" role="group" aria-label="Search mode"><button type="button" data-mode="ask" aria-pressed="true">Ask AI</button><button type="button" data-mode="search" aria-pressed="false">Search</button><button type="button" data-mode="learn" aria-pressed="false">Learn</button></div><button type="submit" aria-label="Submit question">↑</button></div></form>
+                </section>
+                <div class="learning-backdrop" id="learningCentre" role="region" aria-labelledby="learningTitle">
+                    <section class="learning-window">
+                        <header class="learning-head">
+                            <div><div class="modal-eyebrow">IQora ERP · KNOWLEDGE HUB</div><h2 id="learningTitle">Learning Centre</h2><p>Find step-by-step guides and learning resources for your everyday work.</p></div>
+                            <button class="learning-close" onclick="closeLearningCentre()" aria-label="Return to Intelligence">← Back</button>
+                        </header>
+                        <div class="learning-toolbar">
+                            <input class="learning-search" id="learningSearch" type="search" placeholder="Search guides, topics or tasks..." oninput="filterLearningResources()">
+                            <select class="learning-filter" id="learningCategory" onchange="filterLearningResources()">
+                                <option value="all">All topics</option>
+                                <option value="Getting Started">Getting Started</option>
+                                <option value="Sales & Customers">Sales & Customers</option>
+                                <option value="Inventory & Products">Inventory & Products</option>
+                                <option value="Purchasing">Purchasing</option>
+                                <option value="Finance">Finance</option>
+                                <option value="Reports">Reports</option>
+                                <option value="System">System</option>
+                            </select>
+                            <div class="learning-admin" id="learningAdmin">
+                                <input type="file" id="learningUploadInput" accept=".pdf,.mp4,.webm,.png,.jpg,.jpeg" hidden onchange="stageLearningResource(this)">
+                                <button class="upload-btn" onclick="document.getElementById('learningUploadInput').click()">＋ Add resource</button>
+                            </div>
+                        </div>
+                        <div class="learning-body">
+                            <div class="learning-intro"><strong>Recommended learning resources</strong><span id="learningCount">6 resources</span></div>
+                            <div class="resource-grid" id="resourceGrid">
+                                <article class="resource-card" data-category="Getting Started" data-search="getting started workspace navigation menus first login"><div class="resource-top"><span class="resource-type">QUICK GUIDE</span><span class="resource-category">Getting Started</span></div><h3>Your first day in IQora ERP</h3><p>Understand your workspace, navigation, permissions and the common actions used across the system.</p><div class="resource-meta"><span>5 min read</span><button class="resource-open" onclick="openGuide('Getting Started')">Open guide →</button></div></article>
+                                <article class="resource-card" data-category="Sales & Customers" data-search="customers customer records quotations sales orders invoices"><div class="resource-top"><span class="resource-type">WORKFLOW</span><span class="resource-category">Sales & Customers</span></div><h3>From customer to invoice</h3><p>Follow the basic sales workflow and learn what to check before saving a sales document.</p><div class="resource-meta"><span>7 min read</span><button class="resource-open" onclick="openGuide('Sales & Customers')">Open guide →</button></div></article>
+                                <article class="resource-card" data-category="Inventory & Products" data-search="inventory product stock on hand stock movements"><div class="resource-top"><span class="resource-type">QUICK GUIDE</span><span class="resource-category">Inventory & Products</span></div><h3>Understanding stock information</h3><p>Learn how to find a product, check stock by store and understand stock movement records.</p><div class="resource-meta"><span>6 min read</span><button class="resource-open" onclick="openGuide('Inventory & Products')">Open guide →</button></div></article>
+                                <article class="resource-card" data-category="Purchasing" data-search="purchasing supplier purchase order goods received"><div class="resource-top"><span class="resource-type">PROCESS</span><span class="resource-category">Purchasing</span></div><h3>Purchasing basics</h3><p>Learn the purpose of supplier records, purchase orders and receiving stock into the business.</p><div class="resource-meta"><span>6 min read</span><button class="resource-open" onclick="openGuide('Purchasing')">Open guide →</button></div></article>
+                                <article class="resource-card" data-category="Finance" data-search="finance cashbook payments receipts financial records"><div class="resource-top"><span class="resource-type">OVERVIEW</span><span class="resource-category">Finance</span></div><h3>Working with financial records</h3><p>Understand common finance terms and why accurate dates, references and amounts matter.</p><div class="resource-meta"><span>8 min read</span><button class="resource-open" onclick="openGuide('Finance')">Open guide →</button></div></article>
+                                <article class="resource-card" data-category="Reports" data-search="reports filters export date range sales reporting"><div class="resource-top"><span class="resource-type">QUICK GUIDE</span><span class="resource-category">Reports</span></div><h3>Finding and using reports</h3><p>Choose a report, apply filters, check results and share information responsibly.</p><div class="resource-meta"><span>5 min read</span><button class="resource-open" onclick="openGuide('Reports & Insights')">Open guide →</button></div></article>
+                            </div>
+                            <div class="learning-empty" id="learningEmpty">No resources match your search. Try another keyword or topic.</div>
+                            <div class="upload-note"><strong>For administrators:</strong> resource publishing can be connected to your BackOffice API so uploaded PDFs, videos and screenshots are stored centrally and become available to the right user roles. The current page provides the interface only; selected files are not yet uploaded to a server.</div>
+                        </div>
+                    </section>
+                </div>
+
+                <footer class="footer"><span>IQora ERP · Business Management Platform</span><span>© IQora ERP</span></footer>
+            </main>
+        </div>
+    </div>
+    <div class="modal-backdrop" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeGuide()">
+        <div class="modal erp-modal"><div class="modal-eyebrow">IQora ERP LEARNING CENTRE</div><h2 id="modalTitle">Getting Started</h2><p id="modalText">This guide will help you understand the main areas of IQora ERP.</p><div id="modalSteps" class="modal-steps"></div><div class="modal-tip" id="modalTip"></div><div class="modal-actions"><button class="secondary" onclick="closeGuide()">Close guide</button></div></div>
+    </div>
+
+    <script>
+        const guideContent = {
+            "Getting Started": { text: "A simple route to becoming comfortable with IQora ERP. Take these steps in order and ask your supervisor if you are unsure about a transaction.", steps: ["Look at the main menu and identify the sections available to your role.", "Open a screen and learn how to search, open a record and return to the previous screen.", "Learn the meaning of the common actions: Add, Edit, Save, Reject and Close.", "Before saving, check the customer or product, dates, quantities and values."], tip: "Good practice: do not share your login, and never save a transaction if you are unsure what it will post." },
+            "System Overview": { text: "IQora ERP connects day-to-day business activities. Your menu is tailored to the permissions assigned to your user account.", steps: ["Use the navigation menu to open an authorised module.", "Use search and filters to find the records you need.", "Follow your organisation's approval and transaction procedures.", "Sign out or lock your workstation when you leave it unattended."], tip: "Some menus and reports may not be visible to every user. This is expected and helps protect business information." },
+            "Sales & Customers": { text: "A typical sales workflow moves from selecting the right customer to preparing and checking the sales document.", steps: ["Search for the customer and confirm the correct account is selected.", "Check customer details, delivery information and applicable terms.", "Add the correct products, quantities and authorised pricing.", "Review totals, tax and discounts before saving or submitting the document."], tip: "Always confirm the customer and document type before posting. Follow your company's process for quotations, orders, invoices and credit notes." },
+            "Inventory & Products": { text: "Inventory screens help you identify products and understand the stock information recorded by the business.", steps: ["Search using the product code, barcode or description.", "Confirm that the selected item is the correct product and unit of measure.", "Review available stock and the relevant store or warehouse.", "Use only authorised stock adjustment or transfer processes, and include a clear reason where required."], tip: "Do not assume that physical stock and system stock are the same. Report differences and follow the approved stock-count procedure." },
+            "Reports & Insights": { text: "Reports help you review business activity. The information available depends on your role and permissions.", steps: ["Choose the report that answers the question you are investigating.", "Set the correct date range, store or other available filters.", "Run the report and check that the filters match your request.", "Review totals and detail rows before exporting or sharing the report."], tip: "Treat reports as business information. Share or export them only with people authorised to receive them." },
+            "Purchasing": { text: "Purchasing workflows help the business order goods from suppliers and receive them accurately.", steps: ["Confirm the correct supplier and agreed purchasing details.", "Check the product codes, descriptions, quantities and prices on the purchase order.", "When goods arrive, compare the delivery with the order and record shortages or damage.", "Complete receiving steps only when the quantities and documents have been checked."], tip: "Do not receive goods that have not physically arrived. Follow your organisation's process for discrepancies and supplier claims." },
+            "Finance": { text: "Financial records support accurate tracking of money received, money paid and balances owed.", steps: ["Select the correct transaction type and financial account.", "Enter the correct date, reference and amount.", "Check the supporting document before saving.", "Follow approval rules for payments, journals and adjustments."], tip: "Financial transactions can affect reports and balances. Do not post corrections unless you are authorised." },
+            "All learning guides": { text: "Follow this recommended learning path to build confidence with the system.", steps: ["Start with Getting Started and learn the navigation.", "Learn the daily workflow for your role, such as sales or customer maintenance.", "Understand the product and stock information you work with.", "Finish by learning how to run and interpret the reports available to you."], tip: "Training content can be expanded with your company's own procedures, screenshots and short videos." },
+            "User Guide": { text: "The user guide should be your first reference for standard procedures and common questions.", steps: ["Find the section that matches the task you need to complete.", "Read the required steps before entering or changing information.", "Check any approval requirements or warnings.", "If the guide does not cover your situation, ask your supervisor before proceeding."], tip: "You can connect this button to your organisation's full user manual or knowledge base." },
+            "Contact Support": { text: "Contact your internal system administrator or support team when you cannot complete a task or believe your access is incorrect.", steps: ["Describe the screen or module where the issue occurs.", "Include the steps that led to the problem and the exact error message.", "Provide the document number or record reference where appropriate.", "Do not send passwords or confidential customer information in an unsecured message."], tip: "For permission requests, ask your manager to approve the specific module or action you need." }
+        };
+        function openGuide(topic) {
+            const guide = guideContent[topic] || guideContent["Getting Started"];
+            document.getElementById("modalTitle").textContent = topic;
+            document.getElementById("modalText").textContent = guide.text;
+            document.getElementById("modalSteps").innerHTML = guide.steps.map((step, i) => `<div class="modal-step"><span>${i + 1}</span><p>${step}</p></div>`).join("");
+            document.getElementById("modalTip").innerHTML = "<strong>Good to know</strong> · " + guide.tip;
+            document.getElementById("guideModal").classList.add("open");
+        }
+        function closeGuide() { document.getElementById("guideModal").classList.remove("open") }
+        function updateProgress() {
+            const boxes = [...document.querySelectorAll(".step input")];
+            const done = boxes.filter(x => x.checked).length;
+            document.getElementById("progressLabel").textContent = done + " of 3 complete";
+            document.getElementById("progressBar").style.width = (done / 3 * 100) + "%";
+        }
+
+        function openLearningCentre() {
+            const panel = document.getElementById("learningCentre");
+            panel.classList.add("open");
+            document.body.classList.add("learning-active");
+            document.getElementById("intel").inert = true;
+            document.getElementById("learningSearch").value = "";
+            document.getElementById("learningCategory").value = "all";
+            filterLearningResources();
+            // The upload control is shown only to users with the dedicated content-management permission.
+            try {
+                const permissions = window.parent && window.parent.BackOfficePermissions;
+                if (permissions && permissions.has && permissions.has("ERPManageLearningContent")) {
+                    document.getElementById("learningAdmin").classList.add("visible");
+                }
+            } catch (e) { console.warn("Learning Centre permission check unavailable.", e); }
+            document.getElementById("learningSearch").focus({ preventScroll: true });
+        }
+        function closeLearningCentre() { if (!document.body.classList.contains("learning-active")) return; document.getElementById("learningCentre").classList.remove("open"); document.body.classList.remove("learning-active"); document.getElementById("intel").inert = false; document.getElementById("intelQuery").focus({ preventScroll: true }); }
+        function filterLearningResources() {
+            const query = (document.getElementById("learningSearch").value || "").toLowerCase().trim();
+            const category = document.getElementById("learningCategory").value;
+            const cards = [...document.querySelectorAll("#resourceGrid .resource-card")];
+            let shown = 0;
+            cards.forEach(card => {
+                const matchesCategory = category === "all" || card.dataset.category === category;
+                const matchesText = (card.dataset.search + " " + card.innerText).toLowerCase().includes(query);
+                card.style.display = matchesCategory && matchesText ? "flex" : "none";
+                if (matchesCategory && matchesText) shown++;
+            });
+            document.getElementById("learningCount").textContent = shown + " resource" + (shown === 1 ? "" : "s");
+            document.getElementById("learningEmpty").style.display = shown ? "none" : "block";
+        }
+        function stageLearningResource(input) {
+            const file = input.files && input.files[0];
+            if (!file) return;
+            const grid = document.getElementById("resourceGrid");
+            const card = document.createElement("article");
+            card.className = "resource-card";
+            card.dataset.category = "System";
+            card.dataset.search = (file.name + " uploaded resource").toLowerCase();
+            const type = file.type.startsWith("video/") ? "VIDEO" : file.type.startsWith("image/") ? "IMAGE" : "DOCUMENT";
+            const size = (file.size / 1024 / 1024).toFixed(2) + " MB";
+            card.innerHTML = '<div class="resource-top"><span class="resource-type">PENDING ' + type + '</span><span class="resource-category">System</span></div><h3></h3><p>This file has been selected in this browser session. Connect the upload API to publish it to the shared Learning Centre.</p><div class="resource-meta"><span>' + size + '</span><span>Not published</span></div>';
+            card.querySelector("h3").textContent = file.name;
+            grid.prepend(card);
+            document.getElementById("learningCategory").value = "all";
+            document.getElementById("learningSearch").value = "";
+            filterLearningResources();
+            input.value = "";
+        }
+
+        document.addEventListener("keydown", e => { if (e.key === "Escape") { if (document.getElementById("guideModal").classList.contains("open")) closeGuide(); else closeLearningCentre(); } });</script>
+
+    <script id="dashboard-hero-theme-switch">
+        (function () {
+            const root = document.documentElement;
+            const body = document.body;
+
+            function detectDashboardTheme() {
+                const nodes = [root, body];
+                let theme = "";
+
+                for (const node of nodes) {
+                    if (!node) continue;
+                    const dataTheme = (
+                        node.getAttribute("data-theme") ||
+                        node.getAttribute("data-bs-theme") ||
+                        node.getAttribute("data-color-scheme") ||
+                        ""
+                    ).toLowerCase();
+
+                    const classNames = (typeof node.className === "string" ? node.className : "").toLowerCase();
+                    const combined = dataTheme + " " + classNames;
+
+                    if (/light|day-mode|theme-light/.test(combined)) { theme = "light"; break; }
+                    if (/dark|night-mode|theme-dark/.test(combined)) { theme = "dark"; }
+                }
+
+                if (!theme) {
+                    try {
+                        const saved = (localStorage.getItem("erp-theme") ||
+                            localStorage.getItem("theme") ||
+                            localStorage.getItem("backoffice_theme") || "").toLowerCase();
+                        if (/light/.test(saved)) theme = "light";
+                        else if (/dark/.test(saved)) theme = "dark";
+                    } catch (_) { }
+                }
+
+                // The dashboard defaults to the existing dark ERP workspace.
+                theme = theme || "dark";
+                root.setAttribute("data-dashboard-theme", theme);
+                body.setAttribute("data-dashboard-theme", theme);
+            }
+
+            detectDashboardTheme();
+            const observer = new MutationObserver(detectDashboardTheme);
+            observer.observe(root, { attributes: true, attributeFilter: ["class", "data-theme", "data-bs-theme", "data-color-scheme", "style"] });
+            observer.observe(body, { attributes: true, attributeFilter: ["class", "data-theme", "data-bs-theme", "data-color-scheme", "style"] });
+            window.addEventListener("storage", detectDashboardTheme);
+        })();</script>
+
+    <script src="/js/intelligence.js"></script>
+    <script src="/js/intelligence-personalization.js"></script>
+    <script id="celebration-layout-enhancement">
+        (() => {
+            const root = document.getElementById('intelPersonalization'); if (!root) return;
+            const svgNS = 'http://www.w3.org/2000/svg';
+            function art() {
+                const el = document.createElementNS(svgNS, 'svg'); el.setAttribute('viewBox', '0 0 340 155'); el.setAttribute('class', 'celebration-art-loop'); el.setAttribute('aria-hidden', 'true');
+                el.innerHTML = `<ellipse cx="170" cy="143" rx="66" ry="5" fill="#748798" opacity=".35"/>`;
+                const balloons = [[45, 38, '#dfb65d'], [82, 62, '#72b1d5'], [257, 62, '#dc91ae'], [294, 38, '#dfb65d']];
+                balloons.forEach(([x, y, c], i) => { el.innerHTML += `<g class="balloon" style="animation-delay:${-i * .7}s"><path d="M${x} ${y + 20} q-12 15 0 26 t-3 24" fill="none" stroke="${c}" opacity=".75"/><ellipse cx="${x}" cy="${y}" rx="17" ry="23" fill="${c}"/><ellipse cx="${x - 6}" cy="${y - 7}" rx="4" ry="9" fill="white" opacity=".3"/><path d="M${x} ${y + 21} l-4 6 h8z" fill="${c}"/></g>` });
+                el.innerHTML += `<rect x="117" y="105" width="106" height="35" rx="5" fill="#c79760"/><rect x="131" y="78" width="78" height="32" rx="4" fill="#e5b97d"/><path d="M131 83 H209 V92 H131Z" fill="#fff0cc"/><path d="M117 105 H223 V112 Q216 124 208 112 Q200 124 192 112 Q184 124 176 112 Q168 124 160 112 Q152 124 144 112 Q136 124 128 112 Q121 121 117 112Z" fill="#fff0cc"/>`;
+                [151, 170, 189].forEach((x, i) => { el.innerHTML += `<rect x="${x - 3}" y="58" width="6" height="20" rx="2" fill="#f7d28a"/><path class="flame" style="animation-delay:${-i * .2}s" d="M${x} 42 q-10 13 0 15 q10 -2 0 -15" fill="#ffca61"/>` });
+                for (let i = 0; i < 28; i++) { const x = 8 + (i * 47) % 324, y = 5 + (i * 29) % 83; el.innerHTML += `<rect class="confetti" x="${x}" y="${y}" width="3" height="6" rx="1" fill="${['#dfb65d', '#72b1d5', '#dc91ae'][i % 3]}" style="animation-delay:${-i * .23}s"/>`; } return el;
+            }
+            function enhance() {
+                if (root.hidden) return; const btn = [...root.querySelectorAll('button')].find(b => /dismiss celebration/i.test(b.textContent)); if (!btn) return;
+                let card = btn.parentElement; while (card.parentElement !== root && !/happy birthday/i.test(card.textContent)) card = card.parentElement;
+                if (!/happy birthday/i.test(card.textContent)) return;
+                if (card.classList.contains('celebration-centered-card')) return;
+                // Preserve the original dismiss button and its handlers; use the existing API-rendered message.
+                const title = [...card.querySelectorAll('*')].find(e => e.children.length === 0 && /happy birthday/i.test(e.textContent));
+                const message = [...card.querySelectorAll('*')].find(e => e.children.length === 0 && /wishing you/i.test(e.textContent));
+                if (!title) return; const heading = document.createElement('strong'); heading.textContent = title.textContent.trim(); const copy = document.createElement('div'); copy.textContent = message?.textContent.trim() || 'Wishing you a wonderful birthday.';
+                card.classList.add('celebration-centered-card'); card.replaceChildren(art(), heading, copy, btn);
+                for (const e of root.querySelectorAll('*')) { if (!card.contains(e) && !e.contains(card) && e.children.length === 0 && /happy birthday/i.test(e.textContent)) e.hidden = true; }
+                root.style.textAlign = 'center';
+            }
+            new MutationObserver(enhance).observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] }); enhance();
+        })();
+    </script>
+    <script>
+        (function () {
+            const q = document.getElementById('intelQuery'), picker = document.getElementById('intelFiles'), list = document.getElementById('intelAttachments'), status = document.getElementById('intelFileStatus');
+            const files = window.intelSelectedFiles = [];
+            const allowed = /\.(csv|txt)$/i;
+            function render() { list.replaceChildren(); files.forEach((file, i) => { const chip = document.createElement('div'); chip.className = 'file-chip'; const name = document.createElement('span'); name.className = 'file-name'; name.textContent = file.name + ' · ' + Math.max(1, Math.ceil(file.size / 1024)) + ' KB'; const remove = document.createElement('button'); remove.type = 'button'; remove.textContent = '×'; remove.setAttribute('aria-label', 'Remove ' + file.name); remove.onclick = () => { files.splice(i, 1); render(); q.focus({ preventScroll: true }); }; chip.append(name, remove); list.append(chip); }); }
+            document.getElementById('intelAttach').onclick = () => picker.click();
+            picker.onchange = () => { const errors = []; for (const f of picker.files) { if (!allowed.test(f.name)) { errors.push(f.name + ': unsupported format'); continue; } if (f.size > 4096) { errors.push(f.name + ': exceeds 4 KB'); continue; } if (files.some(x => x.name === f.name && x.size === f.size && x.lastModified === f.lastModified)) continue; if (files.length >= 1) { errors.push('Maximum one file'); break; } files.push(f); } picker.value = ''; render(); status.textContent = errors.join(' · '); q.focus({ preventScroll: true }); };
+            function focusSearch() { if (document.activeElement === document.body || document.activeElement === document.documentElement || document.activeElement === q) q.focus({ preventScroll: true }); }
+            if (document.readyState === 'complete') focusSearch(); else window.addEventListener('load', focusSearch, { once: true });
+        })();
+    </script>
+</body>
+</html>

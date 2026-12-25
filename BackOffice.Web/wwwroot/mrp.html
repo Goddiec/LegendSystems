@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Material Requirements Planning | IQora</title>
+    <style>
+        :root {
+            --navy: #183653;
+            --navy2: #244b70;
+            --gold: #c69a42;
+            --bg: #f3f5f8;
+            --panel: #fff;
+            --line: #dce3eb;
+            --text: #263445;
+            --muted: light-dark(var(--erp-muted), #718096);
+            --blue: #2f6fae;
+            --green: #23845b;
+            --red: #c34d4d;
+            --orange: #c27a25;
+            --shadow: 0 2px 8px rgba(24,54,83,.07);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font-family: "Segoe UI",Arial,sans-serif;
+            color: var(--text);
+            font-size: 13px
+        }
+
+        .page {
+            padding: 18px 22px 28px;
+            max-width: 1700px;
+            margin: auto
+        }
+
+        .titlebar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            border: 1px solid #e3e8ef;
+            border-radius: 10px;
+            padding: 13px 17px;
+            box-shadow: var(--shadow)
+        }
+
+        .title-left {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .title-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: #edf3f8;
+            color: light-dark(var(--erp-text), var(--navy));
+            display: grid;
+            place-items: center;
+            font-size: 19px
+        }
+
+        h1 {
+            font-size: 17px;
+            letter-spacing: .35px;
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 700
+        }
+
+        .subtitle {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 3px
+        }
+
+        .title-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .gold-line {
+            height: 3px;
+            background: var(--gold);
+            border-radius: 3px;
+            margin: 9px 2px 15px
+        }
+
+        button, select, input {
+            font: inherit
+        }
+
+        .btn {
+            border: 1px solid #cfd8e2;
+            background: #fff;
+            color: #34465a;
+            border-radius: 5px;
+            padding: 7px 11px;
+            cursor: pointer;
+            font-weight: 600
+        }
+
+            .btn:hover {
+                background: #f4f7fa
+            }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: #fff
+            }
+
+                .btn.primary:hover {
+                    background: var(--navy2)
+                }
+
+            .btn.gold {
+                background: #fff9ed;
+                border-color: #e7d4ac;
+                color: #8a6420
+            }
+
+            .btn.small {
+                padding: 5px 9px;
+                font-size: 12px
+            }
+
+        .tabs {
+            display: flex;
+            gap: 4px;
+            border-bottom: 1px solid var(--line);
+            margin-bottom: 14px
+        }
+
+        .tab {
+            padding: 10px 15px;
+            color: #65758a;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            cursor: pointer
+        }
+
+            .tab.active {
+                color: light-dark(var(--erp-text), var(--navy));
+                border-color: var(--gold)
+            }
+
+        .filters {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 13px 14px;
+            display: grid;
+            grid-template-columns: repeat(6,minmax(130px,1fr)) auto;
+            gap: 10px;
+            align-items: end;
+            box-shadow: var(--shadow);
+            margin-bottom: 14px
+        }
+
+        .field label {
+            display: block;
+            color: #64748b;
+            font-size: 11px;
+            font-weight: 700;
+            margin: 0 0 5px
+        }
+
+        .field input, .field select {
+            width: 100%;
+            height: 32px;
+            border: 1px solid #ccd6e1;
+            border-radius: 4px;
+            padding: 5px 8px;
+            background: #fff;
+            color: #334155;
+            outline: none
+        }
+
+            .field input:focus, .field select:focus {
+                border-color: #6d9bc5;
+                box-shadow: 0 0 0 2px #e5f0fa
+            }
+
+        .filter-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: flex-end
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(5,1fr);
+            gap: 11px;
+            margin-bottom: 14px
+        }
+
+        .kpi {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 14px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden
+        }
+
+            .kpi:before {
+                content: "";
+                position: absolute;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                width: 3px;
+                background: #8aa6bf
+            }
+
+            .kpi.warn:before {
+                background: var(--orange)
+            }
+
+            .kpi.danger:before {
+                background: var(--red)
+            }
+
+            .kpi.good:before {
+                background: var(--green)
+            }
+
+        .kpi-label {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .3px
+        }
+
+        .kpi-value {
+            font-size: 23px;
+            font-weight: 700;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin: 5px 0 2px
+        }
+
+        .kpi-note {
+            font-size: 11px;
+            color: light-dark(var(--erp-muted), #8491a1)
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0,1.8fr) minmax(280px,.8fr);
+            gap: 14px;
+            align-items: start
+        }
+
+        .panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 14px;
+            overflow: hidden
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 14px;
+            border-bottom: 1px solid #e8edf2
+        }
+
+        .panel-title {
+            font-weight: 700;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 13px
+        }
+
+        .panel-sub {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 3px
+        }
+
+        .panel-body {
+            padding: 13px 14px
+        }
+
+        .run-box {
+            background: #f7f9fb;
+            border: 1px solid #e2e8ef;
+            border-radius: 6px;
+            padding: 12px
+        }
+
+        .run-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px
+        }
+
+            .run-grid .field input, .run-grid .field select {
+                height: 31px
+            }
+
+        .run-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 11px;
+            gap: 8px
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            border-radius: 20px;
+            padding: 4px 8px;
+            font-size: 10px;
+            font-weight: 700;
+            background: #eef2f6;
+            color: #65758a
+        }
+
+            .status:before {
+                content: "";
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: currentColor
+            }
+
+            .status.green {
+                background: #e9f6ef;
+                color: #218052
+            }
+
+            .status.amber {
+                background: #fff4df;
+                color: #a86b18
+            }
+
+            .status.red {
+                background: #fdeeee;
+                color: #b74242
+            }
+
+        .progress {
+            height: 6px;
+            background: #e8edf2;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px
+        }
+
+            .progress span {
+                display: block;
+                height: 100%;
+                width: 68%;
+                background: var(--gold);
+                border-radius: 10px
+            }
+
+        .legend {
+            display: flex;
+            gap: 13px;
+            flex-wrap: wrap;
+            font-size: 11px;
+            color: light-dark(var(--erp-muted), #718096)
+        }
+
+        .dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            margin-right: 5px
+        }
+
+        .table-toolbar {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .search {
+            height: 29px;
+            border: 1px solid #d2dbe5;
+            border-radius: 4px;
+            padding: 4px 8px;
+            width: 180px
+        }
+
+        .table-wrap {
+            overflow: auto
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 850px
+        }
+
+        th {
+            background: #f6f8fa;
+            color: #65758a;
+            text-align: left;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .35px;
+            padding: 10px 9px;
+            border-bottom: 1px solid var(--line);
+            white-space: nowrap
+        }
+
+        td {
+            padding: 10px 9px;
+            border-bottom: 1px solid #edf0f4;
+            white-space: nowrap;
+            font-size: 12px
+        }
+
+        tbody tr:hover {
+            background: #f8fafc
+        }
+
+        tbody tr.selected {
+            background: #f1f6fb
+        }
+
+        .item-code {
+            font-weight: 700;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .item-desc {
+            color: #758397;
+            font-size: 11px;
+            margin-top: 2px
+        }
+
+        .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 4px 7px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700
+        }
+
+            .pill.short {
+                background: #fff0e9;
+                color: #b65c2d
+            }
+
+            .pill.ok {
+                background: light-dark(var(--erp-success-surface), #e9f6ef);
+                color: #218052
+            }
+
+            .pill.plan {
+                background: #eaf2fb;
+                color: #326c9f
+            }
+
+        .row-actions {
+            display: flex;
+            gap: 5px
+        }
+
+        .empty {
+            padding: 28px;
+            text-align: center;
+            color: light-dark(var(--erp-muted), #8491a1)
+        }
+
+        .insight {
+            display: flex;
+            gap: 9px;
+            padding: 10px 0;
+            border-bottom: 1px solid #edf0f4
+        }
+
+            .insight:last-child {
+                border-bottom: 0
+            }
+
+        .insight-icon {
+            width: 27px;
+            height: 27px;
+            border-radius: 6px;
+            display: grid;
+            place-items: center;
+            background: #f0f4f8;
+            color: light-dark(var(--erp-text), var(--navy));
+            flex: 0 0 auto
+        }
+
+        .insight strong {
+            display: block;
+            color: #34465a;
+            font-size: 12px;
+            margin-bottom: 3px
+        }
+
+        .insight span {
+            font-size: 11px;
+            color: #7b8795;
+            line-height: 1.45
+        }
+
+        .mini-table {
+            width: 100%;
+            min-width: 0
+        }
+
+            .mini-table td {
+                padding: 8px 2px;
+                border-bottom: 1px solid #edf0f4
+            }
+
+                .mini-table td:last-child {
+                    text-align: right;
+                    font-weight: 700
+                }
+
+        .footer-note {
+            font-size: 10px;
+            color: light-dark(var(--erp-muted), #8a96a5);
+            padding: 9px 14px;
+            border-top: 1px solid #edf0f4
+        }
+
+        .toast {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            background: #203d59;
+            color: #fff;
+            padding: 11px 15px;
+            border-radius: 6px;
+            box-shadow: 0 5px 18px #0002;
+            display: none;
+            z-index: 10
+        }
+
+        @media(max-width:1100px) {
+            .filters {
+                grid-template-columns: repeat(3,1fr)
+            }
+
+            .filter-actions {
+                grid-column: span 3
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr
+            }
+
+            .kpis {
+                grid-template-columns: repeat(3,1fr)
+            }
+        }
+
+        @media(max-width:650px) {
+            .page {
+                padding: 10px
+            }
+
+            .titlebar {
+                align-items: flex-start;
+                gap: 10px;
+                flex-direction: column
+            }
+
+            .filters {
+                grid-template-columns: repeat(2,1fr)
+            }
+
+            .filter-actions {
+                grid-column: span 2
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2,1fr)
+            }
+
+            .tabs {
+                overflow: auto
+            }
+
+            .tab {
+                white-space: nowrap;
+                padding: 9px 11px
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+</head>
+<body>
+    <div class="page">
+        <header class="titlebar">
+            <div class="title-left">
+                <div class="title-icon">▦</div>
+                <div><h1>MATERIAL REQUIREMENTS PLANNING</h1><div class="subtitle">MRP Control Centre · Demand, supply and replenishment planning</div></div>
+            </div>
+            <div class="title-actions">
+                <button class="btn" onclick="showToast('MRP workspace refreshed')">↻ Refresh</button>
+                <button class="btn gold" onclick="showToast('Export will be connected to your reporting service')">⇩ Export</button>
+                <button class="btn primary" onclick="runMrp()">▶ Run MRP</button>
+            </div>
+        </header>
+        <div class="gold-line"></div>
+
+        <nav class="tabs">
+            <div class="tab active" data-tab="overview">Planning Overview</div>
+            <div class="tab" data-tab="requirements">Material Requirements</div>
+            <div class="tab" data-tab="proposals">Order Proposals</div>
+            <div class="tab" data-tab="exceptions">Exceptions</div>
+        </nav>
+
+        <section class="filters">
+            <div class="field"><label>Planning Scenario</label><select id="scenario"><option>Standard replenishment</option><option>Seasonal forecast</option><option>Manual planning</option></select></div>
+            <div class="field"><label>Store / Warehouse</label><select id="warehouse"><option value="all">All locations</option><option>Main Warehouse">Main Warehouse</option><option>Store 01">Store 01</option><option>Store 02">Store 02</option></select></div>
+            <div class="field"><label>Supplier</label><select id="supplier"><option value="all">All suppliers</option><option>ABC Building Supplies</option><option>Prime Industrial</option><option>National Hardware</option></select></div>
+            <div class="field"><label>Planning From</label><input type="date" id="dateFrom" value="2026-11-09"></div>
+            <div class="field"><label>Planning Horizon</label><select id="horizon"><option>30 Days</option><option selected>60 Days</option><option>90 Days</option><option>180 Days</option></select></div>
+            <div class="field"><label>Include Items</label><select id="itemScope"><option>All active items</option><option>Purchased items</option><option>Manufactured items</option><option>Items with shortages</option></select></div>
+            <div class="filter-actions"><button class="btn small" onclick="resetFilters()">Reset</button><button class="btn primary small" onclick="applyFilters()">Apply Filters</button></div>
+        </section>
+
+        <section class="kpis">
+            <div class="kpi"><div class="kpi-label">Items Planned</div><div class="kpi-value" id="kpiItems">248</div><div class="kpi-note">Active items in planning scope</div></div>
+            <div class="kpi danger"><div class="kpi-label">Shortage Items</div><div class="kpi-value" id="kpiShort">18</div><div class="kpi-note">Projected stock below requirement</div></div>
+            <div class="kpi warn"><div class="kpi-label">Purchase Proposals</div><div class="kpi-value" id="kpiPurchase">32</div><div class="kpi-note">Suggested replenishment orders</div></div>
+            <div class="kpi"><div class="kpi-label">Production Proposals</div><div class="kpi-value" id="kpiProduction">7</div><div class="kpi-note">Suggested production orders</div></div>
+            <div class="kpi good"><div class="kpi-label">Projected Coverage</div><div class="kpi-value">42 <small style="font-size:13px">days</small></div><div class="kpi-note">Weighted stock cover estimate</div></div>
+        </section>
+
+        <div class="content-grid">
+            <main>
+                <section class="panel">
+                    <div class="panel-head">
+                        <div><div class="panel-title">Material Planning Results</div><div class="panel-sub">Projected inventory position against demand within the selected horizon</div></div>
+                        <div class="table-toolbar"><input class="search" id="search" placeholder="Search item code or description..." oninput="renderRows()"><button class="btn small" onclick="selectShortages()">Shortages only</button></div>
+                    </div>
+                    <div class="panel-body" style="padding-bottom:8px">
+                        <div class="legend">
+                            <span><i class="dot" style="background:#c34d4d"></i>Shortage</span>
+                            <span><i class="dot" style="background:#23845b"></i>Sufficient stock</span>
+                            <span><i class="dot" style="background:#3d79ad"></i>Planned replenishment</span>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th style="width:30px"><input type="checkbox" id="selectAll" onchange="toggleAll(this)"></th><th>Item</th><th>Type</th><th>Warehouse</th><th class="num">On Hand</th><th class="num">On Order</th><th class="num">Forecast Demand</th><th class="num">Available After Demand</th><th>Status</th><th>Action</th></tr></thead>
+                            <tbody id="resultsBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="footer-note">Sample planning data for layout demonstration. Quantities and proposals will be calculated from your ERP inventory, sales history, open POs and BOM data.</div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-head"><div><div class="panel-title">Order Proposals</div><div class="panel-sub">Suggested replenishment actions generated by the planning run</div></div><button class="btn small primary" onclick="createSelected()">Create Selected Orders</button></div>
+                    <div class="table-wrap">
+                        <table style="min-width:650px">
+                            <thead><tr><th><input type="checkbox" id="proposalAll" onchange="toggleProposals(this)"></th><th>Proposal</th><th>Item</th><th>Supplier / Source</th><th class="num">Suggested Qty</th><th>Required Date</th><th>Status</th></tr></thead>
+                            <tbody id="proposalBody">
+                                <tr><td><input type="checkbox" class="proposal-check"></td><td><b>PR-000184</b></td><td>GYB-1200 · Gypsum Board 12.5mm</td><td>ABC Building Supplies</td><td class="num">450</td><td>2026-11-18</td><td><span class="pill plan">Purchase</span></td></tr>
+                                <tr><td><input type="checkbox" class="proposal-check"></td><td><b>PR-000185</b></td><td>TRK-064 · Track 64mm</td><td>Prime Industrial</td><td class="num">220</td><td>2026-11-20</td><td><span class="pill plan">Purchase</span></td></tr>
+                                <tr><td><input type="checkbox" class="proposal-check"></td><td><b>PP-000027</b></td><td>STU-092 · Stud 92mm</td><td>In-house production</td><td class="num">300</td><td>2026-11-22</td><td><span class="pill ok">Production</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="footer-note">Creating orders is a demonstration action only; integration with your purchase order and production modules comes next.</div>
+                </section>
+            </main>
+
+            <aside>
+                <section class="panel">
+                    <div class="panel-head"><div><div class="panel-title">MRP Run Control</div><div class="panel-sub">Planning parameters and execution</div></div><span class="status green" id="runStatus">Ready</span></div>
+                    <div class="panel-body">
+                        <div class="run-box">
+                            <div class="run-grid">
+                                <div class="field"><label>Run Date</label><input type="date" id="runDate" value="2026-11-09"></div>
+                                <div class="field"><label>Horizon</label><select><option>60 days</option><option>30 days</option><option>90 days</option></select></div>
+                                <div class="field"><label>Safety Stock</label><select><option>Respect safety stock</option><option>Ignore safety stock</option></select></div>
+                                <div class="field"><label>Reorder Policy</label><select><option>Min / Max</option><option>Fixed quantity</option><option>Lot for lot</option></select></div>
+                            </div>
+                            <div class="run-footer"><span style="font-size:11px;color:#718096">Last run: Not connected</span><button class="btn primary small" onclick="runMrp()">Run Planning</button></div>
+                            <div class="progress" id="runProgress" style="display:none"><span></span></div>
+                        </div>
+                        <div style="margin-top:14px;font-weight:700;font-size:11px;color:#64748b;text-transform:uppercase">Planning logic</div>
+                        <div class="insight"><div class="insight-icon">1</div><div><strong>Net requirements</strong><span>Demand less available stock, scheduled receipts and safety stock.</span></div></div>
+                        <div class="insight"><div class="insight-icon">2</div><div><strong>Lead-time scheduling</strong><span>Calculate order release dates using supplier or production lead times.</span></div></div>
+                        <div class="insight"><div class="insight-icon">3</div><div><strong>Lot sizing</strong><span>Apply MOQ, order multiples and item replenishment rules.</span></div></div>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-head"><div><div class="panel-title">Planning Exceptions</div><div class="panel-sub">Items requiring attention</div></div><span class="status amber">3 alerts</span></div>
+                    <div class="panel-body">
+                        <div class="insight"><div class="insight-icon" style="color:#b65c2d">!</div><div><strong>Supplier lead time missing</strong><span>4 items have no supplier lead-time setup.</span></div></div>
+                        <div class="insight"><div class="insight-icon" style="color:#b65c2d">!</div><div><strong>Minimum order quantity</strong><span>2 proposals need MOQ adjustment.</span></div></div>
+                        <div class="insight"><div class="insight-icon" style="color:#b65c2d">!</div><div><strong>Bill of materials incomplete</strong><span>1 manufactured item has a missing component.</span></div></div>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <div class="panel-head"><div class="panel-title">Supply Summary</div></div>
+                    <div class="panel-body">
+                        <table class="mini-table">
+                            <tr><td>Purchase requirements</td><td>32 items</td></tr>
+                            <tr><td>Production requirements</td><td>7 items</td></tr>
+                            <tr><td>Transfer requirements</td><td>5 items</td></tr>
+                            <tr><td>Items with excess stock</td><td>14 items</td></tr>
+                        </table>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script>const materials = [
+ {code:"GYB-1200",desc:"Gypsum Board 12.5mm",type:"Purchased",warehouse:"Main Warehouse",on:180,order:100,demand:520,status:"Shortage",supplier:"ABC Building Supplies",qty:450,date:"2026-11-18"},
+ {code:"TRK-064",desc:"Track 64mm x 3m",type:"Purchased",warehouse:"Main Warehouse",on:90,order:0,demand:260,status:"Shortage",supplier:"Prime Industrial",qty:220,date:"2026-11-20"},
+ {code:"STU-092",desc:"Stud 92mm x 3m",type:"Manufactured",warehouse:"Main Warehouse",on:420,order:0,demand:300,status:"Sufficient",supplier:"In-house production",qty:0,date:""},
+ {code:"SCW-025",desc:"Drywall Screws 25mm",type:"Purchased",warehouse:"Store 01",on:2400,order:1000,demand:1800,status:"Sufficient",supplier:"National Hardware",qty:0,date:""},
+ {code:"JNT-090",desc:"Jointing Compound 20kg",type:"Purchased",warehouse:"Store 02",on:45,order:0,demand:130,status:"Shortage",supplier:"ABC Building Supplies",qty:100,date:"2026-11-16"},
+ {code:"ANG-025",desc:"Corner Angle 25mm",type:"Purchased",warehouse:"Main Warehouse",on:600,order:200,demand:350,status:"Sufficient",supplier:"Prime Industrial",qty:0,date:""},
+ {code:"STU-064",desc:"Stud 64mm x 3m",type:"Manufactured",warehouse:"Store 01",on:70,order:0,demand:190,status:"Shortage",supplier:"In-house production",qty:150,date:"2026-11-22"}
+];
+let shortagesOnly=false;
+function renderRows(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const wh=document.getElementById('warehouse').value;
+ const supplier=document.getElementById('supplier').value;
+ const rows=materials.filter(x=>(!shortagesOnly||x.status==="Shortage")&&(wh==="all"||x.warehouse===wh)&&(supplier==="all"||x.supplier===supplier)&&(`${x.code} ${x.desc}`.toLowerCase().includes(q)));
+ document.getElementById('resultsBody').innerHTML=rows.map(x=>`<tr>
+ <td><input type="checkbox" class="material-check" value="${x.code}"></td>
+ <td><div class="item-code">${x.code}</div><div class="item-desc">${x.desc}</div></td>
+ <td>${x.type}</td><td>${x.warehouse}</td>
+ <td class="num">${x.on.toLocaleString()}</td><td class="num">${x.order.toLocaleString()}</td><td class="num">${x.demand.toLocaleString()}</td>
+ <td class="num" style="font-weight:700;color:${x.on+x.order-x.demand<0?'#bd4b4b':'#23845b'}">${(x.on+x.order-x.demand).toLocaleString()}</td>
+ <td><span class="pill ${x.status==='Shortage'?'short':'ok'}">${x.status}</span></td>
+ <td><button class="btn small" onclick="showToast('Open item planning: ${x.code}')">View</button></td></tr>`).join('')||'<tr><td colspan="10" class="empty">No materials match the selected filters.</td></tr>';
+}
+function toggleAll(el){document.querySelectorAll('.material-check').forEach(x=>x.checked=el.checked)}
+function toggleProposals(el){document.querySelectorAll('.proposal-check').forEach(x=>x.checked=el.checked)}
+function selectShortages(){shortagesOnly=!shortagesOnly;renderRows();showToast(shortagesOnly?'Showing shortage items':'Showing all matching items')}
+function applyFilters(){renderRows();showToast('Planning filters applied')}
+function resetFilters(){document.getElementById('warehouse').value='all';document.getElementById('supplier').value='all';document.getElementById('search').value='';shortagesOnly=false;renderRows();showToast('Filters reset')}
+function runMrp(){
+ const s=document.getElementById('runStatus'),p=document.getElementById('runProgress');
+ s.textContent='Running';s.className='status amber';p.style.display='block';
+ setTimeout(()=>{s.textContent='Completed';s.className='status green';p.style.display='none';showToast('Demo MRP run completed. Connect the API to calculate live requirements.')},900);
+}
+function createSelected(){
+ const count=[...document.querySelectorAll('.proposal-check')].filter(x=>x.checked).length;
+ if(!count){showToast('Select at least one order proposal');return}
+ showToast(`${count} proposal(s) selected. API integration required to create orders.`);
+}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3000)}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');showToast(t.textContent+' view selected')}));
+renderRows();</script>
+</body>
+</html>

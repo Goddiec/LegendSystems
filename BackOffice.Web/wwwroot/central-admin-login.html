@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in | IQora Works Admin</title>
+    <script src="js/erp-theme.js"></script>
+    <link rel="stylesheet" href="css/erp-theme.css">
+    <link rel="stylesheet" href="css/central-registration.css">
+    <link rel="stylesheet" href="css/platform-otp.css?v=1">
+    <script defer src="js/api-config.js?v=iqora-production-routing-1"></script>
+    <script defer src="js/central-admin.js?v=20261210-otp-countdown"></script>
+    <style>
+        body.platform-signin { grid-template-rows: auto 1fr; gap: 1rem; }
+        .platform-site-navigation { justify-self: stretch; display: flex; justify-content: flex-end; }
+        .website-return {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .6rem .9rem;
+            border: 1px solid #f4b51b;
+            border-radius: 8px;
+            background: #08152f;
+            color: #f4b51b;
+            text-decoration: none;
+            font-weight: 650;
+        }
+        .website-return:hover { background: #172b4d; color: #fff; }
+        .website-return:focus-visible { outline: 2px solid #f4b51b; outline-offset: 3px; }
+
+        /* Keep branding readable in both ERP themes. */
+        html body.platform-signin .auth-shell .auth-brand p.eyebrow {
+            background: transparent !important;
+            color: #cbd5e1 !important;
+            border: 0 !important;
+            box-shadow: none !important;
+        }
+    </style>
+    <link rel="icon" href="/brand/iqora-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/brand/iqora.css">
+</head>
+<body class="platform-signin">
+    <nav class="platform-site-navigation" aria-label="Website">
+        <a class="website-return" href="https://iqora.co.za/"><span aria-hidden="true">←</span> Return to Website</a>
+    </nav>
+    <main class="auth-shell">
+        <aside class="auth-brand iqora-login-brand">
+            <div class="iqora-login-lockup"><span class="iqora-name"><span>IQ</span>ora</span><span class="iqora-product">ERP</span><p>Your Intelligent Business Partner.</p><a href="https://iqora.co.za/">iqora.co.za</a></div>
+            <div>
+                <p class="eyebrow">Control centre</p><h2>Platform administration</h2>
+                <p>Sign in with a platform account and its assigned verification method.</p>
+            </div>
+        </aside>
+        <section class="auth-panel">
+            <a class="back-link" href="https://erp.iqora.co.za/central-login.html">← Return to Web sign-in</a>
+            <h1>Administrator sign-in</h1>
+            <form id="platform-login" class="auth-form">
+                <label>Email address <input type="email" name="email" autocomplete="username" required maxlength="254"></label>
+                <label>Password <input type="password" name="password" autocomplete="current-password" required maxlength="128"></label>
+                <label id="factor-field" hidden>
+                    Authenticator or recovery code
+                    <input name="code" autocomplete="one-time-code" maxlength="68">
+                </label>
+                <p id="setup-info" class="field-note" hidden></p>
+                <button type="submit" class="primary-action">Continue</button>
+            </form>
+            <form id="platform-email" class="auth-form" hidden>
+                <div class="otp-heading">
+                    <div class="otp-shield" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6z" /><path d="m8 12 3 3 5-6" /></svg></div>
+                    <h2>Verify your identity</h2>
+                    <p class="field-note" id="email-delivery"></p>
+                    <strong id="email-destination"></strong>
+                </div>
+                <label class="otp-label" for="platform-otp-code">Six-digit verification code</label>
+                <div class="otp-entry">
+                    <div class="otp-cells" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                    <input id="platform-otp-code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required aria-describedby="email-expiry">
+                </div>
+                <p id="email-expiry" class="field-note otp-expiry"></p>
+                <button type="submit" class="primary-action">Verify and sign in</button>
+                <button type="button" id="email-resend" class="secondary-action">Resend verification code</button>
+                <a class="back-link otp-return" href="central-admin-login.html">← Return to sign-in</a>
+            </form>
+            <p id="admin-feedback" role="status" aria-live="polite" class="feedback" hidden></p>
+            <pre id="recovery-codes" hidden></pre>
+            <a id="enrollment-return" class="back-link" href="central-admin-login.html" hidden>Return to sign-in</a>
+        </section>
+    </main>
+</body>
+</html>

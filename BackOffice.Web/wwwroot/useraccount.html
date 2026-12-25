@@ -1,0 +1,2025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IQora ERP | User Account Maintenance</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy-deep: #10213b;
+            --navy-mid: #243d63;
+            --gold: light-dark(var(--erp-warning-text), #c99535);
+            --gold-light: #f7edda;
+            --page: #f2f5f9;
+            --surface: #ffffff;
+            --surface-soft: light-dark(var(--erp-muted), #f8fafc);
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text: #1e293b;
+            --muted: light-dark(var(--erp-muted), #718096);
+            --green: #16845b;
+            --red: #c74755;
+            --control-height: 32px;
+            --radius-sm: 6px;
+            --radius-md: 9px;
+            --radius-lg: 13px;
+            --shadow-soft: 0 2px 8px rgba(22, 39, 66, .045);
+            --shadow-card: 0 4px 16px rgba(22, 39, 66, .055);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            font: 12px "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background: var(--page);
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        .product-page {
+            min-height: 100vh;
+            height: 100vh;
+            overflow: auto;
+            overflow-x: hidden;
+            padding: 16px 19px;
+            background: var(--page);
+        }
+
+        /* Page heading */
+        .p-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 15px 17px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .p-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0 0 5px;
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .p-head h1 {
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 21px;
+            line-height: 1.25;
+            font-weight: 750;
+            letter-spacing: -.35px;
+        }
+
+        .p-sub {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .p-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border: 1px solid #cce9da;
+            border-radius: 20px;
+            background: #eff9f3;
+            color: #14764f;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* Toolbar */
+        .p-toolbar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0 0;
+            padding: 8px 9px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .p-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 31px;
+            padding: 0 9px;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            background: #f4f6f9;
+            color: #34445b;
+            font-size: 11px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background .16s ease, border-color .16s ease, transform .16s ease;
+        }
+
+            .p-btn:hover {
+                background: #eaf0f7;
+                border-color: #d6dfeb;
+            }
+
+            .p-btn:active, .p-small-btn:active {
+                transform: translateY(1px);
+            }
+
+        .p-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 18px;
+            height: 18px;
+            border-radius: 5px;
+            background: #64748b;
+            color: #fff;
+            font-size: 12px;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .p-close .p-icon, .p-delete .p-icon {
+            background: var(--red);
+        }
+
+        .p-add .p-icon, .p-save .p-icon {
+            background: var(--green);
+        }
+
+        .p-reject {
+            background: #f4f5f7;
+            border-color: #e1e6ed;
+        }
+
+        .p-search {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            width: min(290px, 100%);
+            height: 32px;
+            padding: 0 9px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            background: #fff;
+            color: var(--muted);
+            transition: border-color .15s ease, box-shadow .15s ease;
+        }
+
+            .p-search:focus-within {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 3px rgba(201, 149, 53, .12);
+            }
+
+        /* Consistent compact controls */
+        .product-page input,
+        .product-page select,
+        .product-page textarea {
+            width: 100%;
+            min-width: 0;
+            height: var(--control-height);
+            padding: 5px 8px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm) !important;
+            background: #fff;
+            color: var(--text);
+            outline: none;
+            box-shadow: none;
+            transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+        }
+
+            .product-page input:hover,
+            .product-page select:hover,
+            .product-page textarea:hover {
+                border-color: #aab8ca;
+            }
+
+            .product-page input:focus,
+            .product-page select:focus,
+            .product-page textarea:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 3px rgba(201, 149, 53, .13);
+            }
+
+            .product-page input:disabled,
+            .product-page input[readonly] {
+                background: #f3f6f9;
+                color: #64748b;
+                border-color: #e2e8f0;
+            }
+
+        .product-page textarea {
+            height: auto;
+            min-height: 62px;
+            resize: vertical;
+        }
+
+        .p-search input {
+            height: 28px;
+            padding-left: 2px;
+            border: 0;
+            box-shadow: none !important;
+        }
+
+            .p-search input:focus {
+                border: 0;
+            }
+
+        /* Top-level form layout */
+        .p-main-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 17px;
+            padding: 12px 0 13px;
+        }
+
+            .p-main-grid > div {
+                min-width: 0;
+                padding: 12px 13px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-lg);
+                background: var(--surface);
+                box-shadow: var(--shadow-soft);
+            }
+
+        .p-section-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0 0 10px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .p-fields {
+            display: grid;
+            grid-template-columns: 100px minmax(0, 1fr);
+            gap: 7px 9px;
+            align-items: center;
+        }
+
+            .p-fields label, .p-field label {
+                color: #52627a;
+                font-size: 11px;
+                font-weight: 600;
+            }
+
+        .p-inline {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 7px;
+            align-items: center;
+        }
+
+            .p-inline.two {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        .p-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            color: #52627a;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+            .p-check input,
+            .p-check-grid input {
+                width: 14px !important;
+                height: 14px !important;
+                min-height: 14px;
+                margin: 0;
+                padding: 0;
+                accent-color: var(--gold);
+            }
+
+        .p-actions {
+            display: flex;
+            gap: 7px;
+            margin-top: 8px;
+        }
+
+        .p-small-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 29px;
+            height: 29px;
+            padding: 0 10px;
+            border: 1px solid var(--navy);
+            border-radius: var(--radius-sm);
+            background: var(--navy);
+            color: light-dark(var(--erp-text), #fff);
+            font-size: 10px;
+            font-weight: 650;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background .15s ease, border-color .15s ease, transform .15s ease;
+        }
+
+            .p-small-btn:hover {
+                background: var(--navy-mid);
+                border-color: var(--navy-mid);
+            }
+
+            .p-small-btn.alt {
+                border-color: var(--border-strong);
+                background: #fff;
+                color: #34445b;
+            }
+
+                .p-small-btn.alt:hover {
+                    background: #f3f6fa;
+                }
+
+        /* Tabs */
+        .p-tabs-title {
+            margin: 0 0 7px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .p-tabs {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            padding: 5px 5px 0;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            background: #f5f7fa;
+            scrollbar-width: thin;
+        }
+
+        .p-tab {
+            flex: 1 0 auto;
+            min-width: 88px;
+            min-height: 34px;
+            padding: 6px 9px;
+            border: 1px solid transparent;
+            border-bottom: 2px solid transparent;
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            background: transparent;
+            color: #53627a;
+            font-size: 11px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background .15s ease, color .15s ease;
+        }
+
+            .p-tab:hover {
+                background: #eaf0f7;
+                color: light-dark(var(--erp-text), var(--navy));
+            }
+
+            .p-tab.active {
+                border-color: var(--border);
+                border-bottom: 2px solid var(--gold);
+                background: #fff;
+                color: light-dark(var(--erp-text), var(--navy));
+            }
+
+        .p-panel {
+            display: none;
+            padding: 13px 12px 10px;
+            border: 1px solid var(--border);
+            border-top: 0;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+            .p-panel.active {
+                display: block;
+            }
+
+        .p-grid-two {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 16px;
+        }
+
+        .p-card {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+            .p-card h3 {
+                margin: 0 0 10px;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 12px;
+                font-weight: 750;
+            }
+
+        .p-field {
+            display: grid;
+            grid-template-columns: 125px minmax(0, 1fr);
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 7px;
+        }
+
+            .p-field input, .p-field select {
+                max-width: 430px;
+            }
+
+        .p-field-pair-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 14px;
+            align-items: center;
+            margin-bottom: 7px;
+        }
+
+        .p-field.p-field-pair {
+            grid-template-columns: 125px minmax(0, 1fr);
+            gap: 8px;
+            margin-bottom: 0;
+            min-width: 0;
+        }
+
+        .p-field-pair-row > .p-field:nth-child(2) {
+            grid-template-columns: 70px minmax(0, 1fr);
+        }
+
+        .p-field.p-field-pair input {
+            width: 100%;
+            max-width: none;
+            min-width: 0;
+        }
+
+        .p-check-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px 13px;
+            padding: 11px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface-soft);
+        }
+
+            .p-check-grid label {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                color: #43536e;
+                font-size: 11px;
+            }
+
+        /* Tables */
+        .p-table-wrap {
+            width: 100%;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+        }
+
+        .product-page table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 11px;
+        }
+
+        .product-page th {
+            padding: 8px 9px;
+            background: var(--navy);
+            color: light-dark(var(--erp-text), #fff);
+            text-align: left;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+            .product-page th:first-child {
+                border-top-left-radius: 5px;
+            }
+
+            .product-page th:last-child {
+                border-top-right-radius: 5px;
+            }
+
+        .product-page td {
+            padding: 7px 9px;
+            border-bottom: 1px solid #e7ecf2;
+            white-space: nowrap;
+        }
+
+        .product-page tbody tr:nth-child(even) {
+            background: #f7f9fb;
+        }
+
+        .product-page tbody tr:hover {
+            background: #eef4fa;
+        }
+
+        .product-page tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .product-page tfoot td {
+            background: #edf2f8;
+            font-weight: 750;
+        }
+
+        .p-table-actions {
+            display: flex;
+            gap: 7px;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+
+        .p-green {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff;
+        }
+
+            .p-green:hover {
+                background: #116b49;
+                border-color: #116b49;
+            }
+
+        .p-red {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+        }
+
+            .p-red:hover {
+                background: #a93644;
+                border-color: #a93644;
+            }
+
+        .p-reorder {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(90px, 130px));
+            gap: 9px;
+            margin-bottom: 12px;
+        }
+
+            .p-reorder label {
+                display: block;
+                margin-bottom: 5px;
+                color: #52627c;
+                font-size: 10px;
+                font-weight: 650;
+            }
+
+        .p-image-box {
+            display: grid;
+            place-items: center;
+            min-height: 250px;
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius-md);
+            background: #f8fafc;
+            color: light-dark(var(--erp-muted), #8793a5);
+        }
+
+            .p-image-box img {
+                display: none;
+                max-width: 100%;
+                max-height: 320px;
+                object-fit: contain;
+            }
+
+        .p-note {
+            margin: 0 0 9px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .p-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 11px 0 2px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Classification toolbar */
+        .classification-toolbar {
+            display: grid;
+            grid-template-columns: minmax(90px, 1fr) 32px auto auto;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+            width: 100%;
+        }
+
+            .classification-toolbar input {
+                width: 100%;
+                min-width: 0;
+                max-width: none;
+            }
+
+            .classification-toolbar button {
+                height: 29px;
+                min-height: 29px;
+                min-width: 0;
+                padding: 0 9px;
+                white-space: nowrap;
+                font-size: 10px;
+            }
+
+            .classification-toolbar .classification-search {
+                width: 32px;
+                padding: 0;
+            }
+
+        fieldset.p-card {
+            min-width: 0;
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+            fieldset.p-card legend {
+                padding: 0 6px;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-weight: 700;
+            }
+
+        @media (max-width: 1100px) {
+            .p-field-pair-row {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 7px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .p-main-grid, .p-grid-two {
+                grid-template-columns: 1fr;
+            }
+
+            .p-search {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .p-reorder {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .classification-toolbar {
+                grid-template-columns: minmax(80px, 1fr) 32px;
+            }
+
+                .classification-toolbar button[data-action="active-stores"],
+                .classification-toolbar button[data-action="alternative-barcodes"] {
+                    grid-row: 2;
+                }
+        }
+
+        @media (max-width: 560px) {
+            .product-page {
+                padding: 10px;
+            }
+
+            .p-head {
+                padding: 12px;
+                align-items: flex-start;
+            }
+
+                .p-head h1 {
+                    font-size: 18px;
+                }
+
+            .p-status {
+                display: none;
+            }
+
+            .p-fields, .p-field {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+
+            .p-check-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .p-toolbar {
+                gap: 5px;
+            }
+
+            .p-btn {
+                padding: 0 7px;
+            }
+
+            .p-field-pair-row > .p-field:nth-child(2) input {
+                width: 100%;
+                max-width: none;
+            }
+
+            .p-panel {
+                padding: 10px 8px;
+            }
+        }
+
+        /* Keep paired secondary inputs within their available column */
+        .p-field-pair-row > .p-field:nth-child(2) input {
+            width: 100%;
+            max-width: 175px;
+        }
+
+        .user-fields {
+            display: grid;
+            grid-template-columns: 105px minmax(0,1fr);
+            gap: 8px 10px;
+            align-items: center;
+        }
+
+            .user-fields label {
+                color: #52627a;
+                font-size: 11px;
+                font-weight: 600;
+            }
+
+            .user-fields .p-check {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                color: #52627a;
+                font-size: 11px;
+                font-weight: 600;
+            }
+
+                .user-fields .p-check input {
+                    width: 14px;
+                    height: 14px;
+                    accent-color: var(--gold);
+                }
+
+            .user-fields .wide {
+                grid-column: 1 / -1;
+            }
+
+            .user-fields .wide-row {
+                display: grid;
+                grid-template-columns: 105px minmax(0,1fr);
+                gap: 10px;
+                align-items: center;
+            }
+
+            .user-fields .check-row {
+                grid-column: 2;
+                display: flex;
+                gap: 18px;
+                flex-wrap: wrap;
+                padding-top: 4px;
+            }
+
+            .user-fields .note {
+                grid-column: 2;
+                margin-top: -4px;
+                color: var(--muted);
+                font-size: 10px;
+            }
+
+            .user-fields input[type="checkbox"] {
+                width: 14px;
+                height: 14px;
+            }
+
+        .p-main-grid {
+            grid-template-columns: minmax(0,1.25fr) minmax(260px,.75fr);
+        }
+
+        .user-side-card {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+            .user-side-card .p-card {
+                padding: 13px;
+            }
+
+        .user-status-line {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface-soft);
+        }
+
+            .user-status-line strong {
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 11px;
+            }
+
+        @media(max-width:900px) {
+            .p-main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:560px) {
+            .user-fields {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+                .user-fields .wide-row {
+                    grid-template-columns: 1fr;
+                    gap: 4px;
+                }
+
+                .user-fields .check-row, .user-fields .note {
+                    grid-column: 1;
+                }
+        }
+    </style>
+    <style>
+        /* Simple BackOffice confirmation dialog */
+        .confirm-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15,27,46,.38);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10010;
+            padding: 18px
+        }
+
+            .confirm-overlay.show {
+                display: flex
+            }
+
+        .confirm-dialog {
+
+            background: #fff;
+            border: 1px solid #dbe3ee;
+            border-radius: 10px;
+            box-shadow: 0 18px 55px rgba(15,27,46,.22);
+            overflow: hidden;
+            animation: confirmIn .14s ease-out
+        }
+
+        @keyframes confirmIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px) scale(.985)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        .confirm-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 17px 10px
+        }
+
+        .confirm-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #fff4e5;
+            color: light-dark(var(--erp-warning-text), #bd7b16);
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex: none
+        }
+
+        .confirm-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #172b4d
+        }
+
+        .confirm-message {
+            padding: 0 17px 17px 57px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.55
+        }
+
+        .confirm-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 11px 15px;
+            background: #f8fafc;
+            border-top: 1px solid #e8edf3
+        }
+
+            .confirm-actions button {
+                height: 31px;
+                padding: 0 13px;
+                border-radius: 6px;
+                font: 600 11px "Segoe UI",Arial,sans-serif;
+                cursor: pointer
+            }
+
+        .confirm-cancel {
+            background: #fff;
+            border: 1px solid #d7e0eb;
+            color: #334155
+        }
+
+        .confirm-ok {
+            background: #c74755;
+            border: 1px solid #c74755;
+            color: #fff
+        }
+
+        .confirm-actions button:focus-visible {
+            outline: 2px solid #8aa9d6;
+            outline-offset: 2px
+        }
+    </style>
+
+    <style>
+        /* BackOffice navy-and-gold page loading overlay */
+        #productLoadingOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 20000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15, 27, 46, .38);
+            backdrop-filter: blur(2px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .18s ease, visibility .18s ease;
+        }
+
+            #productLoadingOverlay.is-visible {
+                opacity: 1;
+                visibility: visible;
+            }
+
+            #productLoadingOverlay .product-loading-card {
+                min-width: 230px;
+                padding: 24px 30px;
+                border: 1px solid #e2e8f0;
+                border-radius: 12px;
+                background: #fff;
+                box-shadow: 0 18px 50px rgba(15, 27, 46, .18);
+                text-align: center;
+            }
+
+            #productLoadingOverlay .product-loading-spinner {
+                width: 38px;
+                height: 38px;
+                margin: 0 auto 13px;
+                border: 4px solid #e8edf4;
+                border-top-color: light-dark(var(--erp-border), #172b4d);
+                border-right-color: #c99535;
+                border-radius: 50%;
+                animation: productLoadingSpin .8s linear infinite;
+            }
+
+            #productLoadingOverlay .product-loading-title {
+                color: #172b4d;
+                font-size: 13px;
+                font-weight: 700;
+            }
+
+            #productLoadingOverlay .product-loading-message {
+                margin-top: 5px;
+                color: #718096;
+                font-size: 11px;
+            }
+
+        @keyframes productLoadingSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+
+    <div id="userListingModal" aria-hidden="true">
+        <div class="user-listing-dialog erp-modal" role="dialog" aria-modal="true" aria-label="Select user">
+            <iframe id="userListingFrame" title="User listing" src="about:blank"></iframe>
+        </div>
+    </div>
+
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="user-account-page-theme-fix">
+        /* User Account Maintenance — consistent BackOffice dark theme */
+        #userAccountPage {
+            --ua-bg: light-dark(var(--erp-surface), #172a36);
+            --ua-panel: light-dark(var(--erp-surface), #1b303d);
+            --ua-panel-raised: light-dark(var(--erp-surface), #203746);
+            --ua-control: light-dark(var(--erp-input), #263d4b);
+            --ua-border: light-dark(var(--erp-border), #38515f);
+            --ua-border-soft: light-dark(var(--erp-border), #304957);
+            --ua-text: light-dark(var(--erp-text), #f4f7fb);
+            --ua-muted: light-dark(var(--erp-muted), #c1ced8);
+            --ua-gold: light-dark(var(--erp-warning-text), #e0ad4d);
+            color: var(--ua-text);
+            background: var(--ua-bg);
+        }
+
+            #userAccountPage .p-head,
+            #userAccountPage .p-toolbar,
+            #userAccountPage .p-main-grid > div,
+            #userAccountPage .p-card,
+            #userAccountPage .user-status-line {
+                background: var(--ua-panel) !important;
+                border-color: var(--ua-border) !important;
+                color: var(--ua-text) !important;
+                box-shadow: none;
+            }
+
+                #userAccountPage .p-head h1,
+                #userAccountPage .p-section-title,
+                #userAccountPage .p-tabs-title,
+                #userAccountPage .user-status-line strong,
+                #userAccountPage .p-card h3,
+                #userAccountPage fieldset.p-card legend {
+                    color: light-dark(var(--erp-text), #fff) !important;
+                }
+
+            #userAccountPage .p-sub,
+            #userAccountPage .p-note,
+            #userAccountPage .user-fields label,
+            #userAccountPage .user-fields .p-check,
+            #userAccountPage .p-fields label,
+            #userAccountPage .p-field label,
+            #userAccountPage .p-check,
+            #userAccountPage .p-reorder label,
+            #userAccountPage .p-card,
+            #userAccountPage .user-fields .note {
+                color: var(--ua-muted) !important;
+            }
+
+            #userAccountPage .p-eyebrow {
+                color: var(--ua-gold) !important;
+            }
+
+            #userAccountPage input:not([type="checkbox"]):not([type="radio"]),
+            #userAccountPage select,
+            #userAccountPage textarea,
+            #userAccountPage .p-search {
+                background: var(--ua-control) !important;
+                color: light-dark(var(--erp-text), #fff) !important;
+                border: 1px solid var(--ua-border) !important;
+            }
+
+                #userAccountPage input::placeholder,
+                #userAccountPage textarea::placeholder,
+                #userAccountPage .p-search input::placeholder {
+                    color: light-dark(var(--erp-muted), #aebdc8) !important;
+                    opacity: 1;
+                }
+
+            #userAccountPage .user-search-button {
+                flex: 0 0 30px;
+                width: 30px;
+                height: 28px;
+                display: inline-grid;
+                place-items: center;
+                padding: 0;
+                border: 1px solid light-dark(var(--erp-border), #466273);
+                border-radius: 6px;
+                background: #087fb8;
+                color: #fff;
+                font-size: 17px;
+                line-height: 1;
+                cursor: pointer;
+            }
+
+                #userAccountPage .user-search-button:hover {
+                    background: #0995d5;
+                    border-color: #55b8e4;
+                }
+
+            #userAccountPage input:disabled,
+            #userAccountPage input[readonly] {
+                background: light-dark(var(--erp-input), #203542) !important;
+                color: light-dark(var(--erp-muted), #c4d0d9) !important;
+                border-color: var(--ua-border-soft) !important;
+            }
+
+            #userAccountPage select option {
+                background: var(--ua-panel);
+                color: light-dark(var(--erp-text), #fff);
+            }
+
+            #userAccountPage .p-search {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                width: min(330px, 100%);
+                min-width: 220px;
+                height: 34px;
+                padding: 0 10px;
+                margin-left: auto;
+                border-radius: 8px;
+            }
+
+                #userAccountPage .p-search input {
+                    flex: 1;
+                    min-width: 0;
+                    width: 100%;
+                    height: 30px;
+                    padding: 0 2px;
+                    background: transparent !important;
+                    border: 0 !important;
+                    color: light-dark(var(--erp-text), #fff) !important;
+                    outline: none;
+                    box-shadow: none !important;
+                }
+
+                #userAccountPage .p-search:focus-within,
+                #userAccountPage input:focus,
+                #userAccountPage select:focus,
+                #userAccountPage textarea:focus {
+                    border-color: var(--ua-gold) !important;
+                    box-shadow: 0 0 0 2px rgba(224,173,77,.16) !important;
+                }
+
+            #userAccountPage .p-status {
+                flex: 0 0 auto;
+                padding: 7px 12px;
+                border: 1px solid #356b59 !important;
+                border-radius: 20px;
+                background: light-dark(var(--erp-surface), #193f37) !important;
+                color: light-dark(var(--erp-muted), #9ce2c2) !important;
+                font-weight: 700;
+            }
+
+            #userAccountPage .p-btn {
+                background: light-dark(var(--erp-surface), #2a4352);
+                border-color: light-dark(var(--erp-border), #3b5665);
+                color: light-dark(var(--erp-text), #f5f8fb);
+            }
+
+                #userAccountPage .p-btn:hover {
+                    background: light-dark(var(--erp-surface-raised), #355365);
+                    border-color: #597485;
+                }
+
+            #userAccountPage .p-reject {
+                background: light-dark(var(--erp-surface), #2a3e4b);
+                border-color: light-dark(var(--erp-border), #405866);
+                color: light-dark(var(--erp-text), #f5f8fb);
+            }
+
+            #userAccountPage .p-icon {
+                color: #fff;
+            }
+
+            #userAccountPage .p-small-btn.alt {
+                background: light-dark(var(--erp-surface), #2a4352);
+                border-color: var(--ua-border);
+                color: light-dark(var(--erp-text), #fff);
+            }
+
+            #userAccountPage .p-check input,
+            #userAccountPage .user-fields input[type="checkbox"] {
+                accent-color: var(--ua-gold);
+            }
+
+            #userAccountPage .user-status-line {
+                min-height: 38px;
+            }
+
+            #userAccountPage #statusText {
+                color: light-dark(var(--erp-text), #e3edf4) !important;
+            }
+
+            #userAccountPage .p-main-grid {
+                grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr);
+                gap: 14px;
+            }
+
+            #userAccountPage .user-fields {
+                grid-template-columns: 98px minmax(0, 1fr);
+                gap: 8px 10px;
+            }
+
+            #userAccountPage .user-side-card {
+                min-width: 0;
+            }
+
+                #userAccountPage .user-side-card .p-card {
+                    width: 100%;
+                }
+
+            #userAccountPage .user-fields .note {
+                grid-column: 2;
+                line-height: 1.45;
+            }
+
+            #userAccountPage button:disabled {
+                opacity: .55;
+                cursor: not-allowed;
+            }
+
+        @media (max-width: 900px) {
+            #userAccountPage .p-main-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            #userAccountPage .p-search {
+                order: 10;
+                width: 100%;
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 560px) {
+            #userAccountPage {
+                padding: 10px;
+            }
+
+                #userAccountPage .p-head {
+                    align-items: flex-start;
+                    flex-direction: column;
+                }
+
+                #userAccountPage .p-status {
+                    display: inline-flex;
+                }
+
+                #userAccountPage .user-fields {
+                    grid-template-columns: minmax(0, 1fr);
+                    gap: 5px;
+                }
+
+                    #userAccountPage .user-fields .note {
+                        grid-column: 1;
+                    }
+
+                #userAccountPage .p-toolbar .p-btn {
+                    flex: 1 1 auto;
+                }
+        }
+    </style>
+
+
+    <style id="user-listing-modal-css">
+        #userListingModal {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(3, 12, 19, .78);
+            backdrop-filter: blur(3px);
+        }
+
+            #userListingModal.is-open {
+                display: flex;
+            }
+
+            #userListingModal .user-listing-dialog {
+
+
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                border: 1px solid light-dark(var(--erp-border), #456171);
+                border-radius: 12px;
+                background: light-dark(var(--erp-surface), #172a36);
+                box-shadow: 0 24px 70px rgba(0,0,0,.55);
+            }
+
+            #userListingModal .user-listing-modal-header {
+                display: none;
+                min-height: 0;
+                display: none;
+                align-items: center;
+                justify-content: space-between;
+                padding: 6px 12px;
+                border-bottom: 1px solid light-dark(var(--erp-border), #38515f);
+                background: light-dark(var(--erp-surface), #1b303d);
+                color: light-dark(var(--erp-text), #fff);
+                font-weight: 700;
+            }
+
+            #userListingModal .user-listing-modal-close {
+                width: 30px;
+                height: 28px;
+                border: 1px solid light-dark(var(--erp-border), #466273);
+                border-radius: 6px;
+                background: light-dark(var(--erp-surface), #2a4352);
+                color: light-dark(var(--erp-text), #fff);
+                cursor: pointer;
+            }
+
+            #userListingModal iframe {
+                display: block;
+                width: 100%;
+                flex: 1;
+                min-height: 0;
+                border: 0;
+                background: light-dark(var(--erp-surface), #172a36);
+            }
+
+        @media(max-width:650px) {
+            #userListingModal {
+                padding: 6px;
+            }
+
+                #userListingModal .user-listing-dialog {
+
+                }
+        }
+    </style>
+
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+
+<body>
+
+    <div id="productLoadingOverlay" role="status" aria-live="polite" aria-hidden="true">
+        <div class="product-loading-card">
+            <div class="product-loading-spinner"></div>
+            <div class="product-loading-title">Please wait</div>
+            <div class="product-loading-message" id="productLoadingMessage">Loading user accounts...</div>
+        </div>
+    </div>
+
+    <div class="confirm-overlay" id="deleteConfirmOverlay" aria-hidden="true">
+        <div class="confirm-dialog erp-modal erp-modal--compact" role="alertdialog" aria-modal="true"
+             aria-labelledby="deleteConfirmTitle" aria-describedby="deleteConfirmMessage">
+            <div class="confirm-head">
+                <div class="confirm-icon" aria-hidden="true">!</div>
+                <div class="confirm-title" id="deleteConfirmTitle">Confirm action</div>
+            </div>
+            <div class="confirm-message" id="deleteConfirmMessage">Are you sure you want to continue?</div>
+            <div class="confirm-actions">
+                <button type="button" class="confirm-cancel" id="deleteConfirmCancel">Cancel</button>
+                <button type="button" class="confirm-ok" id="deleteConfirmOk">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Same navy-and-gold loading overlay and custom confirmation dialog used by Process Customer.
+        (function () {
+            const overlay = document.getElementById("productLoadingOverlay");
+            const message = document.getElementById("productLoadingMessage");
+            let activeRequests = 0;
+            let showTimer = null;
+
+            function showLoading(text) {
+                activeRequests++;
+                if (message && text) message.textContent = text;
+                if (showTimer) return;
+                showTimer = setTimeout(function () {
+                    showTimer = null;
+                    if (activeRequests > 0 && overlay) {
+                        overlay.classList.add("is-visible");
+                        overlay.setAttribute("aria-hidden", "false");
+                    }
+                }, 180);
+            }
+
+            function hideLoading() {
+                activeRequests = Math.max(0, activeRequests - 1);
+                if (activeRequests === 0) {
+                    if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+                    if (overlay) {
+                        overlay.classList.remove("is-visible");
+                        overlay.setAttribute("aria-hidden", "true");
+                    }
+                }
+            }
+
+            window.showPageLoading = function (text) { showLoading(text || "Loading user accounts..."); };
+            window.hidePageLoading = hideLoading;
+
+            const originalFetch = window.fetch.bind(window);
+            window.fetch = function (...args) {
+                showLoading("Loading user accounts...");
+                let request;
+                try { request = originalFetch(...args); }
+                catch (error) { hideLoading(); throw error; }
+                return Promise.resolve(request).finally(hideLoading);
+            };
+        })();
+
+        (function () {
+            const overlay = document.getElementById("deleteConfirmOverlay");
+            if (!overlay) return;
+
+            const title = overlay.querySelector("#deleteConfirmTitle");
+            const message = overlay.querySelector("#deleteConfirmMessage");
+            const ok = overlay.querySelector("#deleteConfirmOk");
+            const cancel = overlay.querySelector("#deleteConfirmCancel");
+            let resolveChoice = null;
+            let previousFocus = null;
+
+            function show(heading, description, okText, cancelMode) {
+                title.textContent = heading || "IQora ERP";
+                message.textContent = description || "";
+                ok.textContent = okText || "OK";
+                cancel.textContent = cancelMode === "yesno" ? "No" : "Cancel";
+                cancel.style.display = cancelMode ? "" : "none";
+                previousFocus = document.activeElement;
+                overlay.classList.add("show");
+                overlay.setAttribute("aria-hidden", "false");
+                ok.focus();
+                return new Promise(resolve => { resolveChoice = resolve; });
+            }
+
+            window.showAppMessage = (heading, description) => show(heading, description, "OK", false);
+            window.showDeleteConfirm = (heading, description, label) => show(heading, description, label || "Delete", true);
+            window.showYesNoConfirm = (heading, description) => show(heading, description, "Yes", "yesno");
+
+            function finish(value) {
+                overlay.classList.remove("show");
+                overlay.setAttribute("aria-hidden", "true");
+                if (resolveChoice) {
+                    resolveChoice(value);
+                    resolveChoice = null;
+                }
+                if (previousFocus && previousFocus.focus) previousFocus.focus();
+            }
+
+            ok.addEventListener("click", () => finish(true));
+            cancel.addEventListener("click", () => finish(false));
+            overlay.addEventListener("click", event => {
+                if (event.target === overlay) finish(false);
+            });
+            document.addEventListener("keydown", event => {
+                if (!overlay.classList.contains("show")) return;
+                if (event.key === "Escape") {
+                    event.preventDefault();
+                    finish(false);
+                }
+                if (event.key === "Enter" && overlay.contains(document.activeElement)) {
+                    event.preventDefault();
+                    finish(true);
+                }
+            });
+        })();
+    </script>
+
+    <main class="product-page" id="userAccountPage">
+        <header class="p-head">
+            <div>
+                <p class="p-eyebrow">System Administration</p>
+                <h1>User Account Maintenance</h1>
+                <p class="p-sub">Create and maintain user accounts, access groups, login credentials and account settings.</p>
+            </div>
+            <span class="p-status">● User account</span>
+        </header>
+
+        <div class="p-toolbar" aria-label="User account actions">
+            <button class="p-btn p-close" id="closeBtn"><span class="p-icon">×</span>Close</button>
+            <button class="p-btn p-add" id="addBtn"><span class="p-icon">＋</span>Add</button>
+            <button class="p-btn p-delete" id="deleteBtn"><span class="p-icon">▤</span>Delete</button>
+            <button class="p-btn p-save" id="saveBtn"><span class="p-icon">▣</span>Save</button>
+            <button class="p-btn p-reject" id="rejectBtn"><span class="p-icon">↶</span>Reject</button>
+            <button class="p-btn" id="fingerprintBtn"><span class="p-icon">◎</span>Fingerprint</button>
+            <button class="p-btn" id="firstBtn">|◀ First</button>
+            <button class="p-btn" id="prevBtn">◀ Prev</button>
+            <button class="p-btn" id="nextBtn">▶ Next</button>
+            <button class="p-btn" id="lastBtn">▶| Last</button>
+            <div class="p-search" role="search">
+                <input id="userSearch" type="search" aria-label="Search users" placeholder="Search user code, username or name...">
+                <button type="button" id="openUserListingBtn" class="user-search-button" title="Open user listing" aria-label="Open user listing">⌕</button>
+            </div>
+        </div>
+
+        <section class="p-main-grid">
+            <div>
+                <h2 class="p-section-title">User Details</h2>
+                <div class="user-fields">
+                    <label for="userCode">User Code</label><input id="userCode" value="" autocomplete="off" disabled>
+                    <label for="userInitial">User Initial</label><input id="userInitial" maxlength="10" autocomplete="off">
+                    <label for="username">Username</label><input id="username" autocomplete="username">
+                    <label for="fullName">Name</label><input id="fullName" autocomplete="name">
+                    <label for="email">Email</label><input id="email" type="email" autocomplete="email">
+                    <label for="userGroup">User Group</label>
+                    <select id="userGroup"><option value="">Select user group</option><option>ADMINISTRATOR</option><option>MANAGER</option><option>SUPERVISOR</option><option>USER</option></select>
+                </div>
+            </div>
+
+            <div class="user-side-card">
+                <section class="p-card">
+                    <h2 class="p-section-title">Security & Login</h2>
+                    <div class="user-fields">
+                        <label for="password">New Password</label><input id="password" type="password" autocomplete="new-password" placeholder="Leave blank to keep current password">
+                        <label for="confirmPassword">Confirm Password</label><input id="confirmPassword" type="password" autocomplete="new-password">
+                        <div class="note">For existing users, leave both password fields blank to keep the current password. Enter and confirm a new password only when changing it.</div>
+                    </div>
+                </section>
+                <section class="p-card">
+                    <h2 class="p-section-title">Account Settings</h2>
+                    <div class="user-fields">
+                        <div class="check-row" style="grid-column:1 / -1">
+                            <label class="p-check"><input id="blocked" type="checkbox">Blocked</label>
+                            <label class="p-check"><input id="loadDashboard" type="checkbox">Manager Role</label>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <details class="p-card" id="accountPersonalization">
+            <summary>Personalization</summary>
+            <div class="user-fields">
+                <label for="managedBirthday">Date of birth</label><input type="date" id="managedBirthday" disabled>
+                <label for="managedEmploymentDate">Employment date</label><input type="date" id="managedEmploymentDate" disabled>
+            </div>
+            <button type="button" id="loadManagedDates">Load selected user's dates</button>
+            <button type="button" id="saveManagedDates" disabled>Save dates</button>
+            <span role="status" id="managedDatesStatus"></span>
+        </details>
+        <div class="user-status-line">
+            <strong>Account status</strong>
+            <span class="p-note" id="statusText" style="margin:0">Ready</span>
+        </div>
+    </main>
+
+    <script>
+        (() => {
+            "use strict";
+
+            const $ = id => document.getElementById(id);
+            function getCentralApiHost() {
+                let frame = window;
+
+                // Find the shell that owns api-config.js, including nested iframes.
+                while (frame) {
+                    try {
+                        if (typeof frame.apiUrl === "function" &&
+                            typeof frame.getApiHeaders === "function") {
+                            return frame;
+                        }
+                        if (frame === frame.parent) break;
+                        frame = frame.parent;
+                    } catch (error) {
+                        break;
+                    }
+                }
+
+                // Support pages opened as popups from the BackOffice shell.
+                try {
+                    frame = window.opener;
+                    while (frame) {
+                        if (typeof frame.apiUrl === "function" &&
+                            typeof frame.getApiHeaders === "function") {
+                            return frame;
+                        }
+                        if (frame === frame.parent) break;
+                        frame = frame.parent;
+                    }
+                } catch (error) {
+                    // Cross-origin or unavailable opener; report the configuration error below.
+                }
+
+                throw new Error(
+                    "Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening this page."
+                );
+            }
+
+            const API_HOST = getCentralApiHost();
+            const API_ROOT = `${API_HOST.apiUrl("api").replace(/\/+$/, "")}/useraccounts`;
+
+            let currentCode = "";
+            let isNewRecord = false;
+            let lastLoaded = null;
+            let busy = false;
+            let existingIntegrationUsername = "";
+
+            const fields = [
+                "userCode", "userInitial", "username", "fullName", "email",
+                "password", "confirmPassword", "userGroup",
+                "loadDashboard", "blocked"
+            ];
+
+            function status(message) {
+                $("statusText").textContent = message;
+            }
+
+            function authHeaders(json = false, extraHeaders = {}) {
+                return API_HOST.getApiHeaders({
+                    Accept: "application/json",
+                    ...(json ? { "Content-Type": "application/json" } : {}),
+                    ...extraHeaders
+                });
+            }
+
+            async function api(path, options = {}) {
+                const response = await API_HOST.apiFetch(`${API_ROOT}${path}`, {
+                    ...options,
+                    headers: authHeaders(!!options.body, options.headers || {})
+                });
+
+                const raw = await response.text();
+                let result = null;
+                try { result = raw ? JSON.parse(raw) : null; } catch { result = raw; }
+
+                if (!response.ok) {
+                    const message = typeof result === "string"
+                        ? result
+                        : result?.message || result?.title || result?.detail || `HTTP ${response.status}`;
+                    throw new Error(`${message} (HTTP ${response.status})`);
+                }
+                return result;
+            }
+
+            function value(id) { return $(id).value.trim(); }
+
+            function snapshot() {
+                return {
+                    Code: value("userCode"),
+                    Initial: value("userInitial"),
+                    Username: value("username"),
+                    Description: value("fullName"),
+                    Email: value("email"),
+                    Password: $("password").value,
+                    ConfirmPassword: $("confirmPassword").value,
+                    GroupName: value("userGroup"),
+                    LoroUsername: existingIntegrationUsername,
+                    Explorer: $("loadDashboard").checked,
+                    Blocked: $("blocked").checked,
+                    HR_ID: ""
+                };
+            }
+
+            function clearForm() {
+                existingIntegrationUsername = "";
+                fields.forEach(id => {
+                    if (id === "blocked" || id === "loadDashboard") $(id).checked = false;
+                    else $(id).value = "";
+                });
+                $("userGroup").value = "";
+            }
+
+            function applyUser(user) {
+                $("userCode").value = user.code ?? user.Code ?? "";
+                $("userInitial").value = user.initial ?? user.Initial ?? user.userChar ?? user.UserChar ?? "";
+                $("username").value = user.username ?? user.Username ?? "";
+                $("fullName").value = user.description ?? user.Description ?? "";
+                $("email").value = user.email ?? user.Email ?? "";
+                $("userGroup").value = user.groupName ?? user.GroupName ?? "";
+                existingIntegrationUsername = user.loroUsername ?? user.LoroUsername ?? "";
+                // Passwords are intentionally not returned by the API. Blank means keep existing.
+                $("password").value = "";
+                $("confirmPassword").value = "";
+                $("blocked").checked = Boolean(user.blocked ?? user.Blocked ?? user.isBlocked ?? user.IsBlocked);
+                $("loadDashboard").checked = Boolean(user.explorer ?? user.Explorer ?? user.loadDashboard ?? user.LoadDashboard);
+                currentCode = $("userCode").value;
+                isNewRecord = false;
+                lastLoaded = snapshot();
+            }
+
+            async function loadGroups() {
+                const select = $("userGroup");
+                select.innerHTML = '<option value="">Loading user groups...</option>';
+                try {
+                    const result = await api("/groups");
+                    const groups = Array.isArray(result) ? result : (result?.data ?? []);
+                    select.innerHTML = '<option value="">Select user group</option>';
+                    groups.forEach(group => {
+                        const name = group.name ?? group.Name ?? "";
+                        if (!name) return;
+                        const option = document.createElement("option");
+                        option.value = name;
+                        option.textContent = name;
+                        select.appendChild(option);
+                    });
+                    if (!groups.length) status("No user groups were found.");
+                } catch (error) {
+                    console.error("Load user groups failed:", error);
+                    select.innerHTML = '<option value="">Unable to load user groups</option>';
+                    status(`Could not load user groups: ${error.message}`);
+                }
+            }
+
+            async function loadUser(code) {
+                const selectedCode = String(code ?? "").trim();
+                if (!selectedCode) {
+                    status("No user code was supplied by the listing.");
+                    return false;
+                }
+
+                status(`Loading user ${selectedCode}...`);
+                try {
+                    const result = await api(`/${encodeURIComponent(selectedCode)}`);
+                    const user = result?.data?.user ?? result?.data ?? result?.user ?? result;
+
+                    if (!user || !(user.code ?? user.Code)) {
+                        throw new Error(result?.message || "The API did not return a valid user record.");
+                    }
+
+                    applyUser(user);
+                    status(`User ${currentCode} loaded successfully.`);
+                    return true;
+                } catch (error) {
+                    console.error("Load user failed:", error);
+                    status(`Could not load user ${selectedCode}: ${error.message}`);
+                    return false;
+                }
+            }
+
+            async function loadNavigation(endpoint) {
+                try {
+                    const result = await api(`/${endpoint}`);
+                    const record = result?.data?.user ??
+                        result?.data?.data ??
+                        result?.data ??
+                        result?.user ??
+                        result;
+
+                    const code = record?.code ?? record?.Code ??
+                        record?.number ?? record?.Number;
+
+                    if (!code) {
+                        throw new Error(result?.message || `No user was returned for ${endpoint}.`);
+                    }
+
+                    const loaded = await loadUser(code);
+                    if (!loaded) throw new Error(`Could not load user ${code}.`);
+                } catch (error) {
+                    console.error(`User navigation (${endpoint}) failed:`, error);
+                    status(error.message);
+                }
+            }
+
+            async function loadFirstRecord() {
+                await loadNavigation("first");
+            }
+
+            async function addUser() {
+                clearForm();
+                isNewRecord = true;
+                currentCode = "";
+                try {
+                    const result = await api("/next-code");
+                    $("userCode").value = result?.code ?? result?.Code ?? result?.data?.code ?? "";
+                    status("New user account. Enter the details and select Save.");
+                } catch (error) {
+                    status(`Could not generate user code: ${error.message}`);
+                }
+                $("username").focus();
+            }
+
+            async function saveUser() {
+                const data = snapshot();
+
+                if (!data.Code) return status("User Code could not be generated.");
+                if (!data.Username) return status("Username is required.");
+                if (!data.Description) return status("Name is required.");
+                if (!data.GroupName) return status("Please select a user group.");
+                if (data.Password && data.Password !== data.ConfirmPassword) {
+                    status("Password and Confirm Password do not match.");
+                    $("confirmPassword").focus();
+                    return;
+                }
+                if (isNewRecord && !data.Password) return status("Password is required for a new user.");
+
+                delete data.ConfirmPassword;
+
+                try {
+                    $("saveBtn").disabled = true;
+                    await api("/save", {
+                        method: "POST",
+                        body: JSON.stringify(data)
+                    });
+                    currentCode = data.Code;
+                    isNewRecord = false;
+                    $("password").value = "";
+                    $("confirmPassword").value = "";
+                    await loadUser(currentCode);
+                    status(`User ${currentCode} saved successfully.`);
+                } catch (error) {
+                    console.error("Save user failed:", error);
+                    status(`Could not save user: ${error.message}`);
+                } finally {
+                    $("saveBtn").disabled = false;
+                }
+            }
+
+            async function deleteUser() {
+                const code = currentCode || value("userCode");
+                if (!code) return status("Select a user to delete.");
+                if (!(await window.showDeleteConfirm("Delete user account", `Are you sure you want to delete user ${code}?`, "Delete user"))) return;
+
+                try {
+                    await api(`/${encodeURIComponent(code)}`, { method: "DELETE" });
+                    clearForm();
+                    currentCode = "";
+                    isNewRecord = true;
+                    status(`User ${code} deleted.`);
+                    await loadNavigation("first");
+                } catch (error) {
+                    console.error("Delete user failed:", error);
+                    status(`Could not delete user: ${error.message}`);
+                }
+            }
+
+            async function rejectChanges() {
+                if (isNewRecord) {
+                    clearForm();
+                    currentCode = "";
+                    status("New user entry cancelled.");
+                    await loadNavigation("first");
+                    return;
+                }
+                if (currentCode) await loadUser(currentCode);
+            }
+
+            async function searchUsers() {
+                const term = value("userSearch");
+
+                if (!term) {
+                    return loadFirstRecord();
+                }
+
+                try {
+                    const result = await api(
+                        `/list?search=${encodeURIComponent(term)}`
+                    );
+
+                    const users = Array.isArray(result)
+                        ? result
+                        : (result?.data ?? []);
+
+                    if (!users.length) {
+                        return status(`No users found matching "${term}".`);
+                    }
+
+                    if (users.length === 1) {
+                        const code = users[0].number ??
+                            users[0].Number ??
+                            users[0].code ??
+                            users[0].Code;
+
+                        return loadUser(code);
+                    }
+
+                    const choices = users.slice(0, 20).map((u, i) =>
+                        `${i + 1}. ${u.number ?? u.Number ?? u.code ?? u.Code} — ${u.userName ?? u.UserName ?? u.username ?? u.Username} — ${u.description ?? u.Description ?? ""}`
+                    ).join("\n");
+
+                    const selected = prompt(
+                        `Select a user number:\n${choices}`
+                    );
+
+                    const index = Number(selected) - 1;
+
+                    if (
+                        Number.isInteger(index) &&
+                        index >= 0 &&
+                        index < users.length
+                    ) {
+                        const u = users[index];
+
+                        const code = u.number ??
+                            u.Number ??
+                            u.code ??
+                            u.Code;
+
+                        await loadUser(code);
+                    }
+
+                } catch (error) {
+                    console.error("User search failed:", error);
+                    status(`User search failed: ${error.message}`);
+                }
+            }
+
+            $("addBtn").addEventListener("click", addUser);
+            $("saveBtn").addEventListener("click", saveUser);
+            $("deleteBtn").addEventListener("click", deleteUser);
+            $("rejectBtn").addEventListener("click", rejectChanges);
+            $("firstBtn").addEventListener("click", () => loadNavigation("first"));
+            $("lastBtn").addEventListener("click", () => loadNavigation("last"));
+            $("prevBtn").addEventListener("click", () => currentCode && loadNavigation(`previous/${encodeURIComponent(currentCode)}`));
+            $("nextBtn").addEventListener("click", () => currentCode && loadNavigation(`next/${encodeURIComponent(currentCode)}`));
+            $("userSearch").addEventListener("keydown", e => {
+                if (e.key === "Enter") { e.preventDefault(); searchUsers(); }
+            });
+
+            function closeUserListing() {
+                const modal = $("userListingModal");
+                const frame = $("userListingFrame");
+                modal.classList.remove("is-open");
+                modal.setAttribute("aria-hidden", "true");
+                frame.src = "about:blank";
+            }
+
+            function openUserListing() {
+                const modal = $("userListingModal");
+                const frame = $("userListingFrame");
+                const url = new URL("userlisting.html", window.location.href);
+                frame.src = url.href;
+                modal.classList.add("is-open");
+                modal.setAttribute("aria-hidden", "false");
+            }
+
+            $("openUserListingBtn").addEventListener("click", openUserListing);
+            const closeListingButton = $("closeUserListingModal");
+            if (closeListingButton) {
+                closeListingButton.addEventListener("click", closeUserListing);
+            }
+            $("userListingModal").addEventListener("click", event => {
+                if (event.target === $("userListingModal")) closeUserListing();
+            });
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape" && $("userListingModal").classList.contains("is-open")) {
+                    closeUserListing();
+                }
+            });
+
+            // Direct callback for the embedded User Listing iframe (reliable in WebView2/Electron).
+            window.onBackOfficeUserSelected = async function (code) {
+                const selectedCode = String(code ?? "").trim();
+                if (!selectedCode) {
+                    status("The selected row did not contain a user code.");
+                    return false;
+                }
+
+                // Keep the listing open until the account API confirms the user was loaded.
+                const loaded = await loadUser(selectedCode);
+                if (loaded) closeUserListing();
+                return loaded;
+            };
+
+            window.onBackOfficeUserListingClose = function () {
+                closeUserListing();
+                return true;
+            };
+
+            // postMessage remains as a fallback for standalone listing windows.
+            window.addEventListener("message", event => {
+                const message = event.data || {};
+                if (message.type === "BACKOFFICE_USER_SELECTED" && message.code) {
+                    window.onBackOfficeUserSelected(message.code);
+                } else if (message.type === "BACKOFFICE_USER_LISTING_CLOSE") {
+                    closeUserListing();
+                }
+            });
+            $("userCode").addEventListener("keydown", e => {
+                if (e.key === "Enter") loadUser(value("userCode"));
+            });
+            $("fingerprintBtn").addEventListener("click", () =>
+                status("Fingerprint capture requires a supported fingerprint device and API integration."));
+            $("closeBtn").addEventListener("click", () => {
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ type: "BACKOFFICE_CLOSE_MODULE", module: "useraccount" }, window.location.origin);
+                } else {
+                    status("Close this page to return to BackOffice.");
+                }
+            });
+
+            // Prevent duplicate clicks while the initial data is loading.
+            (async function initialise() {
+                try {
+                    if (!API_ROOT) throw new Error("API_BASE_URL is not configured in the BackOffice shell.");
+                    await loadGroups();
+                    await loadFirstRecord();
+                } catch (error) {
+                    status(error.message);
+                }
+            })();
+        })();
+    </script>
+
+    <script src="js/useraccount-personalization.js"></script>
+</body>
+</html>

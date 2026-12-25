@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Base | CRM</title>
+    <link rel="stylesheet" href="knowledge-base.css">
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="../css/erp-modal.css">
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <div><div class="eyebrow">CRM / CUSTOMER SERVICE</div><h1>Knowledge Base</h1><p class="subtitle">Organise helpful articles, guides and answers for your customers and support team.</p></div>
+            <div class="header-actions"><button class="btn btn-light" id="exportBtn">Export Articles</button><button class="btn btn-primary" id="newArticleBtn"><span>＋</span> New Article</button></div>
+        </header>
+
+        <section class="kpi-grid">
+            <article class="kpi-card"><div class="kpi-top"><span>Total articles</span><span class="kpi-icon blue">▤</span></div><strong id="totalArticles">0</strong><small>Knowledge base content</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Published</span><span class="kpi-icon green">✓</span></div><strong id="publishedArticles">0</strong><small>Available to readers</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Total article views</span><span class="kpi-icon purple">◉</span></div><strong id="totalViews">0</strong><small>Across all articles</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Needs review</span><span class="kpi-icon orange">◷</span></div><strong id="reviewArticles">0</strong><small>Review date reached or overdue</small></article>
+        </section>
+
+        <section class="knowledge-layout">
+            <aside class="panel category-panel">
+                <div class="panel-heading"><div><h2>Categories</h2><p>Browse knowledge topics</p></div></div>
+                <div class="category-list" id="categoryList"></div>
+                <div class="category-note">Categories help customers and staff find relevant information quickly.</div>
+            </aside>
+            <article class="panel featured-panel">
+                <div class="panel-heading"><div><h2>Featured articles</h2><p>Important resources for customers and support teams</p></div><span class="featured-tag">FEATURED</span></div>
+                <div class="featured-list" id="featuredList"></div>
+            </article>
+        </section>
+
+        <section class="panel articles-panel">
+            <div class="panel-heading table-heading">
+                <div><h2>Knowledge articles</h2><p>Search, review and manage your knowledge content</p></div>
+                <div class="table-tools">
+                    <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search articles..."></div>
+                    <select id="categoryFilter" aria-label="Filter category"><option value="">All categories</option></select>
+                    <select id="statusFilter" aria-label="Filter status"><option value="">All statuses</option><option>Draft</option><option>In Review</option><option>Published</option><option>Archived</option></select>
+                    <select id="visibilityFilter" aria-label="Filter visibility"><option value="">All visibility</option><option>Public</option><option>Internal</option></select>
+                </div>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>ARTICLE</th><th>CATEGORY</th><th>VISIBILITY</th><th>AUTHOR</th><th>LAST UPDATED</th><th>VIEWS</th><th>HELPFULNESS</th><th>STATUS</th><th></th></tr></thead><tbody id="articleRows"></tbody></table><div class="empty-state" id="emptyState" hidden>No articles match your filters.</div></div>
+            <div class="table-footer"><span id="rowCount">0 articles</span><span>Knowledge article register</span></div>
+        </section>
+
+        <section class="bottom-grid">
+            <article class="panel popular-panel"><div class="panel-heading"><div><h2>Most viewed articles</h2><p>Content receiving the most attention</p></div></div><div id="popularList" class="popular-list"></div></article>
+            <article class="panel review-panel"><div class="panel-heading"><div><h2>Content review</h2><p>Articles approaching their next review date</p></div></div><div id="reviewList" class="review-list"></div></article>
+        </section>
+    </main>
+
+    <div class="modal-backdrop" id="articleModal" hidden>
+        <section class="modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header"><div><h2 id="modalTitle">Create knowledge article</h2><p>Write and organise an article for your knowledge base.</p></div><button class="icon-btn" id="closeModal" aria-label="Close">×</button></div>
+            <form id="articleForm">
+                <div class="form-grid">
+                    <label class="full">Article title<input name="title" required maxlength="160" placeholder="Enter a clear article title"></label>
+                    <label>Category<select name="category"><option>Getting Started</option><option>Products</option><option>Orders &amp; Delivery</option><option>Billing &amp; Payments</option><option>Account Management</option><option>Troubleshooting</option><option>Policies</option><option>Other</option></select></label>
+                    <label>Visibility<select name="visibility"><option>Public</option><option>Internal</option></select></label>
+                    <label>Status<select name="status"><option>Draft</option><option>In Review</option><option>Published</option><option>Archived</option></select></label>
+                    <label>Author<input name="author" required placeholder="Article owner"></label>
+                    <label>Review date<input name="reviewDate" type="date"></label>
+                    <label class="check-label"><input name="featured" type="checkbox"> Feature this article</label>
+                    <label class="full">Summary<input name="summary" maxlength="240" placeholder="Short description shown in article listings"></label>
+                    <label class="full">Article content<textarea name="content" rows="7" required placeholder="Write the article content here..."></textarea></label>
+                    <label class="full">Keywords / tags<input name="tags" placeholder="e.g. account, password, login"></label>
+                </div>
+                <div class="modal-actions"><button type="button" class="btn btn-light" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Save article</button></div>
+            </form>
+        </section>
+    </div>
+
+    <div class="modal-backdrop" id="readModal" hidden>
+        <section class="modal read-modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="readTitle">
+            <div class="modal-header"><div><span class="article-category" id="readCategory"></span><h2 id="readTitle">Article title</h2><p id="readMeta"></p></div><button class="icon-btn" id="closeRead" aria-label="Close">×</button></div>
+            <div class="article-body" id="readContent"></div>
+            <div class="read-footer"><span id="readHelpful"></span><div><button class="btn btn-light" id="notHelpfulBtn">Not helpful</button><button class="btn btn-primary" id="helpfulBtn">Helpful</button></div></div>
+        </section>
+    </div>
+    <script src="knowledge-base.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+:root {
+    --iqora-navy: #08152F;
+    --iqora-blue: #172B4D;
+    --iqora-gold: #F4B51B;
+    --iqora-light-gold: #D99A00;
+    --iqora-white: #FFFFFF;
+}
+
+.iqora-mark {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.iqora-name {
+    color: var(--iqora-ora, var(--iqora-white)) !important;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-weight: 750;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.iqora-name > span {
+    color: var(--iqora-iq, var(--iqora-gold)) !important;
+}
+
+.iqora-header-lockup {
+    display: inline-grid !important;
+    justify-items: center;
+    gap: .25rem;
+    line-height: 1;
+    text-transform: none;
+}
+
+.iqora-header-lockup > :last-child {
+    font-size: .65em;
+    letter-spacing: .14em;
+}
+
+html .iqora-login-brand {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    min-width: 0;
+    gap: 1rem;
+    padding: clamp(1.5rem, 5vw, 3.25rem);
+    text-align: center;
+    background: var(--iqora-navy);
+    color: var(--iqora-white);
+}
+
+.iqora-login-lockup {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: .75rem;
+    color: var(--iqora-white);
+}
+
+.iqora-login-lockup > .iqora-name {
+    font-size: clamp(2.75rem, 5.5vw, 4.75rem);
+}
+
+.iqora-product {
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: .24em;
+    padding-inline-start: .24em;
+}
+
+.iqora-product::after {
+    display: block;
+    width: 2rem;
+    height: 2px;
+    margin: .75rem auto 0;
+    background: var(--iqora-gold);
+    content: "";
+}
+
+.iqora-login-lockup p,
+html .auth-brand .iqora-login-lockup p {
+    margin: .4rem 0 0;
+    color: var(--iqora-white);
+    font-weight: 600;
+}
+
+.iqora-login-lockup a {
+    color: var(--iqora-gold);
+    font-size: .85rem;
+}
+
+.iqora-dashboard-name {
+    font-size: 2rem;
+}
+
+.iqora-dashboard-tagline {
+    margin: .5rem 0 1rem;
+}
+
+html[data-theme="light"] .iqora-dashboard-name,
+body.light .iqora-header-lockup {
+    --iqora-iq: var(--iqora-navy);
+    --iqora-ora: var(--iqora-light-gold);
+}
+
+.login-card.iqora-pos-login {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    width: min(100%, 820px);
+    overflow: hidden;
+    padding: 0;
+}
+
+.iqora-pos-form {
+    min-width: 0;
+    padding: clamp(1.25rem, 4vw, 2.25rem);
+}
+
+.iqora-pos-form .welcome {
+    margin-top: 0;
+}
+
+.iqora-pos-form .login-button,
+html .auth-panel #central-login .primary-action {
+    background: var(--iqora-gold) !important;
+    color: var(--iqora-navy) !important;
+}
+
+@media (max-width: 660px) {
+    html .iqora-login-brand {
+        padding: 1.5rem;
+    }
+    .login-card.iqora-pos-login {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (prefers-color-scheme: light) {
+    .login-card.iqora-pos-login {
+        --panel: #FFFFFF;
+        --text: #08152F;
+        --muted: #435675;
+    --blue-light: #075985;
+        --border: #CBD5E1;
+        background: var(--panel);
+        color: var(--text);
+    }
+}
+
+html[data-theme="light"] .iqora-pos-login,
+body.light .iqora-pos-login {
+    --panel: #FFFFFF;
+    --text: #08152F;
+    --muted: #435675;
+    --blue-light: #075985;
+    --border: #CBD5E1;
+    background: var(--panel);
+    color: var(--text);
+}
+.iqora-pos-form .field label {
+    color: var(--text);
+}
+
+.iqora-pos-form .login-options a {
+    color: var(--blue-light);
+}

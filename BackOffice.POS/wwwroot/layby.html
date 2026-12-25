@@ -1,0 +1,927 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/pos-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/pos-theme.css?v=1">
+    <title>IQora POS - Layby</title>
+    <style>
+        :root {
+            --bg: #111827;
+            --panel: #1b2535;
+            --panel2: #222f42;
+            --line: #344258;
+            --text: #edf2f8;
+            --muted: #9aa9bc;
+            --blue: #1685d5;
+            --green: #21a675;
+            --amber: #d99b25;
+            --red: #d95757;
+            --shadow: 0 18px 50px rgba(0,0,0,.28)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 14px "Segoe UI",Arial,sans-serif
+        }
+
+        button, input, select, textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column
+        }
+
+        .topbar {
+            height: 68px;
+            padding: 0 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--pos-surface, #172233);
+            border-bottom: 1px solid var(--line)
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #0879c9;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+            font-weight: 800
+        }
+
+        .brand strong {
+            display: block;
+            font-size: 15px;
+            letter-spacing: .5px
+        }
+
+        .brand small {
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: .7px
+        }
+
+        .top-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 7px
+        }
+
+            .status i {
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: #24b47e
+            }
+
+        .main {
+            padding: 22px 25px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            max-width: 1800px;
+            width: 100%;
+            margin: 0 auto
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px
+        }
+
+            .heading h1 {
+                font-size: 23px;
+                margin: 0 0 5px
+            }
+
+            .heading p {
+                margin: 0;
+                color: var(--muted);
+                font-size: 13px
+            }
+
+        .btn {
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--panel2);
+            color: var(--text);
+            padding: 10px 15px;
+            font-weight: 600
+        }
+
+            .btn:hover {
+                filter: brightness(1.12)
+            }
+
+            .btn.primary {
+                background: var(--blue);
+                border-color: var(--blue);
+                color: white
+            }
+
+            .btn.success {
+                background: var(--green);
+                border-color: var(--green);
+                color: white
+            }
+
+            .btn.small {
+                padding: 7px 10px;
+                font-size: 12px
+            }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 13px
+        }
+
+        .metric {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            padding: 15px 17px
+        }
+
+            .metric .label {
+                color: var(--muted);
+                font-size: 12px
+            }
+
+            .metric strong {
+                display: block;
+                font-size: 22px;
+                margin-top: 8px
+            }
+
+            .metric .hint {
+                font-size: 11px;
+                color: var(--muted);
+                margin-top: 5px
+            }
+
+        .content {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) 300px;
+            gap: 16px;
+            align-items: start
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden
+        }
+
+        .panel-head {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px
+        }
+
+            .panel-head h2 {
+                font-size: 15px;
+                margin: 0
+            }
+
+        .filters {
+            display: flex;
+            gap: 9px;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 13px 17px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .field {
+            background: var(--pos-surface, #121c2b);
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            color: var(--text);
+            padding: 9px 11px;
+            outline: none;
+            min-width: 135px
+        }
+
+            .field:focus {
+                border-color: var(--blue)
+            }
+
+        .search {
+            min-width: 230px;
+            flex: 1
+        }
+
+        .table-wrap {
+            overflow: auto
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 850px
+        }
+
+        th {
+            text-align: left;
+            color: var(--muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .45px;
+            background: var(--pos-surface, #202c3e);
+            padding: 12px 14px;
+            font-weight: 650
+        }
+
+        td {
+            padding: 13px 14px;
+            border-top: 1px solid var(--pos-border, #2d3a4e);
+            font-size: 12px;
+            white-space: nowrap
+        }
+
+        tbody tr:hover {
+            background: var(--pos-hover, #202d40)
+        }
+
+        .ref {
+            font-weight: 700;
+            color: var(--pos-blue-ink, #8fcaff)
+        }
+
+        .customer {
+            font-weight: 600
+        }
+
+        .sub {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 4px
+        }
+
+        .money {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600
+        }
+
+        .progress {
+            height: 6px;
+            width: 90px;
+            background: var(--pos-surface, #35445a);
+            border-radius: 10px;
+            overflow: hidden;
+            display: inline-block;
+            vertical-align: middle;
+            margin-right: 6px
+        }
+
+            .progress span {
+                display: block;
+                height: 100%;
+                background: var(--green)
+            }
+
+        .pill {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 4px 8px;
+            font-size: 10px;
+            font-weight: 700
+        }
+
+            .pill.active {
+                background: #174c3d;
+                color: #6de0b4
+            }
+
+            .pill.completed {
+                background: #183f62;
+                color: #8dccff
+            }
+
+            .pill.overdue {
+                background: #5b3920;
+                color: #ffd18a
+            }
+
+        .row-actions {
+            display: flex;
+            gap: 6px
+        }
+
+        .empty {
+            padding: 35px;
+            text-align: center;
+            color: var(--muted);
+            display: none
+        }
+
+        .side {
+            display: flex;
+            flex-direction: column;
+            gap: 14px
+        }
+
+        .side-card {
+            padding: 16px
+        }
+
+            .side-card h3 {
+                margin: 0 0 13px;
+                font-size: 14px
+            }
+
+        .side-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 11px 0;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+            .side-line strong {
+                color: var(--text);
+                font-size: 12px
+            }
+
+        .quick {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+            .quick button {
+                text-align: left;
+                width: 100%
+            }
+
+        .activity {
+            border-top: 1px solid var(--line);
+            padding-top: 11px;
+            margin-top: 11px
+        }
+
+            .activity strong {
+                font-size: 12px
+            }
+
+            .activity span {
+                display: block;
+                color: var(--muted);
+                font-size: 11px;
+                margin-top: 4px
+            }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(4,10,19,.72);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 20
+        }
+
+            .modal.open {
+                display: flex
+            }
+
+        .dialog {
+            width: min(760px,96vw);
+            max-height: 92vh;
+            overflow: auto;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            box-shadow: var(--shadow)
+        }
+
+        .dialog-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 17px 20px;
+            border-bottom: 1px solid var(--line)
+        }
+
+            .dialog-head h2 {
+                margin: 0;
+                font-size: 17px
+            }
+
+        .close {
+            background: transparent;
+            border: 0;
+            color: var(--muted);
+            font-size: 25px
+        }
+
+        .dialog-body {
+            padding: 18px 20px
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 13px
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 6px
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            background: var(--pos-soft, #121c2b);
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            color: var(--text);
+            padding: 10px
+        }
+
+        .form-group.full {
+            grid-column: 1/-1
+        }
+
+        .dialog-foot {
+            padding: 14px 20px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px
+        }
+
+        .note {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 14px;
+            line-height: 1.5
+        }
+
+        @media(max-width:1050px) {
+            .content {
+                grid-template-columns: 1fr
+            }
+
+            .side {
+                display: grid;
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+
+            .metrics {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+        }
+
+        @media(max-width:650px) {
+            .topbar {
+                padding: 0 14px
+            }
+
+            .top-right {
+                display: none
+            }
+
+            .main {
+                padding: 16px 12px
+            }
+
+            .heading {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .metrics {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                gap: 8px
+            }
+
+            .metric {
+                padding: 12px
+            }
+
+                .metric strong {
+                    font-size: 18px
+                }
+
+            .side {
+                grid-template-columns: 1fr
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr
+            }
+
+            .form-group.full {
+                grid-column: auto
+            }
+
+            .search {
+                min-width: 100%
+            }
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            overscroll-behavior: none;
+        }
+
+        .page {
+            height: 100vh;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .topbar {
+            flex: 0 0 64px;
+            height: 64px;
+            min-height: 64px;
+            padding: 0 20px;
+        }
+
+        .top-right {
+            gap: 12px;
+        }
+
+        .page-close {
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--pos-surface, #26364b);
+            color: var(--text);
+            font-size: 24px;
+            line-height: 1;
+            display: grid;
+            place-items: center;
+            margin-left: 5px;
+        }
+
+            .page-close:hover {
+                background: #d95757;
+                border-color: #d95757;
+                color: #fff;
+            }
+
+        .main {
+            flex: 1 1 auto;
+            min-height: 0;
+            padding: 14px 20px 16px;
+            gap: 12px;
+            overflow: hidden;
+        }
+
+        .heading h1 {
+            font-size: 21px;
+        }
+
+        .metrics {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .metric {
+            padding: 11px 13px;
+        }
+
+            .metric strong {
+                font-size: 19px;
+                margin-top: 5px;
+            }
+
+            .metric .hint {
+                margin-top: 3px;
+            }
+
+        .content {
+            flex: 1 1 auto;
+            min-height: 0;
+            grid-template-columns: minmax(0, 1fr) 280px;
+            gap: 12px;
+            align-items: start;
+        }
+
+        .left-column {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .side {
+            gap: 10px;
+        }
+
+        .side-card {
+            padding: 12px 14px;
+        }
+
+            .side-card h3 {
+                margin-bottom: 9px;
+            }
+
+        .side-line {
+            margin: 8px 0;
+        }
+
+        .filters {
+            padding: 10px 12px;
+            gap: 7px;
+        }
+
+        th {
+            padding: 10px 11px;
+        }
+
+        td {
+            padding: 10px 11px;
+        }
+
+        .panel-head {
+            padding: 13px 15px;
+        }
+
+        .table-wrap {
+            overflow: hidden;
+        }
+
+        @media (max-width: 1050px) {
+            html, body {
+                overflow: auto;
+            }
+
+            .page {
+                height: auto;
+                min-height: 100vh;
+                overflow: visible;
+            }
+
+            .main {
+                overflow: visible;
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .metrics {
+                grid-template-columns: repeat(2, minmax(0,1fr));
+            }
+
+            .side {
+                display: grid;
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .table-wrap {
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .topbar {
+                flex-basis: 58px;
+                height: 58px;
+                min-height: 58px;
+            }
+
+            .top-right {
+                display: flex;
+            }
+
+                .top-right > span:not(.status) {
+                    display: none;
+                }
+
+            .main {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="topbar">
+            <div class="brand"><div class="brand-mark">▦</div><div><strong>IQora POS</strong><small>LAYBY MANAGEMENT</small></div></div>
+            <div class="top-right"><span class="status"><i></i> Till Open</span><span>Store: <b id="storeNumber">001</b></span><span>Till: <b id="tillNumber">001</b></span><span>Cashier: <b>Current User</b></span><button type="button" class="page-close" id="closeLaybyPage" aria-label="Close Layby" title="Close">×</button></div>
+        </header>
+        <main class="main">
+            <div class="heading">
+                <div><h1>Layby Management</h1><p>Manage customer laybys, deposits, instalments and outstanding balances.</p></div>
+                <button class="btn primary" id="newLayby">＋ New Layby</button>
+            </div>
+
+            <div class="content">
+                <div class="left-column">
+                    <section class="metrics">
+                        <div class="metric"><div class="label">Active Laybys</div><strong>24</strong><div class="hint">Currently in progress</div></div>
+                        <div class="metric"><div class="label">Total Outstanding</div><strong>R 86,450.00</strong><div class="hint">Balance still to be collected</div></div>
+                        <div class="metric"><div class="label">Deposits Collected</div><strong>R 32,780.00</strong><div class="hint">Across active laybys</div></div>
+                        <div class="metric"><div class="label">Completed This Month</div><strong>18</strong><div class="hint">Ready for collection</div></div>
+                    </section>
+                    <section class="panel">
+                        <div class="panel-head"><h2>Layby Register</h2><span style="color:var(--muted);font-size:11px">Showing sample layout data</span></div>
+                        <div class="filters">
+                            <input class="field search" id="search" placeholder="Search layby number, customer or phone...">
+                            <select class="field" id="statusFilter"><option value="">All Statuses</option><option>Active</option><option>Completed</option><option>Overdue</option></select>
+                            <input class="field" type="date" aria-label="From date">
+                            <input class="field" type="date" aria-label="To date">
+                            <button class="btn small" id="resetFilters">Reset</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead><tr><th>Layby No.</th><th>Customer</th><th>Date</th><th>Due Date</th><th>Total</th><th>Deposit</th><th>Outstanding</th><th>Progress</th><th>Status</th><th>Action</th></tr></thead>
+                                <tbody id="laybyRows">
+                                    <tr data-status="Active"><td class="ref">LB-000124</td><td><span class="customer">John Moyo</span><span class="sub">CUST00125 · 071 234 5678</span></td><td>18 Nov 2026</td><td>18 Dec 2026</td><td class="money">R 8,500.00</td><td class="money">R 2,000.00</td><td class="money">R 6,500.00</td><td><span class="progress"><span style="width:24%"></span></span>24%</td><td><span class="pill active">Active</span></td><td><button class="btn small view">View</button></td></tr>
+                                    <tr data-status="Active"><td class="ref">LB-000123</td><td><span class="customer">Mary Ndlovu</span><span class="sub">CUST00087 · 072 555 0192</span></td><td>15 Nov 2026</td><td>15 Dec 2026</td><td class="money">R 4,250.00</td><td class="money">R 1,250.00</td><td class="money">R 3,000.00</td><td><span class="progress"><span style="width:29%"></span></span>29%</td><td><span class="pill active">Active</span></td><td><button class="btn small view">View</button></td></tr>
+                                    <tr data-status="Overdue"><td class="ref">LB-000122</td><td><span class="customer">Peter Dube</span><span class="sub">CUST00054 · 073 880 2145</span></td><td>02 Nov 2026</td><td>20 Nov 2026</td><td class="money">R 12,000.00</td><td class="money">R 3,000.00</td><td class="money">R 9,000.00</td><td><span class="progress"><span style="width:25%"></span></span>25%</td><td><span class="pill overdue">Overdue</span></td><td><button class="btn small view">View</button></td></tr>
+                                    <tr data-status="Completed"><td class="ref">LB-000121</td><td><span class="customer">Grace Mhlanga</span><span class="sub">CUST00031 · 078 411 9020</span></td><td>01 Nov 2026</td><td>01 Dec 2026</td><td class="money">R 2,800.00</td><td class="money">R 2,800.00</td><td class="money">R 0.00</td><td><span class="progress"><span style="width:100%"></span></span>100%</td><td><span class="pill completed">Completed</span></td><td><button class="btn small view">View</button></td></tr>
+                                    <tr data-status="Active"><td class="ref">LB-000120</td><td><span class="customer">Tendai Chirwa</span><span class="sub">CUST00018 · 079 100 6621</span></td><td>28 Oct 2026</td><td>28 Nov 2026</td><td class="money">R 6,750.00</td><td class="money">R 1,500.00</td><td class="money">R 5,250.00</td><td><span class="progress"><span style="width:22%"></span></span>22%</td><td><span class="pill active">Active</span></td><td><button class="btn small view">View</button></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="empty" id="empty">No laybys match your search.</div>
+                    </section>
+                </div>
+                <aside class="side">
+                    <section class="panel side-card"><h3>Layby Summary</h3><div class="side-line"><span>Active</span><strong>24</strong></div><div class="side-line"><span>Overdue</span><strong>3</strong></div><div class="side-line"><span>Completed</span><strong>18</strong></div><div class="side-line"><span>Cancelled</span><strong>2</strong></div></section>
+                    <section class="panel side-card"><h3>Quick Actions</h3><div class="quick"><button class="btn" id="recordPayment">＋ Record Instalment</button><button class="btn" id="findLayby">⌕ Find Layby</button><button class="btn" id="completedLaybys">✓ Completed Laybys</button></div><div class="note">Use the register to open a layby and review its items, payment history and remaining balance.</div></section>
+                    <section class="panel side-card"><h3>Recent Activity</h3><div class="activity"><strong>Payment received</strong><span>LB-000124 · R 500.00 · Today 14:32</span></div><div class="activity"><strong>New layby created</strong><span>LB-000124 · John Moyo · Today 11:08</span></div><div class="activity"><strong>Layby completed</strong><span>LB-000121 · Grace Mhlanga · Yesterday</span></div></section>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="laybyModal" aria-hidden="true">
+        <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="dialog-head"><h2 id="modalTitle">New Layby</h2><button class="close" id="closeModal" aria-label="Close">×</button></div>
+            <div class="dialog-body">
+                <div class="form-grid">
+                    <div class="form-group"><label>Customer Code</label><input placeholder="Enter customer code"></div>
+                    <div class="form-group"><label>Customer Name</label><input placeholder="Customer name" readonly></div>
+                    <div class="form-group"><label>Customer Contact</label><input placeholder="Phone number"></div>
+                    <div class="form-group"><label>Layby Date</label><input type="date" value="2026-11-25"></div>
+                    <div class="form-group"><label>Expected Completion Date</label><input type="date"></div>
+                    <div class="form-group"><label>Deposit Amount</label><input type="number" min="0" placeholder="0.00"></div>
+                    <div class="form-group"><label>Payment Frequency</label><select><option>Weekly</option><option>Fortnightly</option><option>Monthly</option><option>Flexible</option></select></div>
+                    <div class="form-group"><label>Layby Total</label><input type="text" placeholder="R 0.00" readonly></div>
+                    <div class="form-group full"><label>Notes</label><textarea rows="3" placeholder="Optional notes..."></textarea></div>
+                </div>
+                <p class="note">Layout preview only. Customer lookup, item selection, calculations and saving will be connected in the next stage.</p>
+            </div>
+            <div class="dialog-foot"><button class="btn" id="cancelModal">Cancel</button><button class="btn primary" id="saveLayout">Save Layby</button></div>
+        </div>
+    </div>
+    <script>
+        // POS company and authentication helpers.
+        // Use apiFetch() for Layby API requests so X-Company is always included.
+        function getCompanyDatabase() {
+            const keys = [
+                'backoffice_pos_company',
+                'companyDatabase',
+                'company_database'
+            ];
+
+            for (const storage of [window.sessionStorage, window.localStorage]) {
+                for (const key of keys) {
+                    const value = storage.getItem(key);
+                    if (value && value.trim()) return value.trim();
+                }
+            }
+
+            try {
+                const parentWindow = window.parent;
+                const parentValue =
+                    parentWindow.POS_COMPANY_DATABASE ||
+                    parentWindow.companyDatabase ||
+                    parentWindow.BackOfficeAuth?.companyDatabase;
+
+                if (parentValue) return String(parentValue).trim();
+            } catch (error) {
+                // Cross-origin parent access is not available; use local storage values.
+            }
+
+            throw new Error('Company database is not selected. Please sign in again.');
+        }
+
+        function getPosToken() {
+            const keys = [
+                'backoffice_pos_token',
+                'pos_token',
+                'token',
+                'accessToken'
+            ];
+
+            for (const storage of [window.sessionStorage, window.localStorage]) {
+                for (const key of keys) {
+                    const value = storage.getItem(key);
+                    if (value && value.trim()) return value.trim();
+                }
+            }
+
+            return '';
+        }
+
+        function getApiHeaders(extraHeaders = {}) {
+            const companyDatabase = getCompanyDatabase();
+
+            if (!/^[A-Za-z0-9_]{1,64}$/.test(companyDatabase)) {
+                throw new Error('The selected company database name is invalid.');
+            }
+
+            const headers = {
+                Accept: 'application/json',
+                'Content-Type': 'application/json',
+                'X-Company': companyDatabase,
+                ...extraHeaders
+            };
+
+            const token = getPosToken();
+            if (token) {
+                headers.Authorization = /^Bearer\\s/i.test(token)
+                    ? token
+                    : `Bearer ${token}`;
+            }
+
+            return headers;
+        }
+
+        async function apiFetch(url, options = {}) {
+            const headers = getApiHeaders(options.headers || {});
+            return fetch(url, { ...options, headers });
+        }
+
+        const modal = document.getElementById('laybyModal');
+        const pageParams = new URLSearchParams(window.location.search);
+        document.getElementById('storeNumber').textContent = pageParams.get('storeCode') || '001';
+        document.getElementById('tillNumber').textContent = pageParams.get('tillNumber') || '001';
+        document.getElementById('closeLaybyPage').addEventListener('click', () => {
+            window.parent.postMessage({ type: 'CLOSE_LAYBY' }, '*');
+        });
+        function openModal() { modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false') }
+        function closeModal() { modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true') }
+        document.getElementById('newLayby').addEventListener('click', openModal);
+        document.getElementById('closeModal').addEventListener('click', closeModal);
+        document.getElementById('cancelModal').addEventListener('click', closeModal);
+        document.getElementById('saveLayout').addEventListener('click', () => { alert('This is a layout preview. Layby saving will be connected later.'); closeModal() });
+        modal.addEventListener('click', e => { if (e.target === modal) closeModal() });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal() });
+        function filterRows() { const q = document.getElementById('search').value.toLowerCase(); const status = document.getElementById('statusFilter').value; let shown = 0; document.querySelectorAll('#laybyRows tr').forEach(row => { const matchText = row.innerText.toLowerCase().includes(q); const matchStatus = !status || row.dataset.status === status; row.style.display = matchText && matchStatus ? '' : 'none'; if (matchText && matchStatus) shown++ }); document.getElementById('empty').style.display = shown ? 'none' : 'block' }
+        document.getElementById('search').addEventListener('input', filterRows);
+        document.getElementById('statusFilter').addEventListener('change', filterRows);
+        document.getElementById('resetFilters').addEventListener('click', () => { document.getElementById('search').value = ''; document.getElementById('statusFilter').value = ''; filterRows() });
+        document.getElementById('findLayby').addEventListener('click', () => { document.getElementById('search').focus() });
+        document.getElementById('completedLaybys').addEventListener('click', () => { document.getElementById('statusFilter').value = 'Completed'; filterRows() });
+        document.getElementById('recordPayment').addEventListener('click', () => alert('Select a layby from the register first. Payment capture will be connected later.'));
+        document.querySelectorAll('.view').forEach(btn => btn.addEventListener('click', () => alert('Layby details view will be connected in the next stage.')));</script>
+</body>
+</html>

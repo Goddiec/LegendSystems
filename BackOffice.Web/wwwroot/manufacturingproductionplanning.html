@@ -1,0 +1,3273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manufacturing & Production Planning | IQora</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy2: #243d63;
+            --gold: light-dark(var(--erp-warning-text), #c99535);
+            --bg: #f2f5f9;
+            --white: #fff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: light-dark(var(--erp-muted), #718096);
+            --green: #16845b;
+            --red: #c74755;
+            --purple: #7457c5;
+            --blue: #3478bd;
+            --amber: #b7791f;
+            --shadow: 0 5px 18px rgba(23,43,77,.06)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font-family: "Segoe UI",Arial,sans-serif;
+            color: var(--text);
+            font-size: 12px
+        }
+
+        .shell {
+            max-width: 1650px;
+            margin: auto;
+            padding: 18px
+        }
+
+        .hero {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 17px 20px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase
+        }
+
+        .hero h1 {
+            margin: 4px 0 3px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 22px
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .hero-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .status {
+            background: #e9f7f0;
+            color: var(--green);
+            padding: 7px 10px;
+            border-radius: 20px;
+            font-weight: 700
+        }
+
+        .btn {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: light-dark(var(--erp-text), var(--navy));
+            padding: 8px 12px;
+            border-radius: 6px;
+            font: 600 11px "Segoe UI";
+            cursor: pointer
+        }
+
+            .btn:hover {
+                background: #f5f8fc
+            }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: light-dark(var(--erp-text), #fff)
+            }
+
+            .btn.gold {
+                background: var(--gold);
+                border-color: var(--gold);
+                color: light-dark(var(--erp-text), #fff)
+            }
+
+            .btn.danger {
+                color: var(--red);
+                border-color: #f0cbd0
+            }
+
+            .btn.small {
+                padding: 5px 8px;
+                font-size: 10px
+            }
+
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin: 14px 0 13px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 5px;
+            overflow: auto
+        }
+
+        .tab {
+            flex: 1;
+            min-width: max-content;
+            text-align: center;
+            border: 0;
+            background: transparent;
+            color: #64748b;
+            padding: 10px 11px;
+            border-radius: 6px;
+            font: 600 11px "Segoe UI";
+            cursor: pointer
+        }
+
+            .tab.active {
+                background: var(--navy);
+                color: light-dark(var(--erp-text), #fff)
+            }
+
+        .tabpane {
+            display: none
+        }
+
+            .tabpane.active {
+                display: block
+            }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+            flex-wrap: wrap
+        }
+
+            .toolbar h2 {
+                font-size: 15px;
+                color: light-dark(var(--erp-text), var(--navy));
+                margin: 0
+            }
+
+        .actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(5,minmax(0,1fr));
+            gap: 10px;
+            margin-bottom: 13px
+        }
+
+        .kpi {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 13px 14px;
+            box-shadow: var(--shadow);
+            min-width: 0
+        }
+
+            .kpi .label {
+                color: var(--muted);
+                font-size: 10px;
+                font-weight: 600
+            }
+
+            .kpi .value {
+                font-size: 21px;
+                font-weight: 750;
+                color: light-dark(var(--erp-text), var(--navy));
+                margin: 5px 0 3px
+            }
+
+            .kpi .hint {
+                font-size: 10px;
+                color: var(--muted)
+            }
+
+        .good {
+            color: var(--green) !important
+        }
+
+        .warn {
+            color: var(--amber) !important
+        }
+
+        .bad {
+            color: var(--red) !important
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 12px
+        }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 12px
+        }
+
+        .panel {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            box-shadow: var(--shadow);
+            margin-bottom: 12px;
+            min-width: 0
+        }
+
+            .panel h3 {
+                margin: 0 0 11px;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 13px
+            }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 10px
+        }
+
+            .panel-head h3 {
+                margin: 0
+            }
+
+        .filters {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-bottom: 10px
+        }
+
+        input, select, textarea {
+            font: 12px "Segoe UI";
+            color: var(--text);
+            border: 1px solid #d7e0eb;
+            border-radius: 6px;
+            padding: 7px 9px;
+            background: #fff;
+            min-height: 32px;
+            outline: none
+        }
+
+            input:focus, select:focus, textarea:focus {
+                border-color: #7393bb;
+                box-shadow: 0 0 0 2px #e9f0f8
+            }
+
+        .filters input {
+            min-width: 190px
+        }
+
+        .filters select {
+            min-width: 135px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap
+        }
+
+        th {
+            text-align: left;
+            background: #f5f7fa;
+            color: #64748b;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .35px;
+            padding: 9px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        td {
+            padding: 9px;
+            border-bottom: 1px solid #edf1f5;
+            font-size: 11px
+        }
+
+        tr:last-child td {
+            border-bottom: 0
+        }
+
+        tbody tr:hover {
+            background: #fafcff
+        }
+
+        .table-wrap {
+            overflow: auto
+        }
+
+        .badge {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 4px 7px;
+            font-size: 9px;
+            font-weight: 700;
+            background: #edf2f7;
+            color: #526174
+        }
+
+            .badge.green {
+                background: #e7f6ee;
+                color: var(--green)
+            }
+
+            .badge.red {
+                background: #fcebed;
+                color: var(--red)
+            }
+
+            .badge.amber {
+                background: #fff4df;
+                color: #9a670e
+            }
+
+            .badge.blue {
+                background: #eaf2fb;
+                color: #28649e
+            }
+
+            .badge.purple {
+                background: #f0ebfb;
+                color: var(--purple)
+            }
+
+        .barlist {
+            display: grid;
+            gap: 12px
+        }
+
+        .barrow {
+            display: grid;
+            grid-template-columns: 110px 1fr 38px;
+            align-items: center;
+            gap: 8px
+        }
+
+            .barrow span {
+                font-size: 10px;
+                color: #64748b
+            }
+
+        .bar {
+            height: 8px;
+            background: #edf1f6;
+            border-radius: 20px;
+            overflow: hidden
+        }
+
+            .bar i {
+                display: block;
+                height: 100%;
+                background: var(--navy2);
+                border-radius: 20px
+            }
+
+        .barrow b {
+            font-size: 10px;
+            text-align: right
+        }
+
+        .quickgrid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 8px
+        }
+
+        .quick {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 11px;
+            background: #fbfcfe;
+            text-align: left;
+            cursor: pointer
+        }
+
+            .quick:hover {
+                border-color: #9aacc2;
+                background: #f5f8fc
+            }
+
+            .quick strong {
+                display: block;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 11px;
+                margin-bottom: 4px
+            }
+
+            .quick span {
+                font-size: 10px;
+                color: var(--muted)
+            }
+
+        .formgrid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 10px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px
+        }
+
+            .field label {
+                font-size: 10px;
+                color: #64748b;
+                font-weight: 700
+            }
+
+            .field input, .field select, .field textarea {
+                width: 100%
+            }
+
+            .field.full {
+                grid-column: 1/-1
+            }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(15,28,48,.48);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 20
+        }
+
+            .modal.show {
+                display: flex
+            }
+
+        .dialog {
+
+
+            overflow: auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px #10213d40
+        }
+
+        .dialog-head {
+            padding: 15px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+            .dialog-head h3 {
+                margin: 0;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 15px
+            }
+
+        .dialog-body {
+            padding: 17px
+        }
+
+        .dialog-foot {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 12px 17px;
+            border-top: 1px solid var(--border)
+        }
+
+        .close {
+            border: 0;
+            background: transparent;
+            font-size: 20px;
+            color: #718096;
+            cursor: pointer
+        }
+
+        .notice {
+            padding: 10px 12px;
+            background: #f2f6fb;
+            border: 1px solid #e1e9f2;
+            border-radius: 7px;
+            color: #53657c;
+            font-size: 10px;
+            line-height: 1.5
+        }
+
+        .empty {
+            padding: 25px;
+            text-align: center;
+            color: var(--muted)
+        }
+
+        .right {
+            text-align: right
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .nowrap {
+            white-space: nowrap
+        }
+
+        .footer-note {
+            font-size: 10px;
+            color: var(--muted);
+            margin: 8px 2px 0
+        }
+
+        .timeline {
+            display: grid;
+            gap: 9px
+        }
+
+        .tlrow {
+            display: grid;
+            grid-template-columns: 76px 1fr auto;
+            gap: 9px;
+            align-items: center;
+            font-size: 10px
+        }
+
+            .tlrow .time {
+                color: var(--muted)
+            }
+
+        .progress {
+            height: 7px;
+            border-radius: 10px;
+            background: #edf1f6;
+            overflow: hidden
+        }
+
+            .progress i {
+                display: block;
+                height: 100%;
+                background: var(--green)
+            }
+
+        .stepper {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .step {
+            padding: 6px 8px;
+            background: #f4f6f9;
+            border-radius: 5px;
+            color: #64748b;
+            font-size: 10px
+        }
+
+            .step.done {
+                background: #e7f6ee;
+                color: var(--green)
+            }
+
+            .step.current {
+                background: #eaf2fb;
+                color: #28649e;
+                font-weight: 700
+            }
+
+
+        .bom-pagination {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 11px 2px 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+            .bom-pagination .pager-left,
+            .bom-pagination .pager-right {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                flex-wrap: wrap;
+            }
+
+            .bom-pagination .btn:disabled {
+                opacity: .4;
+                cursor: not-allowed;
+            }
+
+            .bom-pagination .page-number {
+                min-width: 30px;
+                padding: 6px 8px;
+                text-align: center;
+            }
+
+        .bom-loading {
+            padding: 24px !important;
+            text-align: center;
+            color: var(--muted) !important;
+        }
+
+        @media(max-width:1050px) {
+            .kpis {
+                grid-template-columns: repeat(3,1fr)
+            }
+
+            .grid2 {
+                grid-template-columns: 1fr
+            }
+
+            .grid3 {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .quickgrid {
+                grid-template-columns: repeat(2,1fr)
+            }
+        }
+
+        @media(max-width:650px) {
+            .shell {
+                padding: 10px
+            }
+
+            .hero {
+                align-items: flex-start;
+                padding: 13px
+            }
+
+                .hero h1 {
+                    font-size: 18px
+                }
+
+            .hero-right {
+                justify-content: flex-end
+            }
+
+                .hero-right .status {
+                    display: none
+                }
+
+            .tabs {
+                margin: 10px 0
+            }
+
+            .tab {
+                padding: 9px
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                gap: 7px
+            }
+
+            .kpi {
+                padding: 10px
+            }
+
+                .kpi .value {
+                    font-size: 18px
+                }
+
+            .toolbar {
+                align-items: flex-start
+            }
+
+                .toolbar h2 {
+                    width: 100%
+                }
+
+            .grid3, .formgrid {
+                grid-template-columns: 1fr
+            }
+
+            .field.full {
+                grid-column: auto
+            }
+
+            .quickgrid {
+                grid-template-columns: repeat(2,1fr)
+            }
+
+            .filters input {
+                flex: 1;
+                min-width: 150px
+            }
+
+            .actions {
+                width: 100%
+            }
+
+                .actions .btn {
+                    flex: 1
+                }
+
+            .hero-right .btn {
+                padding: 7px 9px
+            }
+        }
+
+        /* Keep each BOM checkbox and its description on the same horizontal line. */
+        #orderModal .bom-choice {
+            display: grid !important;
+            grid-template-columns: 16px minmax(0, 1fr) !important;
+            align-items: center !important;
+            justify-content: start !important;
+            column-gap: 9px !important;
+            row-gap: 0 !important;
+        }
+
+            #orderModal .bom-choice input[type="checkbox"] {
+                display: block !important;
+                grid-column: 1 !important;
+                grid-row: 1 !important;
+                justify-self: start !important;
+                align-self: center !important;
+                margin: 0 !important;
+            }
+
+            #orderModal .bom-choice .bom-choice-text {
+                grid-column: 2 !important;
+                grid-row: 1 !important;
+                display: grid !important;
+                min-width: 0 !important;
+                width: 100% !important;
+                text-align: left !important;
+            }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <script src="/js/api-config.js?v=20261210-central-batch"></script>
+
+    <style id="manufacturing-dark-theme">
+        :root {
+            color-scheme: var(--erp-workspace-scheme);
+            --navy: #dce8f3;
+            --navy2: #168dcc;
+            --gold: light-dark(var(--erp-warning-text), #e0ad45);
+            --bg: light-dark(var(--erp-surface), #101d28);
+            --white: #1b2c39;
+            --border: light-dark(var(--erp-border), #344958);
+            --text: light-dark(var(--erp-text), #e4edf5);
+            --muted: light-dark(var(--erp-muted), #9aafbf);
+            --green: #35c58a;
+            --red: #f07880;
+            --purple: #b39af2;
+            --blue: #62b7ef;
+            --amber: #e9b65b;
+            --shadow: 0 5px 18px rgba(0,0,0,.18);
+        }
+
+        html {
+            background: light-dark(var(--erp-surface), #101d28) !important;
+            color-scheme: var(--erp-workspace-scheme);
+        }
+
+        body {
+            margin: 0 !important;
+            background: light-dark(var(--erp-surface), #101d28) !important;
+            color: light-dark(var(--erp-text), #e4edf5) !important;
+            font-family: "Segoe UI", Arial, sans-serif !important;
+        }
+
+        body, .shell, .tabpane {
+            color: light-dark(var(--erp-text), #e4edf5);
+        }
+
+        .shell {
+            max-width: 1650px;
+            padding: 18px;
+        }
+
+        .hero, .tabs, .kpi, .panel, .dialog, .dialog-head,
+        .dialog-body, .dialog-foot, .quick, .table-wrap {
+            background: light-dark(var(--erp-surface), #1b2c39) !important;
+            color: light-dark(var(--erp-text), #e4edf5) !important;
+            border-color: light-dark(var(--erp-border), #344958) !important;
+            box-shadow: 0 5px 18px rgba(0,0,0,.16) !important;
+        }
+
+        .hero {
+            border: 1px solid light-dark(var(--erp-border), #344958) !important;
+            border-radius: 12px !important;
+        }
+
+        .eyebrow {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+            background: transparent !important;
+        }
+
+        .hero h1, .toolbar h2, .panel h3, .quick strong,
+        .kpi .value, .dialog-head h3 {
+            color: light-dark(var(--erp-text), #f1f6fb) !important;
+        }
+
+        .sub, .kpi .label, .kpi .hint, .muted, .footer-note,
+        .barrow span, .field label, .tlrow .time {
+            color: light-dark(var(--erp-muted), #9aafbf) !important;
+        }
+
+        .status {
+            background: light-dark(var(--erp-surface), #183d36) !important;
+            color: light-dark(var(--erp-success-text), #61d6a4) !important;
+            border: 1px solid #286b57 !important;
+        }
+
+        /* Tabs follow the customer-information tab treatment:
+           inactive tabs are raised; the selected tab blends into the content panel. */
+        .tabs {
+            background: light-dark(var(--erp-row-selected), #1b2c39) !important;
+            border: 1px solid light-dark(var(--erp-border), #405665) !important;
+            border-radius: 8px !important;
+            padding: 5px !important;
+            gap: 4px !important;
+        }
+
+        .tab {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+            background: light-dark(var(--erp-surface), #2a414f) !important;
+            border: 1px solid light-dark(var(--erp-border), #405665) !important;
+            border-bottom-color: light-dark(var(--erp-border), #405665) !important;
+            border-radius: 5px 5px 0 0 !important;
+            min-height: 38px !important;
+            font-weight: 700 !important;
+        }
+
+            .tab:hover {
+                background: light-dark(var(--erp-surface-raised), #344e5d) !important;
+                color: light-dark(var(--erp-text), #ffffff) !important;
+            }
+
+            .tab.active {
+                background: light-dark(var(--erp-row-selected), #1b2c39) !important;
+                color: light-dark(var(--erp-text), #ffffff) !important;
+                border: 1px solid #526b7a !important;
+                border-bottom-color: light-dark(var(--erp-border), #1b2c39) !important;
+                box-shadow: inset 0 2px 0 #ffffff !important;
+            }
+
+        .toolbar h2 {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+            background: transparent !important;
+        }
+
+        .hero h1, .panel h3, .dialog-head h3,
+        .toolbar h2, .quick strong, .kpi .label,
+        .field label, .panel-head h3 {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+            background: transparent !important;
+        }
+
+        .panel h3, .toolbar h2, .panel-head h3 {
+            text-shadow: none !important;
+        }
+
+        .kpi {
+            border-radius: 10px !important;
+        }
+
+            .kpi .value {
+                color: light-dark(var(--erp-text), #f4f8fc) !important;
+            }
+
+        .panel {
+            border-radius: 10px !important;
+        }
+
+            .panel h3 {
+                color: light-dark(var(--erp-text), #f1f6fb) !important;
+            }
+
+        .quick {
+            background: light-dark(var(--erp-surface), #203442) !important;
+            border: 1px solid light-dark(var(--erp-border), #3a5262) !important;
+        }
+
+            .quick:hover {
+                background: light-dark(var(--erp-surface-raised), #294354) !important;
+                border-color: #168dcc !important;
+            }
+
+            .quick strong {
+                color: light-dark(var(--erp-text), #eaf3fa) !important;
+            }
+
+            .quick span {
+                color: light-dark(var(--erp-muted), #9aafbf) !important;
+            }
+
+        input, select, textarea,
+        .filters input, .filters select,
+        .field input, .field select, .field textarea {
+            background: light-dark(var(--erp-input), #243846) !important;
+            color: light-dark(var(--erp-text), #e6eef5) !important;
+            border: 1px solid light-dark(var(--erp-border), #40596a) !important;
+            border-radius: 6px !important;
+            caret-color: #fff;
+        }
+
+            input:hover, select:hover, textarea:hover {
+                border-color: #607d91 !important;
+            }
+
+            input:focus, select:focus, textarea:focus {
+                background: light-dark(var(--erp-input), #263d4c) !important;
+                border-color: #168dcc !important;
+                box-shadow: 0 0 0 2px rgba(22,141,204,.2) !important;
+                outline: none !important;
+            }
+
+            input::placeholder, textarea::placeholder {
+                color: light-dark(var(--erp-muted), #8da4b5) !important;
+                opacity: 1 !important;
+            }
+
+            input:disabled, select:disabled, textarea:disabled {
+                background: light-dark(var(--erp-input), #1b2b37) !important;
+                color: light-dark(var(--erp-muted), #8297a7) !important;
+                opacity: 1 !important;
+            }
+
+            select option {
+                background: light-dark(var(--erp-input), #243846) !important;
+                color: light-dark(var(--erp-text), #e6eef5) !important;
+            }
+
+            input[type="date"]::-webkit-calendar-picker-indicator {
+                filter: invert(1) opacity(.8);
+                cursor: pointer;
+            }
+
+        .field label {
+            color: light-dark(var(--erp-muted), #c6d5e0) !important;
+        }
+
+
+        /* Selected tab matches the Customer Information reference:
+           dark/integrated with the content panel, while other tabs remain raised. */
+        .tabs {
+            display: flex !important;
+            align-items: stretch !important;
+            background: light-dark(var(--erp-row-selected), #1b2c39) !important;
+            border: 1px solid light-dark(var(--erp-border), #405665) !important;
+            border-radius: 8px !important;
+            padding: 5px !important;
+            gap: 4px !important;
+        }
+
+            .tabs > .tab,
+            button.tab {
+                flex: 1 1 0 !important;
+                min-width: max-content !important;
+                min-height: 38px !important;
+                padding: 10px 11px !important;
+                color: light-dark(var(--erp-text), #ffffff) !important;
+                background: light-dark(var(--erp-surface), #2a414f) !important;
+                border: 1px solid light-dark(var(--erp-border), #405665) !important;
+                border-radius: 5px 5px 0 0 !important;
+                box-shadow: none !important;
+                font-weight: 700 !important;
+            }
+
+                .tabs > .tab:hover,
+                button.tab:hover {
+                    color: light-dark(var(--erp-text), #ffffff) !important;
+                    background: light-dark(var(--erp-surface-raised), #344e5d) !important;
+                }
+
+                .tabs > .tab.active,
+                button.tab.active {
+                    color: light-dark(var(--erp-text), #ffffff) !important;
+                    background: light-dark(var(--erp-row-selected), #1b2c39) !important;
+                    border: 1px solid #526b7a !important;
+                    border-bottom-color: light-dark(var(--erp-border), #1b2c39) !important;
+                    box-shadow: none !important;
+                    position: relative !important;
+                    z-index: 1 !important;
+                }
+
+        .table-wrap {
+            overflow: auto !important;
+            border: 1px solid light-dark(var(--erp-border), #344958) !important;
+            border-radius: 7px !important;
+        }
+
+        table {
+            background: transparent !important;
+            color: light-dark(var(--erp-text), #e4edf5) !important;
+        }
+
+        thead th, th {
+            background: light-dark(var(--erp-surface), #263b49) !important;
+            color: light-dark(var(--erp-text), #ffffff) !important;
+            border-bottom: 1px solid light-dark(var(--erp-border), #405665) !important;
+        }
+
+        tbody tr {
+            background: light-dark(var(--erp-surface), #1b2c39) !important;
+        }
+
+            tbody tr:nth-child(even) {
+                background: light-dark(var(--erp-surface), #203340) !important;
+            }
+
+            tbody tr:hover {
+                background: light-dark(var(--erp-surface-raised), #294353) !important;
+            }
+
+        td {
+            color: light-dark(var(--erp-muted), #dce7ef) !important;
+            border-bottom: 1px solid light-dark(var(--erp-border), #304553) !important;
+        }
+
+            td b, td strong {
+                color: light-dark(var(--erp-text), #f0f6fb) !important;
+            }
+
+        .empty {
+            color: light-dark(var(--erp-muted), #9aafbf) !important;
+        }
+
+        .btn {
+            background: light-dark(var(--erp-surface), #263b49) !important;
+            color: light-dark(var(--erp-text), #e3edf5) !important;
+            border: 1px solid light-dark(var(--erp-border), #405665) !important;
+        }
+
+            .btn:hover {
+                background: light-dark(var(--erp-surface-raised), #324c5d) !important;
+                border-color: #648196 !important;
+                color: light-dark(var(--erp-text), #fff) !important;
+            }
+
+            .btn.primary {
+                background: light-dark(var(--erp-primary), #078dcc) !important;
+                border-color: light-dark(var(--erp-primary), #078dcc) !important;
+                color: #fff !important;
+            }
+
+                .btn.primary:hover {
+                    background: #087bb0 !important;
+                }
+
+            .btn.gold {
+                background: #b9872e !important;
+                border-color: #b9872e !important;
+                color: #fff !important;
+            }
+
+            .btn.danger {
+                background: light-dark(var(--erp-danger-surface), #542d36) !important;
+                border-color: light-dark(var(--erp-danger-border), #87424d) !important;
+                color: light-dark(var(--erp-danger-text), #ffb2b8) !important;
+            }
+
+            .btn.small {
+                color: light-dark(var(--erp-text), #e3edf5);
+            }
+
+        .badge {
+            background: light-dark(var(--erp-neutral-surface), #344958) !important;
+            color: light-dark(var(--erp-neutral-text), #d5e2eb) !important;
+            border: 1px solid light-dark(var(--erp-neutral-border), #496273) !important;
+        }
+
+            .badge.green {
+                background: light-dark(var(--erp-success-surface), #173e34) !important;
+                color: light-dark(var(--erp-success-foreground), #71ddb0) !important;
+                border-color: light-dark(var(--erp-success-border), #286b57) !important;
+            }
+
+            .badge.red {
+                background: light-dark(var(--erp-danger-surface), #492c34) !important;
+                color: light-dark(var(--erp-danger-text), #ff9da5) !important;
+                border-color: light-dark(var(--erp-danger-border), #79434d) !important;
+            }
+
+            .badge.amber {
+                background: light-dark(var(--erp-warning-surface), #493a25) !important;
+                color: light-dark(var(--erp-warning-foreground), #f3c875) !important;
+                border-color: light-dark(var(--erp-warning-border), #796037) !important;
+            }
+
+            .badge.blue {
+                background: light-dark(var(--erp-info-surface), #1c3b52) !important;
+                color: light-dark(var(--erp-info-text), #8bcfff) !important;
+                border-color: light-dark(var(--erp-info-border), #315d7b) !important;
+            }
+
+            .badge.purple {
+                background: light-dark(var(--erp-draft-surface), #392f50) !important;
+                color: light-dark(var(--erp-draft-text), #c4afff) !important;
+                border-color: light-dark(var(--erp-draft-border), #5b4c7e) !important;
+            }
+
+        .notice {
+            background: light-dark(var(--erp-surface), #203746) !important;
+            color: light-dark(var(--erp-muted), #c4d5e1) !important;
+            border: 1px solid light-dark(var(--erp-border), #3b586b) !important;
+        }
+
+        .bar {
+            background: light-dark(var(--erp-surface), #344958) !important;
+        }
+
+            .bar i {
+                background: #168dcc !important;
+            }
+
+        .progress {
+            background: light-dark(var(--erp-surface), #344958) !important;
+        }
+
+            .progress i {
+                background: #35c58a !important;
+            }
+
+        .step {
+            background: light-dark(var(--erp-surface), #293c49) !important;
+            color: light-dark(var(--erp-muted), #b2c4d1) !important;
+        }
+
+            .step.done {
+                background: light-dark(var(--erp-success-surface), #173e34) !important;
+                color: light-dark(var(--erp-success-foreground), #71ddb0) !important;
+            }
+
+            .step.current {
+                background: light-dark(var(--erp-surface), #1c3b52) !important;
+                color: light-dark(var(--erp-muted), #8bcfff) !important;
+            }
+
+        .good {
+            color: light-dark(var(--erp-success-text), #5bd5a0) !important;
+        }
+
+        .warn {
+            color: light-dark(var(--erp-warning-text), #f0c36d) !important;
+        }
+
+        .bad {
+            color: light-dark(var(--erp-muted), #ff8992) !important;
+        }
+
+        .modal {
+            background: rgba(3,10,16,.78) !important;
+            backdrop-filter: blur(3px);
+        }
+
+        .dialog {
+            background: light-dark(var(--erp-surface), #1b2c39) !important;
+            border: 1px solid light-dark(var(--erp-border), #405665) !important;
+            border-radius: 12px !important;
+            color: light-dark(var(--erp-text), #e4edf5) !important;
+            box-shadow: 0 24px 70px rgba(0,0,0,.5) !important;
+        }
+
+        .dialog-head, .dialog-foot {
+            background: light-dark(var(--erp-surface), #203340) !important;
+            border-color: light-dark(var(--erp-border), #3a5262) !important;
+        }
+
+            .dialog-head h3 {
+                color: light-dark(var(--erp-text), #f1f6fb) !important;
+            }
+
+        .dialog-body {
+            background: light-dark(var(--erp-surface), #1b2c39) !important;
+        }
+
+        .close {
+            color: light-dark(var(--erp-muted), #b5c6d2) !important;
+        }
+
+            .close:hover {
+                color: light-dark(var(--erp-text), #fff) !important;
+            }
+
+        .right {
+            color: inherit !important;
+        }
+
+        ::selection {
+            background: #087fb7 !important;
+            color: #fff !important;
+        }
+
+        * {
+            scrollbar-color: light-dark(var(--erp-scroll-thumb), #496273) light-dark(var(--erp-scroll-track), #1b2c39);
+        }
+
+            *::-webkit-scrollbar {
+                width: 9px;
+                height: 9px;
+            }
+
+            *::-webkit-scrollbar-track {
+                background: light-dark(var(--erp-surface), #172733);
+            }
+
+            *::-webkit-scrollbar-thumb {
+                background: light-dark(var(--erp-scroll-thumb), #496273);
+                border: 2px solid light-dark(var(--erp-border), #172733);
+                border-radius: 10px;
+            }
+
+                *::-webkit-scrollbar-thumb:hover {
+                    background: #668398;
+                }
+
+        @media (max-width: 1050px) {
+            .kpis {
+                grid-template-columns: repeat(3, minmax(0,1fr)) !important;
+            }
+
+            .grid2 {
+                grid-template-columns: 1fr !important;
+            }
+
+            .grid3 {
+                grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .shell {
+                padding: 10px !important;
+            }
+
+            .hero {
+                align-items: flex-start !important;
+                flex-direction: column;
+            }
+
+            .hero-right {
+                justify-content: flex-start !important;
+                width: 100%;
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+            }
+
+            .grid3, .formgrid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .field.full {
+                grid-column: auto !important;
+            }
+
+            .quickgrid {
+                grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+            }
+
+            .actions {
+                width: 100%;
+            }
+
+                .actions .btn {
+                    flex: 1 1 auto;
+                }
+
+            .dialog {
+
+            }
+        }
+
+        .hero-settings {
+            background: #243d63;
+            border-color: light-dark(var(--erp-border), #496273);
+            color: #fff;
+            padding: 9px 15px;
+            min-width: 105px;
+        }
+
+            .hero-settings:hover {
+                background: #315276;
+                color: #fff;
+            }
+    </style>
+
+
+
+
+
+    <style id="bom-grid-only-scroll-fix">
+        html, body {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            margin: 0;
+            overflow: hidden !important;
+        }
+
+        body {
+            overscroll-behavior: none;
+        }
+
+        .shell {
+            width: 100%;
+            max-width: none;
+            height: 100%;
+            min-height: 0;
+            margin: 0;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .hero, .tabs {
+            flex: 0 0 auto;
+        }
+
+        .tabs {
+            min-height: 0;
+        }
+
+        .tabpane {
+            min-height: 0;
+        }
+
+            .tabpane.active {
+                display: block;
+            }
+
+        #bom.tabpane.active {
+            display: flex !important;
+            flex: 1 1 auto;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        #bomListView {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+            #bomListView > .toolbar {
+                flex: 0 0 auto;
+            }
+
+            #bomListView > .bom-grid-panel {
+                display: flex;
+                flex: 1 1 auto;
+                flex-direction: column;
+                min-height: 0;
+                overflow: hidden;
+                margin-bottom: 10px;
+            }
+
+                #bomListView > .bom-grid-panel > .filters {
+                    flex: 0 0 auto;
+                }
+
+                #bomListView > .bom-grid-panel > .bom-grid-scroll {
+                    display: block;
+                    flex: 1 1 auto;
+                    width: 100%;
+                    min-height: 120px;
+                    max-height: none !important;
+                    overflow-x: auto !important;
+                    overflow-y: scroll !important;
+                    overscroll-behavior: contain;
+                    scrollbar-gutter: stable;
+                }
+
+                #bomListView > .bom-grid-panel > #bomPagination {
+                    flex: 0 0 auto;
+                }
+
+            #bomListView > .panel:last-child {
+                flex: 0 0 auto;
+                margin-bottom: 0;
+            }
+
+            #bomListView .bom-grid-scroll thead th {
+                position: sticky;
+                top: 0;
+                z-index: 3;
+                background: light-dark(var(--erp-surface), #263f4d);
+            }
+
+            #bomListView .bom-grid-scroll::-webkit-scrollbar {
+                width: 12px;
+                height: 12px;
+            }
+
+            #bomListView .bom-grid-scroll::-webkit-scrollbar-track {
+                background: light-dark(var(--erp-surface), #142936);
+                border-radius: 8px;
+            }
+
+            #bomListView .bom-grid-scroll::-webkit-scrollbar-thumb {
+                background: light-dark(var(--erp-scroll-thumb), #496575);
+                border: 2px solid light-dark(var(--erp-border), #142936);
+                border-radius: 8px;
+            }
+
+        @media (max-width: 700px) {
+            .shell {
+                padding: 10px;
+            }
+
+            #bomListView > .bom-grid-panel {
+                padding: 10px;
+            }
+        }
+    </style>
+
+
+    <style id="production-order-workspace-styles">
+        /* The order editor fills only the manufacturing page/WebView area. */
+        #orderModal {
+            position: fixed !important;
+            inset: 0 !important;
+            padding: 0 !important;
+            align-items: stretch !important;
+            justify-content: stretch !important;
+            overflow: hidden !important;
+            z-index: 1000 !important;
+            background: rgba(5, 13, 22, .94) !important;
+        }
+
+            #orderModal.show {
+                display: flex !important;
+            }
+
+            #orderModal > .dialog {
+
+
+
+                border-radius: 0 !important;
+                border: 0 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                overflow: hidden !important;
+            }
+
+            #orderModal #orderForm {
+                display: flex;
+                flex-direction: column;
+                flex: 1 1 auto;
+                min-height: 0;
+                overflow: hidden;
+            }
+
+            #orderModal .dialog-head {
+                flex: 0 0 auto;
+                padding: 17px 24px !important;
+            }
+
+                #orderModal .dialog-head h3 {
+                    font-size: 18px !important;
+                }
+
+            #orderModal .dialog-body {
+                flex: 1 1 auto;
+                min-height: 0;
+                overflow-y: auto !important;
+                padding: 12px 20px !important;
+            }
+
+            #orderModal .dialog-foot {
+                flex: 0 0 auto;
+                padding: 14px 24px !important;
+            }
+
+            #orderModal .formgrid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                row-gap: 5px;
+                column-gap: 14px;
+                max-width: 1500px;
+                margin: 0 auto;
+                align-content: start;
+            }
+                /* Match the compact horizontal label/control layout used by the
+           existing BackOffice forms (labels on the left, controls on right). */
+                #orderModal .formgrid > .field:not(.bom-picker-field) {
+                    display: grid;
+                    grid-template-columns: 112px minmax(0, 1fr);
+                    align-items: center;
+                    column-gap: 8px;
+                    min-width: 0;
+                    margin: 0 !important;
+                    align-self: center;
+                }
+
+            #orderModal .field label {
+                display: block;
+                margin: 0 !important;
+                font-size: 12px !important;
+                line-height: 1.25;
+                color: light-dark(var(--erp-muted), #c5d5e1) !important;
+            }
+
+            #orderModal .field input,
+            #orderModal .field select:not([hidden]) {
+                box-sizing: border-box;
+                width: 100%;
+                height: 35px !important;
+                min-height: 35px !important;
+                padding: 6px 10px !important;
+                font-size: 12px !important;
+                line-height: 1.2;
+            }
+
+            #orderModal .field textarea {
+                box-sizing: border-box;
+                width: 100%;
+                min-height: 68px !important;
+                padding: 8px 10px !important;
+                font-size: 12px !important;
+                line-height: 1.35;
+            }
+
+            #orderModal .field.full {
+                grid-column: 1 / -1;
+            }
+
+            #orderModal .formgrid > .field.full:not(.bom-picker-field) {
+                grid-template-columns: 112px minmax(0, 1fr);
+            }
+
+            #orderModal .bom-picker-field {
+                background: light-dark(var(--erp-surface), #172a37);
+                border: 1px solid light-dark(var(--erp-border), #3a5668);
+                border-radius: 12px;
+                padding: 12px;
+                gap: 8px;
+                margin-top: 4px;
+                margin-bottom: 4px;
+            }
+
+        .bom-picker-heading, .bom-picker-toolbar, .bom-picker-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+            .bom-picker-heading > div:first-child {
+                display: grid;
+                gap: 4px;
+            }
+
+            .bom-picker-heading small, .bom-picker-footer {
+                color: light-dark(var(--erp-muted), #9fb4c3);
+                font-size: 11px;
+            }
+
+        .bom-selected-counter {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            background: #173e52;
+            border: 1px solid #28617d;
+            border-radius: 8px;
+            padding: 7px 12px;
+            color: light-dark(var(--erp-muted), #a9ddf5);
+        }
+
+            .bom-selected-counter strong {
+                font-size: 18px;
+                color: light-dark(var(--erp-text), #fff);
+            }
+
+        .bom-picker-toolbar input {
+            flex: 1 1 300px;
+            min-width: 220px;
+        }
+
+        .bom-picker-list {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 9px;
+            max-height: min(38vh, 390px);
+            min-height: 190px;
+            overflow: auto;
+            padding: 3px;
+            align-content: start;
+        }
+
+        .bom-choice {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            min-width: 0;
+            padding: 11px 12px;
+            border: 1px solid light-dark(var(--erp-border), #3b5667);
+            border-radius: 8px;
+            background: light-dark(var(--erp-surface), #203746);
+            cursor: pointer;
+            transition: border-color .15s, background .15s;
+        }
+
+            .bom-choice:hover {
+                border-color: #168dcc;
+                background: light-dark(var(--erp-surface-raised), #254455);
+            }
+
+            .bom-choice.selected {
+                border-color: #168dcc;
+                background: #173d52;
+                box-shadow: inset 0 0 0 1px #168dcc;
+            }
+
+            .bom-choice input[type="checkbox"] {
+                appearance: auto !important;
+                -webkit-appearance: checkbox !important;
+                box-sizing: border-box !important;
+                width: 16px !important;
+                height: 16px !important;
+                min-width: 16px !important;
+                min-height: 16px !important;
+                max-width: 16px !important;
+                max-height: 16px !important;
+                margin: 2px 0 0 !important;
+                padding: 0 !important;
+                accent-color: #0b9bd7;
+                flex: 0 0 16px !important;
+                cursor: pointer;
+            }
+
+        .bom-choice-text {
+            display: grid;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .bom-choice-code {
+            color: light-dark(var(--erp-muted), #8fd5ff);
+            font-weight: 700;
+            font-size: 11px;
+            overflow-wrap: anywhere;
+        }
+
+        .bom-choice-product {
+            color: light-dark(var(--erp-text), #e1ebf2);
+            font-size: 11px;
+            line-height: 1.35;
+            overflow-wrap: anywhere;
+        }
+
+        .bom-choice-status {
+            color: light-dark(var(--erp-muted), #8da7b8);
+            font-size: 10px;
+        }
+
+        .bom-picker-empty {
+            grid-column: 1 / -1;
+            padding: 28px;
+            text-align: center;
+            color: light-dark(var(--erp-muted), #9fb4c3);
+            border: 1px dashed light-dark(var(--erp-border), #486273);
+            border-radius: 8px;
+        }
+
+        .bom-picker-footer {
+            padding-top: 3px;
+        }
+
+        #orderModal .notice {
+            max-width: 1500px;
+            margin: 8px auto 0 !important;
+        }
+
+        @media (max-width: 1050px) {
+            .bom-picker-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            #orderModal .dialog-body {
+                padding: 14px !important;
+            }
+
+            #orderModal .formgrid {
+                grid-template-columns: 1fr;
+                row-gap: 7px;
+                column-gap: 0;
+            }
+
+                #orderModal .formgrid > .field:not(.bom-picker-field),
+                #orderModal .formgrid > .field.full:not(.bom-picker-field) {
+                    grid-template-columns: 100px minmax(0, 1fr);
+                }
+
+            #orderModal .field.full {
+                grid-column: auto;
+            }
+
+            .bom-picker-list {
+                grid-template-columns: 1fr;
+                max-height: 42vh;
+            }
+
+            .bom-picker-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 420px) {
+            #orderModal .formgrid > .field:not(.bom-picker-field),
+            #orderModal .formgrid > .field.full:not(.bom-picker-field) {
+                grid-template-columns: 1fr;
+                row-gap: 5px;
+            }
+        }
+    </style>
+
+
+    <style id="production-order-fit-screen-overrides">
+        /* Keep the order workspace inside the visible WebView; only the BOM
+           choices scroll internally when the list is longer than its area. */
+        #orderModal > .dialog {
+
+
+        }
+
+        #orderModal #orderForm {
+            min-height: 0 !important;
+        }
+
+        #orderModal .dialog-body {
+            display: flex !important;
+            flex-direction: column !important;
+            min-height: 0 !important;
+            overflow: hidden !important;
+            padding-top: 8px !important;
+            padding-bottom: 8px !important;
+        }
+
+        #orderModal .formgrid {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            height: 100% !important;
+            grid-template-rows: repeat(4, min-content) minmax(120px, 1fr) min-content min-content !important;
+            row-gap: 4px !important;
+            align-content: stretch !important;
+        }
+
+        #orderModal .bom-picker-field {
+            display: flex !important;
+            flex-direction: column !important;
+            min-height: 0 !important;
+            padding: 8px 10px !important;
+            gap: 6px !important;
+            margin: 2px 0 !important;
+        }
+
+        #orderModal .bom-picker-list {
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            max-height: none !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            grid-auto-rows: minmax(66px, auto);
+            gap: 6px !important;
+        }
+
+        #orderModal .bom-choice {
+            padding: 7px 9px !important;
+        }
+
+        #orderModal .dialog-head {
+            padding-top: 10px !important;
+            padding-bottom: 10px !important;
+        }
+
+        #orderModal .dialog-foot {
+            padding-top: 8px !important;
+            padding-bottom: 8px !important;
+        }
+
+        #orderModal .field textarea {
+            min-height: 48px !important;
+            max-height: 60px !important;
+        }
+
+        #orderModal .notice {
+            margin-top: 5px !important;
+            padding-top: 7px !important;
+            padding-bottom: 7px !important;
+        }
+
+        @media (max-height: 780px) {
+            #orderModal .dialog-head {
+                padding-top: 7px !important;
+                padding-bottom: 7px !important;
+            }
+
+            #orderModal .dialog-body {
+                padding-top: 5px !important;
+                padding-bottom: 5px !important;
+            }
+
+            #orderModal .formgrid {
+                row-gap: 2px !important;
+            }
+
+            #orderModal .bom-picker-field {
+                padding: 6px 8px !important;
+                gap: 4px !important;
+            }
+
+            #orderModal .bom-choice {
+                padding: 5px 7px !important;
+            }
+
+            #orderModal .field textarea {
+                min-height: 40px !important;
+                max-height: 48px !important;
+            }
+
+            #orderModal .dialog-foot {
+                padding-top: 5px !important;
+                padding-bottom: 5px !important;
+            }
+        }
+
+        @media (max-width: 700px) {
+            #orderModal .dialog-body {
+                overflow-y: auto !important;
+            }
+
+            #orderModal .formgrid {
+                height: auto !important;
+                grid-template-rows: none !important;
+            }
+
+            #orderModal .bom-picker-list {
+                min-height: 150px !important;
+                max-height: 35vh !important;
+            }
+        }
+        #orderModal #orderForm,
+        #orderModal .dialog-body {
+            width: 100% !important;
+            max-width: none !important;
+            box-sizing: border-box !important;
+        }
+
+        /* Stretch the production form content edge-to-edge across the WebView. */
+        #orderModal > .dialog{
+
+
+            box-sizing: border-box !important;
+        }
+
+        #orderModal .formgrid {
+            width: 100% !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        #orderModal .notice {
+            width: 100% !important;
+            max-width: none !important;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        #orderModal .bom-picker-field {
+            width: 100% !important;
+            min-width: 0 !important;
+            box-sizing: border-box !important;
+        }
+
+        #orderModal .bom-picker-list {
+            width: 100% !important;
+            box-sizing: border-box !important;
+        }
+    </style>
+
+
+    <style id="manufacturing-page-content-scroll-fix">
+        /*
+         * The application shell is fixed to the WebView height. Keep the
+         * header and navigation visible, and let the selected workspace
+         * scroll internally so lower sections (including Quick actions)
+         * are not clipped at the bottom of the window.
+         */
+        .shell {
+            display: flex !important;
+            flex-direction: column !important;
+            min-height: 0 !important;
+            height: 100% !important;
+            overflow: hidden !important;
+        }
+
+        .hero,
+        .tabs {
+            flex: 0 0 auto !important;
+        }
+
+        .tabpane.active:not(#bom) {
+            display: block !important;
+            flex: 1 1 auto !important;
+            min-height: 0 !important;
+            height: auto !important;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+            overscroll-behavior: contain;
+            scrollbar-gutter: stable;
+            padding: 0 4px 12px 0;
+        }
+
+            .tabpane.active:not(#bom) > :last-child {
+                margin-bottom: 8px;
+            }
+
+            .tabpane.active:not(#bom)::-webkit-scrollbar {
+                width: 10px;
+            }
+
+            .tabpane.active:not(#bom)::-webkit-scrollbar-track {
+                background: light-dark(var(--erp-surface), #172733);
+                border-radius: 8px;
+            }
+
+            .tabpane.active:not(#bom)::-webkit-scrollbar-thumb {
+                background: light-dark(var(--erp-scroll-thumb), #496273);
+                border: 2px solid light-dark(var(--erp-border), #172733);
+                border-radius: 8px;
+            }
+
+        @media (max-width: 650px) {
+            .tabpane.active:not(#bom) {
+                padding-right: 2px;
+            }
+
+            .quickgrid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+        }
+    </style>
+
+
+    <style id="manufacturing-responsive-screen-fit">
+        /* Desktop: use the available WebView height; scroll only the active workspace
+           when its content genuinely exceeds the available space. */
+        @media (min-width: 901px) and (min-height: 701px) {
+            html, body {
+                width: 100%;
+                height: 100%;
+                min-height: 0;
+                overflow: hidden !important;
+            }
+
+            .shell {
+                width: 100%;
+                max-width: none !important;
+                height: 100dvh !important;
+                min-height: 0 !important;
+                margin: 0;
+                display: flex !important;
+                flex-direction: column !important;
+                overflow: hidden !important;
+            }
+
+            .tabpane.active:not(#bom) {
+                flex: 1 1 auto !important;
+                min-height: 0 !important;
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+                padding-bottom: 12px;
+            }
+
+            #bom.tabpane.active {
+                display: flex !important;
+                flex: 1 1 auto !important;
+                flex-direction: column !important;
+                min-height: 0 !important;
+                overflow: hidden !important;
+            }
+
+            #bomListView {
+                display: flex !important;
+                flex: 1 1 auto !important;
+                flex-direction: column !important;
+                min-height: 0 !important;
+                overflow: hidden !important;
+            }
+
+                #bomListView > .bom-grid-panel {
+                    display: flex !important;
+                    flex: 1 1 auto !important;
+                    flex-direction: column !important;
+                    min-height: 0 !important;
+                    overflow: hidden !important;
+                }
+
+                    #bomListView > .bom-grid-panel > .bom-grid-scroll {
+                        flex: 1 1 auto !important;
+                        min-height: 100px !important;
+                        max-height: none !important;
+                        overflow: auto !important;
+                    }
+        }
+
+        /* Smaller or shorter displays: let the page grow naturally so every
+           section and action remains reachable without squeezing the content. */
+        @media (max-width: 900px), (max-height: 700px) {
+            html, body {
+                width: 100%;
+                height: auto !important;
+                min-height: 100%;
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+            }
+
+            body {
+                overscroll-behavior-y: auto !important;
+            }
+
+            .shell {
+                width: 100%;
+                max-width: none !important;
+                height: auto !important;
+                min-height: 100dvh !important;
+                margin: 0;
+                padding: 12px !important;
+                display: flex !important;
+                flex-direction: column !important;
+                overflow: visible !important;
+            }
+
+            .hero {
+                flex-wrap: wrap;
+            }
+
+                .hero > div:first-child {
+                    min-width: 0;
+                }
+
+                .hero .sub {
+                    line-height: 1.45;
+                }
+
+            .tabs {
+                max-width: 100%;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                flex-wrap: nowrap !important;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .tab {
+                flex: 0 0 auto !important;
+            }
+
+            .tabpane.active:not(#bom) {
+                display: block !important;
+                flex: none !important;
+                width: 100%;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+                padding: 0 0 14px !important;
+            }
+
+            #bom.tabpane.active {
+                display: block !important;
+                flex: none !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+            }
+
+            #bomListView {
+                display: block !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+            }
+
+                #bomListView > .bom-grid-panel {
+                    display: block !important;
+                    height: auto !important;
+                    min-height: 0 !important;
+                    overflow: visible !important;
+                }
+
+                    #bomListView > .bom-grid-panel > .bom-grid-scroll {
+                        display: block !important;
+                        width: 100%;
+                        height: auto !important;
+                        min-height: 220px !important;
+                        max-height: 55vh !important;
+                        overflow: auto !important;
+                        -webkit-overflow-scrolling: touch;
+                    }
+
+            .table-wrap {
+                width: 100%;
+                max-width: 100%;
+                overflow: auto !important;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            table {
+                min-width: 650px;
+            }
+
+            .panel, .kpi, .grid2, .grid3 {
+                min-width: 0;
+            }
+
+            .toolbar, .panel-head, .filters, .actions {
+                max-width: 100%;
+            }
+
+                .filters input {
+                    flex: 1 1 180px;
+                    min-width: min(180px, 100%);
+                }
+
+                .filters select {
+                    flex: 1 1 140px;
+                    min-width: min(140px, 100%);
+                }
+
+                .actions .btn {
+                    max-width: 100%;
+                }
+        }
+
+        @media (max-width: 650px) {
+            .shell {
+                padding: 9px !important;
+            }
+
+            .hero {
+                gap: 10px;
+            }
+
+            .hero-right {
+                width: 100%;
+                justify-content: flex-start !important;
+            }
+
+            .tabs {
+                margin: 9px 0 12px !important;
+            }
+
+            .toolbar {
+                gap: 8px;
+            }
+
+                .toolbar .actions {
+                    width: 100%;
+                }
+
+                    .toolbar .actions .btn {
+                        flex: 1 1 auto;
+                    }
+
+            .kpis {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+
+            .grid2, .grid3 {
+                grid-template-columns: 1fr !important;
+            }
+
+            .quickgrid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+
+            .panel {
+                padding: 11px;
+            }
+
+            .bom-pagination {
+                align-items: flex-start;
+            }
+
+                .bom-pagination .pager-right {
+                    width: 100%;
+                }
+        }
+
+        @media (max-width: 380px) {
+            .kpis, .quickgrid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .hero h1 {
+                font-size: 17px !important;
+            }
+
+            .btn {
+                white-space: normal;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div class="shell">
+        <header class="hero"><div><div class="eyebrow">BackOffice · Manufacturing Operations</div><h1>Manufacturing & Production Planning</h1><div class="sub">Plan demand, manage bills of materials, schedule work, control material consumption and track production costs.</div></div><div class="hero-right"><button type="button" class="btn hero-settings" onclick="openManufacturingSettings()">⚙ Settings</button></div></header>
+        <nav class="tabs">
+            <button class="tab active" data-tab="overview">Overview</button><button class="tab" data-tab="planning">Production Plan</button><button class="tab" data-tab="orders">Production Orders</button><button class="tab" data-tab="bom">Bill of Materials</button><button class="tab" data-tab="materials">Material Requirements</button><button class="tab" data-tab="routing">Routing & Work Centres</button><button class="tab" data-tab="quality">Quality Control</button><button class="tab" data-tab="costing">Production Costing</button><button class="tab" data-tab="reports">Reports</button>
+        </nav>
+
+        <section id="overview" class="tabpane active">
+            <div class="toolbar"><h2>Production Overview</h2><div class="actions"><select id="periodFilter" onchange="renderOverview()"><option>This month</option><option>This week</option><option>This quarter</option></select><button class="btn" onclick="exportProduction()">Export production CSV</button></div></div>
+            <div class="kpis">
+                <div class="kpi"><div class="label">Planned production</div><div class="value" id="kPlanned">1,240</div><div class="hint">Units scheduled this month</div></div>
+                <div class="kpi"><div class="label">Units completed</div><div class="value" id="kCompleted">860</div><div class="hint good">69.4% of planned quantity</div></div>
+                <div class="kpi"><div class="label">Active production orders</div><div class="value" id="kActive">8</div><div class="hint">Released / in progress</div></div>
+                <div class="kpi"><div class="label">Material shortages</div><div class="value" id="kShort">5</div><div class="hint warn">Require purchasing or allocation</div></div>
+                <div class="kpi"><div class="label">Quality holds</div><div class="value" id="kQuality">2</div><div class="hint bad">Awaiting inspection / disposition</div></div>
+            </div>
+            <div class="grid2">
+                <div class="panel"><div class="panel-head"><h3>Production output by product</h3><span class="badge blue">Units this month</span></div><div id="outputBars" class="barlist"></div></div>
+                <div class="panel"><div class="panel-head"><h3>Work centre utilisation</h3><span class="muted">Scheduled capacity</span></div><div id="capacityBars" class="barlist"></div></div>
+            </div>
+            <div class="grid2">
+                <div class="panel"><div class="panel-head"><h3>Production order status</h3><span class="muted">Current orders</span></div><div class="table-wrap"><table><thead><tr><th>Order</th><th>Product</th><th>Plan qty</th><th>Completed</th><th>Status</th></tr></thead><tbody id="overviewOrders"></tbody></table></div></div>
+                <div class="panel"><div class="panel-head"><h3>Upcoming operations</h3><span class="muted">Next activities</span></div><div class="timeline" id="upcoming"></div></div>
+            </div>
+            <div class="panel">
+                <h3>Quick actions</h3><div class="quickgrid">
+                    <button class="quick" onclick="openModal('orderModal')"><strong>＋ Create production order</strong><span>Convert demand into a work order</span></button>
+                    <button class="quick" onclick="showTab('bom');openBOMPage()"><strong>▤ Create bill of materials</strong><span>Define product components and quantities</span></button>
+                    <button class="quick" onclick="showTab('materials')"><strong>⌕ Run material requirements</strong><span>Check shortages and supply dates</span></button>
+                    <button class="quick" onclick="showTab('planning')"><strong>▦ Schedule production</strong><span>Review capacity and production calendar</span></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="planning" class="tabpane">
+            <div class="toolbar"><h2>Production Planning & Scheduling</h2><div class="actions"><button class="btn" onclick="runMRP()">Run material planning</button><button class="btn primary" onclick="openModal('planModal')">＋ Add planned job</button></div></div>
+            <div class="kpis"><div class="kpi"><div class="label">Jobs scheduled</div><div class="value" id="planJobs">6</div><div class="hint">Selected planning horizon</div></div><div class="kpi"><div class="label">Capacity loading</div><div class="value">78%</div><div class="hint">Across active work centres</div></div><div class="kpi"><div class="label">Late jobs</div><div class="value">1</div><div class="hint warn">Review priority and resources</div></div></div>
+            <div class="panel">
+                <div class="filters"><select id="planHorizon" onchange="renderPlan()"><option>Next 7 days</option><option>Next 14 days</option><option>Next 30 days</option></select><select id="planCentre" onchange="renderPlan()"><option value="All">All work centres</option><option>Cutting</option><option>Forming</option><option>Assembly</option><option>Finishing</option></select><select id="planStatus" onchange="renderPlan()"><option value="All">All statuses</option><option>Planned</option><option>Scheduled</option><option>At Risk</option></select></div>
+                <div class="table-wrap"><table><thead><tr><th>Plan ref.</th><th>Product</th><th>Work centre</th><th>Start</th><th>Finish</th><th>Planned qty</th><th>Capacity</th><th>Status</th><th>Action</th></tr></thead><tbody id="planRows"></tbody></table></div>
+            </div>
+            <div class="panel"><h3>Planning rules & constraints</h3><div class="grid3"><div class="notice"><b>Material availability</b><br>Do not release a job until required components are available or a controlled shortage exception is approved.</div><div class="notice"><b>Capacity planning</b><br>Schedule against work centre hours, shift calendars, machine availability and planned maintenance.</div><div class="notice"><b>Priority sequencing</b><br>Consider customer due date, order priority, setup time, material readiness and production lead time.</div></div></div>
+        </section>
+
+        <section id="orders" class="tabpane">
+            <div class="toolbar"><h2>Production Orders</h2><div class="actions"><button class="btn" onclick="exportProduction()">Export orders</button><button class="btn primary" onclick="openModal('orderModal')">＋ New production order</button></div></div>
+            <div class="panel">
+                <div class="filters"><input id="orderSearch" placeholder="Search order, product or customer..." oninput="renderOrders()"><select id="orderStatus" onchange="renderOrders()"><option value="All">All statuses</option><option>Draft</option><option>Scheduled</option><option>Planned</option><option>Released</option><option>In Progress</option><option>Completed</option><option>Cancelled</option><option>Overdue</option><option>On Hold</option></select><select id="orderType" onchange="renderOrders()"><option value="All">All order types</option><option>Make to Stock</option><option>Make to Order</option><option>Rework</option></select></div>
+                <div class="table-wrap"><table><thead><tr><th>Production order</th><th>Product</th><th>Order type</th><th>Source</th><th>Planned qty</th><th>Completed</th><th>Start date</th><th>Due date</th><th>Status</th><th>Action</th></tr></thead><tbody id="orderRows"></tbody></table></div>
+            </div>
+        </section>
+
+        <section id="bom" class="tabpane">
+            <div id="bomListView">
+                <div class="toolbar"><h2>Bill of Materials (BOM)</h2><div class="actions"><button class="btn" onclick="exportBOM()">Export BOM</button><button class="btn primary" onclick="openBOMPage()">＋ New BOM</button></div></div>
+                <div class="panel bom-grid-panel">
+                    <div class="filters">
+                        <input id="bomSearch" placeholder="Search BOM or finished product..." oninput="scheduleBOMLoad()"><select id="bomStatus" onchange="bomCurrentPage = 1; loadBOMs(1)">
+                            <option value="All">All statuses</option>
+                            <option value="Active">Active</option>
+                            <option value="Blocked">Blocked</option>
+                        </select>
+                    </div>
+                    <div class="table-wrap bom-grid-scroll"><table><thead><tr><th>BOM code</th><th>Finished product</th><th>Revision</th><th>Output qty</th><th>Components</th><th>Effective from</th><th>Version status</th><th>Action</th></tr></thead><tbody id="bomRows"></tbody></table></div>
+                    <div id="bomPagination" class="bom-pagination">
+                        <div class="pager-left"><span id="bomPageInfo">Loading BOMs...</span></div>
+                        <div class="pager-right">
+                            <button type="button" class="btn small" id="bomFirstPage" onclick="changeBOMPage(1)">First</button>
+                            <button type="button" class="btn small" id="bomPrevPage" onclick="changeBOMPage(bomCurrentPage - 1)">Previous</button>
+                            <span id="bomPageButtons" class="pager-right"></span>
+                            <button type="button" class="btn small" id="bomNextPage" onclick="changeBOMPage(bomCurrentPage + 1)">Next</button>
+                            <button type="button" class="btn small" id="bomLastPage" onclick="changeBOMPage(bomTotalPages)">Last</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel"><h3>BOM structure and controls</h3><div class="notice">A BOM defines the components, quantities, units of measure, scrap allowance and effective revision needed to manufacture a finished or semi-finished product. Use multi-level BOMs where subassemblies are manufactured separately. Changes should be version-controlled and effective-dated.</div></div>
+            </div>
+        </section>
+
+        <section id="materials" class="tabpane">
+            <div class="toolbar"><h2>Material Requirements Planning (MRP)</h2><div class="actions"><button class="btn" onclick="runMRP()">↻ Recalculate requirements</button><button class="btn primary" onclick="createPurchaseSuggestions()">＋ Create purchase suggestions</button></div></div>
+            <div class="kpis"><div class="kpi"><div class="label">Component lines required</div><div class="value" id="mrpLines">14</div><div class="hint">Across open production orders</div></div><div class="kpi"><div class="label">Shortage quantity</div><div class="value" id="mrpShort">1,260</div><div class="hint warn">Net requirement after available stock</div></div><div class="kpi"><div class="label">Purchase suggestions</div><div class="value" id="mrpPO">5</div><div class="hint">Review before converting to PO</div></div></div>
+            <div class="panel">
+                <div class="notice">MRP calculation: gross component demand from released/planned production orders, less usable on-hand stock and confirmed incoming supply, plus safety stock. Time-phase requirements using BOM lead times and supplier lead times. This screen uses illustrative figures.</div><br>
+                <div class="filters"><input id="mrpSearch" placeholder="Search component..." oninput="renderMRP()"><select id="mrpStatus" onchange="renderMRP()"><option value="All">All requirements</option><option>Shortage</option><option>Covered</option></select></div>
+                <div class="table-wrap"><table><thead><tr><th>Component</th><th>Description</th><th class="right">Gross required</th><th class="right">On hand</th><th class="right">Allocated</th><th class="right">Incoming</th><th class="right">Net required</th><th>Required by</th><th>Supply action</th></tr></thead><tbody id="mrpRows"></tbody></table></div>
+            </div>
+        </section>
+
+        <section id="routing" class="tabpane">
+            <div class="toolbar"><h2>Routing & Work Centres</h2><div class="actions"><button class="btn primary" onclick="openModal('centreModal')">＋ Add work centre</button></div></div>
+            <div class="panel"><h3>Work centres</h3><div class="table-wrap"><table><thead><tr><th>Centre code</th><th>Description</th><th>Department</th><th>Available hours / week</th><th>Efficiency</th><th>Scheduled hours</th><th>Status</th></tr></thead><tbody id="centreRows"></tbody></table></div></div>
+            <div class="panel"><h3>Production routing operations</h3><div class="filters"><input id="routeSearch" placeholder="Search product or operation..." oninput="renderRouting()"></div><div class="table-wrap"><table><thead><tr><th>Product / route</th><th>Sequence</th><th>Operation</th><th>Work centre</th><th>Setup time</th><th>Run time / unit</th><th>Subcontracted</th></tr></thead><tbody id="routeRows"></tbody></table></div></div>
+        </section>
+
+        <section id="quality" class="tabpane">
+            <div class="toolbar"><h2>Quality Control & Non-conformance</h2><div class="actions"><button class="btn primary" onclick="openModal('qcModal')">＋ Record inspection</button></div></div>
+            <div class="kpis"><div class="kpi"><div class="label">Inspections due</div><div class="value">6</div><div class="hint">Incoming and in-process checks</div></div><div class="kpi"><div class="label">Pass rate</div><div class="value">97.2%</div><div class="hint good">Current sample period</div></div><div class="kpi"><div class="label">Open non-conformances</div><div class="value" id="ncCount">3</div><div class="hint warn">Containment / corrective action</div></div></div>
+            <div class="panel"><div class="filters"><input id="qcSearch" placeholder="Search inspection, product or order..." oninput="renderQC()"><select id="qcStatus" onchange="renderQC()"><option value="All">All results</option><option>Pending</option><option>Passed</option><option>Failed</option><option>On Hold</option></select></div><div class="table-wrap"><table><thead><tr><th>Inspection ref.</th><th>Production order</th><th>Product</th><th>Inspection stage</th><th>Sample qty</th><th>Inspector</th><th>Date</th><th>Result</th><th>Action</th></tr></thead><tbody id="qcRows"></tbody></table></div></div>
+            <div class="panel"><h3>Quality workflow</h3><div class="stepper"><span class="step done">Define checks / specification</span><span class="step done">Capture inspection</span><span class="step current">Record defects</span><span class="step">Disposition</span><span class="step">Corrective action</span><span class="step">Close and audit</span></div></div>
+        </section>
+
+        <section id="costing" class="tabpane">
+            <div class="toolbar"><h2>Production Costing & Variance</h2><div class="actions"><button class="btn" onclick="exportCosts()">Export costing</button><button class="btn primary" onclick="openModal('costModal')">＋ Cost simulation</button></div></div>
+            <div class="kpis"><div class="kpi"><div class="label">Standard cost / unit</div><div class="value">R 184.50</div><div class="hint">Illustrative selected product</div></div><div class="kpi"><div class="label">Actual cost / unit</div><div class="value">R 191.20</div><div class="hint warn">R 6.70 above standard</div></div><div class="kpi"><div class="label">Cost variance</div><div class="value bad">+3.63%</div><div class="hint">Unfavourable sample variance</div></div></div>
+            <div class="panel"><h3>Cost breakdown by production order</h3><div class="table-wrap"><table><thead><tr><th>Order</th><th>Product</th><th>Material</th><th>Labour</th><th>Machine / overhead</th><th>Actual total</th><th>Standard total</th><th>Variance</th></tr></thead><tbody id="costRows"></tbody></table></div></div>
+            <div class="grid2"><div class="panel"><h3>Cost components</h3><div id="costBars" class="barlist"></div></div><div class="panel"><h3>Costing policy</h3><div class="notice">Define whether the ERP uses standard costing, actual costing or a supported hybrid. Capture material issue cost, labour time, machine time, setup, subcontracting, overhead absorption, scrap and rework. Production completion should calculate WIP movements and post approved journals to the General Ledger.</div></div></div>
+        </section>
+
+        <section id="reports" class="tabpane">
+            <div class="toolbar"><h2>Manufacturing Reports</h2><div class="actions"><button class="btn" onclick="exportProduction()">Export report data</button></div></div>
+            <div class="grid3">
+                <div class="panel"><h3>Production performance</h3><div class="barlist"><div class="barrow"><span>Plan attainment</span><div class="bar"><i style="width:82%"></i></div><b>82%</b></div><div class="barrow"><span>On-time completion</span><div class="bar"><i style="width:91%"></i></div><b>91%</b></div><div class="barrow"><span>First pass yield</span><div class="bar"><i style="width:97%"></i></div><b>97%</b></div></div></div>
+                <div class="panel"><h3>Material efficiency</h3><div class="barlist"><div class="barrow"><span>Material yield</span><div class="bar"><i style="width:94%"></i></div><b>94%</b></div><div class="barrow"><span>Scrap rate</span><div class="bar"><i style="width:6%"></i></div><b>6%</b></div><div class="barrow"><span>Stock availability</span><div class="bar"><i style="width:88%"></i></div><b>88%</b></div></div></div>
+                <div class="panel"><h3>Equipment effectiveness</h3><div class="barlist"><div class="barrow"><span>Availability</span><div class="bar"><i style="width:92%"></i></div><b>92%</b></div><div class="barrow"><span>Performance</span><div class="bar"><i style="width:86%"></i></div><b>86%</b></div><div class="barrow"><span>Quality</span><div class="bar"><i style="width:97%"></i></div><b>97%</b></div></div></div>
+            </div>
+            <div class="panel">
+                <h3>Available report catalogue</h3><div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Report</th><th>Description</th><th>Key measures</th><th>Action</th></tr></thead>
+                        <tbody>
+                            <tr><td>Production Order Summary</td><td>Orders by status, product, date and work centre</td><td>Planned, completed, balance, late orders</td><td><button class="btn small" onclick="exportProduction()">Export</button></td></tr>
+                            <tr><td>Material Usage & Variance</td><td>Actual component consumption against BOM standard</td><td>Usage variance, scrap, yield</td><td><button class="btn small" onclick="alert('Connect report to posted material issue and return transactions.')">View design</button></td></tr>
+                            <tr><td>Work Centre Load</td><td>Capacity loading and schedule conflicts</td><td>Available hours, utilisation, downtime</td><td><button class="btn small" onclick="showTab('routing')">Open work centres</button></td></tr>
+                            <tr><td>Production Cost & WIP</td><td>Actual and standard cost, WIP balances</td><td>Material, labour, overhead, variance</td><td><button class="btn small" onclick="showTab('costing')">Open costing</button></td></tr>
+                            <tr><td>Quality & Scrap</td><td>Inspection results and non-conformance analysis</td><td>Defect rate, rework, scrap cost</td><td><button class="btn small" onclick="showTab('quality')">Open quality</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <p class="footer-note">Prototype workspace · Sample data and illustrative cost figures. Production posting, inventory reservation, costing journals, approvals and quality release require ApexAPI integration and validated manufacturing rules.</p>
+    </div>
+
+    <!-- Production order details -->
+    <div class="modal" id="productionDetailModal">
+        <div class="dialog erp-modal">
+            <div class="dialog-head"><h3 id="productionDetailTitle">Production Order Details</h3><button class="close" type="button" onclick="closeModal('productionDetailModal')">×</button></div>
+            <div class="dialog-body">
+                <div id="productionDetailHeader" class="grid3"></div>
+                <div class="panel" style="margin-top:12px"><h3>Attached Bills of Materials</h3><div class="table-wrap"><table><thead><tr><th>BOM</th><th>Finished item</th><th>Description</th><th>Batch quantity</th><th>Unit</th></tr></thead><tbody id="productionDetailBoms"></tbody></table></div></div>
+                <div class="panel"><h3>Component requirements</h3><div class="table-wrap"><table><thead><tr><th>BOM</th><th>Component</th><th>Description</th><th>UOM</th><th>BOM qty</th><th>Required qty</th><th>Issued</th><th>Avg cost</th></tr></thead><tbody id="productionDetailComponents"></tbody></table></div></div>
+                <p class="notice">Viewing an order does not change inventory. Component requirements are snapshots from the attached BOMs.</p>
+            </div>
+            <div class="dialog-foot" id="productionDetailActions"><button type="button" class="btn" onclick="closeModal('productionDetailModal')">Close</button></div>
+        </div>
+    </div>
+
+    <!-- Edit draft production order -->
+    <div class="modal" id="productionEditModal">
+        <div class="dialog erp-modal">
+            <div class="dialog-head"><h3>Edit Draft Production Order</h3><button class="close" type="button" onclick="closeModal('productionEditModal')">×</button></div>
+            <form id="productionEditForm" onsubmit="saveProductionEdit(event)">
+                <input type="hidden" id="editProductionId">
+                <div class="dialog-body">
+                    <div class="formgrid">
+                        <div class="field"><label>Production warehouse *</label><select id="editProductionStore" required></select></div>
+                        <div class="field"><label>Priority *</label><select id="editProductionPriority"><option>Low</option><option>Normal</option><option>High</option><option>Urgent</option></select></div>
+                        <div class="field"><label>Planned start *</label><input type="date" id="editProductionStart" required></div>
+                        <div class="field"><label>Expected completion *</label><input type="date" id="editProductionDue" required></div>
+                        <div class="field"><label>Scheduling method *</label><select id="editProductionScheduling"><option value="Forward">Forward scheduling</option><option value="Backward">Backward scheduling</option></select></div>
+                        <div class="field"><label>Assigned to</label><input id="editProductionAssigned" maxlength="100"></div>
+                        <div class="field full"><label>Production instructions</label><textarea id="editProductionNotes" rows="3"></textarea></div>
+                    </div>
+                </div>
+                <div class="dialog-foot"><button type="button" class="btn" onclick="closeModal('productionEditModal')">Cancel</button><button type="submit" class="btn primary" id="saveProductionEditButton">Save changes</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Production Order -->
+    <div class="modal" id="orderModal">
+        <div class="dialog erp-modal">
+            <div class="dialog-head"><h3>Create Production Order</h3><button class="close" onclick="closeModal('orderModal')">×</button></div><form id="orderForm">
+                <div class="dialog-body">
+                    <div class="formgrid">
+                        <div class="field"><label>Finished product *</label><select id="ordProduct" required><option value="">Loading finished products...</option></select></div>
+                        <div class="field"><label>Order type *</label><select id="ordType"><option>Make to Stock</option><option>Make to Order</option><option>Rework</option></select></div>
+                        <div class="field"><label>Source reference</label><input id="ordSource" placeholder="Sales order / forecast reference"></div>
+                        <div class="field"><label>Production warehouse *</label><select id="ordWarehouse"><option>Main Warehouse</option><option>Branch Warehouse</option></select></div>
+                        <div class="field"><label>Planned quantity *</label><input type="number" min="1" id="ordQty" required></div>
+                        <div class="field"><label>Unit of measure *</label><select id="ordUom"><option>Each</option><option>Pack</option><option>Metre</option><option>Kg</option></select></div>
+                        <div class="field"><label>Start date *</label><input type="date" id="ordStart" required></div>
+                        <div class="field"><label>Due date *</label><input type="date" id="ordDue" required></div>
+                        <div class="field full bom-picker-field">
+                            <div class="bom-picker-heading">
+                                <div><label>Bill of Materials *</label><small>Select one or more BOMs to include in this production order.</small></div>
+                                <div class="bom-selected-counter"><strong id="ordBomSelectedCount">0</strong><span>selected</span></div>
+                            </div>
+                            <div class="bom-picker-toolbar">
+                                <input type="search" id="ordBomSearch" placeholder="Search BOM code or finished product..." autocomplete="off">
+                                <button type="button" class="btn small" id="ordBomSelectAll">Select visible</button>
+                                <button type="button" class="btn small" id="ordBomClear">Clear selection</button>
+                            </div>
+                            <div class="bom-picker-list" id="ordBomPickerList"><div class="bom-picker-empty">Loading available bills of materials...</div></div>
+                            <select id="ordBOM" multiple required hidden aria-hidden="true"><option value="">Loading available BOMs...</option></select>
+                            <div class="bom-picker-footer"><span id="ordBomSelectionHint">Choose the BOMs required for this production run.</span><span>Selected BOMs will each use the planned production quantity.</span></div>
+                        </div>
+                        <div class="field"><label>Priority</label><select id="ordPriority"><option>Normal</option><option>High</option><option>Urgent</option><option>Low</option></select></div><div class="field"><label>Scheduling method *</label><select id="ordSchedulingMethod"><option value="Forward">Forward scheduling (planned start)</option><option value="Backward">Backward scheduling (required completion)</option></select></div>
+                        <div class="field full"><label>Production instructions</label><textarea id="ordNotes" rows="2"></textarea></div>
+                    </div><p class="notice">You can attach multiple BOMs to one production order. The selected scheduling method is stored with the order. Component requirements are snapshotted when each BOM is attached. Inventory is not changed when saving or scheduling.</p>
+                </div><div class="dialog-foot"><button type="button" class="btn" onclick="closeModal('orderModal')">Cancel</button><button class="btn primary">Save draft order</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- BOM -->
+    <div class="modal" id="bomModal">
+        <div class="dialog erp-modal">
+            <div class="dialog-head"><h3>Create Bill of Materials</h3><button class="close" onclick="closeModal('bomModal')">×</button></div><form id="bomForm">
+                <div class="dialog-body">
+                    <div class="formgrid">
+                        <div class="field"><label>BOM code *</label><input id="bomCode" required placeholder="BOM-004"></div><div class="field"><label>Finished product *</label><input id="bomProduct" required placeholder="Product code / description"></div>
+                        <div class="field"><label>Revision *</label><input id="bomRevision" required value="1"></div><div class="field"><label>Base output quantity *</label><input type="number" min="0.001" step="0.001" id="bomOutput" required value="1"></div>
+                        <div class="field"><label>Effective from *</label><input type="date" id="bomEffective" required></div><div class="field"><label>Status</label><select id="bomState"><option>Draft</option><option>Active</option></select></div>
+                        <div class="field full"><label>Component lines (one per line: item code, description, quantity, UOM, scrap %)</label><textarea id="bomComponents" rows="5" placeholder="RAW-001, Galvanised coil, 2.5, Kg, 2&#10;PACK-001, Protective packaging, 1, Each, 0"></textarea></div>
+                        <div class="field full"><label>Notes / engineering instructions</label><textarea id="bomNotes" rows="2"></textarea></div>
+                    </div><p class="notice">For production use, BOM lines should be structured child records with item master references, UOM conversion, issue method, scrap factor, substitute components and effective dates.</p>
+                </div><div class="dialog-foot"><button type="button" class="btn" onclick="closeModal('bomModal')">Cancel</button><button class="btn primary">Save BOM</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="planModal">
+        <div class="dialog erp-modal">
+            <div class="dialog-head"><h3>Add Planned Production Job</h3><button class="close" onclick="closeModal('planModal')">×</button></div><form id="planForm">
+                <div class="dialog-body">
+                    <div class="formgrid">
+                        <div class="field"><label>Product *</label><input id="planProduct" required></div><div class="field"><label>Work centre *</label><select id="planWork"><option>Cutting</option><option>Forming</option><option>Assembly</option><option>Finishing</option></select></div>
+                        <div class="field"><label>Start date *</label><input type="date" id="planStart" required></div><div class="field"><label>Finish date *</label><input type="date" id="planFinish" required></div>
+                        <div class="field"><label>Planned quantity *</label><input type="number" min="1" id="planQty" required></div><div class="field"><label>Capacity load %</label><input type="number" min="1" max="100" id="planLoad" value="60"></div>
+                    </div>
+                </div><div class="dialog-foot"><button type="button" class="btn" onclick="closeModal('planModal')">Cancel</button><button class="btn primary">Add to plan</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="centreModal">
+        <div class="dialog erp-modal">
+            <div class="dialog-head"><h3>Add Work Centre</h3><button class="close" onclick="closeModal('centreModal')">×</button></div><form id="centreForm">
+                <div class="dialog-body">
+                    <div class="formgrid">
+                        <div class="field"><label>Centre code *</label><input id="wcCode" required></div><div class="field"><label>Description *</label><input id="wcDesc" required></div>
+                        <div class="field"><label>Department</label><input id="wcDept"></div><div class="field"><label>Available hours / week</label><input type="number" min="0" id="wcHours" value="40"></div>
+                        <div class="field"><label>Efficiency %</label><input type="number" min="1" max="150" id="wcEff" value="100"></div><div class="field"><label>Scheduled hours</label><input type="number" min="0" id="wcScheduled" value="0"></div>
+                    </div>
+                </div><div class="dialog-foot"><button type="button" class="btn" onclick="closeModal('centreModal')">Cancel</button><button class="btn primary">Save work centre</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="qcModal">
+        <div class="dialog erp-modal">
+            <div class="dialog-head"><h3>Record Quality Inspection</h3><button class="close" onclick="closeModal('qcModal')">×</button></div><form id="qcForm">
+                <div class="dialog-body">
+                    <div class="formgrid">
+                        <div class="field"><label>Production order *</label><input id="qcOrder" required></div><div class="field"><label>Product *</label><input id="qcProduct" required></div>
+                        <div class="field"><label>Inspection stage *</label><select id="qcStage"><option>In-process</option><option>First article</option><option>Final inspection</option><option>Incoming material</option></select></div><div class="field"><label>Sample quantity *</label><input type="number" min="1" id="qcQty" required></div>
+                        <div class="field"><label>Inspector</label><input id="qcInspector"></div><div class="field"><label>Result *</label><select id="qcResult"><option>Pending</option><option>Passed</option><option>Failed</option><option>On Hold</option></select></div>
+                        <div class="field full"><label>Measurements / defects / comments</label><textarea id="qcNotes" rows="3"></textarea></div>
+                    </div>
+                </div><div class="dialog-foot"><button type="button" class="btn" onclick="closeModal('qcModal')">Cancel</button><button class="btn primary">Save inspection</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="costModal">
+        <div class="dialog erp-modal">
+            <div class="dialog-head"><h3>Production Cost Simulation</h3><button class="close" onclick="closeModal('costModal')">×</button></div><form id="costForm">
+                <div class="dialog-body">
+                    <div class="formgrid">
+                        <div class="field"><label>Product *</label><input id="costProduct" required></div><div class="field"><label>Planned output quantity *</label><input type="number" min="1" id="costQty" required></div>
+                        <div class="field"><label>Material cost per unit (R)</label><input type="number" min="0" step=".01" id="costMaterial" value="120"></div><div class="field"><label>Labour cost per unit (R)</label><input type="number" min="0" step=".01" id="costLabour" value="35"></div>
+                        <div class="field"><label>Overhead per unit (R)</label><input type="number" min="0" step=".01" id="costOverhead" value="29.5"></div><div class="field"><label>Expected scrap %</label><input type="number" min="0" max="100" step=".1" id="costScrap" value="2"></div>
+                    </div><div id="costPreview" class="notice" style="margin-top:12px">Enter values and calculate the estimated production cost.</div>
+                </div><div class="dialog-foot"><button type="button" class="btn" onclick="calculateCost()">Calculate</button><button type="button" class="btn" onclick="closeModal('costModal')">Close</button></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Shared DOM lookup helper used by the manufacturing page.
+        const $ = id => document.getElementById(id);
+
+
+        function openBOMPage() {
+            // Open the BOM editor as a full page in the current ERP workspace.
+            // This replaces the manufacturing page inside the workspace frame,
+            // rather than nesting another iframe inside the Bill of Materials tab.
+            const returnUrl = window.location.href;
+            const bomUrl = new URL('./bom.html', window.location.href);
+            bomUrl.searchParams.set('return', returnUrl);
+            window.location.href = bomUrl.href;
+        }
+
+        function openExistingBOM(code) {
+            const bomCode = String(code || '').trim();
+            if (!bomCode) {
+                alert('The selected BOM does not have a reference code.');
+                return;
+            }
+
+            const returnUrl = window.location.href;
+            const bomUrl = new URL('./bom.html', window.location.href);
+            bomUrl.searchParams.set('return', returnUrl);
+            bomUrl.searchParams.set('code', bomCode);
+            window.location.href = bomUrl.href;
+        }
+
+        // Delegate the click because BOM rows are rendered dynamically by the API.
+        document.getElementById('bomRows')?.addEventListener('click', function (event) {
+            const button = event.target.closest('[data-open-bom]');
+            if (!button) return;
+            openExistingBOM(button.getAttribute('data-open-bom'));
+        });
+
+        function openManufacturingSettings() {
+            alert('Manufacturing settings are not configured yet. The Settings area is reserved for production defaults, BOM controls and work-centre preferences.');
+        }
+
+        // Kept for compatibility with any existing manufacturing-page actions.
+        function closeBOMPage() {
+            window.history.back();
+        }
+
+        let orders = [
+            { id: 'MO-2026-0081', product: '12.5mm Standard Board', code: 'DW-BOARD-125', type: 'Make to Stock', source: 'Forecast NOV', qty: 500, done: 320, start: '2026-11-04', due: '2026-11-12', status: 'In Progress' },
+            { id: 'MO-2026-0082', product: 'Metal Stud 3m', code: 'METAL-STUD-3M', type: 'Make to Order', source: 'SO-2026-0314', qty: 300, done: 0, start: '2026-11-10', due: '2026-11-14', status: 'Released' },
+            { id: 'MO-2026-0083', product: 'Ceiling Installation Kit', code: 'CEIL-KIT-01', type: 'Make to Stock', source: 'Forecast NOV', qty: 120, done: 120, start: '2026-11-02', due: '2026-11-07', status: 'Completed' },
+            { id: 'MO-2026-0084', product: 'Drywall Accessory Kit', code: 'ACCESSORY-KIT', type: 'Make to Order', source: 'SO-2026-0320', qty: 80, done: 0, start: '2026-11-12', due: '2026-11-16', status: 'Planned' },
+            { id: 'MO-2026-0085', product: 'Metal Track 3m', code: 'METAL-TRACK-3M', type: 'Make to Stock', source: 'Reorder level', qty: 240, done: 0, start: '2026-11-11', due: '2026-11-15', status: 'On Hold' }
+        ];
+        let plans = [
+            { id: 'PLN-0112', product: '12.5mm Standard Board', centre: 'Cutting', start: '2026-11-09', finish: '2026-11-10', qty: 500, load: 85, status: 'Scheduled' },
+            { id: 'PLN-0113', product: 'Metal Stud 3m', centre: 'Forming', start: '2026-11-10', finish: '2026-11-12', qty: 300, load: 92, status: 'At Risk' },
+            { id: 'PLN-0114', product: 'Ceiling Installation Kit', centre: 'Assembly', start: '2026-11-11', finish: '2026-11-11', qty: 120, load: 55, status: 'Planned' },
+            { id: 'PLN-0115', product: 'Drywall Accessory Kit', centre: 'Finishing', start: '2026-11-12', finish: '2026-11-13', qty: 80, load: 40, status: 'Planned' },
+            { id: 'PLN-0116', product: 'Metal Track 3m', centre: 'Forming', start: '2026-11-13', finish: '2026-11-14', qty: 240, load: 78, status: 'Scheduled' }
+        ];
+        let boms = [];
+        const BOM_PAGE_SIZE = 50;
+        let bomCurrentPage = 1;
+        let bomTotalPages = 1;
+        let bomLoading = false;
+        let mrp = [
+            { code: 'RAW-001', desc: 'Galvanised steel coil', gross: 1800, on: 600, alloc: 300, incoming: 400, need: '12 Nov 2026' },
+            { code: 'RAW-002', desc: 'Gypsum core material', gross: 2400, on: 900, alloc: 500, incoming: 0, need: '11 Nov 2026' },
+            { code: 'PACK-001', desc: 'Protective packaging', gross: 500, on: 800, alloc: 100, incoming: 0, need: '13 Nov 2026' },
+            { code: 'CHEM-010', desc: 'Jointing compound additive', gross: 350, on: 100, alloc: 50, incoming: 100, need: '14 Nov 2026' },
+            { code: 'FIX-020', desc: 'Self-tapping screws', gross: 900, on: 1200, alloc: 200, incoming: 0, need: '15 Nov 2026' }
+        ];
+        let centres = [
+            { code: 'WC-CUT', desc: 'Cutting line', dept: 'Board production', hours: 40, eff: 92, scheduled: 34, status: 'Available' },
+            { code: 'WC-FRM', desc: 'Metal forming', dept: 'Metal production', hours: 40, eff: 88, scheduled: 39, status: 'At Capacity' },
+            { code: 'WC-ASM', desc: 'Assembly station', dept: 'Assembly', hours: 40, eff: 95, scheduled: 22, status: 'Available' },
+            { code: 'WC-FIN', desc: 'Finishing & packing', dept: 'Finishing', hours: 40, eff: 90, scheduled: 18, status: 'Available' }
+        ];
+        let routes = [
+            { product: 'Metal Stud 3m', seq: 10, op: 'Uncoil and feed', centre: 'Forming', setup: 20, run: .08, sub: 'No' },
+            { product: 'Metal Stud 3m', seq: 20, op: 'Roll form profile', centre: 'Forming', setup: 15, run: .12, sub: 'No' },
+            { product: 'Metal Stud 3m', seq: 30, op: 'Cut to length', centre: 'Cutting', setup: 10, run: .04, sub: 'No' },
+            { product: '12.5mm Standard Board', seq: 10, op: 'Prepare core', centre: 'Assembly', setup: 25, run: .15, sub: 'No' },
+            { product: '12.5mm Standard Board', seq: 20, op: 'Cut and finish', centre: 'Cutting', setup: 15, run: .07, sub: 'No' },
+            { product: '12.5mm Standard Board', seq: 30, op: 'Pack and label', centre: 'Finishing', setup: 10, run: .05, sub: 'No' }
+        ];
+        let quality = [
+            { id: 'QC-0241', order: 'MO-2026-0081', product: '12.5mm Standard Board', stage: 'In-process', qty: 10, inspector: 'P. Ndlovu', date: '09 Nov 2026', result: 'Pending' },
+            { id: 'QC-0240', order: 'MO-2026-0083', product: 'Ceiling Installation Kit', stage: 'Final inspection', qty: 12, inspector: 'L. Dube', date: '08 Nov 2026', result: 'Passed' },
+            { id: 'QC-0239', order: 'MO-2026-0085', product: 'Metal Track 3m', stage: 'First article', qty: 5, inspector: 'P. Ndlovu', date: '08 Nov 2026', result: 'Failed' },
+            { id: 'QC-0238', order: 'MO-2026-0079', product: 'Metal Stud 3m', stage: 'Final inspection', qty: 20, inspector: 'L. Dube', date: '07 Nov 2026', result: 'On Hold' }
+        ];
+        let costs = [
+            { order: 'MO-2026-0081', product: '12.5mm Standard Board', mat: 58400, lab: 16800, oh: 9100, actual: 84300, standard: 81250 },
+            { order: 'MO-2026-0082', product: 'Metal Stud 3m', mat: 31200, lab: 7200, oh: 4300, actual: 42700, standard: 40500 },
+            { order: 'MO-2026-0083', product: 'Ceiling Installation Kit', mat: 13200, lab: 4200, oh: 2400, actual: 19800, standard: 20400 }
+        ];
+        function badge(s) { let c = ({ 'Completed': 'green', 'Active': 'green', 'Passed': 'green', 'Available': 'green', 'Released': 'blue', 'Scheduled': 'blue', 'Planned': 'blue', 'Pending': 'blue', 'In Progress': 'amber', 'At Risk': 'amber', 'On Hold': 'red', 'Failed': 'red', 'At Capacity': 'purple', 'Draft': 'purple', 'Obsolete': 'red' })[s] || 'blue'; return `<span class="badge ${c}">${s}</span>` }
+        function showTab(id) { document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === id)); document.querySelectorAll('.tabpane').forEach(p => p.classList.toggle('active', p.id === id)) }
+        document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+        function openModal(id) { $(id).classList.add('show') } function closeModal(id) { $(id).classList.remove('show') }
+        document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('show') }));
+        function dateFmt() { return new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) }
+        function renderOverview() {
+            let active = orders.filter(o => ['Released', 'In Progress'].includes(o.status)); $('kPlanned').textContent = orders.reduce((s, o) => s + o.qty, 0).toLocaleString(); $('kCompleted').textContent = orders.reduce((s, o) => s + o.done, 0).toLocaleString(); $('kActive').textContent = active.length; $('kShort').textContent = mrp.filter(x => x.gross > x.on - x.alloc + x.incoming).length; $('kQuality').textContent = quality.filter(x => ['Pending', 'On Hold', 'Failed'].includes(x.result)).length;
+            let out = [['Standard Board', 320], ['Metal Stud', 0], ['Ceiling Kit', 120], ['Accessory Kit', 0], ['Other', 420]]; $('outputBars').innerHTML = out.map(([n, v]) => `<div class="barrow"><span>${n}</span><div class="bar"><i style="width:${Math.max(3, v / 500 * 100)}%"></i></div><b>${v}</b></div>`).join('');
+            $('capacityBars').innerHTML = centres.map(c => `<div class="barrow"><span>${c.desc}</span><div class="bar"><i style="width:${Math.min(100, c.scheduled / c.hours * 100)}%"></i></div><b>${Math.round(c.scheduled / c.hours * 100)}%</b></div>`).join('');
+            $('overviewOrders').innerHTML = orders.slice(0, 4).map(o => `<tr><td><b>${o.id}</b></td><td>${o.product}</td><td>${o.qty}</td><td>${o.done}</td><td>${badge(o.status)}</td></tr>`).join('');
+            $('upcoming').innerHTML = plans.slice(0, 4).map(p => `<div class="tlrow"><span class="time">${p.start.slice(5)}</span><span><b>${p.product}</b><br><span class="muted">${p.centre} · ${p.qty} units</span></span>${badge(p.status)}</div>`).join('')
+        }
+        function renderOrders() {
+            const q = ($('orderSearch')?.value || '').toLowerCase();
+            const s = $('orderStatus')?.value || 'All';
+            const t = $('orderType')?.value || 'All';
+            const filtered = orders.filter(o =>
+                (s === 'All' || o.status === s) &&
+                (t === 'All' || o.type === t) &&
+                `${o.id} ${o.productionNo || ''} ${o.product} ${o.source}`.toLowerCase().includes(q));
+
+            $('orderRows').innerHTML = filtered.map(o => {
+                const id = String(o.id).replace(/\'/g, "\\'");
+                let actions = `<button type="button" class="btn small" onclick="viewProductionOrder('${id}')">View</button>`;
+                if (o.status === 'Draft') {
+                    actions += ` <button type="button" class="btn small" onclick="editProductionOrder('${id}')">Edit</button>`;
+                    actions += ` <button type="button" class="btn small primary" onclick="advanceOrder('${id}')">Release</button>`;
+                    actions += ` <button type="button" class="btn small danger" onclick="cancelProductionOrder('${id}')">Cancel</button>`;
+                } else if (o.status === 'Scheduled' || o.status === 'Released') {
+                    actions += ` <button type="button" class="btn small primary" onclick="advanceOrder('${id}')">Start</button>`;
+                    actions += ` <button type="button" class="btn small danger" onclick="cancelProductionOrder('${id}')">Cancel</button>`;
+                } else if (o.status === 'In Progress') {
+                    actions += ` <button type="button" class="btn small primary" onclick="advanceOrder('${id}')">Complete</button>`;
+                }
+                return `<tr><td><b>${safeOrderText(o.productionNo || o.id)}</b></td><td>${safeOrderText(o.product)}</td><td>${safeOrderText(o.type)}</td><td>${safeOrderText(o.source)}</td><td>${Number(o.qty || 0).toLocaleString()}</td><td>${Number(o.done || 0).toLocaleString()}</td><td>${safeOrderText(o.start)}</td><td>${safeOrderText(o.due)}</td><td>${badge(o.status)}</td><td><div class="actions">${actions}</div></td></tr>`;
+            }).join('') || '<tr><td colspan="10" class="empty">No production orders found.</td></tr>';
+        }
+        function safeOrderText(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
+        function renderPlan() { let c = $('planCentre')?.value || 'All', s = $('planStatus')?.value || 'All'; $('planRows').innerHTML = plans.filter(p => (c === 'All' || p.centre === c) && (s === 'All' || p.status === s)).map(p => `<tr><td><b>${p.id}</b></td><td>${p.product}</td><td>${p.centre}</td><td>${p.start}</td><td>${p.finish}</td><td>${p.qty}</td><td><div class="progress" style="width:75px"><i style="width:${p.load}%"></i></div> ${p.load}%</td><td>${badge(p.status)}</td><td><button class="btn small" onclick="togglePlan('${p.id}')">Change status</button></td></tr>`).join('') || '<tr><td colspan="9" class="empty">No planned jobs match.</td></tr>'; $('planJobs').textContent = plans.length }
+        function escapeBOMHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[ch]);
+        }
+
+        function normalizeBOMRecord(row) {
+            const get = (...keys) => {
+                for (const key of keys) {
+                    if (row && row[key] !== undefined && row[key] !== null) return row[key];
+                }
+                return '';
+            };
+
+            const code = get('code', 'bomCode', 'bomcode', 'Code');
+            const productCode = get('item_code', 'itemCode', 'productCode', 'finishedProductCode');
+            const productDescription = get('description', 'productDescription', 'finishedProduct', 'itemDescription');
+            const product = productDescription || productCode || '—';
+            const blocked = Number(get('blocked', 'isBlocked') || 0) === 1;
+            const statusValue = get('status', 'versionStatus', 'bomStatus');
+            const status = statusValue
+                ? String(statusValue)
+                : (blocked ? 'Blocked' : 'Active');
+
+            return {
+                code: String(code || ''),
+                product: String(product),
+                rev: String(get('revision', 'rev', 'version') || ''),
+                output: Number(get('output', 'outputQty', 'batchQuantity') || 0),
+                components: Number(get('components', 'componentCount', 'componentsCount', 'lineCount') || 0),
+                effective: String(get('effective', 'effectiveFrom', 'processDate', 'createdDate') || ''),
+                status: status
+            };
+        }
+
+        function getBOMApiUrl() {
+            if (typeof window.apiUrl === 'function') return window.apiUrl('api/bom/all');
+            if (window.parent && window.parent !== window && typeof window.parent.apiUrl === 'function') {
+                return window.parent.apiUrl('api/bom/all');
+            }
+            const base = window.API_BASE_URL || window.BackOfficeConfig?.apiBaseUrl;
+            if (base) {
+                const cleanBase = String(base).replace(/\/+$/, '');
+                return /\/api$/i.test(cleanBase) ? `${cleanBase}/bom/all` : `${cleanBase}/api/bom/all`;
+            }
+            throw new Error('API configuration was not found. Please check /js/api-config.js.');
+        }
+
+        function getBOMRequestHeaders() {
+            if (typeof window.getApiHeaders === 'function') return window.getApiHeaders();
+            if (window.parent && window.parent !== window && typeof window.parent.getApiHeaders === 'function') {
+                return window.parent.getApiHeaders();
+            }
+
+            const headers = { 'Accept': 'application/json' };
+            const token = window.getBackOfficeSessionToken();
+            const company = localStorage.getItem('backoffice_company_database') || sessionStorage.getItem('backoffice_company_database');
+            if (token) headers.Authorization = `Bearer ${token}`;
+            if (company) headers['X-Company'] = company;
+            return headers;
+        }
+
+        let bomSearchTimer = null;
+        let bomTotalItems = 0;
+
+        function scheduleBOMLoad() {
+            clearTimeout(bomSearchTimer);
+            bomSearchTimer = setTimeout(() => {
+                bomCurrentPage = 1;
+                loadBOMs(1);
+            }, 350);
+        }
+
+        async function loadBOMs(page = bomCurrentPage) {
+            const rows = $('bomRows');
+            if (bomLoading) return;
+
+            bomCurrentPage = Math.max(1, Number(page) || 1);
+            bomLoading = true;
+            rows.innerHTML = '<tr><td colspan="8" class="bom-loading">Loading bills of materials...</td></tr>';
+            $('bomPageInfo').textContent = 'Loading BOMs...';
+
+            try {
+                const url = new URL(getBOMApiUrl(), window.location.href);
+                url.searchParams.set('page', String(bomCurrentPage));
+                url.searchParams.set('pageSize', String(BOM_PAGE_SIZE));
+
+                const search = ($('bomSearch')?.value || '').trim();
+                const status = $('bomStatus')?.value || 'All';
+
+                if (search) url.searchParams.set('search', search);
+                if (status !== 'All') url.searchParams.set('status', status);
+
+                const response = await window.backOfficeFetch(url.toString(), {
+                    method: 'GET',
+                    headers: getBOMRequestHeaders(),
+                    credentials: 'same-origin'
+                });
+
+                const responseText = await response.text();
+                let result;
+
+                try {
+                    result = responseText ? JSON.parse(responseText) : {};
+                } catch {
+                    const detail = response.status === 404
+                        ? 'The API endpoint was not found (HTTP 404). Confirm that BOMController is mapped to /api/bom/all and that the latest API build is deployed.'
+                        : `The BOM API returned an invalid response (HTTP ${response.status}).`;
+                    throw new Error(detail);
+                }
+
+                if (!response.ok) {
+                    throw new Error(result?.message || result?.error ||
+                        `Unable to load BOMs (HTTP ${response.status}).`);
+                }
+
+                if (result?.success === false) {
+                    throw new Error(result.message || 'The API could not load BOMs.');
+                }
+
+                const data = Array.isArray(result?.data) ? result.data
+                    : Array.isArray(result?.items) ? result.items
+                        : Array.isArray(result?.records) ? result.records
+                            : [];
+
+                const pagination = result?.pagination || {};
+
+                boms = data.map(normalizeBOMRecord);
+                bomCurrentPage = Number(pagination.page) || bomCurrentPage;
+                bomTotalPages = Math.max(1, Number(pagination.totalPages) || 1);
+                bomTotalItems = Number(pagination.totalItems) || 0;
+
+                renderBOM();
+            } catch (error) {
+                console.error('BOM loading error:', error);
+                rows.innerHTML = `<tr><td colspan="8" class="empty">${escapeBOMHtml(error.message || 'Unable to load BOMs.')}</td></tr>`;
+                $('bomPageInfo').textContent = 'BOMs could not be loaded';
+                $('bomPageButtons').innerHTML = '';
+                ['bomFirstPage', 'bomPrevPage', 'bomNextPage', 'bomLastPage']
+                    .forEach(id => $(id).disabled = true);
+            } finally {
+                bomLoading = false;
+            }
+        }
+
+        function changeBOMPage(page) {
+            const target = Math.min(Math.max(1, Number(page) || 1), bomTotalPages);
+            if (target === bomCurrentPage || bomLoading) return;
+            loadBOMs(target);
+        }
+
+        function renderBOM() {
+            const pageRows = boms;
+
+            $('bomRows').innerHTML = pageRows.map(b => `
+                                <tr>
+                                    <td><b>${escapeBOMHtml(b.code)}</b></td>
+                                    <td>${escapeBOMHtml(b.product)}</td>
+                                    <td>${escapeBOMHtml(b.rev ? `Rev ${b.rev}` : '—')}</td>
+                                    <td>${b.output ? Number(b.output).toLocaleString() : '—'}</td>
+                                    <td>${Number(b.components).toLocaleString()}</td>
+                                    <td>${escapeBOMHtml(b.effective || '—')}</td>
+                                    <td>${badge(escapeBOMHtml(b.status))}</td>
+                                    <td><button type="button" class="btn small" data-open-bom="${escapeBOMHtml(b.code)}">Open BOM</button></td>
+                                </tr>`).join('') || '<tr><td colspan="8" class="empty">No BOMs found.</td></tr>';
+
+            const from = bomTotalItems ? ((bomCurrentPage - 1) * BOM_PAGE_SIZE) + 1 : 0;
+            const to = Math.min(bomCurrentPage * BOM_PAGE_SIZE, bomTotalItems);
+            $('bomPageInfo').textContent =
+                `Showing ${from.toLocaleString()}–${to.toLocaleString()} of ${bomTotalItems.toLocaleString()} BOMs · 50 per page`;
+
+            const pageButtons = [];
+            const firstButton = Math.max(1, bomCurrentPage - 2);
+            const lastButton = Math.min(bomTotalPages, firstButton + 4);
+
+            for (let page = firstButton; page <= lastButton; page++) {
+                pageButtons.push(`<button type="button" class="btn small page-number ${page === bomCurrentPage ? 'primary' : ''}" onclick="changeBOMPage(${page})">${page}</button>`);
+            }
+
+            $('bomPageButtons').innerHTML = pageButtons.join('');
+            $('bomFirstPage').disabled = bomCurrentPage <= 1;
+            $('bomPrevPage').disabled = bomCurrentPage <= 1;
+            $('bomNextPage').disabled = bomCurrentPage >= bomTotalPages;
+            $('bomLastPage').disabled = bomCurrentPage >= bomTotalPages;
+        }
+
+        function renderMRP() { let q = ($('mrpSearch')?.value || '').toLowerCase(), s = $('mrpStatus')?.value || 'All'; $('mrpRows').innerHTML = mrp.filter(m => { let n = Math.max(0, m.gross - (m.on - m.alloc) - m.incoming); return (s === 'All' || (s === 'Shortage' ? n > 0 : n === 0)) && `${m.code} ${m.desc}`.toLowerCase().includes(q) }).map(m => { let n = Math.max(0, m.gross - (m.on - m.alloc) - m.incoming); return `<tr><td><b>${m.code}</b></td><td>${m.desc}</td><td class="right">${m.gross}</td><td class="right">${m.on}</td><td class="right">${m.alloc}</td><td class="right">${m.incoming}</td><td class="right"><b>${n}</b></td><td>${m.need}</td><td>${n ? '<button class="btn small" onclick="suggestOne(\'' + m.code + '\')">Suggest supply</button>' : badge('Covered')}</td></tr>` }).join('') || '<tr><td colspan="9" class="empty">No material requirements found.</td></tr>'; $('mrpShort').textContent = mrp.reduce((s, m) => s + Math.max(0, m.gross - (m.on - m.alloc) - m.incoming), 0).toLocaleString(); $('mrpLines').textContent = mrp.length }
+        function renderCentres() { $('centreRows').innerHTML = centres.map(c => `<tr><td><b>${c.code}</b></td><td>${c.desc}</td><td>${c.dept}</td><td>${c.hours}</td><td>${c.eff}%</td><td>${c.scheduled}</td><td>${badge(c.scheduled >= c.hours ? 'At Capacity' : c.status)}</td></tr>`).join('') }
+        function renderRouting() { let q = ($('routeSearch')?.value || '').toLowerCase(); $('routeRows').innerHTML = routes.filter(r => `${r.product} ${r.op} ${r.centre}`.toLowerCase().includes(q)).map(r => `<tr><td>${r.product}</td><td>${r.seq}</td><td>${r.op}</td><td>${r.centre}</td><td>${r.setup} min</td><td>${r.run} min</td><td>${r.sub}</td></tr>`).join('') }
+        function renderQC() { let q = ($('qcSearch')?.value || '').toLowerCase(), s = $('qcStatus')?.value || 'All'; $('qcRows').innerHTML = quality.filter(x => (s === 'All' || x.result === s) && `${x.id} ${x.order} ${x.product}`.toLowerCase().includes(q)).map(x => `<tr><td><b>${x.id}</b></td><td>${x.order}</td><td>${x.product}</td><td>${x.stage}</td><td>${x.qty}</td><td>${x.inspector}</td><td>${x.date}</td><td>${badge(x.result)}</td><td><button class="btn small" onclick="cycleQC('${x.id}')">Update result</button></td></tr>`).join('') || '<tr><td colspan="9" class="empty">No inspections found.</td></tr>'; $('ncCount').textContent = quality.filter(x => ['Failed', 'On Hold'].includes(x.result)).length }
+        function renderCosts() { $('costRows').innerHTML = costs.map(c => { let v = c.actual - c.standard; return `<tr><td><b>${c.order}</b></td><td>${c.product}</td><td>R ${c.mat.toLocaleString()}</td><td>R ${c.lab.toLocaleString()}</td><td>R ${c.oh.toLocaleString()}</td><td>R ${c.actual.toLocaleString()}</td><td>R ${c.standard.toLocaleString()}</td><td class="${v > 0 ? 'bad' : 'good'}">R ${v.toLocaleString()}</td></tr>` }).join(''); let total = costs.reduce((s, c) => s + c.actual, 0), m = costs.reduce((s, c) => s + c.mat, 0), l = costs.reduce((s, c) => s + c.lab, 0), o = costs.reduce((s, c) => s + c.oh, 0); $('costBars').innerHTML = [['Materials', m], ['Labour', l], ['Overhead', o]].map(([n, v]) => `<div class="barrow"><span>${n}</span><div class="bar"><i style="width:${v / total * 100}%"></i></div><b>${Math.round(v / total * 100)}%</b></div>`).join('') }
+        function renderAll() { renderOverview(); renderOrders(); renderPlan(); renderBOM(); renderMRP(); renderCentres(); renderRouting(); renderQC(); renderCosts() }
+        function advanceOrder(id) { let o = orders.find(x => x.id === id); if (o.status === 'Draft' || o.status === 'Planned') o.status = 'Released'; else if (o.status === 'Released') o.status = 'In Progress'; else if (o.status === 'In Progress') { o.done = o.qty; o.status = 'Completed' } else { alert('This order cannot be advanced from its current status.'); return } renderAll() }
+        function togglePlan(id) { let p = plans.find(x => x.id === id); p.status = p.status === 'Planned' ? 'Scheduled' : p.status === 'Scheduled' ? 'At Risk' : 'Planned'; renderAll() }
+        function cycleQC(id) { let x = quality.find(q => q.id === id); x.result = x.result === 'Pending' ? 'Passed' : x.result === 'Passed' ? 'Failed' : x.result === 'Failed' ? 'On Hold' : 'Pending'; renderAll() }
+        function runMRP() { renderMRP(); alert('MRP recalculated using the sample demand, stock, allocations and incoming supply shown. Connect to live BOM, stock and PO data for production use.') }
+        function suggestOne(code) { let m = mrp.find(x => x.code === code), qty = Math.max(0, m.gross - (m.on - m.alloc) - m.incoming); alert(`Purchase suggestion: ${code} — ${qty} units. Review supplier, MOQ, lead time and approval before creating a purchase order.`) }
+        function createPurchaseSuggestions() { let shortages = mrp.filter(m => m.gross > (m.on - m.alloc) + m.incoming); alert(`There are ${shortages.length} component lines with shortages. In production, convert approved suggestions into procurement requests or purchase orders.`) }
+        function exportProduction() { let data = [['Order', 'Product', 'Type', 'Source', 'Planned', 'Completed', 'Start', 'Due', 'Status'], ...orders.map(o => [o.id, o.product, o.type, o.source, o.qty, o.done, o.start, o.due, o.status])]; downloadCSV(data, 'production-orders.csv') }
+        function exportBOM() { downloadCSV([['BOM', 'Product', 'Revision', 'Output', 'Components', 'Effective', 'Status'], ...boms.map(b => [b.code, b.product, b.rev, b.output, b.components, b.effective, b.status])], 'manufacturing-boms.csv') }
+        function exportCosts() { downloadCSV([['Order', 'Product', 'Material', 'Labour', 'Overhead', 'Actual', 'Standard'], ...costs.map(c => [c.order, c.product, c.mat, c.lab, c.oh, c.actual, c.standard])], 'production-costing.csv') }
+        function downloadCSV(rows, name) { let csv = rows.map(r => r.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\n'), a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = name; a.click(); URL.revokeObjectURL(a.href) }
+        function attach(id, fn) { $(id).addEventListener('submit', e => { e.preventDefault(); fn(); closeModal(id.replace('Form', 'Modal')); e.target.reset(); renderAll() }) }
+        attach('orderForm', () => { let id = 'MO-2026-' + String(86 + orders.length).padStart(4, '0'), p = $('ordProduct').value; orders.unshift({ id, product: p.split(' · ').pop(), code: p.split(' · ')[0], type: $('ordType').value, source: $('ordSource').value || 'Manual', qty: Number($('ordQty').value), done: 0, start: $('ordStart').value, due: $('ordDue').value, status: 'Draft' }); alert('Production order saved as Draft in this demo session.') });
+        attach('bomForm', () => { let code = $('bomCode').value.trim(); if (boms.some(b => b.code.toLowerCase() === code.toLowerCase())) { alert('BOM code already exists.'); return } let lines = $('bomComponents').value.split('\n').filter(x => x.trim()).length; boms.unshift({ code, product: $('bomProduct').value, rev: $('bomRevision').value, output: Number($('bomOutput').value), components: lines, effective: $('bomEffective').value, status: $('bomState').value }); alert('BOM header saved in this demo session. Component lines are not yet persisted as structured records.') });
+        attach('planForm', () => { let id = 'PLN-' + String(117 + plans.length).padStart(4, '0'); plans.unshift({ id, product: $('planProduct').value, centre: $('planWork').value, start: $('planStart').value, finish: $('planFinish').value, qty: Number($('planQty').value), load: Number($('planLoad').value), status: 'Planned' }); alert('Job added to the sample production plan.') });
+        attach('centreForm', () => { centres.push({ code: $('wcCode').value, desc: $('wcDesc').value, dept: $('wcDept').value, hours: Number($('wcHours').value), eff: Number($('wcEff').value), scheduled: Number($('wcScheduled').value), status: 'Available' }); alert('Work centre added to this demo session.') });
+        attach('qcForm', () => { let id = 'QC-' + String(242 + quality.length).padStart(4, '0'); quality.unshift({ id, order: $('qcOrder').value, product: $('qcProduct').value, stage: $('qcStage').value, qty: Number($('qcQty').value), inspector: $('qcInspector').value || 'Unassigned', date: dateFmt(), result: $('qcResult').value }); alert('Inspection recorded in this demo session.') });
+        function calculateCost() {
+            let q = Number($('costQty').value), m = Number($('costMaterial').value), l = Number($('costLabour').value), o = Number($('costOverhead').value), scrap = Number($('costScrap').value) / 100, unit = (m + l + o) * (1 + scrap); $('costPreview').innerHTML = `Estimated cost per good unit: <b>R ${unit.toFixed(2)}</b>
+<br>Estimated total for ${q.toLocaleString()} units: <b>R ${(unit * q).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</b>
+<br><span class="muted">Includes a ${$('costScrap').value}% scrap allowance on entered unit costs. Excludes any additional setup, subcontracting or special overhead rules.</span>`
+        }
+        ['ordStart', 'ordDue', 'bomEffective', 'planStart', 'planFinish'].forEach(id => $(id).value = new Date().toISOString().slice(0, 10));
+        renderAll(); loadBOMs();</script>
+
+    <script id="production-api-integration">
+        (() => {
+            'use strict';
+            const productionState = { stores: [], products: [], boms: [], loading: false, selectedFinishedItem: "" };
+            const productionApiUrl = (path) => {
+                if (typeof window.apiUrl === 'function') return window.apiUrl(path);
+                if (window.parent && window.parent !== window && typeof window.parent.apiUrl === 'function') return window.parent.apiUrl(path);
+                const base = window.API_BASE_URL || window.BackOfficeConfig?.apiBaseUrl;
+                if (!base) throw new Error('API configuration was not found. Check /js/api-config.js.');
+                const clean = String(base).replace(/\/+$/, '');
+                const normalized = path.replace(/^\/+/, '');
+                return /\/api$/i.test(clean) ? `${clean}/${normalized.replace(/^api\//i, '')}` : `${clean}/${normalized}`;
+            };
+            const productionHeaders = () => {
+                if (typeof window.getApiHeaders === 'function') return window.getApiHeaders();
+                if (window.parent && window.parent !== window && typeof window.parent.getApiHeaders === 'function') return window.parent.getApiHeaders();
+                const headers = { 'Accept': 'application/json', 'Content-Type': 'application/json' };
+                const token = window.getBackOfficeSessionToken();
+                const company = localStorage.getItem('backoffice_company_database') || sessionStorage.getItem('backoffice_company_database');
+                if (token) headers.Authorization = `Bearer ${token}`;
+                if (company) headers['X-Company'] = company;
+                return headers;
+            };
+            async function productionRequest(path, options = {}) {
+                const headers = { ...productionHeaders(), ...(options.headers || {}), 'Accept': 'application/json' };
+                if (options.body !== undefined && options.body !== null) headers['Content-Type'] = 'application/json; charset=utf-8';
+                const response = await window.backOfficeFetch(productionApiUrl(path), {
+                    ...options,
+                    headers,
+                    credentials: 'same-origin'
+                });
+                const text = await response.text();
+                let result = {};
+                try { result = text ? JSON.parse(text) : {}; }
+                catch { throw new Error(`Production API returned an invalid response (HTTP ${response.status}).`); }
+                if (!response.ok || result.success === false)
+                    throw new Error(result.message || `Production request failed (HTTP ${response.status}).`);
+                return result;
+            }
+            const safeText = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+            const dateForApi = value => {
+                if (!value) throw new Error('Both planned start and due date are required.');
+                const date = new Date(`${value}T08:00:00`);
+                if (Number.isNaN(date.getTime())) throw new Error('Invalid production date.');
+                return date.toISOString();
+            };
+            async function loadProductionStores() {
+                const result = await productionRequest('api/production/initialize');
+                productionState.stores = result.data?.stores || [];
+                const select = document.getElementById('ordWarehouse');
+                if (select && productionState.stores.length) {
+                    select.innerHTML = productionState.stores.map(x => `<option value="${safeText(x.code)}">${safeText(x.code)} · ${safeText(x.description)}</option>`).join('');
+                }
+            }
+            async function loadProductionProducts() {
+                const result = await productionRequest('api/production/products');
+                productionState.products = result.data || [];
+                const select = document.getElementById('ordProduct');
+                if (!select) return;
+                select.innerHTML = '<option value="">Select finished product</option>' +
+                    productionState.products.map(x => `<option value="${safeText(x.itemCode)}" data-unit="${safeText(x.unitSize || '')}">${safeText(x.itemCode)} · ${safeText(x.description)}</option>`).join('');
+                if (!productionState.products.length) {
+                    select.innerHTML = '<option value="">No products with active BOMs found</option>';
+                }
+            }
+            async function loadProductionBomChoices(finishedItem) {
+                const select = document.getElementById('ordBOM');
+                if (!select) return;
+                productionState.selectedFinishedItem = finishedItem || '';
+                productionState.boms = [];
+                select.innerHTML = '';
+                const list = document.getElementById('ordBomPickerList');
+                if (!finishedItem) {
+                    if (list) list.innerHTML = '<div class="bom-picker-empty">Select a finished product to load its active BOMs.</div>';
+                    updateProductionBomSelectionCount();
+                    return;
+                }
+                if (list) list.innerHTML = '<div class="bom-picker-empty">Loading BOMs for selected product...</div>';
+                const result = await productionRequest(`api/production/boms?finishedItem=${encodeURIComponent(finishedItem)}`);
+                if (productionState.selectedFinishedItem !== finishedItem) return;
+                productionState.boms = result.data || [];
+                select.innerHTML = productionState.boms.map(x => `<option value="${safeText(x.code)}">${safeText(x.code)} · ${safeText(x.description || x.product || '')}</option>`).join('');
+                renderProductionBomPicker(productionState.boms);
+            }
+            function renderProductionBomPicker(records) {
+                const list = document.getElementById('ordBomPickerList');
+                if (!list) return;
+                const search = document.getElementById('ordBomSearch');
+                const term = (search?.value || '').trim().toLowerCase();
+                const selected = new Set(Array.from(document.getElementById('ordBOM')?.selectedOptions || []).map(o => o.value));
+                const visible = (records || []).filter(x => `${x.code || ''} ${x.description || ''} ${x.product || ''}`.toLowerCase().includes(term));
+                if (!visible.length) {
+                    list.innerHTML = `<div class="bom-picker-empty">${records?.length ? 'No BOMs match your search.' : 'No active BOMs are available.'}</div>`;
+                } else {
+                    list.innerHTML = visible.map(x => {
+                        const code = safeText(x.code);
+                        const product = safeText(x.description || x.product || x.productCode || 'Finished product not specified');
+                        const checked = selected.has(String(x.code)) ? 'checked' : '';
+                        return `<label class="bom-choice ${checked ? 'selected' : ''}" data-bom-choice="${code}">
+                                        <input type="checkbox" value="${code}" ${checked}>
+                                        <span class="bom-choice-text"><span class="bom-choice-code">${code}</span><span class="bom-choice-product">${product}</span><span class="bom-choice-status">${safeText(x.status || 'Active')}</span></span>
+                                    </label>`;
+                    }).join('');
+                }
+                list.querySelectorAll('input[type="checkbox"]').forEach(box => box.addEventListener('change', () => {
+                    const option = Array.from(document.getElementById('ordBOM').options).find(o => o.value === box.value);
+                    if (option) option.selected = box.checked;
+                    box.closest('.bom-choice')?.classList.toggle('selected', box.checked);
+                    updateProductionBomSelectionCount();
+                }));
+                updateProductionBomSelectionCount();
+            }
+            function updateProductionBomSelectionCount() {
+                const select = document.getElementById('ordBOM');
+                const count = Array.from(select?.selectedOptions || []).filter(o => o.value).length;
+                const counter = document.getElementById('ordBomSelectedCount');
+                if (counter) counter.textContent = String(count);
+                const hint = document.getElementById('ordBomSelectionHint');
+                if (hint) hint.textContent = count ? `${count} BOM${count === 1 ? '' : 's'} selected for this production order.` : 'Choose the BOMs required for this production run.';
+            }
+            function mapProductionOrder(x) {
+                return {
+                    id: String(x.id), productionNo: x.productionNo || '', product: x.product || 'Multiple BOMs',
+                    code: x.store || '', type: x.orderType || 'Make to Stock', source: x.sourceReference || '—',
+                    qty: Number(x.plannedQuantity || 0), done: 0,
+                    start: x.plannedStart ? String(x.plannedStart).slice(0, 10) : '',
+                    due: x.expectedCompletion ? String(x.expectedCompletion).slice(0, 10) : '',
+                    status: x.status || 'Draft', priority: x.priority || 'Normal',
+                    schedulingMethod: x.schedulingMethod || 'Forward', bomCount: Number(x.bomCount || 0),
+                    assignedTo: x.assignedTo || '', notes: x.notes || '', rawStatus: x.rawStatus || x.status || ''
+                };
+            }
+            async function loadProductionOrders() {
+                const search = document.getElementById('orderSearch')?.value?.trim() || '';
+                const status = document.getElementById('orderStatus')?.value || 'All';
+                const params = new URLSearchParams({ page: '1', pageSize: '200' });
+                if (search) params.set('search', search);
+                if (status !== 'All') params.set('status', status);
+                const result = await productionRequest(`api/production?${params.toString()}`);
+                orders = (result.data || []).map(mapProductionOrder);
+                if (typeof window.renderAll === 'function') window.renderAll();
+                else if (typeof window.renderOrders === 'function') window.renderOrders();
+            }
+            async function createProductionOrder(form) {
+                const finishedItem = document.getElementById('ordProduct').value;
+                if (!finishedItem) throw new Error('Select a finished product.');
+                const selectedBoms = Array.from(document.getElementById('ordBOM').selectedOptions).map(x => x.value).filter(Boolean);
+                if (!selectedBoms.length) throw new Error('Select at least one BOM for the selected finished product.');
+                const quantity = Number(document.getElementById('ordQty').value);
+                if (!(quantity > 0)) throw new Error('Planned quantity must be greater than zero.');
+                const payload = {
+                    store: document.getElementById('ordWarehouse').value,
+                    orderType: document.getElementById('ordType').value,
+                    sourceReference: document.getElementById('ordSource').value.trim() || null,
+                    plannedQuantity: quantity,
+                    plannedStart: dateForApi(document.getElementById('ordStart').value),
+                    expectedCompletion: dateForApi(document.getElementById('ordDue').value),
+                    priority: document.getElementById('ordPriority').value,
+                    schedulingMethod: document.getElementById('ordSchedulingMethod').value,
+                    notes: document.getElementById('ordNotes').value.trim() || null
+                };
+                const created = await productionRequest('api/production', { method: 'POST', body: JSON.stringify(payload) });
+                const productionId = created.id;
+                const attached = [];
+                try {
+                    for (const bomCode of selectedBoms) {
+                        const result = await productionRequest(`api/production/${productionId}/boms`, {
+                            method: 'POST', body: JSON.stringify({ bomCode, finishedItem, batchQuantity: quantity })
+                        });
+                        attached.push(result);
+                    }
+                } catch (error) {
+                    // Leave the draft available for correction; don't pretend the whole operation succeeded.
+                    throw new Error(`Draft ${created.productionNo} was created, but one or more BOMs could not be attached. Open the draft and correct it. ${error.message}`);
+                }
+                await loadProductionOrders();
+                form.reset();
+                document.getElementById('ordBOM').selectedIndex = -1;
+                document.getElementById('ordBomSearch').value = '';
+                await loadProductionBomChoices(document.getElementById('ordProduct').value);
+                document.getElementById('ordBomSelectedCount').textContent = '0';
+                closeModal('orderModal');
+                alert(`Production order ${created.productionNo} created with ${attached.length} BOM(s).`);
+            }
+            let currentProductionDetail = null;
+            const toDateInput = value => value ? new Date(value).toISOString().slice(0, 10) : '';
+            function detailCell(label, value) {
+                return `<div class="kpi"><div class="label">${safeText(label)}</div><div class="hint" style="font-size:12px;color:var(--text);margin-top:6px">${safeText(value || '—')}</div></div>`;
+            }
+            async function viewProductionOrder(id) {
+                try {
+                    const result = await productionRequest(`api/production/${id}`);
+                    const data = result.data || {};
+                    const h = data.header || {};
+                    currentProductionDetail = { id, header: h, boms: data.boms || [], components: data.components || [] };
+                    document.getElementById('productionDetailTitle').textContent = `Production Order ${h.productionNo || id}`;
+                    document.getElementById('productionDetailHeader').innerHTML = [
+                        detailCell('Finished product', h.productDescription || h.finishedDescription || h.product || 'See attached BOMs'),
+                        detailCell('Status', h.status),
+                        detailCell('Order type', h.orderType),
+                        detailCell('Warehouse', h.store),
+                        detailCell('Source reference', h.sourceReference),
+                        detailCell('Planned quantity', h.plannedQuantity),
+                        detailCell('Start date', toDateInput(h.plannedStart)),
+                        detailCell('Due date', toDateInput(h.expectedCompletion)),
+                        detailCell('Scheduling', h.schedulingMethod),
+                        detailCell('Priority', h.priority),
+                        detailCell('Assigned to', h.assignedTo),
+                        detailCell('Instructions', h.notes)
+                    ].join('');
+                    document.getElementById('productionDetailBoms').innerHTML = currentProductionDetail.boms.map(b =>
+                        `<tr><td><b>${safeText(b.bomCode)}</b></td><td>${safeText(b.finishedItem)}</td><td>${safeText(b.description)}</td><td>${Number(b.batchQuantity || 0).toLocaleString()}</td><td>${safeText(b.outputUnit)}</td></tr>`
+                    ).join('') || '<tr><td colspan="5" class="empty">No BOMs attached.</td></tr>';
+                    document.getElementById('productionDetailComponents').innerHTML = currentProductionDetail.components.map(c =>
+                        `<tr><td>${safeText(c.bomCode)}</td><td><b>${safeText(c.itemCode)}</b></td><td>${safeText(c.description)}</td><td>${safeText(c.unit)}</td><td>${Number(c.bomQuantity || 0).toLocaleString()}</td><td>${Number(c.requiredQuantity || 0).toLocaleString()}</td><td>${Number(c.issuedQuantity || 0).toLocaleString()}</td><td>${Number(c.averageCost || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 })}</td></tr>`
+                    ).join('') || '<tr><td colspan="8" class="empty">No component snapshot lines found.</td></tr>';
+                    let buttons = `<button type="button" class="btn" onclick="closeModal('productionDetailModal')">Close</button>`;
+                    const status = String(h.status || '').toLowerCase();
+                    if (status === 'draft') {
+                        buttons += ` <button type="button" class="btn" onclick="editProductionOrder('${id}')">Edit</button> <button type="button" class="btn primary" onclick="advanceOrder('${id}')">Release</button> <button type="button" class="btn danger" onclick="cancelProductionOrder('${id}')">Cancel</button>`;
+                    } else if (status === 'scheduled' || status === 'released') {
+                        buttons += ` <button type="button" class="btn primary" onclick="advanceOrder('${id}')">Start production</button> <button type="button" class="btn danger" onclick="cancelProductionOrder('${id}')">Cancel</button>`;
+                    } else if (status === 'in progress') {
+                        buttons += ` <button type="button" class="btn primary" onclick="advanceOrder('${id}')">Complete production</button>`;
+                    }
+                    document.getElementById('productionDetailActions').innerHTML = buttons;
+                    openModal('productionDetailModal');
+                } catch (error) {
+                    console.error(error);
+                    alert(error.message || 'Unable to load production order details.');
+                }
+            }
+            async function editProductionOrder(id) {
+                try {
+                    const result = await productionRequest(`api/production/${id}`);
+                    const h = result.data?.header || {};
+                    if (String(h.status).toLowerCase() !== 'draft') throw new Error('Only Draft production orders can be edited.');
+                    document.getElementById('editProductionId').value = id;
+                    const storeSelect = document.getElementById('editProductionStore');
+                    storeSelect.innerHTML = productionState.stores.map(x => `<option value="${safeText(x.code)}">${safeText(x.code)} · ${safeText(x.description)}</option>`).join('');
+                    storeSelect.value = h.store || '';
+                    document.getElementById('editProductionPriority').value = h.priority || 'Normal';
+                    document.getElementById('editProductionStart').value = toDateInput(h.plannedStart);
+                    document.getElementById('editProductionDue').value = toDateInput(h.expectedCompletion);
+                    document.getElementById('editProductionScheduling').value = h.schedulingMethod || 'Forward';
+                    document.getElementById('editProductionAssigned').value = h.assignedTo || '';
+                    document.getElementById('editProductionNotes').value = h.notes || '';
+                    closeModal('productionDetailModal');
+                    openModal('productionEditModal');
+                } catch (error) {
+                    console.error(error);
+                    alert(error.message || 'Unable to load production order for editing.');
+                }
+            }
+            async function saveProductionEdit(event) {
+                event.preventDefault();
+                const id = document.getElementById('editProductionId').value;
+                const start = document.getElementById('editProductionStart').value;
+                const due = document.getElementById('editProductionDue').value;
+                if (!start || !due || due <= start) { alert('Expected completion must be later than the planned start.'); return; }
+                const button = document.getElementById('saveProductionEditButton');
+                button.disabled = true;
+                try {
+                    const payload = {
+                        store: document.getElementById('editProductionStore').value,
+                        plannedStart: dateForApi(start),
+                        expectedCompletion: dateForApi(due),
+                        priority: document.getElementById('editProductionPriority').value,
+                        schedulingMethod: document.getElementById('editProductionScheduling').value,
+                        assignedTo: document.getElementById('editProductionAssigned').value.trim() || null,
+                        notes: document.getElementById('editProductionNotes').value.trim() || null
+                    };
+                    const result = await productionRequest(`api/production/${id}`, { method: 'PUT', body: JSON.stringify(payload) });
+                    closeModal('productionEditModal');
+                    await loadProductionOrders();
+                    alert(result.message || 'Draft production order updated.');
+                } catch (error) {
+                    console.error(error);
+                    alert(error.message || 'Unable to save production order changes.');
+                } finally { button.disabled = false; }
+            }
+            async function cancelProductionOrder(id) {
+                const order = (typeof orders !== 'undefined' ? orders : []).find(x => String(x.id) === String(id));
+                if (!confirm(`Cancel production order ${order?.productionNo || id}? This action cannot be undone.`)) return;
+                try {
+                    const result = await productionRequest(`api/production/${id}/cancel`, { method: 'POST' });
+                    closeModal('productionDetailModal');
+                    await loadProductionOrders();
+                    alert(result.message || 'Production order cancelled.');
+                } catch (error) {
+                    console.error(error);
+                    alert(error.message || 'Unable to cancel production order.');
+                }
+            }
+            window.viewProductionOrder = viewProductionOrder;
+            window.editProductionOrder = editProductionOrder;
+            window.saveProductionEdit = saveProductionEdit;
+            window.cancelProductionOrder = cancelProductionOrder;
+
+            async function performProductionAction(id) {
+                const order = (typeof orders !== 'undefined' ? orders : []).find(x => String(x.id) === String(id));
+                if (!order) return;
+                let endpoint = null;
+                const status = order.rawStatus || order.status;
+                if (status === 'Draft') endpoint = `api/production/${id}/release`;
+                else if (status === 'Scheduled' || status === 'Released') endpoint = `api/production/${id}/manufacture`;
+                else if (status === 'In Progress') endpoint = `api/production/${id}/complete`;
+                else { alert('This production order has no available next action.'); return; }
+                const result = await productionRequest(endpoint, { method: 'POST' });
+                await loadProductionOrders();
+                alert(result.message || 'Production order updated.');
+            }
+            // Capture phase prevents the prototype's local-only submit handler from running.
+            const orderForm = document.getElementById('orderForm');
+            document.getElementById('ordProduct')?.addEventListener('change', async event => {
+                const selected = event.target.selectedOptions[0];
+                const unit = selected?.dataset?.unit || '';
+                const uom = document.getElementById('ordUom');
+                if (uom && unit) {
+                    if (![...uom.options].some(o => o.value === unit || o.textContent === unit)) {
+                        uom.add(new Option(unit, unit));
+                    }
+                    uom.value = unit;
+                }
+                const bomSelect = document.getElementById('ordBOM');
+                if (bomSelect) Array.from(bomSelect.options).forEach(o => o.selected = false);
+                document.getElementById('ordBomSearch').value = '';
+                try { await loadProductionBomChoices(event.target.value); }
+                catch (error) {
+                    console.error(error);
+                    document.getElementById('ordBomPickerList').innerHTML = `<div class="bom-picker-empty">${safeText(error.message || 'Unable to load BOMs for this product.')}</div>`;
+                }
+            });
+            document.getElementById('ordBomSearch')?.addEventListener('input', () => {
+                renderProductionBomPicker(productionState.boms);
+            });
+            document.getElementById('ordBomClear')?.addEventListener('click', () => {
+                Array.from(document.getElementById('ordBOM').options).forEach(o => o.selected = false);
+                renderProductionBomPicker(productionState.boms);
+            });
+            document.getElementById('ordBomSelectAll')?.addEventListener('click', () => {
+                const visibleCodes = Array.from(document.querySelectorAll('#ordBomPickerList .bom-choice input')).map(x => x.value);
+                const select = document.getElementById('ordBOM');
+                visibleCodes.forEach(code => { const option = Array.from(select.options).find(o => o.value === code); if (option) option.selected = true; });
+                renderProductionBomPicker(productionState.boms);
+            });
+            if (orderForm) orderForm.addEventListener('submit', async event => {
+                event.preventDefault(); event.stopImmediatePropagation();
+                const submit = orderForm.querySelector('button[type="submit"], button:not([type])');
+                if (submit) submit.disabled = true;
+                try { await createProductionOrder(orderForm); }
+                catch (error) { console.error(error); alert(error.message || 'Unable to save production order.'); }
+                finally { if (submit) submit.disabled = false; }
+            }, true);
+            // Replace prototype state transitions with real API state transitions.
+            window.advanceOrder = async id => {
+                try { await performProductionAction(id); }
+                catch (error) { console.error(error); alert(error.message || 'Unable to update production order.'); }
+            };
+            // Reload after the user changes search/status filters.
+            document.getElementById('orderSearch')?.addEventListener('change', () => loadProductionOrders().catch(e => alert(e.message)));
+            document.getElementById('orderStatus')?.addEventListener('change', () => loadProductionOrders().catch(e => alert(e.message)));
+            async function initializeProductionApi() {
+                try {
+                    await loadProductionStores();
+                    await loadProductionProducts();
+                    await loadProductionOrders();
+                } catch (error) {
+                    console.error('Production API initialization failed:', error);
+                    const rows = document.getElementById('orderRows');
+                    if (rows) rows.innerHTML = `<tr><td colspan="10" class="empty">${safeText(error.message || 'Unable to connect to the production API.')}</td></tr>`;
+                }
+            }
+            window.loadProductionOrders = loadProductionOrders;
+            window.addEventListener('DOMContentLoaded', initializeProductionApi);
+            if (document.readyState !== 'loading') initializeProductionApi();
+        })();
+    </script>
+
+</body>
+</html>

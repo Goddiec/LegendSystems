@@ -1,3 +1,57 @@
-.DS_Store
-Thumbs.db
-artifacts/
+# Visual Studio and .NET build output
+.vs/
+**/bin/
+**/obj/
+**/*.user
+**/*.suo
+**/*.pubxml.user
+
+# JavaScript dependencies and build output
+**/node_modules/
+**/dist/
+**/build/
+
+# Local NuGet caches and transient files
+[Pp]ackages/
+**/*.log
+
+# Local credentials and configuration
+.env
+.env.*
+!.env.example
+**/appsettings.json
+**/appsettings.*.json
+!**/appsettings.example.json
+BackOffice.Reports.Design/app.config
+BackOffice.Reports.Design/app.config.local
+**/appsettings.*.local.json
+BackOffice.API/App_Data/HRDocuments/
+BackOffice.API/App_Data/ExpenseClaims/
+
+# Certificates and private keys
+*.pfx
+*.p12
+*.pem
+*.key
+*.snk
+*.ppk
+*.crt
+*.cer
+*.der
+*.p7b
+*.p8
+
+# Backups and database dumps
+**/Backup/
+**/Backups/
+*.bak
+*.dump
+*.sql.gz
+*.zip
+*.7z
+*.rar
+*.tar
+*.gz
+*.bz2
+*.xz
+!**/appsettings.Production.template.json

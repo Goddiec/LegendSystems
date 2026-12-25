@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplier Listing</title>
+
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy-light: #243d63;
+            --gold: #c99535;
+            --page: #f2f5f9;
+            --surface: #ffffff;
+            --line: #e2e8f0;
+            --muted: #718096;
+            --text: #334155;
+            --selected: #e8eef7;
+            --selected-border: #c7d4e6;
+            --danger: #c74755;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            margin: 0;
+        }
+
+        body {
+            padding: 8px;
+            overflow: hidden;
+            background: var(--page);
+            color: #1e293b;
+            font: 12px "Segoe UI", Arial, sans-serif;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        .lookup-window {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: 0 4px 14px rgba(23, 43, 77, .08);
+        }
+
+        /* Header */
+        .titlebar {
+            display: flex;
+            flex: 0 0 40px;
+            align-items: center;
+            gap: 9px;
+            height: 40px;
+            padding: 0 12px;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            box-shadow: inset 0 3px 0 var(--gold);
+        }
+
+        .title-icon {
+            display: grid;
+            flex: 0 0 26px;
+            place-items: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: #f7f1e5;
+            color: #9a6b1e;
+            font-size: 15px;
+        }
+
+        .title-copy {
+            flex: 1;
+            min-width: 0;
+        }
+
+            .title-copy strong {
+                display: block;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 13px;
+                font-weight: 700;
+            }
+
+            .title-copy small {
+                display: block;
+                margin-top: 1px;
+                color: var(--muted);
+                font-size: 9px;
+                letter-spacing: .55px;
+            }
+
+        .close {
+            display: grid;
+            flex: 0 0 27px;
+            place-items: center;
+            width: 27px;
+            height: 27px;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: #fff;
+            color: #52627a;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+            .close:hover {
+                border-color: #f0cbd0;
+                background: #fff1f2;
+                color: var(--danger);
+            }
+
+        /* Main content */
+        .content {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            gap: 8px;
+            min-height: 0;
+            padding: 10px;
+            background: #f8fafc;
+        }
+
+        .toolbar {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 160px;
+        }
+
+            .search-wrap input {
+                display: block;
+                width: 100%;
+                height: 32px;
+                padding: 6px 34px 6px 10px;
+                outline: none;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                background: #fff;
+                color: #24334c;
+                font: 12px "Segoe UI", Arial, sans-serif;
+            }
+
+                .search-wrap input:focus {
+                    border-color: var(--gold);
+                    box-shadow: 0 0 0 2px rgba(201, 149, 53, .14);
+                }
+
+            .search-wrap svg {
+                position: absolute;
+                top: 8px;
+                right: 10px;
+                width: 15px;
+                height: 15px;
+                color: #758198;
+                pointer-events: none;
+            }
+
+        .count {
+            flex: 0 0 auto;
+            color: var(--muted);
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        /* Supplier table */
+        .table-wrap {
+            flex: 1;
+            min-height: 100px;
+            overflow: auto;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: #fff;
+            scrollbar-gutter: stable;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            font-size: 11.5px;
+        }
+
+        thead th {
+            position: sticky;
+            z-index: 2;
+            top: 0;
+            padding: 8px 9px;
+            border-right: 1px solid #e1e7ef;
+            border-bottom: 1px solid #dce3ec;
+            background: #edf1f6;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 11px;
+            font-weight: 700;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+            thead th:last-child {
+                border-right: 0;
+            }
+
+        tbody td {
+            height: 29px;
+            padding: 5px 9px;
+            border-bottom: 1px solid #edf0f4;
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tbody tr {
+            cursor: pointer;
+        }
+
+            tbody tr:hover {
+                background: #f3f6fb;
+            }
+
+            tbody tr.selected {
+                outline: 1px solid var(--selected-border);
+                outline-offset: -1px;
+                background: var(--selected);
+            }
+
+                tbody tr.selected td {
+                    color: light-dark(var(--erp-text), var(--navy));
+                    font-weight: 700;
+                }
+
+        .number-cell {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .empty {
+            padding: 24px;
+            color: var(--muted);
+            text-align: center;
+            cursor: default;
+        }
+
+        /* Footer and pagination */
+        .footer {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 7px;
+            min-height: 33px;
+            padding-top: 0;
+        }
+
+        .hint {
+            flex: 1;
+            min-width: 120px;
+            color: var(--muted);
+            font-size: 10.5px;
+        }
+
+        .pagination {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 7px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .page-btn {
+            display: grid;
+            place-items: center;
+            width: 27px;
+            height: 27px;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            background: #fff;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+            .page-btn:hover:not(:disabled) {
+                border-color: #cbd5e1;
+                background: #edf1f6;
+            }
+
+            .page-btn:disabled {
+                opacity: .4;
+                cursor: not-allowed;
+            }
+
+        .btn {
+            flex: 0 0 auto;
+            height: 31px;
+            min-width: 96px;
+            padding: 0 13px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            font: 600 11.5px "Segoe UI", Arial, sans-serif;
+            cursor: pointer;
+        }
+
+            .btn.primary {
+                border-color: var(--navy-light);
+                background: var(--navy-light);
+                color: #fff;
+            }
+
+                .btn.primary:hover {
+                    background: #304d77;
+                }
+
+            .btn.cancel {
+                border-color: #cbd5e1;
+                background: #fff;
+                color: #52627a;
+            }
+
+                .btn.cancel:hover {
+                    border-color: #aebaca;
+                    background: #f1f5f9;
+                }
+
+            .btn:disabled {
+                opacity: .55;
+                cursor: not-allowed;
+            }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 0;
+            }
+
+            .lookup-window {
+                border-radius: 0;
+            }
+
+            .content {
+                padding: 8px;
+            }
+
+            .toolbar {
+                flex-wrap: wrap;
+            }
+
+            .search-wrap {
+                flex-basis: 100%;
+            }
+
+            .footer {
+                flex-wrap: wrap;
+            }
+
+            .hint {
+                flex-basis: 100%;
+            }
+
+            .pagination {
+                margin-right: auto;
+            }
+
+            .btn {
+                flex: 1;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+
+<body>
+    <div class="lookup-window erp-modal-document">
+
+        <header class="titlebar erp-modal-header">
+            <div class="title-icon">♙</div>
+
+            <div class="title-copy">
+                <strong>Supplier Listing</strong>
+                <small>SELECT A SUPPLIER ACCOUNT</small>
+            </div>
+
+            <button class="close"
+                    type="button"
+                    title="Close"
+                    aria-label="Close"
+                    onclick="closeLookup()">
+                ×
+            </button>
+        </header>
+
+        <main class="content">
+
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <input id="supplierSearch"
+                           type="search"
+                           placeholder="Search by supplier code, description or category..."
+                           autocomplete="off"
+                           autofocus>
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                        <path d="m16 16 5 5"></path>
+                    </svg>
+                </div>
+
+                <span class="count" id="supplierCount">0 suppliers</span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:110px">Code</th>
+                            <th>Description</th>
+                            <th style="width:130px; text-align:right">Balance</th>
+                            <th style="width:130px; text-align:right">Credit Limit</th>
+                            <th style="width:140px">Category</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="supplierRows">
+                        <tr>
+                            <td colspan="5" class="empty">Loading suppliers...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <footer class="footer erp-modal-footer">
+                <span class="hint">
+                    Click a row to select. Double-click or press Enter to confirm.
+                </span>
+
+                <div class="pagination">
+                    <button type="button"
+                            id="prevPage"
+                            class="page-btn"
+                            aria-label="Previous page"
+                            onclick="changePage(-1)"
+                            disabled>
+                        ‹
+                    </button>
+
+                    <span id="pageInfo">Page 0 of 0</span>
+
+                    <button type="button"
+                            id="nextPage"
+                            class="page-btn"
+                            aria-label="Next page"
+                            onclick="changePage(1)"
+                            disabled>
+                        ›
+                    </button>
+                </div>
+
+                <button class="btn primary"
+                        id="selectButton"
+                        type="button"
+                        onclick="selectSupplier()"
+                        disabled>
+                    Select Supplier
+                </button>
+
+                <button class="btn cancel"
+                        type="button"
+                        onclick="closeLookup()">
+                    Cancel
+                </button>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        "use strict";
+
+        // Resolve the central BackOffice API configuration from the host page.
+        // Supplier Lookup may be nested inside one or more iframes or opened as a popup.
+        function getCentralApiHost() {
+            const candidates = [];
+            let frame = window;
+
+            while (frame) {
+                try {
+                    if (typeof frame.apiUrl === "function" &&
+                        typeof frame.getApiHeaders === "function") {
+                        return frame;
+                    }
+
+                    if (frame === frame.parent) break;
+                    frame = frame.parent;
+                } catch (error) {
+                    break;
+                }
+            }
+
+            try {
+                if (window.opener &&
+                    typeof window.opener.apiUrl === "function" &&
+                    typeof window.opener.getApiHeaders === "function") {
+                    return window.opener;
+                }
+            } catch (error) {
+                console.warn("Could not access the opener API configuration:", error);
+            }
+
+            throw new Error(
+                "Central API configuration is unavailable. Ensure api-config.js is loaded before opening Supplier Lookup."
+            );
+        }
+
+        const API_HOST = getCentralApiHost();
+        const supplierLookupUrl = `${API_HOST.apiUrl("api").replace(/\/+$/, "")}/suppliers`;
+
+
+        const PAGE_SIZE = 50;
+
+        let suppliers = [];
+        let selectedSupplier = null;
+
+        let currentPage = 1;
+        let totalPages = 0;
+        let totalRecords = 0;
+
+        let searchTimeout = null;
+        let currentRequestController = null;
+
+        function safe(value) {
+            return String(value ?? "").replace(/[&<>"']/g, character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[character]);
+        }
+
+        function getSelectedStoreCode() {
+            const passed = new URLSearchParams(location.search).get("storeCode");
+            if (passed && /^[A-Za-z0-9]{3}$/.test(passed)) return passed;
+            // Supplier Lookup is loaded inside supplierLookupFrame on processsupplier.html.
+            // The selected store belongs to the parent Process Supplier document.
+            const hostWindow = window.parent && window.parent !== window
+                ? window.parent
+                : window;
+
+            const storeSelect =
+                hostWindow.document.getElementById("supplierStore") ||
+                hostWindow.document.getElementById("store");
+
+            if (!storeSelect) {
+                throw new Error("The Store selector was not found on the Supplier Maintenance page.");
+            }
+
+            const option = storeSelect.selectedOptions?.[0]
+                || storeSelect.options?.[storeSelect.selectedIndex];
+
+            if (!option) {
+                throw new Error("Please select a store before opening Supplier Lookup.");
+            }
+
+            // Supports option values such as "001" and labels such as "001 - BitDenver".
+            const rawStore = String(option.value || option.textContent || option.text || "").trim();
+            const match = rawStore.match(/^([A-Za-z0-9]{3})\\b/);
+            const storeCode = match ? match[1] : rawStore.substring(0, 3).trim();
+
+            if (!storeCode || storeCode.length !== 3) {
+                throw new Error("The selected store does not have a valid three-character store code.");
+            }
+
+            return storeCode;
+        }
+
+        function setLoading(message = "Loading suppliers...") {
+            document.getElementById("supplierRows").innerHTML = `
+                                                            <tr>
+                                                                <td colspan="5" class="empty">${safe(message)}</td>
+                                                            </tr>
+                                                        `;
+
+            document.getElementById("selectButton").disabled = true;
+            selectedSupplier = null;
+        }
+
+        function showError(message) {
+            suppliers = [];
+            selectedSupplier = null;
+            totalPages = 0;
+            totalRecords = 0;
+
+            document.getElementById("supplierRows").innerHTML = `
+                                                            <tr>
+                                                                <td colspan="5" class="empty">${safe(message)}</td>
+                                                            </tr>
+                                                        `;
+
+            document.getElementById("supplierCount").textContent = "0 suppliers";
+
+            updatePagination();
+            document.getElementById("selectButton").disabled = true;
+        }
+
+        async function loadSuppliersFromApi() {
+            if (currentRequestController) {
+                currentRequestController.abort();
+            }
+
+            const controller = new AbortController();
+            currentRequestController = controller;
+
+            setLoading();
+
+            try {
+                const storeCode = getSelectedStoreCode();
+                const search = document.getElementById("supplierSearch").value.trim();
+
+                const params = new URLSearchParams({
+                    storeCode: storeCode,
+                    page: String(currentPage),
+                    pageSize: String(PAGE_SIZE),
+                    search: search
+                });
+
+                const response = await window.backOfficeFetch(
+                    `${supplierLookupUrl}?${params.toString()}`,
+                    {
+                        method: "GET",
+                        headers: { Accept: "application/json" },
+                        signal: controller.signal
+                    }
+                );
+
+                let result;
+
+                try {
+                    result = await response.json();
+                } catch {
+                    throw new Error("The server returned an invalid response.");
+                }
+
+                if (!response.ok || !result.success) {
+                    throw new Error(
+                        result.message || `Unable to load suppliers. HTTP ${response.status}.`
+                    );
+                }
+
+                // Do not allow an older request to overwrite newer search results.
+                if (controller !== currentRequestController) {
+                    return;
+                }
+
+                const pagination = result.pagination || {};
+
+                suppliers = (result.data || []).map(supplier => ({
+                    code: supplier.code ?? supplier.Code ?? "",
+                    description: supplier.description ?? supplier.Description ?? "",
+                    balance: Number(supplier.balance ?? supplier.Balance ?? 0),
+                    creditLimit: Number(supplier.creditLimit ?? supplier.CreditLimit ?? 0),
+                    category: supplier.category ?? supplier.Category ?? supplier.categoryDescription ?? supplier.CategoryDescription ?? "",
+                    address1: supplier.address1 ?? supplier.Address1 ?? supplier.address_1 ?? "",
+                    address2: supplier.address2 ?? supplier.Address2 ?? supplier.address_2 ?? "",
+                    address3: supplier.address3 ?? supplier.Address3 ?? supplier.address_3 ?? "",
+                    address4: supplier.address4 ?? supplier.Address4 ?? supplier.address_4 ?? "",
+                    address5: supplier.address5 ?? supplier.Address5 ?? supplier.address_5 ?? ""
+                }));
+
+                currentPage = Number(pagination.page ?? currentPage);
+                totalPages = Number(pagination.totalPages ?? 0);
+                totalRecords = Number(pagination.totalRecords ?? suppliers.length);
+
+                renderSuppliers();
+                updatePagination();
+
+            } catch (error) {
+                if (error.name === "AbortError") {
+                    return;
+                }
+
+                console.error("Supplier loading error:", error);
+                showError(error.message || "An unexpected error occurred.");
+            }
+        }
+
+        function renderSuppliers() {
+            const body = document.getElementById("supplierRows");
+
+            body.innerHTML = "";
+            selectedSupplier = null;
+
+            document.getElementById("supplierCount").textContent =
+                `${totalRecords.toLocaleString()} supplier${totalRecords === 1 ? "" : "s"}`;
+
+            document.getElementById("selectButton").disabled = true;
+
+            if (suppliers.length === 0) {
+                body.innerHTML = `
+                                                                <tr>
+                                                                    <td colspan="5" class="empty">No suppliers found.</td>
+                                                                </tr>
+                                                            `;
+                return;
+            }
+
+            suppliers.forEach((supplier, index) => {
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                                                                <td>${safe(supplier.code)}</td>
+                                                                <td>${safe(supplier.description)}</td>
+                                                                <td class="number-cell">${formatAmount(supplier.balance)}</td>
+                                                                <td class="number-cell">${formatAmount(supplier.creditLimit)}</td>
+                                                                <td>${safe(supplier.category)}</td>
+                                                            `;
+
+                row.addEventListener("click", () => {
+                    highlightSupplier(row, supplier);
+                });
+
+                row.addEventListener("dblclick", () => {
+                    highlightSupplier(row, supplier);
+                    selectSupplier();
+                });
+
+                body.appendChild(row);
+
+                // Keep the first record selected by default, as in the original lookup.
+                if (index === 0) {
+                    highlightSupplier(row, supplier);
+                }
+            });
+        }
+
+        function formatAmount(value) {
+            return Number(value || 0).toLocaleString("en-ZA", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function highlightSupplier(row, supplier) {
+            document.querySelectorAll("#supplierRows tr").forEach(existingRow => {
+                existingRow.classList.remove("selected");
+            });
+
+            row.classList.add("selected");
+            selectedSupplier = supplier;
+
+            document.getElementById("selectButton").disabled = false;
+        }
+
+        function updatePagination() {
+            const displayedPage = totalPages > 0 ? currentPage : 0;
+
+            document.getElementById("pageInfo").textContent =
+                `Page ${displayedPage} of ${totalPages}`;
+
+            document.getElementById("prevPage").disabled =
+                currentPage <= 1 || totalPages === 0;
+
+            document.getElementById("nextPage").disabled =
+                currentPage >= totalPages || totalPages === 0;
+        }
+
+        function changePage(direction) {
+            const nextPage = currentPage + direction;
+
+            if (nextPage < 1 || nextPage > totalPages) {
+                return;
+            }
+
+            currentPage = nextPage;
+            loadSuppliersFromApi();
+        }
+
+        function selectSupplier() {
+            if (!selectedSupplier) {
+                return;
+            }
+
+            if (window.parent && window.parent !== window) {
+                window.parent.postMessage({
+                    type: "supplier-lookup:selected",
+                    supplier: selectedSupplier
+                }, "*");
+
+                return;
+            }
+
+            if (window.opener) {
+                window.opener.postMessage({
+                    type: "supplier-lookup:selected",
+                    supplier: selectedSupplier
+                }, "*");
+            }
+
+            closeLookup();
+        }
+
+        function closeLookup() {
+            if (window.parent && window.parent !== window) {
+                window.parent.postMessage({
+                    type: "supplier-lookup:close"
+                }, "*");
+            } else {
+                window.close();
+            }
+        }
+
+        document.getElementById("supplierSearch").addEventListener("input", () => {
+            clearTimeout(searchTimeout);
+
+            searchTimeout = setTimeout(() => {
+                currentPage = 1;
+                loadSuppliersFromApi();
+            }, 300);
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                selectSupplier();
+            }
+
+            if (event.key === "Escape") {
+                event.preventDefault();
+                closeLookup();
+            }
+        });
+
+        // Load the first page when the lookup opens.
+        loadSuppliersFromApi();
+
+        document.getElementById("supplierSearch").focus();
+    </script>
+</body>
+</html>

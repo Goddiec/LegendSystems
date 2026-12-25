@@ -1,0 +1,176 @@
+DEVELOPMENT LAUNCH AND BACKUP MIGRATIONS
+
+Use the Development API + Web or Development API + POS solution launch
+profile. The API runs on HTTPS 7261, Web on HTTPS 7055 and POS on HTTPS 7015.
+The Web Electron Central profile uses the running Development Web host.
+The POS Electron Development profile uses the running Development POS host.
+
+Use the existing private Development configuration for the backup database,
+JWT and central auth settings. For the existing Windows DPAPI-backed local
+central account, the API https profile enables CentralAuth__UseLocalCredentials.
+It reads the existing protected local central files and uses the encrypted
+mailbox by default. When the local central files are absent, the API uses its
+configured central identity service. The local company session uses the
+approved scoped DefaultConnection when it matches, or the existing DPAPI
+company credential under %LOCALAPPDATA%\BackOffice\Testing. The company
+session keeps its existing schema, account and grant checks. Dynamic local company creation still
+uses BACKOFFICE_DYNAMIC_PROVISIONING=1 with its existing protected credentials.
+Use the https solution launch profile when using the local central adapter.
+
+The Visual Studio API profiles explicitly enable Migrations__AutoApply.
+The first authorized company request checks the selected company backup.
+Automatic company migrations resolve a separate protected account for the
+validated company ID and endpoint. See COMPANY-MIGRATION-VALIDATION.md for
+enrollment and disposable-database verification.
+A failed migration check is logged and compatible requests continue. The
+API retries on a later request after a short delay.
+Central auth migration is a separate, explicit operation. Central V009
+must be in place for local username mapping. V070 is retained in source and
+historical company records, but pending V070 is skipped by the company runner.
+
+The notes below cover the existing protected local central account.
+
+BackOffice Phase 3 manual acceptance
+
+1. Review before applying SQL
+
+   From BackOffice-CentralAuth, run in PowerShell 7:
+
+       ./tools/central-local/BackOffice-CentralLocal.ps1 -Action Plan
+
+   Review V001, V002 and V003 under BackOffice.API/Database/AuthMigrations
+   and approve the listed migrations. The plan does not connect to MySQL.
+   Use the existing local MySQL 8.0 service on 127.0.0.1:3306.
+
+   To check an existing schema without applying migrations:
+
+       ./tools/central-local/BackOffice-CentralLocal.ps1 -Action Verify
+
+   Verify prompts privately and reports only schema, migration and private
+   file readiness. It performs no writes.
+
+   After approval, run:
+
+       ./tools/central-local/BackOffice-CentralLocal.ps1 -Action Provision -ApplyApprovedMigrations
+
+   Type the requested confirmation and enter the system's MySQL administrator
+   credentials only in the local prompt. The script aborts on a nonempty
+   central schema or pre-existing account names. It creates backoffice_auth,
+   applies the central migrations, and generates credentials for the two
+   loopback-only accounts. V003's trigger definer must remain valid.
+   MySQL DDL commits independently. If provisioning is interrupted, inspect
+   the reported state before retrying. The script never drops a schema,
+   overwrites demo, or resets an existing account.
+
+   The API account can read, insert and update within backoffice_auth. The
+   separate local operator has narrower fixture permissions. Passwords and
+   the OTP key use Windows DPAPI CurrentUser under:
+
+       %LOCALAPPDATA%\BackOffice\CentralAuth-Testing
+
+   The existing demo credential and Testing JWT key remain in the original
+   Testing credential folder. Central Web uses opaque session credentials
+   and needs no new JWT signing key. Original User Secrets are untouched.
+
+2. Start Visual Studio
+
+   Stop any older isolated checkout on 7261, 7055 or 7015. Open
+   BackOffice-CentralAuth/BackOffice.API.sln in Visual Studio 2022, select
+   Debug configuration and choose Development API + Web in the startup dropdown.
+   If the profile is unavailable, enable multi-project launch profiles or
+   configure BackOffice.API and BackOffice.Web as multiple startup projects
+   with each project's https target. Press F5.
+
+   API Swagger: https://localhost:7261/swagger/index.html
+   Web sign-in: https://localhost:7055/central-login.html
+   POS:         https://localhost:7015/
+
+   Put breakpoints in CentralAuthController or CentralAuthController.Sessions
+   and in CentralRegistration.RegisterAsync or CentralSessions.LoginAsync.
+   Use F5 with the Development launch profile. Activity on
+   the Web form should reach the relevant breakpoint after provisioning.
+   Continue execution to let the browser receive its response.
+
+   After provisioning and restarting the API, this optional smoke command
+   exercises real registration, mailbox verification, approval, login,
+   refresh and logout with one generated disposable account. It suspends
+   that account afterward.
+
+       ./tools/central-local/Test-BackOffice-CentralLocal.ps1
+
+   To open native Web Electron while API + Web are running, run:
+
+       Select the Web project Electron Central launch profile.
+
+   The same workflow is available through the Web project's Electron Central
+   target. It checks both hosts first. The Development API + POS profile and the
+   original POS project targets remain available independently. The central
+   pilot sends no SMTP mail and its API allows only the listed central
+   endpoints, loopback, and the local Web/Swagger origins.
+
+3. Register and verify fixtures
+
+   Use unique disposable addresses ending in @example.test. Set distinct
+   test passwords privately. Submit registration and leave one account
+   unverified. Confirm a valid password for it reports verification required.
+   In a separate account, retrieve the verification code privately:
+
+       ./tools/central-local/BackOffice-CentralLocal.ps1 -Action ReadMail -Email pending@example.test
+
+   Copy it from your terminal directly into Verify Email. Test an incorrect
+   code, cooldown, resend, rejection of the old code, and expiry after 10
+   minutes. Use additional fixture accounts for five failed-attempt and
+   five-resend scenarios. Confirm the verified account reports Pending
+   Approval and gets no ERP or company access.
+
+4. Approve, sign in, suspend, and provision an owner
+
+   Register and verify active@example.test, then approve it locally:
+
+       ./tools/central-local/BackOffice-CentralLocal.ps1 -Action Approve -Email active@example.test
+
+   Sign in and confirm the identity-only account page. Remember email must
+   retain only the email address. Approve a second verified fixture and sign
+   it in, then suspend it:
+
+       ./tools/central-local/BackOffice-CentralLocal.ps1 -Action Suspend -Email suspended@example.test
+
+   Reload that session and confirm it is denied. Ordinary operator actions
+   are restricted to verified disposable addresses without platform roles.
+
+   To create the one platform owner, run:
+
+       ./tools/central-local/BackOffice-CentralLocal.ps1 -Action Owner
+
+   The owner command uses the private interactive MySQL prompt and a
+   temporary central-only bootstrap account, then removes that account.
+   Use a disposable owner email that you have verified independently for
+   this fixture and enter your chosen password privately. On an
+   owner login, confirm MFA is required. No privileged session is issued
+   until MFA has been implemented.
+
+5. Recovery, refresh and logout
+
+   Request a reset for the active fixture. Compare the generic message
+   against an unknown email request. Retrieve a recovery code privately:
+
+       ./tools/central-local/BackOffice-CentralLocal.ps1 -Action ReadMail -MailKind Recovery -Email active@example.test
+
+   Reset the password, confirm a code cannot be reused, and confirm the old
+   password and prior sessions fail. Recovery codes expire after 15 minutes.
+   For refresh, sign in, leave the account page open for 15 minutes, then
+   reload. In DevTools Network, check for a successful central refresh
+   without copying any cookies. Sign out and reload the account URL.
+   Confirm the expired session message and verify the legacy POS sign-in
+   still behaves independently when the central API is unavailable.
+
+6. Real SMTP later
+
+   The local Development profile always uses the DPAPI mailbox. For a separate
+   approved live email test, use an authorised, pilot host with
+   TLS and a private secret provider. Set CentralRegistration__Enabled and
+   CentralRegistration__LiveDeliveryApproved explicitly, then set
+   CentralRegistration__Smtp__Host, __Port, __From, __Username and __Password
+   and a separate CentralRegistration__OtpKey. Use STARTTLS and approved
+   recipient addresses. Do not put values into launch profiles or Git.
+   Leave live delivery off until it is explicitly approved.

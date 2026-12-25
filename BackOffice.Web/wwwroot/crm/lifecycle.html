@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Lifecycle | IQora CRM</title>
+    <link rel="stylesheet" href="lifecycle.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="../css/erp-modal.css">
+</head>
+<body>
+    <div class="app-shell">
+        <main class="main-area">
+            <div class="content">
+                <header class="page-heading p-head">
+                    <div>
+                        <p class="eyebrow p-eyebrow">Customer Experience</p>
+                        <h1>Customer Lifecycle</h1>
+                        <p class="p-sub">Understand where your customers are and how they move through their journey.</p>
+                    </div>
+                    <span class="p-status"><span class="status-indicator"></span> Customer lifecycle</span>
+                </header>
+
+                <div class="heading-actions lifecycle-heading-actions">
+                    <button class="btn btn-outline" id="exportBtn"><i data-lucide="download"></i> Export</button>
+                    <button class="btn btn-primary" id="addCustomerBtn"><i data-lucide="plus"></i> Add Customer</button>
+                </div>
+
+                <section class="filter-bar">
+                    <div class="filter-left">
+                        <div class="date-filter"><i data-lucide="calendar-days"></i><span>Last 30 days</span><i data-lucide="chevron-down"></i></div>
+                        <div class="select-filter"><span>All stores</span><i data-lucide="chevron-down"></i></div>
+                        <div class="select-filter"><span>All owners</span><i data-lucide="chevron-down"></i></div>
+                    </div>
+                    <div class="updated-label"><span class="live-dot"></span> Updated just now</div>
+                </section>
+
+                <section class="stats-grid">
+                    <article class="stat-card">
+                        <div class="stat-top"><span>Total customers</span><span class="stat-icon blue"><i data-lucide="users"></i></span></div>
+                        <div class="stat-value">8,492</div>
+                        <div class="stat-foot"><span class="trend positive"><i data-lucide="trending-up"></i> 12.8%</span><span>vs. previous period</span></div>
+                        <div class="sparkline spark-blue"><svg viewBox="0 0 120 34" preserveAspectRatio="none"><path d="M1 27 C12 24 14 28 23 20 S39 22 47 15 S60 19 69 12 S84 17 93 8 S108 11 119 2" /></svg></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span>New customers</span><span class="stat-icon green"><i data-lucide="user-plus"></i></span></div>
+                        <div class="stat-value">624</div>
+                        <div class="stat-foot"><span class="trend positive"><i data-lucide="trending-up"></i> 8.4%</span><span>vs. previous period</span></div>
+                        <div class="sparkline spark-green"><svg viewBox="0 0 120 34" preserveAspectRatio="none"><path d="M1 29 C13 23 18 27 27 18 S40 25 49 16 S63 21 73 11 S88 16 97 7 S110 10 119 3" /></svg></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span>Active customers</span><span class="stat-icon purple"><i data-lucide="user-check"></i></span></div>
+                        <div class="stat-value">6,218</div>
+                        <div class="stat-foot"><span class="trend positive"><i data-lucide="trending-up"></i> 5.2%</span><span>vs. previous period</span></div>
+                        <div class="sparkline spark-purple"><svg viewBox="0 0 120 34" preserveAspectRatio="none"><path d="M1 25 C12 21 17 24 26 17 S40 19 50 14 S65 17 75 10 S88 13 98 7 S110 8 119 2" /></svg></div>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top"><span>At-risk customers</span><span class="stat-icon orange"><i data-lucide="alert-triangle"></i></span></div>
+                        <div class="stat-value">187</div>
+                        <div class="stat-foot"><span class="trend negative"><i data-lucide="trending-up"></i> 3.1%</span><span>vs. previous period</span></div>
+                        <div class="sparkline spark-orange"><svg viewBox="0 0 120 34" preserveAspectRatio="none"><path d="M1 28 C12 26 17 20 27 24 S40 13 50 18 S63 11 74 15 S89 7 98 10 S111 5 119 2" /></svg></div>
+                    </article>
+                </section>
+
+                <section class="main-grid">
+                    <article class="panel lifecycle-panel">
+                        <div class="panel-header">
+                            <div><h2>Lifecycle overview</h2><p>Customer distribution across lifecycle stages</p></div>
+                            <button class="more-button" aria-label="More options"><i data-lucide="more-horizontal"></i></button>
+                        </div>
+                        <div class="lifecycle-body">
+                            <div class="lifecycle-chart-wrap">
+                                <div class="donut-chart"><div class="donut-center"><strong>8,492</strong><span>Total customers</span></div></div>
+                                <div class="chart-legend">
+                                    <div><span class="legend-dot" style="background:#4778e8"></span><span>Prospect</span><strong>1,245</strong><small>14.7%</small></div>
+                                    <div><span class="legend-dot" style="background:#21a67a"></span><span>New customer</span><strong>624</strong><small>7.4%</small></div>
+                                    <div><span class="legend-dot" style="background:#8064d8"></span><span>Active</span><strong>6,218</strong><small>73.2%</small></div>
+                                    <div><span class="legend-dot" style="background:#f0a13b"></span><span>At risk</span><strong>187</strong><small>2.2%</small></div>
+                                    <div><span class="legend-dot" style="background:#d96b73"></span><span>Lost</span><strong>218</strong><small>2.6%</small></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel-footer"><a href="#" id="viewStagesLink">View lifecycle stages <i data-lucide="arrow-right"></i></a><span>Data refreshed today, 09:42</span></div>
+                    </article>
+
+                    <article class="panel movement-panel">
+                        <div class="panel-header">
+                            <div><h2>Customer movement</h2><p>New customers and stage transitions</p></div>
+                            <button class="period-select">This month <i data-lucide="chevron-down"></i></button>
+                        </div>
+                        <div class="movement-chart">
+                            <div class="chart-y-labels"><span>800</span><span>600</span><span>400</span><span>200</span><span>0</span></div>
+                            <div class="chart-plot">
+                                <div class="grid-lines"><i></i><i></i><i></i><i></i><i></i></div>
+                                <svg class="movement-svg" viewBox="0 0 620 205" preserveAspectRatio="none">
+                                    <defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#4778e8" stop-opacity=".18" /><stop offset="100%" stop-color="#4778e8" stop-opacity="0" /></linearGradient></defs>
+                                    <path class="area-path" d="M0 150 C35 138 45 143 78 123 S125 131 155 103 S205 116 232 89 S280 102 310 76 S360 91 388 64 S438 81 465 53 S515 64 542 38 S590 45 620 22 L620 205 L0 205 Z" />
+                                    <path class="line-path" d="M0 150 C35 138 45 143 78 123 S125 131 155 103 S205 116 232 89 S280 102 310 76 S360 91 388 64 S438 81 465 53 S515 64 542 38 S590 45 620 22" />
+                                    <path class="line-path secondary" d="M0 176 C35 168 48 174 78 157 S125 164 155 148 S205 156 232 134 S280 145 310 127 S360 135 388 117 S438 125 465 108 S515 117 542 98 S590 104 620 86" />
+                                    <circle cx="620" cy="22" r="4" class="chart-point" />
+                                </svg>
+                                <div class="chart-x-labels"><span>01 Nov</span><span>05 Nov</span><span>10 Nov</span><span>15 Nov</span><span>20 Nov</span><span>25 Nov</span><span>30 Nov</span></div>
+                            </div>
+                        </div>
+                        <div class="chart-legend-inline"><span><i class="line-key blue-key"></i> New customers</span><span><i class="line-key gray-key"></i> Customers moved to active</span></div>
+                    </article>
+                </section>
+
+                <section class="panel stages-panel">
+                    <div class="panel-header stages-header">
+                        <div><h2>Lifecycle stages</h2><p>Monitor customer volume and performance by stage</p></div>
+                        <div class="stage-actions"><div class="table-search"><i data-lucide="search"></i><input id="stageSearch" type="search" placeholder="Search stages..." /></div><button class="btn btn-outline btn-small" id="manageStagesBtn"><i data-lucide="sliders-horizontal"></i> Manage stages</button></div>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead><tr><th>STAGE</th><th>CUSTOMERS</th><th>SHARE</th><th>AVG. TIME IN STAGE</th><th>MONTHLY CHANGE</th><th>STATUS</th><th></th></tr></thead>
+                            <tbody id="stageTableBody">
+                                <tr data-stage="Prospect"><td><div class="stage-name"><span class="stage-bullet blue-bullet"></span><div><strong>Prospect</strong><small>Potential customers not yet converted</small></div></div></td><td class="number-cell">1,245</td><td><div class="share-cell"><span>14.7%</span><div class="mini-bar"><i style="width:14.7%;background:#4778e8"></i></div></div></td><td>18 days</td><td><span class="change positive">+6.8%</span></td><td><span class="status-pill status-active">Active</span></td><td><button class="row-more"><i data-lucide="more-horizontal"></i></button></td></tr>
+                                <tr data-stage="New Customer"><td><div class="stage-name"><span class="stage-bullet green-bullet"></span><div><strong>New Customer</strong><small>Recently converted customers</small></div></div></td><td class="number-cell">624</td><td><div class="share-cell"><span>7.4%</span><div class="mini-bar"><i style="width:7.4%;background:#21a67a"></i></div></div></td><td>12 days</td><td><span class="change positive">+8.4%</span></td><td><span class="status-pill status-active">Active</span></td><td><button class="row-more"><i data-lucide="more-horizontal"></i></button></td></tr>
+                                <tr data-stage="Active"><td><div class="stage-name"><span class="stage-bullet purple-bullet"></span><div><strong>Active</strong><small>Regularly engaged customers</small></div></div></td><td class="number-cell">6,218</td><td><div class="share-cell"><span>73.2%</span><div class="mini-bar"><i style="width:73.2%;background:#8064d8"></i></div></div></td><td>146 days</td><td><span class="change positive">+5.2%</span></td><td><span class="status-pill status-active">Active</span></td><td><button class="row-more"><i data-lucide="more-horizontal"></i></button></td></tr>
+                                <tr data-stage="At Risk"><td><div class="stage-name"><span class="stage-bullet orange-bullet"></span><div><strong>At Risk</strong><small>Engagement or activity has declined</small></div></div></td><td class="number-cell">187</td><td><div class="share-cell"><span>2.2%</span><div class="mini-bar"><i style="width:2.2%;background:#f0a13b"></i></div></div></td><td>32 days</td><td><span class="change negative">+3.1%</span></td><td><span class="status-pill status-attention">Needs attention</span></td><td><button class="row-more"><i data-lucide="more-horizontal"></i></button></td></tr>
+                                <tr data-stage="Lost"><td><div class="stage-name"><span class="stage-bullet red-bullet"></span><div><strong>Lost</strong><small>Customers no longer doing business</small></div></div></td><td class="number-cell">218</td><td><div class="share-cell"><span>2.6%</span><div class="mini-bar"><i style="width:2.6%;background:#d96b73"></i></div></div></td><td>—</td><td><span class="change positive">−1.4%</span></td><td><span class="status-pill status-inactive">Inactive</span></td><td><button class="row-more"><i data-lucide="more-horizontal"></i></button></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer"><span>Showing <strong>5</strong> lifecycle stages</span><a href="#" id="allCustomersLink">View all customers <i data-lucide="arrow-right"></i></a></div>
+                </section>
+
+                <section class="bottom-grid">
+                    <article class="panel attention-panel">
+                        <div class="panel-header"><div><h2>Customers needing attention</h2><p>Customers with declining engagement</p></div><a class="text-link" href="#">View all</a></div>
+                        <div class="attention-list">
+                            <div class="attention-row"><div class="avatar avatar-blue">TM</div><div class="attention-person"><strong>Thabo Mokoena</strong><span>Brightway Supplies</span></div><div class="attention-reason"><strong>Inactive for 45 days</strong><span>Last purchase: 01 Oct 2026</span></div><button class="small-action">Follow up</button></div>
+                            <div class="attention-row"><div class="avatar avatar-pink">SN</div><div class="attention-person"><strong>Sarah Nkosi</strong><span>Nkosi Trading</span></div><div class="attention-reason"><strong>Reduced engagement</strong><span>Last interaction: 28 Oct 2026</span></div><button class="small-action">Follow up</button></div>
+                            <div class="attention-row"><div class="avatar avatar-green">PM</div><div class="attention-person"><strong>Peter Maseko</strong><span>PM Industrial</span></div><div class="attention-reason"><strong>Contract renewal due</strong><span>Renewal date: 30 Nov 2026</span></div><button class="small-action">Follow up</button></div>
+                        </div>
+                    </article>
+                    <article class="panel journeys-panel">
+                        <div class="panel-header"><div><h2>Active customer journeys</h2><p>Journey enrolment performance</p></div><a class="text-link" href="#">Manage journeys</a></div>
+                        <div class="journey-row"><div class="journey-icon journey-blue"><i data-lucide="handshake"></i></div><div class="journey-info"><strong>New customer onboarding</strong><span>142 customers enrolled</span><div class="progress"><i style="width:72%;background:#4778e8"></i></div></div><strong class="journey-percent">72%</strong></div>
+                        <div class="journey-row"><div class="journey-icon journey-purple"><i data-lucide="heart-handshake"></i></div><div class="journey-info"><strong>Customer re-engagement</strong><span>86 customers enrolled</span><div class="progress"><i style="width:48%;background:#8064d8"></i></div></div><strong class="journey-percent">48%</strong></div>
+                        <div class="journey-row"><div class="journey-icon journey-orange"><i data-lucide="refresh-cw"></i></div><div class="journey-info"><strong>Contract renewal</strong><span>54 customers enrolled</span><div class="progress"><i style="width:91%;background:#f0a13b"></i></div></div><strong class="journey-percent">91%</strong></div>
+                    </article>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div class="toast" id="toast"><i data-lucide="check-circle-2"></i><span id="toastText">Action completed</span></div>
+    <div class="modal-backdrop" id="customerModal">
+        <div class="modal erp-modal">
+            <div class="modal-heading"><div><h2>Add customer</h2><p>Add a customer to the lifecycle register.</p></div><button class="icon-button" id="closeModal"><i data-lucide="x"></i></button></div>
+            <form id="customerForm">
+                <label>Customer / account name<input required name="customerName" placeholder="Enter customer name"></label>
+                <div class="form-row"><label>Customer type<select name="customerType"><option>Account</option><option>Contact</option><option>ERP Customer</option></select></label><label>Lifecycle stage<select name="stage"><option>Prospect</option><option>New Customer</option><option>Active</option><option>At Risk</option></select></label></div>
+                <label>Assigned owner<input name="owner" placeholder="Enter owner name"></label>
+                <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Add customer</button></div>
+            </form>
+        </div>
+    </div>
+    <script src="lifecycle.js"></script>
+</body>
+</html>

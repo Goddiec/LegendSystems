@@ -1,0 +1,2731 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Journal Entry</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy2: #243d63;
+            --gold: #c99535;
+            --page: #f2f5f9;
+            --surface: #fff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #718096;
+            --green: #16845b;
+            --red: #c74755;
+            --purple: #7457c5
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text);
+            background: var(--page)
+        }
+
+        body {
+            padding: 10px
+        }
+
+        .page {
+            height: calc(100vh - 20px);
+            min-height: 540px;
+            display: flex
+        }
+
+        .window {
+            width: 100%;
+            min-width: 0;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding: 10px 12px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--page);
+            box-shadow: 0 3px 12px rgba(22,39,66,.05)
+        }
+
+        .header {
+            min-height: 94px;
+            flex: 0 0 94px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 15px 17px;
+            background: #fff;
+            border: 1px solid #d9e3ef;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px rgba(22,39,66,.045)
+        }
+
+        .eyebrow {
+            margin-bottom: 6px;
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.7px
+        }
+
+        .heading {
+            font-size: 19px;
+            line-height: 1.2;
+            font-weight: 800;
+            color: var(--navy)
+        }
+
+        .subtitle {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            min-height: 28px;
+            padding: 0 12px;
+            border: 1px solid #cce9da;
+            border-radius: 20px;
+            background: #effaf4;
+            color: #14764f;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap
+        }
+
+        .close {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #d9e3ef;
+            border-radius: 7px;
+            background: #fff;
+            color: var(--navy);
+            font-size: 18px;
+            cursor: pointer
+        }
+
+        .panel {
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(22,39,66,.04)
+        }
+
+        .top-fields {
+            display: grid;
+            grid-template-columns: minmax(250px,1.2fr) minmax(160px,.65fr) minmax(220px,1fr);
+            gap: 10px;
+            align-items: end
+        }
+
+        .field {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0
+        }
+
+        .entry-type-field {
+            position: relative;
+            z-index: 2
+        }
+
+        .entry-type-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 0
+        }
+
+            .entry-type-wrap select {
+                display: block;
+                width: 100%;
+                height: 32px;
+                padding: 5px 28px 5px 10px;
+                border: 1px solid var(--gold);
+                border-radius: 6px;
+                background: #fff;
+                color: #24334c;
+                font: 11px "Segoe UI",Arial,sans-serif;
+                box-shadow: 0 0 0 2px #c9953520;
+            }
+
+        .year-toggle {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-height: 32px;
+            padding: 0 10px;
+            border: 1px solid #d9e3ef;
+            border-radius: 6px;
+            background: #f8fafc;
+            color: #43536b;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+            .year-toggle input {
+                width: 15px;
+                height: 15px;
+                margin: 0;
+                accent-color: var(--navy);
+            }
+
+        .period-range {
+            grid-column: 1 / -1;
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: -3px;
+        }
+
+        .field label, .quick-field label {
+            flex: 0 0 auto;
+            color: #43536b;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap
+        }
+
+        input, select {
+            width: 100%;
+            min-width: 0;
+            height: 32px;
+            padding: 5px 9px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #fff;
+            color: #24334c;
+            font: 11px "Segoe UI",Arial,sans-serif;
+            outline: none
+        }
+
+            input:focus, select:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 2px #c9953520
+            }
+
+        .quick-entry {
+            display: grid;
+            grid-template-columns: 110px 64px minmax(90px,.7fr) minmax(120px,1.1fr) minmax(180px,2fr) 100px 110px 58px minmax(90px,.7fr);
+            gap: 7px;
+            align-items: end
+        }
+
+        .quick-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0
+        }
+
+            .quick-field label {
+                font-size: 10px
+            }
+
+        .input-with-button {
+            display: flex;
+            gap: 4px;
+            min-width: 0
+        }
+
+            .input-with-button input {
+                flex: 1
+            }
+
+        .lookup {
+            width: 32px;
+            flex: 0 0 32px;
+            height: 32px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #f4f6f9;
+            color: var(--navy);
+            cursor: pointer;
+            font-size: 14px
+        }
+
+        .actions-inline {
+            display: flex;
+            gap: 7px;
+            margin-top: 9px
+        }
+
+        .btn {
+            height: 31px;
+            min-width: 96px;
+            padding: 0 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #f4f6f9;
+            color: #34445b;
+            font: 650 11px "Segoe UI",Arial,sans-serif;
+            cursor: pointer
+        }
+
+            .btn:hover {
+                filter: brightness(.97)
+            }
+
+            .btn.green {
+                background: #edf8f2;
+                color: #14764f;
+                border-color: #cce9da
+            }
+
+            .btn.red {
+                background: #fff3f4;
+                color: #c74755;
+                border-color: #f2cbd1
+            }
+
+            .btn.purple {
+                background: #f3f0ff;
+                color: #6545bd;
+                border-color: #ded5ff
+            }
+
+        .grid {
+            flex: 1 1 auto;
+            min-height: 130px;
+            min-width: 0;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(22,39,66,.035)
+        }
+
+        table {
+            width: 100%;
+            min-width: 1120px;
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: fixed;
+            font-size: 11px
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            height: 38px;
+            padding: 8px 7px;
+            border-bottom: 1px solid #dbe3ee;
+            border-right: 1px solid #e4eaf2;
+            background: #f1f5f9;
+            color: var(--navy);
+            text-align: left;
+            font-size: 10px;
+            font-weight: 750
+        }
+
+            thead th:last-child, tbody td:last-child {
+                border-right: 0
+            }
+
+        tbody td {
+            height: 38px;
+            padding: 4px 5px;
+            border-bottom: 1px solid #e8edf3;
+            border-right: 1px solid #edf1f5;
+            background: #fff;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap
+        }
+
+        tbody tr:nth-child(even) td {
+            background: #f8fafc
+        }
+
+        tbody tr:hover td {
+            background: #eef3fa
+        }
+
+        .empty {
+            height: 100%;
+            min-height: 110px
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: minmax(110px,.65fr) minmax(130px,.8fr) minmax(130px,.8fr) minmax(130px,.8fr);
+            gap: 8px;
+            align-items: center
+        }
+
+        .metric {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: #f8fafc;
+            color: #43536b;
+            font-size: 11px
+        }
+
+            .metric strong {
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 12px;
+                font-variant-numeric: tabular-nums
+            }
+
+        .grid-input, .grid-select {
+            width: 100%;
+            min-width: 0;
+            height: 30px;
+            padding: 4px 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            background: #fff;
+            color: #24334c;
+            font: 11px "Segoe UI",Arial,sans-serif;
+        }
+
+            .grid-input:focus, .grid-select:focus {
+                outline: none;
+                border-color: var(--gold);
+                box-shadow: 0 0 0 2px #c9953520;
+            }
+
+        .grid-lookup {
+            width: 27px;
+            min-width: 27px;
+            height: 30px;
+            padding: 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            background: #f4f6f9;
+            color: var(--navy);
+            cursor: pointer;
+        }
+
+        .grid-cell-wrap {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            min-width: 0;
+        }
+
+            .grid-cell-wrap .grid-input {
+                flex: 1;
+            }
+
+        tbody tr.selected td {
+            background: #e7eef9 !important;
+        }
+
+        .footer {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            min-height: 42px;
+            padding: 7px 9px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(22,39,66,.04)
+        }
+
+        .status {
+            margin-left: 4px;
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .save {
+            margin-left: auto
+        }
+
+        @media(max-width:1100px) {
+            .quick-entry {
+                grid-template-columns: repeat(4,minmax(0,1fr))
+            }
+
+            .top-fields {
+                grid-template-columns: 1fr 1fr
+            }
+
+                .top-fields .field:first-child {
+                    grid-column: 1/-1
+                }
+        }
+
+        @media(max-width:650px) {
+            body {
+                padding: 5px
+            }
+
+            .window {
+                padding: 8px;
+                gap: 8px
+            }
+
+            .header {
+                min-height: 84px;
+                flex-basis: 84px;
+                padding: 12px
+            }
+
+            .heading {
+                font-size: 16px
+            }
+
+            .subtitle {
+                max-width: 240px;
+                line-height: 1.35
+            }
+
+            .badge {
+                display: none
+            }
+
+            .top-fields {
+                grid-template-columns: 1fr
+            }
+
+                .top-fields .field:first-child {
+                    grid-column: auto
+                }
+
+            .field {
+                display: grid;
+                grid-template-columns: 90px minmax(0,1fr)
+            }
+
+            .quick-entry {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .summary {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .footer .btn {
+                flex: 1 1 calc(50% - 6px);
+                min-width: 0
+            }
+
+            .save {
+                margin-left: 0
+            }
+
+            .status {
+                flex: 1 1 100%;
+                order: 5
+            }
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: #fff
+            }
+
+            .window {
+                border: 0;
+                box-shadow: none
+            }
+
+            .footer {
+                display: none
+            }
+        }
+
+        .lookup-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(15, 23, 42, .48);
+        }
+
+            .lookup-modal.open {
+                display: flex;
+            }
+
+        .lookup-dialog {
+            display: flex;
+            flex-direction: column;
+
+            overflow: hidden;
+            border: 1px solid #d8e1ec;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 18px 55px rgba(15, 23, 42, .25);
+        }
+
+        .lookup-dialog-header {
+            display: flex;
+            flex: 0 0 40px;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+            border-bottom: 1px solid #e2e8f0;
+            color: var(--navy);
+        }
+
+        .lookup-dialog-close {
+            width: 28px;
+            height: 28px;
+            border: 1px solid #dbe3ee;
+            border-radius: 6px;
+            background: #fff;
+            color: #52627a;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .lookup-dialog iframe {
+
+            flex: 1;
+            border: 0;
+            background: #f8fafc;
+        }
+
+        /* Product-style page loading overlay */
+        .product-loading-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15, 23, 42, .38);
+            backdrop-filter: blur(3px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .18s ease, visibility .18s ease;
+        }
+
+            .product-loading-overlay.show {
+                opacity: 1;
+                visibility: visible;
+            }
+
+        .product-loading-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            min-width: 230px;
+            padding: 25px 30px;
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+            background: #fff;
+            box-shadow: 0 18px 55px rgba(15, 23, 42, .20);
+        }
+
+        .product-loading-spinner {
+            width: 38px;
+            height: 38px;
+            border: 4px solid #e8edf4;
+            border-top-color: #172b4d;
+            border-right-color: #c99535;
+            border-radius: 50%;
+            animation: productLoadingSpin .8s linear infinite;
+        }
+
+        .product-loading-title {
+            color: #172b4d;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .product-loading-message {
+            color: #718096;
+            font-size: 11px;
+            text-align: center;
+        }
+
+        @keyframes productLoadingSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="journal-entry-responsive-viewport-fix">
+        /* Desktop: use the available viewport without introducing a page scrollbar. */
+        html, body {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        body {
+            padding: 10px;
+        }
+
+        .page {
+            width: 100%;
+            height: calc(100vh - 20px);
+            height: calc(100dvh - 20px);
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .window {
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .header,
+        .top-fields,
+        .summary,
+        .footer {
+            flex-shrink: 0;
+        }
+
+        .grid {
+            flex: 1 1 0;
+            min-height: 0;
+            min-width: 0;
+            overflow: auto;
+            overscroll-behavior: contain;
+        }
+
+        /* Compact screens: let the document grow and scroll instead of clipping controls. */
+        @media (max-width: 900px), (max-height: 680px) {
+            html, body {
+                height: auto;
+                min-height: 100%;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+
+            body {
+                padding: 6px;
+            }
+
+            .page {
+                height: auto;
+                min-height: calc(100vh - 12px);
+                min-height: calc(100dvh - 12px);
+                overflow: visible;
+            }
+
+            .window {
+                height: auto;
+                min-height: calc(100vh - 12px);
+                min-height: calc(100dvh - 12px);
+                overflow: visible;
+            }
+
+            .grid {
+                flex: 0 0 auto;
+                height: clamp(260px, 48vh, 520px);
+                min-height: 260px;
+                max-height: 520px;
+                overflow: auto;
+            }
+
+            .top-fields {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                align-items: end;
+            }
+
+                .top-fields .period-range {
+                    grid-column: 1 / -1;
+                }
+
+            .summary {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .footer {
+                flex-wrap: wrap;
+            }
+
+                .footer .btn {
+                    flex: 0 1 auto;
+                }
+
+            .save {
+                margin-left: auto;
+            }
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 5px;
+            }
+
+            .window {
+                padding: 7px;
+                gap: 7px;
+            }
+
+            .header {
+                min-height: 76px;
+                flex-basis: auto;
+                padding: 10px;
+                gap: 8px;
+            }
+
+            .heading {
+                font-size: 16px;
+            }
+
+            .subtitle {
+                max-width: 100%;
+                line-height: 1.35;
+            }
+
+            .header-actions {
+                gap: 5px;
+            }
+
+            .badge {
+                display: none;
+            }
+
+            .top-fields {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+                .top-fields .field,
+                .top-fields .field:first-child {
+                    grid-column: auto;
+                    display: grid;
+                    grid-template-columns: 90px minmax(0, 1fr);
+                    align-items: center;
+                }
+
+                .top-fields .year-toggle {
+                    width: fit-content;
+                }
+
+                .top-fields .period-range {
+                    grid-column: auto;
+                    line-height: 1.4;
+                }
+
+            .summary {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .metric {
+                padding: 7px;
+                flex-wrap: wrap;
+            }
+
+            .footer .btn {
+                flex: 1 1 calc(50% - 6px);
+                min-width: 0;
+                padding: 0 7px;
+            }
+
+            .save {
+                margin-left: 0;
+            }
+
+            .status {
+                flex: 1 1 100%;
+                order: 10;
+                margin: 2px 0;
+            }
+
+            .grid {
+                height: 55vh;
+                min-height: 240px;
+                max-height: 460px;
+            }
+
+            table {
+                min-width: 1120px;
+            }
+        }
+
+        @media (max-height: 520px) and (min-width: 651px) {
+            .header {
+                min-height: 70px;
+                flex-basis: 70px;
+                padding: 8px 12px;
+            }
+
+            .grid {
+                height: 300px;
+                min-height: 240px;
+                max-height: 300px;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div class="page">
+        <main class="window">
+            <header class="header">
+                <div><div class="eyebrow">FINANCE MANAGEMENT</div><div class="heading">Journal Entry</div><div class="subtitle">Create and manage general ledger, supplier and customer journal transactions.</div></div>
+                <div class="header-actions"><span class="badge">Journal Management</span><button class="close" type="button" aria-label="Close" onclick="closePage()">×</button></div>
+            </header>
+
+            <section class="panel top-fields">
+                <div class="field entry-type-field">
+                    <label for="entryType">Entry Type</label>
+                    <div class="entry-type-wrap">
+                        <select id="entryType">
+                            <optgroup label="General Ledger">
+                                <option value="10">10 - General Journal</option>
+                                <option value="11">11 - Payroll Journal</option>
+                                <option value="12">12 - Depreciation Journal</option>
+                                <option value="13">13 - Accruals</option>
+                                <option value="14">14 - Reversal of Accruals</option>
+                                <option value="15">15 - POS Journal</option>
+                                <option value="16">16 - Currency Variance</option>
+                                <option value="17">17 - Receipting Journal</option>
+                                <option value="18">18 - Deposits Journal</option>
+                            </optgroup>
+                            <optgroup label="Supplier">
+                                <option value="20">20 - Goods Received Note</option>
+                                <option value="21">21 - Purchases</option>
+                                <option value="23">23 - Purchase Returns</option>
+                                <option value="24">24 - Supplier Journal</option>
+                                <option value="25">25 - Currency Variance</option>
+                                <option value="26">26 - Receipting Journal</option>
+                                <option value="27">27 - Deposits Journal</option>
+                            </optgroup>
+                            <optgroup label="Customer">
+                                <option value="30">30 - Sales</option>
+                                <option value="31">31 - Sales Credits</option>
+                                <option value="32">32 - Customer Journals</option>
+                                <option value="33">33 - Currency Variance</option>
+                                <option value="34">34 - Receipting Journal</option>
+                                <option value="35">35 - Deposits Journal</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+                <div class="field"><label for="batchType">Batch Type</label><select id="batchType"><option>Normal Batch Entry</option><option>Recurring Batch</option><option>Reversing Batch</option></select></div>
+                <div class="field"><label for="store">Store</label><select id="store" disabled><option value="">Loading stores...</option></select></div>
+                <label class="year-toggle" for="processLastYear">
+                    <input type="checkbox" id="processLastYear">
+                    Process Last Year
+                </label>
+                <div class="period-range" id="periodRange">Loading financial periods...</div>
+            </section>
+
+
+            <section class="grid">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:90px">Date</th>
+                            <th style="width:55px">GCS</th>
+                            <th style="width:105px">Account</th>
+                            <th style="width:112px">Reference</th>
+                            <th style="width:200px">Description</th>
+                            <th style="width:180px">Tax</th>
+                            <th style="width:80px">Tax Amount</th>
+                            <th style="width:110px">Amount</th>
+                            <th style="width:55px">DC</th>
+                            <th style="width:95px">Contra Account</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </section>
+
+            <section class="panel summary">
+                <div class="metric"><span>Lines</span><strong id="lineCount">0</strong></div>
+                <div class="metric"><span>Total Debit</span><strong id="debitTotal">0.00</strong></div>
+                <div class="metric"><span>Total Credit</span><strong id="creditTotal">0.00</strong></div>
+                <div class="metric"><span>Difference</span><strong id="difference">0.00</strong></div>
+            </section>
+
+            <footer class="footer">
+                <button class="btn green" id="updateAllBtn" type="button" onclick="updateAllJournalBatches()">Update Batch</button>
+                <button class="btn" type="button" onclick="clearEntry()">Clear Entry</button>
+                <button class="btn red" type="button" onclick="deleteLine()">Delete [Del]</button>
+                <button class="btn purple" type="button" onclick="showSettings()">Settings [F3]</button>
+                <button class="btn purple" type="button" onclick="window.print()">Print Batch [F4]</button>
+                <span class="status" id="status">Ready for journal entry</span>
+                <button class="btn red save" type="button" onclick="saveAndClose()">Save and Close [Esc]</button>
+            </footer>
+        </main>
+    </div>
+
+    <div id="accountLookupModal" class="lookup-modal" aria-hidden="true">
+        <div class="lookup-dialog erp-modal" role="dialog" aria-modal="true" aria-labelledby="accountLookupTitle">
+            <div class="lookup-dialog-header">
+                <strong id="accountLookupTitle">Account Lookup</strong>
+                <button type="button" class="lookup-dialog-close" onclick="closeAccountLookup()" aria-label="Close lookup">×</button>
+            </div>
+            <iframe id="accountLookupFrame" title="Account lookup" src="about:blank"></iframe>
+        </div>
+    </div>
+
+
+    <div id="productLoadingOverlay" class="product-loading-overlay" role="status" aria-live="polite" aria-hidden="true">
+        <div class="product-loading-card">
+            <div class="product-loading-spinner" aria-hidden="true"></div>
+            <div class="product-loading-title">Please wait</div>
+            <div id="productLoadingMessage" class="product-loading-message">Loading Journal Entry...</div>
+        </div>
+    </div>
+
+    
+<style>
+#journalNoticeDialog { padding:0; width:min(460px,calc(100vw - 32px)); max-height:calc(100vh - 32px); border:1px solid light-dark(#d4dce6,#40596a); border-top:4px solid #c99535; border-radius:10px; background:light-dark(#fff,#172733); color:light-dark(#24334c,#e8f0f5); box-shadow:0 18px 60px #0005; font:13px "Segoe UI",Arial,sans-serif; }
+#journalNoticeDialog::backdrop { background:rgba(8,19,33,.55); }
+#journalNoticeDialog .jn-head { display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border-bottom:1px solid light-dark(#e2e8f0,#344a59); }
+#journalNoticeDialog h2 { margin:0; font-size:16px; color:inherit; }
+#journalNoticeDialog .jn-body { display:flex; gap:14px; padding:22px 20px; align-items:flex-start; }
+#journalNoticeDialog .jn-symbol { flex:0 0 34px; height:34px; display:grid; place-items:center; border-radius:50%; background:light-dark(#e8eff8,#314b60); color:light-dark(#254a76,#c5dff9); font-size:20px; font-weight:700; }
+#journalNoticeDialog[data-kind=success] .jn-symbol { background:light-dark(#e2f4e9,#174737); color:light-dark(#16845b,#8ce3b7); }
+#journalNoticeDialog[data-kind=warning] .jn-symbol { background:light-dark(#fff1d8,#594522); color:light-dark(#946000,#ffda8b); }
+#journalNoticeDialog .jn-message { margin:5px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.6; max-height:45vh; overflow:auto; flex:1; }
+#journalNoticeDialog .jn-actions { display:flex; justify-content:flex-end; gap:8px; padding:12px 20px 16px; border-top:1px solid light-dark(#e2e8f0,#344a59); }
+#journalNoticeDialog button { font:600 12px "Segoe UI",Arial,sans-serif; cursor:pointer; border-radius:5px; min-width:86px; padding:9px 16px; border:1px solid light-dark(#cbd5e1,#526779); background:light-dark(#fff,#263d4d); color:inherit; }
+#journalNoticeDialog button.jn-primary { background:#172b4d; color:white; border-color:#172b4d; }
+#journalNoticeDialog button[hidden] { display:none!important; }
+</style>
+<dialog id="journalNoticeDialog" aria-labelledby="jnTitle" aria-describedby="jnMessage">
+ <div class="jn-head"><h2 id="jnTitle">Journal Entry</h2></div>
+ <div class="jn-body"><span class="jn-symbol" aria-hidden="true">i</span><p id="jnMessage" class="jn-message"></p></div>
+ <div class="jn-actions"><button type="button" id="jnCancel">Cancel</button><button type="button" class="jn-primary" id="jnOK">OK</button></div>
+</dialog>
+<script>
+let journalDialogQueue = Promise.resolve();
+function journalDialog(message, title, kind, confirmation) {
+ const task = journalDialogQueue.then(() => new Promise(resolve => {
+  const dialog = document.getElementById('journalNoticeDialog');
+  const ok = document.getElementById('jnOK'), cancel = document.getElementById('jnCancel');
+  document.getElementById('jnTitle').textContent = title;
+  document.getElementById('jnMessage').textContent = String(message);
+  dialog.dataset.kind = kind;
+  dialog.querySelector('.jn-symbol').textContent = kind === 'success' ? '✓' : kind === 'warning' ? '!' : confirmation ? '?' : 'i';
+  cancel.hidden = !confirmation; ok.textContent = confirmation ? 'Yes, continue' : 'OK';
+  dialog.returnValue = 'cancel';
+  ok.onclick = () => dialog.close('ok'); cancel.onclick = () => dialog.close('cancel');
+  dialog.addEventListener('close', () => resolve(dialog.returnValue === 'ok'), {once:true});
+  dialog.showModal(); (confirmation ? cancel : ok).focus();
+ }));
+ journalDialogQueue = task.catch(() => {}); return task;
+}
+function journalNotice(message, title='Journal Entry', kind='info') { return journalDialog(message,title,kind,false); }
+function journalConfirm(message) { return journalDialog(message,'Confirm journal operation','info',true); }
+</script>
+<script>
+        const $ = id => document.getElementById(id);
+
+        function getCentralApiHost() {
+            let frame = window;
+            const visited = [];
+
+            while (frame && !visited.includes(frame)) {
+                visited.push(frame);
+                try {
+                    if (typeof frame.apiUrl === 'function' &&
+                        typeof frame.getApiHeaders === 'function') {
+                        return frame;
+                    }
+                    if (frame === frame.parent) break;
+                    frame = frame.parent;
+                } catch (error) {
+                    break;
+                }
+            }
+
+            try {
+                const opener = window.opener;
+                if (opener && typeof opener.apiUrl === 'function' &&
+                    typeof opener.getApiHeaders === 'function') {
+                    return opener;
+                }
+            } catch (error) { }
+
+            throw new Error('Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening this page.');
+        }
+
+        const API_HOST = getCentralApiHost();
+        const API_BASE = API_HOST.apiUrl('api').replace(/\/+$/, '');
+
+        // Bridge central configuration to any lookup page opened inside this page.
+        if (typeof window.apiUrl !== 'function') {
+            window.apiUrl = endpoint => API_HOST.apiUrl(endpoint);
+        }
+        if (typeof window.getApiHeaders !== 'function') {
+            window.getApiHeaders = extraHeaders => API_HOST.getApiHeaders(extraHeaders || {});
+        }
+
+        // Shared loading overlay. A counter keeps it visible while parallel API calls run.
+        let pageLoadingCount = 0;
+        let pageLoadingShowTimer = null;
+
+        function showPageLoading(message = 'Loading Journal Entry...') {
+            const overlay = $('productLoadingOverlay');
+            const messageElement = $('productLoadingMessage');
+            if (messageElement) messageElement.textContent = message;
+            pageLoadingCount++;
+            if (pageLoadingShowTimer) clearTimeout(pageLoadingShowTimer);
+            pageLoadingShowTimer = setTimeout(() => {
+                if (pageLoadingCount > 0 && overlay) {
+                    overlay.classList.add('show');
+                    overlay.setAttribute('aria-hidden', 'false');
+                }
+            }, 120);
+        }
+
+        function hidePageLoading() {
+            pageLoadingCount = Math.max(0, pageLoadingCount - 1);
+            if (pageLoadingCount === 0) {
+                if (pageLoadingShowTimer) {
+                    clearTimeout(pageLoadingShowTimer);
+                    pageLoadingShowTimer = null;
+                }
+                const overlay = $('productLoadingOverlay');
+                if (overlay) {
+                    overlay.classList.remove('show');
+                    overlay.setAttribute('aria-hidden', 'true');
+                }
+            }
+        }
+
+        async function fetchWithPageLoading(...args) {
+            showPageLoading('Loading Journal Entry...');
+            try {
+                return await window.backOfficeFetch(...args);
+            } finally {
+                hidePageLoading();
+            }
+        }
+
+        let selectedRow = null;
+        let currentYearPeriods = [];
+        let lastYearPeriods = [];
+        let activePeriodSet = [];
+        let activePeriodType = 'This';
+        let periodStart = null;
+        let periodEnd = null;
+        let periodsLoaded = false;
+        let taxTypes = [];
+
+        // Authentication and company context must always come from the central
+        // BackOffice configuration. X-Company is the selected database name.
+        function getAuthToken() {
+            const headers = API_HOST.getApiHeaders({ Accept: 'application/json' });
+            return headers && (headers.Authorization || headers.authorization)
+                ? String(headers.Authorization || headers.authorization).replace(/^Bearer\\s+/i, '')
+                : '';
+        }
+
+        function apiHeaders(extraHeaders = {}) {
+            return API_HOST.getApiHeaders({
+                Accept: 'application/json',
+                ...extraHeaders
+            });
+        }
+
+        async function loadStores() {
+            const storeSelect = $('store');
+            storeSelect.disabled = true;
+            storeSelect.innerHTML = '<option value="">Loading stores...</option>';
+            try {
+                if (!getAuthToken()) throw new Error('Authentication token not found. Please sign in again.');
+                const response = await fetchWithPageLoading(`${API_BASE}/stores`, {
+                    method: 'GET', headers: apiHeaders(), cache: 'no-store', credentials: 'include'
+                });
+                const raw = await response.text();
+                let result;
+                try { result = raw ? JSON.parse(raw) : {}; }
+                catch { throw new Error('The Stores API returned an invalid response.'); }
+                if (response.status === 401 || response.status === 403)
+                    throw new Error('You are not authorised to load stores. Please sign in again.');
+                if (!response.ok || result.success === false)
+                    throw new Error(result.message || `Unable to load stores (${response.status}).`);
+
+                const stores = Array.isArray(result) ? result :
+                    Array.isArray(result.data) ? result.data :
+                        Array.isArray(result.stores) ? result.stores :
+                            Array.isArray(result.items) ? result.items : [];
+                storeSelect.innerHTML = '';
+                stores.forEach(store => {
+                    const code = String(store.code ?? store.Code ?? '').trim();
+                    const alias = String(store.alias ?? store.Alias ?? '').trim();
+                    const description = String(store.description ?? store.Description ?? '').trim();
+                    const displayName = String(store.displayName ?? store.DisplayName ?? (alias || description || code)).trim();
+                    if (!code) return;
+                    const option = document.createElement('option');
+                    option.value = code;
+                    option.textContent = `${code} - ${displayName}`;
+                    storeSelect.appendChild(option);
+                });
+                if (!storeSelect.options.length) {
+                    storeSelect.innerHTML = '<option value="">No stores available</option>';
+                    setStatus('No stores were returned by the Stores API.');
+                } else {
+                    // Always default to the first store returned by the API.
+                    storeSelect.selectedIndex = 0;
+                    localStorage.setItem('journal_entry_store', storeSelect.value);
+                    setStatus(`${storeSelect.options.length} stores loaded`);
+                }
+            } catch (error) {
+                console.error('Journal Entry: failed to load stores:', error);
+                storeSelect.innerHTML = '<option value="">Unable to load stores</option>';
+                setStatus(error.message || 'Unable to load stores.');
+            } finally {
+                storeSelect.disabled = false;
+            }
+        }
+
+        $('store').addEventListener('change', async () => {
+            if ($('store').value) localStorage.setItem('journal_entry_store', $('store').value);
+            await loadSavedJournalLines();
+        });
+
+        // Financial-year periods are supplied by PeriodController:
+        // /api/periods/current-year and /api/periods/last-year.
+        async function fetchPeriodSet(endpoint) {
+            const response = await fetchWithPageLoading(`${API_BASE}/periods/${endpoint}`, {
+                method: 'GET',
+                headers: apiHeaders(),
+                cache: 'no-store',
+                credentials: 'include'
+            });
+
+            const raw = await response.text();
+            let result;
+            try { result = raw ? JSON.parse(raw) : {}; }
+            catch { throw new Error('The Financial Periods API returned an invalid response.'); }
+
+            if (response.status === 401 || response.status === 403)
+                throw new Error('You are not authorised to load financial periods. Please sign in again.');
+            if (!response.ok || result.success === false)
+                throw new Error(result.message || `Unable to load financial periods (${response.status}).`);
+
+            const periods = result.data?.periods;
+            if (!Array.isArray(periods) || periods.length === 0)
+                throw new Error(`No periods were configured for ${endpoint === 'last-year' ? 'last year' : 'this year'}.`);
+
+            return periods
+                .filter(p => p.startDate && p.endDate)
+                .sort((a, b) => Number(a.periodNumber) - Number(b.periodNumber));
+        }
+
+        function dateToInputValue(value) {
+            const d = value instanceof Date ? value : new Date(`${value}T00:00:00`);
+            if (Number.isNaN(d.getTime())) return '';
+            const year = d.getFullYear();
+            const month = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function parseInputDate(value) {
+            if (!value) return null;
+            const [year, month, day] = value.split('-').map(Number);
+            return new Date(year, month - 1, day);
+        }
+
+        function getPeriodBounds(periods) {
+            const first = periods.find(p => Number(p.periodNumber) === 1) || periods[0];
+            const last = periods.find(p => Number(p.periodNumber) === 13) || periods[periods.length - 1];
+            return {
+                start: first.startDate,
+                end: last.endDate
+            };
+        }
+
+        function clampDateToRange(value) {
+            if (!periodStart || !periodEnd) return value;
+            if (value < periodStart) return periodStart;
+            if (value > periodEnd) return periodEnd;
+            return value;
+        }
+
+        function updateGridDateLimits(convertExistingDates = false) {
+            document.querySelectorAll('#rows [data-field="date"]').forEach(input => {
+                const previousDate = input.value;
+                input.min = periodStart || '';
+                input.max = periodEnd || '';
+
+                if (convertExistingDates && previousDate) {
+                    const previous = parseInputDate(previousDate);
+                    if (previous) {
+                        // Keep the same month/day when switching financial years,
+                        // then clamp dates that fall outside the configured year.
+                        const targetYear = activePeriodType === 'Last'
+                            ? previous.getFullYear() - 1
+                            : previous.getFullYear() + 1;
+                        const converted = new Date(targetYear, previous.getMonth(), previous.getDate());
+                        input.value = clampDateToRange(dateToInputValue(converted));
+                    }
+                } else if (previousDate) {
+                    input.value = clampDateToRange(previousDate);
+                } else {
+                    input.value = periodStart || '';
+                }
+            });
+        }
+
+        function applyFinancialYear(useLastYear, convertExistingDates = true) {
+            const periods = useLastYear ? lastYearPeriods : currentYearPeriods;
+            if (!periods.length) {
+                setStatus('Financial periods are not available.');
+                return;
+            }
+
+            const previousType = activePeriodType;
+            activePeriodType = useLastYear ? 'Last' : 'This';
+            activePeriodSet = periods;
+
+            const bounds = getPeriodBounds(periods);
+            periodStart = bounds.start;
+            periodEnd = bounds.end;
+
+            document.querySelectorAll('#rows [data-field="date"]').forEach(input => {
+                const previousDate = input.value;
+                input.min = periodStart;
+                input.max = periodEnd;
+
+                if (convertExistingDates && previousDate && previousType !== activePeriodType) {
+                    const previous = parseInputDate(previousDate);
+                    if (previous) {
+                        const targetYear = useLastYear
+                            ? previous.getFullYear() - 1
+                            : previous.getFullYear() + 1;
+                        const converted = new Date(targetYear, previous.getMonth(), previous.getDate());
+                        input.value = clampDateToRange(dateToInputValue(converted));
+                    }
+                } else {
+                    input.value = clampDateToRange(previousDate || periodStart);
+                }
+            });
+
+            const yearLabel = useLastYear ? 'Previous financial year' : 'Current financial year';
+            $('periodRange').textContent =
+                `${yearLabel}: ${periodStart} to ${periodEnd} (Periods 01–13)`;
+
+            setStatus(`${yearLabel} selected. Grid dates updated.`);
+        }
+
+        async function loadFinancialPeriods() {
+            $('processLastYear').disabled = true;
+            $('periodRange').textContent = 'Loading financial periods...';
+            try {
+                if (!getAuthToken())
+                    throw new Error('Authentication token not found. Please sign in again.');
+
+                const [thisYear, lastYear] = await Promise.all([
+                    fetchPeriodSet('current-year'),
+                    fetchPeriodSet('last-year')
+                ]);
+
+                currentYearPeriods = thisYear;
+                lastYearPeriods = lastYear;
+                periodsLoaded = true;
+
+                // Default to the current financial year.
+                applyFinancialYear(false, false);
+            } catch (error) {
+                console.error('Journal Entry: failed to load financial periods:', error);
+                $('periodRange').textContent = 'Financial periods could not be loaded.';
+                setStatus(error.message || 'Unable to load financial periods.');
+            } finally {
+                $('processLastYear').disabled = !periodsLoaded;
+            }
+        }
+
+        $('processLastYear').addEventListener('change', async e => {
+            if (!periodsLoaded) {
+                e.target.checked = false;
+                setStatus('Wait for financial periods to finish loading.');
+                return;
+            }
+            applyFinancialYear(e.target.checked, true);
+            await loadSavedJournalLines();
+        });
+
+        function formatReferenceDate(date = new Date()) {
+            return `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}`;
+        }
+
+        function makeInput(value, type = 'text', placeholder = '') {
+            const el = document.createElement('input'); el.className = 'grid-input'; el.type = type; el.value = value ?? ''; el.placeholder = placeholder;
+            if (type === 'number') {
+                el.step = '.01';
+                el.inputMode = 'decimal';
+                el.addEventListener('blur', () => {
+                    const raw = el.value.trim();
+                    if (raw !== '' && Number.isFinite(Number(raw))) {
+                        el.value = Number(raw).toFixed(2);
+                    }
+                    recalculate();
+                });
+            }
+            el.addEventListener('input', recalculate); el.addEventListener('focus', () => selectRow(el.closest('tr'))); return el;
+        }
+        function makeSelect(values, value) {
+            const el = document.createElement('select'); el.className = 'grid-select';
+            values.forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; el.appendChild(o); }); el.value = value;
+            el.addEventListener('change', recalculate); el.addEventListener('focus', () => selectRow(el.closest('tr'))); return el;
+        }
+        function makeLookupCell(value, placeholder, field, type = 'text', disabled = false) {
+            const wrap = document.createElement('div'); wrap.className = 'grid-cell-wrap';
+            const input = makeInput(value, type, placeholder);
+            input.disabled = disabled;
+            wrap.appendChild(input);
+            const btn = document.createElement('button');
+            btn.type = 'button'; btn.className = 'grid-lookup'; btn.title = 'Search ' + field;
+            btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>'; btn.setAttribute('aria-label', btn.title); btn.disabled = disabled;
+            btn.addEventListener('click', () => { selectRow(wrap.closest('tr')); lookup(field, input); });
+            wrap.appendChild(btn);
+            return wrap;
+        }
+
+        function makeTaxSelect() {
+            const select = document.createElement('select');
+            select.className = 'grid-select';
+            select.dataset.field = 'taxType';
+            populateTaxSelect(select);
+            select.addEventListener('change', () => recalculate());
+            select.addEventListener('focus', () => selectRow(select.closest('tr')));
+            return select;
+        }
+
+        function populateTaxSelect(select) {
+            const previousValue = select.value;
+            select.innerHTML = '';
+
+            // Show only actual tax types; do not add a "Select tax" placeholder.
+            taxTypes.forEach(tax => {
+                const option = document.createElement('option');
+                option.value = String(tax.tax_code);
+                option.textContent = `${tax.tax_code} - ${tax.description} (${Number(tax.tax_value).toFixed(2)}%)`;
+                option.dataset.rate = String(tax.tax_value);
+                select.appendChild(option);
+            });
+
+            if ([...select.options].some(o => o.value === previousValue)) {
+                select.value = previousValue;
+            } else if (select.options.length > 0) {
+                // Default to the first available tax type.
+                select.selectedIndex = 0;
+            }
+        }
+
+        async function loadTaxes() {
+            try {
+                const response = await fetchWithPageLoading(`${API_BASE}/vat`, {
+                    method: 'GET',
+                    headers: apiHeaders(),
+                    cache: 'no-store',
+                    credentials: 'include'
+                });
+                const raw = await response.text();
+                let result;
+                try { result = raw ? JSON.parse(raw) : {}; }
+                catch { throw new Error('The Taxes API returned an invalid response.'); }
+
+                if (response.status === 401 || response.status === 403)
+                    throw new Error('You are not authorised to load tax types. Please sign in again.');
+                if (!response.ok || result.success === false)
+                    throw new Error(result.message || `Unable to load tax types (${response.status}).`);
+
+                const records = Array.isArray(result) ? result :
+                    Array.isArray(result.data) ? result.data :
+                        Array.isArray(result.taxes) ? result.taxes :
+                            Array.isArray(result.data?.taxes) ? result.data.taxes : [];
+
+                taxTypes = records.map(t => ({
+                    tax_code: String(t.taxCode ?? t.TaxCode ?? t.tax_code ?? t.code ?? t.Code ?? '').trim(),
+                    description: String(t.taxDescription ?? t.TaxDescription ?? t.tax_description ?? t.description ?? t.Description ?? t.tax_name ?? t.name ?? '').trim(),
+                    tax_value: Number(t.taxValue ?? t.TaxValue ?? t.tax_value ?? t.rate ?? t.Rate ?? 0)
+                })).filter(t => t.tax_code && Number.isFinite(t.tax_value));
+
+                document.querySelectorAll('#rows [data-field="taxType"]').forEach(populateTaxSelect);
+                document.querySelectorAll('#rows tr').forEach(calculateRowTax);
+                if (!taxTypes.length) setStatus('No tax types were returned by the Taxes API.');
+                else setStatus(`${taxTypes.length} tax types loaded`);
+            } catch (error) {
+                console.error('Journal Entry: failed to load tax types from /api/vat:', error);
+                document.querySelectorAll('#rows [data-field="taxType"]').forEach(populateTaxSelect);
+                setStatus(error.message || 'Unable to load tax types.');
+            }
+        }
+
+        function calculateRowTax(row) {
+            if (!row) return;
+            const taxSelect = row.querySelector('[data-field="taxType"]');
+            const taxAmount = row.querySelector('[data-field="taxAmount"]');
+            const amountInput = row.querySelector('[data-field="amount"]');
+            if (!taxSelect || !taxAmount || !amountInput) return;
+
+            const selected = taxSelect.selectedOptions[0];
+            const rate = Number(selected?.dataset.rate || 0);
+            const amount = Number(amountInput.value) || 0;
+
+            // Journal amount is treated as tax-inclusive; extract the tax portion.
+            const tax = rate > 0 ? amount - (amount / (1 + rate / 100)) : 0;
+            taxAmount.value = tax.toFixed(2);
+        }
+        function getRequiredGcsValue() {
+            const entryType = String($('entryType').value || '').trim();
+
+            if (['10', '11', '12', '13', '14'].some(prefix => entryType.startsWith(prefix)))
+                return 'G';
+
+            if (['20', '21', '23', '24'].some(prefix => entryType.startsWith(prefix)))
+                return 'S';
+
+            if (['30', '31', '32'].some(prefix => entryType.startsWith(prefix)))
+                return 'C';
+
+            return null;
+        }
+
+        function applyGcsRule(row) {
+            if (!row) return;
+            const gcsSelect = row.querySelector('[data-field="gcs"]');
+            if (!gcsSelect) return;
+
+            const requiredGcs = getRequiredGcsValue();
+            if (requiredGcs) {
+                gcsSelect.value = requiredGcs;
+                gcsSelect.disabled = true;
+            } else {
+                gcsSelect.disabled = false;
+            }
+        }
+
+        function applyGcsRuleToAllRows() {
+            document.querySelectorAll('#rows tr').forEach(applyGcsRule);
+        }
+
+        // Auto-save completed journal lines after the user pauses typing.
+        // A row with an existing ID is updated by the same endpoint, so edits do not create duplicates.
+        const journalAutoSaveTimers = new Map();
+        const journalAutoSaveDelay = 700;
+
+        function isJournalLineComplete(row) {
+            if (!row || !row.isConnected) return false;
+            const value = field => (row.querySelector(`[data-field="${field}"]`)?.value || '').trim();
+            const amountText = value('amount');
+            const amount = Number(amountText);
+            const date = value('date');
+            return !!(
+                $('store').value && $('entryType').value &&
+                date && value('account') && value('reference') &&
+                value('description') && value('contra') &&
+                amountText && Number.isFinite(amount) && amount > 0 &&
+                ['D', 'C'].includes(value('dc')) &&
+                ['G', 'C', 'S'].includes(value('gcs')) &&
+                (!periodStart || (date >= periodStart && date <= periodEnd))
+            );
+        }
+
+        function scheduleJournalAutoSave(row, delay = journalAutoSaveDelay) {
+            if (!row || !row.isConnected) return;
+            const previousTimer = journalAutoSaveTimers.get(row);
+            if (previousTimer) clearTimeout(previousTimer);
+            if (!isJournalLineComplete(row)) {
+                row.dataset.saved = 'false';
+                return;
+            }
+            row.dataset.dirty = 'true';
+            const timer = setTimeout(async () => {
+                journalAutoSaveTimers.delete(row);
+                if (!row.isConnected || !isJournalLineComplete(row)) return;
+                if (row.dataset.saving === 'true') {
+                    scheduleJournalAutoSave(row, 250);
+                    return;
+                }
+                const version = Number(row.dataset.editVersion || 0);
+                row.dataset.saving = 'true';
+                const saved = await persistJournalLine(row, true);
+                row.dataset.saving = 'false';
+                const currentVersion = Number(row.dataset.editVersion || 0);
+                if (saved && version === currentVersion) {
+                    row.dataset.dirty = 'false';
+                } else if (version !== currentVersion && row.isConnected && isJournalLineComplete(row)) {
+                    // The user changed the row while its previous version was being sent.
+                    scheduleJournalAutoSave(row, 250);
+                }
+            }, delay);
+            journalAutoSaveTimers.set(row, timer);
+        }
+
+        async function persistJournalLine(row, silent = false) {
+            try {
+                if (!getAuthToken()) throw new Error('Authentication token not found. Please sign in again.');
+                const store = $('store').value || '';
+                if (!store) throw new Error('Select a store before saving the journal line.');
+
+                const payload = {
+                    id: Number(row.dataset.journalId || 0),
+                    store,
+                    entryType: $('entryType').value,
+                    isLastYear: activePeriodType === 'Last',
+                    row: {
+                        date: row.querySelector('[data-field="date"]').value,
+                        account: row.querySelector('[data-field="account"]').value.trim(),
+                        reference: row.querySelector('[data-field="reference"]').value.trim(),
+                        description: row.querySelector('[data-field="description"]').value.trim(),
+                        taxType: (row.querySelector('[data-field="taxType"]').value || '').substring(0, 3),
+                        tax: Number(row.querySelector('[data-field="taxAmount"]').value) || 0,
+                        amount: Number(row.querySelector('[data-field="amount"]').value) || 0,
+                        dc: row.querySelector('[data-field="dc"]').value,
+                        gcs: row.querySelector('[data-field="gcs"]').value,
+                        contraAccount: row.querySelector('[data-field="contra"]').value.trim()
+                    }
+                };
+
+                const response = await fetchWithPageLoading(`${API_BASE}/journalentry/line`, {
+                    method: 'POST',
+                    headers: { ...apiHeaders(), 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                    cache: 'no-store',
+                    credentials: 'include'
+                });
+                const raw = await response.text();
+                let result = {};
+                try { result = raw ? JSON.parse(raw) : {}; } catch { throw new Error('The Journal API returned an invalid response.'); }
+                if (!response.ok || result.success === false)
+                    throw new Error(result.message || `Unable to save journal line (${response.status}).`);
+
+                row.dataset.journalId = result.data?.id || payload.id;
+                row.dataset.saved = 'true';
+                if (!silent) setStatus(`Journal line saved successfully (ID ${row.dataset.journalId}).`);
+                return true;
+            } catch (error) {
+                if (!silent) setStatus(`Journal line was not saved: ${error.message}`);
+                else { console.error('Journal Entry auto-save failed:', error); setStatus(`Auto-save failed: ${error.message}`); }
+                return false;
+            }
+        }
+
+
+        // Load the shared/update batch from BackOffice.API.
+        // The API returns { success: true, data: [...] }.
+        async function loadUpdateBatch(showConfirmation = true) {
+            const button = $('updateBatchBtn');
+            if (!button) return;
+            const store = String($('store').value || '').trim();
+            const entryType = String($('entryType').value || '').trim();
+
+            if (!getAuthToken()) {
+                setStatus('Authentication token not found. Please sign in again.');
+                return;
+            }
+            if (!store) {
+                setStatus('Select a store before updating the batch.');
+                return;
+            }
+            if (!entryType) {
+                setStatus('Select an entry type before updating the batch.');
+                return;
+            }
+
+            if (showConfirmation && !await journalConfirm('Load the update batch for this entry type and store?\n\nThe current grid will be replaced with the batch returned by the API.')) {
+                return;
+            }
+
+            const previousText = button.textContent;
+            button.disabled = true;
+            button.textContent = 'Loading...';
+            setStatus('Connecting to BackOffice.API and loading the update batch...');
+
+            try {
+                const query = new URLSearchParams({ type: entryType, store: store });
+                const url = `${API_BASE}/journalentry/batch?${query.toString()}`;
+                console.info('Journal Entry Update Batch request:', url);
+
+                const response = await fetchWithPageLoading(url, {
+                    method: 'GET',
+                    headers: apiHeaders(),
+                    cache: 'no-store',
+                    credentials: 'include'
+                });
+
+                const raw = await response.text();
+                let result = null;
+                try {
+                    result = raw ? JSON.parse(raw) : null;
+                } catch {
+                    throw new Error(`Batch endpoint returned non-JSON data (HTTP ${response.status}). ${raw.substring(0, 250)}`);
+                }
+
+                if (response.status === 401 || response.status === 403) {
+                    throw new Error('You are not authorised to load the update batch. Please sign in again.');
+                }
+                if (!response.ok) {
+                    const message = typeof result === 'string'
+                        ? result
+                        : (result?.message || result?.detail || raw);
+                    throw new Error(message || `Unable to load update batch (HTTP ${response.status}).`);
+                }
+                if (result?.success === false) {
+                    throw new Error(result.message || result.detail || 'The API could not load the update batch.');
+                }
+
+                const batchRows = Array.isArray(result)
+                    ? result
+                    : Array.isArray(result?.data)
+                        ? result.data
+                        : Array.isArray(result?.items)
+                            ? result.items
+                            : [];
+
+                // Only replace the grid after the API has returned a valid response.
+                journalAutoSaveTimers.forEach(timer => clearTimeout(timer));
+                journalAutoSaveTimers.clear();
+                $('rows').innerHTML = '';
+                selectedRow = null;
+
+                for (const item of batchRows) {
+                    await addLine(true);
+                    const row = $('rows').rows[$('rows').rows.length - 1];
+                    if (!row) throw new Error('Could not create a grid row for a batch item.');
+
+                    row.dataset.journalId = String(item.id ?? item.ID ?? item.Id ?? '');
+                    row.dataset.saved = 'true';
+                    row.dataset.dirty = 'false';
+
+                    const set = (field, value) => {
+                        const control = row.querySelector(`[data-field="${field}"]`);
+                        if (control) control.value = value == null ? '' : String(value);
+                    };
+
+                    const rawDate = item.date ?? item.Date ?? '';
+                    set('date', String(rawDate).substring(0, 10));
+                    set('gcs', String(item.gcs ?? item.GDC ?? item.Gdc ?? 'G').trim().toUpperCase());
+                    set('account', item.account ?? item.Account ?? '');
+                    set('reference', item.reference ?? item.Reference ?? '');
+                    set('description', item.description ?? item.Description ?? '');
+                    set('taxAmount', Number(item.tax ?? item.Tax ?? 0).toFixed(2));
+                    set('amount', Number(item.amount ?? item.credit ?? item.Credit ?? 0).toFixed(2));
+                    set('dc', String(item.dc ?? item.DC ?? 'D').trim().toUpperCase());
+                    set('contra', item.contraAccount ?? item.ContraAccount ?? item.contra_account ?? '');
+
+                    const taxSelect = row.querySelector('[data-field="taxType"]');
+                    const taxCode = String(item.taxType ?? item.TaxType ?? '').trim();
+                    if (taxSelect && taxCode) {
+                        const match = [...taxSelect.options].find(option =>
+                            String(option.value).substring(0, 3).toUpperCase() === taxCode.substring(0, 3).toUpperCase()
+                        );
+                        if (match) taxSelect.value = match.value;
+                    }
+
+                    applyGcsRule(row);
+                    // Keep the tax amount returned by the database; do not recalculate and overwrite it.
+                    row.dataset.saved = 'true';
+                    row.dataset.dirty = 'false';
+                }
+
+                await addLine(true);
+                recalculate();
+
+                setStatus(batchRows.length
+                    ? `${batchRows.length} update-batch line(s) loaded successfully.`
+                    : 'The API connected successfully, but no update-batch lines were found for this store and entry type.');
+            } catch (error) {
+                console.error('Journal Entry Update Batch failed:', error);
+                setStatus(`Update Batch failed: ${error.message || error}`);
+                await journalNotice(`Update Batch failed:\n${error.message || error}`);
+            } finally {
+                button.disabled = false;
+                button.textContent = previousText;
+            }
+        }
+
+        async function loadSavedJournalLines() {
+            if (!periodsLoaded || !$('store').value || !$('entryType').value) return;
+            const store = $('store').value;
+            const entryType = $('entryType').value;
+            const startDate = periodStart;
+            const endDate = periodEnd;
+            if (!startDate || !endDate) return;
+
+            // Cancel pending autosaves and clear the current grid before loading this scope.
+            journalAutoSaveTimers.forEach(timer => clearTimeout(timer));
+            journalAutoSaveTimers.clear();
+            $('rows').innerHTML = '';
+            selectedRow = null;
+            setStatus('Loading pending journal lines...');
+
+            try {
+                const url = `${API_BASE}/journalentry/lines?store=${encodeURIComponent(store)}&entryType=${encodeURIComponent(entryType)}&startDate=${encodeURIComponent(startDate)}&endDate=${encodeURIComponent(endDate)}`;
+                const response = await fetchWithPageLoading(url, { method: 'GET', headers: apiHeaders(), cache: 'no-store', credentials: 'include' });
+                const raw = await response.text();
+                let result = {};
+                try { result = raw ? JSON.parse(raw) : {}; }
+                catch { throw new Error('The Journal Entry API returned an invalid response while loading lines.'); }
+                if (response.status === 401 || response.status === 403)
+                    throw new Error('You are not authorised to load journal lines. Please sign in again.');
+                if (!response.ok || result.success === false)
+                    throw new Error(result.message || `Unable to load journal lines (${response.status}).`);
+
+                const lines = Array.isArray(result.data) ? result.data : [];
+                for (const item of lines) {
+                    await addLine(true);
+                    const row = $('rows').rows[$('rows').rows.length - 1];
+                    row.dataset.journalId = String(item.id ?? item.ID ?? '');
+                    row.dataset.saved = 'true';
+                    row.dataset.dirty = 'false';
+                    const set = (field, value) => {
+                        const control = row.querySelector(`[data-field="${field}"]`);
+                        if (control) control.value = value ?? '';
+                    };
+                    set('date', String(item.date ?? item.Date ?? '').substring(0, 10));
+                    set('gcs', String(item.gcs ?? item.GCS ?? 'G').trim().toUpperCase());
+                    set('account', item.account ?? item.Account ?? '');
+                    set('reference', item.reference ?? item.Reference ?? '');
+                    set('description', item.description ?? item.Description ?? '');
+                    set('taxAmount', Number(item.tax ?? item.Tax ?? 0).toFixed(2));
+                    set('amount', Number(item.amount ?? item.Amount ?? item.credit ?? item.Credit ?? 0).toFixed(2));
+                    set('dc', String(item.dc ?? item.DC ?? 'D').trim().toUpperCase());
+                    set('contra', item.contraAccount ?? item.ContraAccount ?? item.contra_account ?? '');
+                    const taxSelect = row.querySelector('[data-field="taxType"]');
+                    const taxCode = String(item.taxType ?? item.TaxType ?? '').trim();
+                    if (taxSelect && taxCode) {
+                        const match = [...taxSelect.options].find(option => option.value.substring(0, 3) === taxCode.substring(0, 3));
+                        if (match) taxSelect.value = match.value;
+                        else taxSelect.value = taxCode;
+                    }
+                    applyGcsRule(row);
+                    row.dataset.saved = 'true';
+                    row.dataset.dirty = 'false';
+                    calculateRowTax(row);
+                }
+
+                // Always leave one blank row ready for the next journal line.
+                await addLine(true);
+                recalculate();
+                setStatus(lines.length ? `${lines.length} pending journal line(s) loaded.` : 'No pending journal lines found. Ready for a new entry.');
+            } catch (error) {
+                console.error('Journal Entry: failed to load pending lines:', error);
+                await addLine(true);
+                setStatus(error.message || 'Unable to load pending journal lines.');
+            }
+        }
+
+        async function addLine(initial = false) {
+            if (!initial) {
+                const rowToSave = selectedRow || ($('rows').rows.length ? $('rows').rows[$('rows').rows.length - 1] : null);
+                if (rowToSave) {
+                    if (!validateRow(rowToSave)) return;
+                    const pendingTimer = journalAutoSaveTimers.get(rowToSave);
+                    if (pendingTimer) clearTimeout(pendingTimer);
+                    journalAutoSaveTimers.delete(rowToSave);
+                    // Add Line still waits for a confirmed save before creating another row.
+                    if (rowToSave.dataset.saving === 'true') {
+                        setStatus('This journal line is currently being saved. Please wait.');
+                        return;
+                    }
+                    if (!await persistJournalLine(rowToSave)) return;
+                    rowToSave.dataset.dirty = 'false';
+                }
+            }
+            const tr = document.createElement('tr');
+            const fields = [
+                makeInput(periodStart ? clampDateToRange(dateToInputValue(new Date())) : dateToInputValue(new Date()), 'date'),
+                makeSelect(['G', 'C', 'S'], 'G'),
+                makeLookupCell('', 'Account code', 'account', 'text', false),
+                makeInput(formatReferenceDate(), 'text', 'Reference'),
+                makeLookupCell('', 'Journal description', 'description'),
+                makeTaxSelect(),
+                makeInput('0.00', 'number'),
+                makeInput('0.00', 'number'),
+                makeSelect(['D', 'C'], 'D'),
+                makeLookupCell('', 'Contra account', 'contra account', 'text', false)
+            ];
+            const names = ['date', 'gcs', 'account', 'reference', 'description', 'taxType', 'taxAmount', 'amount', 'dc', 'contra'];
+            fields.forEach((field, i) => {
+                const td = document.createElement('td');
+                if (field.matches('input,select')) field.dataset.field = names[i];
+                else field.querySelector('input').dataset.field = names[i];
+                if (names[i] === 'taxAmount') field.disabled = true;
+                td.appendChild(field);
+                tr.appendChild(td);
+            });
+            // Account and contra codes are selected through their lookup windows, not typed.
+            tr.querySelector('[data-field="account"]').disabled = true;
+            tr.querySelector('[data-field="contra"]').disabled = true;
+            tr.addEventListener('click', e => { if (!e.target.closest('button')) selectRow(tr); });
+            $('rows').appendChild(tr);
+            // Delegated handlers cover every editable field, including fields populated by lookup windows.
+            if (!$('rows').dataset.autoSaveBound) {
+                const onJournalRowEdit = event => {
+                    const row = event.target.closest('#rows tr');
+                    if (!row || !event.target.matches('input, select')) return;
+                    row.dataset.editVersion = String(Number(row.dataset.editVersion || 0) + 1);
+                    scheduleJournalAutoSave(row);
+                };
+                $('rows').addEventListener('input', onJournalRowEdit);
+                $('rows').addEventListener('change', onJournalRowEdit);
+                $('rows').dataset.autoSaveBound = 'true';
+            }
+            applyGcsRule(tr);
+            const dateInput = tr.querySelector('[data-field="date"]');
+            if (periodStart) {
+                dateInput.min = periodStart;
+                dateInput.max = periodEnd;
+                dateInput.value = clampDateToRange(dateInput.value);
+            }
+            selectRow(tr); recalculate(); setStatus(initial ? 'Ready for journal entry' : 'New journal line added');
+            tr.querySelector('[data-field="account"]').focus();
+        }
+        function validateRow(row) {
+            const account = row.querySelector('[data-field="account"]')?.value.trim();
+            const reference = row.querySelector('[data-field="reference"]')?.value.trim();
+            const description = row.querySelector('[data-field="description"]')?.value.trim();
+            const contra = row.querySelector('[data-field="contra"]')?.value.trim();
+            const date = row.querySelector('[data-field="date"]')?.value;
+            const amountInput = row.querySelector('[data-field="amount"]');
+            const amountText = amountInput?.value.trim();
+            const amount = Number(amountText);
+
+            if (!account) { setStatus('Select an Account before continuing.'); return false; }
+            if (!reference) { setStatus('Enter a Reference before continuing.'); row.querySelector('[data-field="reference"]')?.focus(); return false; }
+            if (!description) { setStatus('Select a Description before continuing.'); return false; }
+            if (!contra) { setStatus('Select a Contra Account before continuing.'); return false; }
+            if (!amountText || !Number.isFinite(amount) || amount <= 0) {
+                setStatus('Enter an Amount greater than zero before continuing.');
+                amountInput?.focus();
+                return false;
+            }
+            if (!date) { setStatus('Select a transaction date.'); return false; }
+            if (periodStart && (date < periodStart || date > periodEnd)) {
+                setStatus(`Transaction date must be between ${periodStart} and ${periodEnd}.`);
+                row.querySelector('[data-field="date"]')?.focus();
+                return false;
+            }
+            return true;
+        }
+        function selectRow(tr) { if (!tr) return; if (selectedRow) selectedRow.classList.remove('selected'); selectedRow = tr; tr.classList.add('selected'); }
+        async function deleteSpecificLine(row) {
+            if (!row || !row.parentElement) return;
+            const journalId = Number(row.dataset.journalId || 0);
+            if (journalId > 0) {
+                try {
+                    const store = $('store').value || '';
+                    const response = await fetchWithPageLoading(`${API_BASE}/journalentry/line/${journalId}?store=${encodeURIComponent(store)}`, {
+                        method: 'DELETE', headers: apiHeaders(), cache: 'no-store', credentials: 'include'
+                    });
+                    const raw = await response.text();
+                    let result = {};
+                    try { result = raw ? JSON.parse(raw) : {}; } catch { throw new Error('Invalid API response.'); }
+                    if (!response.ok || result.success === false)
+                        throw new Error(result.message || `Unable to delete journal line (${response.status}).`);
+                } catch (error) {
+                    setStatus(`Journal line was not deleted: ${error.message}`);
+                    return;
+                }
+            }
+            const next = row.nextElementSibling || row.previousElementSibling;
+            const wasSelected = selectedRow === row;
+            row.remove();
+            if (wasSelected) selectedRow = null;
+            if (next) selectRow(next);
+            if (!$('rows').rows.length) addLine(true);
+            recalculate();
+            setStatus('Journal line deleted');
+        }
+        function deleteLine() { if (!selectedRow) { setStatus('Select a line to delete.'); return; } deleteSpecificLine(selectedRow); }
+        function clearEntry() { if (!selectedRow) { setStatus('Select a line to clear.'); return; } selectedRow.querySelectorAll('input').forEach(input => { if (input.disabled) return; input.value = input.type === 'number' ? '0.00' : ''; }); selectedRow.querySelectorAll('select').forEach(select => select.selectedIndex = 0); recalculate(); recalculate(); setStatus('Selected line cleared'); selectedRow.querySelector('[data-field="account"]')?.focus(); }
+        function recalculate() {
+            const rows = [...$('rows').rows];
+            let debit = 0, credit = 0;
+            rows.forEach(r => {
+                calculateRowTax(r);
+                const n = Number(r.querySelector('[data-field="amount"]')?.value) || 0;
+                const dc = r.querySelector('[data-field="dc"]')?.value;
+                if (dc === 'D') debit += n; else credit += n;
+            });
+            $('lineCount').textContent = rows.length;
+            $('debitTotal').textContent = debit.toFixed(2);
+            $('creditTotal').textContent = credit.toFixed(2);
+            $('difference').textContent = Math.abs(debit - credit).toFixed(2);
+        }
+
+        let activeLookupRow = null;
+        let activeLookupType = null;
+
+        function lookup(field, input) {
+            const row = input?.closest('tr');
+            if (!row) return;
+
+            let lookupConfig;
+            if (field === 'description') {
+                lookupConfig = { title: 'Cashbook Description Listing', src: 'cashbookdescriptions.html', type: 'description' };
+            } else if (field === 'contra account') {
+                lookupConfig = { title: 'Contra Ledger Account Lookup', src: 'ledgeraccount_lookup.html', type: 'contra' };
+            } else if (field === 'account') {
+                const gcs = (row.querySelector('[data-field="gcs"]')?.value || '').toUpperCase();
+                lookupConfig = {
+                    G: { title: 'General Ledger Account Lookup', src: 'ledgeraccount_lookup.html', type: 'G' },
+                    C: { title: 'Customer Lookup', src: 'customer_lookup.html', type: 'C' },
+                    S: { title: 'Supplier Lookup', src: 'supplier_lookup.html', type: 'S' }
+                }[gcs];
+                if (!lookupConfig) {
+                    setStatus('Select a valid GCS type before searching for an account.');
+                    return;
+                }
+            } else {
+                setStatus('Lookup is not configured for this field.');
+                return;
+            }
+
+            activeLookupRow = row;
+            activeLookupType = lookupConfig.type;
+            const frame = $('accountLookupFrame');
+            $('accountLookupTitle').textContent = lookupConfig.title;
+            frame.src = lookupConfig.src;
+            $('accountLookupModal').classList.add('open');
+            $('accountLookupModal').setAttribute('aria-hidden', 'false');
+            setStatus('Choose a record from the ' + lookupConfig.title + '.');
+        }
+
+        function closeAccountLookup() {
+            $('accountLookupModal').classList.remove('open');
+            $('accountLookupModal').setAttribute('aria-hidden', 'true');
+            $('accountLookupFrame').src = 'about:blank';
+            activeLookupRow = null;
+            activeLookupType = null;
+        }
+
+        window.addEventListener('message', event => {
+            const frame = $('accountLookupFrame');
+            if (!frame || event.source !== frame.contentWindow || !event.data) return;
+            const message = event.data;
+
+            const closeTypes = [
+                'supplier-lookup:close', 'customer-lookup:close',
+                'ledger-account-lookup:close', 'cashbook-description:close'
+            ];
+            if (closeTypes.includes(message.type)) {
+                closeAccountLookup();
+                return;
+            }
+
+            if (!activeLookupRow || !activeLookupRow.isConnected) {
+                closeAccountLookup();
+                return;
+            }
+
+            let selectedCode = '';
+            let selectedDescription = '';
+            let targetField = '';
+
+            if (message.type === 'cashbook-description:selected' && activeLookupType === 'description') {
+                selectedCode = message.description?.code || '';
+                selectedDescription = message.description?.description || '';
+                targetField = 'description';
+            } else if (message.type === 'ledger-account-lookup:selected' &&
+                (activeLookupType === 'G' || activeLookupType === 'contra')) {
+                selectedCode = message.account?.number || '';
+                selectedDescription = message.account?.description || '';
+                targetField = activeLookupType === 'contra' ? 'contra' : 'account';
+            } else if (message.type === 'customer-lookup:selected' && activeLookupType === 'C') {
+                selectedCode = message.customer?.code || '';
+                selectedDescription = message.customer?.description || '';
+                targetField = 'account';
+            } else if (message.type === 'supplier-lookup:selected' && activeLookupType === 'S') {
+                selectedCode = message.supplier?.code || '';
+                selectedDescription = message.supplier?.description || '';
+                targetField = 'account';
+            } else {
+                return;
+            }
+
+            if (!selectedCode && !selectedDescription) {
+                setStatus('The selected record did not contain a valid code or description.');
+                return;
+            }
+
+            const targetInput = activeLookupRow.querySelector(`[data-field="${targetField}"]`);
+            if (targetInput) {
+                targetInput.value = targetField === 'description'
+                    ? String(selectedDescription || selectedCode)
+                    : String(selectedCode);
+                targetInput.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            selectRow(activeLookupRow);
+            setStatus(`${targetField === 'description' ? 'Description' : targetField === 'contra' ? 'Contra account' : 'Account'} selected: ${selectedCode || selectedDescription}${selectedDescription && selectedCode ? ' - ' + selectedDescription : ''}`);
+            closeAccountLookup();
+        });
+
+        async function showSettings() { await journalNotice('Journal batch settings will be configured here.'); }
+
+        // Post only the selected store + entry type update batch.
+        // The API performs the posting and balance updates in one DB transaction.
+        async function postJournalBatch() {
+            const button = $('postBatchBtn');
+            if (!button) return;
+            const store = String($('store').value || '').trim();
+            const entryType = String($('entryType').value || '').trim();
+
+            if (!getAuthToken()) {
+                setStatus('Authentication token not found. Please sign in again.');
+                return;
+            }
+            if (!store || !entryType) {
+                setStatus('Select both a store and an entry type before posting.');
+                return;
+            }
+
+            // Ensure pending auto-saves have finished before asking the API to post.
+            for (const timer of journalAutoSaveTimers) clearTimeout(timer);
+            journalAutoSaveTimers.clear();
+
+            const gridRows = [...$('rows').rows];
+            const contentRows = gridRows.filter(row => {
+                const account = row.querySelector('[data-field="account"]')?.value?.trim();
+                const reference = row.querySelector('[data-field="reference"]')?.value?.trim();
+                const description = row.querySelector('[data-field="description"]')?.value?.trim();
+                const contra = row.querySelector('[data-field="contra"]')?.value?.trim();
+                const amount = Number(row.querySelector('[data-field="amount"]')?.value || 0);
+                return account || reference || description || contra || amount > 0;
+            });
+
+            if (!contentRows.length) {
+                setStatus('There are no journal lines in the grid to post. Click Update Batch first.');
+                return;
+            }
+
+            const unsaved = contentRows.filter(row =>
+                !Number(row.dataset.journalId || 0) ||
+                row.dataset.saved !== 'true' ||
+                row.dataset.dirty === 'true' ||
+                row.dataset.saving === 'true'
+            );
+            if (unsaved.length) {
+                setStatus('Some journal lines have not finished saving. Wait for auto-save or complete the lines before posting.');
+                await journalNotice('Some journal lines are not saved yet. Please wait for auto-save to finish, then click Post Batch again.');
+                return;
+            }
+
+            const debit = Number($('debitTotal').textContent || 0);
+            const credit = Number($('creditTotal').textContent || 0);
+            if (Math.abs(debit - credit) > 0.005) {
+                const message = `This batch is not balanced.\nDebit: ${debit.toFixed(2)}\nCredit: ${credit.toFixed(2)}\nDifference: ${(debit - credit).toFixed(2)}\n\nAdd or correct the missing journal line before posting.`;
+                setStatus('Posting stopped: journal batch is not balanced.');
+                await journalNotice(message);
+                return;
+            }
+
+            if (!await journalConfirm(`Post ${contentRows.length} saved journal line(s) for this store and entry type?\n\nThis will update the ledger/customer/supplier balances and mark the journal lines as posted.`))
+                return;
+
+            const previousText = button.textContent;
+            button.disabled = true;
+            button.textContent = 'Posting...';
+            setStatus('Posting journal batch. Updating ledger balances...');
+
+            try {
+                const response = await fetchWithPageLoading(`${API_BASE}/journalentry/post-batch`, {
+                    method: 'POST',
+                    headers: { ...apiHeaders(), 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ store, entryType }),
+                    cache: 'no-store',
+                    credentials: 'include'
+                });
+
+                const raw = await response.text();
+                let result = {};
+                try { result = raw ? JSON.parse(raw) : {}; }
+                catch { throw new Error(`Posting API returned invalid JSON (HTTP ${response.status}): ${raw.substring(0, 300)}`); }
+
+                if (response.status === 401 || response.status === 403)
+                    throw new Error('You are not authorised to post this batch. Please sign in again.');
+                if (!response.ok || result.success === false || result.Success === false) {
+                    throw new Error(result.message || result.Message || result.detail || result.Detail || raw || `Posting failed (${response.status}).`);
+                }
+
+                const posted = Number(result.posted ?? result.Posted ?? 0);
+                const pending = Number(result.pendingSkipped ?? result.PendingSkipped ?? 0);
+
+                // Reload the same scoped batch: successfully posted Status=1 rows will no longer appear.
+                await loadUpdateBatch(false);
+
+                const summary = `Successfully posted ${posted} journal line(s). Ledger and control balances have been updated.`;
+                setStatus(pending
+                    ? `${summary} ${pending} line(s) remain pending approval and were not posted.`
+                    : summary);
+                await journalNotice(pending
+                    ? `${summary}\n${pending} pending-approval line(s) were not posted.`
+                    : summary);
+            } catch (error) {
+                console.error('Journal Entry posting failed:', error);
+                setStatus(`Post Batch failed: ${error.message || error}`);
+                await journalNotice(`Post Batch failed:\n${error.message || error}`);
+            } finally {
+                button.disabled = false;
+                button.textContent = previousText;
+            }
+        }
+
+        // Legacy Update Batch: all approved journals belonging to the authenticated user.
+        async function updateAllJournalBatches() {
+            const button = $('updateAllBtn');
+            if (button.disabled) return;
+            if (!getAuthToken() || !$('store').value || !$('entryType').value) {
+                await journalNotice('Sign in and select a store and entry type first.'); return;
+            }
+            const rows = [...$('rows').rows].filter(row => {
+                const value = field => (row.querySelector(`[data-field="${field}"]`)?.value || '').trim();
+                return Number(row.dataset.journalId || 0) > 0 || value('account') || value('description') || value('contra') || Number(value('amount')) !== 0;
+            });
+            if (!rows.length) { setStatus('No journal lines in the current grid.'); return; }
+            if (rows.some(row => !Number(row.dataset.journalId || 0) || row.dataset.saved !== 'true' || row.dataset.dirty === 'true' || row.dataset.saving === 'true')) {
+                await journalNotice('Complete all journal lines and wait for automatic saving before updating.'); return;
+            }
+            if (!await journalConfirm('Are you sure you want to update all your approved journal batches across assigned stores and entry types? Pending approval lines will not be posted.')) return;
+            const controls = [...document.querySelectorAll('button:not(#journalNoticeDialog button),input,select,textarea')];
+            const states = controls.map(control => control.disabled);
+            controls.forEach(control => control.disabled = true);
+            button.textContent = 'Updating...';
+            let confirmed = false;
+            try {
+                const response = await fetchWithPageLoading(`${API_BASE}/journal-entry/post-all`, {
+                    method: 'POST', headers: {...apiHeaders(), 'Content-Type': 'application/json'},
+                    body: JSON.stringify({}), cache: 'no-store', credentials: 'include'
+                });
+                const raw = await response.text();
+                let result;
+                try { result = JSON.parse(raw); } catch { throw new Error(`Update Batch returned HTTP ${response.status} without a valid result.`); }
+                if (response.status === 409 && result.posted === 0 && Number.isSafeInteger(result.eligible)) {
+                    const message = result.message + `\nEligible lines: ${result.eligible}\nPending approval: ${result.pendingSkipped}`;
+                    setStatus(message); await journalNotice(message); return;
+                }
+                if (!response.ok) throw new Error(result.message || result.Message || `Update Batch failed (HTTP ${response.status}).`);
+                const posted = Number(result.posted ?? result.Posted);
+                const pending = Number(result.pendingSkipped ?? result.PendingSkipped);
+                if (!Number.isSafeInteger(posted) || posted < 0 || !Number.isSafeInteger(pending) || pending < 0 || ((result.success === false || result.Success === false) && !pending)) throw new Error('Invalid posting result.');
+                confirmed = true;
+                await loadSavedJournalLines();
+                const summary = posted ? `${posted} journal ${posted === 1 ? 'line' : 'lines'} posted successfully.` : 'No journal lines posted.';
+                setStatus(summary + (pending ? ` ${pending} pending approval.` : ''));
+                if (pending) {
+                    const refs = result.pendingRefs ?? result.PendingRefs ?? [];
+                    const more = Number(result.pendingMore ?? result.PendingMore ?? 0);
+                    await journalNotice(summary + `\n\n${pending} journal line(s) pending Loro approval were NOT posted:\n` + (Array.isArray(refs) ? refs.join('\n') : '') + (more > 0 ? `\nand ${more} more...` : '') + '\n\nThey remain in the batch until approved.', 'Pending approval', 'warning');
+                } else if (posted > 0) {
+                    await journalNotice(summary, 'Batch posted', 'success');
+                } else {
+                    await journalNotice(summary, 'Update Batch', 'info');
+                }
+            } catch (error) {
+                const message = confirmed ? 'Posting confirmed; refresh failed. Do not repost.' : 'Update Batch could not be confirmed. Verify journal status before retrying.';
+                setStatus(message); await journalNotice(message + '\n' + error.message, 'Update Batch', 'warning');
+            } finally {
+                controls.forEach((control, index) => control.disabled = states[index]);
+                button.textContent = 'Update Batch';
+            }
+        }
+
+        function saveAndClose() {
+            const rows = [...$('rows').rows];
+            const savedRows = rows.filter(row => Number(row.dataset.journalId || 0) > 0);
+            if (!savedRows.length) { setStatus('Add and save at least one journal line before closing.'); return; }
+            const unsavedContentRows = rows.filter(row => {
+                const fields = ['account', 'reference', 'description', 'contra'];
+                return fields.some(field => (row.querySelector(`[data-field="${field}"]`)?.value || '').trim()) ||
+                    (Number(row.querySelector('[data-field="amount"]')?.value) || 0) > 0;
+            });
+            if (unsavedContentRows.length) { setStatus('Complete the required fields and wait for the automatic save to finish.'); return; }
+            if (Math.abs(Number($('debitTotal').textContent) - Number($('creditTotal').textContent)) > .005) {
+                setStatus('Journal is not balanced. Debit and credit totals must match.');
+                return;
+            }
+            setStatus(`${savedRows.length} journal line(s) are saved. The journal batch is balanced.`);
+        }
+        async function closePage() { if ($('rows').rows.length && !await journalConfirm('Close this journal entry? Saved pending lines will remain in the database.')) return; $('rows').innerHTML = ''; selectedRow = null; recalculate(); setStatus('Journal entry closed'); }
+        function setStatus(message) { $('status').textContent = message; }
+        document.addEventListener('keydown', e => { if (document.getElementById('journalNoticeDialog')?.open || $('updateAllBtn').disabled) return; if (e.key === 'F2') { e.preventDefault(); updateAllJournalBatches(); } if (e.key === 'F3') { e.preventDefault(); showSettings(); } if (e.key === 'F4') { e.preventDefault(); window.print(); } if (e.key === 'Delete' && selectedRow && !['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) { e.preventDefault(); deleteLine(); } if (e.key === 'Escape') { e.preventDefault(); saveAndClose(); } });
+        $('entryType').addEventListener('change', async () => {
+            applyGcsRuleToAllRows();
+            setStatus('Entry type: ' + ($('entryType').selectedOptions[0]?.text || 'Select an entry type'));
+            await loadSavedJournalLines();
+        });
+
+        async function initialiseJournalEntry() {
+            await Promise.all([loadStores(), loadFinancialPeriods(), loadTaxes()]);
+            await loadSavedJournalLines();
+            if (!$('entryType').value) setStatus('Select an entry type to load pending journal lines.');
+        }
+        $('entryType').selectedIndex = -1;
+        const journalInitialisation = initialiseJournalEntry();
+    </script>
+
+    <style id="journal-entry-dark-theme-fix">
+        /* Header badge: retain the label but make it readable on the dark ERP header. */
+        .window > .header .header-actions .badge {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-height: 30px !important;
+            width: auto !important;
+            padding: 0 13px !important;
+            border: 1px solid light-dark(var(--erp-border), #40596a) !important;
+            border-radius: 18px !important;
+            background: light-dark(var(--erp-surface), #263d4d) !important;
+            color: light-dark(var(--erp-text), #e8f0f5) !important;
+            font: 700 10px "Segoe UI", Arial, sans-serif !important;
+            letter-spacing: .15px !important;
+            white-space: nowrap !important;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.04) !important;
+        }
+
+        /* Keep Process Last Year compact instead of stretching across the grid column. */
+        .window > .top-fields > .year-toggle {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            justify-self: start !important;
+            align-self: start !important;
+            width: max-content !important;
+            max-width: 100% !important;
+            min-height: 32px !important;
+            margin: 0 !important;
+            padding: 0 12px !important;
+            gap: 8px !important;
+            border: 1px solid light-dark(var(--erp-border), #40596a) !important;
+            border-radius: 6px !important;
+            background: light-dark(var(--erp-surface), #263d4d) !important;
+            color: light-dark(var(--erp-text), #e5edf3) !important;
+            font: 650 11px "Segoe UI", Arial, sans-serif !important;
+            white-space: nowrap !important;
+            cursor: pointer !important;
+        }
+
+            .window > .top-fields > .year-toggle input[type="checkbox"] {
+                display: inline-block !important;
+                flex: 0 0 15px !important;
+                width: 15px !important;
+                height: 15px !important;
+                min-width: 15px !important;
+                margin: 0 !important;
+                accent-color: #19b889 !important;
+                cursor: pointer !important;
+            }
+
+            .window > .top-fields > .year-toggle:has(input:disabled) {
+                opacity: .7 !important;
+                cursor: not-allowed !important;
+            }
+
+            .window > .top-fields > .year-toggle input:disabled {
+                cursor: not-allowed !important;
+            }
+
+        @media (max-width: 1100px) {
+            .window > .top-fields > .year-toggle {
+                grid-column: 1 / -1 !important;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .window > .top-fields > .year-toggle {
+                grid-column: auto !important;
+                justify-self: start !important;
+            }
+        }
+    </style>
+
+
+    <style id="journal-entry-responsive-final">
+        /* Keep the page inside the available desktop viewport; the journal grid owns its scrollbars. */
+        html, body {
+            width: 100%;
+            min-width: 0;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        body {
+            padding: 10px;
+        }
+
+        .page {
+            width: 100%;
+            height: calc(100vh - 20px);
+            height: calc(100dvh - 20px);
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .window {
+            width: 100%;
+            height: 100%;
+            min-width: 0;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .header, .top-fields, .summary, .footer {
+            flex-shrink: 0;
+        }
+
+        .grid {
+            flex: 1 1 0;
+            min-width: 0;
+            min-height: 0;
+            overflow: auto;
+            overscroll-behavior: contain;
+        }
+
+            .grid table {
+                min-width: 1120px;
+            }
+
+        .footer {
+            row-gap: 7px;
+        }
+
+        .status {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        /* Smaller widths and short displays: never clip fields or action buttons. */
+        @media (max-width: 1100px), (max-height: 760px) {
+            html, body {
+                height: auto;
+                min-height: 100%;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+
+            body {
+                padding: 6px;
+            }
+
+            .page {
+                height: auto;
+                min-height: calc(100vh - 12px);
+                min-height: calc(100dvh - 12px);
+                overflow: visible;
+            }
+
+            .window {
+                height: auto;
+                min-height: calc(100vh - 12px);
+                min-height: calc(100dvh - 12px);
+                overflow: visible;
+            }
+
+            .header {
+                min-height: 76px;
+                height: auto;
+                flex: 0 0 auto;
+                flex-wrap: wrap;
+            }
+
+            .top-fields {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                align-items: end;
+            }
+
+                .top-fields > .field:first-child {
+                    grid-column: 1 / -1;
+                }
+
+                .top-fields > .year-toggle {
+                    grid-column: 1 / -1 !important;
+                }
+
+            .period-range {
+                grid-column: 1 / -1;
+                line-height: 1.4;
+            }
+
+            .grid {
+                flex: 0 0 auto;
+                width: 100%;
+                height: clamp(260px, 48vh, 520px);
+                min-height: 260px;
+                max-height: 520px;
+                overflow: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .summary {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .footer {
+                flex-wrap: wrap;
+            }
+
+                .footer .btn {
+                    flex: 0 1 auto;
+                }
+
+            .save {
+                margin-left: auto;
+            }
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 5px;
+            }
+
+            .window {
+                padding: 7px;
+                gap: 7px;
+            }
+
+            .header {
+                min-height: 0;
+                padding: 10px;
+                gap: 8px;
+                align-items: flex-start;
+            }
+
+                .header > div:first-child {
+                    min-width: 0;
+                    flex: 1 1 180px;
+                }
+
+            .heading {
+                font-size: 16px;
+            }
+
+            .subtitle {
+                max-width: 100%;
+                line-height: 1.4;
+            }
+
+            .header-actions {
+                gap: 5px;
+            }
+
+                .header-actions .badge {
+                    display: none !important;
+                }
+
+            .top-fields {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+                .top-fields > .field,
+                .top-fields > .field:first-child {
+                    display: grid;
+                    grid-template-columns: 90px minmax(0, 1fr);
+                    grid-column: auto;
+                    align-items: center;
+                }
+
+                .top-fields > .year-toggle {
+                    grid-column: auto !important;
+                    justify-self: start !important;
+                }
+
+            .period-range {
+                grid-column: auto;
+            }
+
+            .summary {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .metric {
+                min-width: 0;
+                padding: 7px;
+                flex-wrap: wrap;
+            }
+
+                .metric strong {
+                    overflow-wrap: anywhere;
+                }
+
+            .grid {
+                height: 55vh;
+                min-height: 240px;
+                max-height: 460px;
+            }
+
+            .footer {
+                gap: 6px;
+            }
+
+                .footer .btn {
+                    flex: 1 1 calc(50% - 6px);
+                    min-width: 0;
+                    padding: 0 7px;
+                }
+
+            .save {
+                margin-left: 0;
+            }
+
+            .status {
+                flex: 1 1 100%;
+                order: 10;
+                margin: 2px 0;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .summary {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .top-fields > .field,
+            .top-fields > .field:first-child {
+                grid-template-columns: 76px minmax(0, 1fr);
+            }
+
+            .footer .btn {
+                flex-basis: 100%;
+            }
+        }
+
+        @media print {
+            html, body {
+                height: auto;
+                overflow: visible;
+            }
+
+            .page, .window {
+                height: auto;
+                min-height: 0;
+                overflow: visible;
+            }
+
+            .grid {
+                height: auto;
+                max-height: none;
+                overflow: visible;
+            }
+        }
+    </style>
+
+    <style id="journal-inline-search">
+        /* Single input outline with an embedded, borderless lookup button. */
+        #rows .grid-cell-wrap { position: relative; display: block; width: 100%; min-width: 0; }
+        #rows .grid-cell-wrap > .grid-input { display: block; width: 100%; padding-right: 30px !important; }
+        #rows .grid-cell-wrap > .grid-lookup {
+            position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+            display: flex; align-items: center; justify-content: center;
+            width: 26px; min-width: 0; height: 26px; padding: 0;
+            border: 0 !important; background: transparent !important;
+            box-shadow: none !important; color: light-dark(#43536b, #dce8f0) !important;
+            border-radius: 4px;
+        }
+        #rows .grid-cell-wrap > .grid-lookup:hover:not(:disabled) { background: rgba(128,145,160,.15) !important; }
+        #rows .grid-cell-wrap > .grid-lookup:focus-visible { outline: 1px solid currentColor; outline-offset: -3px; }
+        #rows .grid-cell-wrap > .grid-lookup:disabled { opacity: .45; cursor: not-allowed; }
+        #rows .grid-lookup svg { width: 14px; height: 14px; pointer-events: none; }
+    </style>
+
+
+<style id="entry-type-auto-open">
+/* Keep the entry selector above the sticky journal table headers. */
+section.panel.top-fields { position: relative; z-index: 10; overflow: visible; }
+section.panel.top-fields .entry-type-field { z-index: 11; }
+section.grid { position: relative; z-index: 0; isolation: isolate; }
+
+.entry-type-wrap.entry-enhanced #entryType { position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+#entryTypeTrigger { width:100%; height:32px; display:flex !important; align-items:center; justify-content:space-between; gap:8px; padding:0 10px; border:1px solid light-dark(#cbd5e1,#40596a); border-radius:6px; background:light-dark(#fff,#243744); color:light-dark(#24334c,#e8f0f5); font:11px "Segoe UI",Arial,sans-serif; cursor:pointer; }
+#entryTypeTrigger { position:relative; padding-right:30px!important; text-align:left!important; }
+#entryTypeTrigger .entry-trigger-arrow { position:absolute; right:12px; top:50%; width:6px; height:6px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:translateY(-70%) rotate(45deg); pointer-events:none; }
+#entryTypeMenu { position:absolute; top:calc(100% + 3px); left:0; right:0; z-index:100; max-height:min(440px,50vh); overflow:auto; border:1px solid light-dark(#cbd5e1,#40596a); border-radius:4px; background:light-dark(#fff,#172733); color:light-dark(#24334c,#e8f0f5); box-shadow:0 8px 20px #0003; }
+#entryTypeMenu[hidden] { display:none!important; }
+#entryTypeMenu .entry-group { padding:4px 12px; font-weight:700; background:light-dark(#eef2f7,#243744); }
+#entryTypeMenu button { display:block; width:100%; text-align:left; padding:5px 25px; border:0!important; border-radius:0; background:transparent!important; color:inherit!important; font:11px "Segoe UI",Arial,sans-serif; cursor:pointer; }
+#entryTypeMenu button:hover, #entryTypeMenu button:focus-visible, #entryTypeMenu button[aria-current="true"] { background:light-dark(#e2eaf5,#40596a)!important; }
+</style>
+<script>
+(() => {
+ const select = document.getElementById('entryType');
+ const wrap = select.parentElement;
+ 
+ const trigger = document.createElement('button');
+ trigger.type='button'; trigger.id='entryTypeTrigger'; trigger.setAttribute('aria-label','Entry Type'); trigger.setAttribute('aria-controls','entryTypeMenu');
+ const menu = document.createElement('div'); menu.id='entryTypeMenu'; menu.hidden=true;
+ wrap.append(trigger,menu);
+ const buttons=[];
+ const triggerLabel = document.createElement('span');
+ const triggerArrow = document.createElement('span');
+ triggerArrow.className='entry-trigger-arrow'; triggerArrow.setAttribute('aria-hidden','true');
+ trigger.append(triggerLabel,triggerArrow);
+ function sync(){ triggerLabel.textContent=select.selectedOptions[0]?.text || '';  buttons.forEach(b=>b.setAttribute('aria-current',String(b.dataset.value===select.value))); }
+ function toggle(open){ menu.hidden=!open; trigger.setAttribute('aria-expanded',String(open)); }
+ for(const group of select.querySelectorAll('optgroup')){
+   const heading=document.createElement('div'); heading.className='entry-group'; heading.textContent=group.label; menu.append(heading);
+   for(const option of group.querySelectorAll('option')){
+     const b=document.createElement('button'); b.type='button'; b.textContent=option.text; b.dataset.value=option.value; buttons.push(b); menu.append(b);
+     b.addEventListener('click',()=>{ const changed=select.value!==option.value; select.value=option.value; sync(); toggle(false); trigger.focus(); if(changed) select.dispatchEvent(new Event('change',{bubbles:true})); });
+   }
+ }
+ select.addEventListener('change',sync); sync(); toggle(false);
+ select.tabIndex = -1; select.setAttribute('aria-hidden','true'); wrap.classList.add('entry-enhanced');
+ trigger.addEventListener('click',()=>toggle(menu.hidden));
+ document.querySelector('label[for="entryType"]').htmlFor=trigger.id;
+ document.addEventListener('pointerdown',e=>{if(!wrap.contains(e.target))toggle(false);});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){e.preventDefault();e.stopImmediatePropagation();toggle(false);trigger.focus();}},true);
+ wrap.addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp'].includes(e.key))return;e.preventDefault();toggle(true);const i=buttons.indexOf(document.activeElement);const next=i<0?buttons.findIndex(b=>b.dataset.value===select.value):Math.max(0,Math.min(buttons.length-1,i+(e.key==='ArrowDown'?1:-1)));buttons[Math.max(0,next)].focus();});
+ wrap.addEventListener('focusout',e=>{if(e.relatedTarget&&!wrap.contains(e.relatedTarget))toggle(false);});
+ const openInitial = () => { if(trigger.isConnected) toggle(true); };
+ if (typeof journalInitialisation !== 'undefined') Promise.resolve(journalInitialisation).then(openInitial, openInitial);
+ else requestAnimationFrame(openInitial);
+})();
+</script>
+
+
+<style id="journal-lookup-backdrop">
+/* Scope the translucent overlay to journal lookups only. */
+#accountLookupModal.open {
+    background: rgba(10, 20, 36, .48) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+#accountLookupModal > .lookup-dialog {
+    width: min(1100px, 94%) !important;
+    height: min(680px, 88%) !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    background: light-dark(#ffffff, #172733) !important;
+    box-shadow: 0 18px 55px rgba(0,0,0,.30) !important;
+}
+#accountLookupFrame {
+    display: block;
+    width: 100% !important;
+    min-height: 0 !important;
+    flex: 1 1 0 !important;
+    border: 0;
+}
+</style>
+</body>
+</html>

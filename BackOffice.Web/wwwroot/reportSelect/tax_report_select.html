@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+
+<html data-report-selector="financial" lang="en">
+<head>
+<script>
+(() => {
+ const page = location.pathname.split('/').pop().toLowerCase();
+ function key() {
+   let company = '', user = '';
+   try { const p = window.parent; const h = new Headers(p.getApiHeaders?.() || {}); company = h.get('X-Company') || p.BackOfficeConfig?.companyDatabase || localStorage.getItem('companyDatabase') || localStorage.getItem('selectedCompany') || ''; const token = (h.get('Authorization') || '').replace(/^Bearer\s+/i,''); if(token) { const claims=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); user=claims.sub || claims.nameid || claims.unique_name || ''; } } catch (_) {}
+   return 'backoffice.report.filters.v2:' + encodeURIComponent(company) + ':' + encodeURIComponent(user) + ':' + page;
+ }
+ let saved = {}; try { saved=JSON.parse(localStorage.getItem(key()) || '{}') || {}; } catch (_) {}
+ const touched = new Set(), applied = new WeakMap();
+ const controls = () => Array.from(document.querySelectorAll('input,select,textarea')).filter(e => (e.id || e.name) && !['hidden','password','file','button','submit','reset'].includes(e.type) && !/lookupterm|searchterm|searchtext|password|token/i.test(e.id || e.name));
+ const id = e => e.id || (e.name + (e.type==='radio' ? ':'+e.value : ''));
+ const now = new Date(); const today = [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+ function restore(initial=false) {
+   for(const e of controls()) {
+     const k=id(e); if(touched.has(k)) continue;
+     const has=Object.prototype.hasOwnProperty.call(saved,k), v=saved[k];
+     if(e.tagName==='SELECT') {
+       if(!has || !Array.from(e.options).some(o=>o.value===String(v) && !o.disabled)) continue;
+       if(e.value!==String(v)) e.value=String(v);
+     } else if(e.type==='checkbox'||e.type==='radio') {
+       if(has && !applied.has(e)) { const changed=e.checked!==Boolean(v); e.checked=Boolean(v); applied.set(e,true); if(changed) e.dispatchEvent(new Event('change',{bubbles:true})); }
+     } else if(e.type==='date'||e.type==='datetime-local') {
+       const value=has ? String(v) : (e.type==='date'?today:today+'T00:00'); if(e.value!==value) e.value=value;
+     } else if(has && !applied.has(e)) { e.value=String(v); applied.set(e,true); }
+   }
+ }
+ function save() { try { const state={}; for(const e of controls()) state[id(e)]=['checkbox','radio'].includes(e.type)?e.checked:e.value; localStorage.setItem(key(),JSON.stringify(state)); } catch (_) {} }
+ window.__reportSettingsPost = function(target, payload, ...args) {
+   const type=String(payload?.type || '');
+   const result=target.postMessage(payload,...args);
+   if(/^(BACKOFFICE_REPORT_REQUEST|BACKOFFICE_REPORT_PARAMETERS|BACKOFFICE_OPEN_REPORT|report-dialog:submit)$/.test(type)||/^BACKOFFICE_.*_SUBMIT$/.test(type)) save();
+   return result;
+ };
+ for(const event of ['input','change']) document.addEventListener(event,e=>{if(e.isTrusted && e.target.matches?.('input,select,textarea')) touched.add(id(e.target));},true);
+ function start(){ restore(true); let queued=false; new MutationObserver(()=>{if(!queued){queued=true;queueMicrotask(()=>{queued=false;restore();});}}).observe(document.body,{childList:true,subtree:true}); window.addEventListener('load',()=>restore()); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
+})();
+</script>
+<script src="../js/api-config.js?v=20261210-central-batch"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tax Report</title>
+<style>
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            font-family: Segoe UI,Arial,sans-serif;
+            color: #34465e;
+            font-size: 12px
+        }
+
+        body {
+            overflow: hidden
+        }
+
+        .dialog {
+            background: #f8fafc;
+            border: 1px solid #d9c18a;
+            border-radius: 12px;
+            position: relative;
+            padding: 0 12px 14px;
+            overflow: hidden
+        }
+
+        .top-accent {
+            height: 3px;
+            background: #d6a43c;
+            margin: 0 -12px 12px
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 0 8px;
+            border-bottom: 1px solid #e3eaf2;
+            margin-bottom: 12px
+        }
+
+        .title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #172f55
+        }
+
+        .subtitle {
+            font-size: 10px;
+            color: #657891;
+            margin-top: 2px
+        }
+
+        .close {
+            width: 24px;
+            height: 24px;
+            border: 1px solid #cbd8e7;
+            border-radius: 6px;
+            background: #fff;
+            color: #172f55;
+            font-size: 19px;
+            line-height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            cursor: pointer
+        }
+
+            .close:hover {
+                background: #fee2e2;
+                color: #b91c1c;
+                border-color: #ef4444
+            }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 85px minmax(0,1fr);
+            gap: 7px 7px;
+            align-items: center
+        }
+
+        .label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #52647d
+        }
+
+        .control {
+            height: 26px;
+            width: 100%;
+            min-width: 0;
+            border: 1px solid #c7d6e8;
+            border-radius: 7px;
+            background: #fff;
+            color: #34465e;
+            font: 10px Segoe UI,Arial,sans-serif;
+            padding: 3px 8px;
+            outline: none
+        }
+
+            .control:focus {
+                border-color: #88a7ce;
+                box-shadow: 0 0 0 2px rgba(59,112,168,.10)
+            }
+
+        .pair {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            min-width: 0
+        }
+
+        .actions {
+            position: static;
+            justify-content: flex-end;
+            margin-top: 10px;
+            display: flex;
+            gap: 6px
+        }
+
+        .action {
+            height: 24px;
+            min-width: 93px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 0 14px
+        }
+
+        .ok {
+            background: #172f55;
+            border: 1px solid #172f55;
+            color: #fff
+        }
+
+            .ok:hover {
+                background: #23436f
+            }
+
+        .cancel {
+            background: #fff8e9;
+            border: 1px solid #efdfba;
+            color: #805c12
+        }
+
+            .cancel:hover {
+                background: #fff0cf
+            }
+
+        @media(max-width:440px) {
+            .dialog {
+                padding: 0 9px 14px
+            }
+
+            .grid {
+                grid-template-columns: 68px minmax(0,1fr);
+                gap: 6px
+            }
+
+            .pair {
+                gap: 4px
+            }
+
+            .actions {
+                right: 9px
+            }
+        }
+    </style>
+<link href="/css/erp-theme.css?v=3" rel="stylesheet"/>
+<script src="/js/erp-theme.js?v=1"></script>
+
+
+<style>
+html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;overflow:hidden!important;scrollbar-gutter:auto!important;box-sizing:border-box!important;background:transparent!important}
+html body .page,html body .workspace{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;background:transparent!important}
+html body #boSelectorPanel{--bo-bg:#f8fafc;--bo-fg:#183153;--bo-field:#fff;--bo-border:#cbd8e7;position:fixed!important;inset:0!important;box-sizing:border-box!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:12px 18px 14px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--bo-bg)!important;color:var(--bo-fg)!important;display:flex!important;flex-direction:column!important;gap:0!important;overflow:auto!important;scrollbar-width:thin;scrollbar-gutter:auto!important;font:12px Arial,Helvetica,sans-serif!important}
+html[data-theme=dark] body #boSelectorPanel,body[data-theme=dark] #boSelectorPanel{--bo-bg:#172936;--bo-fg:#e3edf5;--bo-field:#223542;--bo-border:#354a59;color-scheme:dark}
+#boSelectorPanel *{box-sizing:border-box}
+#boSelectorPanel > :is(.top-accent,.accent),#boSelectorPanel .subtitle,#boSelectorPanel :is(.heading,.header,.card-heading) p{display:none!important}
+html body #boSelectorPanel .bo-heading{position:relative!important;display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important;min-height:30px!important;flex:0 0 auto!important;width:100%!important;margin:0 0 10px!important;padding:0 32px 8px!important;border:0!important;border-bottom:1px solid var(--bo-border)!important;background:transparent!important}
+#boSelectorPanel .bo-heading :is(h1,h2,.title,.heading){font-size:14px!important;font-weight:700!important;line-height:20px!important;text-transform:uppercase!important;color:var(--bo-fg)!important;margin:0!important;padding:0!important;border:0!important}
+#boSelectorPanel .bo-heading :is(.close,.close-button,.close-dialog){position:absolute!important;right:0!important;top:0!important;width:26px!important;height:26px!important;min-width:26px!important;padding:0!important;margin:0!important;background:var(--bo-field)!important;color:var(--bo-fg)!important;border:1px solid var(--bo-border)!important;border-radius:6px!important}
+html body #boSelectorPanel > :is(form,.form,.form-body){display:flex!important;flex-direction:column!important;flex:1 0 auto!important;min-height:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;gap:7px!important;overflow:visible!important}
+html body #boSelectorPanel :is(.grid,.fields,.form-grid,.row,.output){grid-template-columns:var(--bo-label,100px) minmax(0,1fr)!important;gap:7px 10px!important;align-items:center!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-height:30px!important;overflow:visible!important}
+#boSelectorPanel :is(.row,.output){display:grid!important}
+#boSelectorPanel :is(.label,.field-label){font-size:12px!important;color:var(--bo-fg)!important;margin:0!important;padding:0!important}
+#boSelectorPanel :is(.pair,.range,.controls){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;min-width:0!important;width:100%!important;max-width:none!important}
+html body #boSelectorPanel :is(select,input:not([type=checkbox]):not([type=radio]):not([type=hidden])){height:30px!important;min-height:30px!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;font-size:12px!important;background:var(--bo-field)!important;color:var(--bo-fg)!important;border:1px solid var(--bo-border)!important;border-radius:6px!important}
+html body #boSelectorPanel select[multiple]{height:76px!important;min-height:76px!important}
+html body #boSelectorPanel :is(input,select,button):is(:focus,:focus-visible){outline:none!important;box-shadow:none!important}
+#boSelectorPanel :is(input,select):focus-visible{border-color:#7895a8!important}
+#boSelectorPanel :is(.search-button,.searchBtn,.search-btn,.lookup,.searchbox button){height:26px!important;top:2px!important;color:var(--bo-fg)!important;background:var(--bo-field)!important}
+#boSelectorPanel :is(.check,.check-wrap,.checkbox-row,.checkboxRow){font-size:12px!important;color:var(--bo-fg)!important;white-space:normal!important}
+#boSelectorPanel :is(.checks,.options,.age-options){flex-wrap:wrap!important;gap:8px 12px!important}
+html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;flex:0 0 auto!important;gap:8px!important;width:100%!important;max-width:none!important;margin:auto 0 0!important;padding:12px 0 0!important;border:0!important;background:transparent!important}
+#boSelectorPanel .bo-actions button{height:30px!important;min-width:92px!important;margin:0!important;border-radius:7px!important;font-size:12px!important;font-weight:600!important;cursor:pointer}
+#boSelectorPanel .bo-actions button:not(.cancel){background:#13b981!important;border:1px solid #13b981!important;color:white!important;order:0}
+#boSelectorPanel .bo-actions button.cancel{background:var(--bo-field)!important;border:1px solid var(--bo-border)!important;color:var(--bo-fg)!important;order:1}
+#boSelectorPanel button:disabled{opacity:.55!important;cursor:not-allowed!important}
+#boSelectorPanel [hidden]{display:none!important}
+@media(max-width:420px){html body #boSelectorPanel{padding:10px!important;--bo-label:75px!important}#boSelectorPanel .bo-heading{padding-inline:28px!important}}
+
+#boSelectorPanel{--bo-label:100px}</style><script>(()=>{function size(){try{const f=window.frameElement,h=f?.closest('dialog');if(!h)return;const apply=(e,o)=>Object.entries(o).forEach(([k,v])=>e.style.setProperty(k,v,'important'));apply(h,{width:'550px',height:'260px','max-width':'calc(100vw - 24px)','max-height':'calc(100vh - 24px)','min-width':'0','min-height':'0',padding:'0',border:'0',overflow:'hidden','scrollbar-gutter':'auto','box-sizing':'border-box'});apply(f,{position:'absolute',inset:'0',width:'100%',height:'100%','max-width':'none','max-height':'none','min-width':'0','min-height':'0',margin:'0',padding:'0',border:'0',display:'block','box-sizing':'border-box'});}catch(e){console.warn('Report selector sizing:',e)}}size();document.addEventListener('DOMContentLoaded',size);window.addEventListener('load',size);})();</script></head>
+<body>
+<section aria-label="Tax Report" aria-modal="true" class="dialog" id="boSelectorPanel" role="dialog">
+<div class="top-accent"></div>
+<header class="header bo-heading">
+<div><div class="title">Tax Report</div><div class="subtitle">Enter the required filters below.</div></div>
+<button aria-label="Close" class="close" id="closeButton">×</button>
+</header>
+<div class="grid">
+<label class="label" for="printTo">Print To</label>
+<select class="control" id="printTo"><option>Print to Screen</option><option>Printer</option><option>PDF</option></select>
+<label class="label">Store</label>
+<div class="pair">
+<select class="control" id="storeFrom"><option value="">Loading stores...</option></select>
+<select class="control" id="storeTo"><option value="">Loading stores...</option></select>
+</div>
+<label class="label">Tax Code</label>
+<div class="pair">
+<select class="control" id="taxFrom"><option value="">Loading VAT codes...</option></select>
+<select class="control" id="taxTo"><option value="">Loading VAT codes...</option></select>
+</div>
+<label class="label">Period</label>
+<select class="control" id="taxPeriod"><option value="">Loading tax periods...</option></select>
+</div>
+<div aria-live="polite" id="statusMessage" role="status" style="margin-top:8px;font-size:10px;color:#657891;white-space:normal;"></div>
+<div class="actions bo-actions">
+<button class="action ok" id="okButton">OK</button>
+<button class="action cancel" id="cancelButton">Cancel</button>
+</div>
+</section>
+<script>
+        (function () {
+            const byId = id => document.getElementById(id);
+
+            function setStatus(message, isError = false) {
+                const el = byId('statusMessage');
+                if (!el) return;
+                el.textContent = message || '';
+                el.style.color = isError ? '#b42318' : '#657891';
+            }
+
+            /* =========================================
+               FINANCIAL PERIODS - PeriodController
+            ========================================= */
+
+            async function loadPeriods() {
+                const select=byId('taxPeriod');select.disabled=true;
+                const response=await window.backOfficeFetch(`${getApiRoot()}/reports/tax-periods`,{headers:getApiHeaders(),credentials:'include'});
+                if(!response.ok) throw new Error(`Unable to load tax periods (${response.status}).`);
+                const result=await response.json();const items=result.data||[];
+                if(!items.length) throw new Error('No configured tax periods found.');
+                select.replaceChildren();items.forEach(p=>select.add(new Option(`${p.code||''} - ${p.startDate} to ${p.endDate} (${p.closed?'Closed':'Open'})`,String(p.id))));
+                const today=new Date();const date=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+                const current=items.findIndex(p=>!p.closed&&p.startDate<=date&&p.endDate>=date);
+                select.selectedIndex=current>=0?current:items.length-1;select.disabled=false;
+            }
+
+            /* =========================================
+               CENTRAL API URL + AUTHENTICATION
+            ========================================= */
+
+            function getApiRoot() {
+                let configured = '';
+                try {
+                    if (window.parent && typeof window.parent.apiUrl === 'function') {
+                        configured = window.parent.apiUrl('api') || '';
+                    }
+                } catch (_) { }
+
+                if (!configured) {
+                    const candidates = [
+                        window.BACKOFFICE_API_BASE_URL,
+                        window.BackOfficeConfig?.apiBaseUrl,
+                        window.API_BASE_URL
+                    ];
+
+                    try {
+                        if (window.parent) {
+                            candidates.push(
+                                window.parent.BACKOFFICE_API_BASE_URL,
+                                window.parent.BackOfficeConfig?.apiBaseUrl,
+                                window.parent.API_BASE_URL
+                            );
+                        }
+                    } catch (_) { }
+
+                    try {
+                        candidates.push(
+                            localStorage.getItem('backoffice_api_base_url'),
+                            localStorage.getItem('backoffice_api_url')
+                        );
+                    } catch (_) { }
+
+                    configured = candidates.find(x => typeof x === 'string' && x.trim()) || '';
+                }
+
+                if (!configured) {
+                    configured = `${window.location.protocol}//${window.location.hostname}:7261`;
+                }
+
+                configured = String(configured).trim().replace(/\/+$/, '');
+                if (!/\/api$/i.test(configured)) configured += '/api';
+                return configured;
+            }
+
+            function getApiHeaders() {
+                try {
+                    if (window.parent && typeof window.parent.getApiHeaders === 'function') {
+                        const parentHeaders = window.parent.getApiHeaders();
+                        if (parentHeaders) return { ...parentHeaders };
+                    }
+                } catch (_) { }
+
+                const headers = { Accept: 'application/json' };
+                let token = '';
+                let company = '';
+
+                const authObjects = [];
+                try {
+                    authObjects.push(window.BackOfficeAuth);
+                    if (window.parent) authObjects.push(window.parent.BackOfficeAuth);
+                } catch (_) { }
+
+                for (const auth of authObjects) {
+                    if (!auth) continue;
+                    try {
+                        token = token || auth.getToken?.() || auth.accessToken || '';
+                        company = company || auth.getCompany?.() || auth.company || '';
+                    } catch (_) { }
+                }
+
+                try {
+                    token = token ||
+                        window.getBackOfficeSessionToken() || '';
+
+                    company = company ||
+                        localStorage.getItem('companyDatabase') ||
+                        localStorage.getItem('companyDb') ||
+                        localStorage.getItem('database') ||
+                        localStorage.getItem('selectedCompany') ||
+                        localStorage.getItem('companyCode') || '';
+                } catch (_) { }
+
+                if (token) {
+                    headers.Authorization = `Bearer ${String(token).replace(/^Bearer\s+/i, '')}`;
+                }
+                if (company) headers['X-Company'] = String(company);
+                return headers;
+            }
+
+            function unwrapArray(payload) {
+                if (Array.isArray(payload)) return payload;
+                if (!payload || typeof payload !== 'object') return [];
+
+                for (const key of ['data', 'items', 'stores', 'results']) {
+                    const actualKey = Object.keys(payload).find(k => k.toLowerCase() === key);
+                    if (actualKey && Array.isArray(payload[actualKey])) return payload[actualKey];
+                }
+                return [];
+            }
+
+            function escapeHtml(value) {
+                return String(value).replace(/[&<>"']/g, ch => ({
+                    '&': '&amp;', '<': '&lt;', '>': '&gt;',
+                    '"': '&quot;', "'": '&#39;'
+                })[ch]);
+            }
+
+            async function loadStores() {
+                const storeFrom = byId('storeFrom');
+                const storeTo = byId('storeTo');
+
+                try {
+                    setStatus('Loading stores...');
+                    const response = await window.backOfficeFetch(`${getApiRoot()}/stores`, {
+                        method: 'GET',
+                        headers: getApiHeaders(),
+                        credentials: 'include'
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`Unable to load stores (${response.status}).`);
+                    }
+
+                    const payload = await response.json();
+                    const stores = unwrapArray(payload).map(store => {
+                        const code = String(
+                            store.code ?? store.Code ??
+                            store.storeCode ?? store.StoreCode ?? ''
+                        ).trim();
+
+                        const name = String(
+                            store.displayName ?? store.DisplayName ??
+                            store.alias ?? store.Alias ??
+                            store.description ?? store.Description ??
+                            store.name ?? store.Name ?? ''
+                        ).trim();
+
+                        return {
+                            value: code,
+                            label: [code, name].filter(Boolean).join(' - ')
+                        };
+                    }).filter(store => store.value);
+
+                    if (!stores.length) throw new Error('No stores were returned by the API.');
+
+                    const options = stores.map(store =>
+                        `<option value="${escapeHtml(store.value)}">${escapeHtml(store.label)}</option>`
+                    ).join('');
+
+                    storeFrom.innerHTML = options;
+                    storeTo.innerHTML = options;
+                    storeFrom.value = stores[0].value;
+                    storeTo.value = stores[stores.length - 1].value;
+                    setStatus('');
+                } catch (error) {
+                    console.error('Store loading failed:', error);
+                    storeFrom.innerHTML = '<option value="">Stores unavailable</option>';
+                    storeTo.innerHTML = '<option value="">Stores unavailable</option>';
+                    setStatus(error.message || 'Unable to load stores.', true);
+                }
+            }
+
+            /* =========================================
+               VAT / TAX CODE LIST - VatController
+            ========================================= */
+
+            async function loadVatTypes() {
+                const taxFrom = byId('taxFrom');
+                const taxTo = byId('taxTo');
+
+                taxFrom.disabled = true;
+                taxTo.disabled = true;
+                taxFrom.replaceChildren(new Option('Loading VAT codes...', ''));
+                taxTo.replaceChildren(new Option('Loading VAT codes...', ''));
+
+                const response = await window.backOfficeFetch(`${getApiRoot()}/vat`, {
+                    method: 'GET',
+                    headers: getApiHeaders(),
+                    credentials: 'include'
+                });
+
+                if (!response.ok)
+                    throw new Error(`Unable to load VAT codes (${response.status}).`);
+
+                const result = await response.json();
+                if (result?.success === false)
+                    throw new Error(result.message || 'Unable to load VAT codes.');
+
+                const taxes = Array.isArray(result?.data) ? result.data : [];
+                if (!taxes.length)
+                    throw new Error('The VAT API returned no tax codes.');
+
+                const items = taxes.map(tax => {
+                    const code = String(tax.taxCode ?? tax.TaxCode ?? '').trim();
+                    const description = String(
+                        tax.taxDescription ?? tax.TaxDescription ?? ''
+                    ).trim();
+                    return {
+                        value: code,
+                        label: [code, description].filter(Boolean).join(' - ')
+                    };
+                }).filter(tax => tax.value);
+
+                if (!items.length)
+                    throw new Error('The VAT API returned no valid tax codes.');
+
+                taxFrom.replaceChildren();
+                taxTo.replaceChildren();
+
+                items.forEach(tax => {
+                    taxFrom.add(new Option(tax.label, tax.value));
+                    taxTo.add(new Option(tax.label, tax.value));
+                });
+
+                taxFrom.selectedIndex = 0;
+                taxTo.selectedIndex = items.length - 1;
+
+                taxFrom.disabled = false;
+                taxTo.disabled = false;
+            }
+
+            /* =========================================
+               CLOSE PAGE
+            ========================================= */
+
+            function closePage() {
+                try {
+                    const frame = window.frameElement;
+                    const parentWindow = window.parent;
+
+                    if (parentWindow && parentWindow !== window) {
+                        try {
+                            const doc = parentWindow.document;
+                            let dialog = frame && frame.closest('dialog');
+
+                            if (!dialog || !dialog.open) {
+                                for (const candidate of doc.querySelectorAll('dialog[open]')) {
+                                    if (frame && candidate.contains(frame)) {
+                                        dialog = candidate;
+                                        break;
+                                    }
+                                }
+                            }
+
+                            if (dialog && dialog.open) {
+                                dialog.close();
+                                
+                                return;
+                            }
+                        } catch (_) { }
+
+                        window.__reportSettingsPost(parentWindow, {
+                            type: 'BACKOFFICE_CLOSE_MODAL',
+                            modal: 'taxreport'
+                        }, '*');
+
+                        window.__reportSettingsPost(parentWindow, {
+                            type: 'BACKOFFICE_CLOSE_MODAL',
+                            modal: 'tax-report'
+                        }, '*');
+
+                        window.__reportSettingsPost(parentWindow, {
+                            type: 'BACKOFFICE_CLOSE_REPORT',
+                            report: 'tax-report',
+                            action: 'close'
+                        }, '*');
+                    }
+                } catch (error) {
+                    console.error('Unable to close report:', error);
+                }
+            }
+
+            byId('closeButton').addEventListener('click', closePage);
+            byId('cancelButton').addEventListener('click', closePage);
+
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape') {
+                    event.preventDefault();
+                    closePage();
+                } else if (event.key === 'Enter' &&
+                    document.activeElement?.tagName === 'INPUT') {
+                    event.preventDefault();
+                    submitReport();
+                }
+            });
+
+            /* =========================================
+               SUBMIT REPORT
+            ========================================= */
+
+            function submitReport() {
+                const storeFrom=byId('storeFrom').value,storeTo=byId('storeTo').value,taxFrom=byId('taxFrom').value,taxTo=byId('taxTo').value,taxPeriodId=Number(byId('taxPeriod').value);
+                if(!storeFrom||!storeTo||!taxFrom||!taxTo||!taxPeriodId) return setStatus('Select a store range, tax code range and tax period.',true);
+                if(storeFrom>storeTo||taxFrom>taxTo) return setStatus('The From value cannot exceed the To value.',true);
+                window.__reportSettingsPost(window.parent, {type:'BACKOFFICE_TAX_REPORT_SUBMIT',storeFrom,storeTo,taxFrom,taxTo,taxPeriodId,printTo:byId('printTo').value},location.origin);
+                setStatus('Opening report...');
+            }
+
+            byId('okButton').addEventListener('click', submitReport);
+            Promise.allSettled([loadStores(), loadPeriods(), loadVatTypes()]).then(results => {
+                const failed = results.find(result => result.status === 'rejected');
+                if (failed) {
+                    console.error('Tax Report filter loading failed:', failed.reason);
+                    setStatus(failed.reason?.message || 'Unable to load all report filters.', true);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

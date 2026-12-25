@@ -1,0 +1,2742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll Management | IQora</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy2: #243d63;
+            --gold: #c99535;
+            --bg: #f2f5f9;
+            --white: #fff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #718096;
+            --green: #16845b;
+            --red: #c74755;
+            --amber: #a56b16;
+            --purple: #7457c5;
+            --shadow: 0 3px 12px rgba(23,43,77,.06)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text)
+        }
+
+        .page {
+            max-width: 1600px;
+            margin: auto;
+            padding: 20px
+        }
+
+        .header, .panel, .kpi {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            box-shadow: var(--shadow)
+        }
+
+        .header {
+            padding: 17px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 15px
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            margin-bottom: 5px
+        }
+
+        h1 {
+            font-size: 22px;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin: 0 0 4px
+        }
+
+        .subtitle, .panel-sub {
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .status {
+            background: #e8f5ef;
+            color: var(--green);
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700
+        }
+
+        .close {
+            height: 31px;
+            width: 31px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: white;
+            font-size: 17px;
+            color: #64748b;
+            cursor: pointer
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(5,1fr);
+            gap: 11px;
+            margin-bottom: 14px
+        }
+
+        .kpi {
+            padding: 13px 14px;
+            min-width: 0
+        }
+
+        .kpi-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 650
+        }
+
+        .kpi-icon {
+            width: 27px;
+            height: 27px;
+            border-radius: 7px;
+            background: #eef2f8;
+            color: light-dark(var(--erp-text), var(--navy));
+            display: grid;
+            place-items: center;
+            font-size: 14px
+        }
+
+        .kpi-value {
+            font-size: 20px;
+            font-weight: 750;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin: 8px 0 3px
+        }
+
+        .kpi-foot {
+            font-size: 10px;
+            color: var(--muted)
+        }
+
+        .panel {
+            margin-bottom: 14px;
+            overflow: hidden
+        }
+
+        .panel-head {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .panel-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .panel-sub {
+            margin-top: 3px
+        }
+
+        .panel-body {
+            padding: 14px 16px
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        #overview.tab-content {
+            display: block;
+        }
+
+        .tabs {
+            display: flex;
+            width: 100%;
+            overflow: auto;
+            background: #f8fafc;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .tab {
+            flex: 1;
+            min-width: 115px;
+            padding: 12px 8px;
+            border: 0;
+            border-bottom: 3px solid transparent;
+            background: transparent;
+            color: #64748b;
+            font-weight: 700;
+            font-size: 11px;
+            white-space: nowrap;
+            cursor: pointer
+        }
+
+            .tab.active {
+                color: light-dark(var(--erp-text), var(--navy));
+                background: #fff;
+                border-bottom-color: var(--gold)
+            }
+
+        .btn {
+            height: 31px;
+            padding: 0 12px;
+            border: 1px solid #d6deea;
+            border-radius: 6px;
+            background: #fff;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 11px;
+            font-weight: 650;
+            cursor: pointer
+        }
+
+            .btn.primary {
+                background: var(--navy);
+                color: #fff;
+                border-color: var(--navy)
+            }
+
+            .btn.gold {
+                background: var(--gold);
+                color: #fff;
+                border-color: var(--gold)
+            }
+
+            .btn.danger {
+                color: var(--red);
+                border-color: #efcbd0
+            }
+
+            .btn:hover {
+                filter: brightness(.97)
+            }
+
+
+        .component-toolbar {
+            display: flex;
+            gap: 8px;
+            align-items: end;
+            flex-wrap: wrap;
+            margin-bottom: 12px
+        }
+
+            .component-toolbar .field {
+                min-width: 180px;
+                flex: 1
+            }
+
+        .check-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 10px;
+            margin-top: 8px
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #526176;
+            font-size: 10px;
+            font-weight: 650
+        }
+
+            .check-item input {
+                width: 14px;
+                height: 14px;
+                margin: 0
+            }
+
+        .component-modal {
+            }
+
+        @media(max-width:650px) {
+            .check-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr auto;
+            gap: 9px;
+            align-items: end
+        }
+
+        .field label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            color: #526176;
+            margin-bottom: 5px
+        }
+
+        input, select, textarea {
+            width: 100%;
+            height: 32px;
+            border: 1px solid #d7dee8;
+            border-radius: 6px;
+            padding: 0 9px;
+            background: #fff;
+            color: var(--text);
+            font: inherit;
+            outline: none
+        }
+
+            input:focus, select:focus, textarea:focus {
+                border-color: #8aa0c1;
+                box-shadow: 0 0 0 2px rgba(36,61,99,.07)
+            }
+
+            input[type=checkbox] {
+                width: 14px;
+                height: 14px;
+                vertical-align: middle
+            }
+
+        .grid-wrap {
+            overflow: auto
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 900px
+        }
+
+        thead th {
+            background: #f3f6fa;
+            color: #526176;
+            font-size: 10px;
+            text-align: left;
+            padding: 10px 9px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap
+        }
+
+        tbody td {
+            padding: 9px;
+            border-bottom: 1px solid #edf1f6;
+            font-size: 11px;
+            white-space: nowrap
+        }
+
+        tbody tr:hover {
+            background: #fbfcfe
+        }
+
+        .right {
+            text-align: right;
+            font-variant-numeric: tabular-nums
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .strong {
+            font-weight: 700;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 9px;
+            font-weight: 700;
+            white-space: nowrap
+        }
+
+        .green {
+            background: #e8f5ef;
+            color: #16845b
+        }
+
+        .amber {
+            background: #fff3df;
+            color: #94651a
+        }
+
+        .red {
+            background: #fff0f1;
+            color: #b42332
+        }
+
+        .blue {
+            background: #eaf2fb;
+            color: #28639a
+        }
+
+        .purple {
+            background: #f0ebfa;
+            color: #6849ae
+        }
+
+        .link {
+            color: #245b94;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .employee {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .avatar {
+            width: 29px;
+            height: 29px;
+            border-radius: 50%;
+            background: #e9eef6;
+            color: light-dark(var(--erp-text), var(--navy));
+            display: grid;
+            place-items: center;
+            font-weight: 750;
+            flex-shrink: 0
+        }
+
+        .employee-name {
+            font-weight: 700;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .employee-sub {
+            font-size: 9px;
+            color: var(--muted);
+            margin-top: 2px
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 14px
+        }
+
+        .summary-list {
+            display: grid;
+            gap: 11px
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 11px
+        }
+
+            .summary-row span:first-child {
+                color: var(--muted)
+            }
+
+        .progress {
+            height: 7px;
+            background: #edf1f6;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 6px
+        }
+
+            .progress span {
+                display: block;
+                height: 100%;
+                background: var(--gold);
+                border-radius: 10px
+            }
+
+        .notice {
+            padding: 10px 12px;
+            background: #fff8e9;
+            border: 1px solid #f0dfb8;
+            border-radius: 7px;
+            color: #805b1c;
+            font-size: 10px;
+            line-height: 1.5
+        }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #0f172a70;
+            z-index: 5;
+            align-items: center;
+            justify-content: center;
+            padding: 18px
+        }
+
+            .modal-backdrop.show {
+                display: flex
+            }
+
+        .modal {
+            background: #fff;
+            border-radius: 12px;
+
+            overflow: auto;
+            box-shadow: 0 15px 45px #0f172a33
+        }
+
+        .modal-head, .modal-foot {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .modal-foot {
+            border-top: 1px solid var(--border);
+            border-bottom: 0;
+            justify-content: flex-end;
+            gap: 8px
+        }
+
+        .modal-body {
+            padding: 17px 18px
+        }
+
+        .x {
+            border: 0;
+            background: none;
+            font-size: 20px;
+            color: #64748b;
+            cursor: pointer
+        }
+
+
+        .payment-entry-modal {
+
+
+        }
+
+            .payment-entry-modal .modal-head {
+                background: #f8fafc;
+                border-radius: 12px 12px 0 0;
+            }
+
+                .payment-entry-modal .modal-head strong {
+                    color: light-dark(var(--erp-text), var(--navy));
+                    font-size: 14px;
+                }
+
+            .payment-entry-modal .modal-body {
+                padding: 20px;
+            }
+
+            .payment-entry-modal .field {
+                margin-bottom: 14px;
+            }
+
+                .payment-entry-modal .field label {
+                    font-size: 11px;
+                }
+
+            .payment-entry-modal input, .payment-entry-modal textarea {
+                height: 38px;
+                font-size: 12px;
+            }
+
+            .payment-entry-modal textarea {
+                height: auto;
+                min-height: 76px;
+                padding: 9px;
+                resize: vertical;
+            }
+
+            .payment-entry-modal .payment-help {
+                color: var(--muted);
+                font-size: 10px;
+                margin: -5px 0 14px;
+                line-height: 1.5;
+            }
+
+            .payment-entry-modal .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+            }
+
+                .payment-entry-modal .btn.primary:hover {
+                    background: var(--navy2);
+                }
+
+            .payment-entry-modal .form-error {
+                display: none;
+                margin-top: 10px;
+                color: var(--red);
+                font-size: 11px;
+            }
+
+                .payment-entry-modal .form-error.show {
+                    display: block;
+                }
+
+        .ledger-account-field {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) auto;
+            gap: 6px;
+            align-items: center
+        }
+
+            .ledger-account-field input {
+                background: #f8fafc;
+                cursor: pointer
+            }
+
+            .ledger-account-field .btn {
+                min-width: 76px;
+                white-space: nowrap
+            }
+
+        .ledger-account-description {
+            display: block;
+            min-height: 14px;
+            margin-top: 4px;
+            color: #718096;
+            font-size: 9px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap
+        }
+        /* Payroll GL picker styled to match the Cashbook General Ledger Account Listing */
+        #ledgerAccountLookup {
+            z-index: 30;
+            padding: 18px 24px
+        }
+
+            #ledgerAccountLookup .modal {
+
+
+                display: flex;
+                flex-direction: column;
+                overflow: hidden;
+                border-radius: 10px
+            }
+
+            #ledgerAccountLookup .modal-head {
+                min-height: 42px;
+                padding: 8px 12px;
+                gap: 12px;
+                border-bottom: 1px solid #dce4ee
+            }
+
+                #ledgerAccountLookup .modal-head > div {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px
+                }
+
+            #ledgerAccountLookup .ledger-lookup-icon {
+                width: 28px;
+                height: 28px;
+                flex: 0 0 28px;
+                display: grid;
+                place-items: center;
+                border-radius: 8px;
+                color: #c88719;
+                background: #fff4e5;
+                font-size: 15px;
+                font-weight: 800
+            }
+
+            #ledgerAccountLookup #ledgerLookupTitle {
+                color: #10284c;
+                font-size: 12px;
+                font-weight: 750
+            }
+
+            #ledgerAccountLookup .modal-head .muted {
+                display: none
+            }
+
+            #ledgerAccountLookup .x {
+                font-size: 18px;
+                line-height: 1;
+                padding: 3px 8px
+            }
+
+            #ledgerAccountLookup .modal-body {
+                min-height: 0;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                padding: 10px 11px 7px
+            }
+
+        .ledger-lookup-toolbar {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) auto;
+            gap: 8px;
+            align-items: center
+        }
+
+        #ledgerAccountLookup .ledger-lookup-toolbar .field label {
+            display: none
+        }
+
+        #ledgerAccountSearch {
+            height: 34px;
+            border: 1px solid #e69a24;
+            border-radius: 7px;
+            padding: 7px 11px;
+            font-size: 11px;
+            box-shadow: none
+        }
+
+            #ledgerAccountSearch:focus {
+                border-color: #d98a12;
+                outline: 0;
+                box-shadow: 0 0 0 2px rgba(217,138,18,.12)
+            }
+
+        #ledgerAccountCount {
+            white-space: nowrap;
+            font-size: 9px;
+            color: #64748b
+        }
+
+        .ledger-lookup-table-wrap {
+            min-height: 180px;
+            height: min(62vh,570px);
+            max-height: 62vh;
+            overflow: auto;
+            border: 1px solid #dce4ee;
+            border-radius: 6px
+        }
+
+        .ledger-lookup-table {
+            width: 100%;
+            min-width: 620px;
+            border-collapse: collapse;
+            table-layout: fixed
+        }
+
+            .ledger-lookup-table th {
+                position: sticky;
+                top: 0;
+                z-index: 1;
+                height: 34px;
+                background: #edf2f8;
+                color: #10284c;
+                text-align: left;
+                padding: 7px 9px;
+                font-size: 10px;
+                font-weight: 750;
+                border-bottom: 1px solid #cbd7e5
+            }
+
+            .ledger-lookup-table td {
+                height: 30px;
+                padding: 6px 9px;
+                border-top: 1px solid #e5ebf2;
+                font-size: 10px;
+                color: #18365d;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis
+            }
+
+            .ledger-lookup-table tbody tr {
+                cursor: pointer
+            }
+
+                .ledger-lookup-table tbody tr:nth-child(even) {
+                    background: #f3f6fa
+                }
+
+                .ledger-lookup-table tbody tr:hover, .ledger-lookup-table tbody tr.selected {
+                    background: #dce7f5;
+                    outline: 1px solid #a9bfdc;
+                    outline-offset: -1px
+                }
+
+            .ledger-lookup-table th:nth-child(1), .ledger-lookup-table td:nth-child(1) {
+                width: 13%
+            }
+
+            .ledger-lookup-table th:nth-child(2), .ledger-lookup-table td:nth-child(2) {
+                width: 57%
+            }
+
+            .ledger-lookup-table th:nth-child(3), .ledger-lookup-table td:nth-child(3) {
+                width: 18%
+            }
+
+            .ledger-lookup-table th:nth-child(4), .ledger-lookup-table td:nth-child(4) {
+                width: 12%
+            }
+
+        .ledger-lookup-status {
+            color: #6b7f9d;
+            font-size: 9px;
+            min-height: 13px;
+            padding: 0 1px
+        }
+
+        #ledgerAccountLookup .modal-foot {
+            min-height: 42px;
+            padding: 7px 11px;
+            border-top: 1px solid #dce4ee;
+            gap: 8px
+        }
+
+            #ledgerAccountLookup .modal-foot .btn {
+                min-height: 32px;
+                padding: 6px 14px;
+                font-size: 10px
+            }
+
+        #ledgerAccountLookup #useLedgerAccountButton {
+            min-width: 100px
+        }
+
+        @media(max-width:650px) {
+            #ledgerAccountLookup {
+                padding: 8px
+            }
+
+                #ledgerAccountLookup .modal {
+                    }
+
+            .ledger-lookup-table-wrap {
+                height: 52vh;
+                max-height: 52vh
+            }
+
+            .ledger-lookup-toolbar {
+                grid-template-columns: minmax(0,1fr) auto
+            }
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 11px 12px
+        }
+
+        .field.full {
+            grid-column: 1/-1
+        }
+
+        .section-title {
+            font-size: 12px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 750;
+            margin: 0 0 12px
+        }
+
+        .message {
+            display: none;
+            margin-top: 10px;
+            padding: 9px 11px;
+            border-radius: 6px;
+            font-size: 11px
+        }
+
+            .message.show {
+                display: block
+            }
+
+            .message.ok {
+                background: #eaf6f0;
+                color: #14734f
+            }
+
+            .message.err {
+                background: #fff0f1;
+                color: #b42332
+            }
+
+        .slip {
+            border: 1px solid var(--border);
+            padding: 20px;
+            max-width: 720px;
+            margin: auto
+        }
+
+        .slip-head {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--navy);
+            padding-bottom: 12px;
+            margin-bottom: 14px
+        }
+
+        .slip h2 {
+            font-size: 17px;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin: 0
+        }
+
+        .slip-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 22px;
+            margin-bottom: 15px
+        }
+
+        .slip-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 0;
+            border-bottom: 1px solid #edf1f6
+        }
+
+        .net {
+            background: #eef3f8;
+            padding: 12px;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 800;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 14px;
+            margin-top: 12px
+        }
+
+        @media(max-width:1000px) {
+            .kpis {
+                grid-template-columns: repeat(3,1fr)
+            }
+
+            .overview-grid {
+                grid-template-columns: 1fr
+            }
+
+            .filters {
+                grid-template-columns: repeat(2,1fr)
+            }
+        }
+
+        @media(max-width:650px) {
+            .page {
+                padding: 10px
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2,1fr)
+            }
+
+            .header {
+                align-items: flex-start
+            }
+
+            .filters, .form-grid {
+                grid-template-columns: 1fr
+            }
+
+            .tab {
+                min-width: 120px
+            }
+        }
+
+        .btn-sm {
+            padding: 5px 9px;
+            font-size: 10px;
+            line-height: 1.2;
+            white-space: nowrap
+        }
+
+
+
+        /* Tax year and SARS tax-table management */
+        .tax-management {
+            margin-top: 20px;
+        }
+
+            .tax-management .tax-toolbar {
+                display: flex;
+                gap: 9px;
+                align-items: end;
+                flex-wrap: wrap;
+                margin-bottom: 12px;
+            }
+
+                .tax-management .tax-toolbar .field {
+                    min-width: 190px;
+                    flex: 1;
+                }
+
+        .tax-status-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #f8fafc;
+            margin-bottom: 12px;
+        }
+
+        .tax-status-title {
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 750;
+            font-size: 11px;
+        }
+
+        .tax-status-detail {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 4px;
+            line-height: 1.45;
+        }
+
+        .tax-actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .tax-automation {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 13px 14px;
+            margin-top: 14px;
+        }
+
+        .tax-automation-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .tax-automation-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 10px;
+            align-items: end;
+            margin-top: 12px;
+        }
+
+            .tax-automation-grid .field {
+                min-width: 0;
+            }
+
+        .tax-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 11px;
+        }
+
+            .tax-toggle input {
+                width: 15px;
+                height: 15px;
+            }
+
+        @media(max-width:700px) {
+            .tax-automation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tax-status-card {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+    <style>
+        /* Shared BackOffice confirmation dialog — matched to Process Customer */
+
+        .confirm-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15,27,46,.38);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10010;
+            padding: 18px
+        }
+
+            .confirm-overlay.show {
+                display: flex
+            }
+
+        .confirm-dialog {
+
+            background: #fff;
+            border: 1px solid #dbe3ee;
+            border-radius: 10px;
+            box-shadow: 0 18px 55px rgba(15,27,46,.22);
+            overflow: hidden;
+            animation: confirmIn .14s ease-out
+        }
+
+        @keyframes confirmIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px) scale(.985)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        .confirm-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 17px 10px
+        }
+
+        .confirm-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #fff4e5;
+            color: #bd7b16;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex: none
+        }
+
+        .confirm-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #172b4d
+        }
+
+        .confirm-message {
+            padding: 0 17px 17px 57px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.55
+        }
+
+        .confirm-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 11px 15px;
+            background: #f8fafc;
+            border-top: 1px solid #e8edf3
+        }
+
+            .confirm-actions button {
+                height: 31px;
+                padding: 0 13px;
+                border-radius: 6px;
+                font: 600 11px "Segoe UI",Arial,sans-serif;
+                cursor: pointer
+            }
+
+        .confirm-cancel {
+            background: #fff;
+            border: 1px solid #d7e0eb;
+            color: #334155
+        }
+
+        .confirm-ok {
+            background: #c74755;
+            border: 1px solid #c74755;
+            color: #fff
+        }
+
+        .confirm-actions button:focus-visible {
+            outline: 2px solid #8aa9d6;
+            outline-offset: 2px
+        }
+    </style>
+    <style>
+        #deleteConfirmOverlay {
+            z-index: 30000
+        }
+
+            #deleteConfirmOverlay .confirm-dialog {
+                position: relative
+            }
+    </style>
+    <style>
+
+        /* Tax Profile modal: compact desktop layout with no internal scrollbar */
+        #taxProfileModal {
+            padding: 16px;
+        }
+
+            #taxProfileModal .modal {
+
+
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+            }
+
+            #taxProfileModal .modal-head {
+                flex: 0 0 auto;
+                padding: 10px 18px;
+            }
+
+            #taxProfileModal .modal-body {
+                flex: 0 0 auto;
+                overflow: visible;
+                padding: 11px 18px 12px;
+            }
+
+            #taxProfileModal .modal-foot {
+                flex: 0 0 auto;
+                padding: 9px 18px;
+            }
+
+            #taxProfileModal .form-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 8px 12px;
+            }
+
+            #taxProfileModal .section-title {
+                margin-bottom: 8px;
+            }
+
+            #taxProfileModal .field label {
+                margin-bottom: 3px;
+            }
+
+            #taxProfileModal input,
+            #taxProfileModal select {
+                height: 30px;
+            }
+
+            #taxProfileModal textarea {
+                height: 48px;
+                min-height: 48px;
+                padding: 6px 9px;
+            }
+
+            #taxProfileModal .notice {
+                padding: 8px 10px;
+                line-height: 1.4;
+                font-size: 9.5px;
+            }
+
+            #taxProfileModal .modal-body > .section-title[style] {
+                margin-top: 13px !important;
+            }
+
+        @media (max-width: 900px) {
+            #taxProfileModal .form-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 650px) {
+            #taxProfileModal {
+                padding: 8px;
+            }
+
+                #taxProfileModal .modal {
+
+
+                }
+
+                #taxProfileModal .form-grid {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+
+                #taxProfileModal .modal-head,
+                #taxProfileModal .modal-body,
+                #taxProfileModal .modal-foot {
+                    padding-left: 12px;
+                    padding-right: 12px;
+                }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="payroll-dark-theme-visibility-fix">
+        /* Keep payroll summary values readable on the dark ERP workspace. */
+        .kpi .kpi-value,
+        .kpi-value {
+            color: light-dark(var(--erp-text), #f3f7fb) !important;
+        }
+
+        .kpi .kpi-top {
+            color: light-dark(var(--erp-muted), #c3d1dc) !important;
+        }
+
+        .kpi .kpi-foot {
+            color: light-dark(var(--erp-muted), #c3d1dc) !important;
+        }
+
+        .kpi .kpi-icon {
+            background: #e7eef5 !important;
+            color: #243b4b !important;
+        }
+
+        /* Workspace badge: retain a dark-theme contrast rather than pale text
+           on a pale background. */
+        .header .status {
+            background: light-dark(var(--erp-surface), #123f3a) !important;
+            color: light-dark(var(--erp-muted), #8ce0c2) !important;
+            border: 1px solid #1c6658 !important;
+        }
+
+        /* Payroll tabs follow the Customer Information tab appearance:
+           selected = dark outlined tab; unselected = lighter slate tab. */
+        .tabs {
+            display: flex !important;
+            gap: 4px !important;
+            padding: 4px 4px 0 !important;
+            background: light-dark(var(--erp-row-selected), #1b2d3b) !important;
+            border: 1px solid light-dark(var(--erp-border), #344b5b) !important;
+            border-bottom: 1px solid light-dark(var(--erp-border), #405666) !important;
+            border-radius: 8px !important;
+        }
+
+            .tabs .tab {
+                flex: 1 1 0 !important;
+                min-width: 115px !important;
+                color: light-dark(var(--erp-text), #edf4fa) !important;
+                background: light-dark(var(--erp-surface), #293f4f) !important;
+                border: 1px solid light-dark(var(--erp-border), #344b5b) !important;
+                border-bottom: 1px solid light-dark(var(--erp-border), #344b5b) !important;
+                border-radius: 6px 6px 0 0 !important;
+                box-shadow: none !important;
+            }
+
+                .tabs .tab.active,
+                .tabs .tab[aria-selected="true"] {
+                    color: light-dark(var(--erp-text), #ffffff) !important;
+                    background: light-dark(var(--erp-row-selected), #1b2d3b) !important;
+                    border: 1px solid light-dark(var(--erp-border), #405666) !important;
+                    border-bottom-color: light-dark(var(--erp-border), #1b2d3b) !important;
+                    box-shadow: none !important;
+                }
+
+                .tabs .tab:hover:not(.active) {
+                    color: light-dark(var(--erp-text), #ffffff) !important;
+                    background: light-dark(var(--erp-surface-raised), #314b5d) !important;
+                }
+
+        /* Employee names and secondary labels were inheriting dark text. */
+        .employee-name,
+        .strong {
+            color: light-dark(var(--erp-text), #f0f5fa) !important;
+        }
+
+        .employee-sub,
+        .muted {
+            color: light-dark(var(--erp-muted), #b8c7d4) !important;
+        }
+    </style>
+
+
+    <style id="payroll-tax-status-dark-fix">
+        /* Tax year status panel: replace the light card with dark-theme styling. */
+        .tax-management .tax-status-card {
+            background: light-dark(var(--erp-surface), #1c303e) !important;
+            border: 1px solid light-dark(var(--erp-border), #405666) !important;
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+
+        .tax-management .tax-status-title {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+            font-weight: 750 !important;
+        }
+
+        .tax-management .tax-status-detail {
+            color: light-dark(var(--erp-muted), #d2dde6) !important;
+        }
+
+        .tax-management .tax-status-card .btn {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+            background: light-dark(var(--erp-surface), #2b4353) !important;
+            border-color: light-dark(var(--erp-border), #496273) !important;
+        }
+
+            .tax-management .tax-status-card .btn.primary {
+                color: #ffffff !important;
+                background: #0788cf !important;
+                border-color: #0788cf !important;
+            }
+
+        .tax-management .tax-status-card .pill {
+            color: #ffffff !important;
+            background: #72521f !important;
+            border: 1px solid #a77a2c !important;
+        }
+    </style>
+
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div class="page">
+        <header class="header"><div><div class="eyebrow">Human Resources & Finance</div><h1>Payroll Management</h1><div class="subtitle">Manage payroll periods, employee earnings, deductions, pay runs and payslips</div></div><div class="toolbar"><span class="status">Payroll Workspace</span><button class="close" title="Close" onclick="window.showAppMessage('Close payroll', 'Close this page from BackOffice navigation.')">×</button></div></header>
+        <section class="kpis">
+            <div class="kpi"><div class="kpi-top">Monthly Gross Payroll <span class="kpi-icon">R</span></div><div class="kpi-value" id="grossKpi">R 0.00</div><div class="kpi-foot">Current payroll period</div></div>
+            <div class="kpi"><div class="kpi-top">Net Pay <span class="kpi-icon">↗</span></div><div class="kpi-value" id="netKpi">R 0.00</div><div class="kpi-foot">After employee deductions</div></div>
+            <div class="kpi"><div class="kpi-top">Employees on Payroll <span class="kpi-icon">♙</span></div><div class="kpi-value" id="employeesKpi">0</div><div class="kpi-foot">Included in current run</div></div>
+            <div class="kpi"><div class="kpi-top">Pending Approval <span class="kpi-icon">◷</span></div><div class="kpi-value" id="pendingKpi">0</div><div class="kpi-foot">Pay run awaiting approval</div></div>
+            <div class="kpi"><div class="kpi-top">Employer Contributions <span class="kpi-icon">＋</span></div><div class="kpi-value" id="employerKpi">R 0.00</div><div class="kpi-foot">Recorded employer contributions</div></div>
+        </section>
+        <section class="panel">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab(this,'overview')">Payroll Overview</button>
+                <button class="tab" onclick="switchTab(this,'payruns')">Pay Runs</button>
+                <button class="tab" onclick="switchTab(this,'employeePayroll')">Employee Payroll</button>
+                <button class="tab" onclick="switchTab(this,'payslips')">Payslips</button>
+                <button class="tab" onclick="switchTab(this,'setup')">Payroll Setup</button>
+            </div>
+            <div id="overview" class="tab-content">
+                <div class="panel-head"><div><div class="panel-title">Payroll Overview</div><div class="panel-sub">Current payroll period and processing summary</div></div><div class="toolbar"><button class="btn" onclick="switchTab(document.querySelectorAll('.tab')[1],'payruns')">View Pay Runs</button><button class="btn primary" onclick="openRunModal()">＋ Create Pay Run</button></div></div>
+                <div class="panel-body"><div class="overview-grid"><div><div class="section-title" id="overviewPeriod">Current Payroll Period</div><div class="summary-list" id="overviewSummary"><div class="summary-row"><span>Gross earnings</span><strong>R 0.00</strong></div><div class="summary-row"><span>Net pay</span><strong>R 0.00</strong></div></div></div><div><div class="section-title">Payroll Processing</div><div class="summary-list"><div class="summary-row"><span>Active employees</span><strong id="overviewEmployees">0</strong></div><div class="summary-row"><span>Runs awaiting approval</span><strong id="overviewPending">0</strong></div><div class="summary-row"><span>Processed runs this month</span><strong id="overviewProcessed">0</strong></div></div></div></div></div>
+            </div>
+            <div id="payruns" class="tab-content" style="display:none">
+                <div class="panel-head"><div><div class="panel-title">Payroll Pay Runs</div><div class="panel-sub">Create and review payroll batches. Submit completed runs to the central Approval Centre.</div></div><div class="toolbar"><button class="btn" onclick="exportTable('payrunTable','pay-runs.csv')">Export CSV</button><button class="btn primary" onclick="openRunModal()">＋ Create Pay Run</button></div></div>
+                <div class="panel-body"><div class="filters" style="grid-template-columns:1.2fr 1fr 1fr auto"><div class="field"><label>Search Pay Runs</label><input id="runSearch" placeholder="Run number or period..." oninput="filterRuns()"></div><div class="field"><label>Payroll Period</label><select id="runPeriod" onchange="filterRuns()"><option value="">All Periods</option></select></div><div class="field"><label>Status</label><select id="runStatus" onchange="filterRuns()"><option value="">All Statuses</option><option>Draft</option><option>Pending Approval</option><option>Approved</option><option>Processed</option></select></div><button class="btn" onclick="resetRunFilters()">Reset</button></div></div>
+                <div class="grid-wrap">
+                    <table id="payrunTable">
+                        <thead><tr><th>Run Number</th><th>Payroll Period</th><th>Pay Date</th><th class="right">Employees</th><th class="right">Gross Pay</th><th class="right">Deductions</th><th class="right">Net Pay</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody id="runRows">
+                            <tr><td colspan="9" class="muted">Loading payroll runs...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="runWorkflowMessage" class="message"></div>
+            </div>
+            <div id="runPreviewModal" class="modal-backdrop"><div class="modal erp-modal" style="overflow:auto"><div class="modal-head"><div><strong>Payroll Calculation Preview</strong><div class="muted">Calculation review · only validated snapshots can be submitted for approval</div></div><button class="btn" onclick="closeRunPreview()">×</button></div><div class="modal-body"><div id="runPreviewContent" class="muted">Select Preview on a draft pay run to view its calculation estimate.</div></div><div class="modal-foot"><button class="btn" onclick="closeRunPreview()">Close</button></div></div></div>
+            <div class="modal-backdrop" id="payrollBankPaymentsModal">
+                <div class="modal erp-modal" style="overflow:auto">
+                    <div class="modal-head">
+                        <div><strong>Payroll Bank Validation & Payment Summary</strong><div class="muted">Review employee banking details and net salaries before preparing a payment batch.</div></div>
+                        <button class="btn" type="button" onclick="closePayrollBankPayments()">×</button>
+                    </div>
+                    <div class="modal-body" id="payrollBankPaymentsContent">
+                        <div class="muted">Select an approved payroll run to validate bank details.</div>
+                    </div>
+                    <div class="modal-foot">
+                        <button class="btn" type="button" onclick="closePayrollBankPayments()">Close</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-backdrop" id="payrollPaymentEntryModal" onclick="if(event.target===this) closePayrollPaymentEntry()">
+                <div class="modal payment-entry-modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="paymentEntryTitle">
+                    <div class="modal-head">
+                        <div><strong id="paymentEntryTitle">Record Employee Payment</strong><div class="muted">Capture the bank settlement details for this employee.</div></div>
+                        <button class="close" type="button" aria-label="Close" onclick="closePayrollPaymentEntry()">×</button>
+                    </div>
+                    <form id="payrollPaymentEntryForm" onsubmit="submitPayrollEmployeePayment(event)">
+                        <div class="modal-body">
+                            <div class="field"><label for="payrollPaymentDate">Payment date <span style="color:var(--red)">*</span></label><input type="date" id="payrollPaymentDate" required></div>
+                            <div class="field"><label for="payrollPaymentReference">Bank transfer reference <span style="color:var(--red)">*</span></label><input type="text" id="payrollPaymentReference" maxlength="100" required placeholder="Enter bank transaction reference"></div>
+                            <div class="field"><label for="payrollPaymentNotes">Notes <span class="muted" style="font-weight:400">(optional)</span></label><textarea id="payrollPaymentNotes" maxlength="500" placeholder="Add any relevant payment notes..."></textarea></div>
+                            <div class="payment-help">Only mark the employee as paid once the bank confirms that the transfer has been settled.</div>
+                            <div id="payrollPaymentEntryError" class="form-error" role="alert"></div>
+                        </div>
+                        <div class="modal-foot"><button class="btn" type="button" onclick="closePayrollPaymentEntry()">Cancel</button><button class="btn primary" id="payrollPaymentSubmitBtn" type="submit">Record Payment</button></div>
+                    </form>
+                </div>
+            </div>
+            <div class="modal-backdrop" id="payrollJournalModal">
+                <div class="modal erp-modal" style="overflow:auto">
+                    <div class="modal-head"><div><strong>Payroll General Ledger Journal</strong><div class="muted">Posted payroll accounting entries</div></div><button class="btn" onclick="closePayrollJournal()">×</button></div>
+                    <div class="modal-body" id="payrollJournalContent"><div class="muted">Select a processed payroll run to view its journal.</div></div>
+                    <div class="modal-foot"><button class="btn" onclick="closePayrollJournal()">Close</button></div>
+                </div>
+            </div>
+            <div id="employeePayroll" class="tab-content" style="display:none">
+                <div class="panel-head"><div><div class="panel-title">Employee Payroll</div><div class="panel-sub">Maintain salary packages and recurring payroll components</div></div><button class="btn primary" onclick="openEmployeePayrollModal()">＋ Add Payroll Record</button></div>
+                <div class="panel-body"><div class="filters" style="grid-template-columns:1.5fr 1fr 1fr auto"><div class="field"><label>Search Employee</label><input id="empSearch" placeholder="Employee name or number..." oninput="filterEmpPayroll()"></div><div class="field"><label>Department</label><select id="empDept" onchange="filterEmpPayroll()"><option value="">All Departments</option></select></div><div class="field"><label>Pay Frequency</label><select id="frequency" onchange="filterEmpPayroll()"><option value="">All Frequencies</option><option>Monthly</option><option>Weekly</option><option>Fortnightly</option></select></div><button class="btn" onclick="empSearch.value=empDept.value=frequency.value='';filterEmpPayroll()">Reset</button></div></div>
+                <div class="grid-wrap">
+                    <table id="empPayrollTable">
+                        <thead><tr><th>Employee</th><th>Employee No.</th><th>Department</th><th>Pay Frequency</th><th class="right">Basic Salary</th><th class="right">Recurring Earnings</th><th class="right">Gross Package</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody id="empPayrollRows">
+                            <tr><td colspan="9" class="muted">Loading employee payroll...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="payslips" class="tab-content" style="display:none">
+                <div class="panel-head">
+                    <div><div class="panel-title">Employee Payslips</div><div class="panel-sub">Generate payslips from processed payroll snapshots and save each as PDF.</div></div>
+                    <div class="toolbar" style="display:flex;gap:8px;align-items:end">
+                        <div class="field" style="min-width:280px;margin:0"><label for="payslipRunSelect">Processed Payroll Run</label><select id="payslipRunSelect"><option value="">Loading processed runs...</option></select></div>
+                        <button class="btn primary" type="button" id="generatePayslipsButton" onclick="generatePayslips()">Generate Payslips</button>
+                        <button class="btn" type="button" onclick="loadPayslips()">Refresh</button>
+                    </div>
+                </div>
+                <div class="panel-body">
+                    <div class="notice">Payslips use the saved employee calculation and component lines from the processed payroll run. Select Download PDF to open the print dialog, then choose <strong>Save as PDF</strong>.</div>
+                    <div id="payslipMessage" class="message"></div>
+                    <div class="grid-wrap" style="margin-top:12px"><table id="payslipTable"><thead><tr><th>Payslip No.</th><th>Employee No.</th><th>Employee</th><th>Payroll Period</th><th>Pay Date</th><th class="right">Gross</th><th class="right">Deductions</th><th class="right">Net Pay</th><th>Generated</th><th>Action</th></tr></thead><tbody id="payslipRows"><tr><td colspan="10" class="muted">Select Payslips to load generated payslips.</td></tr></tbody></table></div>
+                </div>
+            </div>
+            <div id="setup" class="tab-content" style="display:none">
+                <div class="panel-head"><div><div class="panel-title">Payroll Setup</div><div class="panel-sub">Configure payroll periods, statutory items and standard components</div></div><button class="btn primary" onclick="saveSetup()">Save Settings</button></div>
+                <div class="panel-body">
+                    <div class="section-title">Payroll Defaults</div><div class="form-grid">
+                        <div class="field"><label>Default Pay Frequency</label><select id="defaultFrequency"><option>Monthly</option><option>Fortnightly</option><option>Weekly</option></select></div><div class="field"><label>Current Payroll Period</label><input type="month" id="currentPeriod" value="2026-11"></div><div class="field"><label>Default Pay Date</label><input type="number" id="defaultPayDate" min="1" max="31" placeholder="Day of month"></div>
+                        <div class="field"><label>Payroll Clearing Account</label><div class="ledger-account-field"><input id="payrollClearingAccount" placeholder="Search and select GL account" readonly onclick="openLedgerAccountLookup('payrollClearingAccount')" title="Click to search General Ledger accounts"><button type="button" class="btn" onclick="openLedgerAccountLookup('payrollClearingAccount')">⌕ Search</button></div><span class="ledger-account-description" id="payrollClearingAccountDescription">No account selected</span></div><div class="field"><label>Salaries Expense Account</label><div class="ledger-account-field"><input id="salariesExpenseAccount" placeholder="Search and select GL account" readonly onclick="openLedgerAccountLookup('salariesExpenseAccount')" title="Click to search General Ledger accounts"><button type="button" class="btn" onclick="openLedgerAccountLookup('salariesExpenseAccount')">⌕ Search</button></div><span class="ledger-account-description" id="salariesExpenseAccountDescription">No account selected</span></div><div class="field"><label>PAYE Liability Account</label><div class="ledger-account-field"><input id="payeLiabilityAccount" placeholder="Search and select GL account" readonly onclick="openLedgerAccountLookup('payeLiabilityAccount')" title="Click to search General Ledger accounts"><button type="button" class="btn" onclick="openLedgerAccountLookup('payeLiabilityAccount')">⌕ Search</button></div><span class="ledger-account-description" id="payeLiabilityAccountDescription">No account selected</span></div><div class="field"><label>UIF Employee Liability Account</label><div class="ledger-account-field"><input id="uifEmployeeLiabilityAccount" placeholder="Search and select GL account" readonly onclick="openLedgerAccountLookup('uifEmployeeLiabilityAccount')" title="Click to search General Ledger accounts"><button type="button" class="btn" onclick="openLedgerAccountLookup('uifEmployeeLiabilityAccount')">⌕ Search</button></div><span class="ledger-account-description" id="uifEmployeeLiabilityAccountDescription">No account selected</span></div><div class="field"><label>UIF Employer Liability Account</label><div class="ledger-account-field"><input id="uifEmployerLiabilityAccount" placeholder="Search and select GL account" readonly onclick="openLedgerAccountLookup('uifEmployerLiabilityAccount')" title="Click to search General Ledger accounts"><button type="button" class="btn" onclick="openLedgerAccountLookup('uifEmployerLiabilityAccount')">⌕ Search</button></div><span class="ledger-account-description" id="uifEmployerLiabilityAccountDescription">No account selected</span></div><div class="field"><label>SDL Liability Account</label><div class="ledger-account-field"><input id="sdlLiabilityAccount" placeholder="Search and select GL account" readonly onclick="openLedgerAccountLookup('sdlLiabilityAccount')" title="Click to search General Ledger accounts"><button type="button" class="btn" onclick="openLedgerAccountLookup('sdlLiabilityAccount')">⌕ Search</button></div><span class="ledger-account-description" id="sdlLiabilityAccountDescription">No account selected</span></div>
+                    </div>
+                    <div class="panel tax-management">
+                        <div class="panel-head">
+                            <div><div class="panel-title">SARS Tax Brackets & Tax Years</div><div class="panel-sub">Select an existing tax year, prepare the next tax year and manage SARS rate updates.</div></div>
+                            <span class="pill blue" id="taxTableStatusPill">Tax year management</span>
+                        </div>
+                        <div class="panel-body">
+                            <div class="tax-toolbar">
+                                <div class="field">
+                                    <label for="setupTaxYear">Tax Year</label>
+                                    <select id="setupTaxYear" onchange="loadSelectedTaxYear()">
+                                        <option value="2027">2026/2027</option>
+                                        <option value="2028">2027/2028</option>
+                                        <option value="2029">2028/2029</option>
+                                        <option value="2030">2029/2030</option>
+                                        <option value="2031">2030/2031</option>
+                                        <option value="2032">2031/2032</option>
+                                        <option value="2033">2032/2033</option>
+                                        <option value="2034">2033/2034</option>
+                                        <option value="2035">2034/2035</option>
+                                    </select>
+                                </div>
+                                <button type="button" class="btn primary" onclick="loadSelectedTaxYear()">Load Tax Brackets</button>
+                                <button type="button" class="btn" onclick="copyPreviousTaxYear()">Copy Previous Year</button>
+                                <button type="button" class="btn gold" onclick="checkSarsTaxUpdates()">Check SARS Updates</button>
+                            </div>
+                            <div class="tax-status-card">
+                                <div><div class="tax-status-title" id="taxYearStatusTitle">Selected tax year: 2026/2027</div><div class="tax-status-detail" id="taxYearStatusDetail">Load the selected tax year to view its effective dates, bracket configuration and approval status.</div></div>
+                                <div class="tax-actions"><button type="button" class="btn" onclick="reviewTaxYear()">Review Tax Year</button><button type="button" class="btn primary" onclick="saveTaxBrackets()">Save Draft Brackets</button><button type="button" class="btn gold" onclick="activateTaxYear()">Approve & Activate</button></div>
+                            </div>
+                            <div class="grid-wrap">
+                                <table id="taxBracketTable">
+                                    <thead><tr><th>Tax Year</th><th>Taxable Income From</th><th>Taxable Income To</th><th>Base Tax</th><th>Rate</th><th>Excess Over</th></tr></thead>
+                                    <tbody id="taxBracketRows"><tr><td colspan="6" class="muted">Select a tax year and click Load Tax Brackets.</td></tr></tbody>
+                                </table>
+                            </div>
+                            <div id="taxYearMessage" class="message"></div>
+                            <div class="tax-automation">
+                                <div class="tax-automation-head">
+                                    <div><div class="panel-title">Automated SARS Update Checks</div><div class="panel-sub">The server checks the official SARS publication for content changes and creates a draft copy for administrator review. It does not automatically extract or activate tax rates.</div></div>
+                                    <span class="pill amber" id="taxAutomationStatus">Not configured</span>
+                                </div>
+                                <div class="tax-automation-grid">
+                                    <div class="field"><label class="tax-toggle"><input type="checkbox" id="taxAutoCheckEnabled"> Enable automatic update checks</label></div>
+                                    <div class="field"><label for="taxAutoCheckFrequency">Check frequency</label><select id="taxAutoCheckFrequency"><option value="Weekly">Weekly</option><option value="Daily">Daily</option><option value="Monthly">Monthly</option></select></div>
+                                    <div class="field"><label for="taxAutoNotify">Notify payroll administrator</label><select id="taxAutoNotify"><option value="true">Yes</option><option value="false">No</option></select></div>
+                                </div>
+                                <div class="tax-actions" style="margin-top:12px">
+                                    <button type="button" class="btn primary" onclick="saveTaxAutomationSettings()">Save Automation Settings</button>
+                                    <button type="button" class="btn" onclick="loadTaxAutomationSettings()">Refresh Settings</button>
+                                </div>
+                                <div class="tax-status-detail" id="taxAutomationLastRun" style="margin-top:9px">Automatic checks run on the server when enabled. Publication changes are logged and create a review draft; rates must be checked against SARS before activation.</div>
+                            </div>
+                            <div class="notice" style="margin-top:12px">Tax rates retrieved from SARS must remain in Draft until verified and approved. Existing tax years must never be overwritten; historical payroll calculations must continue using the tax table effective on their pay date.</div>
+                        </div>
+                    </div>
+                    <div class="panel" style="margin-top:20px">
+                        <div class="panel-head"><div><div class="panel-title">Payroll Component Management</div><div class="panel-sub">Create and maintain earnings, deductions and employer contributions</div></div><button class="btn primary" onclick="openComponentModal()">＋ Add Component</button></div>
+                        <div class="panel-body">
+                            <div class="component-toolbar">
+                                <div class="field"><label>Search Components</label><input id="componentSearch" placeholder="Code or component name..." oninput="filterComponentMaster()"></div>
+                                <div class="field"><label>Category</label><select id="componentCategoryFilter" onchange="filterComponentMaster()"><option value="">All Categories</option><option value="Earning">Earnings</option><option value="Deduction">Deductions</option><option value="EmployerContribution">Employer Contributions</option></select></div>
+                                <div class="field"><label>Status</label><select id="componentStatusFilter" onchange="filterComponentMaster()"><option value="">All</option><option value="1">Enabled</option><option value="0">Disabled</option></select></div>
+                                <button class="btn" onclick="loadComponentMaster()">Refresh</button>
+                            </div>
+                            <div class="grid-wrap"><table id="componentMasterTable"><thead><tr><th>Code</th><th>Component</th><th>Category</th><th>Calculation</th><th class="right">Default</th><th>Tax Flags</th><th>Status</th><th>Action</th></tr></thead><tbody id="componentMasterRows"><tr><td colspan="8" class="muted">Loading components...</td></tr></tbody></table></div>
+                            <div id="componentMasterMessage" class="message"></div>
+                        </div>
+                    </div>
+                    <div class="section-title" style="margin-top:20px">Statutory Contributions & Deductions</div><div class="grid-wrap">
+                        <table>
+                            <thead><tr><th>Code</th><th>Description</th><th>Category</th><th>Calculation Basis</th><th>Enabled</th></tr></thead>
+                            <tbody id="statutoryRows"><tr><td colspan="5" class="muted">Statutory rates and components are not configured yet.</td></tr></tbody>
+                        </table>
+                    </div><div id="setupMessage" class="message"></div><div class="notice" style="margin-top:14px">SARS 2026/27 values are seeded by migration V040. PAYE is an annualised estimate and requires employee date of birth. Year-to-date tax, tax directives, medical credits, retirement-fund deduction limits and SDL employer exemption checks still require completion before payroll can be approved.</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+
+    <div class="modal-backdrop" id="taxProfileModal">
+        <div class="modal erp-modal">
+            <div class="modal-head"><div><div class="panel-title">Employee Tax Profile & YTD Balances</div><div class="panel-sub" id="taxProfileEmployeeName">Maintain employee SARS details, PAYE information and tax-year opening balances</div></div><button class="x" onclick="closeTaxProfile()">×</button></div>
+            <div class="modal-body">
+                <input type="hidden" id="taxProfileEmployeeId">
+                <div class="section-title">SARS Tax Details</div>
+                <div class="form-grid">
+                    <div class="field"><label>SARS Tax Number <span class="muted">(compliance follow-up)</span></label><input id="taxNumber" maxlength="40" placeholder="Employee tax reference"></div>
+                    <div class="field"><label>Tax Directive Number</label><input id="taxDirectiveNumber" maxlength="80" placeholder="If applicable"></div>
+                    <div class="field"><label>Directive PAYE Amount (per period)</label><input id="taxDirectivePayeAmount" type="number" min="0" step="0.01" placeholder="Leave blank if not applicable"></div>
+                    <div class="field"><label>Additional PAYE (per period)</label><input id="additionalPayePerPeriod" type="number" min="0" step="0.01" value="0"></div>
+                    <div class="field"><label>Medical Scheme Members</label><input id="medicalSchemeMemberCount" type="number" min="0" max="20" value="0"></div>
+                    <div class="field"><label>Medical Scheme Dependants</label><input id="medicalSchemeDependantCount" type="number" min="0" max="20" value="0"></div>
+                    <div class="field"><label>Monthly Retirement Fund Contribution</label><input id="retirementFundContributionMonthly" type="number" min="0" step="0.01" value="0"></div>
+                </div>
+                <div class="section-title" style="margin-top:18px">Tax Year Opening Balances</div>
+                <div id="taxYtdStatus" class="notice" style="margin:8px 0 12px">Load the employee's opening balances for the selected tax year.</div>
+                <div class="form-grid">
+                    <div class="field"><label>Tax Year</label><select id="taxYtdYear"><option value="2027">2026/2027</option></select></div>
+                    <div class="field"><label>Completed Pay Periods Before This Run</label><input id="taxYtdPeriods" type="number" min="0" max="51" value="0"></div>
+                    <div class="field"><label>Taxable Remuneration YTD (R)</label><input id="taxYtdRemuneration" type="number" min="0" step="0.01" value="0"></div>
+                    <div class="field"><label>PAYE Paid YTD (R)</label><input id="taxYtdPaye" type="number" min="0" step="0.01" value="0"></div>
+                    <div class="field"><label>Employee UIF Paid YTD (R)</label><input id="taxYtdUif" type="number" min="0" step="0.01" value="0"></div>
+                    <div class="field"><label>Retirement Contributions YTD (R)</label><input id="taxYtdRetirement" type="number" min="0" step="0.01" value="0"></div>
+                    <div class="field"><label>Medical Scheme Fees YTD (R)</label><input id="taxYtdMedical" type="number" min="0" step="0.01" value="0"></div>
+                </div>
+                <div class="field" style="margin-top:12px"><label>Notes</label><textarea id="taxProfileNotes" rows="2" placeholder="Source of opening balances or tax profile notes"></textarea></div>
+                <div class="notice" style="margin-top:12px">Year-to-date balances must represent amounts accumulated before the pay run being previewed. Medical scheme credits and retirement deduction limits are recorded but are not yet applied to PAYE. A tax directive amount overrides the standard PAYE estimate for this period; verify its validity before use.</div>
+                <div id="taxProfileMessage" class="message"></div>
+            </div>
+            <div class="modal-foot"><button class="btn" onclick="closeTaxProfile()">Cancel</button><button class="btn primary" onclick="saveTaxProfile()">Save Tax Profile & YTD</button></div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="componentModal">
+        <div class="modal component-modal erp-modal">
+            <div class="modal-head"><div><div class="panel-title" id="componentModalTitle">Add Payroll Component</div><div class="panel-sub">Define how this item is classified and configured for payroll</div></div><button class="x" onclick="closeComponentModal()">×</button></div>
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="field"><label>Component Code *</label><input id="componentCode" maxlength="40" placeholder="e.g. TRANSPORT"></div>
+                    <div class="field"><label>Component Name *</label><input id="componentName" maxlength="150" placeholder="e.g. Transport Allowance"></div>
+                    <div class="field"><label>Category *</label><select id="componentCategory"><option value="Earning">Earning</option><option value="Deduction">Deduction</option><option value="EmployerContribution">Employer Contribution</option></select></div>
+                    <div class="field"><label>Calculation Method *</label><select id="componentMethod" onchange="toggleComponentBasis()"><option value="FixedAmount">Fixed Amount</option><option value="Percentage">Percentage</option><option value="Manual">Manual</option><option value="Statutory">Statutory</option></select></div>
+                    <div class="field"><label>Default Amount / Rate</label><input id="componentDefaultValue" type="number" min="0" step="0.0001" placeholder="Optional"></div>
+                    <div class="field" id="componentBasisField"><label>Percentage Basis</label><select id="componentBasis"><option value="">Not applicable</option><option value="BasicSalary">Basic Salary</option><option value="GrossEarnings">Gross Earnings</option><option value="TaxableIncome">Taxable Income</option><option value="FixedBase">Fixed Base</option></select></div>
+                    <div class="field"><label>General Ledger Account</label><div class="ledger-account-field"><input id="componentGlAccount" maxlength="80" placeholder="Search and select GL account (optional)" readonly onclick="openLedgerAccountLookup('componentGlAccount')" title="Click to search General Ledger accounts"><button type="button" class="btn" onclick="openLedgerAccountLookup('componentGlAccount')">⌕ Search</button></div></div>
+                    <div class="field"><label>Display Order</label><input id="componentDisplayOrder" type="number" min="0" step="1" value="0"></div>
+                </div>
+                <div class="section-title" style="margin-top:16px">Payroll Treatment</div>
+                <div class="check-grid">
+                    <label class="check-item"><input type="checkbox" id="componentTaxable"> Taxable earning</label>
+                    <label class="check-item"><input type="checkbox" id="componentAffectsPaye"> Affects PAYE</label>
+                    <label class="check-item"><input type="checkbox" id="componentAffectsUif"> Affects UIF</label>
+                    <label class="check-item"><input type="checkbox" id="componentAffectsSdl"> Affects SDL</label>
+                    <label class="check-item"><input type="checkbox" id="componentStatutory"> Statutory component</label>
+                    <label class="check-item"><input type="checkbox" id="componentEnabled" checked> Enabled</label>
+                </div>
+                <div class="notice" style="margin-top:14px">Tax and statutory flags determine how the calculation engine will treat this component. Confirm the correct treatment for the applicable South African payroll rules before processing payroll.</div>
+                <div id="componentModalMessage" class="message"></div>
+            </div>
+            <div class="modal-foot"><button class="btn" onclick="closeComponentModal()">Cancel</button><button class="btn primary" id="saveComponentButton" onclick="saveComponentMaster()">Save Component</button></div>
+        </div>
+    </div>
+    <div class="modal-backdrop" id="runModal">
+        <div class="modal erp-modal">
+            <div class="modal-head"><div><div class="panel-title">Create Payroll Pay Run</div><div class="panel-sub">Set up a payroll batch for processing</div></div><button class="x" onclick="closeRunModal()">×</button></div><div class="modal-body">
+                <div class="form-grid">
+                    <div class="field"><label>Payroll Period *</label><input id="newPeriod" type="month"></div><div class="field"><label>Pay Date *</label><input id="newPayDate" type="date"></div><div class="field"><label>Pay Frequency</label><select id="newFrequency"><option>Monthly</option><option>Fortnightly</option><option>Weekly</option></select></div>
+                    <div class="field full"><label>Run Description</label><input id="runDescription" placeholder="e.g. December monthly payroll"></div>
+                </div><div class="notice" style="margin-top:14px">A payroll period will be created if it does not already exist. This action creates a Draft run only; it does not calculate, approve or post payroll.</div><div id="runMessage" class="message"></div>
+            </div><div class="modal-foot"><button class="btn" onclick="closeRunModal()">Cancel</button><button class="btn primary" onclick="createPayRun()">Create Draft Run</button></div>
+        </div>
+    </div>
+    <div class="modal-backdrop" id="payrollModal">
+        <div class="modal erp-modal">
+            <div class="modal-head"><div><div class="panel-title">Employee Payroll Record</div><div class="panel-sub">Maintain employee basic salary and pay frequency</div></div><button class="x" onclick="closePayrollModal()">×</button></div><div class="modal-body">
+                <div class="form-grid">
+                    <div class="field"><label>Employee *</label><select id="payEmployee"><option value="">Loading employees...</option></select></div><div class="field"><label>Pay Frequency</label><select id="payFrequency"><option>Monthly</option><option>Fortnightly</option><option>Weekly</option></select></div><div class="field"><label>Effective From *</label><input type="date" id="effectiveFrom"></div>
+                    <div class="field"><label>Basic Salary (R) *</label><input type="number" min="0" step=".01" id="basicSalary"></div><div class="field full"><label>Notes</label><input id="salaryNotes" placeholder="Reason for salary change (optional)"></div>
+                </div>
+                <div class="section-title" style="margin-top:18px">Recurring Payroll Components</div>
+                <div class="form-grid" style="grid-template-columns:1.5fr 1fr 1fr auto;align-items:end">
+                    <div class="field"><label>Component</label><select id="employeeComponentSelect"><option value="">Select component</option></select></div>
+                    <div class="field"><label>Calculation Method</label><select id="employeeComponentMethod"><option value="FixedAmount">Fixed Amount</option><option value="Percentage">Percentage</option><option value="Manual">Manual</option><option value="Statutory">Statutory</option></select></div>
+                    <div class="field"><label>Amount / Rate</label><input type="number" id="employeeComponentAmount" min="0" step="0.0001" value="0"></div>
+                    <button class="btn" type="button" onclick="addEmployeeComponentDraft()">＋ Add</button>
+                </div>
+                <div class="grid-wrap" style="margin-top:10px"><table style="min-width:600px"><thead><tr><th>Component</th><th>Category</th><th>Method</th><th class="right">Amount / Rate</th><th></th></tr></thead><tbody id="employeeComponentDraftRows"><tr><td colspan="5" class="muted">No components added.</td></tr></tbody></table></div>
+                <div class="muted" style="font-size:10px;margin-top:7px">Components are saved with the same effective date as the salary record. Percentage components store the configured rate; payroll calculations will apply the component's basis later.</div>
+                <div id="payrollMessage" class="message"></div>
+            </div><div class="modal-foot"><button class="btn" onclick="closePayrollModal()">Cancel</button><button class="btn primary" onclick="savePayrollRecord()">Save Payroll Record</button></div>
+        </div>
+    </div>
+    <div class="modal-backdrop" id="ledgerAccountLookup" onclick="if(event.target===this)closeLedgerAccountLookup()">
+        <div class="modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="ledgerLookupTitle">
+            <div class="modal-head"><div><span class="ledger-lookup-icon">▤</span><strong id="ledgerLookupTitle">General Ledger Account Listing</strong></div><button class="x" type="button" aria-label="Close" onclick="closeLedgerAccountLookup()">×</button></div>
+            <div class="modal-body">
+                <div class="ledger-lookup-toolbar"><div class="field"><label for="ledgerAccountSearch">Search account number, description or category</label><input id="ledgerAccountSearch" type="search" placeholder="Search account number, description or category..." autocomplete="off"></div><span class="muted" id="ledgerAccountCount">0 accounts</span></div>
+                <div class="ledger-lookup-table-wrap"><table class="ledger-lookup-table"><thead><tr><th>Account Number</th><th>Description</th><th>Category</th><th>Store</th></tr></thead><tbody id="ledgerAccountRows"><tr><td colspan="4" class="muted" style="text-align:center;padding:25px">Enter a search term or wait for accounts to load.</td></tr></tbody></table></div>
+                <div class="ledger-lookup-status" id="ledgerLookupStatus">Select an account and press Enter or click Select Account.</div>
+            </div>
+            <div class="modal-foot"><button class="btn primary" type="button" id="useLedgerAccountButton" onclick="confirmLedgerAccountSelection()" disabled>Select Account</button><button class="btn" type="button" onclick="closeLedgerAccountLookup()">Cancel</button></div>
+        </div>
+    </div>
+    <script>
+        const $ = id => document.getElementById(id);
+
+        // Use the company currency settings loaded by the BackOffice login.
+        function getPayrollCurrencySettings() {
+            const parameters = window.parent?.BackOfficeParameters || window.BackOfficeParameters || {};
+            const getValue = name => {
+                const key = Object.keys(parameters).find(k => k.toLowerCase() === name.toLowerCase());
+                return key ? parameters[key] : undefined;
+            };
+            return {
+                symbol: String(getValue('CurrencySymbol') || 'R').trim() || 'R',
+                culture: String(getValue('culture_info') || 'en-ZA').trim() || 'en-ZA'
+            };
+        }
+
+        function formatPayrollNumber(value, minimumFractionDigits = 2, maximumFractionDigits = 2) {
+            const number = Number(value ?? 0);
+            const culture = getPayrollCurrencySettings().culture;
+            try {
+                return new Intl.NumberFormat(culture, {
+                    minimumFractionDigits,
+                    maximumFractionDigits
+                }).format(Number.isFinite(number) ? number : 0);
+            } catch {
+                return new Intl.NumberFormat('en-ZA', {
+                    minimumFractionDigits,
+                    maximumFractionDigits
+                }).format(Number.isFinite(number) ? number : 0);
+            }
+        }
+
+        function money(value) {
+            const { symbol } = getPayrollCurrencySettings();
+            return `${symbol} ${formatPayrollNumber(value, 2, 2)}`;
+        }
+
+        // Keep numeric inputs as raw values while typing. In particular, "100"
+        // must remain 100; display formatting is applied only after values are read.
+        function parsePayrollNumber(value) {
+            if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
+            const raw = String(value ?? '').trim();
+            if (!raw) return 0;
+
+            // Plain numeric input is never treated as minor units/cents.
+            if (/^[+-]?\d+(?:\.\d+)?$/.test(raw)) return Number(raw);
+
+            const culture = getPayrollCurrencySettings().culture;
+            try {
+                const parts = new Intl.NumberFormat(culture).formatToParts(12345.6);
+                const group = parts.find(x => x.type === 'group')?.value || ',';
+                const decimal = parts.find(x => x.type === 'decimal')?.value || '.';
+                const normalized = raw.split(group).join('').replace(decimal, '.').replace(/\s/g, '');
+                const parsed = Number(normalized);
+                return Number.isFinite(parsed) ? parsed : NaN;
+            } catch {
+                const parsed = Number(raw.replace(/,/g, ''));
+                return Number.isFinite(parsed) ? parsed : NaN;
+            }
+        }
+        function applyPayrollCurrencyLabels() {
+            const symbol = getPayrollCurrencySettings().symbol;
+            document.querySelectorAll('label').forEach(label => {
+                label.innerHTML = label.innerHTML.replace(/\(R\)/g, `(${escapeHtml(symbol)})`);
+            });
+            document.querySelectorAll('.kpi-icon').forEach((icon, index) => {
+                if (index === 0) icon.textContent = symbol;
+            });
+        }
+        applyPayrollCurrencyLabels();
+        function getCentralApiHost() {
+            let frame = window;
+            const visited = [];
+
+            while (frame && !visited.includes(frame)) {
+                visited.push(frame);
+                try {
+                    if (typeof frame.apiUrl === 'function' &&
+                        typeof frame.getApiHeaders === 'function') {
+                        return frame;
+                    }
+                    if (frame === frame.parent) break;
+                    frame = frame.parent;
+                } catch (error) {
+                    break;
+                }
+            }
+
+            try {
+                const opener = window.opener;
+                if (opener && typeof opener.apiUrl === 'function' &&
+                    typeof opener.getApiHeaders === 'function') {
+                    return opener;
+                }
+            } catch (error) { }
+
+            throw new Error('Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening Payroll.');
+        }
+
+        const API_HOST = getCentralApiHost();
+        const API_BASE = API_HOST.apiUrl('api').replace(/\/api$/i, '').replace(/\/$/, '');
+
+        // Bridge the central configuration for any child frames opened by this page.
+        if (typeof window.apiUrl !== 'function') {
+            window.apiUrl = endpoint => API_HOST.apiUrl(endpoint);
+        }
+        if (typeof window.getApiHeaders !== 'function') {
+            window.getApiHeaders = extraHeaders => API_HOST.getApiHeaders(extraHeaders || {});
+        }
+
+        let payrollEmployees = [], payrollPeriods = [], payrollRuns = [], payrollComponents = [], employeeComponentDrafts = [];
+
+        function apiHeaders(extraHeaders = {}) {
+            return API_HOST.getApiHeaders({
+                'Content-Type': 'application/json',
+                ...extraHeaders
+            });
+        }
+
+        async function api(path, options = {}) {
+            const headers = apiHeaders(options.headers || {});
+            const response = await window.backOfficeFetch(`${API_BASE}/api/payroll${path}`, { ...options, headers });
+            let body = {};
+            try { body = await response.json(); } catch { }
+            if (!response.ok || body.success === false) {
+                const error = new Error(body.message || `Request failed (${response.status})`);
+                error.data = body;
+                error.status = response.status;
+                throw error;
+            }
+            return body;
+        }
+        function notify(id, msg, error = false) { const el = $(id); if (!el) return; el.textContent = msg; el.className = `message show ${error ? 'err' : 'ok'}`; }
+        function switchTab(b, id) { document.querySelectorAll('.tab').forEach(x => x.classList.remove('active')); if (b) b.classList.add('active'); document.querySelectorAll('.tab-content').forEach(x => x.style.display = 'none'); $(id).style.display = 'block'; if (id === 'payruns') loadRuns(); if (id === 'employeePayroll') loadEmployeePayroll(); if (id === 'payslips') loadPayslips(); if (id === 'setup') { loadSettings(); loadComponentMaster(); loadSelectedTaxYear(); loadTaxAutomationSettings(); } }
+        function statusPill(status) { const cls = status === 'Processed' ? 'green' : status === 'Approved' ? 'blue' : status === 'Pending Approval' ? 'amber' : status === 'Draft' ? 'purple' : 'blue'; return `<span class="pill ${cls}">${escapeHtml(status || '—')}</span>`; }
+        function escapeHtml(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+        function initials(name) { return String(name || '').trim().split(/\s+/).slice(0, 2).map(x => x[0] || '').join('').toUpperCase() || '—'; }
+        async function loadDashboard() { try { const r = await api('/dashboard'); const d = r.data || {}; $('employeesKpi').textContent = d.activeEmployees ?? 0; $('pendingKpi').textContent = d.pendingRuns ?? 0; $('grossKpi').textContent = money(d.grossTotal); $('netKpi').textContent = money(d.netTotal); $('employerKpi').textContent = 'R 0.00'; $('overviewPeriod').textContent = 'Current Payroll Period'; $('overviewEmployees').textContent = Number(d.activeEmployees || 0).toLocaleString('en-ZA'); $('overviewPending').textContent = Number(d.pendingRuns || 0).toLocaleString('en-ZA'); $('overviewProcessed').textContent = Number(d.processedRuns || 0).toLocaleString('en-ZA'); $('overviewSummary').innerHTML = `<div class="summary-row"><span>Gross earnings</span><strong>${money(d.grossTotal)}</strong></div><div class="summary-row"><span>Net pay</span><strong>${money(d.netTotal)}</strong></div><div class="summary-row"><span>Employees currently active</span><strong>${Number(d.activeEmployees || 0).toLocaleString('en-ZA')}</strong></div><div class="summary-row"><span>Pay runs awaiting approval</span><strong>${Number(d.pendingRuns || 0).toLocaleString('en-ZA')}</strong></div><div class="summary-row"><span>Processed runs this month</span><strong>${Number(d.processedRuns || 0).toLocaleString('en-ZA')}</strong></div>`; } catch (e) { console.error('Payroll dashboard:', e); } }
+        async function loadPayrollComponents() { try { const r = await api('/components?enabledOnly=true'); payrollComponents = r.data || []; $('employeeComponentSelect').innerHTML = '<option value="">Select component</option>' + payrollComponents.map(c => `<option value="${c.id}">${escapeHtml(c.componentName)} · ${escapeHtml(c.componentCategory)}</option>`).join(''); } catch (e) { console.error('Payroll components:', e); } }
+        function renderEmployeeComponentDrafts() { const body = $('employeeComponentDraftRows'); body.innerHTML = employeeComponentDrafts.length ? employeeComponentDrafts.map((x, i) => `<tr><td>${escapeHtml(x.componentName)}</td><td>${escapeHtml(x.componentCategory)}</td><td>${escapeHtml(x.calculationMethod)}</td><td class="right">${Number(x.amountOrRate).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 4 })}</td><td><span class="link" onclick="removeEmployeeComponentDraft(${i})">Remove</span></td></tr>`).join('') : '<tr><td colspan="5" class="muted">No components added.</td></tr>'; }
+        function addEmployeeComponentDraft() { const id = Number($('employeeComponentSelect').value), component = payrollComponents.find(x => Number(x.id) === id), amount = parsePayrollNumber($('employeeComponentAmount').value); if (!component) { notify('payrollMessage', 'Select a payroll component.', true); return; } if (!Number.isFinite(amount) || amount < 0) { notify('payrollMessage', 'Enter a valid non-negative amount or rate.', true); return; } if (employeeComponentDrafts.some(x => x.componentId === id)) { notify('payrollMessage', 'This component is already in the list.', true); return; } employeeComponentDrafts.push({ componentId: id, componentName: component.componentName, componentCategory: component.componentCategory, calculationMethod: $('employeeComponentMethod').value, amountOrRate: amount }); renderEmployeeComponentDrafts(); $('employeeComponentSelect').value = ''; $('employeeComponentAmount').value = '0'; $('payrollMessage').className = 'message'; }
+        function removeEmployeeComponentDraft(index) { employeeComponentDrafts.splice(index, 1); renderEmployeeComponentDrafts(); }
+        async function loadEmployees() { try { const r = await api('/employees?activeOnly=true'); payrollEmployees = r.data || []; const select = $('payEmployee'); select.innerHTML = '<option value="">Select employee</option>' + payrollEmployees.map(e => `<option value="${e.employeeId}">${escapeHtml(e.employeeName)} · ${escapeHtml(e.employeeNumber || '')}</option>`).join(''); const depts = [...new Set(payrollEmployees.map(e => e.departmentName).filter(Boolean))].sort(); $('empDept').innerHTML = '<option value="">All Departments</option>' + depts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join(''); } catch (e) { $('payEmployee').innerHTML = '<option value="">Unable to load employees</option>'; notify('payrollMessage', e.message, true); } }
+        async function loadEmployeePayroll() { const body = $('empPayrollRows'); body.innerHTML = '<tr><td colspan="9" class="muted">Loading...</td></tr>'; try { const q = new URLSearchParams({ search: $('empSearch').value || '', frequency: $('frequency').value || '' }); const r = await api('/employee-payroll?' + q); const rows = r.data || []; body.innerHTML = rows.length ? rows.map(e => `<tr data-dept="${escapeHtml(e.departmentName || '')}" data-frequency="${escapeHtml(e.payFrequency || '')}"><td><div class="employee"><div class="avatar">${initials(e.employeeName)}</div><div><div class="employee-name">${escapeHtml(e.employeeName)}</div><div class="employee-sub">${escapeHtml(e.positionTitle || '')}</div></div></div></td><td>${escapeHtml(e.employeeNumber || '')}</td><td>${escapeHtml(e.departmentName || '—')}</td><td>${escapeHtml(e.payFrequency || 'Not configured')}</td><td class="right">${money(e.basicSalary)}</td><td class="right">${money(e.recurringEarnings)}</td><td class="right">${money(e.grossPackage)}</td><td>${statusPill(e.recordStatus)}</td><td><button type="button" class="btn btn-sm" onclick="editPayroll(${Number(e.employeeId)})">Salary History</button> <button type="button" class="btn btn-sm primary" onclick="openTaxProfile(${Number(e.employeeId)})">Tax Profile</button></td></tr>`).join('') : '<tr><td colspan="9" class="muted">No employee payroll records found.</td></tr>'; filterEmpPayroll(); } catch (e) { body.innerHTML = `<tr><td colspan="9" class="muted">${escapeHtml(e.message)}</td></tr>`; } }
+        function filterEmpPayroll() { const q = ($('empSearch').value || '').toLowerCase(), d = $('empDept').value, f = $('frequency').value; document.querySelectorAll('#empPayrollRows tr').forEach(r => r.style.display = (!q || r.innerText.toLowerCase().includes(q)) && (!d || r.dataset.dept === d) && (!f || r.dataset.frequency === f) ? '' : 'none'); }
+        let activeTaxProfileEmployeeId = 0;
+        async function openTaxProfile(employeeId) {
+            activeTaxProfileEmployeeId = Number(employeeId); const employeeName = payrollEmployees.find(x => Number(x.employeeId) === activeTaxProfileEmployeeId)?.employeeName || ('Employee #' + activeTaxProfileEmployeeId); $('taxProfileEmployeeId').value = activeTaxProfileEmployeeId; $('taxProfileEmployeeName').textContent = employeeName + ' · SARS tax profile and opening balances'; $('taxProfileMessage').className = 'message'; $('taxProfileModal').classList.add('show');
+            try {
+                const [p, y] = await Promise.all([api(`/employees/${activeTaxProfileEmployeeId}/tax-profile`), api(`/employees/${activeTaxProfileEmployeeId}/ytd?taxYear=${encodeURIComponent($('taxYtdYear').value || '2027')}`)]);
+                const d = p.data || {}, b = y.data || {};
+                $('taxYtdStatus').textContent = b.exists
+                    ? `Opening balances found for tax year ${b.taxYear || $('taxYtdYear').value}. Last saved: ${b.updatedAt || 'date not supplied'}. Check that these figures include all payroll processed before this run.`
+                    : `No opening balance has been saved for tax year ${$('taxYtdYear').value}. If this employee was paid earlier in the tax year, enter the actual cumulative figures from 1 March 2026. If this is the employee's first pay in this tax year, leave the balances at zero and completed periods at zero.`;
+                $('taxNumber').value = d.taxNumber || ''; $('taxDirectiveNumber').value = d.taxDirectiveNumber || ''; $('taxDirectivePayeAmount').value = d.taxDirectivePayeAmount ?? ''; $('additionalPayePerPeriod').value = d.additionalPayePerPeriod ?? 0;
+                $('medicalSchemeMemberCount').value = d.medicalSchemeMemberCount ?? 0; $('medicalSchemeDependantCount').value = d.medicalSchemeDependantCount ?? 0; $('retirementFundContributionMonthly').value = d.retirementFundContributionMonthly ?? 0;
+                $('taxYtdPeriods').value = b.periodsCompleted ?? 0; $('taxYtdRemuneration').value = b.taxableRemunerationYtd ?? 0; $('taxYtdPaye').value = b.payeYtd ?? 0; $('taxYtdUif').value = b.uifEmployeeYtd ?? 0; $('taxYtdRetirement').value = b.retirementContributionsYtd ?? 0; $('taxYtdMedical').value = b.medicalSchemeFeesYtd ?? 0;
+                $('taxProfileNotes').value = d.notes || b.notes || '';
+            } catch (e) { notify('taxProfileMessage', e.message, true); }
+        }
+        function closeTaxProfile() { $('taxProfileModal').classList.remove('show'); }
+        async function saveTaxProfile() {
+            try {
+                const id = activeTaxProfileEmployeeId, year = $('taxYtdYear').value;
+                const num = (id) => { const v = parsePayrollNumber($(id).value || 0); if (!Number.isFinite(v) || v < 0) throw new Error('Enter valid non-negative values.'); return v; };
+                const directive = $('taxDirectivePayeAmount').value.trim();
+                const profile = { taxNumber: $('taxNumber').value.trim() || null, taxDirectiveNumber: $('taxDirectiveNumber').value.trim() || null, taxDirectivePayeAmount: directive === '' ? null : num('taxDirectivePayeAmount'), additionalPayePerPeriod: num('additionalPayePerPeriod'), medicalSchemeMemberCount: num('medicalSchemeMemberCount'), medicalSchemeDependantCount: num('medicalSchemeDependantCount'), retirementFundContributionMonthly: num('retirementFundContributionMonthly'), notes: $('taxProfileNotes').value.trim() || null };
+                const ytd = { periodsCompleted: num('taxYtdPeriods'), taxableRemunerationYtd: num('taxYtdRemuneration'), payeYtd: num('taxYtdPaye'), uifEmployeeYtd: num('taxYtdUif'), retirementContributionsYtd: num('taxYtdRetirement'), medicalSchemeFeesYtd: num('taxYtdMedical'), notes: $('taxProfileNotes').value.trim() || null };
+                await api(`/employees/${id}/tax-profile`, { method: 'PUT', body: JSON.stringify(profile) });
+                await api(`/employees/${id}/ytd?taxYear=${encodeURIComponent(year)}`, { method: 'PUT', body: JSON.stringify(ytd) });
+                notify('taxProfileMessage', 'Tax profile and year-to-date balances saved.');
+            } catch (e) { notify('taxProfileMessage', e.message, true); }
+        }
+        async function loadPeriods() { const r = await api('/periods'); payrollPeriods = r.data || []; const sel = $('runPeriod'); sel.innerHTML = '<option value="">All Periods</option>' + payrollPeriods.map(p => `<option value="${escapeHtml(p.periodName)}">${escapeHtml(p.periodName)} · ${escapeHtml(p.payFrequency)}</option>`).join(''); }
+        async function loadRuns() { const body = $('runRows'); body.innerHTML = '<tr><td colspan="9" class="muted">Loading...</td></tr>'; try { await loadPeriods(); const q = new URLSearchParams({ search: $('runSearch').value || '', status: $('runStatus').value || '' }); const r = await api('/runs?' + q); payrollRuns = r.data || []; body.innerHTML = payrollRuns.length ? payrollRuns.map(x => `<tr data-period="${escapeHtml(x.periodName)}" data-status="${escapeHtml(x.runStatus)}"><td class="strong">${escapeHtml(x.runNumber)}</td><td>${escapeHtml(x.periodName)}</td><td>${escapeHtml(x.payDate)}</td><td class="right">${Number(x.employeeCount || 0)}</td><td class="right">${money(x.grossTotal)}</td><td class="right">${money(x.deductionsTotal)}</td><td class="right">${money(x.netTotal)}</td><td>${statusPill(x.runStatus)}</td><td>${x.runStatus === 'Draft' ? (Number(x.employeeCount || 0) > 0 ? `<button class="btn" onclick="viewSavedPayrollRun(${Number(x.id)})">View Saved</button> <button class="btn" onclick="calculatePayrollRun(${Number(x.id)})">Recalculate</button> <button class="btn primary" onclick="submitPayrollRun(${Number(x.id)})">Submit</button>` : `<button class="btn" onclick="previewPayrollRun(${Number(x.id)})">Preview</button> <button class="btn primary" onclick="calculatePayrollRun(${Number(x.id)})">Calculate</button>`) : x.runStatus === 'Pending Approval' ? `<button class="btn" onclick="viewSavedPayrollRun(${Number(x.id)})">View Submitted</button>` : x.runStatus === 'Approved' ? `<button class="btn" onclick="viewSavedPayrollRun(${Number(x.id)})">Review Payroll</button> <button class="btn" onclick="viewPayrollBankPayments(${Number(x.id)})">Bank Payments</button> <button class="btn primary" onclick="processPayrollRun(${Number(x.id)})">Process Payroll</button>` : x.runStatus === 'Processed' ? `<button class="btn" onclick="viewSavedPayrollRun(${Number(x.id)})">View Payroll</button> <button class="btn" onclick="viewPayrollBankPayments(${Number(x.id)})">Bank Payments</button> <button class="btn primary" onclick="viewPayrollJournal(${Number(x.id)})">View Journal</button>` : `<button class="btn" onclick="viewSavedPayrollRun(${Number(x.id)})">View Saved</button>`}</td></tr>`).join('') : '<tr><td colspan="9" class="muted">No payroll runs found.</td></tr>'; filterRuns(); } catch (e) { body.innerHTML = `<tr><td colspan="9" class="muted">${escapeHtml(e.message)}</td></tr>`; } }
+
+
+        async function calculatePayrollRun(id) {
+            if (!await window.showDeleteConfirm('Calculate payroll', 'Calculate and save the payroll snapshots for this Draft run? This will replace any earlier Draft calculation.', 'Calculate')) return;
+            try { const r = await api(`/runs/${id}/calculate`, { method: 'POST' }); notify('runWorkflowMessage', r.message || 'Payroll calculation saved.'); await Promise.all([loadRuns(), loadDashboard()]); }
+            catch (e) { const detail = e.data?.blockers ? '\n\n' + e.data.blockers.join('\n') : ''; await window.showAppMessage('Payroll calculation', e.message + detail); }
+        }
+        async function submitPayrollRun(id) {
+            if (!await window.showDeleteConfirm('Submit payroll for approval', 'Submit this saved payroll calculation to the central Approval Centre for review.', 'Submit')) return;
+            try { const r = await api(`/runs/${id}/submit`, { method: 'POST' }); notify('runWorkflowMessage', r.message || 'Submitted for approval.'); await Promise.all([loadRuns(), loadDashboard()]); }
+            catch (e) { await window.showAppMessage('Payroll', e.message); }
+        }
+
+        async function processPayrollRun(id) {
+            if (!await window.showDeleteConfirm('Process approved payroll',
+                'This will post the approved payroll journal to the General Ledger for store 001 and mark the run as Processed. This action cannot be repeated. Continue?',
+                'Process Payroll')) return;
+            try {
+                const r = await api(`/runs/${id}/process`, { method: 'POST' });
+                const d = r.data || {};
+                notify('runWorkflowMessage', r.message || 'Payroll processed and posted to the General Ledger.');
+                await Promise.all([loadRuns(), loadDashboard()]);
+                if (d.journalReference) await viewPayrollJournal(id);
+            } catch (e) {
+                await window.showAppMessage('Process Payroll', e.message + (e.data?.detail ? '\n\n' + e.data.detail : ''));
+            }
+        }
+        async function viewPayrollBankPayments(id) {
+            const modal = $('payrollBankPaymentsModal');
+            const content = $('payrollBankPaymentsContent');
+            if (!modal || !content) {
+                await window.showAppMessage('Bank Payments', 'The bank payment summary is not available in this version of the page.');
+                return;
+            }
+
+            content.innerHTML = '<div class="muted">Validating employee bank details...</div>';
+            modal.classList.add('show');
+
+            try {
+                const response = await api(`/runs/${id}/bank-payments`);
+                const d = response.data || {};
+                const employees = d.employees || [];
+                const rows = employees.map(e => {
+                    const ready = !!e.isReady;
+                    const missing = Array.isArray(e.missingFields) ? e.missingFields : [];
+                    return `<tr>
+                                        <td><strong>${escapeHtml(e.employeeName)}</strong><div class="muted">${escapeHtml(e.employeeNumber)}</div></td>
+                                        <td>${escapeHtml(e.bankName || '—')}</td>
+                                        <td>${escapeHtml(e.accountHolder || '—')}</td>
+                                        <td>${escapeHtml(e.accountNumberMasked || '—')}</td>
+                                        <td>${escapeHtml(e.branchCode || '—')}</td>
+                                        <td>${escapeHtml(e.accountType || '—')}</td>
+                                        <td class="right strong">${money(e.netPay)}</td>
+                                        <td>${ready ? '<span class="pill green">Ready</span>' : `<span class="pill amber" title="${escapeHtml(missing.join(', '))}">Incomplete</span><div class="muted">${escapeHtml(missing.join(', '))}</div>`}</td>
+                                    </tr>`;
+                }).join('');
+
+                const canBatch = !!d.canCreatePaymentBatch;
+                content.innerHTML = `
+                                    <div class="notice" style="margin-bottom:12px">
+                                        <strong>${escapeHtml(d.runNumber || '')}</strong> · ${escapeHtml(d.periodName || '')} · Pay date ${escapeHtml(d.payDate || '')} · Status ${escapeHtml(d.runStatus || '')}
+                                    </div>
+                                    <div class="kpis" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:14px">
+                                        <div class="kpi"><div class="kpi-top">Employees</div><div class="kpi-value">${Number(d.employeeCount || 0)}</div></div>
+                                        <div class="kpi"><div class="kpi-top">Bank details ready</div><div class="kpi-value">${Number(d.readyCount || 0)}</div></div>
+                                        <div class="kpi"><div class="kpi-top">Incomplete</div><div class="kpi-value">${Number(d.incompleteCount || 0)}</div></div>
+                                        <div class="kpi"><div class="kpi-top">Total Net Pay</div><div class="kpi-value">${money(d.totalNetPay)}</div></div>
+                                    </div>
+                                    ${canBatch
+                        ? `<div class="notice" style="margin-bottom:12px">All employees have complete bank details. Choose how you want to pay this payroll.</div>
+                                           <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
+                                               <button class="btn primary" onclick="createPayrollPaymentBatch(${Number(d.runId)},'BankFile')">Create Bank File Batch</button>
+                                               <button class="btn" onclick="createPayrollPaymentBatch(${Number(d.runId)},'ManualTransfer')">Create Manual Transfer Batch</button>
+                                           </div>`
+                        : '<div class="notice" role="alert" style="margin-bottom:12px">Payment batch preparation is blocked until the missing bank details are completed in Employee Management.</div>'}
+                                    <div class="grid-wrap">
+                                        <table>
+                                            <thead><tr><th>Employee</th><th>Bank</th><th>Account Holder</th><th>Account Number</th><th>Branch Code</th><th>Account Type</th><th class="right">Net Pay</th><th>Validation</th></tr></thead>
+                                            <tbody>${rows || '<tr><td colspan="8" class="muted">No calculated employees were found in this payroll run.</td></tr>'}</tbody>
+                                        </table>
+                                    </div>
+                                    <div class="muted" style="margin-top:9px">Account numbers are masked in this summary. Full account numbers are not returned to the browser by this endpoint.</div>`;
+            } catch (e) {
+                content.innerHTML = `<div class="notice" role="alert"><strong>Unable to validate bank details.</strong><br>${escapeHtml(e.message || 'An unexpected error occurred.')}</div>`;
+            }
+        }
+
+        async function createPayrollPaymentBatch(runId, paymentMethod) {
+            const label = paymentMethod === 'BankFile' ? 'bank-file' : 'manual-transfer';
+            if (!await window.showDeleteConfirm('Create payroll payment batch',
+                `Create a ${label} payment batch for this processed payroll? Only one batch can exist for a payroll run.`,
+                'Create Batch')) return;
+
+            try {
+                const result = await api(`/runs/${runId}/payment-batches`, {
+                    method: 'POST',
+                    body: JSON.stringify({ paymentMethod })
+                });
+                notify('runWorkflowMessage', result.message || 'Payment batch created.');
+                await viewPayrollPaymentBatch(result.data.batchId);
+            } catch (e) {
+                const existingId = e.data?.data?.batchId;
+                if (existingId) {
+                    await window.showAppMessage('Payment batch already exists', e.message);
+                    await viewPayrollPaymentBatch(existingId);
+                } else {
+                    await window.showAppMessage('Create payment batch', e.message);
+                }
+            }
+        }
+
+        async function viewPayrollPaymentBatch(batchId) {
+            const content = $('payrollBankPaymentsContent');
+            const modal = $('payrollBankPaymentsModal');
+            content.innerHTML = '<div class="muted">Loading payment batch...</div>';
+            modal.classList.add('show');
+
+            try {
+                const response = await api(`/payment-batches/${batchId}`);
+                const d = response.data || {};
+                const b = d.batch || {};
+                const employees = d.employees || [];
+                const manual = b.paymentMethod === 'ManualTransfer';
+                const rows = employees.map(e => `<tr>
+                                    <td><strong>${escapeHtml(e.employeeName)}</strong><div class="muted">${escapeHtml(e.employeeNumber)}</div></td>
+                                    <td>${escapeHtml(e.bankName)}</td>
+                                    <td>${escapeHtml(e.accountHolder)}</td>
+                                    <td><strong>${escapeHtml(e.accountNumber)}</strong></td>
+                                    <td>${escapeHtml(e.branchCode)}</td>
+                                    <td>${escapeHtml(e.accountType)}</td>
+                                    <td class="right strong">${money(e.netPay)}</td>
+                                    <td>${escapeHtml(e.paymentStatus)}</td>
+                                    <td>${e.paymentStatus === 'Paid'
+                        ? `<span class="pill green">Paid</span><div class="muted">${escapeHtml(e.bankReference || '')}</div>`
+                        : `<button class="btn primary" onclick="recordPayrollEmployeePayment(${batchId},${e.id})">Record Paid</button>`}</td>
+                                </tr>`).join('');
+
+                const actions = manual
+                    ? `<div class="notice" style="margin-bottom:12px">Manual transfer mode: transfer each employee's net salary through your bank, then record the payment reference here. Full account details are shown to authenticated Payroll users for this task.</div>`
+                    : `<div class="notice" style="margin-bottom:12px">Bank-file mode: download the CSV instructions, upload them to your bank, then record the bank payment references as the bank confirms settlement. The CSV is a generic template, not yet a bank-specific import file.</div>
+                                       <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+                                           <button class="btn primary" onclick="downloadPayrollBankFile(${batchId})">Download Bank File (CSV)</button>
+                                           ${b.batchStatus === 'FileGenerated' ? `<button class="btn" onclick="markPayrollBatchSubmitted(${batchId})">Mark Submitted to Bank</button>` : ''}
+                                       </div>`;
+
+                content.innerHTML = `
+                                    <div class="notice" style="margin-bottom:12px">
+                                        <strong>${escapeHtml(b.batchNumber)}</strong> · Payroll ${escapeHtml(b.runNumber)} · ${manual ? 'Manual Transfer' : 'Bank File'} · Status: <strong>${escapeHtml(b.batchStatus)}</strong>
+                                    </div>
+                                    <div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px">
+                                        <div class="kpi"><div class="kpi-top">Employees</div><div class="kpi-value">${Number(b.employeeCount || 0)}</div></div>
+                                        <div class="kpi"><div class="kpi-top">Batch Total</div><div class="kpi-value">${money(b.totalAmount)}</div></div>
+                                        <div class="kpi"><div class="kpi-top">Paid</div><div class="kpi-value">${money(b.paidAmount)}</div></div>
+                                    </div>
+                                    ${actions}
+                                    <div class="grid-wrap">
+                                        <table>
+                                            <thead><tr><th>Employee</th><th>Bank</th><th>Account Holder</th><th>Account Number</th><th>Branch</th><th>Type</th><th class="right">Net Pay</th><th>Status</th><th>Action</th></tr></thead>
+                                            <tbody>${rows || '<tr><td colspan="9" class="muted">No payment instructions found.</td></tr>'}</tbody>
+                                        </table>
+                                    </div>
+                                    <div class="muted" style="margin-top:9px">Payment settlement is tracked separately from the payroll journal. Recording a payment here does not post a second payroll expense.</div>`;
+            } catch (e) {
+                content.innerHTML = `<div class="notice" role="alert">${escapeHtml(e.message || 'Unable to load payment batch.')}</div>`;
+            }
+        }
+
+        async function downloadPayrollBankFile(batchId) {
+            try {
+                const response = await window.backOfficeFetch(`${API_BASE}/api/payroll/payment-batches/${batchId}/bank-file`, {
+                    headers: API_HOST.getApiHeaders({ Accept: 'application/octet-stream' })
+                });
+                if (!response.ok) {
+                    let body = {};
+                    try { body = await response.json(); } catch { }
+                    throw new Error(body.message || `Download failed (${response.status}).`);
+                }
+                const blob = await response.blob();
+                const disposition = response.headers.get('Content-Disposition') || '';
+                const match = disposition.match(/filename="?([^"]+)"?/i);
+                const filename = match ? match[1] : `PayrollPaymentBatch-${batchId}.csv`;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = filename;
+                document.body.appendChild(a); a.click(); a.remove();
+                URL.revokeObjectURL(url);
+                await viewPayrollPaymentBatch(batchId);
+            } catch (e) {
+                await window.showAppMessage('Download bank file', e.message);
+            }
+        }
+
+        async function markPayrollBatchSubmitted(batchId) {
+            if (!await window.showDeleteConfirm('Confirm bank upload', 'Confirm that this payment file has been uploaded to the bank.', 'Confirm Upload')) return;
+            try {
+                const r = await api(`/payment-batches/${batchId}/submit-to-bank`, { method: 'POST' });
+                notify('runWorkflowMessage', r.message || 'Batch marked as submitted.');
+                await viewPayrollPaymentBatch(batchId);
+            } catch (e) { await window.showAppMessage('Submit to bank', e.message); }
+        }
+
+        let payrollPaymentEntryBatchId = null;
+        let payrollPaymentEntryLineId = null;
+
+        function recordPayrollEmployeePayment(batchId, lineId) {
+            payrollPaymentEntryBatchId = batchId;
+            payrollPaymentEntryLineId = lineId;
+            $('payrollPaymentDate').value = new Date().toISOString().slice(0, 10);
+            $('payrollPaymentReference').value = '';
+            $('payrollPaymentNotes').value = '';
+            $('payrollPaymentEntryError').textContent = '';
+            $('payrollPaymentEntryError').classList.remove('show');
+            $('payrollPaymentSubmitBtn').disabled = false;
+            $('payrollPaymentSubmitBtn').textContent = 'Record Payment';
+            $('payrollPaymentEntryModal').classList.add('show');
+            setTimeout(() => $('payrollPaymentDate')?.focus(), 50);
+        }
+
+        function closePayrollPaymentEntry() {
+            $('payrollPaymentEntryModal')?.classList.remove('show');
+            payrollPaymentEntryBatchId = null;
+            payrollPaymentEntryLineId = null;
+        }
+
+        async function submitPayrollEmployeePayment(event) {
+            event.preventDefault();
+            if (payrollPaymentEntryBatchId == null || payrollPaymentEntryLineId == null) return;
+            const paymentDate = $('payrollPaymentDate').value;
+            const bankReference = $('payrollPaymentReference').value.trim();
+            const notes = $('payrollPaymentNotes').value.trim();
+            const error = $('payrollPaymentEntryError');
+            if (!paymentDate || !bankReference) {
+                error.textContent = 'Please enter the payment date and bank transfer reference.';
+                error.classList.add('show');
+                return;
+            }
+            const batchId = payrollPaymentEntryBatchId;
+            const lineId = payrollPaymentEntryLineId;
+            const button = $('payrollPaymentSubmitBtn');
+            button.disabled = true;
+            button.textContent = 'Recording...';
+            error.classList.remove('show');
+            try {
+                const r = await api(`/payment-batches/${batchId}/lines/${lineId}/mark-paid`, {
+                    method: 'POST',
+                    body: JSON.stringify({ paymentDate, bankReference, notes })
+                });
+                closePayrollPaymentEntry();
+                notify('runWorkflowMessage', r.message || 'Employee payment recorded.');
+                await viewPayrollPaymentBatch(batchId);
+            } catch (e) {
+                error.textContent = e.message || 'Unable to record the employee payment.';
+                error.classList.add('show');
+                button.disabled = false;
+                button.textContent = 'Record Payment';
+            }
+        }
+
+        function closePayrollBankPayments() {
+            $('payrollBankPaymentsModal')?.classList.remove('show');
+        }
+
+        async function viewPayrollJournal(id) {
+            const modal = $('payrollJournalModal');
+            if (!modal) { await window.showAppMessage('Payroll Journal', 'Journal view is not available in this version of the page.'); return; }
+            $('payrollJournalContent').innerHTML = '<div class="muted">Loading General Ledger journal...</div>';
+            modal.classList.add('show');
+            try {
+                const r = await api(`/runs/${id}/journal`), d = r.data || {}, rows = d.rows || [];
+                const body = rows.map(x => `<tr><td>${escapeHtml(x.account)}</td><td>${escapeHtml(x.contraAccount)}</td><td>${escapeHtml(x.date || '')}</td><td>${escapeHtml(x.reference)}</td><td>${escapeHtml(x.description)}</td><td class="right">${x.amount >= 0 ? money(x.amount) : ''}</td><td class="right">${x.amount < 0 ? money(-x.amount) : ''}</td></tr>`).join('');
+                $('payrollJournalContent').innerHTML = `
+                           <div class="notice">Run <strong>${escapeHtml(d.runNumber)}</strong> · ${escapeHtml(d.journalReference)} · Store ${escapeHtml(d.store)} · Pay date ${escapeHtml(d.payDate)}</div>
+                           <div class="grid-wrap"><table><thead><tr><th>Account</th><th>Contra</th><th>Date</th><th>Reference</th><th>Description</th><th class="right">Debit</th><th class="right">Credit</th></tr></thead><tbody>${body || '<tr><td colspan="7" class="muted">No ledger rows found.</td></tr>'}</tbody></table></div>
+                           <div class="summary-list" style="margin-top:12px"><div class="summary-row"><span>Total Debits</span><strong>${money(d.totalDebits)}</strong></div><div class="summary-row"><span>Total Credits</span><strong>${money(d.totalCredits)}</strong></div></div>`;
+            } catch (e) {
+                const message = e?.message || 'An unexpected error occurred while loading the General Ledger journal.';
+                $('payrollJournalContent').innerHTML =
+                    `<div class="notice" role="alert"><strong>Unable to load payroll journal.</strong><br>${escapeHtml(message)}</div>`;
+            }
+        }
+        function closePayrollJournal() { $('payrollJournalModal').classList.remove('show'); }
+
+        async function viewSavedPayrollRun(id) {
+            $('runPreviewModal').classList.add('show'); $('runPreviewContent').textContent = 'Loading saved payroll calculation...';
+            try {
+                const r = await api(`/runs/${id}/calculation`), d = r.data || {}, rows = d.employees || [];
+                const body = rows.map(e => `<tr><td>${escapeHtml(e.employeeNumber)} · ${escapeHtml(e.employeeName)}</td><td class="right">${money(e.basicSalary)}</td><td class="right">${money(e.grossEarnings)}</td><td class="right">${money(e.employeeDeductions)}</td><td class="right">${money(e.employerContributions)}</td><td class="right strong">${money(e.netPay)}</td><td>${escapeHtml(e.calculationStatus)}</td></tr>`).join('');
+                $('runPreviewContent').innerHTML = `<div class="notice">Saved payroll snapshot. These values are retained for review; approval does not yet post the General Ledger journal or confirm payment.</div><div class="grid-wrap"><table><thead><tr><th>Employee</th><th>Basic</th><th>Gross</th><th>Employee deductions</th><th>Employer contributions</th><th>Net pay</th><th>Status</th></tr></thead><tbody>${body || '<tr><td colspan="7">No saved employees.</td></tr>'}</tbody></table></div><h4>Payroll component lines</h4><div class="grid-wrap"><table><thead><tr><th>Employee</th><th>Code</th><th>Component</th><th>Category</th><th class="right">Amount</th></tr></thead><tbody>${(d.lines || []).map(l => `<tr><td>${escapeHtml(l.employeeNumber)}</td><td>${escapeHtml(l.code)}</td><td>${escapeHtml(l.name)}</td><td>${escapeHtml(l.category)}</td><td class="right">${money(l.amount)}</td></tr>`).join('') || '<tr><td colspan="5">No component lines.</td></tr>'}</tbody></table></div>`;
+            } catch (e) { $('runPreviewContent').textContent = e.message; }
+        }
+
+        function closeRunPreview() { $('runPreviewModal').classList.remove('show'); }
+        async function previewPayrollRun(id) {
+            $('runPreviewModal').classList.add('show'); $('runPreviewContent').textContent = 'Loading payroll calculation...';
+            try {
+                const result = await api(`/runs/${id}/preview`), d = result.data || {};
+                const employees = Array.isArray(d.employees) ? d.employees : [];
+                const table = employees.map(e => {
+                    const warnings = Array.isArray(e.warnings) ? e.warnings.join(' | ') : '';
+                    return `<tr>
+                            <td>${escapeHtml(e.employeeNumber)} · ${escapeHtml(e.employeeName)}</td>
+                            <td class="right">${money(e.basicSalary)}</td>
+                            <td class="right">${money(e.grossEarnings)}</td>
+                            <td class="right">${money(e.knownDeductions)}</td>
+                            <td class="right">${money(e.paye)}</td>
+                            <td class="right">${money(e.uifEmployee)}</td>
+                            <td class="right strong">${money(e.netPay)}</td>
+                            <td class="right">${money(e.uifEmployer)}</td>
+                            <td class="right">${money(e.sdlEmployer)}</td>
+                            <td>${escapeHtml(warnings || '—')}</td>
+                           </tr>`;
+                }).join('');
+                const warningText = escapeHtml(d.calculationNote || 'Provisional statutory estimate only.');
+                $('runPreviewContent').innerHTML = `
+                           <div class="notice">${warningText} This is not an approved payroll or payslip. Payroll approval and posting remain disabled until full statutory and year-to-date validation is implemented.</div>
+                           <p><strong>${escapeHtml(d.runNumber || '')}</strong> · Tax year ${escapeHtml(d.taxYear || '')} · ${Number(d.employeeCount ?? employees.length)} employees · Period ending ${escapeHtml(d.periodEnd || '')}</p>
+                           <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr));margin:12px 0">
+                            <div class="kpi-card"><div class="kpi-label">Gross Payroll</div><div class="kpi-value">${money(d.grossTotal)}</div></div>
+                            <div class="kpi-card"><div class="kpi-label">PAYE</div><div class="kpi-value">${money(d.payeTotal)}</div></div>
+                            <div class="kpi-card"><div class="kpi-label">Employee UIF</div><div class="kpi-value">${money(d.uifEmployeeTotal)}</div></div>
+                            <div class="kpi-card"><div class="kpi-label">Net Pay Estimate</div><div class="kpi-value">${money(d.netTotal)}</div></div>
+                            <div class="kpi-card"><div class="kpi-label">Employer Contributions</div><div class="kpi-value">${money(d.employerContributionsTotal)}</div></div>
+                           </div>
+                           <div class="grid-wrap"><table style="min-width:1100px"><thead><tr><th>Employee</th><th class="right">Basic</th><th class="right">Gross</th><th class="right">Other Deductions</th><th class="right">PAYE</th><th class="right">UIF (EE)</th><th class="right">Net Pay</th><th class="right">UIF (ER)</th><th class="right">SDL</th><th>Warnings / Outstanding Items</th></tr></thead><tbody>${table || '<tr><td colspan="10">No eligible employees with active salary records for this period and pay frequency.</td></tr>'}</tbody></table></div>
+                           <div class="muted" style="margin-top:10px;font-size:11px">PAYE configured: ${d.payeCalculated ? 'Yes' : 'No'} · UIF configured: ${d.uifCalculated ? 'Yes' : 'No'} · SDL configured: ${d.sdlCalculated ? 'Yes' : 'No'} · SDL threshold met: ${d.sdlThresholdMet ? 'Yes' : 'No'} · Approval: Not available</div>`;
+            } catch (e) { $('runPreviewContent').textContent = e.message; }
+        }
+
+        function filterRuns() { const q = ($('runSearch').value || '').toLowerCase(), p = $('runPeriod').value, s = $('runStatus').value; document.querySelectorAll('#runRows tr').forEach(r => r.style.display = (!q || r.innerText.toLowerCase().includes(q)) && (!p || r.dataset.period === p) && (!s || r.dataset.status === s) ? '' : 'none'); }
+        function resetRunFilters() { $('runSearch').value = $('runPeriod').value = $('runStatus').value = ''; filterRuns(); }
+        function openRunModal() { $('runModal').classList.add('show'); $('runMessage').className = 'message'; const now = new Date(), next = new Date(now.getFullYear(), now.getMonth() + 1, 1); $('newPeriod').value = `${next.getFullYear()}-${String(next.getMonth() + 1).padStart(2, '0')}`; $('newPayDate').value = ''; $('runDescription').value = ''; }
+        function closeRunModal() { $('runModal').classList.remove('show'); }
+        async function createPayRun() { try { const month = $('newPeriod').value, payDate = $('newPayDate').value, frequency = $('newFrequency').value; if (!month || !payDate) throw new Error('Select a payroll period and pay date.'); const [yy, mm] = month.split('-').map(Number); const start = new Date(yy, mm - 1, 1), end = new Date(yy, mm, 0); const pad = n => String(n).padStart(2, '0'); const periodCode = `${frequency.toUpperCase()}-${yy}${pad(mm)}`; let period = payrollPeriods.find(p => p.periodCode === periodCode); if (!period) { const periodName = start.toLocaleDateString('en-ZA', { month: 'long', year: 'numeric' }); const created = await api('/periods', { method: 'POST', body: JSON.stringify({ periodCode, periodName, payFrequency: frequency, periodStart: `${yy}-${pad(mm)}-01`, periodEnd: `${yy}-${pad(mm)}-${pad(end.getDate())}`, payDate }) }); await loadPeriods(); period = payrollPeriods.find(p => p.periodCode === periodCode); if (!period && created.data?.id) period = { id: created.data.id, periodCode, periodName }; } if (!period?.id) throw new Error('The payroll period was created but could not be reloaded. Refresh the page and try again.'); const result = await api('/runs', { method: 'POST', body: JSON.stringify({ periodId: Number(period.id), runDescription: $('runDescription').value.trim() || null }) }); notify('runMessage', result.message || 'Draft payroll run created.'); closeRunModal(); await Promise.all([loadRuns(), loadDashboard()]); switchTab(document.querySelectorAll('.tab')[1], 'payruns'); } catch (e) { notify('runMessage', e.message, true); } }
+        function openEmployeePayrollModal() { $('payrollModal').classList.add('show'); $('payrollMessage').className = 'message'; $('effectiveFrom').value = new Date().toISOString().slice(0, 10); $('basicSalary').value = ''; $('salaryNotes').value = ''; employeeComponentDrafts = []; renderEmployeeComponentDrafts(); loadPayrollComponents(); }
+        function closePayrollModal() { $('payrollModal').classList.remove('show'); }
+        async function savePayrollRecord() { let salarySaved = false; try { const id = Number($('payEmployee').value), salary = parsePayrollNumber($('basicSalary').value), date = $('effectiveFrom').value; if (!id) throw new Error('Select an employee.'); if (!date || !$('basicSalary').value.trim() || !Number.isFinite(salary) || salary <= 0) throw new Error('Enter an effective date and a basic salary greater than zero.'); await api(`/employees/${id}/salary`, { method: 'POST', body: JSON.stringify({ payFrequency: $('payFrequency').value, basicSalary: salary, effectiveFrom: date, notes: $('salaryNotes').value.trim() || null }) }); salarySaved = true; for (const component of employeeComponentDrafts) { await api(`/employees/${id}/components`, { method: 'POST', body: JSON.stringify({ componentId: component.componentId, calculationMethod: component.calculationMethod, amountOrRate: component.amountOrRate, effectiveFrom: date, notes: null }) }); } notify('payrollMessage', 'Salary and recurring payroll components saved.'); closePayrollModal(); await Promise.all([loadEmployeePayroll(), loadDashboard()]); } catch (e) { const prefix = salarySaved ? 'Salary was saved, but a recurring component failed: ' : 'Unable to save salary: '; notify('payrollMessage', prefix + e.message, true); console.error('Save payroll record failed:', e); } }
+        async function editPayroll(employeeId) { try { const r = await api(`/employees/${employeeId}/salary-history`); const history = r.data || []; const lines = history.map(x => `${x.effectiveFrom} · ${x.payFrequency} · ${money(x.basicSalary)} · ${x.recordStatus}`).join('\n'); await window.showAppMessage('Salary history', history.length ? `Salary history\n\n${lines}` : 'No salary history exists for this employee.'); } catch (e) { await window.showAppMessage('Payroll', e.message); } }
+
+        // Payroll GL account picker. Accounts are searched against the existing
+        // /api/ledger-accounts/lookup endpoint and are always scoped to store 001.
+        let ledgerLookupTargetId = null;
+        let ledgerLookupRows = [];
+        let ledgerLookupSelected = null;
+        let ledgerLookupTimer = null;
+        let ledgerLookupAbort = null;
+        function openLedgerAccountLookup(targetId) {
+            ledgerLookupTargetId = targetId;
+            ledgerLookupSelected = null;
+            $('ledgerAccountSearch').value = '';
+            $('ledgerAccountCount').textContent = 'Searching...';
+            $('ledgerLookupStatus').textContent = 'Loading General Ledger accounts for store 001...';
+            $('useLedgerAccountButton').disabled = true;
+            $('ledgerAccountRows').innerHTML = '<tr><td colspan="4" class="muted" style="text-align:center;padding:25px">Loading accounts...</td></tr>';
+            $('ledgerAccountLookup').classList.add('show');
+            setTimeout(() => $('ledgerAccountSearch').focus(), 50);
+            searchLedgerAccounts();
+        }
+        function closeLedgerAccountLookup() {
+            $('ledgerAccountLookup').classList.remove('show');
+            if (ledgerLookupAbort) ledgerLookupAbort.abort();
+            clearTimeout(ledgerLookupTimer);
+            ledgerLookupTargetId = null; ledgerLookupSelected = null;
+        }
+        async function searchLedgerAccounts() {
+            if (ledgerLookupAbort) ledgerLookupAbort.abort();
+            ledgerLookupAbort = new AbortController();
+            const query = $('ledgerAccountSearch').value.trim();
+            $('ledgerAccountRows').innerHTML = '<tr><td colspan="4" class="muted" style="text-align:center;padding:25px">Searching...</td></tr>';
+            try {
+                const url = new URL(`${API_BASE}/api/ledger-accounts/lookup`);
+                url.searchParams.set('storeCode', '001');
+                url.searchParams.set('search', query);
+                const headers = API_HOST.getApiHeaders({ Accept: 'application/json' });
+                const response = await window.backOfficeFetch(url, { method: 'GET', headers, signal: ledgerLookupAbort.signal, cache: 'no-store' });
+                let result = {}; try { result = await response.json() } catch { }
+                if (!response.ok || result.success !== true) throw new Error(result.message || `Unable to load accounts (${response.status}).`);
+                ledgerLookupRows = (result.data || []).map(x => ({ number: String(x.number ?? x.Number ?? ''), description: String(x.description ?? x.Description ?? ''), category: String(x.category ?? x.Category ?? ''), store: String(x.store ?? x.Store ?? '001') }));
+                renderLedgerLookupRows();
+            } catch (error) {
+                if (error.name === 'AbortError') return;
+                ledgerLookupRows = []; $('ledgerAccountCount').textContent = '0 accounts';
+                $('ledgerAccountRows').innerHTML = `<tr><td colspan="4" class="muted" style="text-align:center;padding:25px">${escapeHtml(error.message)}</td></tr>`;
+                $('ledgerLookupStatus').textContent = 'Check the LedgerAccountsController endpoint and API connection.';
+                console.error('Payroll GL account lookup:', error);
+            }
+        }
+        function renderLedgerLookupRows() {
+            if (!ledgerLookupSelected && ledgerLookupRows.length) ledgerLookupSelected = ledgerLookupRows[0];
+            $('ledgerAccountCount').textContent = `${ledgerLookupRows.length} accounts`;
+            $('ledgerLookupStatus').textContent = ledgerLookupRows.length ? 'Select an account and press Enter or click Select Account.' : 'No ledger accounts found for store 001.';
+            $('useLedgerAccountButton').disabled = !ledgerLookupSelected;
+            const body = $('ledgerAccountRows');
+            if (!ledgerLookupRows.length) { body.innerHTML = '<tr><td colspan="4" class="muted" style="text-align:center;padding:25px">No ledger accounts found.</td></tr>'; return; }
+            body.innerHTML = ledgerLookupRows.map((a, i) => `<tr class="${ledgerLookupSelected?.number === a.number ? 'selected' : ''}" data-index="${i}" onclick="chooseLedgerLookupAccount(${i})" ondblclick="chooseLedgerLookupAccount(${i});confirmLedgerAccountSelection()"><td><strong>${escapeHtml(a.number)}</strong></td><td>${escapeHtml(a.description)}</td><td>${escapeHtml(a.category)}</td><td>${escapeHtml(a.store)}</td></tr>`).join('');
+        }
+        function chooseLedgerLookupAccount(index) { ledgerLookupSelected = ledgerLookupRows[index] || null; renderLedgerLookupRows(); if (ledgerLookupSelected) $('ledgerLookupStatus').textContent = `Selected ${ledgerLookupSelected.number} — ${ledgerLookupSelected.description}`; }
+        function confirmLedgerAccountSelection() {
+            if (!ledgerLookupSelected || !ledgerLookupTargetId) return;
+            const input = $(ledgerLookupTargetId); input.value = ledgerLookupSelected.number;
+            input.title = `${ledgerLookupSelected.number} — ${ledgerLookupSelected.description}`;
+            $(`${ledgerLookupTargetId}Description`).textContent = ledgerLookupSelected.description || 'Selected General Ledger account';
+            $(`${ledgerLookupTargetId}Description`).title = ledgerLookupSelected.description;
+            closeLedgerAccountLookup();
+        }
+        async function loadLedgerAccountDescriptions(settings) {
+            const pairs = [['payrollClearingAccount', settings.payrollClearingAccount], ['salariesExpenseAccount', settings.salariesExpenseAccount], ['payeLiabilityAccount', settings.payeLiabilityAccount], ['uifEmployeeLiabilityAccount', settings.uifEmployeeLiabilityAccount], ['uifEmployerLiabilityAccount', settings.uifEmployerLiabilityAccount], ['sdlLiabilityAccount', settings.sdlLiabilityAccount]];
+            await Promise.all(pairs.map(async ([id, code]) => {
+                const label = $(`${id}Description`); if (!label) return;
+                if (!code) { label.textContent = 'No account selected'; return; }
+                label.textContent = 'Loading account description...';
+                try {
+                    const url = new URL(`${API_BASE}/api/ledger-accounts/lookup`); url.searchParams.set('storeCode', '001'); url.searchParams.set('search', String(code));
+                    const headers = API_HOST.getApiHeaders({ Accept: 'application/json' });
+                    const response = await window.backOfficeFetch(url, { headers, cache: 'no-store' }); const result = await response.json();
+                    const match = (result.data || []).find(x => String(x.number ?? x.Number ?? '') === String(code));
+                    label.textContent = match ? String(match.description ?? match.Description ?? 'Selected General Ledger account') : 'Account code saved (not found in store 001)';
+                } catch { label.textContent = 'Saved account code'; }
+            }));
+        }
+        $('ledgerAccountSearch').addEventListener('input', () => { clearTimeout(ledgerLookupTimer); ledgerLookupTimer = setTimeout(searchLedgerAccounts, 250); });
+        document.addEventListener('keydown', event => { if (event.key === 'Escape' && $('ledgerAccountLookup').classList.contains('show')) closeLedgerAccountLookup(); if (event.key === 'Enter' && $('ledgerAccountLookup').classList.contains('show')) { event.preventDefault(); confirmLedgerAccountSelection(); } });
+
+        async function loadSettings() { try { const r = await api('/settings'); const d = r.data || {}; $('defaultFrequency').value = d.defaultPayFrequency || 'Monthly'; $('payrollClearingAccount').value = d.payrollClearingAccount || ''; $('salariesExpenseAccount').value = d.salariesExpenseAccount || ''; $('payeLiabilityAccount').value = d.payeLiabilityAccount || ''; $('uifEmployeeLiabilityAccount').value = d.uifEmployeeLiabilityAccount || ''; $('uifEmployerLiabilityAccount').value = d.uifEmployerLiabilityAccount || ''; $('sdlLiabilityAccount').value = d.sdlLiabilityAccount || ''; $('defaultPayDate').value = d.defaultPayDay || ''; $('currentPeriod').value = new Date().toISOString().slice(0, 7); await loadLedgerAccountDescriptions(d); loadStatutoryConfiguration(); } catch (e) { notify('setupMessage', e.message, true); } }
+        async function loadStatutoryConfiguration() {
+            const body = $('statutoryRows'); if (!body) return;
+            body.innerHTML = '<tr><td colspan="5" class="muted">Loading statutory configuration...</td></tr>';
+            try {
+                const r = await api('/statutory/configuration?taxYear=2027'), d = r.data || {}, rows = [];
+                if (d.tableName) rows.push(`<tr><td>PAYE</td><td>${escapeHtml(d.tableName)} (${escapeHtml(d.effectiveFrom || '')} to ${escapeHtml(d.effectiveTo || 'Current')})</td><td>Employee deduction</td><td>Annualised progressive tax with age-based rebates</td><td>Enabled</td></tr>`);
+                for (const x of (d.rates || [])) {
+                    let basis = '';
+                    if (x.rateCode === 'UIF') basis = `Employee ${(Number(x.employeeRate || 0) * 100).toFixed(2)}% + employer ${(Number(x.employerRate || 0) * 100).toFixed(2)}%; monthly ceiling ${money(x.earningsCeiling)}`;
+                    else if (x.rateCode === 'SDL') basis = `Employer ${(Number(x.employerRate || 0) * 100).toFixed(2)}%; annual payroll threshold ${money(x.fixedAmount)}`;
+                    else basis = x.calculationBasis || 'Configured rate';
+                    rows.push(`<tr><td>${escapeHtml(x.rateCode)}</td><td>${escapeHtml(x.rateName)}</td><td>${x.rateCode === 'UIF' ? 'Employee + Employer' : 'Employer contribution'}</td><td>${escapeHtml(basis)}</td><td>Enabled</td></tr>`);
+                }
+                body.innerHTML = rows.length ? rows.join('') : '<tr><td colspan="5" class="muted">No statutory rates found. Run database migration V040 and refresh.</td></tr>';
+                if (!d.tableName) notify('setupMessage', 'SARS tax table not found. Run migration V040.', true);
+            } catch (e) { body.innerHTML = `<tr><td colspan="5" class="muted">${escapeHtml(e.message)}</td></tr>`; }
+        }
+
+
+        // Tax-year management. These endpoints are implemented by the Payroll API.
+        function selectedTaxYear() { return String($('setupTaxYear')?.value || '2027'); }
+        function taxYearLabel(year) { const end = Number(year); return `${end - 1}/${end}`; }
+        function taxApiMessage(message, error = false) { notify('taxYearMessage', message, error); }
+        async function loadSelectedTaxYear() {
+            const year = selectedTaxYear(), body = $('taxBracketRows');
+            body.innerHTML = '<tr><td colspan="6" class="muted">Loading tax brackets...</td></tr>';
+            $('taxYearStatusTitle').textContent = `Selected tax year: ${taxYearLabel(year)}`;
+            try {
+                const r = await api(`/tax-tables/${encodeURIComponent(year)}`), d = r.data || {};
+                const brackets = d.brackets || d.taxBrackets || [];
+                body.innerHTML = brackets.length ? brackets.map((x, i) => { const rate = Number(x.rate ?? x.taxRate ?? 0); const upper = x.incomeTo ?? x.upperBound; return `<tr data-tax-bracket="${i}"><td>${escapeHtml(d.taxYearLabel || taxYearLabel(year))}<input type="hidden" class="tax-bracket-order" value="${Number(x.order ?? i + 1)}"></td><td><input class="tax-bracket-from" type="number" min="0" step="0.01" value="${Number(x.incomeFrom ?? x.lowerBound ?? 0)}"></td><td><input class="tax-bracket-to" type="number" min="0" step="0.01" value="${upper == null ? '' : Number(upper)}" placeholder="No limit"></td><td><input class="tax-bracket-base" type="number" min="0" step="0.01" value="${Number(x.baseTax ?? x.fixedAmount ?? 0)}"></td><td><input class="tax-bracket-rate" type="number" min="0" max="100" step="0.01" value="${(rate <= 1 ? rate * 100 : rate).toFixed(2)}"></td><td class="right">${money(x.incomeFrom ?? x.lowerBound ?? 0)}</td></tr>`; }).join('') : '<tr><td colspan="6" class="muted">No tax brackets are configured for this tax year.</td></tr>';
+                const status = d.status || (d.isActive ? 'Active' : 'Draft');
+                $('taxYearStatusDetail').textContent = `Effective ${d.effectiveFrom || 'not set'} to ${d.effectiveTo || 'not set'} · Status: ${status} · Source: ${d.source || 'Not specified'}`;
+                $('taxTableStatusPill').textContent = status;
+                $('taxTableStatusPill').className = `pill ${status === 'Active' ? 'green' : status === 'Approved' ? 'blue' : 'amber'}`;
+                taxApiMessage(r.message || `Loaded ${brackets.length} tax bracket(s) for ${taxYearLabel(year)}.`);
+            } catch (e) {
+                body.innerHTML = `<tr><td colspan="6" class="muted">${escapeHtml(e.message)}</td></tr>`;
+                $('taxYearStatusDetail').textContent = 'Unable to load this tax year. Confirm that the Payroll API tax-table endpoints are available.';
+                taxApiMessage(e.message, true);
+            }
+        }
+        async function saveTaxBrackets() {
+            const rows = [...document.querySelectorAll('#taxBracketRows tr[data-tax-bracket]')];
+            if (!rows.length) { taxApiMessage('Load or copy a tax year before saving brackets.', true); return; }
+            const brackets = rows.map(row => ({
+                order: Number(row.querySelector('.tax-bracket-order').value),
+                incomeFrom: Number(row.querySelector('.tax-bracket-from').value),
+                incomeTo: row.querySelector('.tax-bracket-to').value === '' ? null : Number(row.querySelector('.tax-bracket-to').value),
+                baseTax: Number(row.querySelector('.tax-bracket-base').value),
+                rate: Number(row.querySelector('.tax-bracket-rate').value) / 100
+            }));
+            try {
+                const r = await api(`/tax-tables/${encodeURIComponent(selectedTaxYear())}/brackets`, { method: 'PUT', body: JSON.stringify({ brackets }) });
+                taxApiMessage(r.message || 'Draft PAYE brackets saved.'); await loadSelectedTaxYear();
+            } catch (e) { taxApiMessage(e.message, true); }
+        }
+
+        async function copyPreviousTaxYear() {
+            const year = selectedTaxYear(), previous = String(Number(year) - 1);
+            if (!confirm(`Copy ${taxYearLabel(previous)} tax settings into ${taxYearLabel(year)} as a draft? Existing records will not be overwritten.`)) return;
+            try {
+                const r = await api(`/tax-tables/${encodeURIComponent(year)}/copy-previous`, { method: 'POST', body: JSON.stringify({ sourceTaxYear: previous }) });
+                taxApiMessage(r.message || `Previous tax-year settings copied into ${taxYearLabel(year)} as a draft.`);
+                await loadSelectedTaxYear();
+            } catch (e) { taxApiMessage(e.message, true); }
+        }
+        async function checkSarsTaxUpdates() {
+            const year = selectedTaxYear();
+            if (!confirm(`Ask the Payroll API to check official SARS publications for ${taxYearLabel(year)} and prepare any detected changes as a draft?`)) return;
+            try {
+                const r = await api('/tax-tables/check-sars-updates', { method: 'POST', body: JSON.stringify({ taxYear: year }) });
+                const d = r.data || {};
+                taxApiMessage(r.message || d.message || 'SARS update check completed. Review any draft changes before activation.');
+                if (d.status) $('taxAutomationStatus').textContent = d.status;
+                await loadSelectedTaxYear();
+            } catch (e) { taxApiMessage(e.message, true); }
+        }
+        async function reviewTaxYear() {
+            try {
+                const r = await api(`/tax-tables/${encodeURIComponent(selectedTaxYear())}/review`);
+                const d = r.data || {};
+                taxApiMessage(r.message || d.message || 'Tax-year review loaded. Verify the effective dates, brackets, rebates and credits before approval.');
+            } catch (e) { taxApiMessage(e.message, true); }
+        }
+        async function activateTaxYear() {
+            const year = selectedTaxYear();
+            if (!confirm(`Approve and activate the ${taxYearLabel(year)} tax table? This must only be done after verifying the official SARS rates and effective dates.`)) return;
+            try {
+                const r = await api(`/tax-tables/${encodeURIComponent(year)}/activate`, { method: 'POST', body: JSON.stringify({ confirmed: true }) });
+                taxApiMessage(r.message || `${taxYearLabel(year)} tax table activated.`);
+                await loadSelectedTaxYear();
+            } catch (e) { taxApiMessage(e.message, true); }
+        }
+        async function loadTaxAutomationSettings() {
+            try {
+                const r = await api('/tax-tables/automation'), d = r.data || {};
+                $('taxAutoCheckEnabled').checked = !!d.enabled;
+                $('taxAutoCheckFrequency').value = d.frequency || 'Weekly';
+                $('taxAutoNotify').value = String(d.notifyAdministrator !== false);
+                $('taxAutomationStatus').textContent = d.enabled ? 'Enabled' : 'Disabled';
+                $('taxAutomationStatus').className = `pill ${d.enabled ? 'green' : 'amber'}`;
+                $('taxAutomationLastRun').textContent = `Last checked: ${d.lastCheckedAt || 'Never'} · Next check: ${d.nextCheckAt || 'Not scheduled'}${d.lastResult ? ' · ' + d.lastResult : ''}`;
+            } catch (e) {
+                $('taxAutomationStatus').textContent = 'API not configured';
+                $('taxAutomationStatus').className = 'pill amber';
+                $('taxAutomationLastRun').textContent = `Automation settings could not be loaded: ${e.message}`;
+            }
+        }
+        async function saveTaxAutomationSettings() {
+            try {
+                const payload = { enabled: $('taxAutoCheckEnabled').checked, frequency: $('taxAutoCheckFrequency').value, notifyAdministrator: $('taxAutoNotify').value === 'true' };
+                const r = await api('/tax-tables/automation', { method: 'PUT', body: JSON.stringify(payload) });
+                taxApiMessage(r.message || 'SARS update-check settings saved.');
+                await loadTaxAutomationSettings();
+            } catch (e) { taxApiMessage(e.message, true); }
+        }
+
+        async function saveSetup() { try { const day = $('defaultPayDate').value ? Number($('defaultPayDate').value) : null; const r = await api('/settings', { method: 'PUT', body: JSON.stringify({ defaultPayFrequency: $('defaultFrequency').value, payrollClearingAccount: $('payrollClearingAccount').value.trim() || null, salariesExpenseAccount: $('salariesExpenseAccount').value.trim() || null, payeLiabilityAccount: $('payeLiabilityAccount').value.trim() || null, uifEmployeeLiabilityAccount: $('uifEmployeeLiabilityAccount').value.trim() || null, uifEmployerLiabilityAccount: $('uifEmployerLiabilityAccount').value.trim() || null, sdlLiabilityAccount: $('sdlLiabilityAccount').value.trim() || null, defaultPayDay: day }) }); notify('setupMessage', r.message || 'Payroll settings saved.'); } catch (e) { notify('setupMessage', e.message, true); } }
+
+        let componentMasterRows = [];
+        let editingComponentCode = null;
+        async function loadComponentMaster() {
+            const body = $('componentMasterRows'); if (!body) return; body.innerHTML = '<tr><td colspan="8" class="muted">Loading components...</td></tr>';
+            try { const r = await api('/components?enabledOnly=false'); componentMasterRows = r.data || []; renderComponentMaster(); await loadPayrollComponents(); }
+            catch (e) { body.innerHTML = `<tr><td colspan="8" class="muted">${escapeHtml(e.message)}</td></tr>`; notify('componentMasterMessage', e.message, true); }
+        }
+        function renderComponentMaster() {
+            const body = $('componentMasterRows'); if (!body) return;
+            body.innerHTML = componentMasterRows.length ? componentMasterRows.map(c => {
+                const flags = [c.isTaxable ? 'Taxable' : null, c.affectsPaye ? 'PAYE' : null, c.affectsUif ? 'UIF' : null, c.affectsSdl ? 'SDL' : null, c.isStatutory ? 'Statutory' : null].filter(Boolean).join(', ') || '—';
+                const def = c.defaultValue == null ? '—' : (c.calculationMethod === 'Percentage' ? `${Number(c.defaultValue).toLocaleString('en-ZA')}%` : money(c.defaultValue));
+                return `<tr data-code="${escapeHtml(c.componentCode)}" data-category="${escapeHtml(c.componentCategory)}" data-enabled="${c.isEnabled ? 1 : 0}"><td class="strong">${escapeHtml(c.componentCode)}</td><td>${escapeHtml(c.componentName)}</td><td>${escapeHtml(c.componentCategory)}</td><td>${escapeHtml(c.calculationMethod)}</td><td class="right">${escapeHtml(def)}</td><td>${escapeHtml(flags)}</td><td>${c.isEnabled ? '<span class="pill green">Enabled</span>' : '<span class="pill red">Disabled</span>'}</td><td><span class="link" onclick="editComponentMaster('${escapeJs(c.componentCode)}')">Edit</span></td></tr>`;
+            }).join('') : '<tr><td colspan="8" class="muted">No payroll components configured. Select Add Component to create the first one.</td></tr>';
+            filterComponentMaster();
+        }
+        function filterComponentMaster() { const q = ($('componentSearch')?.value || '').toLowerCase(), cat = $('componentCategoryFilter')?.value || '', enabled = $('componentStatusFilter')?.value || ''; document.querySelectorAll('#componentMasterRows tr[data-code]').forEach(r => r.style.display = (!q || r.innerText.toLowerCase().includes(q)) && (!cat || r.dataset.category === cat) && (enabled === '' || r.dataset.enabled === enabled) ? '' : 'none'); }
+        function openComponentModal() { editingComponentCode = null; $('componentModalTitle').textContent = 'Add Payroll Component'; $('componentCode').readOnly = false; $('componentCode').value = ''; $('componentName').value = ''; $('componentCategory').value = 'Earning'; $('componentMethod').value = 'FixedAmount'; $('componentDefaultValue').value = ''; $('componentBasis').value = ''; $('componentGlAccount').value = ''; $('componentDisplayOrder').value = '0';['componentTaxable', 'componentAffectsPaye', 'componentAffectsUif', 'componentAffectsSdl', 'componentStatutory'].forEach(id => $(id).checked = false); $('componentEnabled').checked = true; $('componentModalMessage').className = 'message'; toggleComponentBasis(); $('componentModal').classList.add('show'); }
+        function editComponentMaster(code) { const c = componentMasterRows.find(x => x.componentCode === code); if (!c) return; editingComponentCode = code; $('componentModalTitle').textContent = 'Edit Payroll Component'; $('componentCode').value = c.componentCode; $('componentCode').readOnly = true; $('componentName').value = c.componentName || ''; $('componentCategory').value = c.componentCategory; $('componentMethod').value = c.calculationMethod; $('componentDefaultValue').value = c.defaultValue ?? ''; $('componentBasis').value = c.percentageBasis || ''; $('componentGlAccount').value = c.glAccountCode || ''; $('componentDisplayOrder').value = c.displayOrder ?? 0; $('componentTaxable').checked = !!c.isTaxable; $('componentAffectsPaye').checked = !!c.affectsPaye; $('componentAffectsUif').checked = !!c.affectsUif; $('componentAffectsSdl').checked = !!c.affectsSdl; $('componentStatutory').checked = !!c.isStatutory; $('componentEnabled').checked = !!c.isEnabled; $('componentModalMessage').className = 'message'; toggleComponentBasis(); $('componentModal').classList.add('show'); }
+        function toggleComponentBasis() { $('componentBasisField').style.display = $('componentMethod').value === 'Percentage' ? 'block' : 'none'; }
+        function closeComponentModal() { $('componentModal').classList.remove('show'); }
+        async function saveComponentMaster() {
+            const code = $('componentCode').value.trim().toUpperCase(), name = $('componentName').value.trim(), method = $('componentMethod').value, basis = $('componentBasis').value || null, raw = $('componentDefaultValue').value;
+            if (!code || !name) { notify('componentModalMessage', 'Enter a component code and name.', true); return; }
+            const duplicate = componentMasterRows.find(c => (c.componentCode.toUpperCase() === code || c.componentName.toLowerCase() === name.toLowerCase()) && c.componentCode !== editingComponentCode); if (duplicate) { notify('componentModalMessage', 'A component with this code or name already exists.', true); return; }
+            if (method === 'Percentage' && !basis) { notify('componentModalMessage', 'Select the basis for the percentage calculation.', true); return; }
+            const payload = { componentCode: code, componentName: name, componentCategory: $('componentCategory').value, calculationMethod: method, defaultValue: raw === '' ? null : parsePayrollNumber(raw), percentageBasis: method === 'Percentage' ? basis : null, isTaxable: $('componentTaxable').checked, affectsPaye: $('componentAffectsPaye').checked, affectsUif: $('componentAffectsUif').checked, affectsSdl: $('componentAffectsSdl').checked, isStatutory: $('componentStatutory').checked, glAccountCode: $('componentGlAccount').value.trim() || null, isEnabled: $('componentEnabled').checked, displayOrder: Number($('componentDisplayOrder').value || 0) };
+            if (payload.defaultValue !== null && (!Number.isFinite(payload.defaultValue) || payload.defaultValue < 0)) { notify('componentModalMessage', 'Default amount or rate must be zero or greater.', true); return; }
+            const btn = $('saveComponentButton'); btn.disabled = true; btn.textContent = 'Saving...';
+            try { const r = await api('/components', { method: 'POST', body: JSON.stringify(payload) }); closeComponentModal(); notify('componentMasterMessage', r.message || 'Payroll component saved.'); await loadComponentMaster(); }
+            catch (e) { notify('componentModalMessage', e.message, true); } finally { btn.disabled = false; btn.textContent = 'Save Component'; }
+        }
+        function escapeJs(value) { return String(value ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/\r?\n/g, ' '); }
+
+        function exportTable(id, name) { const t = $(id); const rows = [...t.querySelectorAll('tr')].map(r => [...r.children].map(c => '"' + c.innerText.replace(/"/g, '""').trim() + '"').join(',')).join('\r\n'); const blob = new Blob([rows], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; a.click(); URL.revokeObjectURL(url); }
+        let generatedPayslips = [];
+        async function loadPayslips() {
+            const body = $('payslipRows');
+            if (body) body.innerHTML = '<tr><td colspan="10" class="muted">Loading payslips...</td></tr>';
+            try {
+                const [runsResponse, slipsResponse] = await Promise.all([
+                    api('/runs?status=Processed'),
+                    api('/payslips')
+                ]);
+                const processedRuns = (runsResponse.data || []).filter(x => x.runStatus === 'Processed');
+                const select = $('payslipRunSelect');
+                const current = select.value;
+                select.innerHTML = '<option value="">Select a processed payroll run</option>' + processedRuns.map(x =>
+                    `<option value="${Number(x.id)}">${escapeHtml(x.runNumber)} · ${escapeHtml(x.periodName)} · ${escapeHtml(x.payDate)}</option>`
+                ).join('');
+                if (current && processedRuns.some(x => Number(x.id) === Number(current))) select.value = current;
+                else if (processedRuns.length === 1) select.value = String(processedRuns[0].id);
+
+                generatedPayslips = slipsResponse.data || [];
+                body.innerHTML = generatedPayslips.length ? generatedPayslips.map(p => `
+                                        <tr>
+                                            <td class="strong">${escapeHtml(p.payslipNumber)}</td>
+                                            <td>${escapeHtml(p.employeeNumber)}</td>
+                                            <td>${escapeHtml(p.employeeName)}</td>
+                                            <td>${escapeHtml(p.periodName)}</td>
+                                            <td>${escapeHtml(p.payDate)}</td>
+                                            <td class="right">${money(p.grossEarnings)}</td>
+                                            <td class="right">${money(p.employeeDeductions)}</td>
+                                            <td class="right strong">${money(p.netPay)}</td>
+                                            <td>${escapeHtml(p.generatedAt)}</td>
+                                            <td><button type="button" class="btn btn-sm primary" onclick="downloadPayslip(${Number(p.id)})">Download PDF</button></td>
+                                        </tr>`).join('') : '<tr><td colspan="10" class="muted">No payslips generated yet. Select a processed payroll run and choose Generate Payslips.</td></tr>';
+            } catch (e) {
+                if (body) body.innerHTML = `<tr><td colspan="10" class="muted">${escapeHtml(e.message)}</td></tr>`;
+            }
+        }
+
+        async function generatePayslips() {
+            const runId = Number($('payslipRunSelect').value || 0);
+            if (!runId) { notify('payslipMessage', 'Select a processed payroll run first.', true); return; }
+            if (!await window.showDeleteConfirm('Generate employee payslips', 'Generate a payslip for each employee in this processed payroll run? Existing payslips will not be duplicated.', 'Generate')) return;
+            const button = $('generatePayslipsButton');
+            button.disabled = true; button.textContent = 'Generating...';
+            try {
+                const result = await api(`/runs/${runId}/payslips/generate`, { method: 'POST' });
+                notify('payslipMessage', result.message || 'Payslips generated.');
+                await loadPayslips();
+            } catch (e) {
+                notify('payslipMessage', e.message, true);
+            } finally {
+                button.disabled = false; button.textContent = 'Generate Payslips';
+            }
+        }
+
+        function formatPayslipMoney(value) {
+            return money(value);
+        }
+
+        async function downloadPayslip(id) {
+            // Construct the print document without embedding raw HTML end-tags in this page's script.
+            const printWindow = window.open('', '_blank');
+            if (!printWindow) {
+                await window.showAppMessage('Payslip', 'Allow pop-ups for this BackOffice site, then select Download PDF again.');
+                return;
+            }
+
+            try {
+                const response = await api(`/payslips/${Number(id)}`);
+                const d = response.data || {};
+                const p = d.payslip || {};
+                const lines = Array.isArray(d.lines) ? d.lines : [];
+                const earningLines = lines.filter(x => x.category === 'Earning');
+                const deductionLines = lines.filter(x => x.category === 'Deduction');
+                const employerLines = lines.filter(x => x.category === 'EmployerContribution');
+                const title = `Payslip_${String(p.payslipNumber || id).replace(/[^A-Za-z0-9_-]/g, '_')}`;
+
+                const esc = value => escapeHtml(value);
+                const moneyText = value => formatPayslipMoney(value);
+                const makeRows = (rows, emptyText) => rows.length
+                    ? rows.map(x => `<tr><td>${esc(x.code)}</td><td>${esc(x.name)}</td><td>${esc(x.calculationMethod || '')}</td><td class="amount">${moneyText(x.amount)}</td></tr>`).join('')
+                    : `<tr><td colspan="4" class="empty">${esc(emptyText)}</td></tr>`;
+
+                // Build the document markup from encoded angle brackets. This prevents the host
+                // page's HTML parser from interpreting print-document markup as page content.
+                const L = String.fromCharCode(60);
+                const G = String.fromCharCode(62);
+                const tag = (name, attrs = '') => L + name + attrs + G;
+                const close = name => L + '/' + name + G;
+                const style = `
+                                    @page{size:A4;margin:14mm}*{box-sizing:border-box}
+                                    body{font:11px Arial,Helvetica,sans-serif;color:#172b4d;margin:0;background:#fff}
+                                    .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #c8952e;padding-bottom:14px;margin-bottom:18px}
+                                    h1{font-size:21px;margin:0 0 5px;color:#13294b}.muted{color:#64748b}
+                                    .number{text-align:right}.number strong{font-size:14px}
+                                    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+                                    .card{border:1px solid #dbe3ee;border-radius:6px;padding:10px}
+                                    .label{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:#64748b;margin-bottom:4px}
+                                    .value{font-size:12px;font-weight:700}
+                                    h2{font-size:12px;margin:17px 0 7px;padding-bottom:5px;border-bottom:1px solid #dbe3ee;color:#13294b}
+                                    table{width:100%;border-collapse:collapse}
+                                    th{background:#f1f5f9;text-align:left;font-size:9px;color:#334155;padding:7px;border-bottom:1px solid #cbd5e1}
+                                    td{padding:7px;border-bottom:1px solid #e2e8f0;font-size:10px}
+                                    .amount{text-align:right;white-space:nowrap}.empty{text-align:center;color:#94a3b8}
+                                    .totals{width:48%;margin:15px 0 0 auto}.totals td{border:0;padding:5px 7px}
+                                    .totals tr:last-child{border-top:2px solid #13294b;font-size:13px;font-weight:700}
+                                    .foot{margin-top:28px;padding-top:9px;border-top:1px solid #dbe3ee;color:#64748b;font-size:9px;display:flex;justify-content:space-between}
+                                    @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+                                `;
+
+                const sections = [
+                    tag('div', ' class="top"') +
+                    tag('div') + tag('div', ' class="muted" style="font-size:9px;letter-spacing:1px;font-weight:bold"') + 'PAYROLL' + close('div') +
+                    tag('h1') + 'Employee Payslip' + close('h1') +
+                    tag('div', ' class="muted"') + `${esc(p.periodName || '')} · ${esc(p.payFrequency || '')}` + close('div') +
+                    close('div') +
+                    tag('div', ' class="number"') + tag('strong') + esc(p.payslipNumber || '') + close('strong') +
+                    tag('div', ' class="muted"') + `Pay date: ${esc(p.payDate || '')}` + close('div') +
+                    tag('div', ' class="muted"') + `Run: ${esc(p.runNumber || '')}` + close('div') + close('div') + close('div'),
+
+                    tag('div', ' class="grid"') +
+                    tag('div', ' class="card"') + tag('div', ' class="label"') + 'Employee' + close('div') +
+                    tag('div', ' class="value"') + esc(p.employeeName || '') + close('div') +
+                    tag('div', ' class="muted"') + `Employee No: ${esc(p.employeeNumber || '')}` + close('div') +
+                    tag('div', ' class="muted"') + `Department: ${esc(p.departmentName || '—')}` + close('div') +
+                    tag('div', ' class="muted"') + `Position: ${esc(p.positionTitle || '—')}` + close('div') + close('div') +
+                    tag('div', ' class="card"') + tag('div', ' class="label"') + 'Pay period' + close('div') +
+                    tag('div', ' class="value"') + esc(p.periodName || '') + close('div') +
+                    tag('div', ' class="muted"') + `From: ${esc(p.periodStart || '')}` + close('div') +
+                    tag('div', ' class="muted"') + `To: ${esc(p.periodEnd || '')}` + close('div') +
+                    tag('div', ' class="muted"') + `Pay frequency: ${esc(p.payFrequency || '')}` + close('div') + close('div') + close('div'),
+
+                    tag('h2') + 'Earnings' + close('h2') +
+                    tag('table') + tag('thead') + tag('tr') + tag('th') + 'Code' + close('th') + tag('th') + 'Description' + close('th') + tag('th') + 'Calculation' + close('th') + tag('th', ' class="amount"') + 'Amount' + close('th') + close('tr') + close('thead') +
+                    tag('tbody') + tag('tr') + tag('td') + 'BASE' + close('td') + tag('td') + 'Basic Salary' + close('td') + tag('td') + close('td') + tag('td', ' class="amount"') + moneyText(p.basicSalary) + close('td') + close('tr') +
+                    makeRows(earningLines, 'No additional earning components recorded.') + close('tbody') + close('table'),
+
+                    tag('h2') + 'Employee deductions' + close('h2') +
+                    tag('table') + tag('thead') + tag('tr') + tag('th') + 'Code' + close('th') + tag('th') + 'Description' + close('th') + tag('th') + 'Calculation' + close('th') + tag('th', ' class="amount"') + 'Amount' + close('th') + close('tr') + close('thead') +
+                    tag('tbody') + makeRows(deductionLines, 'No employee deductions recorded.') + close('tbody') + close('table'),
+
+                    tag('h2') + 'Employer contributions (information only)' + close('h2') +
+                    tag('table') + tag('thead') + tag('tr') + tag('th') + 'Code' + close('th') + tag('th') + 'Description' + close('th') + tag('th') + 'Calculation' + close('th') + tag('th', ' class="amount"') + 'Amount' + close('th') + close('tr') + close('thead') +
+                    tag('tbody') + makeRows(employerLines, 'No employer contributions recorded.') + close('tbody') + close('table'),
+
+                    tag('table', ' class="totals"') + tag('tbody') +
+                    [['Gross earnings', p.grossEarnings], ['Employee deductions', p.employeeDeductions], ['Net pay', p.netPay], ['Employer contributions', p.employerContributions]].map(([label, value]) =>
+                        tag('tr') + tag('td') + label + close('td') + tag('td', ' class="amount"') + moneyText(value) + close('td') + close('tr')
+                    ).join('') + close('tbody') + close('table'),
+
+                    tag('div', ' class="foot"') + tag('span') + 'Generated from the approved and processed payroll snapshot.' + close('span') +
+                    tag('span') + `Generated: ${esc(p.generatedAt || '')}` + close('span') + close('div')
+                ].join('');
+
+                const documentHtml = '<!doctype html>' + tag('html') +
+                    tag('head') + tag('meta', ' charset="utf-8"') + tag('title') + esc(title) + close('title') +
+                    tag('style') + style + close('style') + close('head') +
+                    tag('body') + sections + close('body') + close('html');
+
+                printWindow.document.open();
+                printWindow.document.write(documentHtml);
+                printWindow.document.close();
+                setTimeout(() => {
+                    if (!printWindow.closed) {
+                        printWindow.focus();
+                        printWindow.print();
+                    }
+                }, 500);
+            } catch (e) {
+                printWindow.document.open();
+                printWindow.document.write('<!doctype html><html><body style="font:13px Arial;color:#b91c1c;padding:20px"></body></html>');
+                printWindow.document.close();
+                printWindow.document.body.textContent = e.message || 'Unable to load payslip.';
+            }
+        }
+        function printPayslip() {
+            const first = generatedPayslips[0];
+            if (first) downloadPayslip(first.id);
+            else window.showAppMessage('Payslips', 'Generate payslips for a processed payroll run first.');
+        }
+        window.addEventListener('DOMContentLoaded', async () => { await Promise.all([loadDashboard(), loadEmployees(), loadEmployeePayroll(), loadRuns(), loadSettings(), loadComponentMaster()]); });
+    </script>
+    <div class="confirm-overlay" id="deleteConfirmOverlay" aria-hidden="true">
+        <div class="confirm-dialog erp-modal erp-modal--compact" role="alertdialog" aria-modal="true"
+             aria-labelledby="deleteConfirmTitle" aria-describedby="deleteConfirmMessage">
+            <div class="confirm-head">
+                <div class="confirm-icon" aria-hidden="true">!</div>
+                <div class="confirm-title" id="deleteConfirmTitle">Confirm action</div>
+            </div>
+            <div class="confirm-message" id="deleteConfirmMessage">Are you sure you want to continue?</div>
+            <div class="confirm-input-wrap" id="payrollConfirmInputWrap"
+                 style="display:none;padding:0 17px 14px 57px;">
+                <textarea id="payrollConfirmInput" rows="3" maxlength="1000"
+                          style="width:100%;min-height:68px;padding:8px;border:1px solid #cbd5e1;border-radius:6px;resize:vertical;font:11px Segoe UI,Arial,sans-serif;"
+                          placeholder="Enter a reason..."></textarea>
+            </div>
+            <div class="confirm-actions">
+                <button type="button" class="confirm-cancel" id="deleteConfirmCancel">Cancel</button>
+                <button type="button" class="confirm-ok" id="deleteConfirmOk">OK</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        (function () {
+            const overlay = document.getElementById('deleteConfirmOverlay');
+            if (!overlay) return;
+
+            const title = overlay.querySelector('#deleteConfirmTitle');
+            const message = overlay.querySelector('#deleteConfirmMessage');
+            const ok = overlay.querySelector('#deleteConfirmOk');
+            const cancel = overlay.querySelector('#deleteConfirmCancel');
+            const inputWrap = overlay.querySelector('#payrollConfirmInputWrap');
+            const input = overlay.querySelector('#payrollConfirmInput');
+            if (!title || !message || !ok || !cancel || !inputWrap || !input) {
+                console.error('Payroll confirmation dialog markup is incomplete.');
+                return;
+            }
+            let resolveChoice = null;
+            let previousFocus = null;
+            let promptMode = false;
+
+            function show(heading, description, okText, showCancel, options) {
+                options = options || {};
+                promptMode = !!options.prompt;
+                title.textContent = heading || 'IQora ERP';
+                message.textContent = description || '';
+                ok.textContent = okText || 'OK';
+                cancel.textContent = showCancel === 'yesno' ? 'No' : 'Cancel';
+                cancel.style.display = showCancel ? '' : 'none';
+
+                if (inputWrap) inputWrap.style.display = promptMode ? 'block' : 'none';
+                if (input) {
+                    input.value = options.value || '';
+                    input.placeholder = options.placeholder || 'Enter a reason...';
+                }
+
+                previousFocus = document.activeElement;
+                overlay.classList.add('show');
+                overlay.setAttribute('aria-hidden', 'false');
+                if (promptMode && input) input.focus();
+                else ok.focus();
+
+                return new Promise(resolve => { resolveChoice = resolve; });
+            }
+
+            window.showAppMessage = (heading, description) => show(heading, description, 'OK', false);
+            window.showDeleteConfirm = (heading, description, label) => show(heading, description, label || 'Delete', true);
+            window.showYesNoConfirm = (heading, description) => show(heading, description, 'Yes', 'yesno');
+            window.showAppPrompt = (heading, description, placeholder) =>
+                show(heading, description, 'Continue', true, { prompt: true, placeholder });
+
+            function finish(value) {
+                overlay.classList.remove('show');
+                overlay.setAttribute('aria-hidden', 'true');
+                if (resolveChoice) {
+                    resolveChoice(value);
+                    resolveChoice = null;
+                }
+                if (previousFocus && previousFocus.focus) previousFocus.focus();
+            }
+
+            ok.addEventListener('click', () => {
+                if (promptMode) {
+                    const value = (input?.value || '').trim();
+                    if (!value) {
+                        input?.focus();
+                        return;
+                    }
+                    finish(value);
+                } else {
+                    finish(true);
+                }
+            });
+            cancel.addEventListener('click', () => finish(false));
+            overlay.addEventListener('click', event => {
+                if (event.target === overlay) finish(false);
+            });
+            document.addEventListener('keydown', event => {
+                if (!overlay.classList.contains('show')) return;
+                if (event.key === 'Escape') {
+                    event.preventDefault();
+                    finish(false);
+                } else if (event.key === 'Enter' && !event.shiftKey && overlay.contains(document.activeElement)) {
+                    if (promptMode && document.activeElement === input) return;
+                    event.preventDefault();
+                    ok.click();
+                }
+            });
+        })();
+    </script>
+
+</body>
+</html>

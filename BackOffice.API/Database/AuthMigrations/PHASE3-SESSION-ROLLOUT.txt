@@ -1,0 +1,69 @@
+Central Web identity sessions
+
+Rollout and maintenance
+  V003 is a manual migration for backoffice_auth only. Apply after V002
+  on an approved schema. It reuses tblusersessions, tblrefreshtokens and
+  tblpasswordreset. The migration principal needs TRIGGER permission.
+  Keep the trigger definer valid with central-schema permissions. Review
+  backup, migration verification and recovery before applying; MySQL DDL
+  commits independently.
+
+  The API remains off for central sessions unless CentralSessions__Enabled
+  is true. Configure CentralSessions__AllowedOrigins__0 and additional
+  origins as exact trusted HTTPS Web origins. Set
+  ConnectionStrings__CentralAuthConnection from a private secret provider,
+  with a dedicated account limited to backoffice_auth. RefreshDays defaults
+  to 7 and accepts 1 through 30. Access lasts at most 15 minutes. Configure
+  trusted HTTPS termination and same-site HTTPS Web and API hosts.
+  Cross-site deployments are not supported by these Strict cookies.
+
+  On the hosted Web app, CentralWeb__Enabled=true redirects /login.html and
+  / to central-login.html. Until rollout is explicitly enabled, the existing
+  company/password login remains the default. Central login failures stay
+  on central login. The account landing page intentionally provides no ERP
+  operations or company selection.
+
+  For a pilot in native Web Electron, set BACKOFFICE_WEB_CENTRAL_ORIGIN to
+  the trusted hosted HTTPS Web origin. The pilot uses a dedicated Chromium
+  partition and does not load the legacy desktop IPC bridge. The usual
+  Electron startup and POS are unaffected.
+
+  Recovery sends generic request responses and uses the approved Phase 2
+  mail queue with a distinct recovery template. Delivery remains off until
+  the existing SMTP approval and configuration gates are set outside local development.
+  Do not log body, Cookie, Set-Cookie or Authorization headers on these routes.
+  Configure shared edge rate limits before multi-instance public deployment.
+  The central authentication endpoints enforce their own HTTPS, origin and authorization rules.
+
+Operational connection audit
+  AuthController and many legacy controllers use DefaultConnection with a
+  database selected through X-Company. The legacy token has a local user
+  ID and group claims but no signed company binding. Preserve this POS
+  contract here. The local credential resolver limits the schema and account.
+  TransactionProcessingDbContextFactory constructs per-company EF contexts.
+  Several controllers construct MySqlConnection directly. Report providers
+  also resolve company from the request. Background jobs use configured
+  company bindings and run only when explicitly enabled in Development. CompanyMigrationMiddleware
+  is a separate company path and retains the automatic migration guard.
+  NewCompanyController and setup and transfer paths have alternate database
+  selection or administrative effects. None is enabled for central identities.
+  EF raw SQL usages and alternate database-selection paths need route-by-route
+  review before central company routing is released.
+
+  Phase 3 rejects central access, refresh and reserved Web-company bearer
+  purposes at the operational boundary. The central cookie is scoped to
+  /api/central-auth, and the central identity scheme is explicit on /me.
+  The reserved Web company policy denies all requests. The tested company
+  binding helper requires the server-loaded active assignment, exact company
+  and local-user IDs, and exact match to the approved X-Company alias. It
+  grants nothing on its own. Before issuing Web-company credentials, enforce
+  that binding in the tenant resolver for every controller, report,
+  middleware, and other operational data path. Provisioning routes require
+  separate platform controls.
+
+  Privileged accounts refuse password-only session creation until MFA is
+  implemented. Compromised-password screening, proxy allow-listing, and
+  separate review of legacy header-based authorization remain rollout work.
+  Plan session and audit retention. Refresh reuse deliberately revokes the
+  entire session. The browser serializes refreshes between tabs where the
+  Web Locks API is available.

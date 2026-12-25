@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IQora Works Admin</title>
+    <script src="js/erp-theme.js"></script>
+    <link rel="stylesheet" href="css/erp-theme.css">
+    <link rel="stylesheet" href="css/central-admin.css">
+    <link rel="stylesheet" href="css/central-admin-erp.css">
+    <link rel="icon" href="/brand/iqora-icon.svg" type="image/svg+xml">
+    <script defer src="js/api-config.js?v=iqora-production-routing-1"></script>
+    <script defer src="js/central-admin.js?v=works-admin-company-defaults-5"></script>
+    <link rel="stylesheet" href="css/central-admin-workspace.css?v=4">
+    <link rel="stylesheet" href="/css/company-licensing.css?v=modules2">
+    <script defer src="/js/company-licensing.js?v=modules2"></script>
+    <link rel="stylesheet" href="css/erp-modal.css">
+    <link rel="stylesheet" href="/brand/iqora.css">
+</head>
+<body>
+    <p id="admin-loading" class="startup" role="status">Checking your administrator session…</p>
+    <div id="admin-shell" class="admin-shell" hidden>
+        <header class="admin-header">
+            <a class="admin-brand" href="central-admin.html"><span class="admin-logo" aria-hidden="true"><img class="iqora-mark" src="/brand/iqora-icon.svg" alt=""></span><span class="admin-brand-copy"><small>BUSINESS MANAGEMENT PLATFORM</small><strong class="admin-works-wordmark"><span class="iqora-name"><span>IQ</span>ora</span></strong><span>Works Admin</span></span></a>
+            <div class="admin-header-right">
+                <div class="admin-identity"><span class="admin-eyebrow">ACCESS ROLE</span><span id="admin-role" class="admin-role"></span><strong id="admin-name"></strong></div>
+                <div class="header-actions">
+                    <a class="website-return" href="https://iqora.co.za/">Return to Website</a>
+                    <button type="button" id="toggle-theme">Change theme</button>
+                    <button type="button" id="admin-change-password">Change password</button>
+                    <button type="button" id="admin-logout">Sign out</button>
+                </div>
+            </div>
+        </header>
+        <aside class="admin-sidebar">
+            <nav id="admin-nav" aria-label="Administration">
+                <button type="button" data-view="dashboard" aria-current="page">Overview</button>
+                <button type="button" data-view="pending">Pending approvals</button>
+                <button type="button" data-view="users">Users</button>
+                <button type="button" data-view="companies">Companies</button>
+                <button type="button" data-view="licences" id="licences-nav" hidden>Licences &amp; Subscriptions</button>
+                <button type="button" data-view="packages" id="packages-nav" hidden>Subscription Packages</button>
+                <button type="button" data-view="modules" id="modules-nav" hidden>Module Management</button>
+                <button type="button" data-view="admins" id="owner-nav" hidden>Platform administrators</button>
+                <button type="button" data-view="sessions">Sessions</button>
+                <button type="button" data-view="audit">Audit log</button>
+                <div id="admin-settings-nav" hidden>
+                    <span>Settings</span>
+                    <button type="button" data-view="email">Email Configuration</button>
+                    <button type="button" data-view="otp">OTP Configuration</button>
+                </div>
+            </nav>
+            <div class="admin-sidebar-footer"> <span class="admin-online-dot"></span> Administration workspace</div>
+        </aside>
+        <main class="admin-main">
+            <section class="admin-content" aria-labelledby="view-title">
+                <div class="admin-page-heading"><span class="admin-eyebrow">PLATFORM ADMINISTRATION</span><h1 id="view-title">Overview</h1></div>
+                <p id="admin-feedback" class="admin-feedback" role="status" aria-live="polite" hidden></p>
+                <section id="admin-results" aria-live="polite"></section>
+            </section>
+        </main>
+    </div>
+    <dialog class="erp-modal" id="admin-dialog">
+        <form method="dialog" id="admin-dialog-form">
+            <h2 id="dialog-title"></h2>
+            <div id="dialog-body"></div>
+            <div class="dialog-actions">
+                <button value="cancel">Close</button>
+                <button value="confirm" class="admin-primary" id="dialog-confirm">Confirm</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>

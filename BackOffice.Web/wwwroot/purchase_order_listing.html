@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>IQora ERP | Select Supplier Document</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --gold: #c99535;
+            --page: #f1f4f8;
+            --border: #e2e8f0;
+            --muted: #718096;
+            --text: #1e293b
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden
+        }
+
+        body {
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text);
+            background: var(--page)
+        }
+
+        .page {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 13px
+        }
+
+        .header {
+            position: relative;
+            flex: 0 0 auto;
+            padding: 24px 17px 12px;
+            min-height: 68px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 20px;
+            font-weight: 750
+        }
+
+            .header:before {
+                content: "PURCHASING & SUPPLIER PROCESSING";
+                position: absolute;
+                top: 9px;
+                left: 17px;
+                color: var(--gold);
+                font-size: 9px;
+                font-weight: 800;
+                letter-spacing: 1.6px
+            }
+
+            .header small {
+                display: block;
+                margin-top: 3px;
+                color: var(--muted);
+                font-size: 10px;
+                font-weight: 500
+            }
+
+        .toolbar {
+            display: flex;
+            align-items: end;
+            gap: 10px;
+            padding: 10px 11px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+            min-width: 150px
+        }
+
+            .field label {
+                color: #52617a;
+                font-size: 10px;
+                font-weight: 650
+            }
+
+            .field input {
+                height: 32px;
+                padding: 0 9px;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                font: 11px "Segoe UI",Arial
+            }
+
+        .btn {
+            height: 32px;
+            padding: 0 13px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #f4f6f9;
+            color: #34445b;
+            font: 650 11px "Segoe UI",Arial;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+            .btn:hover {
+                background: #eaf0f7
+            }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: #fff
+            }
+
+            .btn:disabled {
+                opacity: .45;
+                cursor: not-allowed
+            }
+
+        .card {
+            display: flex;
+            flex: 1;
+            min-height: 0;
+            flex-direction: column;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            overflow: hidden
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 750
+        }
+
+            .heading small {
+                color: var(--muted);
+                font-weight: 500
+            }
+
+        .wrap {
+            flex: 1;
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            min-width: 760px;
+            border-collapse: collapse;
+            font-size: 11px
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            padding: 10px 9px;
+            text-align: left;
+            background: #edf2f7;
+            color: light-dark(var(--erp-text), var(--navy));
+            border-bottom: 1px solid #cbd5e1;
+            white-space: nowrap
+        }
+
+        td {
+            padding: 9px;
+            border-bottom: 1px solid #edf0f4;
+            color: #475569;
+            white-space: nowrap
+        }
+
+        tbody tr {
+            cursor: pointer
+        }
+
+            tbody tr:nth-child(even) {
+                background: #fafbfd
+            }
+
+            tbody tr:hover {
+                background: #eef4fb
+            }
+
+            tbody tr.selected {
+                outline: 2px solid var(--gold);
+                outline-offset: -2px;
+                background: #fff9ed
+            }
+
+        .num {
+            text-align: right
+        }
+
+        .empty {
+            text-align: center;
+            padding: 48px 15px;
+            color: var(--muted);
+            line-height: 1.6
+        }
+
+            .empty strong {
+                display: block;
+                color: #34445b;
+                margin-bottom: 4px
+            }
+
+        .footer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 10px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 10px;
+            margin-right: auto
+        }
+
+        .@media(max-width:700px) {
+            .page
+
+        {
+            padding: 8px
+        }
+
+        .toolbar {
+            flex-wrap: wrap
+        }
+
+        .field {
+            min-width: 100%
+        }
+
+        .footer {
+            flex-wrap: wrap
+        }
+
+        .hint {
+            width: 100%
+        }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+</head>
+<body>
+    <main class="page"><header class="header" id="header">SELECT PURCHASE ORDER<small id="subheading">Select a source document to load its items into the supplier document.</small></header><section class="toolbar"><div class="field"><label for="searchText">Document number or reference</label><input id="searchText" placeholder="Enter document number or reference"></div><button class="btn primary" id="searchBtn" type="button">Search</button></section><section class="card"><div class="heading"><span id="listTitle">Purchase Order List</span><small id="resultCount">0 documents</small></div><div class="wrap"><table><thead><tr><th>Document No.</th><th>Date</th><th>Supplier Code</th><th>Reference</th><th class="num">Document Total</th><th>Status</th></tr></thead><tbody id="rows"><tr><td colspan="6"><div class="empty"><strong>Loading documents…</strong>Please wait.</div></td></tr></tbody></table></div></section><footer class="footer"><span class="hint" id="actionStatus">Select a document and click Use Document to load its items.</span><button class="btn" id="cancelBtn" type="button">Cancel</button><button class="btn primary" id="useBtn" type="button" disabled>Use Document</button></footer></main>
+    <script>
+        (function () {
+            'use strict'; const $ = id => document.getElementById(id), p = new URLSearchParams(location.search), sourceType = p.get('sourceDocumentType') || 'Purchase Order', targetType = p.get('targetDocumentType') || '', supplierCode = p.get('supplierCode') || '', storeCode = p.get('storeCode') || '';
+            function getCentralApiHost() {
+                let frame = window;
+                const visited = [];
+
+                while (frame && !visited.includes(frame)) {
+                    visited.push(frame);
+                    try {
+                        if (typeof frame.apiUrl === 'function' &&
+                            typeof frame.getApiHeaders === 'function') {
+                            return frame;
+                        }
+                        if (frame === frame.parent) break;
+                        frame = frame.parent;
+                    } catch (error) {
+                        break;
+                    }
+                }
+
+                try {
+                    const opener = window.opener;
+                    if (opener && typeof opener.apiUrl === 'function' &&
+                        typeof opener.getApiHeaders === 'function') {
+                        return opener;
+                    }
+                } catch (error) { }
+
+                throw new Error('Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening this page.');
+            }
+
+            const API_HOST = getCentralApiHost();
+            const apiBase = API_HOST.apiUrl('api').replace(/\/+$/, '');
+
+            // Bridge the central configuration for any nested lookup iframe opened by this page.
+            if (typeof window.apiUrl !== 'function') {
+                window.apiUrl = endpoint => API_HOST.apiUrl(endpoint);
+            }
+            if (typeof window.getApiHeaders !== 'function') {
+                window.getApiHeaders = extraHeaders => API_HOST.getApiHeaders(extraHeaders || {});
+            }
+
+            let selected = null, documents = [];
+
+            let currencySymbol = 'R';
+            let currencyCulture = 'en-ZA';
+
+            function readCurrencyParameter(parameters, name) {
+                if (!parameters || typeof parameters !== 'object') return null;
+
+                const key = Object.keys(parameters).find(
+                    item => String(item).trim().toLowerCase() === String(name).toLowerCase()
+                );
+
+                const value = key === undefined ? null : parameters[key];
+
+                return value === undefined || value === null || String(value).trim() === ''
+                    ? null
+                    : String(value).trim();
+            }
+
+            function loadCurrencyCulture() {
+                let frame = window;
+                const visited = [];
+
+                while (frame && !visited.includes(frame)) {
+                    visited.push(frame);
+
+                    try {
+                        const parameters = frame.BackOfficeParameters || {};
+                        const symbol = readCurrencyParameter(parameters, 'CurrencySymbol');
+                        const culture = readCurrencyParameter(parameters, 'culture_info')
+                            || readCurrencyParameter(parameters, 'CultureInfo')
+                            || readCurrencyParameter(parameters, 'cultureInfo');
+
+                        if (symbol) currencySymbol = symbol;
+
+                        if (culture) {
+                            currencyCulture = culture.replace(/_/g, '-');
+                        }
+
+                        if (symbol || culture) break;
+
+                        if (frame === frame.parent) break;
+                        frame = frame.parent;
+                    } catch (error) {
+                        break;
+                    }
+                }
+
+                try {
+                    new Intl.NumberFormat(currencyCulture);
+                } catch {
+                    currencyCulture = 'en-ZA';
+                }
+            }
+
+            function money(n) {
+                const value = Number(n ?? 0);
+                const amount = new Intl.NumberFormat(currencyCulture, {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }).format(Number.isFinite(value) ? value : 0);
+
+                return currencySymbol ? `${currencySymbol} ${amount}` : amount;
+            }
+
+            loadCurrencyCulture(); function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) } function headers(extraHeaders = {}) { return API_HOST.getApiHeaders({ Accept: 'application/json', ...extraHeaders }); } function notify(m) { window.parent.postMessage(m, '*') } $('header').childNodes[0].textContent = 'SELECT ' + sourceType.toUpperCase(); $('subheading').textContent = 'Select a ' + sourceType + ' for supplier ' + supplierCode + ' and store ' + storeCode + '. Only matching supplier documents are shown.'; $('listTitle').textContent = sourceType + ' List'; $('searchText').placeholder = 'Enter ' + sourceType.toLowerCase() + ' number or reference';
+            function choose(d) { selected = d; $('useBtn').disabled = !d; document.querySelectorAll('#rows tr[data-index]').forEach(r => r.classList.toggle('selected', !!d && documents[Number(r.dataset.index)] === d)); if (d) $('actionStatus').textContent = 'Selected ' + d.documentNumber + '. Click Use Document to load its items.' }
+            async function search() { const term = $('searchText').value.trim(); $('searchBtn').disabled = true; $('rows').innerHTML = '<tr><td colspan="6"><div class="empty"><strong>Loading documents…</strong>Please wait.</div></td></tr>'; try { if (!supplierCode || !storeCode) throw new Error('Supplier and store must be selected before linking documents.'); const url = new URL(apiBase + '/supplierdocumentlinks/documents'); url.searchParams.set('documentType', sourceType); url.searchParams.set('supplierCode', supplierCode); url.searchParams.set('storeCode', storeCode); if (term) url.searchParams.set('search', term); const response = await window.backOfficeFetch(url, { headers: headers(), cache: 'no-store' }), result = await response.json(); if (!response.ok || result.success !== true) throw new Error(result.message || 'Unable to load supplier documents.'); documents = Array.isArray(result.data) ? result.data : []; render() } catch (e) { documents = []; $('rows').innerHTML = '<tr><td colspan="6"><div class="empty"><strong>Unable to load documents</strong>' + esc(e.message) + '</div></td></tr>'; $('resultCount').textContent = '0 documents'; $('actionStatus').textContent = e.message } finally { $('searchBtn').disabled = false } }
+            function render() { $('resultCount').textContent = documents.length + ' documents'; if (!documents.length) { $('rows').innerHTML = '<tr><td colspan="6"><div class="empty"><strong>No documents found</strong>No matching ' + esc(sourceType) + ' documents were found for this supplier and store.</div></td></tr>'; choose(null); return } $('rows').innerHTML = documents.map((d, i) => `<tr data-index="${i}"><td>${esc(d.documentNumber)}</td><td>${esc(d.date)}</td><td>${esc(d.supplierCode)}</td><td>${esc(d.reference)}</td><td class="num">${money(d.total)}</td><td>${esc(d.status)}</td></tr>`).join(''); $('rows').querySelectorAll('tr[data-index]').forEach(r => { const d = documents[Number(r.dataset.index)]; r.addEventListener('click', () => choose(d)); r.addEventListener('dblclick', () => { choose(d); use() }) }); choose(null) }
+            async function use() { if (!selected) { $('actionStatus').textContent = 'Please select a document first.'; return } $('useBtn').disabled = true; $('actionStatus').textContent = 'Loading items from ' + selected.documentNumber + '…'; try { const url = new URL(apiBase + '/supplierdocumentlinks/' + encodeURIComponent(selected.documentNumber) + '/lines'); url.searchParams.set('documentType', sourceType); url.searchParams.set('supplierCode', supplierCode); url.searchParams.set('storeCode', storeCode); const response = await window.backOfficeFetch(url, { headers: headers(), cache: 'no-store' }), result = await response.json(); if (!response.ok || result.success !== true) throw new Error(result.message || 'Unable to load document items.'); const raw = Array.isArray(result.lines) ? result.lines : (Array.isArray(result.data) ? result.data : []); if (!raw.length) throw new Error('The selected document has no item lines.'); const items = raw.map(x => ({ lineId: x.lineId, itemCode: x.itemCode, description: x.description, quantity: Number(x.quantity || 0), previouslyLinked: Number(x.previouslyLinked || 0), outstandingQty: Number(x.outstandingQty ?? x.quantity ?? 0), unitPrice: Number(x.unitPrice || 0), inclPrice: Number(x.inclPrice || 0), taxPercent: Number(x.taxPercent || 0), taxCode: x.taxCode || '', discountPercent: Number(x.discountPercent || 0), costPrice: Number(x.costPrice || 0), unit: x.unit || 'EA', lineType: x.lineType || 'I', transferNow: 0 })); $('actionStatus').textContent = 'Loaded ' + items.length + ' item line(s). Returning to the supplier linking page…'; notify({ type: 'supplier-source:selected', document: selected, items }) } catch (e) { $('actionStatus').textContent = 'Unable to use document: ' + e.message; $('useBtn').disabled = false } }
+            $('searchBtn').addEventListener('click', search); $('searchText').addEventListener('keydown', e => { if (e.key === 'Enter') search() }); $('useBtn').addEventListener('click', use); $('cancelBtn').addEventListener('click', () => notify({ type: 'supplier-source:cancel' })); document.addEventListener('keydown', e => { if (e.key === 'Escape') notify({ type: 'supplier-source:cancel' }) }); search()
+        })();</script>
+</body>
+</html>

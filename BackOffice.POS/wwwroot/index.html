@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script src="js/pos-theme.js?v=1"></script>
+
+    <title>IQora POS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .toolbar {
+            display: flex;
+            align-items: stretch;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+            .toolbar .toolGroup {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+
+            .toolbar .logoutGroup {
+                margin-left: auto;
+            }
+    </style>
+    <style>
+        .returnModeBtn.active {
+            background: #dc3545 !important;
+            color: #fff !important;
+            border-color: #dc3545 !important
+        }
+
+            .returnModeBtn.active .toolIcon {
+                color: #fff !important
+            }
+    </style>
+
+    <style id="pos-category-browser-styles">
+        .products.catalog-browser {
+            display: flex !important;
+            flex-direction: column !important;
+            min-width: 0;
+            min-height: 0;
+            gap: 12px;
+            padding: 14px;
+            overflow: hidden;
+            background: var(--panel, #172431);
+            border: 1px solid var(--border, #34495b);
+            border-radius: 12px;
+        }
+
+        .catalog-browser .catalog-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex: 0 0 auto;
+            min-height: 54px;
+            padding: 10px 12px;
+            border: 1px solid var(--border, #34495b);
+            border-radius: 9px;
+            background: var(--panel2, #1d2d3c);
+        }
+
+        .catalog-heading-text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0
+        }
+
+            .catalog-heading-text h2 {
+                margin: 0;
+                color: var(--text, #eef4fa);
+                font-size: 15px;
+                font-weight: 700
+            }
+
+            .catalog-heading-text span {
+                color: var(--muted, #9eb1c2);
+                font-size: 11px
+            }
+
+        .catalog-back {
+            border: 1px solid var(--border, #40576b);
+            border-radius: 7px;
+            background: var(--panel, #263746);
+            color: var(--text, #eef4fa);
+            padding: 9px 12px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+            .catalog-back:hover {
+                border-color: #168bd6;
+                background: rgba(8,121,207,.14)
+            }
+
+        .catalog-browser .grid {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fill,minmax(145px,1fr));
+            align-content: start;
+            align-items: stretch;
+            gap: 9px;
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 2px 2px 8px;
+        }
+            /* Category browse: exactly 25 larger cards in a 5 x 5 layout. */
+            /* Product browse: show 25 products per page in a full 5 x 5 grid,
+           matching the category browser and using the available panel height. */
+            .catalog-browser .grid:not(.categories-view) {
+                grid-template-columns: repeat(5,minmax(0,1fr)) !important;
+                grid-template-rows: repeat(5,minmax(0,1fr));
+                align-content: stretch;
+                align-items: stretch;
+                overflow-y: hidden;
+                overflow-x: hidden;
+            }
+
+                .catalog-browser .grid:not(.categories-view) .product {
+                    height: 100%;
+                    min-height: 0 !important;
+                    padding: 16px !important;
+                    gap: 14px !important;
+                }
+
+                    .catalog-browser .grid:not(.categories-view) .product .name {
+                        font-size: 13px !important;
+                        line-height: 1.4
+                    }
+
+                    .catalog-browser .grid:not(.categories-view) .product .code {
+                        font-size: 10px !important
+                    }
+
+                    .catalog-browser .grid:not(.categories-view) .product .price {
+                        font-size: 14px !important
+                    }
+
+            .catalog-browser .grid.categories-view {
+                grid-template-columns: repeat(5,minmax(0,1fr)) !important;
+                grid-template-rows: repeat(5,minmax(0,1fr));
+                align-content: stretch;
+                gap: 10px;
+                overflow-y: hidden;
+                overflow-x: hidden;
+                padding: 2px 2px 8px;
+            }
+
+        .catalog-browser .categories-view .catalog-category-card {
+            min-height: 0;
+            height: 100%;
+            padding: 16px;
+            gap: 16px;
+        }
+
+        .catalog-browser .categories-view .category-kind {
+            font-size: 10px
+        }
+
+        .catalog-browser .categories-view .catalog-category-card strong {
+            font-size: 13px;
+            line-height: 1.4
+        }
+
+        .catalog-browser .categories-view .category-bottom {
+            font-size: 11px
+        }
+
+        .catalog-browser .categories-view .category-arrow {
+            width: 28px;
+            height: 28px;
+            flex-basis: 28px;
+            font-size: 19px
+        }
+
+        .catalog-category-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: stretch;
+            gap: 14px;
+            min-width: 0;
+            min-height: 105px;
+            padding: 13px;
+            text-align: left;
+            color: var(--text, #eef4fa);
+            background: var(--pos-surface, var(--panel2, #1d2d3c));
+            border: 1px solid var(--border, #3a5368);
+            border-radius: 9px;
+            cursor: pointer;
+            transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+        }
+
+            .catalog-category-card:hover {
+                border-color: #168bd6;
+                transform: translateY(-2px);
+                box-shadow: 0 5px 16px #0003
+            }
+
+            .catalog-category-card .category-kind {
+                font-size: 9px;
+                color: var(--pos-muted, #91a9bd);
+                letter-spacing: .55px;
+                text-transform: uppercase
+            }
+
+            .catalog-category-card strong {
+                font-size: 12px;
+                line-height: 1.35;
+                overflow-wrap: anywhere
+            }
+
+            .catalog-category-card .category-bottom {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 8px;
+                color: var(--pos-muted, #9fb1c2);
+                font-size: 10px
+            }
+
+            .catalog-category-card .category-arrow {
+                display: grid;
+                place-items: center;
+                width: 24px;
+                height: 24px;
+                flex: 0 0 24px;
+                border-radius: 6px;
+                background: #087ac8;
+                color: #fff;
+                font-size: 17px
+            }
+        /* Keep product cards visually consistent with the category cards. */
+        .catalog-browser .product {
+            position: relative !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            justify-content: space-between !important;
+            gap: 12px !important;
+            min-width: 0 !important;
+            min-height: 105px !important;
+            padding: 13px !important;
+            text-align: left !important;
+            color: var(--text, #eef4fa) !important;
+            background: var(--pos-surface, var(--panel2, #1d2d3c)) !important;
+            border: 1px solid var(--border, #3a5368) !important;
+            border-radius: 9px !important;
+            box-shadow: none !important;
+            cursor: pointer;
+            transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+        }
+
+            .catalog-browser .product:hover {
+                border-color: #168bd6 !important;
+                transform: translateY(-2px);
+                box-shadow: 0 5px 16px #0003 !important;
+            }
+
+            .catalog-browser .product .name {
+                display: block;
+                margin: 0;
+                color: var(--text, #eef4fa) !important;
+                font-size: 12px !important;
+                line-height: 1.35;
+                font-weight: 700;
+                overflow-wrap: anywhere;
+            }
+
+            .catalog-browser .product .code {
+                display: block;
+                margin: 0;
+                color: var(--pos-muted, #9fb1c2) !important;
+                font-size: 10px !important;
+                line-height: 1.3;
+                overflow-wrap: anywhere;
+            }
+
+            .catalog-browser .product .price {
+                display: block;
+                margin: 0;
+                color: var(--pos-green-ink, #62d69b) !important;
+                font-size: 13px !important;
+                line-height: 1.2;
+                font-weight: 700;
+            }
+
+            .catalog-browser .product .stock-on-hand {
+                position: absolute;
+                right: 10px;
+                bottom: 10px;
+                display: block;
+                max-width: 42%;
+                overflow: hidden;
+                color: var(--pos-muted, #ffffff) !important;
+                font-size: 9px !important;
+                line-height: 1.1;
+                font-weight: 400;
+                text-align: right;
+                white-space: nowrap;
+                pointer-events: none;
+            }
+
+            .catalog-browser .product .price {
+                padding-right: 44px;
+            }
+
+        .catalog-browser .catalog-header #backToCategories {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: auto !important;
+            min-width: 0 !important;
+            max-width: max-content;
+            flex: 0 0 auto;
+            margin-left: auto;
+            padding: 9px 12px !important;
+            text-align: center;
+        }
+
+            .catalog-browser .catalog-header #backToCategories[hidden] {
+                display: none !important
+            }
+
+        .catalog-browser .foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex: 0 0 auto;
+            padding-top: 9px;
+            border-top: 1px solid var(--border, #34495b)
+        }
+
+            .catalog-browser .foot button {
+                border: 1px solid var(--border, #40576b);
+                border-radius: 7px;
+                background: var(--panel2, #263746);
+                color: var(--text, #eef4fa);
+                padding: 8px 11px;
+                font-size: 10px;
+                font-weight: 600;
+                cursor: pointer
+            }
+
+                .catalog-browser .foot button:disabled {
+                    opacity: .4;
+                    cursor: default
+                }
+
+            .catalog-browser .foot b {
+                color: var(--muted, #9eb1c2);
+                font-size: 10px;
+                font-weight: 500
+            }
+
+        .catalog-browser .pluMessage {
+            grid-column: 1/-1;
+            align-self: center;
+            padding: 24px;
+            color: var(--muted, #9eb1c2);
+            font-size: 12px;
+            text-align: center
+        }
+
+        @media(max-width:700px) {
+            .products.catalog-browser {
+                padding: 9px;
+                gap: 8px
+            }
+
+            .catalog-browser .grid {
+                grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+                grid-template-rows: none;
+                grid-auto-rows: minmax(125px,auto);
+                overflow-y: auto
+            }
+
+                .catalog-browser .grid.categories-view {
+                    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+                    grid-template-rows: none;
+                    grid-auto-rows: minmax(110px,auto);
+                    overflow-y: auto
+                }
+
+            .catalog-category-card {
+                min-height: 110px;
+                padding: 12px
+            }
+        }
+    </style>
+
+
+    <style id="pos-left-panel-theme">
+        /* Match the sales workspace to the Airtime/catalogue navy theme. */
+        .sale {
+            background: var(--pos-surface, #172431) !important;
+            color: var(--pos-ink, #eef4fa) !important;
+            border: 1px solid var(--pos-border, #34495b) !important;
+            border-radius: 10px !important;
+            overflow: hidden;
+        }
+
+            .sale .entryPanel,
+            .sale .saleFooter {
+                background: var(--pos-surface, #172431) !important;
+                color: var(--pos-ink, #eef4fa) !important;
+            }
+
+            .sale .entryPanel {
+                padding: 10px !important;
+                border-bottom: 1px solid var(--pos-border, #34495b) !important;
+            }
+
+            .sale .entryDivider {
+                border-color: var(--pos-border, #34495b) !important;
+            }
+
+            .sale .entryCell label,
+            .sale .quickQty label {
+                color: var(--pos-muted, #a9bdce) !important;
+            }
+
+            .sale .entryCell input,
+            .sale .lookup input {
+                background: var(--pos-surface, #1d2d3c) !important;
+                color: var(--pos-ink, #eef4fa) !important;
+                border: 1px solid #40576b !important;
+                border-radius: 6px !important;
+            }
+
+                .sale .entryCell input:focus,
+                .sale .lookup input:focus {
+                    border-color: #168bd6 !important;
+                    outline: none !important;
+                    box-shadow: 0 0 0 2px rgba(22,139,214,.15) !important;
+                }
+
+                .sale .entryCell input[readonly] {
+                    background: var(--pos-soft, #202f3d) !important;
+                    color: var(--pos-ink, #d5e0e9) !important;
+                }
+
+            .sale .lookupBtn,
+            .sale .detailsBtn {
+                background: #087ac8 !important;
+                color: #fff !important;
+                border: 1px solid #087ac8 !important;
+                border-radius: 6px !important;
+            }
+
+            .sale .quickQty button {
+                min-width: 34px !important;
+                min-height: 34px !important;
+                padding: 6px 10px !important;
+                border-radius: 7px !important;
+                background: var(--pos-surface, #263746) !important;
+                color: var(--pos-ink, #eef4fa) !important;
+                border: 1px solid #40576b !important;
+            }
+
+                .sale .quickQty button.selected,
+                .sale .quickQty button.scanKey {
+                    background: #087ac8 !important;
+                    border-color: #087ac8 !important;
+                    color: #fff !important;
+                }
+
+            .sale .thead {
+                background: var(--pos-soft, #263746) !important;
+                color: var(--pos-ink, #eef4fa) !important;
+                border-top: 1px solid var(--pos-border, #34495b) !important;
+                border-bottom: 1px solid #40576b !important;
+            }
+
+            .sale .cart {
+                background: var(--pos-surface, #172431) !important;
+                color: var(--pos-ink, #eef4fa) !important;
+            }
+
+                .sale .cart .row {
+                    border-bottom: 1px solid var(--pos-border, #34495b) !important;
+                    color: var(--pos-ink, #eef4fa) !important;
+                }
+
+            .sale .saleFooter {
+                border-top: 1px solid var(--pos-border, #34495b) !important;
+                padding: 10px !important;
+            }
+
+            .sale .summary {
+                gap: 8px !important;
+            }
+
+            .sale .sumCard {
+                background: var(--pos-surface, #1d2d3c) !important;
+                color: var(--pos-ink, #eef4fa) !important;
+                border: 1px solid var(--pos-border, #34495b) !important;
+                border-radius: 8px !important;
+                padding: 10px !important;
+            }
+
+                .sale .sumCard span {
+                    color: var(--pos-muted, #a9bdce) !important
+                }
+
+                .sale .sumCard strong {
+                    color: var(--pos-ink, #eef4fa) !important
+                }
+
+                .sale .sumCard.total {
+                    background: #087ac8 !important;
+                    border-color: #087ac8 !important;
+                }
+
+                    .sale .sumCard.total span,
+                    .sale .sumCard.total strong {
+                        color: #fff !important
+                    }
+            /* Spread the five sale actions across the full available width. */
+            .sale .actions {
+                display: grid !important;
+                grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.45fr) !important;
+                gap: 8px !important;
+                width: 100% !important;
+                margin-top: 8px !important;
+            }
+
+                .sale .actions .actionBtn {
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    width: 100% !important;
+                    min-width: 0 !important;
+                    min-height: 44px !important;
+                    padding: 10px 8px !important;
+                    border-radius: 7px !important;
+                    font-size: 11px !important;
+                    font-weight: 700 !important;
+                    white-space: nowrap !important;
+                }
+
+                    .sale .actions .actionBtn:not(.primary):not(.danger):not(.tender) {
+                        background: var(--pos-surface, #263746) !important;
+                        color: var(--pos-ink, #eef4fa) !important;
+                        border: 1px solid #40576b !important;
+                    }
+
+                    .sale .actions .actionBtn.primary {
+                        background: #087ac8 !important;
+                        border-color: #087ac8 !important;
+                        color: #fff !important;
+                    }
+                    /* Clearly indicate that quotation mode is active. */
+                    .sale .actions .actionBtn.quotation-active {
+                        background: #16a34a !important;
+                        border-color: #16a34a !important;
+                        color: #ffffff !important;
+                        box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.22) !important;
+                    }
+
+                    .sale .actions .actionBtn.danger {
+                        background: #a8323a !important;
+                        border-color: #a8323a !important;
+                        color: #fff !important;
+                    }
+
+                    .sale .actions .actionBtn.tender {
+                        background: #16b978 !important;
+                        border-color: #16b978 !important;
+                        color: #062b1c !important;
+                        min-height: 46px !important;
+                        font-size: 12px !important;
+                    }
+
+                        .sale .actions .actionBtn.tender small {
+                            font-size: 10px !important
+                        }
+
+        @media(max-width:700px) {
+            .sale .actions {
+                grid-template-columns: repeat(2,minmax(0,1fr)) !important
+            }
+
+                .sale .actions .actionBtn.tender {
+                    grid-column: 1/-1
+                }
+        }
+    </style>
+
+    <link rel="icon" href="/brand/iqora-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/brand/iqora.css">
+    <style id="pos-inline-lookup-style">
+        .sale .entryCell .lookup {
+            position: relative;
+            display: block !important;
+            width: 100%;
+            min-width: 0;
+        }
+
+            .sale .entryCell .lookup > input {
+                display: block;
+                width: 100% !important;
+                min-width: 0;
+                box-sizing: border-box;
+                padding-right: 32px !important;
+            }
+
+            .sale .entryCell .lookup > .lookupBtn {
+                position: absolute !important;
+                top: 50%;
+                right: 3px;
+                transform: translateY(-50%);
+                display: inline-flex !important;
+                align-items: center;
+                justify-content: center;
+                width: 26px !important;
+                min-width: 0 !important;
+                height: calc(100% - 4px) !important;
+                min-height: 0 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                background: transparent !important;
+                border: 0 !important;
+                border-radius: 4px !important;
+                box-shadow: none !important;
+                color: var(--pos-ink, #eef4fa) !important;
+                cursor: pointer;
+            }
+
+                .sale .entryCell .lookup > .lookupBtn:hover:not(:disabled) {
+                    background: rgba(128, 160, 185, .15) !important;
+                }
+
+                .sale .entryCell .lookup > .lookupBtn:focus-visible {
+                    outline: 1px solid currentColor;
+                    outline-offset: -3px;
+                }
+
+                .sale .entryCell .lookup > .lookupBtn:disabled {
+                    opacity: .45;
+                    cursor: default;
+                }
+
+                .sale .entryCell .lookup > .lookupBtn svg {
+                    width: 13px;
+                    height: 13px;
+                    pointer-events: none;
+                }
+
+            .sale .entryCell .lookup > input:focus {
+                box-shadow: none !important;
+            }
+    </style>
+    <link rel="stylesheet" href="css/pos-theme.css?v=1">
+</head>
+<body>
+    <div class="app">
+        <header class="posHeader">
+            <div class="brandRow">
+                <div class="brand">
+                    <div class="brandMark"><img class="iqora-mark" src="/brand/iqora-icon.svg" alt=""></div>
+                    <div><strong class="iqora-header-lockup"><span class="iqora-name"><span>IQ</span>ora</span><span>POS</span></strong><small id="posTerminalSubtitle">POINT OF SALE · Till 001</small></div>
+                </div>
+                <div class="headerMeta">
+                    <span class="status"><i></i> Till Open</span><button class="metaChip" type="button" onclick="openTillSettings()" style="cursor:pointer;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-weight:600">⚙ Settings</button>
+                    <span class="metaChip">Cashier: <b id="loggedInCashierName">Loading...</b></span>
+                    <span class="metaChip">Store: <b id="posStoreNumber">001</b></span><label class="themeToggle"><input id="darkModeToggle" type="checkbox" onchange="setTheme(this.checked)"> Dark Mode</label>
+                    <input class="globalSearch" placeholder="Search products, customers, transactions…" aria-label="Global search">
+                </div>
+            </div>
+            <nav class="toolbar">
+                <div class="toolGroup">
+                    <button class="tool" type="button" onclick="openAirtimePage()"><span class="toolIcon">◷</span><span>Airtime</span></button>
+                    <button class="tool" type="button" onclick="openPriceCheckPage()"><span class="toolIcon">⌕</span><span>Price Check</span></button>
+                    <button class="tool" type="button" onclick="openQuotationList()"><span class="toolIcon">▤</span><span>Orders</span></button>
+                </div>
+                <div class="toolGroup">
+                    <button class="tool" onclick="clearSale()"><span class="toolIcon">×</span><span>Cancel Sale</span></button>
+                    <button class="tool" type="button" onclick="openPayoutPage()"><span class="toolIcon">↗</span><span>Pay Out</span></button>
+                    <button class="tool" onclick="suspend()"><span class="toolIcon">Ⅱ</span><span>Hold</span></button>
+                    <button class="tool" onclick="resume()"><span class="toolIcon">▶</span><span>Resume</span></button>
+                </div>
+                <div class="toolGroup">
+                    <button class="tool" type="button" onclick="openLaybyPage()"><span class="toolIcon">▣</span><span>Layby</span></button>
+                    <button class="tool" onclick="openTransactionList()"><span class="toolIcon">☷</span><span>Transactions</span></button>
+                    <button class="tool" onclick="deleteSelectedLine()"><span class="toolIcon">⌫</span><span>Delete Line</span></button>
+                    <button class="tool" onclick="openCashupPage()"><span class="toolIcon">▣</span><span>Cashup</span></button>
+
+                    <button class="tool returnModeBtn" id="returnModeBtn" onclick="toggleReturnMode()"><span class="toolIcon">↩</span><span>Returns</span></button>
+                    <button class="tool" id="accountPaymentBtn" type="button" onclick="openAccountPaymentPage()"><span class="toolIcon">▤</span><span>Payment</span></button>
+                </div>
+                <div class="toolGroup logoutGroup">
+                    <button class="tool" onclick="logoutPOS()"><span class="toolIcon">↪</span><span>Logout</span></button>
+                </div>
+            </nav>
+        </header>
+        <div class="main">
+            <section class="sale">
+                <div class="entryPanel">
+                    <div class="entryGrid">
+                        <div class="entryCell"><label>Item Code</label><div class="lookup"><input id="code" placeholder="Item code" onkeydown="if(event.key==='Enter'){event.preventDefault();addByCode();}"><button type="button" class="lookupBtn" title="Search item code" aria-label="Search item code" onclick="searchItem()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" /></svg></button></div></div>
+                        <div class="entryCell"><label>Item Description</label><input id="desc" placeholder="Selected item description"></div>
+                        <div class="entryCell"><label>Qty</label><input id="qty" value="1" type="number" min="1"></div>
+                        <div class="entryCell"><label>Discount %</label><input id="discountPct" value="0.00" readonly aria-readonly="true"></div>
+                        <div class="entryCell"><label>Discount</label><input id="discountAmt" value="R0.00" readonly aria-readonly="true"></div>
+                        <div class="entryCell"><label>Incl. Price</label><input id="inclPrice" value="R0.00"></div>
+                        <div class="entryCell"><label>Total Incl. Line</label><input id="lineTotal" value="R0.00" readonly></div>
+                    </div>
+                    <div class="scanRow entryDivider">
+                        <div class="entryCell"><label>Sales Rep Code</label><div class="lookup"><input id="salesRep" placeholder="Rep code"><button type="button" class="lookupBtn" title="Search sales rep" aria-label="Search sales rep" onclick="searchSalesRep()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" /></svg></button></div></div>
+                        <div class="entryCell repDesc"><label>Sales Rep Description</label><input id="salesRepDesc" placeholder="Sales representative" readonly></div>
+                        <div class="quickQty"><button onclick="setQty(1)" class="selected">1</button><button onclick="setQty(2)">2</button><button onclick="setQty(3)">3</button><button onclick="setQty(4)">4</button><button onclick="setQty(5)">5</button><button class="scanKey" onclick="toggleQuickScan(this)">S</button><label><input id="quickScan" type="checkbox" checked> Quick scan</label></div>
+                    </div>
+                    <div class="customerRow entryDivider">
+                        <div class="entryCell"><label>Customer Code</label><div class="lookup"><input id="customerCode" value="CASH" placeholder="Customer code"><button type="button" class="lookupBtn" title="Search customer" aria-label="Search customer" onclick="searchCustomer()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4.5 4.5" /></svg></button></div></div>
+                        <div class="entryCell"><label>Customer Name</label><input id="customerName" value="CASH CUSTOMER" placeholder="Customer name" readonly></div>
+                        <div class="entryCell"><label>Balance</label><input id="customerBalance" value="R0.00" readonly></div>
+                        <div class="entryCell"><label>Credit Note</label><input id="creditNote" value="R0.00" readonly></div>
+                        <button class="detailsBtn" onclick="customerDetails()">Details</button>
+                    </div>
+                </div>
+                <div class="thead"><span>Item Code</span><span>Description</span><span>Qty</span><span>Dis</span><span>Incl. Price</span><span>Total Line</span></div><div class="cart" id="cart"></div>
+                <div class="saleFooter"><div class="summary"><div class="sumCard"><span>Subtotal</span><strong id="subtotal">R0.00</strong></div><div class="sumCard"><span>Discount</span><strong id="discount">R0.00</strong></div><div class="sumCard"><span>VAT</span><strong id="vat">R0.00</strong></div><div class="sumCard total"><span>Amount Due</span><strong id="total">R0.00</strong></div></div><div class="actions"><button class="actionBtn" onclick="suspend()">⏸ Hold Sale</button><button class="actionBtn primary" onclick="saveQuote()">▣ Save Quote</button><button class="actionBtn" onclick="saveProforma()">▤ Proforma</button><button class="actionBtn danger" onclick="clearSale()">✕ Clear Sale</button><button class="actionBtn tender" onclick="tender()"><span>💳 TENDER / PAYMENT</span><small id="tenderAmount">R0.00</small></button></div></div>
+            </section><section class="products catalog-browser">
+                <div class="cats catalog-header">
+                    <div class="catalog-heading-text">
+                        <h2 id="catalogHeading">Product Categories</h2>
+                        <span id="catalogSubheading">Choose a category to browse its products</span>
+                    </div>
+                    <button type="button" id="backToCategories" class="catalog-back" hidden>← All Categories</button>
+                </div>
+                <div class="grid" id="grid" aria-live="polite"></div>
+                <div class="foot" id="catalogPagination"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Tender / Payment Screen -->
+    <div class="tenderOverlay" id="tenderOverlay" aria-hidden="true">
+        <div class="tenderModal tenderPageHost">
+            <iframe id="tenderSaleFrame" src="about:blank" title="Tender Sale"></iframe>
+        </div>
+    </div>
+
+
+
+    <div id="transactionBusyModal" class="transactionBusyModal" aria-hidden="true">
+        <div class="transactionBusyDialog" role="dialog" aria-modal="true" aria-labelledby="transactionBusyTitle">
+            <div class="transactionBusyIcon">!</div>
+            <h3 id="transactionBusyTitle">Transaction in Progress</h3>
+            <p>You cannot perform this function while you are busy with a transaction.</p>
+            <button type="button" onclick="closeTransactionBusyModal()">OK</button>
+        </div>
+    </div>
+    <style>
+        .transactionBusyModal {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: rgba(0,0,0,.68);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px
+        }
+
+            .transactionBusyModal.open {
+                display: flex
+            }
+
+        .transactionBusyDialog {
+            width: min(440px,92vw);
+            background: var(--pos-surface, #242629);
+            color: var(--pos-ink, #f4f6f8);
+            border: 1px solid var(--pos-border, #3b3d40);
+            border-radius: 14px;
+            padding: 26px 28px;
+            text-align: center;
+            box-shadow: 0 24px 70px rgba(0,0,0,.5);
+            font-family: Segoe UI,Arial,sans-serif
+        }
+
+        .transactionBusyIcon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255,193,7,.15);
+            color: var(--pos-amber-ink, #ffc107);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 14px
+        }
+
+        .transactionBusyDialog h3 {
+            margin: 0 0 12px;
+            color: var(--pos-ink, #f4f6f8);
+            font-size: 17px;
+            font-weight: 700
+        }
+
+        .transactionBusyDialog p {
+            margin: 0 0 22px;
+            color: var(--pos-muted, #b8bec6);
+            font-size: 14px;
+            line-height: 1.6
+        }
+
+        .transactionBusyDialog button {
+            min-width: 90px;
+            border: 0;
+            border-radius: 8px;
+            background: #0879cf;
+            color: #fff;
+            padding: 10px 22px;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+            .transactionBusyDialog button:hover {
+                filter: brightness(1.1)
+            }
+    </style>
+
+    <!-- Cashup Modal -->
+    <div id="cashupModal" class="transactionListModal" aria-hidden="true">
+        <div class="transactionListDialog">
+            <iframe id="cashupFrame" src="about:blank" title="Cashup"></iframe>
+        </div>
+    </div>
+
+    <!-- Till Settings Modal -->
+    <div id="tillSettingsModal" class="transactionListModal" aria-hidden="true">
+        <div class="transactionListDialog">
+            <iframe id="tillSettingsFrame" src="about:blank" title="Till Settings"></iframe>
+        </div>
+    </div>
+
+    <!-- Account Payment Modal -->
+    <div id="accountPaymentModal" class="transactionListModal" aria-hidden="true">
+        <div class="transactionListDialog">
+            <iframe id="accountPaymentFrame" src="about:blank" title="Account Payment" style="width:100%;height:100%;border:0;display:block"></iframe>
+        </div>
+    </div>
+
+    <!-- Payout Modal -->
+    <div id="payoutModal" class="transactionListModal" aria-hidden="true">
+        <div class="transactionListDialog">
+            <iframe id="payoutFrame" src="about:blank" title="Payout" style="width:100%;height:100%;border:0;display:block"></iframe>
+        </div>
+    </div>
+    <!-- Layby Modal -->
+    <div id="laybyModal" class="transactionListModal" aria-hidden="true">
+        <div class="transactionListDialog" style="width:min(1500px,98vw);height:min(900px,96vh)">
+            <iframe id="laybyFrame" src="about:blank" title="Layby Management" style="width:100%;height:100%;border:0;display:block"></iframe>
+        </div>
+    </div>
+    <!-- Price Check Modal -->
+    <div id="priceCheckModal" class="transactionListModal" aria-hidden="true">
+        <div class="transactionListDialog" style="width:min(1100px,96vw);height:min(760px,94vh);background:var(--pos-surface,#142230)">
+            <iframe id="priceCheckFrame" src="about:blank" title="Price Check" style="width:100%;height:100%;border:0;display:block"></iframe>
+        </div>
+    </div>
+    <!-- Airtime Sales Modal -->
+    <div id="airtimeModal" class="transactionListModal" aria-hidden="true">
+        <div class="transactionListDialog" style="width:min(1250px,98vw);height:min(850px,96vh)">
+            <iframe id="airtimeFrame" src="about:blank" title="Airtime Sales" style="width:100%;height:100%;border:0;display:block"></iframe>
+        </div>
+    </div>
+    <!-- Quotation List Modal -->
+    <div id="quotationListModal" class="transactionListModal" aria-hidden="true">
+        <div class="transactionListDialog">
+            <iframe id="quotationListFrame" src="about:blank" title="Quotation List"></iframe>
+        </div>
+    </div>
+    <!-- Transaction List Modal -->
+    <div id="transactionListModal" class="transactionListModal" aria-hidden="true">
+        <div class="transactionListDialog">
+            <iframe id="transactionListFrame" src="about:blank" title="Transaction List"></iframe>
+        </div>
+    </div>
+    <style>
+        .transactionListModal {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(15,23,42,.58);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px
+        }
+
+            .transactionListModal.open {
+                display: flex
+            }
+
+        .transactionListDialog {
+            width: min(1180px,96vw);
+            height: min(760px,94vh);
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0,0,0,.3)
+        }
+
+            .transactionListDialog iframe {
+                width: 100%;
+                height: 100%;
+                border: 0;
+                display: block
+            }
+
+        /* Till settings: larger fixed modal with no outer scrolling */
+        #tillSettingsModal .transactionListDialog {
+            width: min(96vw, 1500px) !important;
+            height: min(92vh, 950px) !important;
+            max-height: 92vh !important;
+            overflow: hidden !important;
+        }
+
+        #tillSettingsFrame {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+            overflow: hidden;
+        }
+    </style>
+    <script src="SettingsService/settings-storage.js"></script>
+    <script src="js/pos-api.js?v=dedicated-pos-v2"></script>
+    <script>
+
+        function logoutPOS() {
+            window.POSApi.clearSession();
+            window._temporaryPosPermissionGrants?.clear();
+            ['token', 'accessToken', 'jwt', 'authToken', 'posToken', 'user', 'currentUser', 'store', 'till',
+                'backoffice_pos_token', 'backoffice_pos_user', 'backoffice_pos_store', 'backoffice_pos_till', 'backoffice_pos_permissions'].forEach(function (key) {
+                    sessionStorage.removeItem(key);
+                    localStorage.removeItem(key);
+                });
+            window.location.replace('login.html');
+        }
+
+        function openTransactionBusyModal() {
+            const modal = document.getElementById('transactionBusyModal');
+            if (!modal) return;
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            const ok = modal.querySelector('button');
+            if (ok) ok.focus();
+        }
+        function closeTransactionBusyModal() {
+            const modal = document.getElementById('transactionBusyModal');
+            if (!modal) return;
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        async function openCashupPage() {
+
+            // Check Cashup permission before opening the page.
+            if (typeof hasPosPermission !== 'function' ||
+                typeof showManagerAuthorisation !== 'function') {
+
+                PosDialog.error(
+                    'Permission Error',
+                    'Unable to verify Cashup permissions.'
+                );
+
+                return;
+            }
+
+            if (!hasPosPermission('POSAccessCashup')) {
+
+                const approved = await showManagerAuthorisation(
+                    'POSAccessCashup',
+                    'Access Cashup'
+                );
+
+                if (!approved) {
+                    return;
+                }
+            }
+
+            const modal = document.getElementById('cashupModal');
+            const frame = document.getElementById('cashupFrame');
+
+            if (!modal || !frame) return;
+
+            frame.src = 'cashup.html';
+
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeCashupPage() {
+            const modal = document.getElementById('cashupModal');
+            if (!modal) return;
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.getElementById('cashupFrame').src = 'about:blank';
+        }
+        function applyTillSettings(settings) {
+            if (!settings) return;
+            const till = (settings.tillNumber || '001').trim() || '001';
+            const store = (settings.storeNumber || '001').trim() || '001';
+            const terminal = (settings.terminalName || '').trim();
+            const subtitle = document.getElementById('posTerminalSubtitle');
+            const storeLabel = document.getElementById('posStoreNumber');
+            if (subtitle) subtitle.textContent = 'POINT OF SALE · Till ' + till + (terminal ? ' · ' + terminal : '');
+            if (storeLabel) storeLabel.textContent = store;
+            window.POS_TILL_NUMBER = till;
+            window.POS_STORE_NUMBER = store;
+            window.POS_TILL_SETTINGS = settings;
+        }
+        async function loadTillSettingsFromStorage() {
+            try {
+                if (!window.POSSettingsStorage) {
+                    throw new Error('POSSettingsStorage is not loaded');
+                }
+                const settings = await window.POSSettingsStorage.load();
+                applyTillSettings(settings || {});
+                console.log('Till settings loaded:', settings);
+            } catch (e) {
+                console.error('Unable to load till settings:', e);
+                applyTillSettings({});
+            }
+        }
+
+        async function openTillSettings() {
+
+            const modal = document.getElementById('tillSettingsModal');
+            const frame = document.getElementById('tillSettingsFrame');
+
+            if (!modal || !frame) return;
+
+            // Check POSCopyInvoice permission
+            if (!hasPosPermission('POSCopyInvoice')) {
+
+                const approved = await showManagerAuthorisation(
+                    'POSCopyInvoice',
+                    'Access Till Settings'
+                );
+
+                if (!approved) {
+                    return;
+                }
+            }
+
+            // Load Till Settings
+            frame.src = 'till_settings.html';
+
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeTillSettings() {
+            const modal = document.getElementById('tillSettingsModal');
+            if (!modal) return;
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.getElementById('tillSettingsFrame').src = 'about:blank';
+        }
+
+        async function openAccountPaymentPage() {
+
+            const modal = document.getElementById('accountPaymentModal');
+            const frame = document.getElementById('accountPaymentFrame');
+
+            if (!modal || !frame) return;
+
+            // Check POSTogglePrinter permission
+            if (!hasPosPermission('POSTogglePrinter')) {
+
+                const approved = await showManagerAuthorisation(
+                    'POSTogglePrinter',
+                    'Access Account Payment'
+                );
+
+                // Stop if manager authorisation is denied or cancelled
+                if (!approved) {
+                    return;
+                }
+            }
+
+            // Prepare account payment details
+            const params = new URLSearchParams({
+                customerCode: (document.getElementById('customerCode')?.value || '').trim(),
+                customerName: (document.getElementById('customerName')?.value || '').trim(),
+                customerBalance: (document.getElementById('customerBalance')?.value || '').trim(),
+                salesCode: (document.getElementById('salesRep')?.value || '').trim(),
+                storeCode: (window.POS_STORE_NUMBER || '001').trim(),
+                tillNumber: (window.POS_TILL_NUMBER || '001').trim()
+            });
+
+            // Load and display Account Payment
+            frame.src = 'account_payment.html?' + params.toString();
+
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeAccountPaymentPage() {
+            const modal = document.getElementById('accountPaymentModal');
+            const frame = document.getElementById('accountPaymentFrame');
+            if (!modal || !frame) return;
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            frame.src = 'about:blank';
+        }
+        async function openPayoutPage() {
+
+            const modal = document.getElementById('payoutModal');
+            const frame = document.getElementById('payoutFrame');
+
+            if (!modal || !frame) return;
+
+            // Check normal user permission.
+            if (typeof hasPosPermission !== 'function') {
+                PosDialog.error('Permission Error', 'Unable to verify payout permissions.');
+                return;
+            }
+
+            if (!hasPosPermission('POSPayout')) {
+
+                // Request manager PIN/password.
+                const approved = await showManagerAuthorisation(
+                    'POSPayout',
+                    'Access Payout'
+                );
+
+                if (!approved) {
+                    return;
+                }
+
+                // Grant authorisation for this one payout only.
+                window._payoutOneTimeManagerApproval = true;
+            }
+
+            const params = new URLSearchParams({
+                storeCode: (window.POS_STORE_NUMBER || '001').trim(),
+                tillNumber: (window.POS_TILL_NUMBER || '001').trim()
+            });
+
+            frame.src = 'payout.html?' + params.toString();
+
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+        function closePayoutPage() {
+            const modal = document.getElementById('payoutModal');
+            const frame = document.getElementById('payoutFrame');
+            if (!modal || !frame) return;
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            frame.src = 'about:blank';
+        }
+
+        async function openLaybyPage() {
+
+            const modal = document.getElementById('laybyModal');
+            const frame = document.getElementById('laybyFrame');
+
+            if (!modal || !frame) return;
+
+            // Check POSPriceOverRide permission
+            if (!hasPosPermission('POSPriceOverRide')) {
+
+                const approved = await showManagerAuthorisation(
+                    'POSPriceOverRide',
+                    'Access Layby'
+                );
+
+                if (!approved) {
+                    return;
+                }
+            }
+
+            // Prepare store and till details
+            const params = new URLSearchParams({
+                storeCode: (window.POS_STORE_NUMBER || '001').trim(),
+                tillNumber: (window.POS_TILL_NUMBER || '001').trim()
+            });
+
+            // Load and display Layby
+            frame.src = 'layby.html?' + params.toString();
+
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeLaybyPage() {
+            const modal = document.getElementById('laybyModal');
+            const frame = document.getElementById('laybyFrame');
+            if (!modal || !frame) return;
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            frame.src = 'about:blank';
+        }
+
+        async function openPriceCheckPage() {
+
+            const modal = document.getElementById('priceCheckModal');
+            const frame = document.getElementById('priceCheckFrame');
+
+            if (!modal || !frame) return;
+
+            // Check POSAllowNegativeStock permission
+            if (!hasPosPermission('POSAllowNegativeStock')) {
+
+                const approved = await showManagerAuthorisation(
+                    'POSAllowNegativeStock',
+                    'Access Price Check'
+                );
+
+                if (!approved) {
+                    return;
+                }
+            }
+
+            // Prepare store details
+            const params = new URLSearchParams({
+                storeCode: (window.POS_STORE_NUMBER || '001').trim()
+            });
+
+            // Load and display Price Check
+            frame.src = 'price-check.html?' + params.toString();
+
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closePriceCheckPage() {
+            const modal = document.getElementById('priceCheckModal');
+            const frame = document.getElementById('priceCheckFrame');
+            if (!modal || !frame) return;
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            frame.src = 'about:blank';
+        }
+
+        async function openAirtimePage() {
+
+            const modal = document.getElementById('airtimeModal');
+            const frame = document.getElementById('airtimeFrame');
+
+            if (!modal || !frame) return;
+
+            // Check POSReprintDocument permission
+            if (!hasPosPermission('POSReprintDocument')) {
+
+                const approved = await showManagerAuthorisation(
+                    'POSReprintDocument',
+                    'Access Airtime'
+                );
+
+                if (!approved) {
+                    return;
+                }
+            }
+
+            // Prepare store and till details
+            const params = new URLSearchParams({
+                storeCode: (window.POS_STORE_NUMBER || '001').trim(),
+                tillNumber: (window.POS_TILL_NUMBER || '001').trim()
+            });
+
+            // Load and display Airtime
+            frame.src = 'airtime.html?' + params.toString();
+
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeAirtimePage() {
+            const modal = document.getElementById('airtimeModal');
+            const frame = document.getElementById('airtimeFrame');
+            if (!modal || !frame) return;
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            frame.src = 'about:blank';
+        }
+
+        function openQuotationList() {
+            const modal = document.getElementById('quotationListModal');
+            const frame = document.getElementById('quotationListFrame');
+            if (!modal || !frame) return;
+
+            const params = new URLSearchParams({
+                store: (window.POS_STORE_NUMBER || '001').trim(),
+                till: (window.POS_TILL_NUMBER || '001').trim()
+            });
+
+            frame.src = 'quotation_list.html?' + params.toString();
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeQuotationList() {
+            const modal = document.getElementById('quotationListModal');
+            const frame = document.getElementById('quotationListFrame');
+            if (!modal || !frame) return;
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            frame.src = 'about:blank';
+        }
+
+
+        async function openTransactionList() {
+            // Do not open Transaction List while the current invoice/cart has items.
+            const invoiceGrid = document.getElementById('cart');
+            const invoiceRows = invoiceGrid
+                ? invoiceGrid.querySelectorAll('.row').length
+                : 0;
+
+            if (invoiceRows > 0) {
+                openTransactionBusyModal();
+                return;
+            }
+
+            // Check POSRefundTaxShift permission before opening Transactions.
+            if (typeof hasPosPermission === 'function' &&
+                !hasPosPermission('POSRefundTaxShift')) {
+
+                const authorised = await showManagerAuthorisation(
+                    'POSRefundTaxShift',
+                    'Access Transactions'
+                );
+
+                if (!authorised) {
+                    return;
+                }
+            }
+
+            // Open Transaction List only after authorisation.
+            const modal = document.getElementById('transactionListModal');
+            const frame = document.getElementById('transactionListFrame');
+
+            if (!modal || !frame) return;
+
+            frame.src = 'transaction_list.html';
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeTransactionList() {
+            const modal = document.getElementById('transactionListModal');
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.getElementById('transactionListFrame').src = 'about:blank';
+        }
+        window.addEventListener('message', function (event) {
+            if (event.data && event.data.type === 'CLOSE_ACCOUNT_PAYMENT') closeAccountPaymentPage();
+            if (event.data && event.data.type === 'CLOSE_PAYOUT') closePayoutPage();
+            if (event.data && event.data.type === 'CLOSE_LAYBY') closeLaybyPage();
+            if (event.data && event.data.type === 'CLOSE_TRANSACTION_LIST') closeTransactionList();
+            if (event.data && event.data.type === 'CLOSE_QUOTATION_LIST') closeQuotationList();
+            if (event.data && event.data.type === 'CLOSE_AIRTIME') closeAirtimePage();
+            if (event.data && event.data.type === 'CLOSE_PRICE_CHECK') closePriceCheckPage();
+            if (event.data && event.data.type === 'CLOSE_CASHUP') closeCashupPage();
+            if (event.data && event.data.type === 'CLOSE_TILL_SETTINGS') closeTillSettings();
+            if (event.data?.type === 'TILL_SETTINGS_SAVED' &&
+                event.source === document.getElementById('tillSettingsFrame')?.contentWindow) {
+                logoutPOS();
+            }
+            if (event.data && event.data.type === 'OPEN_ISSUE_FLOAT') {
+                const frame = document.getElementById('cashupFrame');
+                const modal = document.getElementById('cashupModal');
+                if (frame && modal) { frame.src = 'cashup_issue_float.html?tillNum=' + encodeURIComponent(event.data.tillNum || '001'); modal.classList.add('open'); modal.setAttribute('aria-hidden', 'false'); }
+            }
+            if (event.data && event.data.type === 'OPEN_CASHUP') { openCashupPage(); }
+        });
+        loadTillSettingsFromStorage();
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') { closeTransactionList(); closeCashupPage(); closeTillSettings(); closeAccountPaymentPage(); closePayoutPage(); closeLaybyPage(); closeQuotationList(); closeAirtimePage(); closePriceCheckPage(); }
+        });
+    </script>
+
+    <script src="js/pos-dialog.js"></script>
+    <script src="js/pos.js?v=pos-theme-1"></script>
+
+
+    <!-- Centered Item Lookup Modal -->
+    <div id="itemLookupModal" class="itemLookupModal" aria-hidden="true">
+        <div class="itemLookupDialog">
+            <iframe id="itemLookupFrame" src="item-list.html" title="Item Lookup"></iframe>
+        </div>
+    </div>
+
+
+    <!-- =====================================================
+         CLOSE POS CONFIRMATION MODAL
+    ====================================================== -->
+
+    <div id="closePOSModal" class="close-pos-overlay">
+
+        <div class="close-pos-modal">
+
+            <!-- HEADER -->
+            <div class="close-pos-header">
+
+                <div class="close-pos-icon">
+                    <span>!</span>
+                </div>
+
+                <div class="close-pos-title">
+                    Close IQora POS?
+                </div>
+
+            </div>
+
+            <!-- BODY -->
+            <div class="close-pos-body">
+
+                <p>
+                    Are you sure you want to close
+                    IQora POS?
+                </p>
+
+                <p class="close-pos-warning">
+                    Any unsaved work may be lost.
+                </p>
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="close-pos-footer">
+
+                <button type="button"
+                        id="closePOSCancel"
+                        class="close-pos-btn cancel-btn">
+
+                    Cancel
+
+                </button>
+
+                <button type="button"
+                        id="closePOSConfirm"
+                        class="close-pos-btn confirm-btn">
+
+                    Yes, Close POS
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+</body>
+</html>

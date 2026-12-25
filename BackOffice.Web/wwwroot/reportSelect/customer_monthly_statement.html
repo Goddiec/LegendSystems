@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+
+<html data-report-selector="standard" lang="en">
+<head>
+    <script>
+        (() => {
+            const page = location.pathname.split('/').pop().toLowerCase();
+            function key() {
+                let company = '', user = '';
+                try { const p = window.parent; const h = new Headers(p.getApiHeaders?.() || {}); company = h.get('X-Company') || p.BackOfficeConfig?.companyDatabase || localStorage.getItem('companyDatabase') || localStorage.getItem('selectedCompany') || ''; const token = (h.get('Authorization') || '').replace(/^Bearer\s+/i, ''); if (token) { const claims = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); user = claims.sub || claims.nameid || claims.unique_name || ''; } } catch (_) { }
+                return 'backoffice.report.filters.v2:' + encodeURIComponent(company) + ':' + encodeURIComponent(user) + ':' + page;
+            }
+            let saved = {}; try { saved = JSON.parse(localStorage.getItem(key()) || '{}') || {}; } catch (_) { }
+            const touched = new Set(), applied = new WeakMap();
+            const controls = () => Array.from(document.querySelectorAll('input,select,textarea')).filter(e => (e.id || e.name) && !['hidden', 'password', 'file', 'button', 'submit', 'reset'].includes(e.type) && !/lookupterm|searchterm|searchtext|password|token/i.test(e.id || e.name));
+            const id = e => e.id || (e.name + (e.type === 'radio' ? ':' + e.value : ''));
+            const now = new Date(); const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+            function restore(initial = false) {
+                for (const e of controls()) {
+                    const k = id(e); if (touched.has(k)) continue;
+                    const has = Object.prototype.hasOwnProperty.call(saved, k), v = saved[k];
+                    if (e.tagName === 'SELECT') {
+                        if (!has || !Array.from(e.options).some(o => o.value === String(v) && !o.disabled)) continue;
+                        if (e.value !== String(v)) e.value = String(v);
+                    } else if (e.type === 'checkbox' || e.type === 'radio') {
+                        if (has && !applied.has(e)) { const changed = e.checked !== Boolean(v); e.checked = Boolean(v); applied.set(e, true); if (changed) e.dispatchEvent(new Event('change', { bubbles: true })); }
+                    } else if (e.type === 'date' || e.type === 'datetime-local') {
+                        const value = has ? String(v) : (e.type === 'date' ? today : today + 'T00:00'); if (e.value !== value) e.value = value;
+                    } else if (has && !applied.has(e)) { e.value = String(v); applied.set(e, true); }
+                }
+            }
+            function save() { try { const state = {}; for (const e of controls()) state[id(e)] = ['checkbox', 'radio'].includes(e.type) ? e.checked : e.value; localStorage.setItem(key(), JSON.stringify(state)); } catch (_) { } }
+            window.__reportSettingsPost = function (target, payload, ...args) {
+                const type = String(payload?.type || '');
+                const result = target.postMessage(payload, ...args);
+                if (/^(BACKOFFICE_REPORT_REQUEST|BACKOFFICE_REPORT_PARAMETERS|BACKOFFICE_OPEN_REPORT|report-dialog:submit)$/.test(type) || /^BACKOFFICE_.*_SUBMIT$/.test(type)) save();
+                return result;
+            };
+            for (const event of ['input', 'change']) document.addEventListener(event, e => { if (e.isTrusted && e.target.matches?.('input,select,textarea')) touched.add(id(e.target)); }, true);
+            function start() { restore(true); let queued = false; new MutationObserver(() => { if (!queued) { queued = true; queueMicrotask(() => { queued = false; restore(); }); } }).observe(document.body, { childList: true, subtree: true }); window.addEventListener('load', () => restore()); }
+            if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
+        })();
+    </script>
+    <script src="../js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>Customer Monthly Statement | IQora ERP</title>
+    <style>
+        :root {
+            --navy: #172f55;
+            --gold: #d39a2d;
+            --ink: #34465e;
+            --line: #cbd8e7;
+            --purple: #9278e8
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            min-height: 100%;
+            overflow: hidden;
+            background: transparent;
+            color: var(--ink);
+            font: 12px "Segoe UI",Arial,sans-serif
+        }
+
+        .page {
+            padding: 0;
+            display: flex;
+            align-items: stretch;
+            justify-content: stretch;
+            overflow: hidden
+        }
+
+        .dialog-content {
+            position: relative;
+            padding: 9px 10px 8px;
+            background: #fff;
+            border-top: 3px solid var(--gold);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column
+        }
+
+        .heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 0 7px;
+            margin-bottom: 7px;
+            border-bottom: 1px solid #e8edf3
+        }
+
+        .close-button {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            border: 1px solid #cbd8e7;
+            border-radius: 6px;
+            background: #fff;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 20px;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0
+        }
+
+            .close-button:hover {
+                background: #fee2e2;
+                border-color: #ef4444;
+                color: #b91c1c
+            }
+
+        .heading h1 {
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase
+        }
+
+        #customerStatementForm {
+            display: flex;
+            flex: 1 1 auto;
+            min-height: 0;
+            flex-direction: column
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 86px minmax(0,1fr);
+            gap: 5px 7px;
+            align-items: center
+        }
+
+        .field-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #52647d
+        }
+
+        .control {
+            width: 100%;
+            height: 25px;
+            min-width: 0;
+            padding: 3px 8px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: #fff;
+            color: var(--ink);
+            font: 10px "Segoe UI",Arial,sans-serif;
+            outline: none
+        }
+
+            .control:focus {
+                border-color: #8ba6c8;
+                box-shadow: 0 0 0 2px rgba(59,112,168,.10)
+            }
+
+        .range {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+            gap: 6px;
+            min-width: 0;
+            width: 100%;
+            align-items: center
+        }
+
+            .range > * {
+                min-width: 0;
+                max-width: 100%
+            }
+
+        .customer-control {
+            display: flex;
+            gap: 4px;
+            min-width: 0;
+            width: 100%
+        }
+
+            .customer-control .control {
+                flex: 1 1 auto
+            }
+
+        .search-button {
+            width: 25px;
+            min-width: 25px;
+            height: 25px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: #f7f9fc;
+            color: light-dark(var(--erp-text), var(--navy));
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0
+        }
+
+            .search-button:hover {
+                background: #eaf1fb
+            }
+
+            .search-button svg {
+                width: 14px;
+                height: 14px
+            }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 5px;
+            margin: 0;
+            height: 25px;
+            color: #52647d;
+            font-size: 10px;
+            white-space: nowrap
+        }
+
+            .checkbox-row input {
+                width: 13px;
+                height: 13px;
+                margin: 0;
+                accent-color: #7258ed
+            }
+
+        .period-row {
+            display: grid;
+            grid-template-columns: 86px minmax(0,1fr);
+            gap: 5px 7px;
+            align-items: center;
+            margin-top: 5px
+        }
+
+            .period-row .range {
+                gap: 6px
+            }
+
+        .period-option-row {
+            margin-top: 5px
+        }
+
+        .period-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            height: 25px;
+            margin: 0;
+            color: #52647d;
+            font-size: 10px;
+            white-space: nowrap
+        }
+
+            .period-option input {
+                width: 13px;
+                height: 13px;
+                margin: 0;
+                accent-color: #7258ed
+            }
+
+        .actions {
+            position: absolute;
+            right: 10px;
+            bottom: 18px;
+            z-index: 5;
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+            margin: 0;
+            padding: 0;
+            background: #fff
+        }
+
+        .action {
+            height: 24px;
+            min-width: 93px;
+            padding: 0 15px;
+            border-radius: 7px;
+            font: 700 10px "Segoe UI",Arial,sans-serif;
+            cursor: pointer
+        }
+
+        .ok {
+            border: 1px solid var(--navy);
+            background: var(--navy);
+            color: #fff
+        }
+
+            .ok:hover {
+                background: #203e6a
+            }
+
+        .cancel {
+            border: 1px solid #efdfba;
+            background: #fff8e9;
+            color: #805c12
+        }
+
+            .cancel:hover {
+                background: #fff0cf
+            }
+
+        .note {
+            display: none;
+            margin-top: 7px;
+            padding: 6px 8px;
+            border: 1px solid #f0dfbd;
+            border-radius: 6px;
+            background: #fff8e9;
+            color: #805c12;
+            font-size: 10px;
+            max-height: 42px;
+            overflow: auto
+        }
+
+            .note.error {
+                border-color: #f0caca;
+                background: #fff1f1;
+                color: #9a3030
+            }
+
+        @media(max-width:440px) {
+            .form-grid, .period-row {
+                grid-template-columns: 68px minmax(0,1fr);
+                gap: 5px
+            }
+
+                .range, .period-row .range {
+                    gap: 4px
+                }
+
+            .actions {
+                right: 8px;
+                bottom: 17px
+            }
+
+            .action {
+                min-width: 80px
+            }
+
+            .manage-button {
+                width: 65%
+            }
+        }
+    </style>
+    <link href="/css/erp-theme.css?v=3" rel="stylesheet" />
+    <script src="/js/erp-theme.js?v=1"></script>
+
+
+    <style>
+        html, body {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            overflow: hidden !important;
+            scrollbar-gutter: auto !important;
+            box-sizing: border-box !important;
+            background: transparent !important
+        }
+
+            html body .page, html body .workspace {
+                display: block !important;
+                width: 100% !important;
+                height: 100% !important;
+                max-width: none !important;
+                max-height: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+                border: 0 !important;
+                background: transparent !important
+            }
+
+            html body #boSelectorPanel {
+                --bo-bg: #f8fafc;
+                --bo-fg: #183153;
+                --bo-field: #fff;
+                --bo-border: #cbd8e7;
+                position: fixed !important;
+                inset: 0 !important;
+                box-sizing: border-box !important;
+                width: auto !important;
+                height: auto !important;
+                min-width: 0 !important;
+                min-height: 0 !important;
+                max-width: none !important;
+                max-height: none !important;
+                margin: 0 !important;
+                padding: 12px 18px 14px !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+                box-shadow: none !important;
+                background: var(--bo-bg) !important;
+                color: var(--bo-fg) !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 0 !important;
+                overflow: auto !important;
+                scrollbar-width: thin;
+                scrollbar-gutter: auto !important;
+                font: 12px Arial,Helvetica,sans-serif !important
+            }
+
+            html[data-theme=dark] body #boSelectorPanel, body[data-theme=dark] #boSelectorPanel {
+                --bo-bg: #172936;
+                --bo-fg: #e3edf5;
+                --bo-field: #223542;
+                --bo-border: #354a59;
+                color-scheme: dark
+            }
+
+        #boSelectorPanel * {
+            box-sizing: border-box
+        }
+
+        #boSelectorPanel > :is(.top-accent,.accent), #boSelectorPanel .subtitle, #boSelectorPanel :is(.heading,.header,.card-heading) p {
+            display: none !important
+        }
+
+        html body #boSelectorPanel .bo-heading {
+            position: relative !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            text-align: center !important;
+            min-height: 30px !important;
+            flex: 0 0 auto !important;
+            width: 100% !important;
+            margin: 0 0 10px !important;
+            padding: 0 32px 8px !important;
+            border: 0 !important;
+            border-bottom: 1px solid var(--bo-border) !important;
+            background: transparent !important
+        }
+
+        #boSelectorPanel .bo-heading :is(h1,h2,.title,.heading) {
+            font-size: 14px !important;
+            font-weight: 700 !important;
+            line-height: 20px !important;
+            text-transform: uppercase !important;
+            color: var(--bo-fg) !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0 !important
+        }
+
+        #boSelectorPanel .bo-heading :is(.close,.close-button,.close-dialog) {
+            position: absolute !important;
+            right: 0 !important;
+            top: 0 !important;
+            width: 26px !important;
+            height: 26px !important;
+            min-width: 26px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            background: var(--bo-field) !important;
+            color: var(--bo-fg) !important;
+            border: 1px solid var(--bo-border) !important;
+            border-radius: 6px !important
+        }
+
+        html body #boSelectorPanel > :is(form,.form,.form-body) {
+            display: flex !important;
+            flex-direction: column !important;
+            flex: 1 0 auto !important;
+            min-height: 0 !important;
+            width: 100% !important;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            gap: 7px !important;
+            overflow: visible !important
+        }
+
+        html body #boSelectorPanel :is(.grid,.fields,.form-grid,.row,.output) {
+            grid-template-columns: var(--bo-label,100px) minmax(0,1fr) !important;
+            gap: 7px 10px !important;
+            align-items: center !important;
+            width: 100% !important;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            min-height: 30px !important;
+            overflow: visible !important
+        }
+
+        #boSelectorPanel :is(.row,.output) {
+            display: grid !important
+        }
+
+        #boSelectorPanel :is(.label,.field-label) {
+            font-size: 12px !important;
+            color: var(--bo-fg) !important;
+            margin: 0 !important;
+            padding: 0 !important
+        }
+
+        #boSelectorPanel :is(.pair,.range,.controls) {
+            grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+            gap: 8px !important;
+            min-width: 0 !important;
+            width: 100% !important;
+            max-width: none !important
+        }
+
+        html body #boSelectorPanel :is(select,input:not([type=checkbox]):not([type=radio]):not([type=hidden])) {
+            height: 30px !important;
+            min-height: 30px !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            margin: 0 !important;
+            font-size: 12px !important;
+            background: var(--bo-field) !important;
+            color: var(--bo-fg) !important;
+            border: 1px solid var(--bo-border) !important;
+            border-radius: 6px !important
+        }
+
+        html body #boSelectorPanel select[multiple] {
+            height: 76px !important;
+            min-height: 76px !important
+        }
+
+        html body #boSelectorPanel :is(input,select,button):is(:focus,:focus-visible) {
+            outline: none !important;
+            box-shadow: none !important
+        }
+
+        #boSelectorPanel :is(input,select):focus-visible {
+            border-color: #7895a8 !important
+        }
+
+        #boSelectorPanel :is(.search-button,.searchBtn,.search-btn,.lookup,.searchbox button) {
+            height: 26px !important;
+            top: 2px !important;
+            color: var(--bo-fg) !important;
+            background: var(--bo-field) !important
+        }
+
+        #boSelectorPanel :is(.check,.check-wrap,.checkbox-row,.checkboxRow) {
+            font-size: 12px !important;
+            color: var(--bo-fg) !important;
+            white-space: normal !important
+        }
+
+        #boSelectorPanel :is(.checks,.options,.age-options) {
+            flex-wrap: wrap !important;
+            gap: 8px 12px !important
+        }
+
+        html body #boSelectorPanel .bo-actions {
+            position: static !important;
+            inset: auto !important;
+            display: flex !important;
+            justify-content: flex-end !important;
+            align-items: center !important;
+            flex: 0 0 auto !important;
+            gap: 8px !important;
+            width: 100% !important;
+            max-width: none !important;
+            margin: auto 0 0 !important;
+            padding: 12px 0 0 !important;
+            border: 0 !important;
+            background: transparent !important
+        }
+
+        #boSelectorPanel .bo-actions button {
+            height: 30px !important;
+            min-width: 92px !important;
+            margin: 0 !important;
+            border-radius: 7px !important;
+            font-size: 12px !important;
+            font-weight: 600 !important;
+            cursor: pointer
+        }
+
+            #boSelectorPanel .bo-actions button:not(.cancel) {
+                background: #13b981 !important;
+                border: 1px solid #13b981 !important;
+                color: white !important;
+                order: 0
+            }
+
+            #boSelectorPanel .bo-actions button.cancel {
+                background: var(--bo-field) !important;
+                border: 1px solid var(--bo-border) !important;
+                color: var(--bo-fg) !important;
+                order: 1
+            }
+
+        #boSelectorPanel button:disabled {
+            opacity: .55 !important;
+            cursor: not-allowed !important
+        }
+
+        #boSelectorPanel [hidden] {
+            display: none !important
+        }
+
+        @media(max-width:420px) {
+            html body #boSelectorPanel {
+                padding: 10px !important;
+                --bo-label: 75px !important
+            }
+
+            #boSelectorPanel .bo-heading {
+                padding-inline: 28px !important
+            }
+        }
+
+        #boSelectorPanel {
+            --bo-label: 130px
+        }
+
+        /* Customer statement: one shared grid, compact spacing and in-flow actions. */
+        html body #boSelectorPanel {
+            padding: 12px 18px 12px !important;
+        }
+
+            html body #boSelectorPanel .bo-heading {
+                margin-bottom: 8px !important;
+                padding-bottom: 5px !important;
+            }
+
+            html body #boSelectorPanel #customerStatementForm {
+                flex: 0 0 auto !important;
+                gap: 0 !important;
+            }
+
+            html body #boSelectorPanel .form-grid {
+                grid-template-columns: var(--bo-label) minmax(0, 1fr) !important;
+                gap: 5px 10px !important;
+                align-items: center !important;
+            }
+
+            html body #boSelectorPanel :is(select,input:not([type=checkbox]):not([type=radio]):not([type=hidden])) {
+                height: 28px !important;
+                min-height: 28px !important;
+            }
+
+        #boSelectorPanel .range {
+            align-items: center;
+        }
+
+        #boSelectorPanel .period-option {
+            grid-column: 2;
+            height: 22px;
+            font-size: 12px;
+            color: var(--bo-fg);
+        }
+
+        #boSelectorPanel .note {
+            margin: 4px 0 0;
+            padding: 3px 6px;
+            max-height: 32px;
+        }
+
+        html body #boSelectorPanel .bo-actions {
+            margin: 8px 0 0 !important;
+            padding: 0 !important;
+        }
+
+        @media (max-width: 420px) {
+            html body #boSelectorPanel {
+                --bo-label: 75px !important;
+                padding: 10px !important;
+            }
+
+            #boSelectorPanel .checkbox-row, #boSelectorPanel .period-option {
+                height: auto;
+                min-height: 22px;
+                white-space: normal;
+            }
+
+            #boSelectorPanel .bo-actions button {
+                min-width: 80px !important;
+            }
+        }
+    </style>
+    <script>(() => { function size() { try { const f = window.frameElement, h = f?.closest('dialog'); if (!h) return; const apply = (e, o) => Object.entries(o).forEach(([k, v]) => e.style.setProperty(k, v, 'important')); apply(h, { width: '650px', height: '352px', 'max-width': 'calc(100vw - 24px)', 'max-height': 'calc(100vh - 24px)', 'min-width': '0', 'min-height': '0', padding: '0', border: '0', overflow: 'hidden', 'scrollbar-gutter': 'auto', 'box-sizing': 'border-box' }); apply(f, { position: 'absolute', inset: '0', width: '100%', height: '100%', 'max-width': 'none', 'max-height': 'none', 'min-width': '0', 'min-height': '0', margin: '0', padding: '0', border: '0', display: 'block', 'box-sizing': 'border-box' }); } catch (e) { console.warn('Report selector sizing:', e) } } size(); document.addEventListener('DOMContentLoaded', size); window.addEventListener('load', size); })();</script>
+</head>
+<body>
+    <main class="page">
+        <section aria-labelledby="customerStatementTitle" class="dialog-content" id="boSelectorPanel">
+            <header class="heading bo-heading">
+                <div><h1 id="customerStatementTitle">Customer Statement</h1></div>
+                <button aria-label="Close" class="close-button" id="closeButton" type="button">×</button>
+            </header>
+            <form id="customerStatementForm">
+                <div class="form-grid">
+                    <label class="field-label" for="mode">Statement</label><select class="control" id="mode" name="mode"><option value="normal">Normal Statement</option><option value="open">Open Item Statement</option></select><label class="field-label" for="printTo">Print To</label>
+                    <select class="control" id="printTo" name="printTo"><option value="screen">Print to Screen</option><option value="printer">Printer</option><option value="pdf">PDF</option></select>
+                    <label class="field-label" for="storeFrom">Store</label>
+                    <div class="range"><select aria-label="Store From" class="control" id="storeFrom" name="storeFrom"><option value="">Loading stores...</option></select><select aria-label="Store To" class="control" id="storeTo" name="storeTo"><option value="">Loading stores...</option></select></div>
+                    <label class="field-label" for="customerFrom">Customer</label>
+                    <div class="range">
+                        <div class="customer-control"><input aria-label="Customer From" class="control" id="customerFrom" name="customerFrom" type="text" /><button aria-label="Search Customer From" class="search-button" data-customer-search="from" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.3"></circle><path d="m16.2 16.2 5 5"></path></svg></button></div>
+                        <div class="customer-control"><input aria-label="Customer To" class="control" id="customerTo" name="customerTo" type="text" value="ZZZZZZZZZ" /><button aria-label="Search Customer To" class="search-button" data-customer-search="to" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.3"></circle><path d="m16.2 16.2 5 5"></path></svg></button></div>
+                    </div>
+                    <label class="field-label" for="range">Range</label>
+                    <div class="range"><select class="control" id="range" name="range"><option value="both">Both</option><option value="debtors">Debtors</option><option value="creditors">Creditors</option></select><label class="checkbox-row"><input checked="" id="excludeZeroBalances" name="excludeZeroBalances" type="checkbox" />Exclude Zero Balances</label></div>
+                    <label class="field-label" for="periodFrom">Period</label>
+                    <div class="range"><select aria-label="Period From" class="control" id="periodFrom" name="periodFrom"></select><select aria-label="Period To" class="control" id="periodTo" name="periodTo"></select></div>
+                    <div class="period-option"><input id="lastYearTransactions" name="lastYearTransactions" type="checkbox" /><label for="lastYearTransactions">Last Year Transactions</label></div>
+                </div>
+                <div aria-live="polite" class="note" id="message" role="status"></div>
+                <div class="actions bo-actions"><button class="action ok" type="submit">OK</button><button class="action cancel" id="cancelButton" type="button">Cancel</button></div>
+            </form>
+        </section>
+    </main>
+    <script>
+        (() => {
+            'use strict';
+
+            const form = document.getElementById('customerStatementForm');
+            const message = document.getElementById('message');
+            const storeFrom = document.getElementById('storeFrom');
+            const storeTo = document.getElementById('storeTo');
+            const periodFrom = document.getElementById('periodFrom');
+            const periodTo = document.getElementById('periodTo');
+
+            function readStorage(keys) {
+                for (const key of keys) {
+                    try {
+                        const value = localStorage.getItem(key);
+                        if (value && value !== 'null' && value !== 'undefined') return value;
+                    } catch (_) { }
+                }
+                return '';
+            }
+
+            const parentWindow = (() => {
+                try { return window.parent && window.parent !== window ? window.parent : null; }
+                catch (_) { return null; }
+            })();
+
+            function getApiBase() {
+                let parentBase = '';
+                try {
+                    parentBase = parentWindow?.BackOfficeConfig?.apiBaseUrl ||
+                        parentWindow?.BACKOFFICE_API_BASE_URL ||
+                        parentWindow?.API_BASE_URL || '';
+                } catch (_) { }
+
+                return String(
+                    window.BackOfficeConfig?.apiBaseUrl ||
+                    window.BACKOFFICE_API_BASE_URL ||
+                    window.API_BASE_URL ||
+                    parentBase ||
+                    readStorage(['backoffice_api_base_url']) ||
+                    `${location.protocol}//${location.hostname}:7261`
+                ).replace(/\/+$/, '').replace(/\/api$/i, '');
+            }
+
+            function requestHeaders() {
+                let headers = {};
+                try {
+                    if (parentWindow?.getApiHeaders) headers = { ...parentWindow.getApiHeaders() };
+                } catch (error) {
+                    console.warn('Unable to read parent API headers.', error);
+                }
+
+                try {
+                    if (window.getApiHeaders) headers = { ...headers, ...window.getApiHeaders() };
+                } catch (_) { }
+
+                const token = (() => {
+                    try {
+                        const auth = parentWindow?.BackOfficeAuth;
+                        return auth?.token || window.BackOfficeAuth?.token ||
+                            window.BACKOFFICE_ACCESS_TOKEN ||
+                            window.BackOfficeConfig?.accessToken ||
+                            window.getBackOfficeSessionToken() ||
+                            readStorage(['backoffice_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken', 'Authorization']);
+                    } catch (_) {
+                        return readStorage(['backoffice_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken', 'Authorization']);
+                    }
+                })();
+
+                let company = '';
+                try {
+                    company = parentWindow?.BackOfficeAuth?.getCompany?.() ||
+                        window.BackOfficeAuth?.getCompany?.() ||
+                        readStorage(['backoffice_company_database', 'companyDatabase', 'companyDb', 'database', 'company', 'selectedCompany', 'companyCode']);
+                } catch (_) {
+                    company = readStorage(['backoffice_company_database', 'companyDatabase', 'companyDb', 'database', 'company', 'selectedCompany', 'companyCode']);
+                }
+
+                if (token && !headers.Authorization && !headers.authorization) {
+                    headers.Authorization = /^Bearer\s/i.test(token) ? token : `Bearer ${token}`;
+                }
+                if (company && !headers['X-Company'] && !headers['x-company']) {
+                    headers['X-Company'] = company;
+                }
+
+                return headers;
+            }
+
+            function showMessage(text, error = false) {
+                message.textContent = text;
+                message.classList.toggle('error', error);
+                message.style.display = 'block';
+            }
+
+            async function getJson(url) {
+                const response = await window.backOfficeFetch(url, {
+                    method: 'GET',
+                    headers: requestHeaders(),
+                    credentials: 'same-origin'
+                });
+
+                const raw = await response.text();
+                let result;
+                try {
+                    result = raw ? JSON.parse(raw) : null;
+                } catch (_) {
+                    throw new Error('The API returned an invalid response.');
+                }
+
+                if (!response.ok || result?.success === false) {
+                    throw new Error(result?.message || `Request failed (${response.status}).`);
+                }
+                return result;
+            }
+
+            function unwrapArray(result) {
+                let data = Array.isArray(result) ? result :
+                    (result?.data ?? result?.Data ?? result?.items ?? result?.Items ??
+                        result?.stores ?? result?.Stores ?? []);
+                if (!Array.isArray(data) && data && typeof data === 'object') {
+                    data = data.items ?? data.Items ?? data.stores ?? data.Stores ?? data.data ?? data.Data ?? [];
+                }
+                return Array.isArray(data) ? data : [];
+            }
+
+            async function loadStores() {
+                storeFrom.innerHTML = '<option value="">Loading stores...</option>';
+                storeTo.innerHTML = '<option value="">Loading stores...</option>';
+
+                try {
+                    const stores = unwrapArray(await getJson(`${getApiBase()}/api/stores`));
+                    const normalized = stores.map(store => {
+                        const code = String(store.code ?? store.Code ?? store.storeCode ?? store.StoreCode ?? '').trim();
+                        const name = String(
+                            store.displayName ?? store.DisplayName ??
+                            store.alias ?? store.Alias ??
+                            store.description ?? store.Description ??
+                            store.name ?? store.Name ?? ''
+                        ).trim();
+                        return { code, label: [code, name].filter(Boolean).join(' - ') || code };
+                    }).filter(store => store.code);
+
+                    if (!normalized.length) throw new Error('No stores were returned by the Stores API.');
+
+                    storeFrom.replaceChildren();
+                    storeTo.replaceChildren();
+                    normalized.forEach(store => {
+                        storeFrom.add(new Option(store.label, store.code));
+                        storeTo.add(new Option(store.label, store.code));
+                    });
+
+                    storeFrom.selectedIndex = 0;
+                    storeTo.selectedIndex = normalized.length - 1;
+                } catch (error) {
+                    storeFrom.innerHTML = '<option value="">Stores unavailable</option>';
+                    storeTo.innerHTML = '<option value="">Stores unavailable</option>';
+                    showMessage(error.message || 'Unable to load stores. Please check the API connection and company selection.', true);
+                    console.error('Customer Statement: store loading failed.', error);
+                }
+            }
+
+            let periodRequest = 0;
+            async function populatePeriods() {
+                const seq = ++periodRequest; periodFrom.disabled = periodTo.disabled = true;
+                periodFrom.replaceChildren(); periodTo.replaceChildren();
+                try {
+                    const year = document.getElementById('lastYearTransactions').checked ? 'last-year' : 'current-year';
+                    const response = await getJson(`${getApiBase()}/api/periods/${year}`);
+                    if (seq !== periodRequest) return;
+                    const periods = response.data?.periods || response.periods || [];
+                    if (!periods.length) throw new Error('No configured periods.');
+                    for (const select of [periodFrom, periodTo]) for (const period of periods) select.add(new Option(period.label, period.periodNumber));
+                    const current = periods.find(p => p.isCurrent) || periods[0]; periodFrom.value = periodTo.value = current.periodNumber;
+                    periodFrom.disabled = periodTo.disabled = false;
+                } catch (error) { if (seq === periodRequest) showMessage(error.message, true); }
+            }
+            document.getElementById('lastYearTransactions').addEventListener('change', populatePeriods);
+
+            function closePage() {
+                try { window.dispatchEvent(new CustomEvent('customer-statement:cancel')); } catch (_) { }
+
+                try {
+                    const frame = window.frameElement;
+                    const parent = parentWindow;
+
+                    if (parent) {
+                        let dialog = null;
+                        try {
+                            dialog = frame?.closest('dialog');
+                            if (!dialog || !dialog.open) {
+                                for (const candidate of parent.document.querySelectorAll('dialog[open]')) {
+                                    if (frame && candidate.contains(frame)) {
+                                        dialog = candidate;
+                                        break;
+                                    }
+                                }
+                            }
+                            if (dialog?.open) {
+                                dialog.close();
+                                if (frame) frame.src = 'about:blank';
+                                return;
+                            }
+                        } catch (error) {
+                            console.warn('Direct parent dialog close unavailable.', error);
+                        }
+
+                        const messages = [
+                            { type: 'BACKOFFICE_CLOSE_MODAL', modal: 'customerMonthlyStatementDialog', page: 'customer_statement' },
+                            { type: 'BACKOFFICE_CLOSE_MODAL', modal: 'customermonthlystatement' },
+                            { type: 'BACKOFFICE_CLOSE_MODAL', modal: 'customer-monthly-statement' },
+                            { type: 'BACKOFFICE_CLOSE_REPORT', report: 'customer-monthly-statement', action: 'close' }
+                        ];
+                        messages.forEach(payload => {
+                            try { window.__reportSettingsPost(parent, payload, '*'); } catch (_) { }
+                        });
+                    } else {
+                        window.close();
+                    }
+                } catch (error) {
+                    console.error('Customer Statement close request failed.', error);
+                }
+            }
+
+            document.getElementById('cancelButton').addEventListener('click', closePage);
+            document.getElementById('closeButton').addEventListener('click', closePage);
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape') {
+                    event.preventDefault();
+                    closePage();
+                }
+            });
+
+            form.addEventListener('submit', event => {
+                event.preventDefault();
+                const data = Object.fromEntries(new FormData(form).entries());
+                data.excludeZeroBalances = document.getElementById('excludeZeroBalances').checked;
+                data.lastYearTransactions = document.getElementById('lastYearTransactions').checked;
+
+                if (!data.storeFrom || !data.storeTo) {
+                    showMessage('Please make sure the stores have loaded.', true);
+                    return;
+                }
+                if (!data.periodFrom || !data.periodTo) {
+                    showMessage('Please select a valid period range.', true);
+                    return;
+                }
+                data.periodFrom = Number(data.periodFrom); data.periodTo = Number(data.periodTo);
+                if (data.periodFrom > data.periodTo) {
+                    showMessage('The starting period cannot be later than the ending period.', true);
+                    return;
+                }
+
+                window.dispatchEvent(new CustomEvent('customer-statement:submit', { detail: data }));
+                try {
+                    if (parentWindow) window.__reportSettingsPost(parentWindow, {
+                        type: 'BACKOFFICE_CUSTOMER_STATEMENT_SUBMIT',
+                        data
+                    }, location.origin);
+                } catch (_) { }
+            });
+
+            document.querySelectorAll('[data-customer-search]').forEach(button => {
+                button.addEventListener('click', () => {
+                    const side = button.dataset.customerSearch;
+                    const input = document.getElementById(side === 'from' ? 'customerFrom' : 'customerTo');
+                    const detail = { side, currentValue: input.value };
+
+                    window.dispatchEvent(new CustomEvent('customer-statement:search-customer', { detail }));
+                    try {
+                        if (parentWindow) window.__reportSettingsPost(parentWindow, {
+                            type: 'BACKOFFICE_CUSTOMER_STATEMENT_SEARCH',
+                            ...detail
+                        }, location.origin);
+                    } catch (_) { }
+                });
+            });
+
+            populatePeriods();
+            loadStores();
+        })();
+    </script>
+</body>
+</html>

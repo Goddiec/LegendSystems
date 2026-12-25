@@ -1,0 +1,49 @@
+{
+  "name": "backoffice-web-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IQora ERP Desktop Application",
+  "main": "electron/main.js",
+  "author": "IQora",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist:dir": "electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "@devexpress/analytics-core": "22.1.15",
+    "devexpress-reporting": "22.1.15",
+    "express": "^4.21.2",
+    "pdfjs-dist": "4.10.38"
+  },
+  "build": {
+    "appId": "com.backoffice.erp",
+    "productName": "IQora ERP",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "wwwroot/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "wwwroot/brand/iqora.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "IQora ERP"
+    }
+  }
+}

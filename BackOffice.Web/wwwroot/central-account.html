@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Your IQora account | IQora ERP</title>
+    <script src="js/erp-theme.js"></script>
+    <link rel="stylesheet" href="css/erp-theme.css">
+    <link rel="stylesheet" href="css/central-registration.css">
+    <script defer src="js/api-config.js?v=iqora-production-routing-1"></script>
+    <link rel="stylesheet" href="css/central-workspace.css?v=20261210-picker">
+    <script defer src="js/central-workspace.js?v=20261212-three-company-v3"></script>
+    <script defer src="js/central-session.js?v=20261209-password-login"></script>
+    <style>
+        /* Keep authentication branding readable in both themes. */
+        .auth-shell .auth-brand p.eyebrow {
+            background: transparent !important;
+            color: #cbd5e1 !important;
+            border: 0 !important;
+            box-shadow: none !important;
+        }
+        /* Three company rows, with independent scrolling in either theme. */
+        body.company-account-page #company-picker #company-options {
+            --company-row: 64px;
+            --company-gap: 8px;
+            display: flex !important;
+            flex-direction: column !important;
+            flex-wrap: nowrap !important;
+            align-items: stretch !important;
+            justify-content: flex-start !important;
+            gap: var(--company-gap) !important;
+            height: auto !important;
+            min-height: 0 !important;
+            max-height: calc(3 * var(--company-row) + 2 * var(--company-gap)) !important;
+            flex: 0 1 auto !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            padding: 0 4px 0 0 !important;
+            box-sizing: border-box !important;
+            scrollbar-width: thin;
+            position: relative;
+        }
+
+            body.company-account-page #company-picker #company-options .company-option {
+                box-sizing: border-box !important;
+                flex: 0 0 64px !important;
+                height: 64px !important;
+                min-height: 64px !important;
+                max-height: 64px !important;
+                margin: 0 !important;
+                min-width: 0;
+            }
+
+                body.company-account-page #company-picker #company-options .company-option > span {
+                    min-width: 0;
+                    overflow: hidden;
+                }
+
+                body.company-account-page #company-picker #company-options .company-option strong,
+                body.company-account-page #company-picker #company-options .company-option small {
+                    display: block;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+
+                body.company-account-page #company-picker #company-options .company-option:has(input:checked) {
+                    border-color: #d4a64b !important;
+                    box-shadow: inset 0 0 0 1px #d4a64b;
+                }
+    </style>
+    <link rel="stylesheet" href="css/erp-modal.css">
+    <link rel="icon" href="/brand/iqora-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/brand/iqora.css">
+</head>
+<body class="company-account-page">
+    <main class="auth-shell">
+        <aside class="auth-brand iqora-login-brand">
+            <div class="iqora-login-lockup"><span class="iqora-name"><span>IQ</span>ora</span><span class="iqora-product">ERP</span><p>Your Intelligent Business Partner.</p><a href="https://iqora.co.za" target="_blank" rel="noopener noreferrer">iqora.co.za</a></div>
+            <div><p class="eyebrow">Business workspace</p><h2>Account access</h2></div>
+        </aside>
+        <section class="auth-panel" aria-labelledby="page-title">
+            <h1 id="page-title">Your IQora account</h1>
+            <div id="central-account">
+                <p class="field-note" id="account-status" role="status">Checking your session…</p>
+                <p id="workspace-status" role="status" aria-live="polite">Checking company assignments…</p>
+                <section id="central-companies" hidden>
+                    <form id="company-picker" class="auth-form">
+                        <label>Search companies <input type="search" id="company-search" autocomplete="off"></label>
+                        <fieldset><legend>Assigned companies</legend><div id="company-options"></div></fieldset>
+                        <button type="submit" class="primary-action" disabled>Select a company to continue</button>
+                    </form>
+                </section>
+                <form class="auth-form" id="central-logout" hidden>
+                    <button class="secondary-action" type="submit">Sign out</button>
+                </form>
+                <details id="central-password-panel" hidden>
+                    <summary>Change password</summary>
+                    <form class="auth-form" id="central-change-password">
+                        <label>Current password <input name="currentPassword" type="password" autocomplete="current-password" maxlength="128" required></label>
+                        <label>New password <input name="password" type="password" autocomplete="new-password" maxlength="128" required></label>
+                        <label>Confirm password <input name="confirmPassword" type="password" autocomplete="new-password" maxlength="128" required></label>
+                        <button class="primary-action" type="submit">Change password and sign out</button>
+                    </form>
+                </details>
+                <a class="back-link" id="return-to-login" href="central-login.html" hidden>Return to sign in</a>
+            </div>
+            <p class="feedback" id="feedback" role="status" aria-live="polite" hidden></p>
+        </section>
+    </main>
+</body>
+</html>

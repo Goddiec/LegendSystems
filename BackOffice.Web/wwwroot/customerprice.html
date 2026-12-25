@@ -1,0 +1,2441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Prices (Exclusive Prices)</title>
+    <style>
+        :root {
+            --purple: #9b7cf0;
+            --purple-dark: #8666e8;
+            --red: #ff2457;
+            --text: #111;
+            --line: #777;
+            --head: #444;
+            --white: #fff
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            min-height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .window {
+            width: 100%;
+            height: 100vh;
+            min-height: 390px;
+            padding: 4px;
+            background: var(--purple);
+            display: flex;
+            flex-direction: column
+        }
+
+        .titlebar {
+            height: 31px;
+            flex: 0 0 31px;
+            background: var(--purple);
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            gap: 8px;
+            color: #111;
+            font-size: 12px
+        }
+
+        .app-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 4px;
+            background: linear-gradient(135deg,#28c7b7,#7856e9);
+            display: grid;
+            place-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px
+        }
+
+        .titlebar .title {
+            flex: 1
+        }
+
+        .window-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 17px;
+            padding-right: 7px
+        }
+
+            .window-actions span {
+                cursor: pointer;
+                line-height: 1
+            }
+
+        .content {
+            flex: 1;
+            min-height: 0;
+            background: #fff;
+            border: 1px solid #777;
+            border-radius: 7px;
+            padding: 6px;
+            display: flex;
+            flex-direction: column
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: 78px minmax(0,1fr);
+            gap: 3px 7px;
+            align-items: center;
+            margin-bottom: 4px
+        }
+
+            .filters label {
+                font-size: 12px
+            }
+
+        .control {
+            height: 25px;
+            border: 1px solid #555;
+            border-radius: 7px;
+            background: #fff;
+            padding: 2px 7px;
+            font: 12px Arial,sans-serif;
+            min-width: 0;
+            width: 100%;
+            color: #102b4d
+        }
+
+        .customer-fields {
+            display: grid;
+            grid-template-columns: 108px minmax(0,1fr);
+            gap: 4px
+        }
+
+        .code-wrap {
+            display: flex;
+            position: relative;
+            min-width: 0
+        }
+
+            .code-wrap input {
+                width: 100%;
+                padding-right: 29px
+            }
+
+        .search-icon {
+            position: absolute;
+            right: 3px;
+            top: 1px;
+            width: 24px;
+            height: 22px;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            font-size: 17px;
+            color: #111
+        }
+
+        .grid-wrap {
+            flex: 1;
+            min-height: 100px;
+            border: 3px solid #666;
+            border-radius: 5px;
+            overflow: auto;
+            background: #fff
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            table-layout: fixed
+        }
+
+        thead th {
+            height: 31px;
+            background: var(--head);
+            color: white;
+            text-align: left;
+            font-size: 12px;
+            font-weight: normal;
+            padding: 4px 6px;
+            border-right: 2px solid #ddd;
+            border-bottom: 1px solid #ddd
+        }
+
+        tbody td {
+            height: 28px;
+            padding: 2px 3px;
+            border-bottom: 1px solid #eee;
+            border-right: 1px solid #eee
+        }
+
+        tbody tr.selected td {
+            background: #f1ecff
+        }
+
+        tbody input {
+            width: 100%;
+            height: 23px;
+            border: 1px solid #aaa;
+            border-radius: 2px;
+            padding: 2px 4px;
+            font: 12px Arial,sans-serif
+        }
+
+            tbody input.num {
+                text-align: right
+            }
+
+        .price-summary {
+            margin-top: 3px;
+            display: grid;
+            grid-template-columns: repeat(6,minmax(0,1fr));
+            gap: 0 2px
+        }
+
+        .summary-head {
+            height: 18px;
+            background: #666;
+            color: #fff;
+            text-align: center;
+            padding: 2px 2px;
+            font-size: 12px
+        }
+
+        .summary-value {
+            height: 19px;
+            border: 1px solid #888;
+            background: #fff;
+            text-align: right;
+            padding: 2px 5px;
+            color: #003b8e;
+            font-size: 12px
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 3px;
+            margin-top: auto;
+            padding-top: 9px
+        }
+
+        .btn {
+            width: 124px;
+            height: 19px;
+            border: 1px solid #222;
+            border-radius: 7px;
+            color: white;
+            font: 12px Arial,sans-serif;
+            cursor: pointer;
+            padding: 0 8px
+        }
+
+            .btn:hover {
+                filter: brightness(.96)
+            }
+
+        .btn-purple {
+            background: var(--purple)
+        }
+
+        .btn-red {
+            background: var(--red)
+        }
+
+        @media(max-width:560px) {
+            .filters {
+                grid-template-columns: 60px minmax(0,1fr)
+            }
+
+            .customer-fields {
+                grid-template-columns: 90px minmax(0,1fr)
+            }
+
+            .btn {
+                width: auto;
+                flex: 1
+            }
+
+            .price-summary {
+                grid-template-columns: repeat(3,minmax(0,1fr))
+            }
+
+            .actions {
+                flex-wrap: wrap
+            }
+        }
+
+        /* BackOffice / Process Cashbook visual refinement */
+        :root {
+            --navy: #172b4d;
+            --navy-2: #243d63;
+            --gold: #c99535;
+            --page: #f2f5f9;
+            --surface: #fff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #718096;
+            --green: #16845b;
+            --red: #c74755;
+        }
+
+        html, body {
+            min-height: 100%;
+            height: 100%;
+            background: var(--page);
+            color: var(--text);
+            font-family: "Segoe UI",Arial,sans-serif;
+            font-size: 12px
+        }
+
+        .window {
+            height: 100vh;
+            min-height: 430px;
+            padding: 0;
+            background: var(--page);
+            gap: 0
+        }
+
+        .titlebar {
+            height: 38px;
+            flex: 0 0 38px;
+            background: var(--navy);
+            color: #fff;
+            padding: 0 14px;
+            font-size: 12px;
+            border-bottom: 2px solid var(--gold)
+        }
+
+        .app-icon {
+            width: 21px;
+            height: 21px;
+            border-radius: 5px;
+            background: var(--navy-2);
+            color: #f3c66d;
+            font-size: 13px
+        }
+
+        .window-actions {
+            gap: 15px;
+            font-size: 16px;
+            color: #dbe4f0
+        }
+
+            .window-actions span:hover {
+                color: #f3c66d
+            }
+
+        .content {
+            margin: 9px;
+            padding: 11px 12px 10px;
+            min-height: 0;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(23,43,77,.06)
+        }
+
+        .filters {
+            grid-template-columns: 55px minmax(180px, .75fr) 65px minmax(260px,2fr);
+            gap: 7px 9px;
+            align-items: center;
+            margin: 0 0 10px;
+            padding: 2px 1px 10px;
+            border-bottom: 1px solid var(--border)
+        }
+
+            .filters label {
+                font-size: 11px;
+                font-weight: 600;
+                color: #526176
+            }
+
+        .control {
+            height: 31px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            background: #fff;
+            padding: 4px 9px;
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text);
+            outline: none
+        }
+
+            .control:focus, tbody input:focus {
+                border-color: #6b8bb8;
+                box-shadow: 0 0 0 2px rgba(36,61,99,.10)
+            }
+
+        .customer-fields {
+            grid-template-columns: minmax(78px, 88px) minmax(220px, 1fr);
+            gap: 7px
+        }
+
+        #customerCode:disabled {
+            background: #f1f4f8;
+            color: #64748b;
+            cursor: not-allowed;
+            opacity: 1
+        }
+
+        .code-wrap input {
+            padding-right: 32px
+        }
+
+        .search-icon {
+            right: 3px;
+            top: 3px;
+            width: 25px;
+            height: 25px;
+            border-radius: 4px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 16px
+        }
+
+            .search-icon:hover {
+                background: #edf2f8
+            }
+
+        .grid-wrap {
+            flex: 1;
+            min-height: 130px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            overflow: auto;
+            background: #fff
+        }
+
+        table {
+            width: 100%;
+            min-width: 760px;
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: fixed
+        }
+
+        thead th {
+            height: 34px;
+            background: #edf2f7;
+            color: #334155;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 6px 9px;
+            border: 0;
+            border-bottom: 1px solid #d8e1ec;
+            border-right: 1px solid #e2e8f0;
+            white-space: nowrap
+        }
+
+            thead th:last-child {
+                border-right: 0
+            }
+
+        tbody td {
+            height: 34px;
+            padding: 4px 5px;
+            border-bottom: 1px solid #edf1f5;
+            border-right: 1px solid #f0f3f7;
+            background: #fff
+        }
+
+        tbody tr:hover td {
+            background: #f8fafc
+        }
+
+        tbody tr.selected td {
+            background: #edf3fb
+        }
+
+        tbody td:last-child {
+            border-right: 0
+        }
+
+        tbody input {
+            height: 26px;
+            border: 1px solid #d6dee8;
+            border-radius: 4px;
+            padding: 3px 6px;
+            font: 11px "Segoe UI",Arial,sans-serif;
+            color: #26364b;
+            background: #fff;
+            outline: none
+        }
+
+            tbody input.num {
+                text-align: right;
+                font-variant-numeric: tabular-nums
+            }
+
+        .price-summary {
+            margin-top: 10px;
+            display: grid;
+            grid-template-columns: repeat(6,minmax(0,1fr));
+            gap: 0 7px
+        }
+
+        .summary-head {
+            height: 25px;
+            background: #f0f4f8;
+            color: #526176;
+            text-align: left;
+            padding: 6px 8px;
+            font-size: 10px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            border-bottom: 0;
+            border-radius: 4px 4px 0 0
+        }
+
+        .summary-value {
+            height: 29px;
+            border: 1px solid var(--border);
+            border-radius: 0 0 4px 4px;
+            background: #fff;
+            text-align: right;
+            padding: 6px 8px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 11px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 7px;
+            margin-top: 10px;
+            padding-top: 0
+        }
+
+        .btn {
+            width: auto;
+            min-width: 112px;
+            height: 32px;
+            border: 1px solid transparent;
+            border-radius: 5px;
+            color: #fff;
+            font: 600 11px "Segoe UI",Arial,sans-serif;
+            cursor: pointer;
+            padding: 0 13px;
+            transition: filter .15s,transform .15s
+        }
+
+            .btn:hover {
+                filter: brightness(.95)
+            }
+
+            .btn:active {
+                transform: translateY(1px)
+            }
+
+        .btn-purple {
+            background: var(--navy)
+        }
+
+        .btn-red {
+            background: var(--red)
+        }
+
+        @media(max-width:760px) {
+            .content {
+                margin: 6px;
+                padding: 9px
+            }
+
+            .filters {
+                grid-template-columns: 55px minmax(0,1fr);
+                gap: 7px
+            }
+
+            .customer-fields {
+                grid-column: 2;
+                grid-template-columns: 78px minmax(0,1.5fr)
+            }
+
+            .filters label[for="customerCode"] {
+                grid-column: 1
+            }
+
+            .price-summary {
+                grid-template-columns: repeat(3,minmax(0,1fr));
+                row-gap: 6px
+            }
+
+            .actions {
+                flex-wrap: wrap
+            }
+
+            .btn {
+                flex: 1;
+                min-width: 100px
+            }
+        }
+
+        @media(max-width:440px) {
+            .titlebar {
+                padding: 0 9px
+            }
+
+            .window-actions {
+                gap: 10px
+            }
+
+            .customer-fields {
+                grid-template-columns: 1fr
+            }
+
+                .customer-fields #customerName {
+                    grid-column: 1
+                }
+
+            .price-summary {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+        }
+    </style>
+
+
+    <style>
+        /* Customer Prices: use the shared Customer page visual language. */
+        :root {
+            --navy: #172b4d;
+            --navy-deep: #10213b;
+            --navy-mid: #243d63;
+            --gold: #c99535;
+            --gold-light: #f7edda;
+            --page: #f2f5f9;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text: #1e293b;
+            --muted: #718096;
+            --green: #16845b;
+            --red: #c74755;
+            --control-height: 32px;
+            --radius-sm: 6px;
+            --radius-md: 9px;
+            --radius-lg: 13px;
+            --shadow-soft: 0 2px 8px rgba(22,39,66,.045);
+        }
+
+        html, body {
+            min-height: 100%;
+            height: auto;
+            background: var(--page);
+            color: var(--text);
+            font: 12px "Segoe UI", Arial, sans-serif;
+        }
+
+        .window {
+            width: 100%;
+            min-height: 100vh;
+            height: 100vh;
+            overflow: auto;
+            overflow-x: hidden;
+            padding: 16px 19px;
+            background: var(--page);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .page-heading.p-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 15px 17px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .p-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0 0 5px;
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .p-head h1 {
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 21px;
+            line-height: 1.25;
+            font-weight: 750;
+            letter-spacing: -.35px;
+        }
+
+        .p-sub {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .p-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border: 1px solid #cce9da;
+            border-radius: 20px;
+            background: #eff9f3;
+            color: #14764f;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .content {
+            flex: 1;
+            min-height: 0;
+            padding: 0;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: 100px minmax(0,1fr);
+            gap: 7px 9px;
+            align-items: center;
+            margin: 0;
+            padding: 12px 13px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-soft);
+        }
+
+            .filters label {
+                color: #52627a;
+                font-size: 11px;
+                font-weight: 600;
+            }
+
+        .control, tbody input {
+            width: 100%;
+            min-width: 0;
+            height: 32px;
+            padding: 5px 8px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            background: #fff;
+            color: var(--text);
+            font: 12px "Segoe UI", Arial, sans-serif;
+            outline: none;
+            transition: border-color .15s ease, box-shadow .15s ease;
+        }
+
+            .control:hover, tbody input:hover {
+                border-color: #aab8ca;
+            }
+
+            .control:focus, tbody input:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 3px rgba(201,149,53,.13);
+            }
+
+        .customer-fields {
+            grid-template-columns: minmax(130px,.55fr) minmax(0,1.45fr);
+            gap: 7px;
+        }
+
+        .search-icon {
+            right: 3px;
+            top: 3px;
+            width: 27px;
+            height: 26px;
+            border-radius: 5px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 17px;
+        }
+
+            .search-icon:hover {
+                background: var(--gold-light);
+            }
+
+        .grid-wrap {
+            flex: 1;
+            min-height: 180px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+
+        table {
+            font: 11px "Segoe UI", Arial, sans-serif;
+        }
+
+        thead th {
+            height: 34px;
+            padding: 8px 9px;
+            border: 0;
+            border-right: 1px solid rgba(255,255,255,.13);
+            background: var(--navy);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        tbody td {
+            height: 34px;
+            padding: 4px 6px;
+            border-bottom: 1px solid #e7ecf2;
+            border-right: 1px solid #eef1f5;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f7f9fb;
+        }
+
+        tbody tr:hover td {
+            background: #eef4fa;
+        }
+
+        tbody tr.selected td {
+            background: #eaf0f8;
+        }
+
+        tbody input {
+            height: 27px;
+            padding: 4px 7px;
+            border-radius: 5px;
+        }
+
+        .price-summary {
+            gap: 0 5px;
+            margin-top: 0;
+            padding: 11px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .summary-head {
+            height: 25px;
+            padding: 6px 4px;
+            border-radius: 4px 4px 0 0;
+            background: var(--navy);
+            color: #fff;
+            font: 700 10px "Segoe UI", Arial, sans-serif;
+        }
+
+        .summary-value {
+            height: 28px;
+            padding: 6px 7px;
+            border: 1px solid var(--border);
+            border-radius: 0 0 4px 4px;
+            background: #f8fafc;
+            color: light-dark(var(--erp-text), var(--navy));
+            font: 650 11px "Segoe UI", Arial, sans-serif;
+        }
+
+        .actions {
+            justify-content: flex-end;
+            gap: 7px;
+            margin: 0;
+            padding: 10px 0 2px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            width: auto;
+            min-width: 112px;
+            height: 32px;
+            padding: 0 12px;
+            border: 1px solid var(--navy);
+            border-radius: var(--radius-sm);
+            color: #fff;
+            font: 650 11px "Segoe UI", Arial, sans-serif;
+        }
+
+        .btn-purple {
+            background: var(--navy);
+            border-color: var(--navy);
+        }
+
+            .btn-purple:hover {
+                background: var(--navy-mid);
+                filter: none;
+            }
+
+        .btn-red {
+            background: var(--red);
+            border-color: var(--red);
+        }
+
+            .btn-red:hover {
+                background: #a93644;
+                filter: none;
+            }
+
+        @media (max-width: 900px) {
+            .window {
+                padding: 12px;
+            }
+
+            .price-summary {
+                grid-template-columns: repeat(3,minmax(0,1fr));
+                row-gap: 7px;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .window {
+                padding: 10px;
+            }
+
+            .page-heading.p-head {
+                padding: 12px;
+                align-items: flex-start;
+            }
+
+            .p-head h1 {
+                font-size: 18px;
+            }
+
+            .p-status {
+                display: none;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .customer-fields {
+                grid-column: 1;
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-wrap: wrap;
+            }
+
+            .btn {
+                flex: 1;
+                min-width: 100px;
+            }
+        }
+    </style>
+
+
+    <style>
+        /* Customer Prices opens as a centered dialog, matching Customer Listing. */
+        html, body {
+            width: 100%;
+            height: 100%;
+            min-height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: transparent;
+        }
+
+        .customer-price-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            display: flex;
+            align-items: stretch;
+            justify-content: stretch;
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+            background: transparent;
+            box-sizing: border-box;
+        }
+
+        .customer-price-dialog {
+
+
+
+
+            display: flex;
+            overflow: hidden;
+            border: 0;
+            border-radius: 0;
+            background: #f8fafc;
+            box-shadow: none;
+            box-sizing: border-box;
+        }
+
+            .customer-price-dialog > .window {
+                width: 100%;
+                height: 100%;
+                min-height: 0;
+                overflow: hidden;
+                padding: 10px;
+                gap: 0;
+                background: #f8fafc;
+            }
+
+            .customer-price-dialog .page-heading.p-head {
+                flex: 0 0 48px;
+                min-height: 48px;
+                padding: 0 12px;
+                gap: 10px;
+                border: 0;
+                border-top: 3px solid var(--gold);
+                border-bottom: 1px solid var(--border);
+                border-radius: 0;
+                box-shadow: none;
+                background: #fff;
+            }
+
+        .customer-price-heading-icon {
+            width: 27px;
+            height: 27px;
+            flex: 0 0 27px;
+            display: grid;
+            place-items: center;
+            border-radius: 6px;
+            background: var(--gold-light);
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 15px;
+        }
+
+        .customer-price-dialog .p-head > div:nth-child(2) {
+            min-width: 0;
+        }
+
+        .customer-price-dialog .p-head h1 {
+            font-size: 13px;
+            line-height: 1.2;
+            letter-spacing: 0;
+        }
+
+        .customer-price-dialog .p-sub {
+            margin: 2px 0 0;
+            font-size: 9px;
+            letter-spacing: .7px;
+            color: var(--muted);
+        }
+
+        #customerPriceSaveStatus {
+            margin-left: auto;
+            border-color: #e2e8f0;
+            background: #f8fafc;
+            color: #64748b;
+        }
+
+            #customerPriceSaveStatus.saving {
+                border-color: #f4dfb6;
+                background: #fff8e9;
+                color: #9a6818;
+            }
+
+            #customerPriceSaveStatus.saved {
+                border-color: #cce9da;
+                background: #eff9f3;
+                color: #14764f;
+            }
+
+            #customerPriceSaveStatus.error {
+                border-color: #f3c9ce;
+                background: #fff1f2;
+                color: #b42332;
+            }
+
+        .customer-price-close {
+            margin-left: auto;
+            width: 28px;
+            height: 28px;
+            flex: 0 0 28px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: #fff;
+            color: light-dark(var(--erp-text), var(--navy));
+            font: 18px "Segoe UI", Arial, sans-serif;
+            cursor: pointer;
+        }
+
+            .customer-price-close:hover {
+                background: #f1f5f9;
+                border-color: var(--border-strong);
+            }
+
+        .customer-price-dialog .content {
+            flex: 1;
+            min-height: 0;
+            overflow: auto;
+            padding: 10px 2px 0;
+            gap: 9px;
+        }
+
+        .customer-price-dialog .filters {
+            flex: 0 0 auto;
+            grid-template-columns: 75px minmax(0, 1fr) 75px minmax(0, 2fr);
+            padding: 9px 11px;
+            gap: 7px 9px;
+        }
+
+        .customer-price-dialog .grid-wrap {
+            flex: 1 1 auto;
+            min-height: 150px;
+        }
+
+        .customer-price-dialog .price-summary {
+            flex: 0 0 auto;
+        }
+
+        .customer-price-dialog .actions {
+            flex: 0 0 auto;
+            margin-top: 0;
+        }
+
+        @media (max-width: 760px) {
+            .customer-price-overlay {
+                padding: 8px;
+            }
+
+            .customer-price-dialog {
+
+
+            }
+
+                .customer-price-dialog .filters {
+                    grid-template-columns: 65px minmax(0, 1fr);
+                }
+
+                .customer-price-dialog .customer-fields {
+                    grid-column: 2;
+                    grid-template-columns: minmax(90px, .6fr) minmax(0, 1.4fr);
+                }
+        }
+
+        @media (max-width: 480px) {
+            .customer-price-dialog {
+
+            }
+
+                .customer-price-dialog .filters {
+                    grid-template-columns: 1fr;
+                }
+
+                .customer-price-dialog .customer-fields {
+                    grid-column: 1;
+                    grid-template-columns: 1fr;
+                }
+
+                .customer-price-dialog .price-summary {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                }
+
+                .customer-price-dialog .actions {
+                    flex-wrap: wrap;
+                }
+
+                .customer-price-dialog .btn {
+                    flex: 1;
+                    min-width: 90px;
+                }
+        }
+    </style>
+
+
+    <style>
+        /* Native browser confirm replacement - BackOffice.Web visual style */
+        .bo-confirm-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 20000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(15, 29, 52, .42);
+            backdrop-filter: blur(2px);
+        }
+
+            .bo-confirm-overlay.show {
+                display: flex;
+            }
+
+        .bo-confirm-dialog {
+
+            overflow: hidden;
+            border: 1px solid #dfe6ef;
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 20px 60px rgba(12, 29, 54, .28);
+            animation: boConfirmIn .16s ease-out;
+        }
+
+        @keyframes boConfirmIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scale(.985);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .bo-confirm-header {
+            min-height: 62px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 11px 14px;
+            border-top: 3px solid #c99535;
+            border-bottom: 1px solid #e7edf4;
+            background: #fff;
+        }
+
+        .bo-confirm-icon {
+            width: 34px;
+            height: 34px;
+            flex: 0 0 34px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: #fff5e5;
+            color: #a96e12;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+            .bo-confirm-icon span {
+                width: 19px;
+                height: 19px;
+                display: grid;
+                place-items: center;
+                border: 2px solid currentColor;
+                border-radius: 50%;
+                line-height: 1;
+            }
+
+        .bo-confirm-heading {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+            .bo-confirm-heading strong {
+                color: #172b4d;
+                font-size: 13px;
+                font-weight: 750;
+            }
+
+            .bo-confirm-heading small {
+                color: #8190a5;
+                font-size: 9px;
+                font-weight: 700;
+                letter-spacing: .8px;
+            }
+
+        .bo-confirm-x {
+            width: 27px;
+            height: 27px;
+            margin-left: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            background: #fff;
+            color: #52627a;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+            .bo-confirm-x:hover {
+                background: #f4f6f9;
+                color: #172b4d;
+            }
+
+        .bo-confirm-body {
+            padding: 20px 18px 18px;
+            color: #334155;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+            .bo-confirm-body p {
+                margin: 0;
+            }
+
+        .bo-confirm-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 12px 14px;
+            border-top: 1px solid #e8edf3;
+            background: #f8fafc;
+        }
+
+        .bo-btn {
+            min-width: 108px;
+            height: 33px;
+            padding: 0 13px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            font: 650 11px "Segoe UI", Arial, sans-serif;
+            cursor: pointer;
+            transition: background .15s ease, border-color .15s ease, transform .15s ease;
+        }
+
+            .bo-btn:active {
+                transform: translateY(1px);
+            }
+
+        .bo-btn-secondary {
+            border-color: #cbd5e1;
+            background: #fff;
+            color: #334155;
+        }
+
+            .bo-btn-secondary:hover {
+                border-color: #9eacbf;
+                background: #f1f5f9;
+            }
+
+        .bo-btn-danger {
+            border-color: #b83e4b;
+            background: #c74755;
+            color: #fff;
+        }
+
+            .bo-btn-danger:hover {
+                border-color: #a93644;
+                background: #ad3947;
+            }
+
+        @media (max-width: 440px) {
+            .bo-confirm-footer {
+                flex-direction: column-reverse;
+            }
+
+            .bo-btn {
+                width: 100%;
+            }
+        }
+    </style>
+
+
+    <style>
+        .customer-price-item-lookup-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 15000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15, 29, 52, .52);
+        }
+
+            .customer-price-item-lookup-modal.show {
+                display: flex;
+            }
+
+        .customer-price-item-lookup-dialog {
+
+
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            border-radius: 11px;
+            background: #fff;
+            box-shadow: 0 18px 55px rgba(8, 22, 45, .28);
+        }
+
+        #customerPriceItemLookupFrame {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            outline: 0;
+            background: #fff;
+        }
+
+        @media (max-width: 600px) {
+            .customer-price-item-lookup-modal {
+                padding: 8px;
+            }
+
+            .customer-price-item-lookup-dialog {
+
+
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <style>
+        .btn:disabled {
+            opacity: .45;
+            cursor: not-allowed
+        }
+
+        .customer-price-dialog .grid-wrap {
+            min-height: 90px
+        }
+    </style>
+    <link rel="stylesheet" href="css/erp-modal.css">
+    <style>
+        /* Local modal sizing: override shared modal child sizing. */
+        #customerPriceOverlay > section.customer-price-dialog.erp-modal {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            justify-content: flex-start !important;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: 100% !important;
+            max-height: 100% !important;
+            min-width: 0 !important;
+            min-height: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            box-sizing: border-box !important;
+        }
+        #customerPriceOverlay > section.customer-price-dialog.erp-modal > div.window {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            flex: 1 1 0% !important;
+            width: 100% !important;
+            height: 100% !important;
+            min-width: 0 !important;
+            min-height: 0 !important;
+            max-width: none !important;
+            max-height: none !important;
+            margin: 0 !important;
+            padding: 10px !important;
+            box-sizing: border-box !important;
+        }
+        #customerPriceOverlay > section.customer-price-dialog.erp-modal > div.window > header,
+        #customerPriceOverlay > section.customer-price-dialog.erp-modal > div.window > main.content {
+            width: 100% !important;
+            max-width: none !important;
+            max-height: none !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            align-self: stretch !important;
+            box-sizing: border-box !important;
+        }
+        #customerPriceOverlay > section.customer-price-dialog.erp-modal > div.window > main.content {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            flex: 1 1 0% !important;
+            height: auto !important;
+            min-height: 0 !important;
+            padding: 10px 2px 0 !important;
+            overflow: auto !important;
+        }
+        #customerPriceOverlay main.content > section,
+        #customerPriceOverlay main.content > footer.actions {
+            width: 100% !important;
+            max-width: none !important;
+            box-sizing: border-box !important;
+        }
+        #customerPriceOverlay main.content > .grid-wrap {
+            flex: 1 1 0% !important;
+            height: auto !important;
+            max-height: none !important;
+            min-height: 90px !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="customer-price-overlay" id="customerPriceOverlay">
+        <section class="customer-price-dialog erp-modal" role="dialog" aria-modal="true" aria-labelledby="customerPriceTitle">
+            <div class="window">
+                <header class="page-heading p-head">
+                    <div class="customer-price-heading-icon" aria-hidden="true">♙</div>
+                    <div>
+                        <h1 id="customerPriceTitle">Customer Prices</h1>
+                        <p class="heading-note p-sub">MAINTAIN CUSTOMER-SPECIFIC ITEM PRICES</p>
+                    </div>
+                    <span id="customerPriceSaveStatus" class="p-status" style="margin-left:auto">Read only</span>
+                    <button type="button" class="customer-price-close" title="Close" aria-label="Close" onclick="closePage()">×</button>
+                </header>
+                <main class="content">
+                    <section class="filters">
+                        <label for="store">Store</label>
+                        <select id="store" class="control">
+                            <option value="">Loading stores...</option>
+                        </select>
+                        <label for="customerCode">Customer</label>
+                        <div class="customer-fields">
+                            <div class="code-wrap"><input id="customerCode" class="control" value="" disabled aria-label="Customer code"><button class="search-icon" title="Find customer" onclick="findCustomer()">⌕</button></div>
+                            <input id="customerName" class="control" value="" disabled readonly aria-label="Customer name" placeholder="Select a customer">
+                        </div>
+                    </section>
+                    <section class="grid-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width:15%">Item Code</th>
+                                    <th style="width:14%">Expiry Date</th>
+                                    <th style="width:10%">Qty 1</th>
+                                    <th style="width:12%">Price 1</th>
+                                    <th style="width:10%">Qty 2</th>
+                                    <th style="width:12%">Price 2</th>
+                                    <th style="width:10%">Qty 3</th>
+                                    <th style="width:12%">Price 3</th>
+                                </tr>
+                            </thead>
+                            <tbody id="priceRows"></tbody>
+                        </table>
+                    </section>
+                    <section class="price-summary" aria-label="Cost and price lists">
+                        <div class="summary-head">Avg Cost</div><div class="summary-head">Last Cost</div><div class="summary-head">Price List 1</div><div class="summary-head">Price List 2</div><div class="summary-head">Price List 3</div><div class="summary-head">Price List 4</div>
+                        <div class="summary-value" id="avgCost">0.00</div><div class="summary-value" id="lastCost">0.00</div><div class="summary-value" id="list1">0.00</div><div class="summary-value" id="list2">0.00</div><div class="summary-value" id="list3">0.00</div><div class="summary-value" id="list4">0.00</div>
+                        <div class="summary-head">Price List 5</div><div class="summary-head">Price List 6</div><div class="summary-head">Price List 7</div><div class="summary-head">Price List 8</div><div class="summary-head">Price List 9</div><div class="summary-head">Price List 10</div>
+                        <div class="summary-value" id="list5">0.00</div><div class="summary-value" id="list6">0.00</div><div class="summary-value" id="list7">0.00</div><div class="summary-value" id="list8">0.00</div><div class="summary-value" id="list9">0.00</div><div class="summary-value" id="list10">0.00</div>
+                    </section>
+                    <footer class="actions">
+                        <button class="btn btn-purple" onclick="searchItem()" disabled>Search Item</button>
+                        <button class="btn btn-red" onclick="deleteLine()" disabled>Delete Line</button>
+                        <button class="btn btn-red" onclick="closePage()">Cancel</button>
+                    </footer>
+                </main>
+            </div>
+        </section>
+    </div>
+
+    <div class="bo-confirm-overlay" id="boConfirmOverlay" aria-hidden="true">
+        <section class="bo-confirm-dialog erp-modal erp-modal--compact" role="alertdialog" aria-modal="true"
+                 aria-labelledby="boConfirmTitle" aria-describedby="boConfirmMessage">
+            <header class="bo-confirm-header">
+                <div class="bo-confirm-icon" aria-hidden="true">
+                    <span>!</span>
+                </div>
+                <div class="bo-confirm-heading">
+                    <strong id="boConfirmTitle">Confirm action</strong>
+                    <small>IQora ERP</small>
+                </div>
+                <button type="button" class="bo-confirm-x" id="boConfirmX" aria-label="Close">×</button>
+            </header>
+            <div class="bo-confirm-body">
+                <p id="boConfirmMessage">Are you sure you want to continue?</p>
+            </div>
+            <footer class="bo-confirm-footer">
+                <button type="button" class="bo-btn bo-btn-secondary" id="boConfirmCancel">Keep Editing</button>
+                <button type="button" class="bo-btn bo-btn-danger" id="boConfirmOk">Close Page</button>
+            </footer>
+        </section>
+    </div>
+
+    <div id="customerPriceItemLookupModal" class="customer-price-item-lookup-modal" aria-hidden="true">
+        <div class="customer-price-item-lookup-dialog erp-modal">
+            <iframe id="customerPriceItemLookupFrame"
+                    src="about:blank"
+                    title="Inventory Item Listing"></iframe>
+        </div>
+    </div>
+
+    <div class="customer-lookup-overlay" id="customerLookup" aria-hidden="true">
+        <section class="customer-lookup-dialog erp-modal" role="dialog" aria-modal="true" aria-labelledby="customerLookupTitle">
+            <header class="customer-lookup-header">
+                <div><strong id="customerLookupTitle">Customer Listing</strong><small>SELECT A CUSTOMER ACCOUNT</small></div>
+                <button type="button" class="customer-lookup-close" onclick="closeCustomerLookup()">×</button>
+            </header>
+            <div class="customer-lookup-toolbar">
+                <input id="customerLookupSearch" type="search" placeholder="Search customer code or name..." autocomplete="off">
+                <span id="customerLookupCount">0 customers</span>
+            </div>
+            <div class="customer-lookup-table-wrap">
+                <table class="customer-lookup-table">
+                    <thead><tr><th style="width:130px">Code</th><th>Description</th><th style="width:130px">Balance</th><th style="width:130px">Credit Limit</th></tr></thead>
+                    <tbody id="customerLookupRows"><tr><td colspan="4" class="lookup-empty">Search for a customer.</td></tr></tbody>
+                </table>
+            </div>
+            <footer class="customer-lookup-footer">
+                <span>Click a row, then double-click or press Enter to select.</span>
+                <button type="button" class="btn btn-purple" onclick="selectLookupCustomer()">Select Customer</button>
+                <button type="button" class="btn btn-red" onclick="closeCustomerLookup()">Cancel</button>
+            </footer>
+        </section>
+    </div>
+    <style>
+        .customer-lookup-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15,29,52,.48)
+        }
+
+            .customer-lookup-overlay.show {
+                display: flex
+            }
+
+        .customer-lookup-dialog {
+
+
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #f8fafc;
+            box-shadow: 0 18px 55px rgba(8,22,45,.24)
+        }
+
+        .customer-lookup-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 44px;
+            padding: 0 12px;
+            border-top: 3px solid var(--gold);
+            border-bottom: 1px solid var(--border);
+            background: #fff;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+            .customer-lookup-header div {
+                display: flex;
+                flex-direction: column;
+                gap: 2px
+            }
+
+            .customer-lookup-header strong {
+                font-size: 13px
+            }
+
+            .customer-lookup-header small {
+                font-size: 9px;
+                letter-spacing: .7px;
+                color: var(--muted)
+            }
+
+        .customer-lookup-close {
+            margin-left: auto;
+            width: 28px;
+            height: 28px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            background: #fff;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 18px;
+            cursor: pointer
+        }
+
+        .customer-lookup-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            color: var(--muted);
+            font-size: 10px
+        }
+
+            .customer-lookup-toolbar input {
+                flex: 1;
+                height: 34px;
+                padding: 0 10px;
+                border: 1px solid var(--border-strong);
+                border-radius: 6px;
+                font: 12px "Segoe UI",Arial,sans-serif
+            }
+
+        .customer-lookup-table-wrap {
+            flex: 1;
+            min-height: 0;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: #fff
+        }
+
+        .customer-lookup-table {
+            width: 100%;
+            min-width: 560px;
+            border-collapse: collapse;
+            font-size: 11px
+        }
+
+            .customer-lookup-table th {
+                position: sticky;
+                top: 0;
+                z-index: 1;
+                height: 34px;
+                padding: 0 9px;
+                background: var(--navy);
+                color: #fff;
+                text-align: left
+            }
+
+            .customer-lookup-table td {
+                height: 32px;
+                padding: 5px 9px;
+                border-bottom: 1px solid #e8edf3
+            }
+
+            .customer-lookup-table tbody tr {
+                cursor: pointer
+            }
+
+                .customer-lookup-table tbody tr:nth-child(even) {
+                    background: #f7f9fb
+                }
+
+                .customer-lookup-table tbody tr:hover {
+                    background: #eef4fa
+                }
+
+                .customer-lookup-table tbody tr.selected {
+                    background: #e5edf8;
+                    outline: 1px solid #b8c9df
+                }
+
+            .customer-lookup-table .lookup-empty {
+                text-align: center;
+                color: var(--muted);
+                padding: 25px
+            }
+
+        .customer-lookup-footer {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding-top: 10px;
+            color: var(--muted);
+            font-size: 10px
+        }
+
+            .customer-lookup-footer span {
+                margin-right: auto
+            }
+
+        @media(max-width:560px) {
+            .customer-lookup-overlay {
+                padding: 8px
+            }
+
+            .customer-lookup-dialog {
+
+                }
+
+            .customer-lookup-footer {
+                flex-wrap: wrap
+            }
+
+                .customer-lookup-footer span {
+                    width: 100%
+                }
+        }
+    </style>
+
+    <script>
+        function getCentralApiHost() {
+            let frame = window;
+            const visited = [];
+
+            while (frame && !visited.includes(frame)) {
+                visited.push(frame);
+                try {
+                    if (typeof frame.apiUrl === 'function' &&
+                        typeof frame.apiFetch === 'function') {
+                        return frame;
+                    }
+                    if (frame === frame.parent) break;
+                    frame = frame.parent;
+                } catch (error) {
+                    break;
+                }
+            }
+
+            try {
+                const opener = window.opener;
+                if (opener && typeof opener.apiUrl === 'function' &&
+                    typeof opener.apiFetch === 'function') {
+                    return opener;
+                }
+            } catch (error) { }
+
+            throw new Error('Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening this page.');
+        }
+
+        const API_HOST = getCentralApiHost();
+        const API_ROOT = API_HOST.apiUrl('api').replace(/\/+$/, '');
+        const rows = document.getElementById('priceRows');
+        let selectedRow = null;
+        // Read-only until destructive bulk replacement is audited.
+        let pricingReadOnly = true;
+        let loadedPriceContext = null;
+        let savedPriceLines = [];
+        let originalPriceLines = [];
+        function updatePriceControls() {
+            document.querySelector('button[onclick="searchItem()"]').disabled = pricingReadOnly || priceSaveInProgress;
+            document.querySelector('button[onclick="deleteLine()"]').disabled = pricingReadOnly || priceSaveInProgress || !selectedRow;
+            rows.querySelectorAll('tr').forEach(tr => tr.querySelectorAll('input').forEach((input,i) => input.readOnly = i === 0 || pricingReadOnly || priceSaveInProgress));
+        }
+        let priceLoadVersion = 0;
+        let lookupVersion = 0;
+        let detailVersion = 0;
+        let lookupCustomers = [];
+        let lookupSelected = null;
+        let lookupTimer = null;
+        let priceChangesPending = false;
+        let priceSaveInProgress = false;
+        let priceSaveTimer = null;
+        let priceChangeVersion = 0;
+        let priceSavePromise = Promise.resolve();
+
+        function setPriceSaveStatus(message, state = '') {
+            const status = document.getElementById('customerPriceSaveStatus');
+            if (!status) return;
+            status.textContent = message;
+            status.className = `p-status ${state}`.trim();
+        }
+
+        function markCustomerPricesDirty() {
+            if (pricingReadOnly) return;
+            if (!document.getElementById('customerCode').value.trim() ||
+                !currentStoreCode()) return;
+
+            priceChangesPending = true;
+            priceChangeVersion++;
+            setPriceSaveStatus('Unsaved changes', 'error');
+            clearTimeout(priceSaveTimer);
+            priceSaveTimer = setTimeout(() => saveCustomerPrices(), 700);
+        }
+
+        function getCustomerPricePayload() {
+            const customer = loadedPriceContext?.customer;
+            const store = loadedPriceContext?.store;
+            const lines = Array.from(rows.querySelectorAll('tr')).map(tr => {
+                const inputs = tr.querySelectorAll('input');
+                if (inputs.length < 8) return null;
+
+                return {
+                    itemCode: inputs[0].value.trim(),
+                    expiryDate: inputs[1].value || null,
+                    qty1: parseCompanyNumber(inputs[2].value),
+                    price1: parseCompanyNumber(inputs[3].value),
+                    qty2: parseCompanyNumber(inputs[4].value),
+                    price2: parseCompanyNumber(inputs[5].value),
+                    qty3: parseCompanyNumber(inputs[6].value),
+                    price3: parseCompanyNumber(inputs[7].value)
+                };
+            }).filter(line => line && line.itemCode);
+
+            return { customer, store, lines };
+        }
+
+        async function saveCustomerPrices() {
+            clearTimeout(priceSaveTimer);
+            if (priceSaveInProgress) return await priceSavePromise;
+            if (!priceChangesPending) return true;
+            if (pricingReadOnly || !loadedPriceContext) return false;
+            const payload = getCustomerPricePayload();
+            const before = new Map(savedPriceLines.map(x => [x.itemCode.toUpperCase(),x]));
+            const after = new Map(payload.lines.map(x => [x.itemCode.toUpperCase(),x]));
+            const changes = [...new Set([...before.keys(),...after.keys()])].map(key => ({itemCode:(after.get(key)||before.get(key)).itemCode,before:before.get(key)||null,after:after.has(key)?{...after.get(key)}:null})).filter(x=>JSON.stringify(x.before)!==JSON.stringify(x.after));
+            const originals=new Map(originalPriceLines.map(x=>[x.itemCode.toUpperCase(),x]));
+            for(const change of changes) {
+                const original=originals.get(change.itemCode.toUpperCase());
+                if(original && change.before) {
+                    if(change.after) for(const key of ['qty1','qty2','qty3','price1','price2','price3','expiryDate']) if(change.after[key]===change.before[key]) change.after[key]=original[key];
+                    change.before=original;
+                }
+            }
+            if (!changes.length) { priceChangesPending=false; setPriceSaveStatus('All changes saved','saved'); return true; }
+            priceSaveInProgress=true; updatePriceControls(); setPriceSaveStatus('Saving...','saving');
+            priceSavePromise=(async()=>{
+                try {
+                    const response=await API_HOST.apiFetch(`${API_ROOT}/customerpricing/save-changes`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customer:payload.customer,store:payload.store,changes})});
+                    const result=await response.json().catch(()=>({}));
+                    if(!response.ok || result.success!==true) throw new Error(result.message||`Save failed (HTTP ${response.status})`);
+                    for(const change of changes) { if(change.after) originals.set(change.itemCode.toUpperCase(),change.after); else originals.delete(change.itemCode.toUpperCase()); } originalPriceLines=[...originals.values()]; savedPriceLines=getCustomerPricePayload().lines; priceChangesPending=false; setPriceSaveStatus('All changes saved','saved'); return true;
+                } catch(error) { setPriceSaveStatus(error.message,'error'); return false; }
+                finally { priceSaveInProgress=false; updatePriceControls(); }
+            })();
+            return await priceSavePromise;
+        }
+
+        async function flushCustomerPriceSave() {
+            clearTimeout(priceSaveTimer);
+            if (!priceChangesPending) return true;
+            return await saveCustomerPrices();
+        }
+
+        function authHeaders(extraHeaders = {}) {
+            return API_HOST.getApiHeaders({
+                Accept: 'application/json',
+                ...extraHeaders
+            });
+        }
+        async function apiGet(path) {
+            const response = await API_HOST.apiFetch(`${API_ROOT}${path}`, {
+                method: 'GET', headers: { Accept: 'application/json' }, cache: 'no-store'
+            });
+            const rawResponse = await response.text();
+            let result = {};
+            try { result = rawResponse ? JSON.parse(rawResponse) : {}; }
+            catch { throw new Error(`API returned an invalid response (HTTP ${response.status}). Check the API URL: ${API_ROOT}`); }
+            if (response.status === 401) throw new Error('Authentication failed. Please sign in again.');
+            if (response.status === 403) throw new Error('Access denied for this operation or store.');
+            if (!response.ok || result.success === false)
+                throw new Error(result.message || `Request failed (HTTP ${response.status})`);
+            return result;
+        }
+        async function loadStores() {
+            const select = document.getElementById('store');
+            if (!select) return;
+
+            select.disabled = true;
+            select.innerHTML = '<option value="">Loading stores...</option>';
+            try {
+                const result = await apiGet('/stores');
+                if (result.success !== true || !Array.isArray(result.data))
+                    throw new Error(result.message || 'Invalid Stores API response.');
+
+                const stores = result.data;
+                select.innerHTML = '';
+                stores.forEach(store => {
+                    const code = String(store.code ?? store.Code ?? '').trim();
+                    const displayName = String(store.displayName ?? store.DisplayName ?? store.name ?? store.Name ??
+                        store.alias ?? store.Alias ?? store.description ?? store.Description ?? code).trim();
+                    if (!code) return;
+                    const option = document.createElement('option');
+                    option.value = code;
+                    option.textContent = `${code} - ${displayName}`;
+                    select.appendChild(option);
+                });
+
+                if (!select.options.length) {
+                    select.innerHTML = '<option value="">No stores found</option>';
+                    return;
+                }
+                select.selectedIndex = 0;
+                // Apply the first store to any already selected customer.
+                await handleStoreChange();
+            } catch (error) {
+                console.error('Unable to load stores:', error);
+                select.innerHTML = '<option value="">Unable to load stores</option>';
+                alert(`Unable to load stores: ${error.message}`);
+            } finally {
+                select.disabled = false;
+            }
+        }
+        function currentStoreCode() {
+            const el = document.getElementById('store');
+            return String(el?.value || '').trim();
+        }
+        // Company currency settings are loaded by the main BackOffice shell after login.
+        // Use the configured culture for separators and the configured symbol for display.
+        function getCustomerPriceCurrencySettings() {
+            let parameters = {};
+            try {
+                parameters = window.parent !== window
+                    ? (window.parent.BackOfficeParameters || window.parent.AppParameters || {})
+                    : (window.BackOfficeParameters || window.AppParameters || {});
+            } catch { }
+
+            const read = (name, fallback) => {
+                const key = Object.keys(parameters || {}).find(k => k.toLowerCase() === name.toLowerCase());
+                const value = key ? parameters[key] : null;
+                return value == null || String(value).trim() === '' ? fallback : String(value).trim();
+            };
+
+            return {
+                symbol: read('CurrencySymbol', 'R'),
+                culture: read('culture_info', 'en-ZA')
+            };
+        }
+
+        const customerPriceCurrency = getCustomerPriceCurrencySettings();
+
+        function parseCompanyNumber(value) {
+            if (typeof value === 'number' && Number.isFinite(value)) return value;
+            let text = String(value ?? '').trim();
+            if (!text) return 0;
+
+            text = text.replace(/[\s\u00A0\u202F]/g, '');
+            if (customerPriceCurrency.symbol) {
+                text = text.split(customerPriceCurrency.symbol).join('');
+            }
+            const parts = new Intl.NumberFormat(customerPriceCurrency.culture).formatToParts(12345.6);
+            const group = parts.find(x => x.type === 'group')?.value || ',';
+            const decimal = parts.find(x => x.type === 'decimal')?.value || '.';
+            if (group) text = text.split(group).join('');
+            if (decimal !== '.') text = text.replace(decimal, '.');
+
+            // Accept pasted values using the opposite common decimal convention too.
+            if (!/^[-+]?\d*(?:\.\d*)?$/.test(text)) {
+                text = text.replace(/[^0-9,.-]/g, '');
+                const comma = text.lastIndexOf(',');
+                const dot = text.lastIndexOf('.');
+                if (comma > dot) text = text.replace(/\./g, '').replace(',', '.');
+                else text = text.replace(/,/g, '');
+            }
+            const number = Number(text);
+            return Number.isFinite(number) ? number : 0;
+        }
+
+        function formatCompanyNumber(value, decimals = 2) {
+            const number = parseCompanyNumber(value);
+            try {
+                return new Intl.NumberFormat(customerPriceCurrency.culture, {
+                    minimumFractionDigits: decimals,
+                    maximumFractionDigits: decimals
+                }).format(number);
+            } catch {
+                return number.toLocaleString('en-ZA', {
+                    minimumFractionDigits: decimals,
+                    maximumFractionDigits: decimals
+                });
+            }
+        }
+
+        function money(value) {
+            return `${customerPriceCurrency.symbol}${String.fromCharCode(160)}${formatCompanyNumber(value, 2)}`;
+        }
+
+        function formatPriceInput(input) {
+            if (!input) return;
+            input.value = money(parseCompanyNumber(input.value));
+            input.dataset.currencyFormatted = '1';
+        }
+
+        function preparePriceInput(input) {
+            if (!input) return;
+            input.value = formatCompanyNumber(parseCompanyNumber(input.value), 2);
+            delete input.dataset.currencyFormatted;
+        }
+        function safe(value) {
+            return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        function openCustomerLookup() {
+            document.getElementById('customerLookup').classList.add('show');
+            document.getElementById('customerLookup').setAttribute('aria-hidden', 'false');
+            const search = document.getElementById('customerLookupSearch');
+            search.value = '';
+            lookupSelected = null;
+            loadCustomerLookup('');
+            search.focus();
+        }
+        function closeCustomerLookup() {
+            document.getElementById('customerLookup').classList.remove('show');
+            document.getElementById('customerLookup').setAttribute('aria-hidden', 'true');
+        }
+        async function loadCustomerLookup(term) {
+            const version = ++lookupVersion;
+            lookupSelected = null;
+            const tbody = document.getElementById('customerLookupRows');
+            tbody.innerHTML = '<tr><td colspan="4" class="lookup-empty">Loading customers...</td></tr>';
+            try {
+                const qs = new URLSearchParams({ storeCode: currentStoreCode(), search: term || '' });
+                const result = await apiGet(`/customer-details/list?${qs.toString()}`);
+                if (version !== lookupVersion) return;
+                lookupCustomers = Array.isArray(result.data) ? result.data : [];
+                document.getElementById('customerLookupCount').textContent = `${lookupCustomers.length} customers`;
+                tbody.innerHTML = '';
+                if (!lookupCustomers.length) {
+                    tbody.innerHTML = '<tr><td colspan="4" class="lookup-empty">No customers found for this store.</td></tr>';
+                    return;
+                }
+                lookupCustomers.forEach(customer => {
+                    const code = customer.Code ?? customer.code ?? '';
+                    const description = customer.Description ?? customer.description ?? '';
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `<td>${safe(code)}</td><td>${safe(description)}</td><td style="text-align:right">${money(customer.balance ?? customer.Balance)}</td><td style="text-align:right">${money(customer.Creditlimit ?? customer.creditLimit ?? customer.CreditLimit)}</td>`;
+                    tr.addEventListener('click', () => {
+                        document.querySelectorAll('#customerLookupRows tr').forEach(x => x.classList.remove('selected'));
+                        tr.classList.add('selected'); updatePriceControls();
+                        lookupSelected = customer;
+                    });
+                    tr.addEventListener('dblclick', selectLookupCustomer);
+                    tbody.appendChild(tr);
+                });
+            } catch (error) {
+                tbody.innerHTML = `<tr><td colspan="4" class="lookup-empty">${safe(error.message)}</td></tr>`;
+                document.getElementById('customerLookupCount').textContent = 'Unable to load';
+            }
+        }
+        async function selectLookupCustomer() {
+            if (!lookupSelected) {
+                await showBoMessage(
+                    'Please select a customer from the list before continuing.',
+                    'Customer Required'
+                );
+                return;
+            }
+
+            if (!(await flushCustomerPriceSave())) {
+                await showBoMessage('Customer prices could not be saved. Please retry before changing the customer.', 'Save Required');
+                return;
+            }
+
+            document.getElementById('customerCode').value =
+                lookupSelected.Code ?? lookupSelected.code ?? '';
+
+            document.getElementById('customerName').value =
+                lookupSelected.Description ?? lookupSelected.description ?? '';
+
+            closeCustomerLookup();
+            await loadCustomerPriceItems();
+        }
+        function findCustomer() { if (currentStoreCode()) openCustomerLookup(); }
+
+        async function loadCustomerPriceItems() {
+            const version = ++priceLoadVersion;
+            pricingReadOnly=true; loadedPriceContext=null; updatePriceControls(); setPriceSaveStatus("Loading...");
+            ++detailVersion;
+            const customer = document.getElementById('customerCode').value.trim();
+            const store = currentStoreCode();
+            if (!customer || !store) return;
+            rows.innerHTML = '<tr><td colspan="8" style="padding:20px;text-align:center;color:#718096">Loading customer prices...</td></tr>';
+            selectedRow = null;
+            try {
+                const qs = new URLSearchParams({ customer, store });
+                const result = await apiGet(`/customerpricing/items?${qs.toString()}`);
+                if (version !== priceLoadVersion) return;
+                rows.innerHTML = '';
+                const items = Array.isArray(result.data) ? result.data : [];
+                items.forEach(item => addPriceLineFromApi(item));
+                loadedPriceContext={customer,store};
+                savedPriceLines=getCustomerPricePayload().lines;
+                originalPriceLines=items.map((item,i)=>({...savedPriceLines[i],qty1:Number(item.Qty1??item.qty1??0),qty2:Number(item.Qty2??item.qty2??0),qty3:Number(item.Qty3??item.qty3??0),price1:Number(item.Price1??item.price1??0),price2:Number(item.Price2??item.price2??0),price3:Number(item.Price3??item.price3??0)}));
+                pricingReadOnly=false; priceChangesPending=false; updatePriceControls(); setPriceSaveStatus('Ready','saved');
+                if (!items.length) rows.innerHTML = '<tr><td colspan="8" style="padding:20px;text-align:center;color:#718096">No customer price lines found.</td></tr>';
+            } catch (error) {
+                if (version !== priceLoadVersion) return;
+                rows.innerHTML = ''; pricingReadOnly=true; updatePriceControls(); setPriceSaveStatus('Read only');
+                alert(error.message);
+            }
+        }
+        function addPriceLineFromApi(item) {
+            const tr = document.createElement('tr');
+            const expiry = item.ExpiryDate ?? item.expiryDate ?? '';
+            const expiryText = expiry ? String(expiry).slice(0, 10) : '';
+            const values = [
+                item.ItemCode ?? item.itemCode ?? '',
+                expiryText,
+                item.Qty1 ?? item.qty1 ?? 0,
+                item.Price1 ?? item.price1 ?? 0,
+                item.Qty2 ?? item.qty2 ?? 0,
+                item.Price2 ?? item.price2 ?? 0,
+                item.Qty3 ?? item.qty3 ?? 0,
+                item.Price3 ?? item.price3 ?? 0
+            ];
+            tr.innerHTML = `<td><input value="${safe(values[0])}" readonly title="${safe(item.Description ?? item.description ?? '')}"></td>
+                                            <td><input type="date" value="${safe(values[1])}"></td>
+                                            <td><input class="num" type="number" min="0" step=".001" value="${safe(values[2])}"></td>
+                                            <td><input class="num price-money" type="text" inputmode="decimal" value="${safe(money(values[3]))}"></td>
+                                            <td><input class="num" type="number" min="0" step=".001" value="${safe(values[4])}"></td>
+                                            <td><input class="num price-money" type="text" inputmode="decimal" value="${safe(money(values[5]))}"></td>
+                                            <td><input class="num" type="number" min="0" step=".001" value="${safe(values[6])}"></td>
+                                            <td><input class="num price-money" type="text" inputmode="decimal" value="${safe(money(values[7]))}"></td>`;
+            tr.addEventListener('click', () => { selectLine(tr); pass_data_item(values[0]); });
+            tr.querySelectorAll("input").forEach(input => input.readOnly = true);
+            rows.appendChild(tr);
+        }
+        async function pass_data_item(itemCode) {
+            if (!itemCode) return;
+            const version = ++detailVersion;
+            try {
+                const result = await apiGet(`/customerpricing/item-details/${encodeURIComponent(itemCode)}?store=${encodeURIComponent(currentStoreCode())}`);
+                if (version !== detailVersion) return;
+                const item = result.data || {};
+                const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = money(value); };
+                set('lastCost', item.LastCost ?? item.lastCost);
+                set('avgCost', item.AvgCost ?? item.avgCost);
+                for (let n = 1; n <= 10; n++) set(`list${n}`, item[`Price${n}`] ?? item[`price${n}`]);
+            } catch (error) { console.warn('Unable to load item price details:', error); }
+        }
+        function addPriceLine(itemCode = '', description = '') {
+            if (pricingReadOnly || priceSaveInProgress || !loadedPriceContext) return;
+            if ([...rows.querySelectorAll('tr input:first-child')].some(input => input.closest('td')?.cellIndex === 0 && input.value.toUpperCase() === itemCode.toUpperCase())) return;
+            rows.querySelectorAll('tr').forEach(row => {if (!row.querySelector('input')) row.remove();});
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td><input value="${safe(itemCode)}" placeholder="Item code" readonly title="${safe(description)}"></td><td><input type="date"></td><td><input class="num" type="number" min="0" step=".001" value="0"></td><td><input class="num price-money" type="text" inputmode="decimal" value="${safe(money(0))}"></td><td><input class="num" type="number" min="0" step=".001" value="0"></td><td><input class="num price-money" type="text" inputmode="decimal" value="${safe(money(0))}"></td><td><input class="num" type="number" min="0" step=".001" value="0"></td><td><input class="num price-money" type="text" inputmode="decimal" value="${safe(money(0))}"></td>`;
+            tr.addEventListener('click', () => { selectLine(tr); pass_data_item(itemCode); });
+            rows.appendChild(tr);
+            selectLine(tr);
+            if (itemCode) pass_data_item(itemCode);
+            tr.querySelector('input[type="date"]')?.focus();
+            markCustomerPricesDirty();
+        }
+
+        function selectLine(tr) {
+            if (selectedRow) selectedRow.classList.remove('selected');
+            selectedRow = tr;
+            tr.classList.add('selected'); updatePriceControls();
+        }
+
+        function openItemLookup() {
+            const modal = document.getElementById('customerPriceItemLookupModal');
+            const frame = document.getElementById('customerPriceItemLookupFrame');
+
+            if (!modal || !frame) {
+                console.error('Customer Prices item lookup modal elements were not found.');
+                return;
+            }
+
+            modal.classList.add('show');
+            modal.setAttribute('aria-hidden', 'false');
+            frame.src = 'itemlist_lookup.html';
+        }
+
+        function closeItemLookup() {
+            const modal = document.getElementById('customerPriceItemLookupModal');
+            const frame = document.getElementById('customerPriceItemLookupFrame');
+
+            if (modal) {
+                modal.classList.remove('show');
+                modal.setAttribute('aria-hidden', 'true');
+            }
+            if (frame) frame.src = 'about:blank';
+            document.querySelector('.customer-price-dialog #priceRows')?.focus();
+        }
+
+        function searchItem() {
+            if (pricingReadOnly || priceSaveInProgress) return;
+            openItemLookup();
+        }
+
+        window.addEventListener('message', function (event) {
+            const frame = document.getElementById('customerPriceItemLookupFrame');
+            if (!frame || event.origin !== location.origin || event.source !== frame.contentWindow || !event.data) return;
+
+            if (event.data.type === 'item-lookup:selected') {
+                const item = event.data.item || {};
+                const itemCode = item.itemCode ?? item.ItemCode ?? item.item_code ?? item.code ?? '';
+                const description = item.description ?? item.Description ?? '';
+
+                if (!String(itemCode).trim()) {
+                    console.warn('Item lookup returned no item code.', item);
+                    return;
+                }
+
+                addPriceLine(String(itemCode).trim(), String(description));
+                closeItemLookup();
+                return;
+            }
+
+            if (event.data.type === 'item-lookup:close') {
+                closeItemLookup();
+            }
+        });
+        async function deleteLine() {
+            if (pricingReadOnly || priceSaveInProgress) return;
+            if (!selectedRow) { alert('Select a price line first.'); return; }
+            const target = selectedRow;
+            if (!(await showBoConfirm("Delete this customer price line?", "Delete Line", "Delete"))) return;
+            if (target !== selectedRow || pricingReadOnly || priceSaveInProgress) return;
+            selectedRow.remove();
+            selectedRow = null; updatePriceControls();
+            markCustomerPricesDirty();
+        }
+        let boConfirmResolver = null;
+        let boMessageMode = false;
+
+        function showBoConfirm(message, title = 'Confirm action', confirmText = 'Continue') {
+            const overlay = document.getElementById('boConfirmOverlay');
+            const cancelButton = document.getElementById('boConfirmCancel');
+
+            boMessageMode = false;
+            cancelButton.style.display = '';
+            cancelButton.textContent = 'Keep Editing';
+
+            document.getElementById('boConfirmTitle').textContent = title;
+            document.getElementById('boConfirmMessage').textContent = message;
+            document.getElementById('boConfirmOk').textContent = confirmText;
+
+            overlay.classList.add('show');
+            overlay.setAttribute('aria-hidden', 'false');
+
+            requestAnimationFrame(() => cancelButton.focus());
+
+            return new Promise(resolve => {
+                boConfirmResolver = resolve;
+            });
+        }
+
+        function showBoMessage(message, title = 'IQora ERP') {
+            const overlay = document.getElementById('boConfirmOverlay');
+            const cancelButton = document.getElementById('boConfirmCancel');
+
+            boMessageMode = true;
+            cancelButton.style.display = 'none';
+
+            document.getElementById('boConfirmTitle').textContent = title;
+            document.getElementById('boConfirmMessage').textContent = message;
+            document.getElementById('boConfirmOk').textContent = 'OK';
+
+            overlay.classList.add('show');
+            overlay.setAttribute('aria-hidden', 'false');
+
+            requestAnimationFrame(() => document.getElementById('boConfirmOk').focus());
+
+            return new Promise(resolve => {
+                boConfirmResolver = resolve;
+            });
+        }
+
+        function finishBoConfirm(confirmed) {
+            const overlay = document.getElementById('boConfirmOverlay');
+            const cancelButton = document.getElementById('boConfirmCancel');
+
+            overlay.classList.remove('show');
+            overlay.setAttribute('aria-hidden', 'true');
+
+            cancelButton.style.display = '';
+            boMessageMode = false;
+
+            if (boConfirmResolver) {
+                const resolve = boConfirmResolver;
+                boConfirmResolver = null;
+                resolve(confirmed);
+            }
+        }
+
+        document.getElementById('boConfirmOk').addEventListener('click', () => finishBoConfirm(true));
+        document.getElementById('boConfirmCancel').addEventListener('click', () => finishBoConfirm(false));
+        document.getElementById('boConfirmX').addEventListener('click', () => finishBoConfirm(false));
+        document.getElementById('boConfirmOverlay').addEventListener('click', event => {
+            if (event.target.id === 'boConfirmOverlay') finishBoConfirm(false);
+        });
+
+        async function closePage() {
+            closeItemLookup();
+            closeCustomerLookup();
+
+            if (!(await flushCustomerPriceSave())) {
+                await showBoMessage(
+                    'Customer prices could not be saved. The page will remain open so you can retry.',
+                    'Save Failed'
+                );
+                return;
+            }
+
+            if (window.parent && window.parent !== window) {
+                try {
+                    window.parent.postMessage({
+                        type: 'BACKOFFICE_CLOSE_MODAL',
+                        modal: 'customerprices'
+                    }, window.location.origin);
+                } catch (error) {
+                    console.error('Unable to notify the BackOffice shell:', error);
+                }
+                return;
+            }
+
+            try {
+                window.close();
+            } catch (error) {
+                console.warn('Unable to close the standalone Customer Prices window:', error);
+            }
+        }
+
+        async function handleStoreChange() {
+            if (!(await flushCustomerPriceSave())) {
+                if (loadedPriceContext) document.getElementById("store").value=loadedPriceContext.store;
+                await showBoMessage(
+                    'Customer prices could not be saved. Please retry before changing stores.',
+                    'Save Required'
+                );
+                return;
+            }
+
+            const customerCode = document.getElementById('customerCode').value.trim();
+            const lookupOpen = document.getElementById('customerLookup').classList.contains('show');
+
+            // A store change must refresh both the customer lookup and the selected
+            // customer's price lines using the newly selected store.
+            if (lookupOpen) {
+                const searchTerm = document.getElementById('customerLookupSearch').value.trim();
+                await loadCustomerLookup(searchTerm);
+            }
+
+            if (customerCode) {
+                await loadCustomerPriceItems();
+            } else {
+                rows.innerHTML = '<tr><td colspan="8" style="padding:20px;text-align:center;color:#718096">Select a customer to view prices for this store.</td></tr>';
+                selectedRow = null;
+            }
+
+            // Clear item-specific figures because they belong to the previously
+            // selected row/store context.
+            ['avgCost', 'lastCost', ...Array.from({ length: 10 }, (_, i) => `list${i + 1}`)]
+                .forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.textContent = money(0);
+                });
+        }
+
+        // Editable price fields show the configured currency when not being edited.
+        // While focused they contain a plain culture-formatted number for easy entry.
+        rows.addEventListener('focusin', event => {
+            if (event.target.matches('input.price-money')) preparePriceInput(event.target);
+        });
+        rows.addEventListener('focusout', event => {
+            if (event.target.matches('input.price-money')) formatPriceInput(event.target);
+        });
+        rows.addEventListener('input', event => {
+            if (event.target.matches('input.price-money')) {
+                event.target.dataset.numericValue = String(parseCompanyNumber(event.target.value));
+            }
+            if (event.target.matches('input:not([readonly])')) markCustomerPricesDirty();
+        });
+        rows.addEventListener('change', event => {
+            if (event.target.matches('input:not([readonly])')) markCustomerPricesDirty();
+        });
+
+        // Last-resort save for browser/tab shutdown. Normal modal closing uses
+        // closePage(), which waits for the API response before closing.
+        document.getElementById('store').addEventListener('change', handleStoreChange);
+        // This script is placed after the page controls, so initialise once.
+        loadStores();
+
+        document.getElementById('customerLookupSearch').addEventListener('input', e => {
+            clearTimeout(lookupTimer);
+            lookupTimer = setTimeout(() => loadCustomerLookup(e.target.value.trim()), 250);
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Delete' && selectedRow && !e.target.matches('input')) { e.preventDefault(); deleteLine(); }
+            if (e.key === 'Escape') {
+                const confirmOpen = document.getElementById('boConfirmOverlay').classList.contains('show');
+                if (confirmOpen) {
+                    finishBoConfirm(false);
+                } else if (document.getElementById('customerPriceItemLookupModal').classList.contains('show')) {
+                    closeItemLookup();
+                } else {
+                    closeCustomerLookup();
+                }
+            }
+            if (e.key === 'Enter' && document.getElementById('customerLookup').classList.contains('show')) { e.preventDefault(); selectLookupCustomer(); }
+        });
+    </script>
+</body>
+</html>

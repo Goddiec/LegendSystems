@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script src="js/pos-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/pos-theme.css?v=1">
+    <title>Customer Lookup | IQora POS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/item-list.css">
+    <link rel="stylesheet" href="css/customer-list.css">
+</head>
+<body class="itemSearchPage customerSearchPage">
+    <div class="itemSearchApp">
+        <header class="itemSearchHeader"><div class="itemSearchBrand"><div class="itemSearchMark">▦</div><div><strong>CUSTOMER LOOKUP</strong><small>IQora POS Customers</small></div></div><button class="itemSearchClose" onclick="closeCustomerLookupPage()" title="Close">×</button></header>
+        <main class="itemSearchContent">
+            <div class="itemSearchTitle"><div><h1>Select a Customer</h1><p>Search customers by code, name or sales representative.</p></div><div class="itemSearchCount" id="customerCount">0 customers</div></div>
+            <div class="itemSearchToolbar"><div class="itemSearchInputWrap"><span>⌕</span><input id="customerSearch" type="search" placeholder="Search customer code, name or sales rep..." autocomplete="off"><button id="clearSearch" title="Clear search">×</button></div><select id="pageSize"><option value="10">10 per page</option><option value="20">20 per page</option><option value="50">50 per page</option><option value="100">100 per page</option></select></div>
+            <div class="itemTableWrap"><table class="itemTable customerTable"><thead><tr><th>Customer Code</th><th>Customer Name</th><th class="numeric">Credit Limit</th><th class="numeric">Balance</th><th>Sales Rep</th><th class="actionCol">Select</th></tr></thead><tbody id="customerTableBody"></tbody></table><div class="itemEmpty" id="customerEmpty" style="display:none"><div>⌕</div><strong>No customers found</strong><span>Try another customer code or name.</span></div></div>
+            <footer class="itemPagination"><div id="pageInfo">Showing 0–0 of 0 customers</div><div class="paginationControls"><button id="firstPage" title="First page">«</button><button id="prevPage">‹ Previous</button><span id="pageNumbers"></span><button id="nextPage">Next ›</button><button id="lastPage" title="Last page">»</button></div></footer>
+        </main>
+    </div>
+    <script src="js/customer-list.js?v=dedicated-pos-v2"></script>
+</body>
+</html>

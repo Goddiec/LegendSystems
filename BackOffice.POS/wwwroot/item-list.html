@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/pos-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/pos-theme.css?v=1">
+    <title>Item Search | IQora POS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/item-list.css">
+</head>
+<body class="itemSearchPage">
+    <div class="itemSearchApp">
+        <header class="itemSearchHeader">
+            <div class="itemSearchBrand">
+                <div class="itemSearchMark">▦</div>
+                <div>
+                    <strong>ITEM LOOKUP</strong>
+                    <small>IQora POS Inventory</small>
+                </div>
+            </div>
+            <button class="itemSearchClose" onclick="closeItemLookupPage()" title="Close">×</button>
+        </header>
+
+        <main class="itemSearchContent">
+            <div class="itemSearchTitle">
+                <div>
+                    <h1>Select an Item</h1>
+                    <p>Search inventory and select an item to add to the sale.</p>
+                </div>
+                <div class="itemSearchCount" id="itemCount">0 items</div>
+            </div>
+
+            <div class="itemSearchToolbar">
+                <div class="itemSearchInputWrap">
+                    <span>⌕</span>
+                    <input id="itemSearch" type="search" placeholder="Search by item code or description..." autocomplete="off">
+                    <button id="clearSearch" title="Clear search">×</button>
+                </div>
+                <select id="pageSize">
+                    <option value="10">10 per page</option>
+                    <option value="20">20 per page</option>
+                    <option value="50">50 per page</option>
+                </select>
+            </div>
+
+            <div class="itemTableWrap">
+                <table class="itemTable">
+                    <thead>
+                        <tr>
+                            <th>Item Code</th>
+                            <th>Description</th>
+                            <th class="numeric">Qty On Hand</th>
+                            <th class="numeric">Available Qty</th>
+                            <th class="numeric">Selling Price</th>
+                            <th class="actionCol">Select</th>
+                        </tr>
+                    </thead>
+                    <tbody id="itemTableBody"></tbody>
+                </table>
+                <div class="itemEmpty" id="itemEmpty" style="display:none">
+                    <div>⌕</div>
+                    <strong>No items found</strong>
+                    <span>Try another item code or description.</span>
+                </div>
+            </div>
+
+            <footer class="itemPagination">
+                <div id="pageInfo">Showing 0–0 of 0 items</div>
+                <div class="paginationControls">
+                    <button id="firstPage" title="First page">«</button>
+                    <button id="prevPage">‹ Previous</button>
+                    <span id="pageNumbers"></span>
+                    <button id="nextPage">Next ›</button>
+                    <button id="lastPage" title="Last page">»</button>
+                </div>
+            </footer>
+        </main>
+    </div>
+    <script src="js/item-list.js?v=dedicated-pos-v2"></script>
+</body>
+</html>

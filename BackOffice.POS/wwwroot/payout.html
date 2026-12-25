@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/pos-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/pos-theme.css?v=1">
+    <title>Payout | IQora POS</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #151c25;
+            --panel: #1d2936;
+            --panel2: #243241;
+            --border: #3a4b5d;
+            --text: #e8eef5;
+            --muted: #a8b7c7;
+            --blue: #087fce;
+            --green: #12a875;
+            --red: #d94750
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font: 14px "Segoe UI",Arial,sans-serif
+        }
+
+        .page {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 17px 22px;
+            border-bottom: 1px solid var(--border);
+            background: var(--pos-soft, #111923);
+            flex: none
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #087fce;
+            display: grid;
+            place-items: center;
+            font-size: 19px
+        }
+
+        h1 {
+            font-size: 20px;
+            margin: 0 0 3px
+        }
+
+        .subtitle {
+            font-size: 12px;
+            color: var(--muted)
+        }
+
+        .close {
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--panel2);
+            color: white;
+            font-size: 20px;
+            cursor: pointer
+        }
+
+        .content {
+            padding: 20px 22px;
+            display: grid;
+            grid-template-columns: minmax(0,1.45fr) minmax(320px,.85fr);
+            gap: 18px;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 0
+        }
+
+        .cardhead {
+            padding: 15px 17px;
+            border-bottom: 1px solid var(--border)
+        }
+
+            .cardhead h2 {
+                font-size: 15px;
+                margin: 0 0 4px
+            }
+
+            .cardhead p {
+                margin: 0;
+                color: var(--muted);
+                font-size: 12px
+            }
+
+        .cardbody {
+            padding: 16px;
+            flex: 1;
+            min-height: 0;
+            overflow: hidden
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 12px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 0
+        }
+
+            .field.full {
+                grid-column: 1/-1
+            }
+
+        .inputWithButton {
+            display: flex;
+            gap: 8px;
+            min-width: 0
+        }
+
+            .inputWithButton input {
+                flex: 1;
+                min-width: 0
+            }
+
+        .searchBtn {
+            height: 42px;
+            min-width: 48px;
+            padding: 0 14px;
+            border: 1px solid #087fce;
+            border-radius: 7px;
+            background: #087fce;
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+            .searchBtn:hover {
+                filter: brightness(1.1)
+            }
+
+        label {
+            font-size: 12px;
+            font-weight: 650;
+            color: var(--pos-ink, #b8c6d5)
+        }
+
+        input, select, textarea {
+            width: 100%;
+            border: 1px solid #46596c;
+            border-radius: 7px;
+            background: var(--pos-soft, #121a23);
+            color: var(--text);
+            padding: 0 11px;
+            outline: none;
+            font: inherit
+        }
+
+        input, select {
+            height: 42px
+        }
+
+        textarea {
+            padding: 10px 11px;
+            min-height: 105px;
+            resize: vertical
+        }
+
+            input:focus, select:focus, textarea:focus {
+                border-color: #1598ed;
+                box-shadow: 0 0 0 2px #1598ed25
+            }
+
+        .hint {
+            margin-top: 17px;
+            padding: 13px 14px;
+            border: 1px solid #315875;
+            border-radius: 8px;
+            background: var(--pos-surface, #183247);
+            color: var(--pos-ink, #c8dced);
+            font-size: 12px;
+            line-height: 1.55
+        }
+
+        .summary {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .summaryRow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--pos-surface, #192430);
+            color: var(--muted);
+            font-size: 12px
+        }
+
+            .summaryRow strong {
+                font-size: 19px;
+                color: var(--pos-green-ink, #35d69b);
+                font-weight: 750
+            }
+
+        .summaryText {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 3px 0
+        }
+
+        .footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px;
+            padding: 14px 17px;
+            border-top: 1px solid var(--border);
+            background: var(--pos-soft, #1b2734);
+            flex: none
+        }
+
+        .btn {
+            height: 40px;
+            padding: 0 17px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--pos-surface, #293847);
+            color: var(--pos-ink, #eaf1f8);
+            font-weight: 650;
+            cursor: pointer
+        }
+
+            .btn.primary {
+                background: #087fce;
+                border-color: #087fce;
+                color: white
+            }
+
+            .btn:hover, .close:hover {
+                filter: brightness(1.12)
+            }
+
+        .lookupOverlay {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(0,0,0,.68)
+        }
+
+            .lookupOverlay.open {
+                display: flex
+            }
+
+        .customerLookupDialog {
+            width: min(1180px,96vw);
+            height: min(760px,92vh);
+            background: var(--pos-surface, #1d2936);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 24px 70px #0009
+        }
+
+            .customerLookupDialog iframe {
+                width: 100%;
+                height: 100%;
+                border: 0;
+                display: block
+            }
+
+        .lookupOverlay {
+            z-index: 100
+        }
+
+        .lookupDialog {
+            width: min(520px,96vw);
+            background: var(--pos-surface, #1d2936);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: 0 24px 70px #0008;
+            overflow: hidden
+        }
+
+        .lookupHead {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 18px;
+            border-bottom: 1px solid var(--border)
+        }
+
+            .lookupHead h3 {
+                margin: 0;
+                font-size: 15px
+            }
+
+        .lookupBody {
+            padding: 18px
+        }
+
+        .lookupMessage {
+            margin-top: 12px;
+            padding: 13px;
+            border: 1px solid #315875;
+            border-radius: 8px;
+            background: var(--pos-surface, #183247);
+            color: var(--pos-ink, #c8dced);
+            font-size: 12px;
+            line-height: 1.5
+        }
+
+        .lookupFoot {
+            display: flex;
+            justify-content: flex-end;
+            padding: 12px 18px;
+            border-top: 1px solid var(--border)
+        }
+
+        @media(max-width:850px) {
+            .content {
+                grid-template-columns: 1fr;
+                overflow: auto
+            }
+
+            .card {
+                min-height: fit-content
+            }
+
+            .page {
+                height: auto;
+                min-height: 100vh
+            }
+
+            .content {
+                padding: 12px
+            }
+
+            .header {
+                padding: 12px
+            }
+
+            .summary {
+                gap: 8px
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <header class="header"><div class="brand"><div class="mark">↗</div><div><h1>Payout</h1><div class="subtitle">IQora POS · Record cash paid out</div></div></div><button class="close" type="button" onclick="closePage()" aria-label="Close">×</button></header>
+        <main class="content">
+            <section class="card">
+                <div class="cardhead"><h2>Payout Details</h2><p>Enter the details of the cash or funds being paid out.</p></div><div class="cardbody">
+                    <div class="fields">
+                        <div class="field"><label for="payoutDate">Payout Date</label><input id="payoutDate" type="date"></div>
+                        <div class="field"><label for="payoutTime">Payout Time</label><input id="payoutTime" type="time"></div>
+                        <div class="field"><label for="accountType">Account Type</label><select id="accountType" onchange="updateAccountLookup()"><option value="">Select account type</option><option value="Supplier Account">Supplier Account</option><option value="General Ledger Account">Ledger Accounts</option></select></div>
+                        <div class="field"><label for="payoutCategory">Transaction Type</label><select id="payoutCategory"><option value="">Select type</option><option value="Payout">Payout</option><option value="Payin">Payin</option></select></div>
+                        <div class="field full"><label for="paidTo">Paid To / Account</label><div class="inputWithButton"><input id="paidTo" type="text" placeholder="Select an account" readonly><button class="searchBtn" type="button" onclick="openAccountLookup()" title="Search account">⌕</button></div></div>
+                        <div class="field"><label for="payoutAmount">Amount</label><input id="payoutAmount" type="number" min="0.01" step="0.01" placeholder="0.00" inputmode="decimal"></div>
+                        <div class="field"><label for="paymentMethod">Payment Method</label><select id="paymentMethod"><option value="">Select payment method</option><option>Cash</option><option>Petty Cash</option><option>Bank Transfer</option><option>Card</option><option>Other</option></select></div>
+                        <div class="field full"><label for="payoutReference">Reference</label><input id="payoutReference" type="text" placeholder="Voucher, transfer or supporting reference"></div>
+                    </div><div class="hint">This is the payout entry screen only. Saving, document numbering, cashbook posting and approval rules will be connected once the payout workflow and API details are provided.</div>
+                </div>
+            </section>
+            <aside class="card"><div class="cardhead"><h2 id="summaryTitle">Payout Summary</h2><p>Review the transaction amount before processing.</p></div><div class="cardbody"><div class="summary"><div class="summaryRow"><span id="summaryLabel">Amount to Pay Out</span><strong id="summaryAmount">R 0.00</strong></div><p class="summaryText" id="summaryInstruction">Ensure the account, payment method and reason are correct before submitting the payout.</p></div></div><div class="footer"><button class="btn" type="button" onclick="clearForm()">Clear</button><button class="btn primary" type="button" id="savePayoutBtn" onclick="savePayout()">Save Payout</button></div></aside>
+        </main>
+    </div>
+    <div class="lookupOverlay" id="supplierLookupOverlay" aria-hidden="true">
+        <div class="customerLookupDialog" role="dialog" aria-modal="true" aria-label="Supplier lookup">
+            <iframe id="supplierLookupFrame" src="about:blank" title="Supplier Lookup"></iframe>
+        </div>
+    </div>
+    <div class="lookupOverlay" id="ledgerLookupOverlay" aria-hidden="true">
+        <div class="customerLookupDialog" role="dialog" aria-modal="true" aria-label="Ledger account lookup">
+            <iframe id="ledgerLookupFrame" src="about:blank" title="Ledger Account Lookup" style="width:100%;height:100%;border:0;display:block"></iframe>
+        </div>
+    </div>
+    <script>
+        const amountInput = document.getElementById('payoutAmount');
+        function money(value) { return new Intl.NumberFormat('en-ZA', { style: 'currency', currency: 'ZAR' }).format(Number(value) || 0) }
+        amountInput.addEventListener('input', () => document.getElementById('summaryAmount').textContent = money(amountInput.value));
+        const now = new Date(); document.getElementById('payoutDate').value = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-'); document.getElementById('payoutTime').value = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        document.getElementById('payoutCategory').addEventListener('change', updateTransactionType);
+        function updateTransactionType() { const type = document.getElementById('payoutCategory').value; const isPayin = type === 'Payin'; document.getElementById('summaryTitle').textContent = isPayin ? 'Payin Summary' : 'Payout Summary'; document.getElementById('summaryLabel').textContent = isPayin ? 'Amount to Pay In' : 'Amount to Pay Out'; document.getElementById('summaryInstruction').textContent = isPayin ? 'Confirm the account and payment details for cash being added to the cash drawer.' : 'Ensure the account, payment method and reference are correct before submitting.'; document.querySelector('.subtitle').textContent = isPayin ? 'IQora POS · Record cash paid in' : 'IQora POS · Record cash paid out'; document.getElementById('savePayoutBtn').textContent = isPayin ? 'Save Payin' : 'Save Payout'; }
+        function updateAccountLookup() {
+            const type = document.getElementById('accountType').value;
+            const paidTo = document.getElementById('paidTo');
+            paidTo.value = ''; paidTo.dataset.accountCode = ''; paidTo.dataset.accountDescription = '';
+            paidTo.placeholder = type === 'Supplier Account' ? 'Select a supplier' : type === 'General Ledger Account' ? 'Search general ledger account' : 'Select an account';
+            if (type === 'Supplier Account') openSupplierLookup();
+            else if (type === 'General Ledger Account') openLedgerLookup();
+        }
+        function openAccountLookup() {
+            const type = document.getElementById('accountType').value;
+            if (!type) { showNotice('Select an account type first.'); return; }
+            if (type === 'Supplier Account') { openSupplierLookup(); return; }
+            if (type === 'General Ledger Account') { openLedgerLookup(); return; }
+            showNotice('Select an account type first.');
+        }
+        function openSupplierLookup() {
+            const overlay = document.getElementById('supplierLookupOverlay');
+            const frame = document.getElementById('supplierLookupFrame');
+            if (!overlay || !frame) return;
+            const ctx = getTillContext();
+            frame.src = 'supplier_listing.html?' + new URLSearchParams({ storeCode: ctx.storeCode }).toString();
+            overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false');
+        }
+        function closeSupplierLookup() {
+            const overlay = document.getElementById('supplierLookupOverlay');
+            const frame = document.getElementById('supplierLookupFrame');
+            if (!overlay) return; overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true');
+            if (frame) frame.src = 'about:blank';
+        }
+        function openLedgerLookup() {
+            const overlay = document.getElementById('ledgerLookupOverlay');
+            const frame = document.getElementById('ledgerLookupFrame');
+            if (!overlay || !frame) return;
+            const storeCode = (new URLSearchParams(location.search).get('storeCode') || '001').trim();
+            frame.src = 'ledger_listing.html?' + new URLSearchParams({ storeCode }).toString();
+            overlay.classList.add('open'); overlay.setAttribute('aria-hidden', 'false');
+        }
+        function closeLedgerLookup() {
+            const overlay = document.getElementById('ledgerLookupOverlay');
+            const frame = document.getElementById('ledgerLookupFrame');
+            if (!overlay) return; overlay.classList.remove('open'); overlay.setAttribute('aria-hidden', 'true');
+            if (frame) frame.src = 'about:blank';
+        }
+        window.addEventListener('message', function (event) {
+            if (!event.data) return;
+            if (event.data.type === 'BACKOFFICE_POS_SUPPLIER_SELECTED') {
+                const supplier = event.data.supplier || event.data;
+                const code = supplier.code ?? supplier.Code ?? supplier.supplierCode ?? supplier.SupplierCode ?? '';
+                const description = supplier.description ?? supplier.Description ?? supplier.name ?? supplier.Name ?? '';
+                if (!String(code).trim()) { showNotice('The selected supplier does not contain a supplier code.'); return; }
+                const paidTo = document.getElementById('paidTo');
+                paidTo.dataset.accountCode = String(code).trim(); paidTo.dataset.accountDescription = String(description).trim();
+                paidTo.value = String(code).trim() + ' - ' + String(description).trim(); closeSupplierLookup();
+            } else if (event.data.type === 'BACKOFFICE_POS_SUPPLIER_CLOSE') closeSupplierLookup();
+            else if (event.data.type === 'BACKOFFICE_POS_LEDGER_SELECTED') {
+                const account = event.data.account || event.data; const number = account.number ?? account.Number ?? ''; const description = account.description ?? account.Description ?? '';
+                if (!String(number).trim()) { showNotice('The selected ledger account does not contain an account number.'); return; }
+                const paidTo = document.getElementById('paidTo'); paidTo.dataset.accountCode = String(number).trim(); paidTo.dataset.accountDescription = String(description).trim(); paidTo.dataset.accountCategory = String(account.category ?? account.Category ?? '');
+                paidTo.value = String(number).trim() + ' - ' + String(description).trim(); closeLedgerLookup();
+            } else if (event.data.type === 'BACKOFFICE_POS_LEDGER_CLOSE') closeLedgerLookup();
+        });
+        function showNotice(message, success = false) {
+            if (success) {
+                const overlay = document.createElement('div');
+                overlay.id = 'payoutSuccessOverlay';
+                overlay.style.cssText = 'position:fixed;inset:0;z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72)';
+                const dialog = document.createElement('div');
+                dialog.setAttribute('role', 'alertdialog'); dialog.setAttribute('aria-modal', 'true');
+                dialog.style.cssText = 'width:min(420px,100%);padding:28px 26px 24px;background:var(--pos-surface,#1d2936);border:1px solid #198b68;border-radius:14px;box-shadow:0 24px 70px #000b;text-align:center;color:var(--pos-ink,#e8eef5)';
+                dialog.innerHTML = '<div style="width:52px;height:52px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:#123d32;color:#35d69b;font-size:30px;font-weight:700">✓</div><h2 style="margin:0 0 9px;font-size:19px">Saved successfully</h2><p style="margin:0 0 22px;color:var(--pos-muted,#b9c7d5);line-height:1.55"></p><button type="button" style="height:40px;min-width:110px;padding:0 22px;border:0;border-radius:8px;background:#087fce;color:#fff;font-weight:700;cursor:pointer">OK</button>';
+                dialog.querySelector('p').textContent = message;
+                const finish = () => { overlay.remove(); closePage(); };
+                dialog.querySelector('button').addEventListener('click', finish);
+                overlay.addEventListener('click', e => { if (e.target === overlay) finish(); });
+                dialog.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); finish(); } });
+                overlay.appendChild(dialog); document.body.appendChild(overlay); dialog.querySelector('button').focus();
+                return;
+            }
+            const notice = document.createElement('div'); notice.textContent = message; notice.style.cssText = 'position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:200;padding:13px 20px;background:var(--pos-surface,#243b50);border:1px solid var(--pos-border,#3a6688);border-radius:9px;color:var(--pos-ink,#e8eef5);box-shadow:0 8px 30px #0008;font-size:13px;max-width:90vw;text-align:center'; document.body.appendChild(notice); setTimeout(() => notice.remove(), 4000);
+        }
+        const API_BASE_URL = (sessionStorage.getItem('backoffice_pos_api') || 'https://localhost:7261');
+        function getAuthToken() { const keys = ['backoffice_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token', 'authToken', 'jwt', 'posToken']; for (const store of [sessionStorage, localStorage]) { for (const key of keys) { const value = store.getItem(key); if (value) { try { const parsed = JSON.parse(value); if (typeof parsed === 'string') return parsed; if (parsed.token) return parsed.token; if (parsed.accessToken) return parsed.accessToken; } catch { return value.replace(/^Bearer\s+/i, ''); } } } for (const key of ['backoffice_pos_auth', 'auth', 'user', 'loginData']) { const value = store.getItem(key); if (value) { try { const parsed = JSON.parse(value); const token = parsed.token || parsed.access_token || parsed.accessToken || parsed.jwt; if (token) return token; } catch { } } } } return ''; }
+        function getTillContext() { const q = new URLSearchParams(location.search); const parent = window.parent && window.parent !== window ? window.parent : null; return { storeCode: (q.get('storeCode') || (parent && parent.POS_STORE_NUMBER) || '001').trim(), tillNumber: (q.get('tillNumber') || (parent && parent.POS_TILL_NUMBER) || '001').trim() }; }
+        function getUsername() { for (const store of [sessionStorage, localStorage]) { for (const key of ['backoffice_pos_user', 'currentUser', 'user', 'loginData']) { const v = store.getItem(key); if (!v) continue; try { const u = JSON.parse(v); const name = u.user_name || u.username || u.userName || u.name; if (name) return name; } catch { if (v.length < 80) return v; } } } return ''; }
+        function getCompanyDatabase() {
+            const keys = [
+                'backoffice_pos_company',
+                'companyDatabase',
+                'company_database',
+                'backoffice_company_database'
+            ];
+
+            for (const storage of [sessionStorage, localStorage]) {
+                for (const key of keys) {
+                    const value = storage.getItem(key);
+                    if (value && value.trim()) return value.trim();
+                }
+            }
+
+            try {
+                const parent = window.parent;
+                const parentValue =
+                    parent.POS_COMPANY_DATABASE ||
+                    parent.companyDatabase ||
+                    parent.BackOfficeAuth?.companyDatabase;
+
+                if (parentValue) return String(parentValue).trim();
+            } catch (error) {
+                // Parent storage is not accessible; continue with local values.
+            }
+
+            throw new Error('Company database is not selected. Please sign in again.');
+        }
+
+        async function apiRequest(url, options = {}) {
+            const token = getAuthToken();
+            const companyDatabase = getCompanyDatabase();
+
+            if (!/^[A-Za-z0-9_]{1,64}$/.test(companyDatabase)) {
+                throw new Error('The selected company database name is invalid.');
+            }
+
+            const headers = {
+                Accept: 'application/json',
+                'X-Company': companyDatabase,
+                ...(options.headers || {})
+            };
+
+            if (token) {
+                headers.Authorization = /^Bearer\\s/i.test(token)
+                    ? token
+                    : 'Bearer ' + token;
+            }
+
+            if (options.body && !headers['Content-Type']) {
+                headers['Content-Type'] = 'application/json';
+            }
+
+            const response = await fetch(API_BASE_URL + url, {
+                ...options,
+                headers
+            });
+
+            let data = {};
+            try { data = await response.json(); } catch { }
+
+            if (!response.ok) {
+                throw new Error(data.message || data.title || ('Request failed (' + response.status + ')'));
+            }
+
+            return data;
+        }
+        function closePage() { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'CLOSE_PAYOUT' }, '*'); else window.close() }
+        function clearForm() { document.querySelectorAll('input,select,textarea').forEach(el => { if (el.id === 'payoutDate' || el.id === 'payoutTime') return; el.value = ''; if (el.dataset) { delete el.dataset.accountCode; delete el.dataset.accountDescription; delete el.dataset.accountCategory; } }); document.getElementById('summaryAmount').textContent = money(0); updateAccountLookup(); updateTransactionType(); }
+        function mapTender(method, signedAmount) { const values = { cash: 0, creditCard: 0, eft: 0, debitCard: 0, cheque: 0, voucher: 0, account: 0, snapScan: 0, zapper: 0, extra: 0, offlineCard: 0, fnbQr: 0 }; switch (String(method).toLowerCase()) { case 'cash': case 'petty cash': values.cash = signedAmount; break; case 'bank transfer': case 'eft': values.eft = signedAmount; break; case 'card': case 'credit card': values.creditCard = signedAmount; break; case 'debit card': values.debitCard = signedAmount; break; case 'cheque': values.cheque = signedAmount; break; case 'voucher': values.voucher = signedAmount; break; default: values.extra = signedAmount; break; }return values; }
+
+        // Ask the main POS window to authorise this single payout.
+        // No permission is stored in the cashier's POS session.
+        let payoutPermissionRequestInProgress = false;
+
+        async function requestPayoutPermission() {
+            if (payoutPermissionRequestInProgress) return false;
+
+            if (!window.parent || window.parent === window) {
+                showNotice('Payout authorisation is only available inside the POS.');
+                return false;
+            }
+
+            payoutPermissionRequestInProgress = true;
+
+            try {
+                return await new Promise(resolve => {
+                    const requestId = 'payout_' + Date.now() + '_' +
+                        Math.random().toString(36).slice(2);
+
+                    const timeoutId = setTimeout(() => {
+                        window.removeEventListener('message', onPermissionResponse);
+                        showNotice('Manager authorisation timed out. Please try again.');
+                        resolve(false);
+                    }, 120000);
+
+                    function onPermissionResponse(event) {
+                        // This payout page and its parent must be same-origin.
+                        if (event.source !== window.parent) return;
+                        if (event.origin !== window.location.origin) return;
+
+                        const data = event.data || {};
+                        if (
+                            data.type !== 'BACKOFFICE_POS_PAYOUT_PERMISSION_RESULT' ||
+                            data.requestId !== requestId
+                        ) return;
+
+                        clearTimeout(timeoutId);
+                        window.removeEventListener('message', onPermissionResponse);
+
+                        if (data.authorised !== true && data.message) {
+                            showNotice(data.message);
+                        }
+
+                        resolve(data.authorised === true);
+                    }
+
+                    window.addEventListener('message', onPermissionResponse);
+
+                    window.parent.postMessage({
+                        type: 'BACKOFFICE_POS_PAYOUT_PERMISSION_REQUEST',
+                        requestId
+                    }, window.location.origin);
+                });
+            } finally {
+                payoutPermissionRequestInProgress = false;
+            }
+        }
+
+        async function savePayout() {
+            const type = document.getElementById('payoutCategory').value; const accountType = document.getElementById('accountType').value; const paidTo = document.getElementById('paidTo'); const amount = Math.abs(Number(amountInput.value) || 0); const method = document.getElementById('paymentMethod').value; const reference = document.getElementById('payoutReference').value.trim();
+            if (!type) { showNotice('Select Payout or Payin.'); return; } if (!accountType) { showNotice('Select an account type.'); return; } if (!paidTo.dataset.accountCode) { showNotice('Select the customer or ledger account.'); return; } if (!(amount > 0)) { showNotice('Enter an amount greater than zero.'); return; } if (!method) { showNotice('Select a payment method.'); return; }
+            const ctx = getTillContext(); if (!ctx.storeCode || ctx.storeCode.length !== 3) { showNotice('A valid store code is required.'); return; }
+            const isPayin = type === 'Payin'; const signedAmount = isPayin ? amount : -amount; const tender = mapTender(method, signedAmount); const btn = document.getElementById('savePayoutBtn'); const original = btn.textContent; btn.disabled = true; btn.textContent = 'Saving...';
+            try {
+                // Payins do not use POSPayout. Only a payout needs authorisation.
+                // The parent grants approval for this save attempt only.
+                if (!isPayin) {
+                    const authorised = await requestPayoutPermission();
+                    if (!authorised) return;
+                }
+
+                const numberResult = await apiRequest('/api/pos/documents/next-number?' + new URLSearchParams({ storeCode: ctx.storeCode, documentType: 'Payout' }).toString()); const documentNumber = numberResult.data?.documentNumber || numberResult.documentNumber; if (!documentNumber) throw new Error('The API did not return a payout document number.');
+                const date = document.getElementById('payoutDate').value; const time = document.getElementById('payoutTime').value || '00:00';
+                const payload = { documentNumber, transactionType: type, accountType, accountCode: paidTo.dataset.accountCode, accountDescription: paidTo.dataset.accountDescription || '', tillNumber: ctx.tillNumber, storeCode: ctx.storeCode, userId: getUsername(), saleDate: date, saleTime: time + ':00', amount: signedAmount, paymentMethod: method, reference, ...tender };
+                const result = await apiRequest('/api/pos/payout', { method: 'POST', body: JSON.stringify(payload) });
+                showNotice((isPayin ? 'Payin' : 'Payout') + ' ' + documentNumber + ' saved successfully. Click OK to close this page.', true);
+            } catch (error) { showNotice(error.message || 'Unable to save payout.'); }
+            finally { btn.disabled = false; updateTransactionType(); }
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeSupplierLookup(); closeLedgerLookup(); closePage() } });
+    </script>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Pending Supplier Documents</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --gold: #c99535;
+            --border: #dbe3ee;
+            --muted: #718096;
+            --text: #1e293b
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text);
+            background: #fff
+        }
+
+        .window {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden
+        }
+
+        .header {
+            padding: 14px 16px 11px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .eyebrow {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: var(--gold);
+            margin-bottom: 6px
+        }
+
+        .title {
+            font-size: 18px;
+            font-weight: 750;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            align-items: end;
+            padding: 12px 15px;
+            background: #fbfcfe;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+            min-width: 0
+        }
+
+            .field label {
+                font-size: 11px;
+                font-weight: 650;
+                color: #43516a
+            }
+
+        input, select, button {
+            font: inherit
+        }
+
+        input, select {
+            height: 31px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            padding: 5px 9px;
+            color: var(--text);
+            background: #fff;
+            min-width: 0
+        }
+
+        button {
+            height: 32px;
+            padding: 0 17px;
+            border-radius: 5px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: #334155;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+            button.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: #fff
+            }
+
+            button:disabled {
+                opacity: .45;
+                cursor: not-allowed
+            }
+
+        .table-wrap {
+            flex: 1;
+            min-height: 0;
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            background: #edf2f8;
+            z-index: 1
+        }
+
+        th, td {
+            padding: 9px 11px;
+            border-bottom: 1px solid #e8edf3;
+            text-align: left
+        }
+
+        th {
+            font-size: 11px;
+            color: #42536a;
+            font-weight: 750
+        }
+
+        tbody tr {
+            cursor: pointer
+        }
+
+            tbody tr:hover {
+                background: #f5f8fc
+            }
+
+            tbody tr.selected {
+                background: #eaf1fa;
+                outline: 1px solid #9bb2cf
+            }
+
+        td.amount {
+            text-align: right;
+            font-variant-numeric: tabular-nums
+        }
+
+        .status {
+            padding: 9px 15px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            min-height: 36px
+        }
+
+        .footer {
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid var(--border);
+            background: #fbfcfe
+        }
+
+        .buttons {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .pages {
+            display: flex;
+            gap: 6px;
+            align-items: center
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: var(--muted)
+        }
+
+        @media(max-width:680px) {
+            .filters {
+                flex-wrap: wrap
+            }
+
+            .field {
+                min-width: 140px
+            }
+
+            .footer {
+                flex-wrap: wrap
+            }
+
+            .pages {
+                order: 3;
+                width: 100%;
+                justify-content: center
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div class="window erp-modal-document">
+        <header class="header erp-modal-header"><div class="eyebrow">PURCHASING & SUPPLIER PROCESSING</div><div class="title">Pending Supplier Documents</div></header>
+        <div class="filters"><div class="field"><label for="search">Search document number, description or reference</label><input id="search" placeholder="Enter number or description"></div><div class="field" style="flex:0 0 190px"><label for="docType">Document Type</label><select id="docType" disabled><option value="10">Supplier Invoice</option><option value="11">Supplier Credit Note</option><option value="12">Purchase Order</option><option value="13">Goods Received Voucher</option></select></div><button id="refresh">Refresh</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Number</th><th>Document Type</th><th>Description</th><th>Date</th><th>Time</th><th style="text-align:right">Total Amount</th><th>Supplier</th><th>Store</th></tr></thead><tbody id="rows"><tr><td colspan="8" class="empty">Loading pending supplier documents...</td></tr></tbody></table></div>
+        <div class="status" id="status">Select a document, then click OK to recall it for amendment.</div>
+        <footer class="footer erp-modal-footer"><span id="count">0 documents</span><div class="pages"><button id="first" title="First page">«</button><button id="prev">Previous</button><span id="pageInfo">Page 1 of 1</span><button id="next">Next</button><button id="last" title="Last page">»</button></div><div class="buttons"><button id="cancel">Cancel</button><button id="ok" class="primary" disabled>OK</button></div></footer>
+    </div>
+    <script>
+        (function () {
+            function findCentralApiHost() {
+                const roots = [window];
+                try {
+                    if (window.parent && window.parent !== window) roots.push(window.parent);
+                    if (window.opener) roots.push(window.opener);
+                } catch (error) {
+                    console.warn("Unable to inspect parent or opener windows:", error);
+                }
+
+                const visited = [];
+                for (const root of roots) {
+                    let frame = root;
+                    while (frame && !visited.includes(frame)) {
+                        visited.push(frame);
+                        try {
+                            if (typeof frame.apiUrl === "function" &&
+                                typeof frame.getApiHeaders === "function") {
+                                return frame;
+                            }
+                            if (frame === frame.parent) break;
+                            frame = frame.parent;
+                        } catch (error) {
+                            break;
+                        }
+                    }
+                }
+
+                throw new Error("Central API configuration is unavailable. Ensure api-config.js is loaded before opening Pending Supplier Documents.");
+            }
+
+            const API_HOST = findCentralApiHost();
+            const API_BASE_URL = String(API_HOST.apiUrl("api")).replace(/\/+$/, "");
+            const API = `${API_BASE_URL}/purchases/pending`;
+
+            function apiHeaders(extraHeaders = {}) {
+                return API_HOST.getApiHeaders({
+                    Accept: "application/json",
+                    ...extraHeaders
+                });
+            }
+            const params = new URLSearchParams(location.search); const $ = id => document.getElementById(id); let page = 1, pageSize = 20, totalPages = 0, selected = null, timer = null; const names = { 10: 'Supplier Invoice', 11: 'Supplier Credit Note', 12: 'Purchase Order', 13: 'Goods Received Voucher' }; function shouldMaskCostPrice() { try { const auth = window.parent !== window ? window.parent.BackOfficeAuth : window.BackOfficeAuth; let permissions = auth?.permissions; if (!permissions || typeof permissions !== 'object') permissions = JSON.parse(sessionStorage.getItem('backoffice_permissions') || '{}'); const key = Object.keys(permissions || {}).find(name => String(name).trim().toLowerCase() === 'erphidecostprice'); return key !== undefined && Number(permissions[key]) === 0; } catch (error) { console.error('Unable to read ERPHideCostPrice permission:', error); return false; } } let currencySymbol = 'R';
+            let currencyCulture = 'en-ZA';
+
+            function readCurrencyParameter(parameters, name) {
+                if (!parameters || typeof parameters !== 'object') return null;
+
+                const key = Object.keys(parameters).find(
+                    item => String(item).trim().toLowerCase() === String(name).toLowerCase()
+                );
+
+                const value = key === undefined ? null : parameters[key];
+
+                return value === undefined || value === null || String(value).trim() === ''
+                    ? null
+                    : String(value).trim();
+            }
+
+            function loadCurrencyCulture() {
+                let frame = window;
+                const visited = [];
+
+                // This lookup can be nested inside the supplier page and the
+                // BackOffice shell. Check each accessible parent for company settings.
+                while (frame && !visited.includes(frame)) {
+                    visited.push(frame);
+
+                    try {
+                        const parameters = frame.BackOfficeParameters || {};
+                        const symbol = readCurrencyParameter(parameters, 'CurrencySymbol');
+                        const culture = readCurrencyParameter(parameters, 'culture_info')
+                            || readCurrencyParameter(parameters, 'CultureInfo')
+                            || readCurrencyParameter(parameters, 'cultureInfo');
+
+                        if (symbol) currencySymbol = symbol;
+
+                        if (culture) {
+                            currencyCulture = culture.replace(/_/g, '-');
+                        }
+
+                        if (symbol || culture) break;
+
+                        if (frame === frame.parent) break;
+                        frame = frame.parent;
+                    } catch (error) {
+                        break;
+                    }
+                }
+
+                try {
+                    new Intl.NumberFormat(currencyCulture);
+                } catch {
+                    currencyCulture = 'en-ZA';
+                }
+            }
+
+            function money(v) {
+                const value = Number(v ?? 0);
+                const amount = new Intl.NumberFormat(currencyCulture, {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }).format(Number.isFinite(value) ? value : 0);
+
+                return currencySymbol ? `${currencySymbol} ${amount}` : amount;
+            }
+
+            loadCurrencyCulture(); function date(v) { if (!v) return ''; const d = new Date(v); return Number.isNaN(d.getTime()) ? String(v).substring(0, 10) : d.toLocaleDateString('en-CA') } function time(v) { return v ? String(v).substring(0, 8) : '' } function send(data) { if (window.parent !== window) window.parent.postMessage(data, '*'); else if (window.opener) window.opener.postMessage(data, '*') }
+            const requestedType = String(params.get('docType') || ''); if (!['10', '11', '12', '13'].includes(requestedType)) { $('status').textContent = 'A supplier document type is required.'; $('refresh').disabled = true; return; } $('docType').value = requestedType;
+            function render(data) { const body = $('rows'); body.replaceChildren(); selected = null; $('ok').disabled = true; if (!data.length) { const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 8; td.className = 'empty'; td.textContent = 'No pending supplier documents found.'; tr.appendChild(td); body.appendChild(tr) } data.forEach(doc => { const tr = document.createElement('tr'); const vals = [doc.documentNumber, names[Number(doc.docType)] || doc.docType, doc.description, date(doc.documentDate), time(doc.documentTime), shouldMaskCostPrice() ? '••••••' : money(doc.totalAmount), doc.supplierCode, doc.storeCode]; vals.forEach((v, i) => { const td = document.createElement('td'); td.textContent = v ?? ''; if (i === 5) { td.className = 'amount'; if (shouldMaskCostPrice()) { td.style.color = 'inherit'; td.style.fontWeight = '700'; td.setAttribute('aria-label', 'Total amount hidden'); } } tr.appendChild(td) }); tr.addEventListener('click', () => { body.querySelectorAll('tr').forEach(x => x.classList.remove('selected')); tr.classList.add('selected'); selected = doc; $('ok').disabled = false; $('status').textContent = 'Selected ' + doc.documentNumber + ' — ' + (names[Number(doc.docType)] || 'Supplier document') }); tr.addEventListener('dblclick', confirm); body.appendChild(tr) }); $('count').textContent = $('count').dataset.total + ' document' + (Number($('count').dataset.total) === 1 ? '' : 's'); }
+            async function load() { $('refresh').disabled = true; $('status').textContent = 'Loading pending supplier documents...'; selected = null; $('ok').disabled = true; try { const u = new URL(API); u.searchParams.set('page', page); u.searchParams.set('pageSize', pageSize); const type = $('docType').value || requestedType; u.searchParams.set('docType', type); if ($('search').value.trim()) u.searchParams.set('search', $('search').value.trim()); const response = await API_HOST.apiFetch(u, { headers: apiHeaders(), cache: 'no-store' }); const result = await response.json(); if (!response.ok || result.success !== true) throw new Error(result.message || 'Unable to load pending supplier documents.'); totalPages = Number(result.totalPages || 0); $('count').dataset.total = String(result.totalRecords || 0); $('pageInfo').textContent = 'Page ' + page + ' of ' + Math.max(1, totalPages); $('first').disabled = $('prev').disabled = page <= 1; $('last').disabled = $('next').disabled = page >= totalPages || totalPages === 0; render(result.data || []); $('status').textContent = 'Select a document, then click OK to recall it for amendment.' } catch (e) { $('rows').innerHTML = ''; const tr = document.createElement('tr'), td = document.createElement('td'); td.colSpan = 8; td.className = 'empty'; td.textContent = e.message; tr.appendChild(td); $('rows').appendChild(tr); $('status').textContent = 'Unable to retrieve pending documents.' } finally { $('refresh').disabled = false } }
+            function confirm() {
+                if (!selected) return;
+                const storeCode = String(selected.storeCode ?? '').trim();
+                if (storeCode.length !== 3) {
+                    $('status').textContent = 'The selected document does not have a valid store code.';
+                    return;
+                }
+                send({
+                    type: 'supplier-pending:selected', document: {
+                        documentNumber: selected.documentNumber,
+                        docType: selected.docType,
+                        storeCode: storeCode
+                    }
+                });
+            } $('ok').addEventListener('click', confirm); $('cancel').addEventListener('click', () => send({ type: 'supplier-pending:close' })); $('refresh').addEventListener('click', () => { page = 1; load() }); $('docType').addEventListener('change', () => { page = 1; load() }); $('search').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => { page = 1; load() }, 250) }); $('first').addEventListener('click', () => { page = 1; load() }); $('prev').addEventListener('click', () => { if (page > 1) { page--; load() } }); $('next').addEventListener('click', () => { if (page < totalPages) { page++; load() } }); $('last').addEventListener('click', () => { page = totalPages || 1; load() }); document.addEventListener('keydown', e => { if (e.key === 'Escape') send({ type: 'supplier-pending:close' }); if (e.key === 'Enter' && selected) confirm() }); load()
+        })();
+    </script>
+</body>
+</html>

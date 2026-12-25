@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IQora ERP | Sales Rep Maintenance</title>
+    <style>
+        :root {
+            --navy: #10203d;
+            --navy2: #1b2b49;
+            --gold: #d6a13b;
+            --page: #eef0e9;
+            --surface: #fffdf9;
+            --border: #e5e0d4;
+            --text: #17243b;
+            --muted: #71809a;
+            --green: #10b981;
+            --red: #ed4770
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text);
+            background: var(--page)
+        }
+
+        button, input, select, textarea {
+            font: inherit
+        }
+
+        .salesman-page {
+            height: 100vh;
+            min-height: 0;
+            overflow: auto;
+            overflow-x: hidden;
+            padding: 16px 18px;
+            background: var(--surface)
+        }
+
+        .s-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .s-eyebrow {
+            margin: 0 0 4px;
+            color: #bd8318;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase
+        }
+
+        .s-head h1 {
+            margin: 0;
+            font-size: 21px;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .s-sub {
+            margin: 4px 0 0;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .s-status {
+            padding: 7px 11px;
+            border: 1px solid #bfe8d5;
+            border-radius: 18px;
+            background: #eaf8f1;
+            color: #08794f;
+            font-weight: 700;
+            white-space: nowrap
+        }
+
+        .s-toolbar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .s-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 32px;
+            padding: 0 9px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            background: #fff;
+            color: #34445f;
+            font-weight: 650;
+            cursor: pointer
+        }
+
+            .s-btn:hover {
+                background: #f2f4f7
+            }
+
+        .s-icon {
+            display: grid;
+            place-items: center;
+            width: 19px;
+            height: 19px;
+            border-radius: 5px;
+            background: #687992;
+            color: #fff;
+            font-weight: 800
+        }
+
+        .s-close .s-icon, .s-delete .s-icon {
+            background: light-dark(#ad284a, var(--red))
+        }
+
+        .s-add .s-icon, .s-save .s-icon {
+            background: var(--green)
+        }
+
+        .s-reject {
+            background: #f4f5f7;
+            border-color: #d9dfe8
+        }
+
+            .s-reject .s-icon {
+                background: #d94668
+            }
+
+        .s-search {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            width: min(290px,100%);
+            padding: 0 9px;
+            border: 1px solid #cfd7e3;
+            border-radius: 8px;
+            background: #fff
+        }
+
+        .salesman-page input, .salesman-page select, .salesman-page textarea {
+            width: 100%;
+            min-width: 0;
+            height: 31px;
+            padding: 5px 8px;
+            border: 1px solid #cbd4e0;
+            border-radius: 6px;
+            background: #fff;
+            color: #20324e;
+            outline: none
+        }
+
+            .salesman-page input:focus, .salesman-page select:focus, .salesman-page textarea:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 2px #d6a13b22
+            }
+
+        .s-search input {
+            height: 29px;
+            border: 0;
+            box-shadow: none !important
+        }
+
+        .s-section {
+            margin: 14px 0 9px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 14px;
+            font-weight: 750
+        }
+
+        .s-details {
+            padding: 0 2px 13px
+        }
+
+        .s-fields {
+            display: grid;
+            grid-template-columns: 74px minmax(0,1fr);
+            gap: 7px 10px;
+            align-items: center;
+            max-width: 950px
+        }
+
+            .s-fields label, .s-field label {
+                color: #52627c;
+                font-size: 11px
+            }
+
+        .s-number {
+            max-width: 108px
+        }
+
+        .s-blocked {
+            margin: 7px 0 0 84px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #52627c;
+            font-size: 11px
+        }
+
+            .s-blocked input, .s-check input {
+                width: 14px;
+                height: 14px;
+                margin: 0;
+                accent-color: var(--gold)
+            }
+
+        .s-tabs-title {
+            margin: 5px 0 8px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 14px
+        }
+
+        .s-tabs {
+            display: flex;
+            gap: 5px;
+            overflow-x: auto;
+            padding: 0 0 9px;
+            border-bottom: 1px solid var(--border);
+            scrollbar-width: thin
+        }
+
+        .s-tab {
+            flex: 1 0 120px;
+            min-width: 100px;
+            min-height: 35px;
+            padding: 6px 9px;
+            border: 1px solid #e0e3e8;
+            border-radius: 7px 7px 0 0;
+            background: #f4f5f6;
+            color: #43536e;
+            font-weight: 650;
+            cursor: pointer
+        }
+
+            .s-tab.active {
+                border-color: #eadfc9;
+                border-bottom: 2px solid var(--gold);
+                background: #fff;
+                color: light-dark(var(--erp-text), var(--navy))
+            }
+
+        .s-panel {
+            display: none;
+            padding: 13px 7px 8px
+        }
+
+            .s-panel.active {
+                display: block
+            }
+
+        .s-table-wrap {
+            width: 100%;
+            overflow: auto;
+            border: 1px solid #d8dde5;
+            border-radius: 7px
+        }
+
+        .salesman-page table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px
+        }
+
+        .salesman-page th {
+            padding: 8px;
+            background: var(--navy);
+            color: #fff;
+            text-align: right;
+            white-space: nowrap;
+            font-weight: 650
+        }
+
+            .salesman-page th:first-child, .salesman-page td:first-child {
+                text-align: left
+            }
+
+        .salesman-page td {
+            padding: 6px 8px;
+            border: 1px solid #d8dde5;
+            text-align: right;
+            white-space: nowrap
+        }
+
+        .salesman-page tbody tr:nth-child(even) {
+            background: #f0f2f5
+        }
+
+        .salesman-page tfoot td {
+            background: #e9edf3;
+            font-weight: 750
+        }
+
+        .s-target-table {
+            max-width: 620px
+        }
+
+            .s-target-table td input {
+                height: 27px;
+                border: 0;
+                background: transparent;
+                padding: 3px 5px;
+                text-align: right
+            }
+
+            .s-target-table td:first-child input {
+                text-align: left
+            }
+
+            .s-target-table th {
+                text-align: left
+            }
+
+        .s-crm-grid {
+            display: grid;
+            grid-template-columns: minmax(240px,1fr) minmax(240px,1fr);
+            gap: 32px;
+            max-width: 720px
+        }
+
+        .s-crm-col {
+            display: grid;
+            grid-template-columns: 110px minmax(0,1fr);
+            gap: 7px 10px;
+            align-items: center
+        }
+
+            .s-crm-col label {
+                color: #52627c;
+                font-size: 11px
+            }
+
+        .s-user-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(220px,1fr));
+            gap: 12px 22px;
+            max-width: 800px
+        }
+
+        .s-field {
+            display: grid;
+            grid-template-columns: 130px minmax(0,1fr);
+            gap: 9px;
+            align-items: center
+        }
+
+            .s-field label {
+                font-size: 11px
+            }
+
+        .s-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 12px 0 2px;
+            border-top: 1px solid var(--border);
+            margin-top: 10px
+        }
+
+        .s-small {
+            height: 29px;
+            padding: 0 12px;
+            border: 0;
+            border-radius: 6px;
+            background: var(--navy);
+            color: white;
+            font-size: 11px;
+            font-weight: 650;
+            cursor: pointer
+        }
+
+        @media(max-width:760px) {
+            .salesman-page {
+                padding: 12px
+            }
+
+            .s-search {
+                width: 100%;
+                margin-left: 0
+            }
+
+            .s-crm-grid, .s-user-grid {
+                grid-template-columns: 1fr
+            }
+
+            .s-crm-grid {
+                gap: 12px
+            }
+
+            .s-fields {
+                grid-template-columns: 1fr;
+                gap: 5px
+            }
+
+            .s-number {
+                max-width: none
+            }
+
+            .s-blocked {
+                margin-left: 0
+            }
+
+            .s-field {
+                grid-template-columns: 1fr;
+                gap: 4px
+            }
+        }
+
+        /* Customer-page visual system applied to Sales Rep Maintenance */
+        :root {
+            --navy: #172b4d;
+            --navy-deep: #10213b;
+            --navy-mid: #243d63;
+            --gold: #c99535;
+            --gold-light: #f7edda;
+            --page: #f2f5f9;
+            --surface: #fff;
+            --surface-soft: #f8fafc;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text: #1e293b;
+            --muted: #718096;
+            --green: #16845b;
+            --red: #c74755;
+            --control-height: 32px;
+            --radius-sm: 6px;
+            --radius-md: 9px;
+            --radius-lg: 13px;
+            --shadow-soft: 0 2px 8px rgba(22,39,66,.045);
+        }
+
+        html, body {
+            background: var(--page);
+            color: var(--text);
+            font: 12px "Segoe UI",Arial,sans-serif;
+        }
+
+        .salesman-page {
+            min-height: 100vh;
+            height: 100vh;
+            overflow: auto;
+            overflow-x: hidden;
+            padding: 16px 19px;
+            background: var(--page);
+        }
+
+        .s-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 15px 17px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .s-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0 0 5px;
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .s-head h1 {
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 21px;
+            line-height: 1.25;
+            font-weight: 750;
+            letter-spacing: -.35px;
+        }
+
+        .s-sub {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .s-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border: 1px solid #cce9da;
+            border-radius: 20px;
+            background: #eff9f3;
+            color: #14764f;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .s-toolbar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0 12px;
+            padding: 8px 9px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .s-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 31px;
+            padding: 0 9px;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            background: #f4f6f9;
+            color: #34445b;
+            font-size: 11px;
+            font-weight: 650;
+            line-height: 1;
+            cursor: pointer;
+            transition: background .16s ease,border-color .16s ease,transform .16s ease;
+        }
+
+            .s-btn:hover {
+                background: #eaf0f7;
+                border-color: #d6dfeb;
+            }
+
+            .s-btn:active {
+                transform: translateY(1px);
+            }
+
+        .s-icon {
+            display: inline-grid;
+            flex: 0 0 18px;
+            place-items: center;
+            width: 18px;
+            height: 18px;
+            border-radius: 5px;
+            background: #64748b;
+            color: #fff;
+            font-size: 12px;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .s-close .s-icon, .s-delete .s-icon {
+            background: light-dark(#ad284a, var(--red));
+        }
+
+        .s-add .s-icon, .s-save .s-icon {
+            background: var(--green);
+        }
+
+        .s-reject {
+            background: #f4f5f7;
+            border-color: #e1e6ed;
+        }
+
+        .s-search {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            width: min(290px,100%);
+            height: 32px;
+            padding: 0 9px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            background: #fff;
+            color: var(--muted);
+        }
+
+        .salesman-page input:not([type=checkbox]):not([type=radio]), .salesman-page select, .salesman-page textarea {
+            width: 100%;
+            min-width: 0;
+            height: var(--control-height);
+            padding: 5px 8px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            background: #fff;
+            color: var(--text);
+            outline: none;
+            box-shadow: none;
+            transition: border-color .15s ease,box-shadow .15s ease;
+        }
+
+            .salesman-page input:not([type=checkbox]):not([type=radio]):hover, .salesman-page select:hover, .salesman-page textarea:hover {
+                border-color: #aab8ca;
+            }
+
+            .salesman-page input:not([type=checkbox]):not([type=radio]):focus, .salesman-page select:focus, .salesman-page textarea:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 3px rgba(201,149,53,.13);
+            }
+
+        .salesman-page input[type=checkbox] {
+            width: 14px !important;
+            height: 14px !important;
+            min-height: 14px;
+            margin: 0;
+            padding: 0;
+            accent-color: var(--gold);
+        }
+
+        .s-search input {
+            height: 28px;
+            padding-left: 2px;
+            border: 0;
+            box-shadow: none !important;
+        }
+
+        .s-section, .s-tabs-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0 0 9px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+            .s-section::before {
+                content: "";
+                width: 3px;
+                height: 15px;
+                border-radius: 3px;
+                background: var(--gold);
+            }
+
+        .s-details {
+            margin: 0 0 13px;
+            padding: 12px 13px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+            .s-details .s-section {
+                margin-bottom: 10px;
+            }
+
+        .s-fields {
+            display: grid;
+            grid-template-columns: 100px minmax(180px,560px);
+            gap: 8px 9px;
+            align-items: center;
+            max-width: 100%;
+        }
+
+            .s-fields label, .s-field label, .s-crm-col label {
+                color: #52627a;
+                font-size: 11px;
+                font-weight: 600;
+            }
+
+        .s-number {
+            max-width: 180px;
+        }
+
+        .s-blocked {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin: 9px 0 0 109px;
+            color: #52627a;
+            font-size: 11px;
+        }
+
+        .s-tabs-title {
+            margin: 0 0 7px;
+        }
+
+        .s-tabs {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            padding: 5px 5px 0;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            background: #f5f7fa;
+            scrollbar-width: thin;
+        }
+
+        .s-tab {
+            flex: 1 0 auto;
+            min-width: 90px;
+            min-height: 34px;
+            padding: 6px 9px;
+            border: 1px solid transparent;
+            border-bottom: 2px solid transparent;
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            background: transparent;
+            color: #53627a;
+            font-size: 11px;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+            .s-tab:hover {
+                background: #eaf0f7;
+                color: light-dark(var(--erp-text), var(--navy));
+            }
+
+            .s-tab.active {
+                border-color: var(--border);
+                border-bottom: 2px solid var(--gold);
+                background: #fff;
+                color: light-dark(var(--erp-text), var(--navy));
+            }
+
+        .s-panel {
+            display: none;
+            min-height: 330px;
+            padding: 13px 12px 10px;
+            border: 1px solid var(--border);
+            border-top: 0;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+            .s-panel.active {
+                display: block;
+            }
+
+        .s-table-wrap {
+            width: 100%;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+        }
+
+        .salesman-page table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 11px;
+        }
+
+        .salesman-page th {
+            padding: 8px 9px;
+            background: var(--navy);
+            color: #fff;
+            text-align: left;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .salesman-page td {
+            padding: 7px 9px;
+            border-bottom: 1px solid #e7ecf2;
+            white-space: nowrap;
+            text-align: left;
+        }
+
+        .salesman-page tbody tr:nth-child(even) {
+            background: #f7f9fb;
+        }
+
+        .salesman-page tbody tr:hover {
+            background: #eef4fa;
+        }
+
+        .salesman-page tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .salesman-page tfoot td {
+            background: #edf2f8;
+            font-weight: 750;
+        }
+
+        .s-target-table {
+            max-width: 760px;
+        }
+
+            .s-target-table td input {
+                height: 29px !important;
+            }
+
+        .s-crm-grid {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+            gap: 16px;
+            max-width: 100%;
+        }
+
+        .s-crm-col {
+            display: grid;
+            grid-template-columns: 110px minmax(0,1fr);
+            gap: 7px 9px;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .s-user-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(220px,1fr));
+            gap: 12px 16px;
+            max-width: 900px;
+        }
+
+        .s-field {
+            display: grid;
+            grid-template-columns: 130px minmax(0,1fr);
+            gap: 9px;
+            align-items: center;
+        }
+
+        .s-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 11px 0 2px;
+            border-top: 1px solid var(--border);
+            margin-top: 10px;
+        }
+
+        .s-small {
+            height: 29px;
+            padding: 0 12px;
+            border: 1px solid var(--navy);
+            border-radius: var(--radius-sm);
+            background: var(--navy);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        @media(max-width:900px) {
+            .s-crm-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:680px) {
+            .salesman-page {
+                padding: 10px;
+            }
+
+            .s-head {
+                align-items: flex-start;
+                padding: 12px;
+            }
+
+                .s-head h1 {
+                    font-size: 18px;
+                }
+
+            .s-status {
+                display: none;
+            }
+
+            .s-search {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .s-fields {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .s-number {
+                max-width: none;
+            }
+
+            .s-blocked {
+                margin-left: 0;
+            }
+
+            .s-crm-grid, .s-user-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .s-crm-col, .s-field {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+
+            .s-panel {
+                padding: 10px 8px;
+            }
+        }
+
+        .salesman-loading-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15,29,52,.34);
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .2s ease, visibility .2s ease;
+        }
+
+            .salesman-loading-overlay.active {
+                opacity: 1;
+                visibility: visible;
+            }
+
+        .salesman-loading-card {
+            min-width: 210px;
+            padding: 24px 30px;
+            background: #fff;
+            border: 1px solid rgba(255,255,255,.7);
+            border-radius: 16px;
+            box-shadow: 0 18px 55px rgba(8,22,45,.22);
+            text-align: center;
+        }
+
+        .salesman-loading-spinner {
+            width: 34px;
+            height: 34px;
+            margin: 0 auto 13px;
+            border: 3px solid #e5eaf1;
+            border-top-color: #c99535;
+            border-right-color: #172b4d;
+            border-radius: 50%;
+            animation: salesmanSpin .8s linear infinite;
+        }
+
+        .salesman-loading-title {
+            margin: 0 0 7px;
+            color: #172b4d;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .salesman-loading-message {
+            margin: 0;
+            color: #718096;
+            font-size: 11px;
+        }
+
+        @keyframes salesmanSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+        /* Sales representative lookup search */
+        .s-search {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            height: 34px;
+            padding: 3px 4px 3px 10px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            background: #fff;
+            overflow: hidden;
+        }
+
+            .s-search input {
+                flex: 1;
+                min-width: 0;
+                width: 100%;
+                height: 26px !important;
+                margin: 0;
+                padding: 3px 4px !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+                outline: none;
+                background: transparent;
+                box-shadow: none !important;
+            }
+
+                .s-search input:focus {
+                    border: 0 !important;
+                    box-shadow: none !important;
+                }
+
+        .s-search-button {
+            display: grid;
+            flex: 0 0 28px;
+            place-items: center;
+            width: 28px;
+            height: 26px;
+            padding: 0;
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            background: #f8fafc;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+            .s-search-button:hover {
+                border-color: var(--gold);
+                background: var(--gold-light);
+            }
+
+        .salesrep-lookup-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(15, 29, 52, .42);
+        }
+
+            .salesrep-lookup-overlay.active {
+                display: flex;
+            }
+
+        .salesrep-lookup-frame {
+            border: 0;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 18px 55px rgba(8,22,45,.25);
+        }
+
+        @media(max-width:680px) {
+            .salesrep-lookup-overlay {
+                padding: 8px;
+            }
+
+            .salesrep-lookup-frame {
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="salesrep-header-search-fix">
+        /* Keep the header status badge readable in the ERP dark theme. */
+        #salesmanPage .s-head .s-status {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex: 0 0 auto !important;
+            max-width: 100% !important;
+            min-height: 28px !important;
+            padding: 6px 12px !important;
+            border: 1px solid rgba(112, 160, 184, .38) !important;
+            border-radius: 20px !important;
+            background: #203b4b !important;
+            color: #dceaf2 !important;
+            font-size: 10px !important;
+            font-weight: 700 !important;
+            line-height: 1.2 !important;
+            white-space: nowrap !important;
+            box-shadow: none !important;
+        }
+
+        /* Align the search control at the far right of the toolbar. */
+        #salesmanPage .s-toolbar {
+            display: flex !important;
+            align-items: center !important;
+            flex-wrap: wrap !important;
+            gap: 6px !important;
+        }
+
+            #salesmanPage .s-toolbar .s-search {
+                display: flex !important;
+                align-items: center !important;
+                flex: 0 1 290px !important;
+                width: 290px !important;
+                max-width: 100% !important;
+                min-width: 210px !important;
+                height: 36px !important;
+                margin-left: auto !important;
+                padding: 3px 4px 3px 10px !important;
+                overflow: hidden !important;
+                border: 1px solid light-dark(var(--erp-lookup-border), #405565) !important;
+                border-radius: 9px !important;
+                background: light-dark(var(--erp-lookup-surface), #1b2d3a) !important;
+                box-shadow: none !important;
+            }
+
+                #salesmanPage .s-toolbar .s-search input#salesmanSearch {
+                    display: block !important;
+                    flex: 1 1 auto !important;
+                    width: 1% !important;
+                    min-width: 0 !important;
+                    height: 28px !important;
+                    margin: 0 !important;
+                    padding: 4px 5px !important;
+                    border: 0 !important;
+                    border-radius: 0 !important;
+                    outline: 0 !important;
+                    background: transparent !important;
+                    color: light-dark(var(--erp-lookup-text), #e5edf3) !important;
+                    box-shadow: none !important;
+                    -webkit-appearance: none !important;
+                    appearance: none !important;
+                }
+
+                    #salesmanPage .s-toolbar .s-search input#salesmanSearch::placeholder {
+                        color: light-dark(var(--erp-lookup-text), #9aabba) !important;
+                        opacity: 1 !important;
+                    }
+
+                    #salesmanPage .s-toolbar .s-search input#salesmanSearch:focus {
+                        border: 0 !important;
+                        outline: 0 !important;
+                        background: transparent !important;
+                        box-shadow: none !important;
+                    }
+
+                    #salesmanPage .s-toolbar .s-search input#salesmanSearch::-webkit-search-cancel-button,
+                    #salesmanPage .s-toolbar .s-search input#salesmanSearch::-webkit-search-decoration {
+                        -webkit-appearance: none !important;
+                    }
+
+                #salesmanPage .s-toolbar .s-search .s-search-button {
+                    display: grid !important;
+                    flex: 0 0 28px !important;
+                    width: 28px !important;
+                    min-width: 28px !important;
+                    height: 28px !important;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    place-items: center !important;
+                    border: 1px solid light-dark(var(--erp-lookup-border), #465e70) !important;
+                    border-radius: 6px !important;
+                    background: light-dark(var(--erp-lookup-surface), #2a4050) !important;
+                    color: light-dark(var(--erp-lookup-text), #e7f0f6) !important;
+                    box-shadow: none !important;
+                    cursor: pointer !important;
+                }
+
+                    #salesmanPage .s-toolbar .s-search .s-search-button:hover {
+                        border-color: light-dark(var(--erp-lookup-border), #c99535) !important;
+                        background: light-dark(var(--erp-lookup-surface), #354e60) !important;
+                    }
+
+        @media (max-width: 680px) {
+            #salesmanPage .s-head {
+                align-items: flex-start !important;
+            }
+
+                #salesmanPage .s-head .s-status {
+                    display: none !important;
+                }
+
+            #salesmanPage .s-toolbar .s-search {
+                flex: 1 1 100% !important;
+                width: 100% !important;
+                min-width: 0 !important;
+                margin-left: 0 !important;
+            }
+        }
+    </style>
+
+
+    <style id="salesrep-active-tab-highlight">
+        /* Match the Store Maintenance tab styling: muted inactive tabs,
+           and a selected tab that blends into the content panel. */
+        #salesmanPage .s-tabs {
+            gap: 4px !important;
+            padding: 5px 5px 0 !important;
+            border: 1px solid light-dark(var(--erp-neutral-border), #344b5d) !important;
+            border-radius: 9px 9px 0 0 !important;
+            border-bottom: 0 !important;
+            background: light-dark(var(--erp-neutral-surface), #1a2c3a) !important;
+        }
+
+            #salesmanPage .s-tabs .s-tab {
+                position: relative !important;
+                min-height: 35px !important;
+                border: 1px solid light-dark(var(--erp-neutral-border), #344b5d) !important;
+                border-bottom: 1px solid light-dark(var(--erp-neutral-border), #344b5d) !important;
+                border-radius: 6px 6px 0 0 !important;
+                background: light-dark(var(--erp-neutral-surface), #2a4050) !important;
+                color: light-dark(var(--erp-neutral-text), #ffffff) !important;
+                font-weight: 650 !important;
+                box-shadow: none !important;
+                transition: background .18s ease, color .18s ease, border-color .18s ease !important;
+            }
+
+                #salesmanPage .s-tabs .s-tab:hover:not(.active) {
+                    background: light-dark(var(--erp-selected-surface), #344e60) !important;
+                    color: light-dark(var(--erp-selected-text), #ffffff) !important;
+                    border-color: light-dark(var(--erp-selected-border), #496477) !important;
+                }
+
+                #salesmanPage .s-tabs .s-tab.active,
+                #salesmanPage .s-tabs .s-tab[aria-selected="true"] {
+                    z-index: 1 !important;
+                    background: light-dark(var(--erp-selected-surface), #1a2c3a) !important;
+                    color: light-dark(var(--erp-selected-text), #ffffff) !important;
+                    border: 1px solid #344b5d !important;
+                    border-bottom: 1px solid #1a2c3a !important;
+                    font-weight: 800 !important;
+                    box-shadow: none !important;
+                }
+
+                #salesmanPage .s-tabs .s-tab:focus-visible {
+                    outline: 2px solid #c99535 !important;
+                    outline-offset: 2px !important;
+                }
+    </style>
+
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <main class="salesman-page" id="salesmanPage">
+        <header class="s-head"><div><p class="s-eyebrow">Sales Management</p><h1>Sales Rep Maintenance</h1><p class="s-sub">Maintain sales representatives, targets and balances.</p></div><span class="s-status">● Sales representative</span></header>
+        <div class="s-toolbar">
+            <button class="s-btn s-close" data-action="close"><span class="s-icon">×</span>Close</button><button class="s-btn s-add" data-action="add"><span class="s-icon">＋</span>Add</button><button class="s-btn s-delete" data-action="delete"><span class="s-icon">▤</span>Block</button><button class="s-btn s-save" data-action="save"><span class="s-icon">▣</span>Save</button><button class="s-btn s-reject" data-action="reject"><span class="s-icon">↶</span>Reject</button><button class="s-btn" data-action="first">|◀ First</button><button class="s-btn" data-action="previous">◀ Prev</button><button class="s-btn" data-action="next">▶ Next</button><button class="s-btn" data-action="last">▶| Last</button>
+            <div class="s-search">
+                <input type="search" id="salesmanSearch" placeholder="Search sales rep..." autocomplete="off" aria-label="Search sales representative">
+                <button type="button" class="s-search-button" id="salesmanLookupButton" title="Select sales representative" aria-label="Select sales representative">⌕</button>
+            </div>
+        </div>
+        <section class="s-details">
+            <h2 class="s-section">Sales Rep Details</h2>
+            <div class="s-fields">
+                <label for="salesRepNumber">Number</label>
+                <input class="s-number" id="salesRepNumber">
+                <label for="salesRepDescription">Description</label>
+                <input id="salesRepDescription">
+            </div>
+            <label class="s-blocked"><input type="checkbox" id="salesRepBlocked">Blocked</label>
+        </section>
+        <h2 class="s-tabs-title">Sales Rep Information</h2>
+        <div class="s-tabs" role="tablist" aria-label="Sales representative information">
+            <button class="s-tab active" role="tab" aria-selected="true" data-tab="details">Details</button><button class="s-tab" role="tab" aria-selected="false" data-tab="balances">Balances</button><button class="s-tab" role="tab" aria-selected="false" data-tab="user-fields">User Fields</button>
+        </div>
+        <section class="s-panel active" id="panel-details">
+            <div class="s-table-wrap s-target-table"><table><thead><tr><th>Range</th><th>Target Amount</th><th>Commission %</th></tr></thead><tbody id="targetRows"></tbody></table></div>
+        </section>
+        <section class="s-panel" id="panel-balances">
+            <div class="s-table-wrap"><table><thead><tr><th>Period</th><th>This Year Balance</th><th>This Year Target</th><th>Last Year Balance</th></tr></thead><tbody id="balanceRows"></tbody><tfoot><tr><td>Totals</td><td id="thisBalanceTotal">R0.00</td><td id="thisTargetTotal">R0.00</td><td id="lastBalanceTotal">R0.00</td></tr></tfoot></table></div>
+        </section>
+        <section class="s-panel" id="panel-user-fields">
+            <div class="s-user-grid">
+                <div class="s-field"><label for="userField1">User Field 1</label><input id="userField1"></div><div class="s-field"><label for="userField2">User Field 2</label><input id="userField2"></div>
+                <div class="s-field"><label for="userField3">User Field 3</label><input id="userField3"></div><div class="s-field"><label for="userField4">User Field 4</label><input id="userField4"></div>
+                <div class="s-field"><label for="userField5">User Field 5</label><input id="userField5"></div><div class="s-field"><label for="userField6">User Field 6</label><input id="userField6"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="salesrepLookupOverlay" class="salesrep-lookup-overlay" aria-hidden="true">
+        <iframe id="salesrepLookupFrame" class="salesrep-lookup-frame erp-modal erp-modal-frame-surface" title="Sales representative lookup"></iframe>
+    </div>
+
+    <div id="salesmanLoadingOverlay" class="salesman-loading-overlay" role="status" aria-live="polite" aria-hidden="true">
+        <div class="salesman-loading-card">
+            <div class="salesman-loading-spinner" aria-hidden="true"></div>
+            <h2 class="salesman-loading-title">Please wait</h2>
+            <p id="salesmanLoadingMessage" class="salesman-loading-message">Loading sales representatives...</p>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const root = document.getElementById('salesmanPage');
+            if (!root || root.dataset.ready === '1') return;
+            root.dataset.ready = '1';
+
+            function getCentralApiHost() {
+                let frame = window;
+                const visited = [];
+
+                while (frame && !visited.includes(frame)) {
+                    visited.push(frame);
+                    try {
+                        if (typeof frame.apiUrl === 'function' &&
+                            typeof frame.apiFetch === "function" &&
+                            typeof frame.getApiHeaders === 'function') {
+                            return frame;
+                        }
+                        if (frame === frame.parent) break;
+                        frame = frame.parent;
+                    } catch (error) {
+                        break;
+                    }
+                }
+
+                try {
+                    const opener = window.opener;
+                    if (opener && typeof opener.apiUrl === 'function' &&
+                        typeof opener.apiFetch === "function" &&
+                        typeof opener.getApiHeaders === 'function') {
+                        return opener;
+                    }
+                } catch (error) { }
+
+                throw new Error('Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening this page.');
+            }
+
+            const API_HOST = getCentralApiHost();
+            const API = `${API_HOST.apiUrl('api').replace(/\/+$/, '')}/sales-reps`;
+
+            // Expose the central helpers to lookup pages opened inside this page.
+            if (typeof window.apiUrl !== 'function') {
+                window.apiUrl = endpoint => API_HOST.apiUrl(endpoint);
+            }
+            if (typeof window.getApiHeaders !== 'function') {
+                window.getApiHeaders = extraHeaders => API_HOST.getApiHeaders(extraHeaders || {});
+            }
+
+            const $ = id => root.querySelector('#' + id);
+            const state = { id: 0, isNew: true, original: null };
+            let canMaintain = false;
+            function syncActions() {
+                root.querySelectorAll("[data-action=add], [data-action=save], [data-action=delete]").forEach(b => { b.disabled = !canMaintain || loadingRequests > 0 || (b.dataset.action === "delete" && !state.id); b.title = !canMaintain ? "Maintenance access unavailable" : ""; });
+            }
+            const number = $('salesRepNumber');
+            const description = $('salesRepDescription');
+            const targets = $('targetRows');
+            const balanceBody = $('balanceRows');
+            const periods = ['01 - January', '02 - February', '03 - March', '04 - April', '05 - May', '06 - June', '07 - July', '08 - August', '09 - September', '10 - October', '11 - November', '12 - December', '13 - January'];
+            const money = value => Number(value || 0).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            const loadingOverlay = document.getElementById('salesmanLoadingOverlay');
+            const loadingMessage = document.getElementById('salesmanLoadingMessage');
+            let loadingRequests = 0;
+
+            function showLoading(message = 'Loading sales representatives...') {
+                if (loadingMessage) loadingMessage.textContent = message;
+                loadingRequests++; syncActions();
+                if (loadingOverlay) {
+                    loadingOverlay.classList.add('active');
+                    loadingOverlay.setAttribute('aria-hidden', 'false');
+                }
+            }
+
+            function hideLoading() {
+                loadingRequests = Math.max(0, loadingRequests - 1); syncActions();
+                if (loadingRequests === 0 && loadingOverlay) {
+                    loadingOverlay.classList.remove('active');
+                    loadingOverlay.setAttribute('aria-hidden', 'true');
+                }
+            }
+
+            async function api(path, options = {}) {
+                showLoading('Loading sales representatives...');
+                try {
+                    const headers = { ...(options.headers || {}) };
+                    if ((options.method || 'GET').toUpperCase() === 'POST') {
+                        headers['Content-Type'] = 'application/json';
+                        if (options.body == null) options = { ...options, body: JSON.stringify({}) };
+                    }
+                    const response = await API_HOST.apiFetch(API + path, { ...options, headers });
+                    let result = {};
+                    try { result = await response.json(); } catch { }
+                    if (!response.ok || result.success === false) throw new Error(result.message || `Request failed (${response.status}).`);
+                    return result;
+                } finally {
+                    hideLoading();
+                }
+            }
+            function setStatus(message) {
+                const status = root.querySelector('.s-status');
+                if (status) status.textContent = message;
+            }
+            function setNewMode() {
+                state.id = 0; state.isNew = true; state.original = null;
+                number.disabled = false; number.readOnly = false; number.value = '';
+                description.value = ''; $('salesRepBlocked').checked = false;
+                targets.querySelectorAll('input').forEach(input => input.value = '');
+                $('userField1').value = $('userField2').value = $('userField3').value = '';
+                $('userField4').value = $('userField5').value = $('userField6').value = '';
+                renderBalances({}, {}, {});
+                setStatus('● New sales representative');
+                syncActions();
+                number.focus();
+            }
+            function renderBalances(thisYear = {}, targetsByMonth = {}, lastYear = {}) {
+                balanceBody.innerHTML = '';
+                let totals = [0, 0, 0];
+                for (let i = 1; i <= 13; i++) {
+                    const values = [thisYear[`BalanceThis${String(i).padStart(2, '0')}`] || 0,
+                    targetsByMonth[`TargetThis${String(i).padStart(2, '0')}`] || 0,
+                    lastYear[`BalanceLast${String(i).padStart(2, '0')}`] || 0];
+                    values.forEach((v, j) => totals[j] += Number(v || 0));
+                    const tr = document.createElement('tr');
+                    const period = document.createElement('td'); period.textContent = periods[i - 1]; tr.append(period);
+                    values.forEach(v => { const td = document.createElement('td'); td.textContent = money(v); tr.append(td); });
+                    balanceBody.append(tr);
+                }
+                $('thisBalanceTotal').textContent = money(totals[0]);
+                $('thisTargetTotal').textContent = money(totals[1]);
+                $('lastBalanceTotal').textContent = money(totals[2]);
+            }
+            function hydrate(record) {
+                if (!record) { setNewMode(); setStatus('No sales representatives found. Click Add to create one.'); return; }
+                const get = key => record[key] ?? record[key.toLowerCase()] ?? '';
+                state.id = Number(get('ID') || 0); state.isNew = false; state.original = record;
+                number.value = get('Code'); description.value = get('Description');
+                number.disabled = true;
+                $('salesRepBlocked').checked = Number(get('Blocked') || 0) === 1;
+                for (let i = 1; i <= 5; i++) {
+                    const row = targets.rows[i - 1];
+                    if (!row) continue;
+                    const inputs = row.querySelectorAll('input');
+                    inputs[0].value = '';
+                    inputs[1].value = get(`TragetAmount${String(i).padStart(2, '0')}`) || 0;
+                    inputs[2].value = get(`TargetPer${i}`) || 0;
+                }
+                renderBalances(record, record, record);
+                setStatus(`● Sales representative ${number.value}`); syncActions();
+            }
+            function buildTargetRows() {
+                targets.innerHTML = '';
+                for (let i = 0; i < 5; i++) {
+                    const tr = document.createElement('tr');
+                    const range = document.createElement('td');
+                    const amount = document.createElement('td');
+                    const commission = document.createElement('td');
+                    const rangeInput = document.createElement('input'); rangeInput.type = 'text'; rangeInput.disabled = true; rangeInput.placeholder = '—';
+                    const amountInput = document.createElement('input'); amountInput.type = 'number'; amountInput.step = '.01'; amountInput.value = '0.00';
+                    const commissionInput = document.createElement('input'); commissionInput.type = 'number'; commissionInput.step = '.01'; commissionInput.value = '0.00';
+                    range.append(rangeInput); amount.append(amountInput); commission.append(commissionInput);
+                    tr.append(range, amount, commission); targets.append(tr);
+                }
+            }
+            async function loadById(id) { const result = await api(`/${id}`); hydrate(result.data); }
+            async function navigate(direction) {
+                if (!state.id && ['next', 'previous'].includes(direction)) direction = 'first';
+                const suffix = state.id ? `/${state.id}` : '';
+                const result = await api(`/navigate/${direction}${suffix}`);
+                canMaintain = true;
+                if (result.data) hydrate(result.data);
+                else { setNewMode(); setStatus('No sales representatives found.'); }
+            }
+            async function save() {
+                if (!canMaintain || loadingRequests) return;
+                const payload = {
+                    ID: state.isNew ? 0 : state.id,
+                    Code: number.value.trim(), Description: description.value.trim(),
+                    Blocked: $('salesRepBlocked').checked ? 1 : 0,
+
+
+
+                    TargetAmounts: Array.from(targets.rows, row => Number(row.querySelectorAll('input')[1].value || 0)),
+                    TargetPercentages: Array.from(targets.rows, row => Number(row.querySelectorAll('input')[2].value || 0))
+                };
+                if (!payload.Code || !payload.Description) { alert('Please enter both Number and Description.'); return; }
+                const result = await api('/save', { method: 'POST', body: JSON.stringify(payload) });
+                await loadById(result.id);
+                setStatus(result.message || 'Sales representative saved.');
+            }
+            async function deleteRecord() {
+                if (!canMaintain || loadingRequests) return;
+                if (!state.id) { alert('Select a saved sales representative first.'); return; }
+                if (!confirm(`Block sales representative ${number.value}? Historical records will be retained.`)) return;
+                const result = await api(`/delete/${state.id}`, { method: 'POST' });
+                await loadById(state.id); setStatus(result.message);
+            }
+            buildTargetRows();
+            syncActions();
+            root.querySelectorAll('.s-user-grid input').forEach(b => b.disabled = true);
+            root.querySelectorAll('.s-tab').forEach(tab => tab.addEventListener('click', () => {
+                root.querySelectorAll('.s-tab').forEach(t => { const active = t === tab; t.classList.toggle('active', active); t.setAttribute('aria-selected', String(active)); });
+                root.querySelectorAll('.s-panel').forEach(panel => panel.classList.toggle('active', panel.id === 'panel-' + tab.dataset.tab));
+            }));
+            root.querySelectorAll('[data-action]').forEach(btn => btn.addEventListener('click', async () => {
+                const action = btn.dataset.action;
+                try {
+                    if (action === 'close' || action === 'cancel') { root.dispatchEvent(new CustomEvent('salesman:close', { bubbles: true })); return; }
+                    if (action === 'add') { if (canMaintain && !loadingRequests) setNewMode(); return; }
+                    if (action === 'save') { await save(); return; }
+                    if (action === 'delete') { await deleteRecord(); return; }
+                    if (action === 'reject') { await navigate('first'); return; }
+                    if (['first', 'previous', 'next', 'last'].includes(action)) { await navigate(action); return; }
+                } catch (error) { console.error(error); alert(error.message || 'The operation could not be completed.'); }
+            }));
+            const lookupOverlay = document.getElementById('salesrepLookupOverlay');
+            const lookupFrame = document.getElementById('salesrepLookupFrame');
+
+            function openSalesRepLookup() {
+                if (!lookupOverlay || !lookupFrame) {
+                    alert('The sales representative lookup could not be opened.');
+                    return;
+                }
+
+                lookupFrame.src = 'salesrep.html';
+                lookupOverlay.classList.add('active');
+                lookupOverlay.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeSalesRepLookup() {
+                if (!lookupOverlay) return;
+                lookupOverlay.classList.remove('active');
+                lookupOverlay.setAttribute('aria-hidden', 'true');
+                if (lookupFrame) lookupFrame.src = 'about:blank';
+            }
+
+            async function searchAndLoadSalesRep(term) {
+                const searchTerm = String(term || '').trim();
+                if (!searchTerm) return;
+
+                $('salesmanSearch').value = searchTerm;
+                const result = await api('/list?search=' + encodeURIComponent(searchTerm));
+                if (result.data?.length) {
+                    const exact = result.data.find(r => String(r.code ?? r.Code).toLowerCase() === searchTerm.toLowerCase());
+                    await loadById((exact || result.data[0]).id);
+                } else {
+                    setStatus('No matching sales representative found.');
+                }
+            }
+
+            $('salesmanLookupButton').addEventListener('click', openSalesRepLookup);
+
+            window.addEventListener('message', async event => {
+                if (event.origin !== window.location.origin || event.source !== lookupFrame.contentWindow || !event.data) return;
+
+                if (event.data.type === 'salesrep-lookup:close') {
+                    closeSalesRepLookup();
+                    return;
+                }
+
+                if (event.data.type === 'salesrep-lookup:selected') {
+                    const selected = event.data.salesRep || {};
+                    const code = selected.code ?? selected.Code ?? '';
+                    closeSalesRepLookup();
+
+                    if (!String(code).trim()) {
+                        alert('The selected sales representative does not have a code.');
+                        return;
+                    }
+
+                    try {
+                        await searchAndLoadSalesRep(code);
+                    } catch (error) {
+                        console.error(error);
+                        alert(error.message || 'Unable to load the selected sales representative.');
+                    }
+                }
+            });
+
+            $('salesmanSearch').addEventListener('keydown', async event => {
+                if (event.key !== 'Enter') return;
+                try {
+                    await searchAndLoadSalesRep(event.currentTarget.value);
+                } catch (error) { alert(error.message); }
+            });
+
+            lookupOverlay.addEventListener('click', event => {
+                if (event.target === lookupOverlay) closeSalesRepLookup();
+            });
+            navigate('first').catch(error => { console.error(error); setNewMode(); setStatus('Unable to load sales representatives: ' + error.message); });
+        })();</script>
+</body>
+</html>

@@ -1,0 +1,2564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IQora ERP | Edit Product</title>
+    <link rel="stylesheet" href="css/productlink.css?v=2">
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy-deep: #10213b;
+            --navy-mid: #243d63;
+            --gold: #c99535;
+            --gold-light: #f7edda;
+            --page: #f2f5f9;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text: #1e293b;
+            --muted: #718096;
+            --green: #16845b;
+            --red: #c74755;
+            --control-height: 32px;
+            --radius-sm: 6px;
+            --radius-md: 9px;
+            --radius-lg: 13px;
+            --shadow-soft: 0 2px 8px rgba(22, 39, 66, .045);
+            --shadow-card: 0 4px 16px rgba(22, 39, 66, .055);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            min-height: 0;
+            overflow: hidden;
+            font: 12px "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background: var(--page);
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        .product-page {
+            min-height: 0;
+            height: 100%;
+            max-height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 16px 19px;
+            background: var(--page);
+        }
+
+        /* Page heading */
+        .p-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 15px 17px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .p-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0 0 5px;
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .p-head h1 {
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 21px;
+            line-height: 1.25;
+            font-weight: 750;
+            letter-spacing: -.35px;
+        }
+
+        .p-sub {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .p-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border: 1px solid #cce9da;
+            border-radius: 20px;
+            background: #eff9f3;
+            color: #14764f;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* Toolbar */
+        .p-toolbar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0 0;
+            padding: 8px 9px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .p-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 31px;
+            padding: 0 9px;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            background: #f4f6f9;
+            color: #34445b;
+            font-size: 11px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background .16s ease, border-color .16s ease, transform .16s ease;
+        }
+
+            .p-btn:hover {
+                background: #eaf0f7;
+                border-color: #d6dfeb;
+            }
+
+            .p-btn:active, .p-small-btn:active {
+                transform: translateY(1px);
+            }
+
+        .p-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 18px;
+            height: 18px;
+            border-radius: 5px;
+            background: #64748b;
+            color: #fff;
+            font-size: 12px;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .p-close .p-icon, .p-delete .p-icon {
+            background: var(--red);
+        }
+
+        .p-add .p-icon, .p-save .p-icon {
+            background: var(--green);
+        }
+
+        .p-reject {
+            background: #f4f5f7;
+            border-color: #e1e6ed;
+        }
+
+        .p-search {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            width: min(290px, 100%);
+            height: 32px;
+            padding: 0 3px 0 9px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            background: #fff;
+            color: var(--muted);
+            transition: border-color .15s ease, box-shadow .15s ease;
+        }
+
+            .p-search:focus-within {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 3px rgba(201, 149, 53, .12);
+            }
+
+            .p-search .p-search-lookup {
+                flex: 0 0 27px;
+                width: 27px;
+                height: 26px;
+                min-height: 26px;
+                display: inline-grid;
+                place-items: center;
+                padding: 0;
+                border: 1px solid #dbe3ed;
+                border-radius: 5px;
+                background: #f3f6fa;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 15px;
+                font-weight: 700;
+                cursor: pointer;
+            }
+
+                .p-search .p-search-lookup:hover {
+                    background: #e8eef6;
+                    border-color: #bdcadd;
+                }
+
+        .item-lookup-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 10050;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 22px;
+            background: rgba(15, 23, 42, .48);
+        }
+
+            .item-lookup-modal.show {
+                display: flex;
+            }
+
+        .item-lookup-dialog {
+            overflow: hidden;
+            border: 1px solid #dbe3ed;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 18px 55px rgba(15, 23, 42, .25);
+        }
+
+            .item-lookup-dialog iframe {
+                display: block;
+                border: 0;
+                background: #fff;
+            }
+
+        @media (max-width: 650px) {
+            .item-lookup-modal {
+                padding: 6px;
+            }
+
+            .item-lookup-dialog {
+            }
+        }
+
+        /* Consistent compact controls */
+        .product-page input,
+        .product-page select,
+        .product-page textarea {
+            width: 100%;
+            min-width: 0;
+            height: var(--control-height);
+            padding: 5px 8px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm) !important;
+            background: #fff;
+            color: var(--text);
+            outline: none;
+            box-shadow: none;
+            transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+        }
+
+            .product-page input:hover,
+            .product-page select:hover,
+            .product-page textarea:hover {
+                border-color: #aab8ca;
+            }
+
+            .product-page input:focus,
+            .product-page select:focus,
+            .product-page textarea:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 3px rgba(201, 149, 53, .13);
+            }
+
+            .product-page input:disabled,
+            .product-page input[readonly] {
+                background: #f3f6f9;
+                color: #64748b;
+                border-color: #e2e8f0;
+            }
+
+        .product-page textarea {
+            height: auto;
+            min-height: 62px;
+            resize: vertical;
+        }
+
+        .p-search input {
+            height: 28px;
+            padding-left: 2px;
+            border: 0;
+            box-shadow: none !important;
+        }
+
+            .p-search input:focus {
+                border: 0;
+            }
+
+        /* Top-level form layout */
+        .p-main-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 17px;
+            padding: 12px 0 13px;
+        }
+
+            .p-main-grid > div {
+                min-width: 0;
+                padding: 12px 13px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-lg);
+                background: var(--surface);
+                box-shadow: var(--shadow-soft);
+            }
+
+        .p-section-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0 0 10px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .p-fields {
+            display: grid;
+            grid-template-columns: 100px minmax(0, 1fr);
+            gap: 7px 9px;
+            align-items: center;
+        }
+
+            .p-fields label, .p-field label {
+                color: #52627a;
+                font-size: 11px;
+                font-weight: 600;
+            }
+
+        .p-inline {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 7px;
+            align-items: center;
+        }
+
+            .p-inline.two {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        .p-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            color: #52627a;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+            .p-check input,
+            .p-check-grid input {
+                width: 14px !important;
+                height: 14px !important;
+                min-height: 14px;
+                margin: 0;
+                padding: 0;
+                accent-color: var(--gold);
+            }
+
+        .p-actions {
+            display: flex;
+            gap: 7px;
+            margin-top: 8px;
+        }
+
+        .p-small-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 29px;
+            height: 29px;
+            padding: 0 10px;
+            border: 1px solid var(--navy);
+            border-radius: var(--radius-sm);
+            background: var(--navy);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 650;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background .15s ease, border-color .15s ease, transform .15s ease;
+        }
+
+            .p-small-btn:hover {
+                background: var(--navy-mid);
+                border-color: var(--navy-mid);
+            }
+
+            .p-small-btn.alt {
+                border-color: var(--border-strong);
+                background: #fff;
+                color: #34445b;
+            }
+
+                .p-small-btn.alt:hover {
+                    background: #f3f6fa;
+                }
+
+        /* Tabs */
+        .p-tabs-title {
+            margin: 0 0 7px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .p-tabs {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            padding: 5px 5px 0;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            background: #f5f7fa;
+            scrollbar-width: thin;
+        }
+
+        .p-tab {
+            flex: 1 0 auto;
+            min-width: 88px;
+            min-height: 34px;
+            padding: 6px 9px;
+            border: 1px solid transparent;
+            border-bottom: 2px solid transparent;
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            background: transparent;
+            color: #53627a;
+            font-size: 11px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background .15s ease, color .15s ease;
+        }
+
+            .p-tab:hover {
+                background: #eaf0f7;
+                color: light-dark(var(--erp-text), var(--navy));
+            }
+
+            .p-tab.active {
+                border-color: var(--border);
+                border-bottom: 2px solid var(--gold);
+                background: #fff;
+                color: light-dark(var(--erp-text), var(--navy));
+            }
+
+        .p-panel {
+            display: none;
+            padding: 13px 12px 10px;
+            border: 1px solid var(--border);
+            border-top: 0;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+            .p-panel.active {
+                display: block;
+            }
+
+        .p-grid-two {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 16px;
+        }
+
+        .p-card {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+            .p-card h3 {
+                margin: 0 0 10px;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 12px;
+                font-weight: 750;
+            }
+
+        .p-field {
+            display: grid;
+            grid-template-columns: 125px minmax(0, 1fr);
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 7px;
+        }
+
+            .p-field input, .p-field select {
+                max-width: 430px;
+            }
+
+        .p-field-pair-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 14px;
+            align-items: center;
+            margin-bottom: 7px;
+        }
+
+        .p-field.p-field-pair {
+            grid-template-columns: 125px minmax(0, 1fr);
+            gap: 8px;
+            margin-bottom: 0;
+            min-width: 0;
+        }
+
+        .p-field-pair-row > .p-field:nth-child(2) {
+            grid-template-columns: 70px minmax(0, 1fr);
+        }
+
+        .p-field.p-field-pair input {
+            width: 100%;
+            max-width: none;
+            min-width: 0;
+        }
+
+        .p-check-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px 13px;
+            padding: 11px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface-soft);
+        }
+
+            .p-check-grid label {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                color: #43536e;
+                font-size: 11px;
+            }
+
+        /* Tables */
+        .p-table-wrap {
+            width: 100%;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+        }
+
+        .product-page table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 11px;
+        }
+
+        .product-page th {
+            padding: 8px 9px;
+            background: var(--navy);
+            color: #fff;
+            text-align: left;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+            .product-page th:first-child {
+                border-top-left-radius: 5px;
+            }
+
+            .product-page th:last-child {
+                border-top-right-radius: 5px;
+            }
+
+        .product-page td {
+            padding: 7px 9px;
+            border-bottom: 1px solid #e7ecf2;
+            white-space: nowrap;
+        }
+
+        .product-page tbody tr:nth-child(even) {
+            background: #f7f9fb;
+        }
+
+        .product-page tbody tr:hover {
+            background: #eef4fa;
+        }
+
+        .product-page tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .product-page tfoot td {
+            background: #edf2f8;
+            font-weight: 750;
+        }
+
+        .p-table-actions {
+            display: flex;
+            gap: 7px;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+
+        .p-green {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff;
+        }
+
+            .p-green:hover {
+                background: #116b49;
+                border-color: #116b49;
+            }
+
+        .p-red {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+        }
+
+            .p-red:hover {
+                background: #a93644;
+                border-color: #a93644;
+            }
+
+        .p-reorder {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(90px, 130px));
+            gap: 9px;
+            margin-bottom: 12px;
+        }
+
+            .p-reorder label {
+                display: block;
+                margin-bottom: 5px;
+                color: #52627c;
+                font-size: 10px;
+                font-weight: 650;
+            }
+
+        .p-image-box {
+            display: grid;
+            place-items: center;
+            min-height: 250px;
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius-md);
+            background: #f8fafc;
+            color: #8793a5;
+        }
+
+            .p-image-box img {
+                display: none;
+                max-width: 100%;
+                max-height: 320px;
+                object-fit: contain;
+            }
+
+        .p-note {
+            margin: 0 0 9px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .p-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 11px 0 2px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Classification toolbar */
+        .classification-toolbar {
+            display: grid;
+            grid-template-columns: minmax(90px, 65%) auto auto;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+            width: 100%;
+        }
+
+            .classification-toolbar input,
+            .classification-toolbar select {
+                width: 100%;
+                min-width: 0;
+                max-width: none;
+            }
+
+            .classification-toolbar button {
+                height: 29px;
+                min-height: 29px;
+                min-width: 0;
+                padding: 0 9px;
+                white-space: nowrap;
+                font-size: 10px;
+            }
+
+            .classification-toolbar .classification-search {
+                width: 32px;
+                padding: 0;
+            }
+
+        fieldset.p-card {
+            min-width: 0;
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+            fieldset.p-card legend {
+                padding: 0 6px;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-weight: 700;
+            }
+
+        @media (max-width: 1100px) {
+            .p-field-pair-row {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 7px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .p-main-grid, .p-grid-two {
+                grid-template-columns: 1fr;
+            }
+
+            .p-search {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .p-reorder {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .classification-toolbar {
+                grid-template-columns: minmax(80px, 1fr) 32px;
+            }
+
+                .classification-toolbar button[data-product-link-open="true"],
+                .classification-toolbar button[data-action="alternative-barcodes"] {
+                    grid-row: 2;
+                }
+        }
+
+        @media (max-width: 560px) {
+            .product-page {
+                padding: 10px;
+            }
+
+            .p-head {
+                padding: 12px;
+                align-items: flex-start;
+            }
+
+                .p-head h1 {
+                    font-size: 18px;
+                }
+
+            .p-status {
+                display: none;
+            }
+
+            .p-fields, .p-field {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+
+            .p-check-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .p-toolbar {
+                gap: 5px;
+            }
+
+            .p-btn {
+                padding: 0 7px;
+            }
+
+            .p-field-pair-row > .p-field:nth-child(2) input {
+                width: 100%;
+                max-width: none;
+            }
+
+            .p-panel {
+                padding: 10px 8px;
+            }
+        }
+
+        /* Keep paired secondary inputs within their available column */
+        .p-field-pair-row > .p-field:nth-child(2) input {
+            width: 100%;
+            max-width: 175px;
+        }
+
+        /* Full-page loading shield */
+        .product-loading-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15, 27, 45, .34);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            cursor: wait;
+        }
+
+            .product-loading-overlay.active {
+                display: flex;
+            }
+
+        .product-loading-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 11px;
+            min-width: 245px;
+            max-width: min(360px, 92vw);
+            padding: 25px 30px;
+            border: 1px solid rgba(255,255,255,.8);
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 18px 55px rgba(15, 27, 45, .22);
+            text-align: center;
+        }
+
+        .product-loading-spinner {
+            width: 34px;
+            height: 34px;
+            border: 3px solid #e7edf4;
+            border-top-color: var(--gold);
+            border-right-color: var(--navy);
+            border-radius: 50%;
+            animation: productLoadingSpin .75s linear infinite;
+        }
+
+        .product-loading-title {
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 14px;
+            font-weight: 750;
+        }
+
+        .product-loading-message {
+            margin: 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        @keyframes productLoadingSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .product-loading-spinner {
+                animation-duration: 1.8s;
+            }
+        }
+
+        /* Prices tab: clear, editable price matrix */
+        .p-price-table {
+            width: 100%;
+            min-width: 820px;
+            table-layout: fixed;
+        }
+
+            .p-price-table th {
+                height: 36px;
+                padding: 8px 12px;
+                letter-spacing: .1px;
+            }
+
+                .p-price-table th:nth-child(1) {
+                    width: 25%;
+                }
+
+                .p-price-table th:nth-child(2),
+                .p-price-table th:nth-child(3) {
+                    width: 17%;
+                }
+
+                .p-price-table th:nth-child(4) {
+                    width: 12%;
+                }
+
+                .p-price-table th:nth-child(5) {
+                    width: 15%;
+                }
+
+                .p-price-table th:nth-child(6) {
+                    width: 14%;
+                }
+
+            .p-price-table td {
+                height: 44px;
+                padding: 6px 12px;
+                vertical-align: middle;
+            }
+
+            .p-price-table .price-description {
+                color: light-dark(var(--erp-text), var(--navy));
+                font-weight: 650;
+            }
+
+            .p-price-table .price-edit-cell {
+                padding-right: 16px;
+            }
+
+            .p-price-table .price-edit-input {
+                display: block;
+                width: 100%;
+                max-width: 190px;
+                height: 32px;
+                padding: 5px 10px;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                background: #fff;
+                color: #172b4d;
+                font-size: 11px;
+                font-weight: 600;
+                text-align: right;
+                font-variant-numeric: tabular-nums;
+                transition: border-color .15s ease, box-shadow .15s ease;
+            }
+
+                .p-price-table .price-edit-input:focus {
+                    border-color: var(--gold);
+                    outline: none;
+                    box-shadow: 0 0 0 3px rgba(201,149,53,.14);
+                }
+
+            .p-price-table .price-calculated {
+                color: #34445b;
+                font-variant-numeric: tabular-nums;
+                font-weight: 550;
+            }
+
+            .p-price-table .price-special-row {
+                background: #fffaf0 !important;
+                border-top: 1px solid #ead8b6;
+            }
+
+                .p-price-table .price-special-row .price-description {
+                    color: #8a5b12;
+                }
+
+                .p-price-table .price-special-row td {
+                    border-bottom: 0;
+                }
+
+        @media (max-width: 760px) {
+            .p-price-table {
+                min-width: 760px;
+            }
+        }
+
+        /* Product History table */
+        .history-table-wrap {
+            border-color: #dbe4ef;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(22, 39, 66, .04);
+        }
+
+        .product-page .history-table {
+            min-width: 760px;
+            font-variant-numeric: tabular-nums;
+        }
+
+            .product-page .history-table th {
+                padding: 10px 11px;
+                letter-spacing: .1px;
+            }
+
+                .product-page .history-table th:not(:first-child),
+                .product-page .history-table td:not(:first-child) {
+                    text-align: right;
+                }
+
+            .product-page .history-table td {
+                padding: 8px 11px;
+                height: 31px;
+            }
+
+            .product-page .history-table tbody tr:nth-child(even) {
+                background: #f5f8fc;
+            }
+
+            .product-page .history-table tbody tr:hover {
+                background: #edf3fa;
+            }
+
+            .product-page .history-table tfoot td {
+                padding: 10px 11px;
+                background: #edf2f8;
+                border-top: 2px solid #cbd5e1;
+                border-bottom: 0;
+                color: light-dark(var(--erp-text), var(--navy));
+            }
+
+            .product-page .history-table .history-opening-row {
+                background: #f8fafc;
+            }
+
+                .product-page .history-table .history-opening-row td:first-child {
+                    color: light-dark(var(--erp-text), var(--navy));
+                }
+
+            .product-page .history-table .history-total-row td {
+                font-weight: 750;
+            }
+            /* Non-zero stock movement quantities are visually highlighted */
+            .product-page .history-table td.history-nonzero-qty {
+                color: #1d4ed8 !important;
+                font-weight: 750 !important;
+                cursor: pointer;
+                transition: color .12s ease, background-color .12s ease;
+            }
+
+                .product-page .history-table td.history-nonzero-qty:hover {
+                    color: #1e40af !important;
+                    background: #e8f1ff !important;
+                    text-decoration: underline;
+                    text-underline-offset: 2px;
+                }
+
+
+            .product-page .history-table .history-total-row td:first-child {
+                letter-spacing: .25px;
+            }
+
+
+        /* Compact Prices grid - spreadsheet-style editing */
+        .p-price-table {
+            width: 100%;
+            min-width: 760px;
+            table-layout: fixed;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 11px;
+        }
+
+            .p-price-table thead th {
+                height: 34px;
+                padding: 7px 12px;
+                background: #172d50;
+                color: #fff;
+                font-weight: 700;
+                border-bottom: 1px solid #d7e1ee;
+            }
+
+                .p-price-table thead th:first-child {
+                    width: 26%;
+                    text-align: left;
+                }
+
+                .p-price-table thead th:nth-child(2),
+                .p-price-table thead th:nth-child(3) {
+                    width: 17%;
+                    text-align: right;
+                }
+
+                .p-price-table thead th:nth-child(4) {
+                    width: 12%;
+                }
+
+                .p-price-table thead th:nth-child(5) {
+                    width: 14%;
+                }
+
+                .p-price-table thead th:nth-child(6) {
+                    width: 14%;
+                }
+
+            .p-price-table tbody td {
+                height: 34px;
+                padding: 4px 12px;
+                vertical-align: middle;
+                border-bottom: 1px solid #e5ebf3;
+                background: #fff;
+            }
+
+            .p-price-table tbody tr:nth-child(even) td {
+                background: #f5f8fc;
+            }
+
+            .p-price-table tbody tr:hover td {
+                background: #edf4fc;
+            }
+
+            .p-price-table .price-description {
+                color: #183253;
+                font-weight: 650;
+                text-align: left;
+            }
+
+            .p-price-table .price-grid-editable {
+                width: 1%;
+                white-space: nowrap;
+                text-align: right;
+                color: #183253;
+                font-variant-numeric: tabular-nums;
+                font-weight: 600;
+                cursor: text;
+                outline: none;
+                border-left: 1px solid transparent;
+                border-right: 1px solid transparent;
+                transition: background .12s ease, border-color .12s ease, box-shadow .12s ease;
+            }
+
+                .p-price-table .price-grid-editable:hover {
+                    background: #eef5ff !important;
+                    border-left-color: #d5e2f3;
+                    border-right-color: #d5e2f3;
+                }
+
+                .p-price-table .price-grid-editable:focus {
+                    background: #fff !important;
+                    border: 1px solid #c99535;
+                    box-shadow: inset 0 0 0 1px rgba(201,149,53,.15);
+                    border-radius: 4px;
+                }
+
+            .p-price-table .price-grid-dirty {
+                background: #fff8e8 !important;
+            }
+
+            .p-price-table .price-calculated {
+                text-align: right;
+                color: #52647c;
+                font-variant-numeric: tabular-nums;
+                font-weight: 500;
+                cursor: default;
+                user-select: none;
+            }
+
+            .p-price-table .price-special-row td {
+                background: #fff8ec !important;
+                border-top: 1px solid #ead9b8;
+                border-bottom: 0;
+            }
+
+            .p-price-table .price-special-row .price-description {
+                color: #8a5b12;
+                font-weight: 750;
+            }
+
+            .p-price-table .price-special-row .price-grid-editable {
+                color: #8a5b12;
+            }
+
+        .p-table-wrap {
+            border: 1px solid #dce5f0;
+            border-radius: 9px;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        @media (max-width: 760px) {
+            .p-price-table {
+                min-width: 700px;
+            }
+        }
+
+
+        /* Prices grid alignment and special-date layout */
+        .p-price-table {
+            width: 100%;
+            min-width: 760px;
+            table-layout: fixed;
+        }
+
+            .p-price-table thead th,
+            .p-price-table tbody td {
+                box-sizing: border-box;
+            }
+
+                .p-price-table thead th:nth-child(1),
+                .p-price-table tbody td:nth-child(1) {
+                    width: 30%;
+                    text-align: left;
+                }
+
+                .p-price-table thead th:nth-child(2),
+                .p-price-table tbody td:nth-child(2),
+                .p-price-table thead th:nth-child(3),
+                .p-price-table tbody td:nth-child(3) {
+                    width: 16%;
+                    text-align: right;
+                }
+
+                .p-price-table thead th:nth-child(4),
+                .p-price-table tbody td:nth-child(4) {
+                    width: 12%;
+                    text-align: right;
+                }
+
+                .p-price-table thead th:nth-child(5),
+                .p-price-table tbody td:nth-child(5) {
+                    width: 13%;
+                    text-align: right;
+                }
+
+                .p-price-table thead th:nth-child(6),
+                .p-price-table tbody td:nth-child(6) {
+                    width: 13%;
+                    text-align: right;
+                }
+
+                .p-price-table thead th:nth-child(n+2) {
+                    padding-right: 16px;
+                }
+
+                .p-price-table tbody td:nth-child(n+2) {
+                    padding-right: 16px;
+                    font-variant-numeric: tabular-nums;
+                }
+
+        /* Keep the existing value for API/database compatibility,
+           but remove Special Type from the visible form. */
+        #panel-prices .p-special-type-hidden {
+            display: none !important;
+        }
+
+        #panel-prices .p-special-dates {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 18px;
+            margin-top: 12px;
+            padding: 12px 14px;
+            border: 1px solid #e1e8f1;
+            border-radius: 9px;
+            background: #f8fafc;
+        }
+
+        #panel-prices .p-special-date-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            min-width: 0;
+        }
+
+            #panel-prices .p-special-date-field label {
+                color: #40536d;
+                font-size: 10px;
+                font-weight: 700;
+            }
+
+            #panel-prices .p-special-date-field input {
+                width: 100%;
+                min-width: 0;
+                height: 34px;
+                padding: 6px 10px;
+                border: 1px solid #cbd7e6;
+                border-radius: 6px;
+                background: #fff;
+                color: #183253;
+                font-size: 11px;
+                box-sizing: border-box;
+            }
+
+                #panel-prices .p-special-date-field input:focus {
+                    outline: none;
+                    border-color: #c99535;
+                    box-shadow: 0 0 0 3px rgba(201,149,53,.12);
+                }
+
+        @media (max-width: 640px) {
+            #panel-prices .p-special-dates {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+
+
+        /* Recipe component grid */
+        #panel-recipe .p-note {
+            line-height: 1.45;
+        }
+
+        #recipeRows tr {
+            cursor: pointer;
+        }
+
+            #recipeRows tr.recipe-selected {
+                background: #fff3d8 !important;
+            }
+
+        #recipeRows input.recipe-edit {
+            width: 100%;
+            max-width: 110px;
+            height: 28px;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        #recipeTotal {
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 800;
+        }
+
+
+        /* Professional acknowledgement notification modal */
+        .app-notifications {
+            position: relative;
+            z-index: 21000
+        }
+
+        .app-notification-modal[hidden] {
+            display: none !important
+        }
+
+        .app-notification-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 21000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15,29,52,.48);
+            backdrop-filter: blur(3px)
+        }
+
+        .app-notification-card {
+            background: #fff;
+            border: 1px solid #e4eaf2;
+            border-radius: 14px;
+            box-shadow: 0 24px 70px rgba(15,29,52,.28);
+            overflow: hidden;
+            animation: notification-pop .18s ease-out
+        }
+
+        .app-notification-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 20px 22px 12px
+        }
+
+        .app-notification-icon {
+            width: 38px;
+            height: 38px;
+            flex: 0 0 38px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #eaf2ff;
+            color: #2563eb;
+            font-size: 19px;
+            font-weight: 800
+        }
+
+        .app-notification-modal[data-type=success] .app-notification-icon {
+            background: #e8f7f0;
+            color: #0f9f6e
+        }
+
+        .app-notification-modal[data-type=error] .app-notification-icon {
+            background: #fff0f0;
+            color: #dc4455
+        }
+
+        .app-notification-modal[data-type=warning] .app-notification-icon {
+            background: #fff6e5;
+            color: #c78312
+        }
+
+        .app-notification-title {
+            margin: 0;
+            color: #172b4d;
+            font-size: 16px;
+            font-weight: 750
+        }
+
+        .app-notification-message {
+            padding: 0 22px 20px 72px;
+            color: #52627a;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap
+        }
+
+        .app-notification-footer {
+            display: flex;
+            justify-content: flex-end;
+            padding: 13px 20px;
+            background: #f7f9fc;
+            border-top: 1px solid #e8edf4
+        }
+
+        .app-notification-ok {
+            min-width: 88px;
+            border: 0;
+            border-radius: 7px;
+            padding: 9px 20px;
+            background: #172f59;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+            .app-notification-ok:hover {
+                background: #234579
+            }
+
+            .app-notification-ok:focus-visible {
+                outline: 3px solid #93b9f5;
+                outline-offset: 2px
+            }
+
+        body.notification-modal-open {
+            overflow: hidden
+        }
+
+        @keyframes notification-pop {
+            from {
+                opacity: 0;
+                transform: translateY(8px) scale(.98)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .app-notification-card {
+                animation: none
+            }
+        }
+
+        /* Global stock quantities picker - aligned with the customer listing dialog */
+        .global-stock-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 12000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(25,35,50,.56);
+            backdrop-filter: blur(2px)
+        }
+
+            .global-stock-modal[hidden] {
+                display: none !important
+            }
+
+        .global-stock-dialog {
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #d7e0ec;
+            border-top: 4px solid #c99535;
+            border-radius: 11px;
+            background: #fff;
+            box-shadow: 0 20px 55px rgba(10,25,48,.25);
+            padding: 0 9px 8px
+        }
+
+        .global-stock-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 5px 9px 7px;
+            border-bottom: 1px solid #dce4ee;
+            background: #fff;
+            min-height: 43px
+        }
+
+        .global-stock-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0
+        }
+
+        .global-stock-icon {
+            display: grid;
+            place-items: center;
+            width: 29px;
+            height: 29px;
+            border-radius: 7px;
+            background: #f7edda;
+            color: #9a6b1e;
+            font-size: 15px
+        }
+
+        .global-stock-head h2 {
+            margin: 0;
+            color: #172b4d;
+            font-size: 13px;
+            font-weight: 750
+        }
+
+        .global-stock-subtitle {
+            margin: 2px 0 0;
+            color: #718096;
+            font-size: 9px;
+            letter-spacing: .55px;
+            text-transform: uppercase
+        }
+
+        .global-stock-close {
+            width: 28px;
+            height: 28px;
+            border: 1px solid #dce4ee;
+            border-radius: 6px;
+            background: #fff;
+            color: #52627a;
+            font-size: 18px;
+            cursor: pointer
+        }
+
+        .global-stock-searchbar {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 9px 8px
+        }
+
+        .global-stock-searchbox {
+            position: relative;
+            flex: 1;
+            min-width: 0
+        }
+
+            .global-stock-searchbox input {
+                width: 100%;
+                height: 32px;
+                padding: 0 34px 0 10px;
+                border: 1px solid #cbd5e1;
+                border-radius: 7px;
+                background: #fff;
+                color: #263a59;
+                font-size: 11px;
+                outline: none
+            }
+
+                .global-stock-searchbox input:focus {
+                    border-color: #8ca4c5;
+                    box-shadow: 0 0 0 2px rgba(40,75,120,.08)
+                }
+
+        .global-stock-search-icon {
+            position: absolute;
+            right: 11px;
+            top: 7px;
+            color: #718096;
+            font-size: 15px;
+            pointer-events: none
+        }
+
+        .global-stock-count {
+            white-space: nowrap;
+            color: #718096;
+            font-size: 10px
+        }
+
+        .global-stock-meta {
+            display: none
+        }
+
+        .global-stock-table-wrap {
+            flex: 1;
+            min-height: 0;
+            overflow: auto;
+            margin: 0 9px 8px;
+            border: 1px solid #dce4ee;
+            border-radius: 7px;
+            background: #fff
+        }
+
+        .global-stock-table {
+            width: 100%;
+            min-width: 980px;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 11px;
+            font-variant-numeric: tabular-nums
+        }
+
+            .global-stock-table th {
+                position: sticky;
+                top: 0;
+                z-index: 1;
+                padding: 9px 9px;
+                background: #edf2f8;
+                color: #172b4d;
+                text-align: left;
+                white-space: nowrap;
+                font-size: 10px;
+                font-weight: 750;
+                border-bottom: 1px solid #cbd5e1
+            }
+
+            .global-stock-table td {
+                padding: 7px 9px;
+                border-bottom: 1px solid #e8edf3;
+                white-space: nowrap;
+                color: #233653
+            }
+
+            .global-stock-table tbody tr:nth-child(even) {
+                background: #f8fafc
+            }
+
+            .global-stock-table tbody tr:hover {
+                background: #edf3fa
+            }
+
+            .global-stock-table tbody tr.selected {
+                background: #e7eef8
+            }
+
+            .global-stock-table td.num {
+                text-align: right;
+                font-variant-numeric: tabular-nums
+            }
+
+            .global-stock-table tfoot td {
+                position: sticky;
+                bottom: 0;
+                background: #edf2f8;
+                color: #172b4d;
+                font-weight: 750;
+                border-top: 1px solid #cbd5e1
+            }
+
+        .global-stock-status {
+            padding: 4px 9px;
+            color: inherit;
+            font-size: 11px;
+        }
+
+        .global-stock-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 0 9px 2px;
+            min-height: 39px;
+            background: #f8fafc
+        }
+
+        .global-stock-hint {
+            color: #718096;
+            font-size: 10px
+        }
+
+        .global-stock-paging {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #172b4d;
+            font-size: 10px
+        }
+
+        .global-stock-page-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid #dce4ee;
+            border-radius: 6px;
+            background: #fff;
+            color: #52627a;
+            cursor: pointer
+        }
+
+            .global-stock-page-btn:disabled {
+                opacity: .4;
+                cursor: default
+            }
+
+        .global-stock-done {
+            min-width: 84px;
+            height: 31px;
+            padding: 0 13px;
+            border: 1px solid #172b4d;
+            border-radius: 6px;
+            background: #172b4d;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .global-stock-empty {
+            text-align: center !important;
+            color: #718096 !important;
+            padding: 30px !important
+        }
+
+        @media(max-width:650px) {
+            .global-stock-dialog {
+            }
+
+            .global-stock-footer {
+                flex-wrap: wrap
+            }
+
+            .global-stock-hint {
+                width: 100%
+            }
+
+            .global-stock-searchbar {
+                align-items: stretch
+            }
+
+            .global-stock-count {
+                align-self: center
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <!-- Theme-aware styling for the product status badge and toolbar search. -->
+    <style id="product-theme-control-fixes">
+        /* Dark mode: match the navy/slate surfaces used by the workspace. */
+        body:not(.light) .product-page .p-status,
+        body.dark .product-page .p-status {
+            background: light-dark(var(--erp-surface), #1c3040) !important;
+            border: 1px solid light-dark(var(--erp-border), #385064) !important;
+            color: light-dark(var(--erp-text), #f1f5f9) !important;
+            opacity: 1 !important;
+        }
+
+        body:not(.light) .product-page .p-search,
+        body.dark .product-page .p-search {
+            background: light-dark(var(--erp-input), #243847) !important;
+            border: 1px solid light-dark(var(--erp-border), #40586a) !important;
+            color: light-dark(var(--erp-text), #e8eef5) !important;
+        }
+
+            body:not(.light) .product-page .p-search input,
+            body.dark .product-page .p-search input {
+                background: transparent !important;
+                color: light-dark(var(--erp-text), #f1f5f9) !important;
+                border: 0 !important;
+                box-shadow: none !important;
+                opacity: 1 !important;
+            }
+
+                body:not(.light) .product-page .p-search input::placeholder,
+                body.dark .product-page .p-search input::placeholder {
+                    color: light-dark(var(--erp-muted), #b8c6d3) !important;
+                    opacity: 1 !important;
+                }
+
+            body:not(.light) .product-page .p-search .p-search-lookup,
+            body.dark .product-page .p-search .p-search-lookup {
+                background: light-dark(var(--erp-input), #30495b) !important;
+                border: 1px solid #496477 !important;
+                color: light-dark(var(--erp-text), #ffffff) !important;
+            }
+
+                body:not(.light) .product-page .p-search .p-search-lookup:hover,
+                body.dark .product-page .p-search .p-search-lookup:hover {
+                    background: light-dark(var(--erp-input), #3b566a) !important;
+                    border-color: #c99535 !important;
+                    color: light-dark(var(--erp-warning-text), #f5c76b) !important;
+                }
+
+        /* Light mode: retain the clean white controls and dark readable text. */
+        body.light .product-page .p-status {
+            background: #eff9f3 !important;
+            border: 1px solid #cce9da !important;
+            color: #14764f !important;
+            opacity: 1 !important;
+        }
+
+        body.light .product-page .p-search {
+            background: #ffffff !important;
+            border: 1px solid #cbd5e1 !important;
+            color: #1e293b !important;
+        }
+
+            body.light .product-page .p-search input {
+                background: transparent !important;
+                color: #1e293b !important;
+                border: 0 !important;
+                box-shadow: none !important;
+            }
+
+                body.light .product-page .p-search input::placeholder {
+                    color: #718096 !important;
+                    opacity: 1 !important;
+                }
+
+            body.light .product-page .p-search .p-search-lookup {
+                background: #f3f6fa !important;
+                border: 1px solid #dbe3ed !important;
+                color: #172b4d !important;
+            }
+
+                body.light .product-page .p-search .p-search-lookup:hover {
+                    background: #e8eef6 !important;
+                    border-color: #bdcadd !important;
+                    color: #172b4d !important;
+                }
+    </style>
+
+    <style id="product-store-link-dark-fix">
+        /* Store Linking modal dark-theme corrections */
+        body:not(.light) .product-link-modal .product-link-dialog {
+            background: light-dark(var(--erp-surface), #182b39) !important;
+            color: light-dark(var(--erp-text), #f1f5f9) !important;
+            border: 1px solid light-dark(var(--erp-border), #40586a) !important;
+            border-top: 3px solid #c99535 !important;
+            box-shadow: 0 22px 60px rgba(0,0,0,.48) !important;
+        }
+
+        body:not(.light) .product-link-modal .product-link-head,
+        body:not(.light) .product-link-modal .product-link-searchbar,
+        body:not(.light) .product-link-modal .product-link-footer {
+            background: light-dark(var(--erp-input), #1b3040) !important;
+            color: light-dark(var(--erp-text), #f1f5f9) !important;
+            border-color: light-dark(var(--erp-border), #405365) !important;
+        }
+
+        body:not(.light) .product-link-modal #productLinkTitle,
+        body:not(.light) .product-link-modal .product-link-subtitle {
+            color: light-dark(var(--erp-text), #f8fafc) !important;
+            opacity: 1 !important;
+        }
+
+        body:not(.light) .product-link-modal .product-link-title-icon {
+            display: inline-grid !important;
+            place-items: center !important;
+            width: 30px !important;
+            height: 30px !important;
+            flex: 0 0 30px !important;
+            border-radius: 7px !important;
+            background: light-dark(var(--erp-surface), #30495b) !important;
+            border: 1px solid #526b7e !important;
+            color: light-dark(var(--erp-warning-text), #f5c76b) !important;
+        }
+
+        body:not(.light) .product-link-modal .product-link-close {
+            background: light-dark(var(--erp-surface), #263d4d) !important;
+            border: 1px solid light-dark(var(--erp-border), #496174) !important;
+            color: light-dark(var(--erp-text), #f8fafc) !important;
+        }
+
+        body:not(.light) .product-link-modal .product-link-searchbox {
+            background: light-dark(var(--erp-input), #243b4b) !important;
+            border: 1px solid light-dark(var(--erp-border), #496174) !important;
+            border-radius: 7px !important;
+        }
+
+            body:not(.light) .product-link-modal .product-link-searchbox input {
+                background: transparent !important;
+                color: light-dark(var(--erp-text), #f8fafc) !important;
+                border: 0 !important;
+                box-shadow: none !important;
+            }
+
+                body:not(.light) .product-link-modal .product-link-searchbox input::placeholder {
+                    color: light-dark(var(--erp-muted), #b8c7d3) !important;
+                    opacity: 1 !important;
+                }
+
+        body:not(.light) .product-link-modal .product-link-search-icon,
+        body:not(.light) .product-link-modal .product-link-total {
+            color: light-dark(var(--erp-muted), #d5e0e8) !important;
+            opacity: 1 !important;
+        }
+
+        body:not(.light) .product-link-modal .product-link-table-wrap {
+            background: light-dark(var(--erp-surface), #182b39) !important;
+            border: 1px solid light-dark(var(--erp-border), #40586a) !important;
+        }
+
+        body:not(.light) .product-link-modal .product-link-table {
+            background: light-dark(var(--erp-surface), #1b3040) !important;
+            color: light-dark(var(--erp-text), #f1f5f9) !important;
+        }
+
+            body:not(.light) .product-link-modal .product-link-table thead th {
+                background: light-dark(var(--erp-surface), #263e4e) !important;
+                color: light-dark(var(--erp-text), #fff) !important;
+                border-bottom: 1px solid #526a7b !important;
+            }
+
+            body:not(.light) .product-link-modal .product-link-table tbody td {
+                background: light-dark(var(--erp-surface), #1b3040) !important;
+                color: light-dark(var(--erp-text), #edf3f8) !important;
+                border-bottom: 1px solid light-dark(var(--erp-border), #344b5b) !important;
+            }
+
+            body:not(.light) .product-link-modal .product-link-table tbody tr:nth-child(even) td {
+                background: light-dark(var(--erp-surface), #203747) !important;
+            }
+
+            body:not(.light) .product-link-modal .product-link-table tbody tr:hover td {
+                background: light-dark(var(--erp-surface-raised), #2b4658) !important;
+            }
+
+        body:not(.light) .product-link-modal .product-link-empty {
+            color: light-dark(var(--erp-muted), #bdcbd6) !important;
+        }
+
+        body:not(.light) .product-link-modal input[type=checkbox] {
+            accent-color: #d6a441 !important;
+            width: 15px !important;
+            height: 15px !important;
+            cursor: pointer;
+        }
+
+        body:not(.light) .product-link-modal .product-link-status {
+            display: flex !important;
+            align-items: center !important;
+            gap: 10px !important;
+            min-height: 38px !important;
+            padding: 8px 12px !important;
+            margin: 0 10px 8px !important;
+            border: 1px solid light-dark(var(--erp-border), #40586a) !important;
+            border-radius: 6px !important;
+            background: light-dark(var(--erp-surface), #223949) !important;
+            color: light-dark(var(--erp-text), #e8eef4) !important;
+            opacity: 1 !important;
+        }
+
+        body:not(.light) .product-link-modal .product-link-item-label,
+        body:not(.light) .product-link-modal .product-link-item-label strong,
+        body:not(.light) .product-link-modal .product-link-message,
+        body:not(.light) .product-link-modal #productLinkSelectedCount {
+            color: light-dark(var(--erp-text), #f1f5f9) !important;
+            opacity: 1 !important;
+        }
+
+        body:not(.light) .product-link-modal .product-link-message {
+            color: light-dark(var(--erp-muted), #cbd8e2) !important;
+        }
+
+        body:not(.light) .product-link-modal .product-link-btn {
+            border: 1px solid light-dark(var(--erp-border), #496174) !important;
+            color: light-dark(var(--erp-text), #f8fafc) !important;
+        }
+
+            body:not(.light) .product-link-modal .product-link-btn.purple {
+                background: light-dark(var(--erp-surface), #30495b) !important;
+            }
+
+            body:not(.light) .product-link-modal .product-link-btn.primary {
+                background: #147db5 !important;
+                border-color: #168ac7 !important;
+            }
+
+            body:not(.light) .product-link-modal .product-link-btn.cancel {
+                background: light-dark(var(--erp-surface), #263d4d) !important;
+            }
+
+            body:not(.light) .product-link-modal .product-link-btn:hover {
+                filter: brightness(1.12);
+            }
+
+        body.light .product-link-modal .product-link-status {
+            color: #1e293b !important;
+            opacity: 1 !important;
+        }
+
+        body.light .product-link-modal .product-link-message,
+        body.light .product-link-modal #productLinkSelectedCount {
+            color: #334155 !important;
+            opacity: 1 !important;
+        }
+    </style>
+
+    <link rel="stylesheet" href="css/erp-modal.css">
+    <style id="product-toolbar-search-refinement">
+        body .product-page .p-toolbar .p-search {
+            display: flex;
+            align-items: center;
+            flex: 0 1 330px;
+            width: 330px;
+            max-width: 100%;
+            min-width: 0;
+            height: 32px;
+            padding: 0 4px 0 11px;
+            gap: 4px;
+            border-radius: 7px !important;
+            box-shadow: none !important;
+        }
+
+            body .product-page .p-toolbar .p-search:focus-within {
+                border-color: var(--gold) !important;
+                box-shadow: 0 0 0 2px rgba(201,149,53,.13) !important;
+            }
+
+            body .product-page .p-toolbar .p-search #productSearch {
+                flex: 1 1 0;
+                width: 0;
+                min-width: 0;
+                height: 100%;
+                padding: 0;
+                border: none !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                outline: none;
+            }
+
+            body .product-page .p-toolbar .p-search #productSearchLookup {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex: 0 0 30px;
+                width: 30px;
+                height: 28px;
+                min-height: 0;
+                padding: 0;
+                border: none !important;
+                background: transparent !important;
+                box-shadow: none !important;
+                border-radius: 5px;
+                color: inherit !important;
+                cursor: pointer;
+            }
+
+                body .product-page .p-toolbar .p-search #productSearchLookup:hover {
+                    color: var(--gold) !important;
+                }
+
+                body .product-page .p-toolbar .p-search #productSearchLookup:focus-visible {
+                    outline: 2px solid var(--gold);
+                    outline-offset: -3px;
+                }
+
+        @media (max-width: 900px) {
+            body .product-page .p-toolbar .p-search {
+                flex: 1 1 100%;
+                width: 100%;
+                margin-left: 0;
+            }
+        }
+    </style>
+    <style id="product-search-single-outline">
+        /* One border on the search container; no nested focus rings. */
+        html body .product-page .p-toolbar .p-search,
+        html body .product-page .p-toolbar .p-search:focus-within {
+            border: 1px solid var(--erp-border, var(--border-strong)) !important;
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+            html body .product-page .p-toolbar .p-search:focus-within {
+                border-color: var(--gold) !important;
+            }
+
+            html body .product-page .p-toolbar .p-search #productSearch,
+            html body .product-page .p-toolbar .p-search #productSearchLookup {
+                border: 0 !important;
+                outline: none !important;
+                box-shadow: none !important;
+                background: transparent !important;
+            }
+
+                html body .product-page .p-toolbar .p-search #productSearchLookup:focus-visible {
+                    color: var(--gold) !important;
+                }
+    </style>
+    <style id="product-page-focus-border-only">
+        /* Page-wide focus treatment, including dialogs and editable grids. */
+        html body :is(input, select, textarea, button, [contenteditable], [tabindex], a):is(:focus, :focus-visible),
+        html body :is(.p-search, .global-stock-searchbox):focus-within {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        html body :is(input, select, textarea, [contenteditable]):not(:disabled):focus,
+        html body button:not(:disabled):focus-visible {
+            border-color: var(--gold, #c99535) !important;
+        }
+
+        html body .p-price-table .price-grid-editable:focus {
+            outline: none !important;
+            box-shadow: none !important;
+            border-color: var(--gold) !important;
+            border-radius: 0;
+        }
+
+        html body .p-search:focus-within,
+        html body .global-stock-searchbox:focus-within {
+            border-color: var(--gold) !important;
+        }
+
+        html body .product-page .p-toolbar .p-search #productSearch,
+        html body .product-page .p-toolbar .p-search #productSearchLookup {
+            border: 0 !important;
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        html body .p-search button:focus-visible,
+        html body a:focus-visible {
+            color: var(--gold) !important;
+        }
+        /* Override shared theme focus rules even on nested controls. */
+        html body *:focus, html body *:focus-visible, html body *:focus-within {
+            outline: none !important;
+        }
+    </style>
+    <style>
+        .history-drill-link {
+            font: inherit;
+            font-weight: 600;
+            color: inherit;
+            background: none;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px
+        }
+
+            .history-drill-link:hover, .history-drill-link:focus-visible {
+                color: var(--gold)
+            }
+    </style>
+    <style>
+        /* Details tab: align full-width controls with the paired input rows. */
+        #panel-details .p-grid-two > div:first-child > .p-field > select,
+        #panel-details .p-grid-two > div:first-child > .p-field > input,
+        #panel-details .p-grid-two > div:first-child .p-field-pair-row input,
+        #panel-details #eslId,
+        #panel-details #eslTemplate,
+        #panel-details #kitchenPrinter,
+        #panel-details #creationDate,
+        #panel-details #modifiedDate {
+            width: 100%;
+            max-width: none;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <main class="product-page" id="productPage">
+        <header class="p-head"><div><p class="p-eyebrow">Inventory Management</p><h1>Edit Product</h1><p class="p-sub">Maintain product details, pricing, supplier referrals, stock levels and item settings.</p></div><span class="p-status">● Product record</span></header>
+        <div class="p-toolbar">
+            <button class="p-btn p-close" data-action="close"><span class="p-icon">×</span>Close</button><button class="p-btn p-add" data-action="add"><span class="p-icon">＋</span>Add</button><button class="p-btn p-delete" data-action="delete"><span class="p-icon">▤</span>Delete</button><button class="p-btn p-save" data-action="save"><span class="p-icon">▣</span>Save</button><button class="p-btn p-reject" data-action="reject"><span class="p-icon">↶</span>Reject</button><button class="p-btn" data-action="first">|◀ First</button><button class="p-btn" data-action="previous">◀ Prev</button><button class="p-btn" data-action="next">▶ Next</button><button class="p-btn" data-action="last">▶| Last</button><div class="p-search"><input id="productSearch" type="search" placeholder="Search item code or description..." autocomplete="off"><button type="button" class="p-search-lookup" id="productSearchLookup" title="Browse inventory items" aria-label="Browse inventory items"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg></button></div>
+        </div>
+        <section class="p-main-grid">
+            <div>
+                <h2 class="p-section-title">Product Details</h2><div class="p-fields">
+                    <label for="itemCode">Item Code</label><div class="p-inline"><input id="itemCode" value=""><label class="p-check"><input type="checkbox" id="blocked">Blocked</label></div>
+                    <label for="description1">Description 1</label><input id="description1" value="">
+                    <label for="description2">Description 2</label><input id="description2">
+
+
+                    <label for="store">Store</label>
+
+                    <div class="p-inline">
+                        <select id="store" name="store"></select>
+
+                        <button class="p-small-btn" data-action="global-stock">
+                            Global Stock Quantities
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h2 class="p-section-title">Categories</h2><div class="p-fields">
+
+                    <label for="category">1st Category</label>
+                    <select id="comboCatMain">
+                        <option value="">Loading main categories...</option>
+                    </select>
+
+                    <label for="category2">2nd Category</label>
+                    <select id="comboCatSub">
+                        <option value="">Select second category</option>
+                    </select>
+
+                    <label for="category3">3rd Category</label>
+                    <select id="comboCatLast">
+                        <option value="">Select third category</option>
+                    </select>
+
+                    <label for="comboCatFourth">4th Category</label>
+                    <div class="classification-toolbar">
+                        <select id="comboCatFourth">
+                            <option value="">Loading fourth categories...</option>
+                        </select>
+                        <button type="button" class="p-small-btn" data-product-link-open="true">Active Stores</button>
+                        <button type="button" class="p-small-btn alt" data-action="alternative-barcodes">Alternative Barcodes</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <h2 class="p-tabs-title">Product Information</h2>
+        <nav class="p-tabs" role="tablist" aria-label="Product information tabs">
+            <button class="p-tab active" role="tab" aria-selected="true" data-tab="details">Details</button><button class="p-tab" role="tab" aria-selected="false" data-tab="prices">Prices</button><button class="p-tab" role="tab" aria-selected="false" data-tab="referrals">Referrals</button><button class="p-tab" role="tab" aria-selected="false" data-tab="dimensions">Dimensions</button><button class="p-tab" role="tab" aria-selected="false" data-tab="reorder">Reorder</button><button class="p-tab" role="tab" aria-selected="false" data-tab="user-fields">User Fields</button><button class="p-tab" role="tab" aria-selected="false" data-tab="recipe">Recipe</button><button class="p-tab" role="tab" aria-selected="false" data-tab="lot-item">Lot Item</button><button class="p-tab" role="tab" aria-selected="false" data-tab="history">History</button><button class="p-tab" role="tab" aria-selected="false" data-tab="image">Image</button><button class="p-tab" role="tab" aria-selected="false" data-tab="serial">Serial Numbers</button><button class="p-tab" role="tab" aria-selected="false" data-tab="nfe">Brazil NFe</button>
+        </nav>
+        <section class="p-panel active" id="panel-details">
+            <div class="p-grid-two">
+                <div>
+                    <div class="p-field">
+                        <label for="productGroup">Group</label>
+                        <select id="productGroup">
+                            <option value="">Select store first</option>
+                        </select>
+                    </div>
+
+                    <div class="p-field-pair-row">
+                        <div class="p-field p-field-pair">
+                            <label for="barcode">Barcode</label>
+                            <input id="barcode">
+                        </div>
+                        <div class="p-field p-field-pair">
+                            <label for="binNumber">Bin Number</label>
+                            <input id="binNumber">
+                        </div>
+                    </div>
+
+                    <div class="p-field-pair-row">
+                        <div class="p-field p-field-pair">
+                            <label for="unit">Unit</label>
+                            <input id="unit">
+                        </div>
+                        <div class="p-field p-field-pair">
+                            <label for="netMass">Net Mass</label>
+                            <input id="netMass" type="number" step=".001" value="0.01">
+                        </div>
+                    </div>
+
+                    <div class="p-field-pair-row">
+                        <div class="p-field p-field-pair">
+                            <label for="countryOrigin">Country Org</label>
+                            <input id="countryOrigin">
+                        </div>
+                        <div class="p-field p-field-pair">
+                            <label for="lastCost">Last Cost</label>
+                            <input id="lastCost" type="text" inputmode="decimal" value="0.01" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <!--mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm-->
+                    <div class="p-field-pair-row">
+                        <div class="p-field p-field-pair">
+                            <label for="rowNumber">Row No.</label>
+                            <input id="rowNumber">
+                        </div>
+                        <div class="p-field p-field-pair">
+                            <label for="averageCost">Average Cost</label>
+                            <input id="averageCost" value="0.00" disabled>
+                        </div>
+                    </div>
+
+                    <div class="p-field-pair-row">
+                        <div class="p-field p-field-pair">
+                            <label for="shelfNumber">Shelf No.</label>
+                            <input id="shelfNumber">
+                        </div>
+                        <div class="p-field p-field-pair">
+                            <label for="shelfLife">Shelf Life (Days)</label>
+                            <input id="shelfLife" type="number">
+                        </div>
+                    </div>
+
+                    <div class="p-field-pair-row">
+                        <div class="p-field p-field-pair">
+                            <label for="lastInvoiced">Last Invoiced</label>
+                            <input id="lastInvoiced" type="date" value="2000-01-01" disabled>
+                        </div>
+                        <div class="p-field p-field-pair">
+                            <label for="lastPurchase">Last Purchase</label>
+                            <input id="lastPurchase" type="date" value="2026-08-07" disabled>
+                        </div>
+                    </div>
+
+
+                    <div class="p-field"><label for="purchaseVat">Purchases VAT</label><select id="purchaseVat"><option value="">Loading VAT codes...</option></select></div>
+                    <div class="p-field"><label for="salesVat">Sales VAT</label><select id="salesVat"><option value="">Loading VAT codes...</option></select></div>
+                    <div class="p-field"><label>VAT Exempt</label><label class="p-check"><input type="checkbox" id="vatExempt"> VAT Exempt</label></div>
+
+                    <div class="p-field"><label for="commissionGroup">Comm Group</label><select id="commissionGroup"><option value="001">001 - Not Assigned</option></select></div>
+                    <div class="p-field"><label for="maxDiscount">Max Discount</label><input id="maxDiscount" type="number" step=".01"></div>
+                </div>
+                <div>
+                    <h3 class="p-section-title">Processing Options</h3><div class="p-check-grid">
+                        <label><input type="checkbox" id="returnOnly">Return Only Item</label><label><input type="checkbox" id="recipeItem">Recipe Item</label><label><input type="checkbox" id="commissionItem">Commission Item</label><label><input type="checkbox" id="weighedAtPos">Weighed at POS</label><label><input type="checkbox" id="serialItem">Serial Item</label><label><input type="checkbox" id="hideLookup">Hide Lookup</label><label><input type="checkbox" id="printKitchen">Print To Kitchen</label><label><input type="checkbox" id="allowFractions">Allow Fractions</label><label><input type="checkbox" id="deliveryItem">Delivery Item</label><label><input type="checkbox" id="changeWhileInvoicing">Change While Invoicing</label><label><input type="checkbox" id="scaleItem">Scale Item</label>
+                    </div>
+                    <div style="margin-top:12px"><div class="p-field"><label for="eslId">ESL ID</label><select id="eslId"><option value=""></option></select></div><div class="p-field"><label for="eslTemplate">ESL Templates</label><select id="eslTemplate"><option value=""></option></select></div><div class="p-field"><label for="kitchenPrinter">Kitchen Printer</label><select id="kitchenPrinter"><option value=""></option></select></div></div>
+                    <fieldset class="p-card" style="margin-top:10px"><legend>Item Type</legend><label class="p-check"><input type="radio" name="itemType" value="physical" checked>Physical Item</label> &nbsp; <label class="p-check"><input type="radio" name="itemType" value="service">Service Item</label></fieldset>
+                    <div class="p-field" style="margin-top:10px"><label for="creationDate">Creation Date</label><input id="creationDate" type="date" value="2023-02-22" disabled></div><div class="p-field"><label for="modifiedDate">Modified Date</label><input id="modifiedDate" type="date" disabled></div>
+                </div>
+            </div>
+        </section>
+        <section class="p-panel" id="panel-prices"><div class="p-table-wrap"><table class="p-price-table"><thead><tr><th>Description</th><th>Exclusive</th><th>Inclusive</th><th>GP%</th><th>GP Amount</th><th>Markup %</th></tr></thead><tbody id="priceRows"></tbody></table></div><div class="p-table-actions"><button class="p-small-btn" data-action="calculate-markup">Calculate Prices Using Markup %</button></div><div class="p-field p-special-type-hidden" aria-hidden="true"><label for="specialType">Special Type</label><select id="specialType"><option>Active</option><option>Inactive</option></select></div><div class="p-special-dates"><div class="p-special-date-field"><label for="specialFrom">Special Date From</label><input id="specialFrom" type="date"></div><div class="p-special-date-field"><label for="specialTo">Special Date To</label><input id="specialTo" type="date"></div></div></section>
+        <section class="p-panel" id="panel-referrals">
+            <label class="p-check" style="display:inline-flex;align-items:center;gap:7px;margin:0 0 12px">
+                <input type="checkbox" id="isReferralsMainItem">
+                This Item is a Referrals Main Item
+            </label>
+            <div class="p-table-wrap">
+                <table>
+                    <thead><tr><th style="width:145px">Item Code</th><th>Description</th><th style="width:85px;text-align:right">Delete</th></tr></thead>
+                    <tbody id="referralRows"><tr class="p-empty-row"><td colspan="3">No referral items added.</td></tr></tbody>
+                </table>
+            </div>
+            <div class="p-table-actions">
+                <button type="button" class="p-small-btn p-green" id="addReferralLine">＋ Add Line</button>
+                <button type="button" class="p-small-btn p-delete" id="deleteReferralLine">Delete Line</button>
+            </div>
+        </section>
+        <section class="p-panel" id="panel-dimensions"><div class="p-grid-two"><div class="p-card"><h3>Product Dimensions</h3><div class="p-field"><label for="weight">Weight (kg)</label><input id="weight" type="number" step=".001"></div><div class="p-field"><label for="width">Width (mm)</label><input id="width" type="number" step=".01"></div><div class="p-field"><label for="height">Height (mm)</label><input id="height" type="number" step=".01"></div><div class="p-field"><label for="length">Length (mm)</label><input id="length" type="number" step=".01"></div><div class="p-field"><label for="cbm">Volume (CBM)</label><input id="cbm" readonly></div></div><div class="p-card"><h3>Shipping & Customs</h3><div class="p-field"><label for="hsCode">HS Code</label><input id="hsCode"></div><div class="p-field"><label for="moq">Minimum Order Qty</label><input id="moq" type="number" step=".01"></div><div class="p-field"><label for="fcq">Full Container Qty</label><input id="fcq" type="number" step=".01"></div><p class="p-note">Dimensions and weight can be used by container planning and landed-cost calculations.</p></div></div></section>
+        <section class="p-panel" id="panel-reorder"><h3 class="p-section-title">Reorder Levels</h3><div class="p-reorder"><div><label for="minimum">Minimum</label><input id="minimum" value="0.00"></div><div><label for="maximum">Maximum</label><input id="maximum" value="0.00"></div><div><label for="salesOrder">On Sales Order</label><input id="salesOrder" value="0.00" readonly></div><div><label for="purchaseOrder">On Purch Order</label><input id="purchaseOrder" value="0.00" readonly></div><div><label for="onHand">On Hand</label><input id="onHand" value="0.00" readonly></div></div><div class="p-table-wrap"><table><thead><tr><th>Store</th><th>Minimum</th><th>Maximum</th><th>On Hand</th><th>Suggested Order</th></tr></thead><tbody id="reorderRows"></tbody></table></div></section>
+        <section class="p-panel" id="panel-user-fields"><div class="p-table-wrap"><table><thead><tr><th>Description</th><th>Field</th></tr></thead><tbody><tr><td>User Define 1</td><td><input id="userDefine1"></td></tr><tr><td>User Define 2</td><td><input id="userDefine2"></td></tr><tr><td>User Define 3</td><td><input id="userDefine3"></td></tr><tr><td>User Define 4</td><td><input id="userDefine4" value="0.00"></td></tr><tr><td>User Define 5</td><td><input id="userDefine5" value="0.00"></td></tr><tr><td>User Define 6</td><td><input id="userDefine6" value="0.00"></td></tr></tbody></table></div></section>
+        <section class="p-panel" id="panel-recipe">
+            <div class="p-card" style="margin-bottom:10px">
+                <h3>Recipe Components</h3>
+                <p class="p-note">Add the stock items and quantities required to make this product. The description and default unit cost are retrieved from the selected store.</p>
+                <div class="p-table-actions" style="justify-content:flex-start">
+                    <button type="button" class="p-small-btn p-green" data-action="add-recipe">＋ Add Item</button>
+                    <button type="button" class="p-small-btn p-red" data-action="delete-recipe">Delete Selected</button>
+                    <span id="recipeSelectionStatus" class="p-note" style="margin:0 0 0 5px">No recipe line selected</span>
+                </div>
+            </div>
+            <div class="p-table-wrap">
+                <table>
+                    <thead><tr><th style="width:15%">Item Code</th><th>Description</th><th style="width:17%;text-align:right">Quantity</th><th style="width:17%;text-align:right">Unit Cost</th><th style="width:17%;text-align:right">Line Cost</th></tr></thead>
+                    <tbody id="recipeRows"><tr><td colspan="5" style="text-align:center;color:#718096">No recipe items added.</td></tr></tbody>
+                    <tfoot><tr><td colspan="4" style="text-align:right">TOTAL RECIPE COST</td><td id="recipeTotal" style="text-align:right">0.00</td></tr></tfoot>
+                </table>
+            </div>
+        </section>
+        <section class="p-panel" id="panel-lot-item"><div class="p-grid-two"><div class="p-card"><h3>Lot / Batch Settings</h3><label class="p-check"><input type="checkbox" id="lotTracked">Track item by lot / batch</label><div class="p-field" style="margin-top:10px"><label for="lotPrefix">Lot Number Prefix</label><input id="lotPrefix"></div><div class="p-field"><label for="expiryRequired">Expiry Date Required</label><select id="expiryRequired"><option>No</option><option>Yes</option></select></div></div><div class="p-card"><h3>Lot Controls</h3><div class="p-field"><label for="shelfLifeDays">Shelf Life (Days)</label><input id="shelfLifeDays" type="number"></div><div class="p-field"><label for="expiryWarning">Expiry Warning (Days)</label><input id="expiryWarning" type="number"></div></div></div></section>
+        <section class="p-panel" id="panel-history"><div class="p-table-wrap history-table-wrap"><table class="history-table"><thead><tr><th>Period</th><th>Purchase Qty</th><th>Adjust Qty</th><th>Sales Qty</th><th>Qty On Hand</th><th>Average Cost</th><th>Sales Value</th></tr></thead><tbody id="historyRows"></tbody><tfoot id="historyTotals"></tfoot></table></div></section>
+        <section class="p-panel" id="panel-image"><div class="p-image-box"><span id="imagePlaceholder">No product image selected</span><img id="productImagePreview" alt="Product image preview"></div><div class="p-table-actions"><input type="file" id="productImageFile" accept="image/*" hidden><button class="p-small-btn p-green" data-action="browse-image">Browse Image</button><button class="p-small-btn p-red" data-action="delete-image">Delete Image</button></div></section>
+        <section class="p-panel" id="panel-serial"><div class="p-table-actions" style="justify-content:flex-start"><button class="p-small-btn p-green" data-action="add-serial">＋ Add Serials</button></div><div class="p-table-wrap" style="margin-top:9px"><table><thead><tr><th>Serial Number</th><th>Status</th><th>Store</th><th>Reference</th></tr></thead><tbody id="serialRows"></tbody></table></div></section>
+        <section class="p-panel" id="panel-nfe"><div class="p-grid-two"><div class="p-card"><h3>Brazil NFe Information</h3><div class="p-field"><label for="nfeCode">NFe Product Code</label><input id="nfeCode"></div><div class="p-field"><label for="ncmCode">NCM Code</label><input id="ncmCode"></div><div class="p-field"><label for="cestCode">CEST Code</label><input id="cestCode"></div></div><div class="p-card"><h3>Tax Classification</h3><div class="p-field"><label for="originCode">Origin</label><select id="originCode"><option value=""></option></select></div><div class="p-field"><label for="taxGroup">Tax Group</label><input id="taxGroup"></div></div></div></section>
+    </main>
+
+
+    <div id="recipeItemPicker" class="product-link-modal" hidden role="dialog" aria-modal="true" aria-labelledby="recipePickerTitle">
+        <section class="product-link-dialog erp-modal">
+            <header class="product-link-head"><div><h2 id="recipePickerTitle">Select Recipe Item</h2><p class="product-link-subtitle">SEARCH AND SELECT A COMPONENT ITEM</p></div><button type="button" class="product-link-close" id="recipePickerClose">×</button></header>
+            <div class="product-link-searchbar"><div class="product-link-searchbox"><input type="search" id="recipePickerSearch" placeholder="Search item code or description..." autocomplete="off"></div><span class="product-link-total" id="recipePickerTotal">0 items</span></div>
+            <div class="product-link-table-wrap"><table class="product-link-table"><thead><tr><th>Item Code</th><th>Description</th></tr></thead><tbody id="recipePickerRows"><tr><td colspan="2" class="product-link-empty">Search for an item.</td></tr></tbody></table></div>
+            <footer class="product-link-footer"><button type="button" class="product-link-btn cancel" id="recipePickerCancel">Cancel</button></footer>
+        </section>
+    </div>
+
+
+    <div id="globalStockModal" class="global-stock-modal" hidden role="dialog" aria-modal="true" aria-labelledby="globalStockTitle">
+        <section class="global-stock-dialog erp-modal">
+            <header class="global-stock-head">
+                <div class="global-stock-title-wrap">
+                    <span class="global-stock-icon" aria-hidden="true">▥</span>
+                    <div><h2 id="globalStockTitle">Global Stock Quantities</h2><p class="global-stock-subtitle">VIEW STOCK BALANCES ACROSS ALL STORES</p></div>
+                </div>
+                <button type="button" class="global-stock-close" id="globalStockClose" aria-label="Close">×</button>
+            </header>
+            <div class="global-stock-searchbar">
+                <div class="global-stock-searchbox">
+                    <input type="search" id="globalStockSearch" placeholder="Search by store code or store name..." autocomplete="off">
+                    <span class="global-stock-search-icon" aria-hidden="true">⌕</span>
+                </div>
+                <span id="globalStockCount" class="global-stock-count">0 stores</span>
+            </div>
+            <div class="global-stock-meta">
+                <input id="globalStockItemCode" readonly>
+                <input id="globalStockDescription" readonly>
+                <input id="globalStockCategory" readonly>
+            </div>
+            <div class="global-stock-table-wrap">
+                <table class="global-stock-table">
+                    <thead><tr><th>Store</th><th>Quantity Buy</th><th>Quantity Adjust</th><th>Quantity Sell</th><th>Quantity OnHand</th><th>Average Cost</th><th>Amount Selling</th><th>Last Sell Date</th><th>Last Purchase Date</th></tr></thead>
+                    <tbody id="globalStockRows"><tr><td colspan="9" class="global-stock-empty">Load stock information to view store balances.</td></tr></tbody>
+                    <tfoot id="globalStockTotals"></tfoot>
+                </table>
+            </div>
+            <div id="globalStockStatus" class="global-stock-status" aria-live="polite"></div>
+            <footer class="global-stock-footer">
+                <span class="global-stock-hint">Click a row to highlight a store.</span>
+                <div class="global-stock-paging">
+                    <button type="button" class="global-stock-page-btn" id="globalStockPrev" aria-label="Previous page">‹</button>
+                    <span id="globalStockPageLabel">Page 1 of 1</span>
+                    <button type="button" class="global-stock-page-btn" id="globalStockNext" aria-label="Next page">›</button>
+                    <button type="button" id="globalStockDone" class="global-stock-done">Close</button>
+                </div>
+            </footer>
+        </section>
+    </div>
+
+    <div id="productLinkModal" class="product-link-modal" hidden
+         role="dialog" aria-modal="true" aria-labelledby="productLinkTitle">
+        <section class="product-link-dialog erp-modal">
+            <header class="product-link-head">
+                <div class="product-link-title-wrap">
+                    <span class="product-link-title-icon" aria-hidden="true">▣</span>
+                    <div><h2 id="productLinkTitle">Store Linking</h2><p class="product-link-subtitle">SELECT STORES FOR THIS PRODUCT</p></div>
+                </div>
+                <button type="button" class="product-link-close" id="productLinkX" aria-label="Close">×</button>
+            </header>
+            <div class="product-link-searchbar">
+                <div class="product-link-searchbox">
+                    <input type="search" id="productLinkSearch" placeholder="Search by store code or description..." autocomplete="off">
+                    <span class="product-link-search-icon" aria-hidden="true">⌕</span>
+                </div>
+                <span class="product-link-total" id="productLinkTotal">0 stores</span>
+            </div>
+            <div class="product-link-table-wrap">
+                <table class="product-link-table">
+                    <thead><tr><th style="width:105px">Store Code</th><th>Description</th><th class="select-cell">Select</th></tr></thead>
+                    <tbody id="productLinkStoreRows">
+                        <tr><td colspan="3" class="product-link-empty">Stores will load when this window opens.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="product-link-status" aria-live="polite"><span class="product-link-item-label">Item: <strong id="productLinkItemCode" style="margin-left:4px">—</strong></span><span id="productLinkMessage" class="product-link-message"></span><span style="margin-left:auto" id="productLinkSelectedCount">0 selected</span></div>
+            <footer class="product-link-footer">
+                <button type="button" class="product-link-btn purple" id="productLinkSelectAll">Select All</button>
+                <button type="button" class="product-link-btn purple" id="productLinkSelectNone">Select None</button>
+                <button type="button" class="product-link-btn primary" id="productLinkSave">Link</button>
+                <button type="button" class="product-link-btn cancel" id="productLinkCancel">Cancel</button>
+            </footer>
+        </section>
+    </div>
+
+    <script src="js/stores.js" defer></script>
+    <script src="js/categories.js?v=2" defer></script>
+    <script src="js/vat.js?v=1" defer></script>
+    <script src="js/groups.js?v=3" defer></script>
+    <script src="js/product.js?v=22-paged-navigation" defer></script>
+    <script src="js/productlink.js?v=2" defer></script>
+    <script>
+        // Highlight non-zero Purchase, Adjustment, Sales and On Hand quantities.
+        // The observer also handles rows rendered later when a product is changed.
+        (() => {
+            const quantityColumnIndexes = [1, 2, 3, 4];
+            const targets = ['historyRows'];
+
+            function isNonZeroQuantity(value) {
+                let text = String(value ?? '').trim();
+                if (!text || text === '—' || text === '-') return false;
+
+                // These history quantity cells are numeric. Remove grouping separators
+                // and any surrounding currency/unit text before checking the value.
+                text = text.replace(/\s/g, '').replace(/[^0-9,().+\-]/g, '');
+                if (!text) return false;
+                const negativeByParentheses = text.startsWith('(') && text.endsWith(')');
+                text = text.replace(/[()]/g, '');
+                if (text.includes(',') && !text.includes('.')) {
+                    const parts = text.split(',');
+                    text = parts.length === 2 && parts[1].length <= 2
+                        ? `${parts[0]}.${parts[1]}`
+                        : parts.join('');
+                } else {
+                    text = text.replace(/,/g, '');
+                }
+                const number = Number(text);
+                return Number.isFinite(number) && (negativeByParentheses ? -number : number) !== 0;
+            }
+
+            function updateHistoryQuantityStyles() {
+                for (const id of targets) {
+                    const body = document.getElementById(id);
+                    if (!body) continue;
+
+                    body.querySelectorAll('tr').forEach(row => {
+                        quantityColumnIndexes.forEach(index => {
+                            const cell = row.cells[index];
+                            if (!cell) return;
+                            const active = isNonZeroQuantity(cell.textContent);
+                            cell.classList.toggle('history-nonzero-qty', active);
+                            if (active) {
+                                cell.title = 'Non-zero quantity';
+                            } else if (cell.title === 'Non-zero quantity') {
+                                cell.removeAttribute('title');
+                            }
+                        });
+                    });
+                }
+            }
+
+            function initialiseHistoryQuantityHighlighting() {
+                updateHistoryQuantityStyles();
+                targets.forEach(id => {
+                    const body = document.getElementById(id);
+                    if (!body || body.dataset.quantityHighlightObserver === '1') return;
+                    const observer = new MutationObserver(updateHistoryQuantityStyles);
+                    observer.observe(body, { childList: true, subtree: true, characterData: true });
+                    body.dataset.quantityHighlightObserver = '1';
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initialiseHistoryQuantityHighlighting, { once: true });
+            } else {
+                initialiseHistoryQuantityHighlighting();
+            }
+        })();
+    </script>
+
+
+    <div id="productItemLookupModal" class="item-lookup-modal" role="dialog" aria-modal="true" aria-label="Select inventory item">
+        <div class="item-lookup-dialog erp-modal">
+            <iframe id="productItemLookupFrame" title="Select inventory item" src="about:blank"></iframe>
+        </div>
+    </div>
+
+    <div id="appNotificationModal" class="app-notification-modal" data-type="info" hidden role="dialog" aria-modal="true" aria-labelledby="appNotificationTitle" aria-describedby="appNotificationMessage">
+        <section class="app-notification-card erp-modal erp-modal--compact">
+            <header class="app-notification-head">
+                <div id="appNotificationIcon" class="app-notification-icon" aria-hidden="true">i</div>
+                <h2 id="appNotificationTitle" class="app-notification-title">Information</h2>
+            </header>
+            <div id="appNotificationMessage" class="app-notification-message"></div>
+            <footer class="app-notification-footer">
+                <button type="button" id="appNotificationOk" class="app-notification-ok">OK</button>
+            </footer>
+        </section>
+    </div>
+
+    <div id="productLoadingOverlay"
+         class="product-loading-overlay"
+         role="status"
+         aria-live="polite"
+         aria-hidden="true">
+        <div class="product-loading-card">
+            <div class="product-loading-spinner" aria-hidden="true"></div>
+            <h2 class="product-loading-title">Please wait</h2>
+            <p id="productLoadingMessage" class="product-loading-message">
+                Preparing product screen...
+            </p>
+        </div>
+    </div>
+    \n
+</body>
+</html>

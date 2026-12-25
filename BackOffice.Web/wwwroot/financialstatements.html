@@ -1,0 +1,1924 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Financial Statements</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --gold: light-dark(var(--erp-warning-text), #c99535);
+            --page: #f2f5f9;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: light-dark(var(--erp-muted), #718096);
+            --green: #16845b;
+            --red: #c74755;
+            --purple: #7457c5
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text);
+            background: var(--page)
+        }
+
+        body {
+            padding: 10px
+        }
+
+        .app {
+            height: calc(100vh - 20px);
+            min-height: 650px
+        }
+
+        .window {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding: 10px 12px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--page);
+            box-shadow: 0 3px 12px #1627420d;
+            min-width: 0
+        }
+
+        .header {
+            min-height: 88px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px 17px;
+            background: #fff;
+            border: 1px solid #d9e3ef;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px #1627420b
+        }
+
+        .eyebrow {
+            margin-bottom: 5px;
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.7px
+        }
+
+        .heading {
+            font-size: 19px;
+            font-weight: 800;
+            color: var(--navy)
+        }
+
+        .subtitle {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .head-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            min-height: 28px;
+            padding: 0 12px;
+            border: 1px solid #cce9da;
+            border-radius: 20px;
+            background: #effaf4;
+            color: #14764f;
+            font-size: 10px;
+            font-weight: 700
+        }
+
+        .close {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #d9e3ef;
+            border-radius: 7px;
+            background: #fff;
+            color: var(--navy);
+            font-size: 18px;
+            cursor: pointer
+        }
+
+        .panel {
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: 0 2px 8px #16274208
+        }
+
+        .filters {
+            display: flex;
+            align-items: end;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 125px
+        }
+
+            /* Give the Branch / Store selector more room for full store names. */
+            .field.store-field {
+                flex: 0 0 270px;
+                min-width: 270px;
+            }
+
+            .field.grow {
+                flex: 1;
+                min-width: 180px
+            }
+
+        label {
+            color: #43536b;
+            font-size: 10px;
+            font-weight: 700
+        }
+
+        input, select {
+            width: 100%;
+            height: 32px;
+            padding: 5px 9px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #fff;
+            color: #24334c;
+            font: 11px "Segoe UI",Arial,sans-serif;
+            outline: none
+        }
+
+            input:focus, select:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 2px #c9953520
+            }
+
+        .btn {
+            height: 31px;
+            padding: 0 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #f4f6f9;
+            color: #34445b;
+            font: 650 11px "Segoe UI",Arial,sans-serif;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: light-dark(var(--erp-text), #fff)
+            }
+
+            .btn.green {
+                background: #edf8f2;
+                color: #14764f;
+                border-color: #cce9da
+            }
+
+            .btn.purple {
+                background: #f3f0ff;
+                color: #6545bd;
+                border-color: #ded5ff
+            }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #eaf0f6
+        }
+
+        .tab {
+            flex: 1;
+            height: 34px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: #56677f;
+            font: 700 11px "Segoe UI",Arial,sans-serif;
+            cursor: pointer
+        }
+
+            .tab.active {
+                background: #fff;
+                color: var(--navy);
+                box-shadow: 0 2px 5px #172b4d18;
+                border-bottom: 2px solid var(--gold)
+            }
+
+        .report-area {
+            flex: 1;
+            min-height: 0;
+            overflow: auto
+        }
+
+        .report {
+            display: none
+        }
+
+            .report.active {
+                display: block
+            }
+
+        .report-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 4px 3px 12px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .company {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--navy)
+        }
+
+        .report-name {
+            margin-top: 4px;
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--navy)
+        }
+
+        .report-period {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .report-meta {
+            text-align: right;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.7
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 8px;
+            margin: 10px 0
+        }
+
+        .kpi {
+            padding: 9px 11px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fff
+        }
+
+        .kpi-label {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 650
+        }
+
+        .kpi-value {
+            margin-top: 5px;
+            color: var(--navy);
+            font-size: 17px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums
+        }
+
+            .kpi-value.negative {
+                color: var(--red)
+            }
+
+        .statement-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+        .statement-card {
+            padding: 11px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fff
+        }
+
+        .statement-title {
+            margin-bottom: 9px;
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .4px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px
+        }
+
+        th {
+            padding: 7px 8px;
+            background: #f1f5f9;
+            color: var(--navy);
+            font-size: 10px;
+            text-align: left;
+            border-bottom: 1px solid #dbe3ee
+        }
+
+        td {
+            padding: 7px 8px;
+            border-bottom: 1px solid #e8edf3;
+            color: #33445e
+        }
+
+            td.num, th.num {
+                text-align: right;
+                font-variant-numeric: tabular-nums
+            }
+
+        .total td {
+            font-weight: 800;
+            color: var(--navy);
+            border-top: 1px solid #cbd5e1;
+            background: #f8fafc
+        }
+
+        .subtle {
+            color: var(--muted)
+        }
+
+        .section-space {
+            margin-top: 10px
+        }
+
+        .bottom {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+            padding: 8px 9px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff
+        }
+
+        .spacer {
+            flex: 1
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        @media(max-width:850px) {
+            .kpis {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+
+            .statement-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:600px) {
+            body {
+                padding: 5px
+            }
+
+            .window {
+                padding: 8px;
+                gap: 7px
+            }
+
+            .header {
+                padding: 11px;
+                min-height: 78px
+            }
+
+            .heading {
+                font-size: 16px
+            }
+
+            .badge {
+                display: none
+            }
+
+            .field {
+                flex: 1 1 42%
+            }
+
+            .report-head {
+                flex-direction: column
+            }
+
+            .report-meta {
+                text-align: left
+            }
+        }
+
+
+        /* Full-page loading overlay — matches the Product screen */
+        .financial-loading-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15, 27, 45, .34);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            cursor: wait;
+        }
+
+            .financial-loading-overlay.hidden {
+                display: none;
+            }
+
+        .financial-loading-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 11px;
+            min-width: 245px;
+            max-width: min(360px, 92vw);
+            padding: 25px 30px;
+            border: 1px solid rgba(255,255,255,.8);
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 18px 55px rgba(15, 27, 45, .22);
+            text-align: center;
+        }
+
+        .financial-loading-spinner {
+            width: 34px;
+            height: 34px;
+            border: 3px solid #e7edf4;
+            border-top-color: var(--gold);
+            border-right-color: var(--navy);
+            border-radius: 50%;
+            animation: financialLoadingSpin .75s linear infinite;
+        }
+
+        .financial-loading-title {
+            margin: 0;
+            color: var(--navy);
+            font-size: 14px;
+            font-weight: 750;
+        }
+
+        .financial-loading-message {
+            margin: 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        @keyframes financialLoadingSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .financial-loading-spinner {
+                animation-duration: 1.8s;
+            }
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: #fff
+            }
+
+            .window {
+                height: auto;
+                border: 0;
+                box-shadow: none;
+                padding: 0
+            }
+
+            .header, .filters, .tabs, .bottom {
+                display: none !important
+            }
+
+            .report-area {
+                overflow: visible
+            }
+
+            .report {
+                display: none !important
+            }
+
+                .report.active {
+                    display: block !important
+                }
+
+            .statement-card, .kpi {
+                break-inside: avoid
+            }
+        }
+    </style>
+
+    <style>
+        /* Shared BackOffice message and confirmation dialog (same as Process Customer). */
+        .confirm-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15,27,46,.38);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10010;
+            padding: 18px;
+        }
+
+            .confirm-overlay.show {
+                display: flex;
+            }
+
+        .confirm-dialog {
+
+            background: #fff;
+            border: 1px solid #dbe3ee;
+            border-radius: 10px;
+            box-shadow: 0 18px 55px rgba(15,27,46,.22);
+            overflow: hidden;
+            animation: confirmIn .14s ease-out;
+        }
+
+        @keyframes confirmIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px) scale(.985);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .confirm-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 17px 10px;
+        }
+
+        .confirm-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #fff4e5;
+            color: light-dark(var(--erp-warning-text), #bd7b16);
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex: none;
+        }
+
+        .confirm-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #172b4d;
+        }
+
+        .confirm-message {
+            padding: 0 17px 17px 57px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        .confirm-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 11px 15px;
+            background: #f8fafc;
+            border-top: 1px solid #e8edf3;
+        }
+
+            .confirm-actions button {
+                height: 31px;
+                padding: 0 13px;
+                border-radius: 6px;
+                font: 600 11px "Segoe UI",Arial,sans-serif;
+                cursor: pointer;
+            }
+
+        .confirm-cancel {
+            background: #fff;
+            border: 1px solid #d7e0eb;
+            color: #334155;
+        }
+
+        .confirm-ok {
+            background: #c74755;
+            border: 1px solid #c74755;
+            color: #fff;
+        }
+
+        .confirm-actions button:focus-visible {
+            outline: 2px solid #8aa9d6;
+            outline-offset: 2px;
+        }
+    </style>
+
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="financialStatementsDarkTheme">
+        :root {
+            --navy: #f3f7fb;
+            --gold: light-dark(var(--erp-warning-text), #d5a443);
+            --page: light-dark(var(--erp-surface), #172b36);
+            --border: light-dark(var(--erp-border), #3a5260);
+            --text: light-dark(var(--erp-text), #edf4f8);
+            --muted: light-dark(var(--erp-muted), #b1c1cb);
+            --green: #19b887;
+            --red: #e05b68;
+            --purple: #9a83e8;
+        }
+
+        html, body {
+            min-height: 100%;
+            background: light-dark(var(--erp-surface), #172b36) !important;
+            color: light-dark(var(--erp-text), #edf4f8) !important;
+        }
+
+        body {
+            padding: 10px !important;
+        }
+
+        .app {
+            background: transparent !important;
+        }
+
+        .window {
+            background: light-dark(var(--erp-surface), #172b36) !important;
+            border: 1px solid light-dark(var(--erp-border), #344d5b) !important;
+            box-shadow: none !important;
+        }
+
+        .header, .panel, .statement-card, .kpi, .bottom,
+        .tabs, .tab, .report-area {
+            background: light-dark(var(--erp-surface), #1b303d) !important;
+            color: light-dark(var(--erp-text), #edf4f8) !important;
+            border-color: light-dark(var(--erp-border), #3a5260) !important;
+            box-shadow: none !important;
+        }
+
+        .header {
+            border-radius: 12px !important;
+            min-height: 88px !important;
+        }
+
+        .eyebrow {
+            color: light-dark(var(--erp-warning-text), #d5a443) !important;
+        }
+
+        .heading, .company, .report-name, .statement-title,
+        .kpi-value, .total td, .confirm-title {
+            color: light-dark(var(--erp-text), #f4f7fa) !important;
+        }
+
+        .subtitle, .report-period, .report-meta, .kpi-label,
+        .hint, .subtle, label {
+            color: light-dark(var(--erp-muted), #b8c7d0) !important;
+        }
+
+        .badge {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-height: 30px !important;
+            padding: 0 13px !important;
+            border: 1px solid #39765f !important;
+            border-radius: 18px !important;
+            background: light-dark(#e1f3eb, #173f35) !important;
+            color: light-dark(var(--erp-muted), #baf1d5) !important;
+            opacity: 1 !important;
+            text-shadow: none !important;
+            box-shadow: none !important;
+            white-space: nowrap !important;
+        }
+
+        .close {
+            border: 1px solid light-dark(var(--erp-border), #405b6a) !important;
+            background: light-dark(var(--erp-surface), #263e4c) !important;
+            color: light-dark(var(--erp-text), #f3f7fa) !important;
+        }
+
+            .close:hover {
+                background: light-dark(var(--erp-surface-raised), #345365) !important;
+            }
+
+        input, select {
+            border: 1px solid light-dark(var(--erp-border), #405b6a) !important;
+            border-radius: 6px !important;
+            background: light-dark(var(--erp-input), #263e4c) !important;
+            color: light-dark(var(--erp-text), #f2f6f9) !important;
+            color-scheme: var(--erp-workspace-scheme);
+            box-shadow: none !important;
+        }
+
+            input::placeholder {
+                color: light-dark(var(--erp-muted), #aebfc9) !important;
+            }
+
+            input:focus, select:focus {
+                border-color: #d5a443 !important;
+                box-shadow: 0 0 0 2px rgba(213,164,67,.16) !important;
+            }
+
+            select option {
+                background: light-dark(var(--erp-input), #203744) !important;
+                color: light-dark(var(--erp-text), #f2f6f9) !important;
+            }
+
+        .btn {
+            border: 1px solid light-dark(var(--erp-border), #405b6a) !important;
+            background: light-dark(var(--erp-surface), #263e4c) !important;
+            color: light-dark(var(--erp-text), #eaf1f5) !important;
+            box-shadow: none !important;
+        }
+
+            .btn:hover {
+                background: light-dark(var(--erp-surface-raised), #345365) !important;
+            }
+
+            .btn.primary {
+                background: light-dark(var(--erp-primary), #0788c8) !important;
+                border-color: light-dark(var(--erp-primary), #0788c8) !important;
+                color: #fff !important;
+            }
+
+                .btn.primary:hover {
+                    background: #0b9bdd !important;
+                }
+
+            .btn.green {
+                background: light-dark(var(--erp-success), #16a879) !important;
+                border-color: light-dark(var(--erp-success), #16a879) !important;
+                color: #fff !important;
+            }
+
+            .btn.purple {
+                background: light-dark(var(--erp-surface), #344b5c) !important;
+                border-color: #50697a !important;
+                color: light-dark(var(--erp-text), #f3f7fa) !important;
+            }
+
+            .btn:disabled {
+                opacity: .55 !important;
+                cursor: not-allowed !important;
+            }
+
+        .tabs {
+            padding: 4px !important;
+            border: 1px solid light-dark(var(--erp-border), #3a5260) !important;
+            border-radius: 8px !important;
+        }
+
+        .tab {
+            color: light-dark(var(--erp-muted), #d4e0e7) !important;
+            border: 1px solid transparent !important;
+        }
+
+            .tab:hover {
+                background: light-dark(var(--erp-surface-raised), #294352) !important;
+            }
+
+            .tab.active {
+                background: light-dark(var(--erp-primary), #0788c8) !important;
+                border-color: light-dark(var(--erp-primary), #0788c8) !important;
+                border-bottom: 2px solid #0788c8 !important;
+                color: #fff !important;
+                box-shadow: none !important;
+            }
+
+        .report-head {
+            border-bottom-color: light-dark(var(--erp-border), #3a5260) !important;
+        }
+
+        table {
+            background: transparent !important;
+            color: light-dark(var(--erp-text), #edf4f8) !important;
+        }
+
+        th {
+            background: light-dark(var(--erp-surface), #263e4c) !important;
+            color: light-dark(var(--erp-text), #f3f7fa) !important;
+            border-bottom: 1px solid light-dark(var(--erp-border), #486170) !important;
+        }
+
+        td {
+            background: transparent !important;
+            color: light-dark(var(--erp-text), #e4edf2) !important;
+            border-bottom: 1px solid light-dark(var(--erp-border), #344d5b) !important;
+        }
+
+        tbody tr:hover td {
+            background: light-dark(var(--erp-surface-raised), #243d4b) !important;
+        }
+
+        .total td {
+            background: light-dark(var(--erp-surface), #243b49) !important;
+            border-top: 1px solid #597180 !important;
+            color: light-dark(var(--erp-text), #fff) !important;
+        }
+
+        .kpi-value.negative {
+            color: light-dark(var(--erp-warning-text), #ff858d) !important;
+        }
+
+        /* Keep the action footer in the same dark theme; the shared theme was
+           turning the whole footer into a bright white strip. */
+        .bottom {
+            display: flex !important;
+            align-items: center !important;
+            gap: 7px !important;
+            flex-wrap: wrap !important;
+            padding: 8px 9px !important;
+            border: 1px solid light-dark(var(--erp-border), #3a5260) !important;
+            border-radius: 9px !important;
+            background: light-dark(var(--erp-surface-raised), #1b303d) !important;
+            color: light-dark(var(--erp-text), #eaf1f5) !important;
+        }
+
+            .bottom .hint {
+                color: light-dark(var(--erp-muted), #b8c7d0) !important;
+            }
+
+            .bottom .spacer {
+                flex: 1 1 auto !important;
+            }
+
+        .financial-loading-overlay {
+            background: rgba(8, 18, 29, .72) !important;
+            backdrop-filter: blur(3px) !important;
+        }
+
+        .financial-loading-card {
+            border: 1px solid light-dark(var(--erp-border), #496272) !important;
+            background: light-dark(var(--erp-surface), #203744) !important;
+            box-shadow: 0 18px 55px rgba(0,0,0,.35) !important;
+        }
+
+        .financial-loading-title {
+            color: light-dark(var(--erp-text), #f4f7fa) !important;
+        }
+
+        .financial-loading-message {
+            color: light-dark(var(--erp-muted), #bdcbd3) !important;
+        }
+
+        .financial-loading-spinner {
+            border-color: light-dark(var(--erp-border), #405968) !important;
+            border-top-color: #d5a443 !important;
+            border-right-color: #0788c8 !important;
+        }
+
+        .confirm-overlay {
+            background: rgba(5,14,23,.72) !important;
+        }
+
+        .confirm-dialog {
+            background: light-dark(var(--erp-surface), #203744) !important;
+            border-color: light-dark(var(--erp-border), #496272) !important;
+            box-shadow: 0 18px 55px rgba(0,0,0,.4) !important;
+        }
+
+        .confirm-title {
+            color: light-dark(var(--erp-text), #f4f7fa) !important;
+        }
+
+        .confirm-message {
+            color: light-dark(var(--erp-muted), #bdcbd3) !important;
+        }
+
+        .confirm-actions {
+            background: light-dark(var(--erp-surface), #192f3b) !important;
+            border-top-color: light-dark(var(--erp-border), #405968) !important;
+        }
+
+        .confirm-cancel {
+            background: light-dark(var(--erp-surface), #263e4c) !important;
+            border-color: light-dark(var(--erp-border), #496272) !important;
+            color: light-dark(var(--erp-text), #edf4f8) !important;
+        }
+
+        @media (max-width: 850px) {
+            .field.store-field {
+                flex: 1 1 220px !important;
+                min-width: 180px !important;
+            }
+        }
+
+        @media print {
+            html, body {
+                background: #fff !important;
+                color: #111 !important;
+            }
+
+            .window, .report-area, .statement-card, .kpi, th, td {
+                background: #fff !important;
+                color: #111 !important;
+            }
+
+            .heading, .company, .report-name, .statement-title,
+            .kpi-value, th, td, .total td {
+                color: #111 !important;
+            }
+        }
+    </style>
+
+
+    <style id="financial-statements-responsive-fix">
+        /* Desktop: keep the screen fitted while the report content scrolls inside its panel. */
+        html, body {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        body {
+            padding: 10px !important;
+        }
+
+        .app {
+            width: 100%;
+            height: calc(100vh - 20px);
+            height: calc(100dvh - 20px);
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .window {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .header, .filters, .tabs, .bottom {
+            flex-shrink: 0;
+        }
+
+        .filters {
+            min-width: 0;
+        }
+
+        .report-area {
+            flex: 1 1 0;
+            min-height: 0;
+            min-width: 0;
+            overflow: auto;
+            overscroll-behavior: contain;
+        }
+
+        .report {
+            min-width: 0;
+        }
+
+        .statement-card {
+            min-width: 0;
+            overflow-x: auto;
+        }
+
+            .statement-card table {
+                min-width: 420px;
+            }
+
+        .statement-grid > .statement-card {
+            min-width: 0;
+        }
+
+        /* Medium/short screens: allow the whole page to grow so controls are never clipped. */
+        @media (max-width: 950px), (max-height: 720px) {
+            html, body {
+                height: auto;
+                min-height: 100%;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+
+            body {
+                padding: 6px !important;
+            }
+
+            .app {
+                height: auto;
+                min-height: calc(100vh - 12px);
+                min-height: calc(100dvh - 12px);
+                overflow: visible;
+            }
+
+            .window {
+                height: auto;
+                min-height: calc(100vh - 12px);
+                min-height: calc(100dvh - 12px);
+                overflow: visible;
+            }
+
+            .filters {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                align-items: end;
+            }
+
+                .filters .field,
+                .filters .field.store-field,
+                .filters .field.grow {
+                    width: 100%;
+                    min-width: 0;
+                    flex: initial;
+                }
+
+                .filters > .btn {
+                    width: 100%;
+                }
+
+            .report-area {
+                flex: 0 0 auto;
+                min-height: 320px;
+                max-height: none;
+                overflow: visible;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab {
+                flex: 1 1 145px;
+                min-width: 0;
+            }
+
+            .statement-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .bottom {
+                flex-wrap: wrap;
+            }
+
+                .bottom .hint {
+                    flex: 1 1 100%;
+                    order: 5;
+                }
+
+                .bottom .spacer {
+                    display: none;
+                }
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 5px !important;
+            }
+
+            .window {
+                padding: 7px;
+                gap: 7px;
+            }
+
+            .header {
+                min-height: 0 !important;
+                padding: 10px;
+                gap: 8px;
+                align-items: flex-start;
+            }
+
+            .heading {
+                font-size: 16px;
+            }
+
+            .subtitle {
+                line-height: 1.4;
+            }
+
+            .head-actions {
+                gap: 5px;
+            }
+
+            .badge {
+                display: none !important;
+            }
+
+            .filters {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 8px;
+                padding: 9px;
+            }
+
+                .filters .field {
+                    min-width: 0;
+                }
+
+                .filters > .btn {
+                    width: 100%;
+                }
+
+            .tabs {
+                gap: 4px;
+            }
+
+            .tab {
+                flex: 1 1 calc(50% - 4px);
+                min-width: 0;
+                min-height: 36px;
+                height: auto;
+                padding: 7px 5px;
+                white-space: normal;
+                line-height: 1.25;
+            }
+
+            .report-area {
+                min-height: 260px;
+            }
+
+            .report-head {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 7px;
+            }
+
+            .report-meta {
+                text-align: left;
+            }
+
+            .report-name {
+                font-size: 16px;
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 6px;
+            }
+
+            .kpi {
+                min-width: 0;
+                padding: 8px;
+            }
+
+            .kpi-value {
+                font-size: clamp(13px, 4vw, 17px);
+                overflow-wrap: anywhere;
+            }
+
+            .statement-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .statement-card {
+                padding: 9px;
+            }
+
+                .statement-card table {
+                    min-width: 360px;
+                }
+
+            .bottom {
+                gap: 6px;
+                padding: 8px;
+            }
+
+                .bottom .btn {
+                    flex: 1 1 calc(50% - 6px);
+                    min-width: 0;
+                    padding: 0 7px;
+                    white-space: normal;
+                    height: auto;
+                    min-height: 34px;
+                }
+
+                .bottom .hint {
+                    line-height: 1.4;
+                }
+
+            .confirm-overlay {
+                padding: 10px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .kpis {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .tab {
+                flex-basis: 100%;
+            }
+
+            .bottom .btn {
+                flex-basis: 100%;
+            }
+        }
+
+        @media print {
+            html, body {
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+            }
+
+            .app, .window {
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+            }
+
+            .report-area {
+                overflow: visible !important;
+            }
+
+            .statement-card {
+                overflow: visible !important;
+            }
+
+                .statement-card table {
+                    min-width: 0 !important;
+                }
+        }
+    </style>
+
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+
+    <div class="confirm-overlay" id="deleteConfirmOverlay" aria-hidden="true">
+        <div class="confirm-dialog erp-modal erp-modal--compact" role="alertdialog" aria-modal="true"
+             aria-labelledby="deleteConfirmTitle" aria-describedby="deleteConfirmMessage">
+            <div class="confirm-head">
+                <div class="confirm-icon" aria-hidden="true">!</div>
+                <div class="confirm-title" id="deleteConfirmTitle">IQora ERP</div>
+            </div>
+            <div class="confirm-message" id="deleteConfirmMessage"></div>
+            <div class="confirm-actions">
+                <button type="button" class="confirm-cancel" id="deleteConfirmCancel">Cancel</button>
+                <button type="button" class="confirm-ok" id="deleteConfirmOk">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="app">
+        <main class="window">
+            <header class="header"><div><div class="eyebrow">FINANCE MANAGEMENT</div><div class="heading">Financial Statements</div><div class="subtitle">Generate and review key financial reports for your company and branches.</div></div><div class="head-actions"><span class="badge">Financial Reporting</span><button class="close" onclick="closePage()" aria-label="Close">×</button></div></header>
+            <section class="panel filters">
+                <div class="field"><label for="periodFrom">Period From</label><select id="periodFrom" disabled><option>Loading periods...</option></select></div>
+                <div class="field"><label for="periodTo">Period To</label><select id="periodTo" disabled><option>Loading periods...</option></select></div>
+                <div class="field store-field"><label for="branch">Branch / Store</label><select id="branch"><option value="">All Stores</option></select></div>
+                <div class="field"><label for="basis">Accounting Basis</label><select id="basis"><option>Accrual</option><option disabled title="Cash basis is not derivable from tblledger balances alone">Cash basis (not available from tblledger)</option></select></div>
+                <div class="field"><label for="comparison">Comparison</label><select id="comparison" onchange="render()"><option value="none">No comparison</option><option value="previous" disabled>Previous period (not configured)</option><option value="budget" disabled>Budget (not configured)</option></select></div>
+                <button class="btn primary" onclick="generate()">Generate Report</button>
+            </section>
+            <nav class="tabs">
+                <button class="tab active" onclick="showReport('income',this)">Income Statement</button>
+                <button class="tab" onclick="showReport('balance',this)">Balance Sheet</button>
+                <button class="tab" onclick="showReport('cashflow',this)">Cash Flow</button>
+                <button class="tab" onclick="showReport('equity',this)">Changes in Equity</button>
+                <button class="tab" onclick="showReport('trial',this)">Trial Balance</button>
+            </nav>
+            <div class="report-area">
+                <section class="report active" id="report-income">
+                    <div class="report-head"><div><div class="company" id="companyName">YOUR COMPANY NAME</div><div class="report-name">Income Statement</div><div class="report-period" id="incomePeriod">For the period 01 November 2026 to 30 November 2026</div></div><div class="report-meta">Currency: <span class="currencyLabel">—</span><br>Accounting basis: <span class="basisText">Accrual</span><br>Generated: <span class="generatedAt">—</span></div></div>
+                    <div class="kpis"><div class="kpi"><div class="kpi-label">Revenue</div><div class="kpi-value" id="revenueKpi">R 0.00</div></div><div class="kpi"><div class="kpi-label">Gross Profit</div><div class="kpi-value" id="grossKpi">R 0.00</div></div><div class="kpi"><div class="kpi-label">Operating Expenses</div><div class="kpi-value" id="expenseKpi">R 0.00</div></div><div class="kpi"><div class="kpi-label">Net Profit / (Loss)</div><div class="kpi-value" id="netKpi">R 0.00</div></div></div>
+                    <div class="statement-grid"><div class="statement-card"><div class="statement-title">Income</div><table><tbody id="incomeRows"></tbody></table></div><div class="statement-card"><div class="statement-title">Cost of Sales & Expenses</div><table><tbody id="expenseRows"></tbody></table></div></div>
+                    <div class="statement-card section-space"><table><tbody><tr class="total"><td>Net Profit / (Loss) for the Period</td><td class="num" id="netTotal">R 0.00</td></tr></tbody></table></div>
+                </section>
+                <section class="report" id="report-balance">
+                    <div class="report-head"><div><div class="company">YOUR COMPANY NAME</div><div class="report-name">Balance Sheet</div><div class="report-period" id="balancePeriod">As at 30 November 2026</div></div><div class="report-meta">Currency: <span class="currencyLabel">—</span><br>Generated: <span class="generatedAt">—</span></div></div>
+                    <div class="kpis"><div class="kpi"><div class="kpi-label">Total Assets</div><div class="kpi-value" id="assetsKpi">R 0.00</div></div><div class="kpi"><div class="kpi-label">Total Liabilities</div><div class="kpi-value" id="liabilitiesKpi">R 0.00</div></div><div class="kpi"><div class="kpi-label">Equity</div><div class="kpi-value" id="equityKpi">R 0.00</div></div><div class="kpi"><div class="kpi-label">Liabilities + Equity</div><div class="kpi-value" id="balanceKpi">R 0.00</div></div></div>
+                    <div class="statement-grid"><div class="statement-card"><div class="statement-title">Assets</div><table><tbody id="assetRows"></tbody></table></div><div class="statement-card"><div class="statement-title">Liabilities</div><table><tbody id="liabilityRows"></tbody></table><div class="statement-title section-space">Equity</div><table><tbody id="equityRows"></tbody></table></div></div>
+                    <div class="statement-card section-space"><table><tbody><tr class="total"><td>Total Assets</td><td class="num" id="assetsTotal">R 0.00</td></tr><tr class="total"><td>Total Liabilities and Equity</td><td class="num" id="liabilitiesEquityTotal">R 0.00</td></tr></tbody></table></div>
+                </section>
+                <section class="report" id="report-cashflow">
+                    <div class="report-head"><div><div class="company">YOUR COMPANY NAME</div><div class="report-name">Statement of Cash Flows</div><div class="report-period" id="cashPeriod">For the period 01 November 2026 to 30 November 2026</div></div><div class="report-meta">Currency: <span class="currencyLabel">—</span><br>Generated: <span class="generatedAt">—</span></div></div>
+                    <div class="kpis"><div class="kpi"><div class="kpi-label">Operating Cash Flow</div><div class="kpi-value" id="operatingKpi">R 0.00</div></div><div class="kpi"><div class="kpi-label">Investing Cash Flow</div><div class="kpi-value" id="investingKpi">R 0.00</div></div><div class="kpi"><div class="kpi-label">Financing Cash Flow</div><div class="kpi-value" id="financingKpi">R 0.00</div></div><div class="kpi"><div class="kpi-label">Net Cash Movement</div><div class="kpi-value" id="cashNetKpi">R 0.00</div></div></div>
+                    <div class="statement-card"><div class="statement-title">Cash Flows</div><table><tbody id="cashRows"></tbody></table></div>
+                </section>
+                <section class="report" id="report-equity">
+                    <div class="report-head"><div><div class="company">YOUR COMPANY NAME</div><div class="report-name">Statement of Changes in Equity</div><div class="report-period" id="equityPeriod">For the period 01 November 2026 to 30 November 2026</div></div><div class="report-meta">Currency: <span class="currencyLabel">—</span><br>Generated: <span class="generatedAt">—</span></div></div>
+                    <div class="statement-card"><div class="statement-title">Equity Movement</div><table><thead><tr><th>Movement</th><th class="num">Share Capital</th><th class="num">Retained Earnings</th><th class="num">Total Equity</th></tr></thead><tbody id="changesRows"></tbody></table></div>
+                </section>
+                <section class="report" id="report-trial">
+                    <div class="report-head"><div><div class="company">YOUR COMPANY NAME</div><div class="report-name">Trial Balance</div><div class="report-period" id="trialPeriod">As at 30 November 2026</div></div><div class="report-meta">Currency: <span class="currencyLabel">—</span><br>Generated: <span class="generatedAt">—</span></div></div>
+                    <div class="statement-card"><div class="statement-title">Trial Balance</div><table><thead><tr><th>Account</th><th>Account Name</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead><tbody id="trialRows"></tbody></table></div>
+                </section>
+            </div>
+            <footer class="bottom"><button class="btn green" onclick="window.print()">Print Statement</button><button class="btn purple" onclick="exportCsv()">Export CSV</button><button class="btn" onclick="exportPdf()">Save as PDF</button><span class="spacer"></span><span class="hint" id="status">Sample figures — connect to General Ledger API for live financial data.</span><button class="btn" onclick="closePage()">Close [Esc]</button></footer>
+        </main>
+    </div>
+
+    <div id="financialLoadingOverlay"
+         class="financial-loading-overlay"
+         role="status"
+         aria-live="polite"
+         aria-hidden="false">
+        <div class="financial-loading-card">
+            <div class="financial-loading-spinner" aria-hidden="true"></div>
+            <h2 class="financial-loading-title">Please wait</h2>
+            <p id="financialLoadingMessage" class="financial-loading-message">
+                Preparing financial statements...
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const $ = id => document.getElementById(id);
+        let currencySymbol = 'R';
+        let currencyCulture = 'en-ZA';
+
+        function readParameter(parameters, name) {
+            if (!parameters || typeof parameters !== 'object') return null;
+            const key = Object.keys(parameters).find(
+                item => String(item).toLowerCase() === String(name).toLowerCase()
+            );
+            const value = key === undefined ? null : parameters[key];
+            return value === undefined || value === null || String(value).trim() === ''
+                ? null
+                : String(value).trim();
+        }
+
+        function applyCurrencySettings(parameters) {
+            currencySymbol = readParameter(parameters, 'CurrencySymbol') || 'R';
+            currencyCulture = (readParameter(parameters, 'culture_info') || 'en-ZA').replace(/_/g, '-');
+
+            try {
+                new Intl.NumberFormat(currencyCulture);
+            } catch {
+                currencyCulture = 'en-ZA';
+            }
+
+            document.querySelectorAll('.currencyLabel').forEach(element => {
+                element.textContent = `${currencySymbol} (${currencyCulture})`;
+            });
+        }
+
+        async function loadCurrencySettings() {
+            try {
+                const host = window.parent !== window ? window.parent : window;
+                let parameters = host.BackOfficeParameters || window.BackOfficeParameters || {};
+
+                // Prefer the shared company settings. Fetch the central parameters
+                // when they have not yet been exposed by the BackOffice shell.
+                if (!readParameter(parameters, 'CurrencySymbol') &&
+                    !readParameter(parameters, 'culture_info')) {
+                    const result = await apiGet(`${API_ROOT}/parameters`);
+                    parameters = result.data || result.parameters || result;
+                }
+
+                applyCurrencySettings(parameters);
+            } catch (error) {
+                console.warn('[FINANCIAL STATEMENTS] Currency settings could not be loaded; using defaults.', error);
+                applyCurrencySettings({});
+            }
+        }
+
+        const fmt = n => {
+            const value = Number(n ?? 0);
+            const amount = new Intl.NumberFormat(currencyCulture, {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(Number.isFinite(value) ? value : 0);
+            return `${currencySymbol} ${amount}`;
+        };
+        // Resolve the central BackOffice API configuration from this page,
+        // any ancestor frame, or the opener (for pages opened in a child window).
+        function getCentralApiHost() {
+            let frame = window;
+            const visited = [];
+
+            while (frame && !visited.includes(frame)) {
+                visited.push(frame);
+                try {
+                    if (typeof frame.apiUrl === 'function' &&
+                        typeof frame.getApiHeaders === 'function') {
+                        return frame;
+                    }
+                    if (frame === frame.parent) break;
+                    frame = frame.parent;
+                } catch (error) {
+                    break;
+                }
+            }
+
+            try {
+                const opener = window.opener;
+                if (opener &&
+                    typeof opener.apiUrl === 'function' &&
+                    typeof opener.getApiHeaders === 'function') {
+                    return opener;
+                }
+            } catch (error) { }
+
+            throw new Error('Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening this page.');
+        }
+
+        const API_HOST = getCentralApiHost();
+        const API_ROOT = String(API_HOST.apiUrl('api')).replace(/\/+$/, '');
+
+        // Expose the central helpers to any deeper iframe opened by this page.
+        if (typeof window.apiUrl !== 'function') {
+            window.apiUrl = endpoint => API_HOST.apiUrl(endpoint);
+        }
+        if (typeof window.getApiHeaders !== 'function') {
+            window.getApiHeaders = extraHeaders => API_HOST.getApiHeaders(extraHeaders || {});
+        }
+
+        let active = 'income';
+        let reportData = [];
+        let reportMeta = {};
+        let reportTotals = {};
+        let financialPeriods = [];
+        let currentPeriod = 1;
+
+        async function apiGet(url) {
+            const headers = API_HOST.getApiHeaders({ Accept: 'application/json' });
+            const response = await API_HOST.apiFetch(url, { method: 'GET', headers });
+            const raw = await response.text();
+            let payload = {};
+            try { payload = raw ? JSON.parse(raw) : {}; } catch { payload = { message: raw }; }
+            if (!response.ok || payload.success === false)
+                throw new Error(payload.message || payload.title || `Request failed (${response.status})`);
+            return payload;
+        }
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+        function dateText(value) {
+            if (!value) return '';
+            return new Date(value + 'T00:00:00').toLocaleDateString('en-ZA', { day: '2-digit', month: 'long', year: 'numeric' });
+        }
+        function setStatus(message, isError = false) {
+            $('status').textContent = message;
+            $('status').style.color = isError ? '#c74755' : '';
+        }
+        function setLoading(show, message = 'Loading financial statements...') {
+            const overlay = $('financialLoadingOverlay');
+            if (!overlay) return;
+
+            if (show) {
+                $('financialLoadingMessage').textContent = message;
+                overlay.classList.remove('hidden');
+                overlay.setAttribute('aria-hidden', 'false');
+            } else {
+                overlay.classList.add('hidden');
+                overlay.setAttribute('aria-hidden', 'true');
+            }
+        }
+
+        function setBusy(busy) {
+            const button = document.querySelector('.filters button.primary');
+            if (button) {
+                button.disabled = busy;
+                button.textContent = busy ? 'Loading...' : 'Generate Report';
+            }
+            if (busy) setLoading(true, 'Loading financial statement data...');
+        }
+        function formatPeriodDate(value) {
+            return dateText(String(value || '').slice(0, 10));
+        }
+        function selectedPeriod(selectId) {
+            const option = $(selectId).selectedOptions[0];
+            return option ? financialPeriods.find(p => p.period === Number(option.value)) : null;
+        }
+        function selectedDates() {
+            const fromPeriod = selectedPeriod('periodFrom');
+            const toPeriod = selectedPeriod('periodTo');
+            return { from: fromPeriod?.startDate || '', to: toPeriod?.endDate || '', fromPeriod: fromPeriod?.period || 1, toPeriod: toPeriod?.period || currentPeriod };
+        }
+        async function loadPeriods() {
+            const fromSelect = $('periodFrom');
+            const toSelect = $('periodTo');
+            fromSelect.disabled = toSelect.disabled = true;
+            try {
+                const result = await apiGet(`${API_ROOT}/financialstatements/periods`);
+                const periods = Array.isArray(result.data) ? result.data : [];
+                if (!periods.length) throw new Error('No configured financial periods were returned.');
+                financialPeriods = periods.map(p => ({
+                    period: Number(p.period ?? p.Period),
+                    description: String(p.description ?? p.Description ?? '').trim(),
+                    startDate: String(p.startDate ?? p.StartDate ?? '').slice(0, 10),
+                    endDate: String(p.endDate ?? p.EndDate ?? '').slice(0, 10)
+                })).filter(p => p.period >= 1 && p.period <= 13 && p.startDate && p.endDate);
+                if (!financialPeriods.length) throw new Error('The financial period dates are missing in tblledgerparameters.');
+                currentPeriod = Number(result.currentPeriod ?? result.CurrentPeriod ?? 1);
+                if (!financialPeriods.some(p => p.period === currentPeriod)) currentPeriod = financialPeriods[financialPeriods.length - 1].period;
+
+                const addOptions = select => {
+                    select.innerHTML = '';
+                    financialPeriods.forEach(p => {
+                        const option = document.createElement('option');
+                        option.value = String(p.period);
+                        const title = new Date(p.startDate + 'T00:00:00').toLocaleDateString('en-ZA', { month: 'long', year: 'numeric' });
+                        option.textContent = `${title} (${formatPeriodDate(p.startDate)} - ${formatPeriodDate(p.endDate)})`;
+                        select.appendChild(option);
+                    });
+                };
+                addOptions(fromSelect);
+                addOptions(toSelect);
+                fromSelect.selectedIndex = 0;
+                toSelect.value = String(currentPeriod);
+                fromSelect.disabled = toSelect.disabled = false;
+                return true;
+            } catch (error) {
+                console.error('[FINANCIAL STATEMENTS] Period loading failed:', error);
+                fromSelect.innerHTML = '<option value="">Periods unavailable</option>';
+                toSelect.innerHTML = '<option value="">Periods unavailable</option>';
+                setStatus('Could not load financial periods: ' + error.message, true);
+                return false;
+            }
+        }
+        async function loadCompanyName(storeCode = '') {
+            const companyElements = document.querySelectorAll('.company');
+            try {
+                const params = new URLSearchParams();
+                if (storeCode) params.set('storeCode', storeCode);
+
+                // Dedicated endpoint returns tblmultistore.description (never alias).
+                const url = `${API_ROOT}/companydetail${params.toString() ? '?' + params.toString() : ''}`;
+                const result = await apiGet(url);
+                const source = result.data ?? result.company ?? result;
+                const companyName = String(source.description ?? source.Description ?? '').trim();
+
+                if (!companyName) {
+                    throw new Error('Company description was not returned from tblmultistore.');
+                }
+
+                companyElements.forEach(element => element.textContent = companyName);
+                return true;
+            } catch (error) {
+                console.error('[FINANCIAL STATEMENTS] Company details loading failed:', error);
+                companyElements.forEach(element => element.textContent = 'Company name unavailable');
+                return false;
+            }
+        }
+
+        async function loadStores() {
+            const select = $('branch');
+            select.innerHTML = '<option value="">All Stores</option>';
+            select.disabled = true;
+
+            try {
+                const result = await apiGet(`${API_ROOT}/stores`);
+                const stores = Array.isArray(result.data) ? result.data : [];
+
+                stores.forEach(store => {
+                    const code = String(store.code ?? store.Code ?? '').trim();
+                    const alias = String(store.alias ?? store.Alias ?? '').trim();
+                    const description = String(store.description ?? store.Description ?? '').trim();
+                    const displayName = alias || description;
+
+                    if (!code) return;
+
+                    const option = document.createElement('option');
+                    option.value = code;
+                    option.textContent = `${code} - ${displayName || code}`;
+                    select.appendChild(option);
+                });
+
+                // Default to the first actual store (index 1); index 0 is All Stores.
+                select.selectedIndex = select.options.length > 1 ? 1 : 0;
+                select.disabled = false;
+                if (!stores.length) {
+                    setStatus('No stores were returned by GET /api/stores.', true);
+                    return false;
+                }
+
+                return true;
+            } catch (error) {
+                select.disabled = false;
+                console.error('[FINANCIAL STATEMENTS] Store loading failed:', error);
+                setStatus('Could not load stores from /api/stores: ' + error.message, true);
+                return false;
+            }
+        }
+        function valueOf(row, key) {
+            const found = Object.keys(row || {}).find(k => k.toLowerCase() === key.toLowerCase());
+            return found ? row[found] : 0;
+        }
+        function monthValue(row, month, yearSet = reportMeta.yearSet) {
+            const suffix = String(month).padStart(2, '0');
+            return Number(valueOf(row, `Balance${yearSet}${suffix}`) || 0);
+        }
+        function sumPeriods(row, start, end) {
+            let total = 0;
+            for (let month = start; month <= end; month++) total += monthValue(row, month);
+            return total;
+        }
+        function categoryText(row) {
+            return String(valueOf(row, 'CategoryDescription') || 'Unclassified').trim();
+        }
+        function categoryCode(row) {
+            return String(valueOf(row, 'CategoryCode') || '').trim().toUpperCase();
+        }
+        function accountName(row) {
+            return String(valueOf(row, 'AccountDescription') || '').trim();
+        }
+        function classify(row) {
+            const code = categoryCode(row);
+            const text = categoryText(row).toLowerCase();
+            const combined = `${code} ${text} ${accountName(row).toLowerCase()}`;
+            if (/\basset|property|inventory|receivable|cash|bank\b/.test(combined) || code.startsWith('A')) return 'assets';
+            if (/\bliabilit|payable|loan|vat payable\b/.test(combined) || code.startsWith('L')) return 'liabilities';
+            if (/\bequit|capital|retained earning|shareholder\b/.test(combined) || code.startsWith('E')) return 'equity';
+            if (/\bcost of sales|cost of goods|purchase|direct cost\b/.test(combined)) return 'costs';
+            if (/\bexpense|overhead|admin|operating cost\b/.test(combined) || code.startsWith('X')) return 'expenses';
+            if (code.startsWith('I') || /\bsales|revenue|income\b/.test(combined)) return 'income';
+            return 'other';
+        }
+        function signedStatementValue(row, amount, group) {
+            // Income, liability and equity accounts normally carry credit balances in tblledger.
+            return (group === 'income' || group === 'liabilities' || group === 'equity') ? -amount : amount;
+        }
+        function groupRows(group, start, end) {
+            return reportData.filter(row => classify(row) === group)
+                .map(row => ({
+                    account: String(valueOf(row, 'AccountNumber') || ''),
+                    description: accountName(row),
+                    category: categoryText(row),
+                    amount: signedStatementValue(row, sumPeriods(row, start, end), group)
+                }))
+                .filter(row => Math.abs(row.amount) > 0.000001)
+                .sort((a, b) => a.account.localeCompare(b.account));
+        }
+        function rowsHtml(rows, includeAccount = false) {
+            return rows.map(row => `<tr>${includeAccount ? `<td>${escapeHtml(row.account)}</td>` : ''}<td>${escapeHtml(row.description)}</td><td class="num">${fmt(row.amount)}</td></tr>`).join('');
+        }
+        function total(rows) { return rows.reduce((n, row) => n + Number(row.amount || 0), 0); }
+        function totalRow(label, amount) {
+            return `<tr class="total"><td>${escapeHtml(label)}</td><td class="num">${fmt(amount)}</td></tr>`;
+        }
+        function showReport(name, btn) {
+            active = name;
+            document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x === btn));
+            document.querySelectorAll('.report').forEach(x => x.classList.toggle('active', x.id === 'report-' + name));
+        }
+        function updateReportHead(from, to) {
+            const period = `For the period ${dateText(from)} to ${dateText(to)}`;
+            $('incomePeriod').textContent = period;
+            $('cashPeriod').textContent = period;
+            $('equityPeriod').textContent = period;
+            ['balancePeriod', 'trialPeriod'].forEach(id => $(id).textContent = 'As at ' + dateText(to));
+            document.querySelectorAll('.basisText').forEach(x => x.textContent = $('basis').value);
+            document.querySelectorAll('.generatedAt').forEach(x => x.textContent = new Date().toLocaleString('en-ZA'));
+        }
+        async function generate() {
+            const selected = selectedDates();
+            const from = selected.from, to = selected.to;
+            if (!from || !to || from > to) {
+                await window.showAppMessage('Financial Statements', 'Please select a valid reporting date range.');
+                return;
+            }
+            setBusy(true);
+            setStatus('Loading financial data...');
+            try {
+                if (selected.fromPeriod > selected.toPeriod) throw new Error('Period From cannot be after Period To.');
+                const params = new URLSearchParams({ fromDate: from, toDate: to, fromPeriod: selected.fromPeriod, toPeriod: selected.toPeriod, store: $('branch').value });
+                const result = await apiGet(`${API_ROOT}/financialstatements/report?${params.toString()}`);
+                reportData = Array.isArray(result.data) ? result.data : [];
+                reportMeta = result;
+                updateReportHead(from, to);
+                render();
+                const storeText = $('branch').selectedOptions[0]?.textContent || 'All Stores';
+                setStatus(`Loaded ${reportData.length} main accounts • ${storeText} • ${result.year}`);
+            } catch (error) {
+                reportData = [];
+                render();
+                setStatus('Unable to load financial statements: ' + error.message, true);
+            } finally {
+                setBusy(false);
+                setLoading(false);
+            }
+        }
+        function render() {
+            const selected = selectedDates();
+            const fromMonth = selected.fromPeriod;
+            const toMonth = selected.toPeriod;
+            const ytdStart = 1;
+
+            const income = groupRows('income', fromMonth, toMonth);
+            const costs = groupRows('costs', fromMonth, toMonth);
+            const expenses = groupRows('expenses', fromMonth, toMonth);
+            const revenue = total(income), costOfSales = total(costs), operatingExpenses = total(expenses);
+            const grossProfit = revenue - costOfSales, netProfit = grossProfit - operatingExpenses;
+
+            $('incomeRows').innerHTML = rowsHtml(income) + totalRow('Total Revenue', revenue);
+            $('expenseRows').innerHTML = rowsHtml(costs) + totalRow('Cost of Sales', costOfSales) +
+                rowsHtml(expenses) + totalRow('Total Operating Expenses', operatingExpenses) +
+                totalRow('Gross Profit', grossProfit);
+            $('revenueKpi').textContent = fmt(revenue);
+            $('grossKpi').textContent = fmt(grossProfit);
+            $('expenseKpi').textContent = fmt(operatingExpenses);
+            $('netKpi').textContent = fmt(netProfit);
+            $('netTotal').textContent = fmt(netProfit);
+            $('netKpi').classList.toggle('negative', netProfit < 0);
+
+            const assets = groupRows('assets', ytdStart, toMonth);
+            const liabilities = groupRows('liabilities', ytdStart, toMonth);
+            const equity = groupRows('equity', ytdStart, toMonth);
+            const assetsTotal = total(assets), liabilitiesTotal = total(liabilities), equityTotal = total(equity);
+            $('assetRows').innerHTML = rowsHtml(assets) + totalRow('Total Assets', assetsTotal);
+            $('liabilityRows').innerHTML = rowsHtml(liabilities) + totalRow('Total Liabilities', liabilitiesTotal);
+            $('equityRows').innerHTML = rowsHtml(equity) + totalRow('Total Equity', equityTotal);
+            $('assetsKpi').textContent = fmt(assetsTotal);
+            $('liabilitiesKpi').textContent = fmt(liabilitiesTotal);
+            $('equityKpi').textContent = fmt(equityTotal);
+            $('balanceKpi').textContent = fmt(liabilitiesTotal + equityTotal);
+            $('assetsTotal').textContent = fmt(assetsTotal);
+            $('liabilitiesEquityTotal').textContent = fmt(liabilitiesTotal + equityTotal);
+
+            // tblledger contains account balances, not cash-flow transaction classifications.
+            // Show cash/bank account movements separately rather than inventing operating/investing/financing splits.
+            const cashAccounts = reportData.filter(row => /\bcash\b|\bbank\b/i.test(accountName(row)))
+                .map(row => ({
+                    account: valueOf(row, 'AccountNumber'), description: accountName(row),
+                    amount: sumPeriods(row, fromMonth, toMonth)
+                }))
+                .filter(row => Math.abs(row.amount) > 0.000001);
+            const cashMovement = total(cashAccounts);
+            $('cashRows').innerHTML = cashAccounts.map(row => `<tr><td>${escapeHtml(row.description)}</td><td class="num">${fmt(row.amount)}</td></tr>`).join('') +
+                totalRow('Net movement in cash and bank accounts', cashMovement);
+            $('operatingKpi').textContent = '—';
+            $('investingKpi').textContent = '—';
+            $('financingKpi').textContent = '—';
+            $('cashNetKpi').textContent = fmt(cashMovement);
+
+            const openingEquity = reportMeta.yearSet === 'This'
+                ? reportData.filter(row => classify(row) === 'equity')
+                    .reduce((n, row) => n - Number(valueOf(row, 'BalanceLast13') || 0), 0)
+                : null;
+            $('changesRows').innerHTML =
+                `<tr><td>Opening equity (prior year period 13)</td><td class="num">—</td><td class="num">${openingEquity === null ? '—' : fmt(openingEquity)}</td><td class="num">${openingEquity === null ? '—' : fmt(openingEquity)}</td></tr>` +
+                `<tr><td>Profit / (loss) for selected period</td><td class="num">—</td><td class="num">${fmt(netProfit)}</td><td class="num">${fmt(netProfit)}</td></tr>` +
+                `<tr class="total"><td>Current equity balance (year to date)</td><td class="num">—</td><td class="num">${fmt(equityTotal)}</td><td class="num">${fmt(equityTotal)}</td></tr>`;
+
+            const trial = reportData.map(row => {
+                const balance = sumPeriods(row, ytdStart, toMonth);
+                return {
+                    account: String(valueOf(row, 'AccountNumber') || ''),
+                    description: accountName(row), debit: Math.max(balance, 0), credit: Math.max(-balance, 0)
+                };
+            }).filter(row => row.debit !== 0 || row.credit !== 0);
+            const debitTotal = trial.reduce((n, row) => n + row.debit, 0);
+            const creditTotal = trial.reduce((n, row) => n + row.credit, 0);
+            $('trialRows').innerHTML = trial.map(row => `<tr><td>${escapeHtml(row.account)}</td><td>${escapeHtml(row.description)}</td><td class="num">${fmt(row.debit)}</td><td class="num">${fmt(row.credit)}</td></tr>`).join('') +
+                `<tr class="total"><td colspan="2">Totals</td><td class="num">${fmt(debitTotal)}</td><td class="num">${fmt(creditTotal)}</td></tr>`;
+
+            reportTotals = {
+                income, costs, expenses, assets, liabilities, equity, cashAccounts, trial,
+                revenue, costOfSales, operatingExpenses, grossProfit, netProfit,
+                assetsTotal, liabilitiesTotal, equityTotal, cashMovement, debitTotal, creditTotal
+            };
+        }
+        function csvCell(value) { return '"' + String(value ?? '').replace(/"/g, '""') + '"'; }
+        function downloadCsv(rows, filename) {
+            const csv = rows.map(row => row.map(csvCell).join(',')).join('\r\n');
+            const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = filename; a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+        async function exportCsv() {
+            if (!reportData.length) { await window.showAppMessage('Export CSV', 'Generate a report with data before exporting.'); return; }
+            const selected = selectedDates();
+            const datePart = selected.from + '_to_' + selected.to;
+            let rows = [];
+            if (active === 'income') {
+                rows = [['Account', 'Description', 'Category', 'Amount'],
+                ...reportTotals.income.map(r => [r.account, r.description, r.category, r.amount]),
+                ...reportTotals.costs.map(r => [r.account, r.description, r.category, r.amount]),
+                ...reportTotals.expenses.map(r => [r.account, r.description, r.category, r.amount]),
+                ['', '', 'Net Profit / (Loss)', reportTotals.netProfit]];
+            } else if (active === 'balance') {
+                rows = [['Account', 'Description', 'Category', 'Balance'],
+                ...['assets', 'liabilities', 'equity'].flatMap(group => reportTotals[group].map(r => [r.account, r.description, r.category, r.amount]))];
+            } else if (active === 'cashflow') {
+                rows = [['Account', 'Description', 'Net movement'],
+                ...reportTotals.cashAccounts.map(r => [r.account, r.description, r.amount])];
+            } else if (active === 'equity') {
+                rows = [['Movement', 'Amount'], ['Current equity balance', reportTotals.equityTotal], ['Profit / (loss) for selected period', reportTotals.netProfit]];
+            } else {
+                rows = [['Account', 'Account Name', 'Debit', 'Credit'],
+                ...reportTotals.trial.map(r => [r.account, r.description, r.debit, r.credit]),
+                ['', 'Totals', reportTotals.debitTotal, reportTotals.creditTotal]];
+            }
+            downloadCsv(rows, `financial-statement-${active}-${datePart}.csv`);
+        }
+        async function exportPdf() { await window.showAppMessage('Save as PDF', 'Select Print Statement, then choose “Save as PDF” in your browser print dialog.'); }
+        async function closePage() {
+            if (window.parent !== window) window.parent.postMessage({ type: 'backoffice:close-page', page: 'financialstatements' }, '*');
+            else if (await window.showYesNoConfirm('Close Financial Statements', 'Are you sure you want to close Financial Statements?')) setStatus('Close requested');
+        }
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closePage(); });
+        $('periodFrom').addEventListener('change', generate);
+        $('periodTo').addEventListener('change', generate);
+        $('branch').addEventListener('change', async () => {
+            setLoading(true, 'Loading company details...');
+            await loadCompanyName($('branch').value);
+            generate();
+        });
+        $('basis').addEventListener('change', generate);
+
+        // Load the store list first. Do not run the report if the store request failed;
+        // otherwise its error would overwrite the actual store-loading error.
+        Promise.all([loadStores(), loadPeriods(), loadCurrencySettings()]).then(async ([storesLoaded, periodsLoaded]) => {
+            if (storesLoaded) {
+                setLoading(true, 'Loading company details...');
+                await loadCompanyName($('branch').value);
+            }
+
+            if (storesLoaded && periodsLoaded) {
+                setLoading(true, 'Preparing financial report...');
+                await generate();
+            } else {
+                setLoading(false);
+            }
+        }).catch(error => {
+            console.error('[FINANCIAL STATEMENTS] Startup failed:', error);
+            setStatus('Unable to initialise financial statements: ' + error.message, true);
+            setLoading(false);
+        });
+    </script>
+
+    <script>
+        (function () {
+            const overlay = document.getElementById('deleteConfirmOverlay');
+            if (!overlay) return;
+            const title = overlay.querySelector('#deleteConfirmTitle');
+            const message = overlay.querySelector('#deleteConfirmMessage');
+            const ok = overlay.querySelector('#deleteConfirmOk');
+            const cancel = overlay.querySelector('#deleteConfirmCancel');
+            let resolveChoice = null, previousFocus = null;
+
+            function show(heading, description, okText, showCancel) {
+                title.textContent = heading || 'IQora ERP';
+                message.textContent = description || '';
+                ok.textContent = okText || 'OK';
+                cancel.textContent = showCancel === 'yesno' ? 'No' : 'Cancel';
+                cancel.style.display = showCancel ? '' : 'none';
+                previousFocus = document.activeElement;
+                overlay.classList.add('show');
+                overlay.setAttribute('aria-hidden', 'false');
+                ok.focus();
+                return new Promise(resolve => { resolveChoice = resolve; });
+            }
+            window.showAppMessage = (heading, description) => show(heading, description, 'OK', false);
+            window.showYesNoConfirm = (heading, description) => show(heading, description, 'Yes', 'yesno');
+
+            function finish(value) {
+                overlay.classList.remove('show');
+                overlay.setAttribute('aria-hidden', 'true');
+                if (resolveChoice) { resolveChoice(value); resolveChoice = null; }
+                if (previousFocus && previousFocus.focus) previousFocus.focus();
+            }
+            ok.addEventListener('click', () => finish(true));
+            cancel.addEventListener('click', () => finish(false));
+            overlay.addEventListener('click', e => { if (e.target === overlay) finish(false); });
+            document.addEventListener('keydown', e => {
+                if (!overlay.classList.contains('show')) return;
+                if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+                if (e.key === 'Enter' && overlay.contains(document.activeElement)) { e.preventDefault(); finish(true); }
+            });
+        })();
+    </script>
+
+</body>
+</html>

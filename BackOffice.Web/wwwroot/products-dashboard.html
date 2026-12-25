@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>IQora ERP | Products Dashboard</title>
+    <style>
+        :root {
+            --navy: #183653;
+            --navy2: #274e70;
+            --gold: #c69a42;
+            --bg: #f3f5f8;
+            --white: #fff;
+            --line: #dce3eb;
+            --text: #293849;
+            --muted: #748295;
+            --green: #23845b;
+            --red: #c34d4d;
+            --orange: #c27a25;
+            --blue: #3b78aa;
+            --shadow: 0 2px 8px rgba(24,54,83,.07)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font: 13px 'Segoe UI',Arial,sans-serif;
+            color: var(--text)
+        }
+
+        .page {
+            max-width: 1800px;
+            margin: auto;
+            padding: 17px 22px 28px
+        }
+
+        .titlebar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            background: #fff;
+            border: 1px solid #e2e8ef;
+            border-radius: 9px;
+            padding: 12px 16px;
+            box-shadow: var(--shadow)
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px
+        }
+
+        .brand-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 8px;
+            background: #edf3f8;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 21px
+        }
+
+        .brand h1 {
+            font-size: 17px;
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy));
+            letter-spacing: .3px
+        }
+
+        .subtitle {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 3px
+        }
+
+        .actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            border: 1px solid #cfd8e2;
+            background: #fff;
+            color: #34465a;
+            border-radius: 5px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font: 600 11px 'Segoe UI'
+        }
+
+            .btn:hover {
+                background: #f4f7fa
+            }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: #fff
+            }
+
+            .btn.gold {
+                background: #fff9ed;
+                border-color: #e7d4ac;
+                color: #8a6420
+            }
+
+        .goldline {
+            height: 3px;
+            background: var(--gold);
+            border-radius: 3px;
+            margin: 9px 2px 12px
+        }
+
+        .topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 14px;
+            margin: 0 1px 12px;
+            flex-wrap: wrap
+        }
+
+        .welcome {
+            font-size: 16px;
+            font-weight: 750;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .dateinfo {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 4px
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            align-items: end;
+            flex-wrap: wrap
+        }
+
+        .field label {
+            display: block;
+            font-size: 9px;
+            font-weight: 700;
+            color: light-dark(var(--erp-muted), #718096);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: .35px
+        }
+
+        .field select, .field input {
+            height: 36px;
+            border: 1px solid #ccd6e1;
+            border-radius: 5px;
+            background: #fff;
+            padding: 4px 9px;
+            color: #34465a;
+            min-width: 220px;
+            font: 12px 'Segoe UI'
+        }
+
+        .filter-note {
+            font-size: 9px;
+            color: light-dark(var(--erp-muted), #8793a1);
+            margin: 5px 2px 12px
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(6,minmax(0,1fr));
+            gap: 10px;
+            margin-bottom: 13px
+        }
+
+        .kpi {
+            --accent: #86a2bc;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--accent);
+            border-radius: 7px;
+            padding: 11px 13px;
+            box-shadow: var(--shadow);
+            min-height: 96px;
+            min-width: 0
+        }
+
+            .kpi.red {
+                --accent: #c34d4d
+            }
+
+            .kpi.blue {
+                --accent: #315fba
+            }
+
+            .kpi.green {
+                --accent: #23845b
+            }
+
+            .kpi.orange {
+                --accent: #c27a25
+            }
+
+            .kpi.purple {
+                --accent: #7650a8
+            }
+
+            .kpi.gray {
+                --accent: #77818d
+            }
+
+        .kpi-label {
+            font-size: 9px;
+            color: #758397;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .35px
+        }
+
+        .kpi-value {
+            font-size: 21px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 800;
+            margin: 7px 0 3px;
+            overflow-wrap: anywhere
+        }
+
+        .kpi-foot {
+            font-size: 9px;
+            color: light-dark(var(--erp-muted), #8793a1)
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0,2fr) minmax(285px,.82fr);
+            gap: 13px;
+            align-items: start
+        }
+
+        .main, .side {
+            min-width: 0
+        }
+
+        .charts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+            margin-bottom: 13px;
+            align-items: stretch
+        }
+
+        .bottom {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 13px;
+            align-items: stretch
+        }
+
+        .panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            box-shadow: var(--shadow);
+            margin-bottom: 13px;
+            overflow: hidden;
+            min-width: 0
+        }
+
+        .panelhead {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 13px;
+            border-bottom: 1px solid #e9eef3;
+            gap: 10px;
+            min-height: 48px
+        }
+
+        .ptitle {
+            font-weight: 750;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 11px
+        }
+
+        .psub {
+            font-size: 9px;
+            color: light-dark(var(--erp-muted), #8491a1);
+            margin-top: 3px
+        }
+
+        .panelbody {
+            padding: 12px 13px
+        }
+
+        .chart-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            min-height: 230px;
+            padding: 8px 4px
+        }
+
+        .donut {
+            width: 154px;
+            height: 154px;
+            flex: 0 0 154px;
+            border-radius: 50%;
+            position: relative;
+            background: conic-gradient(#3d78ca 0 39%,#43c98b 39% 65%,#efbd45 65% 81%,#f47b45 81% 85%,#e9435b 85% 100%);
+            box-shadow: inset 0 1px 4px #0002
+        }
+
+            .donut:after {
+                content: '';
+                position: absolute;
+                inset: 39px;
+                background: #fff;
+                border-radius: 50%;
+                box-shadow: 0 1px 4px #0002
+            }
+
+            .donut.revenue {
+                background: conic-gradient(#3d78ca 0 86%,#43c98b 86% 98%,#efbd45 98% 100%)
+            }
+
+        .donut-center {
+            position: absolute;
+            z-index: 1;
+            inset: 0;
+            display: grid;
+            place-content: center;
+            text-align: center;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 10px;
+            font-weight: 700
+        }
+
+            .donut-center small {
+                font-size: 8px;
+                color: var(--muted);
+                font-weight: 500;
+                margin-top: 3px
+            }
+
+        .legend {
+            display: grid;
+            gap: 8px;
+            min-width: 130px;
+            flex: 1;
+            font-size: 9px
+        }
+
+        .legend-row {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #53657a;
+            min-width: 0
+        }
+
+        .age-link {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            width: 100%;
+            color: inherit;
+            text-decoration: none;
+            border-radius: 4px;
+            padding: 3px 4px;
+            margin: -3px -4px;
+            cursor: pointer;
+            transition: background .15s ease, color .15s ease;
+        }
+
+            .age-link:hover, .age-link:focus-visible {
+                background: #edf3f9;
+                color: light-dark(var(--erp-text), var(--navy));
+                outline: none;
+            }
+
+            .age-link:focus-visible {
+                box-shadow: 0 0 0 2px #9bb6d0;
+            }
+
+            .age-link .age-name {
+                min-width: 0;
+            }
+
+            .age-link b {
+                margin-left: auto;
+                color: #193957;
+                white-space: nowrap;
+                font-size: 9px;
+            }
+
+        .swatch {
+            width: 9px;
+            height: 9px;
+            min-width: 9px;
+            border-radius: 2px
+        }
+
+        .legend-row span:nth-child(2) {
+            min-width: 0;
+            overflow-wrap: anywhere
+        }
+
+        .legend-row b {
+            margin-left: auto;
+            color: #193957;
+            white-space: nowrap;
+            font-size: 9px
+        }
+
+        .legend-total {
+            border-top: 1px solid #e8edf3;
+            padding-top: 8px;
+            margin-top: 3px;
+            color: light-dark(var(--erp-muted), #718096);
+            font-size: 9px
+        }
+
+            .legend-total strong {
+                display: block;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 13px;
+                margin-top: 3px
+            }
+
+        .report-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            min-height: 35px;
+            margin-top: 10px;
+            padding: 0 12px;
+            border: 1px solid var(--navy);
+            border-radius: 5px;
+            background: var(--navy);
+            color: #fff;
+            text-decoration: none;
+            font: 600 10px 'Segoe UI';
+            cursor: pointer
+        }
+
+            .report-action:hover {
+                background: var(--navy2)
+            }
+
+            .report-action i {
+                color: #f1c875;
+                font-style: normal
+            }
+
+        .fast-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 12px 2px 15px;
+            min-height: 264px;
+            justify-content: center
+        }
+
+        .fast-row {
+            display: grid;
+            grid-template-columns: minmax(120px,42%) 1fr 48px;
+            gap: 7px;
+            align-items: center;
+            font-size: 9px;
+            color: #344b63
+        }
+
+        .fast-name {
+            text-align: right;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap
+        }
+
+        .fast-track {
+            height: 13px;
+            background: #edf1f5;
+            border-radius: 4px;
+            overflow: hidden
+        }
+
+        .fast-fill {
+            height: 100%;
+            background: #69c994;
+            border-radius: 4px
+        }
+
+            .fast-fill.top {
+                background: #168f50
+            }
+
+        .fast-value {
+            font-size: 9px;
+            font-weight: 700;
+            color: #233c56
+        }
+
+        .table-wrap {
+            max-height: 310px;
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        th {
+            text-align: left;
+            background: #f7f9fb;
+            color: light-dark(var(--erp-muted), #718096);
+            font-size: 8px;
+            text-transform: uppercase;
+            letter-spacing: .35px;
+            padding: 9px 8px;
+            white-space: nowrap;
+            border-bottom: 1px solid #e9eef3
+        }
+
+        td {
+            padding: 9px 8px;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 10px;
+            white-space: nowrap
+        }
+
+        tbody tr:hover td {
+            background: #fafbfd
+        }
+
+        .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums
+        }
+
+        .small-stat {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px solid #eef1f4;
+            font-size: 10px
+        }
+
+            .small-stat:last-child {
+                border: 0
+            }
+
+            .small-stat span {
+                color: #77879a
+            }
+
+            .small-stat b {
+                color: #34495e;
+                text-align: right
+            }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 7px;
+            border-radius: 4px;
+            font-size: 8px;
+            font-weight: 700;
+            background: #fff5df;
+            color: #a86b18
+        }
+
+        .insight {
+            display: flex;
+            gap: 9px;
+            padding: 10px 0;
+            border-bottom: 1px solid #edf0f4
+        }
+
+            .insight:last-child {
+                border: 0
+            }
+
+        .insight-icon {
+            width: 27px;
+            height: 27px;
+            display: grid;
+            place-items: center;
+            border-radius: 6px;
+            background: #fff3e6;
+            color: #b87524;
+            flex: 0 0 auto;
+            font-weight: 700
+        }
+
+        .insight b {
+            display: block;
+            font-size: 10px;
+            color: #394b5e;
+            margin-bottom: 3px
+        }
+
+        .insight span {
+            font-size: 9px;
+            color: light-dark(var(--erp-muted), #8491a1);
+            line-height: 1.45
+        }
+
+        .ai-panel {
+            display: flex;
+            flex-direction: column
+        }
+
+        .ai-subtitle {
+            font-size: 10px;
+            font-weight: 700;
+            color: #315f86;
+            margin-top: 5px
+        }
+
+        .ai-messages {
+            min-height: 112px;
+            max-height: 180px;
+            overflow: auto;
+            background: #f7f9fb;
+            padding: 10px;
+            font-size: 10px;
+            color: #64748b
+        }
+
+        .ai-compose {
+            display: flex;
+            gap: 6px;
+            padding: 9px;
+            border-top: 1px solid #e9eef3
+        }
+
+            .ai-compose input {
+                min-width: 0;
+                flex: 1;
+                height: 32px;
+                border: 1px solid #d5dee8;
+                border-radius: 5px;
+                padding: 0 9px;
+                font: 10px 'Segoe UI'
+            }
+
+            .ai-compose button {
+                width: 34px;
+                border: 0;
+                border-radius: 5px;
+                background: var(--navy);
+                color: #fff;
+                cursor: pointer
+            }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #203d59;
+            color: #fff;
+            padding: 10px 14px;
+            border-radius: 6px;
+            box-shadow: 0 5px 18px #0002;
+            display: none;
+            z-index: 9
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        @media(max-width:1250px) {
+            .kpis {
+                grid-template-columns: repeat(3,minmax(0,1fr))
+            }
+
+            .layout {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:850px) {
+            .charts, .bottom {
+                grid-template-columns: 1fr
+            }
+
+            .chart-content {
+                justify-content: flex-start
+            }
+        }
+
+        @media(max-width:620px) {
+            .page {
+                padding: 9px
+            }
+
+            .titlebar {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+
+            .chart-content {
+                gap: 10px;
+                flex-wrap: wrap
+            }
+
+            .donut {
+                width: 135px;
+                height: 135px;
+                flex-basis: 135px
+            }
+
+            .legend {
+                min-width: 120px
+            }
+
+            .fast-row {
+                grid-template-columns: minmax(90px,38%) 1fr 42px
+            }
+
+            .actions {
+                width: 100%
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="products-dashboard-dark-fixes">
+        /*
+          Dashboard-specific dark theme corrections.
+          These rules activate only when the ERP shell has dark mode enabled.
+        */
+        :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) {
+            --navy: #e6edf6;
+            --navy2: #315675;
+            --bg: #111e29;
+            --white: #1a2b38;
+            --line: #344957;
+            --text: #e2eaf2;
+            --muted: #a8b8c8;
+            --shadow: 0 2px 9px rgba(0,0,0,.22);
+        }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) body,
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .page {
+                background: #111e29 !important;
+                color: #e2eaf2 !important;
+            }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .titlebar,
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .kpi,
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .panel {
+                background: #1a2b38 !important;
+                border-color: #3a5060 !important;
+                color: #e2eaf2 !important;
+                box-shadow: 0 2px 9px rgba(0,0,0,.2) !important;
+            }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .brand h1,
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .welcome,
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .ptitle,
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .kpi-value,
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .donut-center,
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .legend-total strong {
+                color: #f1f5f9 !important;
+            }
+
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .subtitle,
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .dateinfo,
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .filter-note,
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .psub,
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .kpi-foot,
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .kpi-label,
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .donut-center small,
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .legend-total,
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .muted {
+                    color: #a8b8c8 !important;
+                }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .field label {
+                color: #c2cfdb !important;
+            }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .field select,
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .field input,
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .ai-compose input {
+                background: #243746 !important;
+                border-color: #43596a !important;
+                color: #f1f5f9 !important;
+                color-scheme: dark;
+            }
+
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .field select:focus,
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .field input:focus,
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .ai-compose input:focus {
+                    border-color: #79a8cc !important;
+                    outline: none;
+                    box-shadow: 0 0 0 2px rgba(121,168,204,.18) !important;
+                }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .btn:not(.primary),
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .brand-icon {
+                background: #263b4b !important;
+                border-color: #43596a !important;
+                color: #e5edf5 !important;
+            }
+
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .btn:not(.primary):hover {
+                    background: #344d60 !important;
+                }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .btn.gold {
+                background: #493b25 !important;
+                border-color: #80663a !important;
+                color: #f4d99d !important;
+            }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .panelhead {
+                border-bottom-color: #405464 !important;
+            }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .donut:after {
+                background: #1a2b38 !important;
+            }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .legend-row,
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .legend-row span,
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .fast-row,
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .fast-name {
+                color: #d5e0ea !important;
+            }
+
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .legend-row b,
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .age-link b,
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .fast-value,
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .small-stat b {
+                    color: #e7eef6 !important;
+                }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .age-link:hover,
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .age-link:focus-visible {
+                background: #2a4051 !important;
+                color: #fff !important;
+            }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .fast-track {
+                background: #344958 !important;
+            }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) th {
+                background: #263b4b !important;
+                color: #e4edf6 !important;
+                border-bottom-color: #43596a !important;
+            }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) td {
+                color: #e0e8f0 !important;
+                border-bottom-color: #344957 !important;
+            }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) tbody tr:hover td {
+                background: #263b4b !important;
+            }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .small-stat {
+                border-bottom-color: #3b5060 !important;
+            }
+
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .small-stat span,
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .insight span {
+                    color: #b2c1ce !important;
+                }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .insight {
+                border-bottom-color: #3b5060 !important;
+            }
+
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .insight b {
+                    color: #e4edf6 !important;
+                }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .insight-icon {
+                background: #493b25 !important;
+                color: #f5d99c !important;
+            }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .tag {
+                background: #493b25 !important;
+                color: #f5d99c !important;
+            }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .ai-subtitle {
+                color: #9fc5e3 !important;
+            }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .ai-messages {
+                background: #243746 !important;
+                color: #dce6ef !important;
+                border-top: 1px solid #3b5060;
+                border-bottom: 1px solid #3b5060;
+            }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .ai-compose {
+                background: #1a2b38 !important;
+                border-top-color: #405464 !important;
+            }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .ai-messages > div:first-child {
+                background: #344d60 !important;
+                color: #f1f5f9 !important;
+            }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .report-action {
+                background: #29465b !important;
+                border-color: #49677d !important;
+                color: #edf4fa !important;
+            }
+
+                :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .report-action:hover {
+                    background: #355a73 !important;
+                }
+
+            :is(html[data-theme="dark"], body[data-theme="dark"], html.dark-mode, body.dark-mode, html.dark, body.dark, body[data-bs-theme="dark"]) .toast {
+                background: #29465b !important;
+                color: #fff !important;
+                border: 1px solid #49677d;
+            }
+
+        @media (max-width: 620px) {
+            .page {
+                padding: 9px !important;
+            }
+
+            .titlebar {
+                gap: 10px;
+            }
+
+            .filters, .field, .field select {
+                width: 100%;
+                min-width: 0 !important;
+            }
+
+            .actions .btn {
+                flex: 1 1 auto;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <div class="page">
+        <header class="titlebar"><div class="brand"><div class="brand-icon">▣</div><div><h1>IQora ERP</h1><div class="subtitle">Products dashboard · Product catalogue, stock health and branch performance</div></div></div><div class="actions"><button class="btn" onclick="refreshDashboard()">↻ Refresh</button><button class="btn gold" onclick="exportDashboard()">⇩ Export</button><button class="btn primary" onclick="toast('Opening product reports')">▤ Product Reports</button></div></header>
+        <div class="goldline"></div>
+        <div class="topline"><div><div class="welcome">Product Overview</div><div class="dateinfo">Executive view of product value, stock ageing, branch revenue and product movement</div></div><div class="filters"><div class="field"><label for="period">Reporting Period</label><select id="period"><option value="30">Last 30 Days</option><option value="90">Last 90 Days</option><option value="180">Last 6 Months</option><option value="365">Last 12 Months</option></select></div><div class="field"><label for="branch">Branch / Store</label><select id="branch" style="min-width:260px;width:260px"><option value="ALL">All Stores</option></select></div><button class="btn primary" onclick="applyFilters()">Apply Filters</button></div></div>
+        <div class="filter-note" id="filterNote">Showing consolidated product and inventory information across all stores · Last 30 days</div>
+        <section class="kpis">
+            <div class="kpi red"><div class="kpi-label">Locked Money</div><div class="kpi-value">R25.84m</div><div class="kpi-foot">Old stock exposure · R11.33m</div></div>
+            <div class="kpi blue"><div class="kpi-label">Inventory Value</div><div class="kpi-value" id="inventoryValueKpi">Loading...</div><div class="kpi-foot">Stock value for selected store</div></div>
+            <div class="kpi green"><div class="kpi-label">Forecast Confidence</div><div class="kpi-value">R12.50m</div><div class="kpi-foot">Forecast value · R5.49m</div></div>
+            <div class="kpi orange"><div class="kpi-label">Products to Purchase</div><div class="kpi-value">0</div><div class="kpi-foot">Old stock ratio · 35.28%</div></div>
+            <div class="kpi purple"><div class="kpi-label">Transfer Opportunities</div><div class="kpi-value">0</div><div class="kpi-foot">Potential transfer value</div></div>
+            <div class="kpi gray"><div class="kpi-label">Dead Stock</div><div class="kpi-value">0</div><div class="kpi-foot">Sitting stock value</div></div>
+        </section>
+        <div class="layout">
+            <main class="main">
+                <div class="charts">
+                    <section class="panel"><div class="panelhead"><div><div class="ptitle">Stock Age Analysis</div><div class="psub">Global inventory value by stock age</div></div><span class="muted" id="stockAgeHeaderTotal">Loading...</span></div><div class="panelbody"><div id="stockAgeStatus" class="psub" role="status" aria-live="polite" style="margin:0 0 8px"></div><div class="chart-content"><div class="donut" id="stockAgeDonut"><div class="donut-center">Stock Age<small>Analysis</small></div></div><div class="legend"><div class="legend-row"><a class="age-link" href="stock-age-details.html?bucket=0-30" aria-label="View items aged 0 to 30 days"><i class="swatch" style="background:#3d78ca"></i><span class="age-name">0–30 Days</span><b><span id="agePercent_0-30">0.00%</span></b></a></div><div class="legend-row"><a class="age-link" href="stock-age-details.html?bucket=31-60" aria-label="View items aged 31 to 60 days"><i class="swatch" style="background:#43c98b"></i><span class="age-name">31–60 Days</span><b><span id="agePercent_31-60">0.00%</span></b></a></div><div class="legend-row"><a class="age-link" href="stock-age-details.html?bucket=61-90" aria-label="View items aged 61 to 90 days"><i class="swatch" style="background:#efbd45"></i><span class="age-name">61–90 Days</span><b><span id="agePercent_61-90">0.00%</span></b></a></div><div class="legend-row"><a class="age-link" href="stock-age-details.html?bucket=91-180" aria-label="View items aged 91 to 180 days"><i class="swatch" style="background:#f47b45"></i><span class="age-name">91–180 Days</span><b><span id="agePercent_91-180">0.00%</span></b></a></div><div class="legend-row"><a class="age-link" href="stock-age-details.html?bucket=180-plus" aria-label="View items aged over 180 days"><i class="swatch" style="background:#e9435b"></i><span class="age-name">180+ Days</span><b><span id="agePercent_180-plus">0.00%</span></b></a></div><div class="legend-total">Global Stock Value (ZAR)<strong id="stockAgeTotalValue">Loading...</strong></div></div></div><button class="report-action" onclick="toast('Stock age analysis opened')"><i>▤</i>View Full Analysis <i>→</i></button></div></section>
+                    <section class="panel"><div class="panelhead"><div><div class="ptitle">Branch Revenue Analysis</div><div class="psub">Revenue contribution by branch</div></div><span class="muted">Top branches</span></div><div class="panelbody"><div class="chart-content"><div class="donut revenue"><div class="donut-center">Branch<small>Revenue</small></div></div><div class="legend"><div class="legend-row"><i class="swatch" style="background:#3d78ca"></i><span>BitGaborone</span><b>86%</b></div><div class="legend-row"><i class="swatch" style="background:#43c98b"></i><span>BitFrancistown</span><b>12%</b></div><div class="legend-row"><i class="swatch" style="background:#efbd45"></i><span>BitMaun</span><b>2%</b></div><div class="legend-total">Total Revenue<strong>R15,091,966.74</strong></div></div></div><button class="report-action" onclick="toast('Branch revenue analysis opened')"><i>▥</i>View Full Analysis <i>→</i></button></div></section>
+                </div>
+                <div class="bottom">
+                    <section class="panel"><div class="panelhead"><div><div class="ptitle">Fast-Moving Products (Top 10)</div><div class="psub">Global top products by quantity sold</div></div></div><div class="panelbody"><div class="fast-chart" id="fastChart"></div><button class="report-action" onclick="toast('Fast-moving products report opened')"><i>▦</i>View Full Analysis <i>→</i></button></div></section>
+                    <section class="panel"><div class="panelhead"><div><div class="ptitle">Stock Value by Branch</div><div class="psub">Inventory value and product count per branch</div></div></div><div class="table-wrap"><table><thead><tr><th>Branch</th><th class="num">Products</th><th class="num">Rate</th><th class="num">Inventory Value (ZAR)</th></tr></thead><tbody id="branchRows"></tbody></table></div><div class="panelbody"><button class="report-action" onclick="toast('Detailed stock value report opened')"><i>▤</i>View Detailed Stock Value <i>→</i></button></div></section>
+                </div>
+            </main>
+            <aside class="side">
+                <section class="panel"><div class="panelhead"><div><div class="ptitle">Product Performance Snapshot</div><div class="psub">Quick inventory management indicators</div></div></div><div class="panelbody"><div class="small-stat"><span>Selected store stock value</span><b id="stockAgeSnapshotTotal">Loading...</b></div><div class="small-stat"><span>Stock quantity</span><b>36,428</b></div><div class="small-stat"><span>Stock aged over 180 days</span><b id="stockAgeSnapshotOver180">Loading...</b></div><div class="small-stat"><span>Largest branch revenue</span><b>BitGaborone</b></div><div class="small-stat"><span>Top fast-moving product</span><b>BIT CROSS TEE</b></div></div></section>
+                <section class="panel"><div class="panelhead"><div><div class="ptitle">Product Watchlist</div><div class="psub">Potential inventory issues</div></div><span class="tag">Review</span></div><div class="panelbody"><div class="insight"><div class="insight-icon">!</div><div><b>Old stock exposure</b><span>Review inventory aged over 180 days and identify opportunities to clear slow-moving stock.</span></div></div><div class="insight"><div class="insight-icon">⇄</div><div><b>Transfer opportunities</b><span>Identify branches with surplus stock that can cover shortages elsewhere.</span></div></div><div class="insight"><div class="insight-icon">▣</div><div><b>Purchase planning</b><span>Review products requiring replenishment before raising purchase orders.</span></div></div></div></section>
+                <section class="panel ai-panel"><div class="panelhead"><div><div class="ptitle">Product AI</div><div class="ai-subtitle">Ask Legend AI</div><div class="psub">Ask questions about your products and inventory</div></div></div><div class="ai-messages" id="aiMessages">Hello! I can help you analyse stock ageing, fast-moving products, branch stock values and purchasing opportunities.</div><div class="ai-compose"><input id="aiInput" placeholder="Ask about your inventory..." onkeydown="if(event.key==='Enter')sendAi()"><button type="button" onclick="sendAi()" aria-label="Send">➤</button></div></section>
+            </aside>
+        </div>
+    </div><div class="toast" id="toast"></div>
+    <script>
+        const fastProducts = [['SINIAT BOARD 6.4X1.2X3.0', 4457], ['GYPROC COVER CORE 75MMX3.6', 2243], ['FASCIA RHINOROC 10X225X3600', 527], ['SINIAT CORNER BEAD 25X25X3.0', 471], ['BIT CROSS TEE GALVANIZED T32X1.2', 421], ['RHINOLITE MULTIPURPOSE 40KG', 343], ['SA PLASTER TRIM 9MMX3.6', 224], ['BIT LITE SKIMMING PLASTER 40KG', 118], ['SA CROSS TEE WHITE T38X1.2', 88], ['SA CEILING STRIP 6.5X3.6', 83]];
+        const branches = [['(001) BitGaborone', '105', '0.866', 'R1,491,219.64'], ['(002) BitFrancistown', '82', '0.866', 'R654,102.75'], ['(003) BitMaun', '69', '0.866', 'R572,792.00'], ['(001) BitMalawi', '74', '260.000', 'R1,287,096.37'], ['(001) BitMatola', '93', '3.783', 'R2,295,541.03'], ['(001) BitDenver', '108', '1.000', 'R9,657,766.51']];
+
+        // Use the BackOffice shell's central API URL and authenticated X-Company headers.
+        const API_HOST = window.parent && window.parent !== window ? window.parent : window;
+        const API_ROOT = typeof API_HOST.apiUrl === "function"
+            ? API_HOST.apiUrl("api").replace(/\/+$/, "")
+            : "";
+
+        const STOCK_AGE_BUCKETS = [
+            { key: "0-30", value: "Value0To30", percent: "Percent0To30", link: "0-30" },
+            { key: "31-60", value: "Value31To60", percent: "Percent31To60", link: "31-60" },
+            { key: "61-90", value: "Value61To90", percent: "Percent61To90", link: "61-90" },
+            { key: "91-180", value: "Value91To180", percent: "Percent91To180", link: "91-180" },
+            { key: "180+", value: "ValueOver180", percent: "PercentOver180", link: "180-plus" }
+        ];
+
+        let stockAgeSummary = null;
+        let stockAgeRequestVersion = 0;
+
+        function $(id) { return document.getElementById(id); }
+
+        function getApiHeaders(extra = {}) {
+            if (typeof API_HOST.getApiHeaders !== "function") {
+                throw new Error("Central API headers were not found. Please reload BackOffice.");
+            }
+            return API_HOST.getApiHeaders({
+                Accept: "application/json",
+                ...extra
+            });
+        }
+
+        async function apiRequest(url, options = {}) {
+            if (!API_ROOT) {
+                throw new Error("Central API configuration was not found. Ensure api-config.js is loaded in BackOffice.");
+            }
+
+            const headers = getApiHeaders({
+                ...(options.body ? { "Content-Type": "application/json" } : {}),
+                ...(options.headers || {})
+            });
+
+            const response = await window.backOfficeFetch(url, {
+                ...options,
+                headers,
+                cache: "no-store"
+            });
+
+            const raw = await response.text();
+            let result = {};
+            try { result = raw ? JSON.parse(raw) : {}; }
+            catch { result = { message: raw }; }
+
+            if (response.status === 401) {
+                throw new Error("Your login session has expired. Please sign in again.");
+            }
+            if (response.status === 403) {
+                throw new Error(result.message || "You do not have permission to view this report.");
+            }
+            if (!response.ok) {
+                throw new Error(result.message || result.title || `API request failed (${response.status}).`);
+            }
+
+            return result;
+        }
+
+        function readValue(obj, pascalName, camelName) {
+            return obj?.[pascalName] ?? obj?.[camelName] ?? 0;
+        }
+
+        function formatZar(value) {
+            const number = Number(value);
+            return "R" + (Number.isFinite(number) ? number : 0).toLocaleString("en-ZA", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function formatPercent(value) {
+            const number = Number(value);
+            return `${(Number.isFinite(number) ? number : 0).toFixed(2)}%`;
+        }
+
+        function setStockAgeStatus(message, isError = false) {
+            const status = $("stockAgeStatus");
+            if (!status) return;
+            status.textContent = message || "";
+            status.style.color = isError ? "#c34d4d" : "#8491a1";
+        }
+
+        function renderStockAgeSummary(summary) {
+            const total = Number(readValue(summary, "TotalInventoryValue", "totalInventoryValue"));
+            const safeTotal = Number.isFinite(total) ? total : 0;
+
+            const values = STOCK_AGE_BUCKETS.map(bucket => {
+                const amount = Number(readValue(summary, bucket.value, bucket.value.charAt(0).toLowerCase() + bucket.value.slice(1)));
+                const percent = Number(readValue(summary, bucket.percent, bucket.percent.charAt(0).toLowerCase() + bucket.percent.slice(1)));
+                return {
+                    ...bucket,
+                    amount: Number.isFinite(amount) ? amount : 0,
+                    percent: Number.isFinite(percent) ? percent : 0
+                };
+            });
+
+            const percentTotal = values.reduce((sum, item) => sum + Math.max(0, item.percent), 0);
+            let cumulative = 0;
+            const stops = values.map((item, index) => {
+                const start = cumulative;
+                cumulative += percentTotal > 0 ? Math.max(0, item.percent) / percentTotal * 100 : 0;
+                const end = index === values.length - 1 && percentTotal > 0 ? 100 : cumulative;
+                const colors = ["#3d78ca", "#43c98b", "#efbd45", "#f47b45", "#e9435b"];
+                return `${colors[index]} ${start.toFixed(2)}% ${end.toFixed(2)}%`;
+            });
+
+            $("stockAgeDonut").style.background = percentTotal > 0
+                ? `conic-gradient(${stops.join(",")})`
+                : "#e8edf3";
+
+            values.forEach(item => {
+                const percentElement = $(`agePercent_${item.link}`);
+                if (percentElement) percentElement.textContent = formatPercent(item.percent);
+
+                const link = document.querySelector(`.age-link[href*="bucket=${item.link}"]`);
+                if (link) {
+                    const storeCode = $("branch")?.value || "";
+                    link.href = `stock-age-details.html?bucket=${encodeURIComponent(item.link)}&store=${encodeURIComponent(storeCode)}`;
+                }
+            });
+
+            const totalText = formatZar(safeTotal);
+            $("stockAgeHeaderTotal").textContent = totalText;
+            $("stockAgeTotalValue").textContent = totalText;
+            $("inventoryValueKpi").textContent = totalText;
+            $("stockAgeSnapshotTotal").textContent = totalText;
+            $("stockAgeSnapshotOver180").textContent = formatPercent(values[4].percent);
+
+            stockAgeSummary = summary;
+        }
+
+        async function loadStockAgeSummary() {
+            const storeCode = ($("branch")?.value || "ALL").trim() || "ALL";
+
+            const requestVersion = ++stockAgeRequestVersion;
+            setStockAgeStatus("Loading stock age summary...");
+            $("stockAgeHeaderTotal").textContent = "Loading...";
+            $("stockAgeTotalValue").textContent = "Loading...";
+            $("inventoryValueKpi").textContent = "Loading...";
+            $("stockAgeSnapshotTotal").textContent = "Loading...";
+            $("stockAgeSnapshotOver180").textContent = "Loading...";
+
+            try {
+                const result = await apiRequest(`${API_ROOT}/procurement/stock-age-summary`, {
+                    method: "POST",
+                    body: JSON.stringify({ storeCode: storeCode === "ALL" ? "" : storeCode })
+                });
+
+                if (requestVersion !== stockAgeRequestVersion) return;
+
+                const summary = result?.data ?? result;
+                if (!summary || typeof summary !== "object") {
+                    throw new Error("The stock age API returned an invalid response.");
+                }
+
+                renderStockAgeSummary(summary);
+                setStockAgeStatus(storeCode === "ALL" ? "Combined stock age values loaded across all stores." : `Stock age values loaded for store ${storeCode}.`);
+            } catch (error) {
+                if (requestVersion !== stockAgeRequestVersion) return;
+                console.error("Stock age summary error:", error);
+                setStockAgeStatus(error.message || "Unable to load stock age summary.", true);
+                $("stockAgeHeaderTotal").textContent = "Unavailable";
+                $("stockAgeTotalValue").textContent = "Unavailable";
+                $("inventoryValueKpi").textContent = "Unavailable";
+                $("stockAgeSnapshotTotal").textContent = "Unavailable";
+                $("stockAgeSnapshotOver180").textContent = "Unavailable";
+            }
+        }
+
+        async function loadStores() {
+            const select = $("branch");
+            const previousStore = select.value || "ALL";
+
+            try {
+                const result = await apiRequest(`${API_ROOT}/stores`, { method: "GET" });
+                const stores = Array.isArray(result?.data) ? result.data : [];
+                if (!stores.length) {
+                    select.innerHTML = '<option value="ALL">All Stores</option>';
+                    setStockAgeStatus("No stores were returned by the stores API.", true);
+                    return;
+                }
+
+                select.innerHTML = '<option value="ALL">All Stores</option>' + stores.map(store => {
+                    const code = store.code ?? store.Code ?? "";
+                    const name = store.displayName ?? store.DisplayName ??
+                        store.alias ?? store.Alias ?? store.description ?? store.Description ?? "";
+                    const label = name ? `${code} - ${name}` : code;
+                    return `<option value="${String(code).replace(/&/g, "&amp;").replace(/"/g, "&quot;")}">${String(label).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</option>`;
+                }).join("");
+
+                if (stores.some(store => String(store.code ?? store.Code ?? "") === previousStore)) {
+                    select.value = previousStore;
+                } else {
+                    select.value = "ALL";
+                }
+
+                await loadStockAgeSummary();
+            } catch (error) {
+                console.error("Store loading error:", error);
+                select.innerHTML = '<option value="ALL">All Stores</option>';
+                setStockAgeStatus(error.message || "Unable to load stores.", true);
+            }
+        }
+
+        function renderTables() {
+            const max = Math.max(...fastProducts.map(x => x[1]));
+            $("fastChart").innerHTML = fastProducts.map((x, i) =>
+                `<div class="fast-row"><span class="fast-name" title="${x[0]}">${x[0]}</span><div class="fast-track"><div class="fast-fill ${i === 0 ? 'top' : ''}" style="width:${x[1] / max * 100}%"></div></div><b class="fast-value">${x[1].toLocaleString('en-ZA')}</b></div>`
+            ).join('');
+            $("branchRows").innerHTML = branches.map(x =>
+                `<tr><td>${x[0]}</td><td class="num">${x[1]}</td><td class="num">${x[2]}</td><td class="num">${x[3]}</td></tr>`
+            ).join('');
+        }
+
+        function toast(message) {
+            const el = $("toast");
+            el.textContent = message;
+            el.style.display = 'block';
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => el.style.display = 'none', 2500);
+        }
+
+        function applyFilters() {
+            const p = $("period");
+            const b = $("branch");
+            $("filterNote").textContent = `Showing ${b.value === "ALL" ? "consolidated data across all stores" : b.options[b.selectedIndex].text} · ${p.options[p.selectedIndex].text}`;
+            loadStockAgeSummary();
+        }
+
+        function refreshDashboard() {
+            renderTables();
+            loadStockAgeSummary();
+            toast('Product dashboard refreshed');
+        }
+
+        function exportDashboard() {
+            const rows = [['Branch', 'Products', 'Rate', 'Inventory Value'], ...branches];
+            const csv = rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'products-dashboard-branch-stock.csv';
+            a.click();
+            URL.revokeObjectURL(a.href);
+            toast('Branch stock export downloaded');
+        }
+
+        function sendAi() {
+            const input = $("aiInput"), msg = input.value.trim();
+            if (!msg) return;
+            const body = $("aiMessages");
+            body.innerHTML = `<div style="background:#e7eef7;border-radius:6px;padding:8px;margin-bottom:8px;color:#183653"></div><div style="color:#7b8795">The dashboard AI panel is ready to connect to your existing inventory assistant API.</div>`;
+            body.firstElementChild.textContent = msg;
+            input.value = '';
+        }
+
+        $("branch").addEventListener("change", () => {
+            const selected = $("branch").selectedOptions[0];
+            $("filterNote").textContent = `Showing ${$("branch").value === "ALL" ? "consolidated data across all stores" : selected?.textContent || "selected store"} · ${$("period").selectedOptions[0]?.textContent || ""}`;
+            loadStockAgeSummary();
+        });
+
+        renderTables();
+        loadStores();
+    </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+﻿/* Scoped to platform administrator OTP; ordinary ERP login is unchanged. */
+.platform-signin .auth-panel:has(#platform-email:not([hidden])) > h1 {
+    display: none;
+}
+
+.platform-signin #platform-email {
+    gap: 14px;
+    margin-top: 22px;
+}
+
+.platform-signin .otp-heading {
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+}
+
+    .platform-signin .otp-heading h2 {
+        margin: 0;
+        font-size: 1.55rem;
+    }
+
+    .platform-signin .otp-heading strong {
+        overflow-wrap: anywhere;
+    }
+
+.platform-signin .otp-shield {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(56,169,232,.15);
+    color: #38a9e8;
+}
+
+    .platform-signin .otp-shield svg {
+        width: 30px;
+        height: 30px;
+    }
+
+.platform-signin .otp-entry {
+    position: relative;
+    min-width: 0;
+}
+
+.platform-signin .otp-cells {
+    display: grid;
+    grid-template-columns: repeat(6,minmax(0,1fr));
+    gap: 8px;
+}
+
+    .platform-signin .otp-cells span {
+        display: grid;
+        place-items: center;
+        height: 52px;
+        border: 1px solid var(--erp-border);
+        background: var(--erp-input);
+        border-radius: 8px;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+.platform-signin .otp-entry:focus-within .current {
+    border-color: #38a9e8;
+    box-shadow: 0 0 0 2px rgba(56,169,232,.25);
+}
+
+.platform-signin #platform-otp-code {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    opacity: 0;
+    cursor: text;
+    font-size: 16px;
+}
+
+.platform-signin .otp-expiry {
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.platform-signin #platform-email button {
+    width: 100%;
+    min-height: 46px;
+    margin: 0;
+}
+
+.platform-signin #platform-email #email-resend {
+    justify-self: stretch;
+    border: 1px solid var(--erp-border);
+    background: var(--erp-surface);
+    color: var(--erp-text);
+    padding: 10px;
+    font-weight: 600;
+}
+
+.platform-signin .otp-return {
+    justify-self: center;
+    margin-top: 4px;
+}
+
+.platform-signin #admin-feedback {
+    margin-top: 14px;
+}
+
+@media(max-width:420px) {
+    .platform-signin .otp-cells {
+        gap: 4px;
+    }
+
+        .platform-signin .otp-cells span {
+            height: 44px;
+        }
+}

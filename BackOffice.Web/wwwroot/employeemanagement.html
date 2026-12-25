@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management | IQora</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy2: #243d63;
+            --gold: #c99535;
+            --bg: #f2f5f9;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #718096;
+            --green: #16845b;
+            --red: #c74755;
+            --shadow: 0 3px 12px rgba(23,43,77,.06)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text)
+        }
+
+        .page {
+            max-width: 1600px;
+            margin: auto;
+            padding: 20px
+        }
+
+        .header, .panel, .kpi {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            box-shadow: var(--shadow)
+        }
+
+        .header {
+            padding: 17px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            margin-bottom: 5px
+        }
+
+        h1 {
+            font-size: 22px;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin: 0 0 4px
+        }
+
+        .subtitle, .panel-sub {
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .status {
+            background: #e8f5ef;
+            color: var(--green);
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700
+        }
+
+        .close {
+            height: 31px;
+            width: 31px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: white;
+            font-size: 17px;
+            color: #64748b
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(5,1fr);
+            gap: 11px;
+            margin-bottom: 14px
+        }
+
+        .kpi {
+            padding: 13px 14px
+        }
+
+        .kpi-label {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 650
+        }
+
+        .kpi-value {
+            font-size: 20px;
+            font-weight: 750;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin: 8px 0 3px
+        }
+
+        .kpi-foot {
+            font-size: 10px;
+            color: var(--muted)
+        }
+
+        .panel {
+            margin-bottom: 14px;
+            overflow: hidden
+        }
+
+        .panel-head {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .panel-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .panel-sub {
+            margin-top: 3px
+        }
+
+        .panel-body {
+            padding: 14px 16px
+        }
+
+        .tabs {
+            display: flex;
+            width: 100%;
+            overflow: auto;
+            background: #f8fafc;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .tab {
+            flex: 1;
+            min-width: 105px;
+            padding: 12px 8px;
+            border: 0;
+            border-bottom: 3px solid transparent;
+            background: transparent;
+            color: #64748b;
+            font-weight: 700;
+            font-size: 11px;
+            white-space: nowrap;
+            cursor: pointer
+        }
+
+            .tab.active {
+                color: light-dark(var(--erp-text), var(--navy));
+                background: #fff;
+                border-bottom-color: var(--gold)
+            }
+
+        .toolbar {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            height: 31px;
+            padding: 0 12px;
+            border: 1px solid #d6deea;
+            border-radius: 6px;
+            background: #fff;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 11px;
+            font-weight: 650;
+            cursor: pointer
+        }
+
+            .btn.primary {
+                background: var(--navy);
+                color: #fff;
+                border-color: var(--navy)
+            }
+
+            .btn:hover {
+                filter: brightness(.97)
+            }
+
+        .filters {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+            gap: 9px;
+            align-items: end
+        }
+
+        .field label {
+            display: block;
+            font-size: 10px;
+            font-weight: 700;
+            color: #526176;
+            margin-bottom: 5px
+        }
+
+        input, select, textarea {
+            width: 100%;
+            height: 32px;
+            border: 1px solid #d7dee8;
+            border-radius: 6px;
+            padding: 0 9px;
+            background: white;
+            color: var(--text);
+            font: inherit;
+            outline: none
+        }
+
+            input:focus, select:focus {
+                border-color: #8aa0c1
+            }
+
+        .grid-wrap {
+            overflow: auto
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            min-width: 930px
+        }
+
+        thead th {
+            background: #f3f6fa;
+            color: #526176;
+            font-size: 10px;
+            text-align: left;
+            padding: 10px 9px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap
+        }
+
+        tbody td {
+            padding: 9px;
+            border-bottom: 1px solid #edf1f6;
+            font-size: 11px;
+            white-space: nowrap
+        }
+
+        tbody tr:hover {
+            background: #fbfcfe
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 9px;
+            font-weight: 700
+        }
+
+        .green {
+            background: #e8f5ef;
+            color: #16845b
+        }
+
+        .amber {
+            background: #fff3df;
+            color: #94651a
+        }
+
+        .red {
+            background: #fff0f1;
+            color: #b42332
+        }
+
+        .link {
+            color: #245b94;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .employee {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .avatar {
+            width: 29px;
+            height: 29px;
+            border-radius: 50%;
+            background: #e9eef6;
+            color: light-dark(var(--erp-text), var(--navy));
+            display: grid;
+            place-items: center;
+            font-weight: 750
+        }
+
+        .employee-name {
+            font-weight: 700;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .employee-sub {
+            font-size: 9px;
+            color: var(--muted);
+            margin-top: 2px
+        }
+
+        .profile {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 14px
+        }
+
+        .profile-side, .profile-main {
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 15px
+        }
+
+        .profile-side {
+            text-align: center
+        }
+
+        .big-avatar {
+            height: 64px;
+            width: 64px;
+            margin: 0 auto 9px;
+            border-radius: 50%;
+            background: #e9eef6;
+            color: light-dark(var(--erp-text), var(--navy));
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+            font-weight: 750
+        }
+
+        .profile-side h3 {
+            font-size: 14px;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin: 0 0 4px
+        }
+
+        .profile-side p {
+            font-size: 10px;
+            color: var(--muted)
+        }
+
+        .section-title {
+            font-size: 12px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 750;
+            margin: 0 0 12px
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 11px 12px
+        }
+
+            .form-grid input[readonly] {
+                background: #f7f9fc;
+                color: #64748b
+            }
+
+        .account-assignment {
+            margin-top: 17px;
+            padding: 13px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fbfcfe;
+        }
+
+        .account-assignment-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+            .account-assignment-heading .section-title {
+                margin-bottom: 4px;
+            }
+
+        .account-assignment-controls {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) auto;
+            gap: 10px;
+            align-items: end;
+        }
+
+        .account-assignment-actions {
+            display: flex;
+            gap: 7px;
+        }
+
+        @media(max-width:620px) {
+            .account-assignment-controls {
+                grid-template-columns: 1fr;
+            }
+
+            .account-assignment-actions .btn {
+                flex: 1;
+            }
+        }
+
+        .message {
+            display: none;
+            margin-top: 10px;
+            padding: 9px 11px;
+            border-radius: 6px;
+            font-size: 11px
+        }
+
+            .message.show {
+                display: block
+            }
+
+            .message.ok {
+                background: #eaf6f0;
+                color: #14734f
+            }
+
+            .message.err {
+                background: #fff0f1;
+                color: #b42332
+            }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #0f172a70;
+            z-index: 5;
+            align-items: center;
+            justify-content: center;
+            padding: 18px
+        }
+
+            .modal-backdrop.show {
+                display: flex
+            }
+
+        .modal {
+            background: #fff;
+            border-radius: 12px;
+
+            overflow: auto;
+            box-shadow: 0 15px 45px #0f172a33
+        }
+
+            .modal.department-modal {
+
+            }
+
+        .modal-hint {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.5;
+            margin-top: 5px;
+        }
+
+        .required-mark {
+            color: var(--red);
+        }
+
+        .modal-head, .modal-foot {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .modal-foot {
+            border-top: 1px solid var(--border);
+            border-bottom: 0;
+            justify-content: flex-end;
+            gap: 8px
+        }
+
+        .modal-body {
+            padding: 17px 18px
+        }
+
+        .modal-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 14px
+        }
+
+        .modal-tab {
+            border: 0;
+            background: white;
+            padding: 9px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #64748b;
+            border-bottom: 2px solid transparent
+        }
+
+            .modal-tab.active {
+                color: light-dark(var(--erp-text), var(--navy));
+                border-color: var(--gold)
+            }
+
+        .modal-section {
+            display: none
+        }
+
+            .modal-section.active {
+                display: block
+            }
+
+        .x {
+            border: 0;
+            background: none;
+            font-size: 20px;
+            color: #64748b;
+            cursor: pointer
+        }
+
+
+        .profile-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-select {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: min(360px,100%);
+        }
+
+            .profile-select select {
+                min-width: 220px;
+            }
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 250px minmax(0,1fr);
+            gap: 14px;
+            padding: 16px;
+        }
+
+        .profile-summary {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            background: linear-gradient(180deg,#fbfcfe,#fff);
+            align-self: start;
+        }
+
+            .profile-summary .big-avatar {
+                margin-bottom: 11px;
+            }
+
+            .profile-summary h3 {
+                margin: 0 0 5px;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 15px;
+            }
+
+            .profile-summary .profile-number {
+                color: var(--muted);
+                font-size: 10px;
+                margin-bottom: 12px;
+            }
+
+        .profile-content {
+            display: grid;
+            gap: 13px;
+            min-width: 0;
+        }
+
+        .profile-card {
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .profile-card-head {
+            padding: 11px 13px;
+            background: #f8fafc;
+            border-bottom: 1px solid var(--border);
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 750;
+            font-size: 11px;
+        }
+
+        .profile-fields {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 13px 16px;
+            padding: 14px;
+        }
+
+        .profile-field {
+            min-width: 0;
+        }
+
+            .profile-field label {
+                display: block;
+                color: var(--muted);
+                font-size: 9px;
+                font-weight: 700;
+                margin-bottom: 4px;
+                text-transform: uppercase;
+                letter-spacing: .35px;
+            }
+
+            .profile-field div {
+                color: var(--text);
+                font-size: 11px;
+                font-weight: 650;
+                overflow-wrap: anywhere;
+                min-height: 15px;
+            }
+
+
+        .document-toolbar {
+            display: grid;
+            grid-template-columns: minmax(220px,1.5fr) minmax(160px,1fr) auto;
+            gap: 9px;
+            align-items: end;
+            padding: 14px 16px;
+        }
+
+        .document-table {
+            min-width: 900px;
+        }
+
+        .document-actions {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+            .document-actions .btn {
+                height: 27px;
+                padding: 0 8px;
+            }
+
+        .document-modal {
+
+        }
+
+            .document-modal .form-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .document-modal .field.full {
+                grid-column: 1 / -1;
+            }
+
+            .document-modal textarea {
+                height: auto;
+                min-height: 76px;
+                padding: 8px 9px;
+                resize: vertical;
+            }
+
+        .file-drop {
+            border: 1px dashed #b8c5d7;
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 13px;
+        }
+
+            .file-drop input[type=file] {
+                height: auto;
+                padding: 7px;
+                border: 0;
+                background: transparent;
+            }
+
+        .file-help {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .profile-documents {
+            margin-top: 13px;
+        }
+
+        .profile-empty {
+            padding: 45px 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+            .profile-empty strong {
+                display: block;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 13px;
+                margin-bottom: 5px;
+            }
+
+
+        @media(max-width:700px) {
+            .document-toolbar {
+                grid-template-columns: 1fr;
+            }
+
+            .document-modal .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .document-modal .field.full {
+                grid-column: auto;
+            }
+        }
+
+        @media(max-width:950px) {
+            .kpis {
+                grid-template-columns: repeat(3,1fr)
+            }
+
+            .filters {
+                grid-template-columns: repeat(2,1fr)
+            }
+
+            .profile {
+                grid-template-columns: 1fr
+            }
+
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-fields {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+        }
+
+        @media(max-width:620px) {
+            .page {
+                padding: 10px
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2,1fr)
+            }
+
+            .form-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+
+            .filters {
+                grid-template-columns: 1fr
+            }
+
+            .profile-fields {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-select {
+                width: 100%;
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+                .profile-select select {
+                    width: 100%;
+                }
+
+            .header {
+                align-items: flex-start
+            }
+        }
+    </style>
+
+    <style id="employee-management-tab-and-gold-contrast-fix">
+        /* Selected workspace tab: strong blue fill and clear white label. */
+        .tabs .tab {
+            color: #d5e1ec !important;
+            background: #1b2d3b !important;
+            border: 1px solid #344b5b !important;
+            border-bottom: 3px solid transparent !important;
+            border-radius: 6px 6px 0 0 !important;
+        }
+
+            .tabs .tab.active,
+            .tabs .tab[aria-selected="true"] {
+                color: #ffffff !important;
+                background: #078bd0 !important;
+                border-color: #078bd0 !important;
+                border-bottom-color: #078bd0 !important;
+                box-shadow: inset 0 1px 0 rgba(255,255,255,.16) !important;
+            }
+
+            .tabs .tab:hover:not(.active) {
+                color: #ffffff !important;
+                background: #294357 !important;
+            }
+
+        /* Gold/amber status must remain readable on the dark ERP theme. */
+        .pill.amber,
+        .amber {
+            color: #ffd36a !important;
+            background: #493a19 !important;
+            border: 1px solid #98712a !important;
+        }
+    </style>
+
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="employee-management-dark-theme-fixes">
+        /* Keep Employee Management readable inside the dark BackOffice shell. */
+        .status {
+            background: #123f36 !important;
+            color: light-dark(var(--erp-muted), #8de0bd) !important;
+            border: 1px solid #216b58 !important;
+        }
+
+        .kpi {
+            background: light-dark(var(--erp-surface), #1b2d3b) !important;
+            border-color: light-dark(var(--erp-border), #344b5b) !important;
+        }
+
+        .kpi-label,
+        .kpi-foot {
+            color: light-dark(var(--erp-muted), #c1cfdb) !important;
+        }
+
+        .kpi-value {
+            color: light-dark(var(--erp-text), #f1f6fb) !important;
+        }
+
+        .tabs {
+            background: light-dark(var(--erp-surface), #1b2d3b) !important;
+            border: 1px solid light-dark(var(--erp-border), #344b5b) !important;
+            border-radius: 8px !important;
+        }
+
+        .tab {
+            color: light-dark(var(--erp-muted), #c4d2df) !important;
+            background: transparent !important;
+            border-bottom: 3px solid transparent !important;
+        }
+
+            .tab.active {
+                color: #ffffff !important;
+                background: #078bd0 !important;
+                border-bottom-color: #078bd0 !important;
+            }
+
+        .employee-name {
+            color: light-dark(var(--erp-text), #edf4fb) !important;
+        }
+
+        .employee-sub {
+            color: light-dark(var(--erp-muted), #aebdcc) !important;
+        }
+
+        .avatar {
+            background: #e4edf6 !important;
+            color: #172b4d !important;
+        }
+    </style>
+
+
+    <style id="employee-management-selected-tab-reference-style">
+        /* Match the Customer Information tab treatment:
+           selected tab is dark and outlined, not bright blue. */
+        .tabs {
+            display: flex !important;
+            gap: 4px !important;
+            padding: 4px 4px 0 !important;
+            background: #1b2d3b !important;
+            border: 1px solid #344b5b !important;
+            border-radius: 8px !important;
+        }
+
+            .tabs .tab {
+                flex: 1 1 0 !important;
+                color: #f1f6fb !important;
+                background: #293f4f !important;
+                border: 1px solid #344b5b !important;
+                border-bottom: 1px solid #344b5b !important;
+                border-radius: 6px 6px 0 0 !important;
+                box-shadow: none !important;
+            }
+
+                .tabs .tab.active,
+                .tabs .tab[aria-selected="true"] {
+                    color: #ffffff !important;
+                    background: #1b2d3b !important;
+                    border: 1px solid #405666 !important;
+                    border-bottom-color: #1b2d3b !important;
+                    box-shadow: none !important;
+                }
+
+                .tabs .tab:hover:not(.active) {
+                    color: #ffffff !important;
+                    background: #314b5d !important;
+                }
+    </style>
+
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div class="page">
+        <header class="header"><div><div class="eyebrow">Human Resources</div><h1>Employee Management</h1><div class="subtitle">Maintain employee records, employment details, departments and HR information</div></div><div class="toolbar"><span class="status">HR Workspace</span><button class="close" onclick="alert('Close this page from BackOffice navigation.')">×</button></div></header>
+        <section class="kpis"><div class="kpi"><div class="kpi-label">Total Employees</div><div class="kpi-value" id="totalEmployees">0</div><div class="kpi-foot">Employees on record</div></div><div class="kpi"><div class="kpi-label">Active Employees</div><div class="kpi-value" id="activeEmployees">0</div><div class="kpi-foot">Currently employed</div></div><div class="kpi"><div class="kpi-label">On Leave</div><div class="kpi-value" id="onLeaveEmployees">0</div><div class="kpi-foot">Currently on approved leave</div></div><div class="kpi"><div class="kpi-label">New This Month</div><div class="kpi-value" id="newThisMonth">0</div><div class="kpi-foot">November 2026</div></div><div class="kpi"><div class="kpi-label">Inactive Employees</div><div class="kpi-value" id="inactiveEmployees">0</div><div class="kpi-foot">Terminated or resigned</div></div></section>
+        <section class="panel">
+            <div class="tabs"><button class="tab active" onclick="switchTab(this,'directory')">Employee Directory</button><button class="tab" onclick="switchTab(this,'profile')">Employee Profile</button><button class="tab" onclick="switchTab(this,'departments')">Departments</button><button class="tab" onclick="switchTab(this,'positions')">Job Positions</button><button class="tab" onclick="switchTab(this,'documents')">Documents</button></div>
+            <div id="directory" class="tab-content">
+                <div class="panel-head"><div><div class="panel-title">Employee Directory</div><div class="panel-sub">Search and manage employee records</div></div><div class="toolbar"><button class="btn" onclick="exportEmployees()">Export CSV</button><button class="btn primary" onclick="openModal()">＋ Add Employee</button></div></div><div class="panel-body"><div class="filters"><div class="field"><label>Search Employees</label><input id="search" placeholder="Employee number, name, email..." oninput="filterEmployees()"></div><div class="field"><label>Department</label><select id="deptFilter" onchange="loadEmployees()"><option value="">All Departments</option></select></div><div class="field"><label>Employment Status</label><select id="statusFilter" onchange="loadEmployees()"><option value="">All Statuses</option><option>Active</option><option>On Leave</option><option>Inactive</option></select></div><div class="field"><label>Employment Type</label><select id="typeFilter" onchange="renderEmployees()"><option value="">All Types</option><option>Permanent</option><option>Contract</option><option>Temporary</option><option>Casual</option><option>Intern</option></select></div><button class="btn" onclick="resetFilters()">Reset</button></div></div>
+                <div class="grid-wrap">
+                    <table id="employeeTable">
+                        <thead><tr><th>Employee</th><th>Employee No.</th><th>Department</th><th>Job Title</th><th>Employment Type</th><th>Start Date</th><th>Contact</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody id="employeeRows"><tr><td colspan="9" style="text-align:center;color:#718096;padding:22px">Loading employees...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+            <div id="profile" class="tab-content" style="display:none">
+                <div class="panel-head">
+                    <div>
+                        <div class="panel-title">Employee Profile</div>
+                        <div class="panel-sub">View personal details, contact information and employment records</div>
+                    </div>
+                    <div class="toolbar">
+                        <button class="btn" type="button" onclick="loadProfile(selectedProfileId)" id="refreshProfileButton">Refresh</button>
+                        <button class="btn primary" type="button" onclick="editProfileEmployee()" id="editProfileButton" disabled>Edit Profile</button>
+                    </div>
+                </div>
+                <div class="profile-toolbar">
+                    <div class="profile-select">
+                        <label for="profileEmployeeSelect">Select Employee</label>
+                        <select id="profileEmployeeSelect" onchange="loadProfile(this.value)">
+                            <option value="">Choose an employee...</option>
+                        </select>
+                    </div>
+                    <div class="panel-sub" id="profileUpdatedText">Select an employee to view their profile.</div>
+                </div>
+                <div id="profileDisplay">
+                    <div class="profile-empty">
+                        <strong>No employee selected</strong>
+                        Select an employee from the list above, or open an employee from the Employee Directory.
+                    </div>
+                </div>
+            </div>
+            <div id="departments" class="tab-content" style="display:none"><div class="panel-head"><div><div class="panel-title">Departments</div><div class="panel-sub">Organisational department setup</div></div><button class="btn primary" onclick="addDepartment()">＋ Add Department</button></div><div class="grid-wrap"><table><thead><tr><th>Department Code</th><th>Department Name</th><th>Department Head</th><th>Employees</th><th>Status</th></tr></thead><tbody id="departmentRows"><tr><td colspan="5">Loading departments...</td></tr></tbody></table></div></div>
+            <div id="positions" class="tab-content" style="display:none"><div class="panel-head"><div><div class="panel-title">Job Positions</div><div class="panel-sub">Maintain job titles and position references</div></div><button class="btn primary" onclick="addPosition()">＋ Add Position</button></div><div class="grid-wrap"><table><thead><tr><th>Position Code</th><th>Job Title</th><th>Department</th><th>Employees Assigned</th><th>Status</th></tr></thead><tbody id="positionRows"><tr><td colspan="5">Loading positions...</td></tr></tbody></table></div></div>
+            <div id="documents" class="tab-content" style="display:none">
+                <div class="panel-head">
+                    <div>
+                        <div class="panel-title">Employee Documents</div>
+                        <div class="panel-sub">Upload, view, download and manage employee HR documents</div>
+                    </div>
+                    <div class="toolbar">
+                        <button class="btn" type="button" onclick="loadAllDocuments()">Refresh</button>
+                        <button class="btn primary" type="button" onclick="openDocumentModal()">＋ Upload Document</button>
+                    </div>
+                </div>
+                <div class="document-toolbar">
+                    <div class="field">
+                        <label for="documentSearch">Search Documents</label>
+                        <input id="documentSearch" placeholder="Document name, employee or type..." oninput="renderAllDocuments()">
+                    </div>
+                    <div class="field">
+                        <label for="documentStatusFilter">Document Status</label>
+                        <select id="documentStatusFilter" onchange="renderAllDocuments()">
+                            <option value="">All statuses</option>
+                            <option>Current</option>
+                            <option>Expiring</option>
+                            <option>Expired</option>
+                            <option>Archived</option>
+                        </select>
+                    </div>
+                    <button class="btn" type="button" onclick="resetDocumentFilters()">Reset</button>
+                </div>
+                <div class="grid-wrap">
+                    <table class="document-table">
+                        <thead><tr><th>Document</th><th>Employee</th><th>Document Type</th><th>Uploaded Date</th><th>Expiry Date</th><th>Size</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody id="allDocumentRows"><tr><td colspan="8" style="text-align:center;padding:22px;color:#718096">Loading documents...</td></tr></tbody>
+                    </table>
+                </div>
+                <div id="message" class="message" style="margin:12px 16px"></div>
+            </div>
+        </section>
+    </div>
+    <div class="modal-backdrop" id="employeeModal">
+        <div class="modal erp-modal">
+            <div class="modal-head"><div><div class="panel-title">Add Employee</div><div class="panel-sub">Create a new employee record</div></div><button class="x" onclick="closeModal()">×</button></div><div class="modal-body">
+                <div class="modal-tabs"><button class="modal-tab active" onclick="modalTab(this,'personal')">Personal Details</button><button class="modal-tab" onclick="modalTab(this,'employment')">Employment Details</button><button class="modal-tab" onclick="modalTab(this,'contact')">Contact & Emergency</button><button class="modal-tab" onclick="modalTab(this,'bankDetails')">Bank Details</button></div>
+                <div id="personal" class="modal-section active"><div class="form-grid"><div class="field"><label>First Name *</label><input id="firstName"></div><div class="field"><label>Middle Name</label><input id="middleName"></div><div class="field"><label>Surname *</label><input id="surname"></div><div class="field"><label>Preferred Name</label><input id="preferred"></div><div class="field"><label>Date of Birth</label><input id="dob" type="date"></div><div class="field"><label>Gender</label><select id="gender"><option value="">Select...</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select></div><div class="field"><label>ID / Passport Number</label><input id="identity"></div><div class="field"><label>Nationality</label><input id="nationality"></div><div class="field"><label>Marital Status</label><select id="marital"><option value="">Select...</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div></div></div>
+                <div id="employment" class="modal-section">
+                    <div class="form-grid">
+                        <div class="field"><label>Employee Number</label><input id="empNo" placeholder="Auto-generated if blank"></div>
+                        <div class="field"><label>Department *</label><select id="department"><option value="">Select...</option></select></div>
+                        <div class="field"><label>Job Title *</label><input id="jobTitle"></div>
+                        <div class="field"><label>Employment Type</label><select id="empType"><option>Permanent</option><option>Contract</option><option>Temporary</option><option>Casual</option><option>Intern</option></select></div>
+                        <div class="field"><label>Status</label><select id="empStatus"><option>Active</option><option>On Leave</option><option>Inactive</option></select></div>
+                        <div class="field"><label>Start Date *</label><input id="startDate" type="date"></div>
+                        <div class="field"><label>End Date</label><input id="endDate" type="date"></div>
+                        <div class="field"><label>Reporting Manager</label><input id="manager"></div>
+                        <div class="field"><label>Work Location</label><input id="location"></div>
+                        <div class="field"><label>Cost Centre</label><input id="costCentre"></div>
+                        <div class="field"><label>Probation End Date</label><input id="probation" type="date"></div>
+                        <div class="field"><label>Work Email</label><input id="workEmail" type="email"></div>
+                    </div>
+
+                    <section class="account-assignment">
+                        <div class="account-assignment-heading">
+                            <div>
+                                <div class="section-title">BackOffice User Account Assignment</div>
+                                <div class="modal-hint">Link this employee record to an existing BackOffice login account. Each user account can only be assigned to one employee.</div>
+                            </div>
+                            <span class="pill amber" id="accountAssignmentStatus">Not assigned</span>
+                        </div>
+                        <div class="account-assignment-controls">
+                            <div class="field">
+                                <label for="backOfficeUser">BackOffice User Account</label>
+                                <select id="backOfficeUser">
+                                    <option value="">Select an existing user account...</option>
+                                </select>
+                            </div>
+                            <div class="account-assignment-actions">
+                                <button class="btn" type="button" id="clearUserAssignment">Unassign</button>
+                                <button class="btn primary" type="button" id="assignUserAccount">Assign User</button>
+                            </div>
+                        </div>
+                        <div class="modal-hint">Assignment is managed by authorised HR users. It does not create a new login account or change the employee's employment details.</div>
+                    </section>
+                </div>
+                <div id="contact" class="modal-section"><div class="form-grid"><div class="field"><label>Mobile Number</label><input id="mobile"></div><div class="field"><label>Alternative Number</label><input id="altPhone"></div><div class="field"><label>Personal Email</label><input id="personalEmail" type="email"></div><div class="field" style="grid-column:1/-1"><label>Residential Address</label><input id="address"></div><div class="field"><label>Emergency Contact Name</label><input id="emergencyName"></div><div class="field"><label>Emergency Contact Number</label><input id="emergencyPhone"></div><div class="field"><label>Relationship</label><input id="relationship"></div></div></div>
+                <div id="bankDetails" class="modal-section">
+                    <div class="modal-hint" style="margin-bottom:14px">Enter the employee's bank account details for payroll payments. These details are optional when creating an employee, but should be verified before preparing a salary payment.</div>
+                    <div class="form-grid">
+                        <div class="field"><label for="bankName">Bank Name</label><input id="bankName" maxlength="100" autocomplete="off" placeholder="e.g. Standard Bank"></div>
+                        <div class="field"><label for="accountHolder">Account Holder</label><input id="accountHolder" maxlength="150" autocomplete="off" placeholder="Name as registered with the bank"></div>
+                        <div class="field"><label for="accountNumber">Account Number</label><input id="accountNumber" maxlength="50" autocomplete="off" inputmode="numeric" placeholder="Enter account number"></div>
+                        <div class="field"><label for="branchCode">Branch Code</label><input id="branchCode" maxlength="20" autocomplete="off" placeholder="e.g. 051001"></div>
+                        <div class="field"><label for="accountType">Account Type</label><select id="accountType"><option value="">Select account type...</option><option value="Cheque">Cheque / Current</option><option value="Savings">Savings</option><option value="Transmission">Transmission</option></select></div>
+                    </div>
+                </div><div id="formMessage" class="message"></div>
+            </div><div class="modal-foot"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveEmployee()">Save Employee</button></div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="departmentModal" onclick="if(event.target === this) closeDepartmentModal()">
+        <div class="modal department-modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="departmentModalTitle">
+            <div class="modal-head">
+                <div>
+                    <div class="panel-title" id="departmentModalTitle">Add Department</div>
+                    <div class="panel-sub">Create a department for your organisation</div>
+                </div>
+                <button class="x" type="button" onclick="closeDepartmentModal()" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="field" style="margin-bottom:13px">
+                    <label for="departmentCode">Department Code <span class="required-mark">*</span></label>
+                    <input id="departmentCode" maxlength="30" placeholder="e.g. DEP-001" autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="departmentName">Department Name <span class="required-mark">*</span></label>
+                    <input id="departmentName" maxlength="120" placeholder="e.g. Finance" autocomplete="off">
+                </div>
+                <div class="modal-hint">Enter a unique department code and name. Both fields are required.</div>
+                <div id="departmentFormMessage" class="message" role="alert"></div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn" type="button" onclick="closeDepartmentModal()">Cancel</button>
+                <button class="btn primary" id="saveDepartmentButton" type="button" onclick="saveDepartment()">Save Department</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="positionModal" onclick="if(event.target === this) closePositionModal()">
+        <div class="modal department-modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="positionModalTitle">
+            <div class="modal-head">
+                <div>
+                    <div class="panel-title" id="positionModalTitle">Add Job Position</div>
+                    <div class="panel-sub">Create a job title and assign it to a department</div>
+                </div>
+                <button class="x" type="button" onclick="closePositionModal()" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="field" style="margin-bottom:13px">
+                    <label for="positionCode">Position Code <span class="required-mark">*</span></label>
+                    <input id="positionCode" maxlength="30" placeholder="e.g. POS-001" autocomplete="off">
+                </div>
+                <div class="field" style="margin-bottom:13px">
+                    <label for="positionTitle">Job Title <span class="required-mark">*</span></label>
+                    <input id="positionTitle" maxlength="150" placeholder="e.g. Software Developer" autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="positionDepartment">Department <span class="required-mark">*</span></label>
+                    <select id="positionDepartment">
+                        <option value="">Select department...</option>
+                    </select>
+                </div>
+                <div class="modal-hint">All fields are required. Select the department this position belongs to.</div>
+                <div id="positionFormMessage" class="message" role="alert"></div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn" type="button" onclick="closePositionModal()">Cancel</button>
+                <button class="btn primary" id="savePositionButton" type="button" onclick="savePosition()">Save Position</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-backdrop" id="documentModal" onclick="if(event.target === this) closeDocumentModal()">
+        <div class="modal document-modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="documentModalTitle">
+            <div class="modal-head">
+                <div>
+                    <div class="panel-title" id="documentModalTitle">Upload Employee Document</div>
+                    <div class="panel-sub">Attach a document to an employee's HR record</div>
+                </div>
+                <button class="x" type="button" onclick="closeDocumentModal()" aria-label="Close">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-grid">
+                    <div class="field full">
+                        <label for="documentEmployee">Employee <span class="required-mark">*</span></label>
+                        <select id="documentEmployee"><option value="">Select employee...</option></select>
+                    </div>
+                    <div class="field">
+                        <label for="documentName">Document Name <span class="required-mark">*</span></label>
+                        <input id="documentName" maxlength="255" placeholder="e.g. Signed Employment Contract">
+                    </div>
+                    <div class="field">
+                        <label for="documentType">Document Type <span class="required-mark">*</span></label>
+                        <select id="documentType">
+                            <option value="">Select document type...</option>
+                            <option>Employment Contract</option>
+                            <option>ID / Passport</option>
+                            <option>Proof of Address</option>
+                            <option>CV / Resume</option>
+                            <option>Qualification / Certificate</option>
+                            <option>Bank Confirmation</option>
+                            <option>Tax Document</option>
+                            <option>Disciplinary Record</option>
+                            <option>Performance Review</option>
+                            <option>Medical Certificate</option>
+                            <option>Leave Document</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="field full">
+                        <label for="documentFile">Select File <span class="required-mark">*</span></label>
+                        <div class="file-drop">
+                            <input id="documentFile" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png">
+                            <div class="file-help">Allowed: PDF, Word, Excel, JPG and PNG. Maximum file size: 15 MB.</div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="documentExpiry">Expiry Date</label>
+                        <input id="documentExpiry" type="date">
+                    </div>
+                    <div class="field full">
+                        <label for="documentNotes">Notes</label>
+                        <textarea id="documentNotes" maxlength="500" rows="3" placeholder="Optional notes about this document"></textarea>
+                    </div>
+                </div>
+                <div id="documentFormMessage" class="message" role="alert"></div>
+            </div>
+            <div class="modal-foot">
+                <button class="btn" type="button" onclick="closeDocumentModal()">Cancel</button>
+                <button class="btn primary" type="button" id="documentUploadButton" onclick="uploadEmployeeDocument()">Upload Document</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Resolve the central BackOffice configuration from the shell, including nested iframes.
+        function getCentralApiHost() {
+            let frame = window;
+            const visited = [];
+
+            while (frame && !visited.includes(frame)) {
+                visited.push(frame);
+                try {
+                    if (typeof frame.apiUrl === 'function' &&
+                        typeof frame.getApiHeaders === 'function') {
+                        return frame;
+                    }
+                    if (frame === frame.parent) break;
+                    frame = frame.parent;
+                } catch (error) {
+                    break;
+                }
+            }
+
+            try {
+                const opener = window.opener;
+                if (opener && typeof opener.apiUrl === 'function' &&
+                    typeof opener.getApiHeaders === 'function') {
+                    return opener;
+                }
+            } catch (error) { }
+
+            throw new Error('Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening Employee Management.');
+        }
+
+        const API_HOST = getCentralApiHost();
+        const apiUrl = path => API_HOST.apiUrl(String(path || '').replace(/^\/+/, ''));
+        const centralHeaders = extraHeaders => API_HOST.getApiHeaders(extraHeaders || {});
+        let employees = [], departments = [], positions = [], currentEmployeeId = null, selectedProfileId = null, allEmployeeDocuments = [];
+        const $ = id => document.getElementById(id);
+        const val = id => $(id)?.value?.trim() || '';
+
+        function authToken() {
+            const headers = centralHeaders();
+            return headers.Authorization || headers.authorization || '';
+        }
+
+        async function api(path, options = {}) {
+            const headers = centralHeaders({
+                'Content-Type': 'application/json',
+                ...(options.headers || {})
+            });
+
+            const response = await window.backOfficeFetch(apiUrl(`api/hr${path}`), { ...options, headers });
+            let body; try { body = await response.json(); } catch { body = {}; }
+            if (!response.ok || body.success === false) throw new Error(body.message || `Request failed (${response.status})`);
+            return body;
+        }
+
+        async function apiForm(path, formData) {
+            // Do not set Content-Type for FormData; the browser supplies its multipart boundary.
+            const headers = centralHeaders();
+            const response = await window.backOfficeFetch(apiUrl(`api/hr${path}`), {
+                method: 'POST',
+                headers,
+                body: formData
+            });
+
+            let body;
+            try { body = await response.json(); } catch { body = {}; }
+            if (!response.ok || body.success === false) {
+                throw new Error(body.message || `Upload failed (${response.status})`);
+            }
+            return body;
+        }
+
+        async function apiBlob(path) {
+            const headers = centralHeaders({ Accept: '*/*' });
+            const response = await window.backOfficeFetch(apiUrl(`api/hr${path}`), { headers });
+            if (!response.ok) {
+                let body = {};
+                try { body = await response.json(); } catch { }
+                throw new Error(body.message || `Download failed (${response.status})`);
+            }
+            return response;
+        }
+
+
+        // Employee account assignment is served by the dedicated EmployeeController.
+        async function employeeApi(path, options = {}) {
+            const extraHeaders = { ...(options.headers || {}) };
+            if (options.body && !extraHeaders['Content-Type']) {
+                extraHeaders['Content-Type'] = 'application/json';
+            }
+            const headers = centralHeaders(extraHeaders);
+
+            const response = await window.backOfficeFetch(apiUrl(`api/employee${path}`), { ...options, headers });
+            let body = {};
+            try { body = await response.json(); } catch { }
+            if (!response.ok || body.success === false)
+                throw new Error(body.message || `Employee account request failed (${response.status})`);
+            return body;
+        }
+
+        function setAssignmentStatus(assigned, username = '') {
+            const badge = $('accountAssignmentStatus');
+            if (!badge) return;
+            badge.textContent = assigned ? `Assigned${username ? `: ${username}` : ''}` : 'Not assigned';
+            badge.className = `pill ${assigned ? 'green' : 'amber'}`;
+        }
+
+        async function loadBackOfficeUsers(employeeId) {
+            const select = $('backOfficeUser');
+            if (!select) return;
+
+            select.disabled = true;
+            select.innerHTML = '<option value="">Loading BackOffice users...</option>';
+            setAssignmentStatus(false);
+
+            try {
+                if (!employeeId) {
+                    select.innerHTML = '<option value="">Save the employee record first to assign a user.</option>';
+                    return;
+                }
+
+                const result = await employeeApi(`/available-users?employeeId=${encodeURIComponent(employeeId)}`);
+                const payload = result.data || result;
+                const users = Array.isArray(payload) ? payload : (payload.users || payload.items || []);
+                const assignedUserId = payload.assignedUserId ?? payload.assigned_user_id ?? null;
+                const assignedUsername = payload.assignedUsername ?? payload.assigned_username ?? '';
+
+                select.innerHTML = '<option value="">Select an existing user account...</option>' +
+                    users.map(u => {
+                        const id = u.id ?? u.idx ?? u.userId ?? u.user_id;
+                        const username = u.username ?? u.userName ?? u.user_name ?? '';
+                        const first = u.firstName ?? u.first_name ?? '';
+                        const last = u.lastName ?? u.last_name ?? '';
+                        const code = u.code ?? '';
+                        const display = [first, last].filter(Boolean).join(' ') || username || code || `User ${id}`;
+                        return `<option value="${esc(id)}">${esc(display)}${username ? ` — ${esc(username)}` : ''}${code ? ` (${esc(code)})` : ''}</option>`;
+                    }).join('');
+
+                if (assignedUserId != null) {
+                    select.value = String(assignedUserId);
+                    setAssignmentStatus(true, assignedUsername || select.selectedOptions[0]?.textContent || '');
+                } else {
+                    setAssignmentStatus(false);
+                }
+
+                if (!users.length) {
+                    select.innerHTML = '<option value="">No available BackOffice user accounts found.</option>';
+                }
+            } catch (error) {
+                select.innerHTML = `<option value="">Unable to load users: ${esc(error.message)}</option>`;
+                notify(`BackOffice user accounts: ${error.message}`, true);
+            } finally {
+                select.disabled = false;
+            }
+        }
+
+        async function assignBackOfficeUser() {
+            const employeeId = Number(currentEmployeeId);
+            const userId = Number(val('backOfficeUser'));
+            if (!employeeId) return showFormMessage('Save the employee record before assigning a BackOffice user.', true);
+            if (!userId) return showFormMessage('Please select a BackOffice user account.', true);
+
+            const button = $('assignUserAccount');
+            button.disabled = true;
+            button.textContent = 'Assigning...';
+            try {
+                const result = await employeeApi(`/${employeeId}/user-assignment`, {
+                    method: 'PUT',
+                    body: JSON.stringify({ userId })
+                });
+                showFormMessage(result.message || 'BackOffice user account assigned successfully.');
+                await loadBackOfficeUsers(employeeId);
+            } catch (error) {
+                showFormMessage(error.message, true);
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Assign User';
+            }
+        }
+
+        async function unassignBackOfficeUser() {
+            const employeeId = Number(currentEmployeeId);
+            if (!employeeId) return showFormMessage('Save the employee record before changing its user assignment.', true);
+
+            const button = $('clearUserAssignment');
+            button.disabled = true;
+            try {
+                const result = await employeeApi(`/${employeeId}/user-assignment`, { method: 'DELETE' });
+                showFormMessage(result.message || 'BackOffice user account unassigned.');
+                await loadBackOfficeUsers(employeeId);
+            } catch (error) {
+                showFormMessage(error.message, true);
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        function notify(text, error = false) { const box = $('message'); if (!box) return; box.textContent = text; box.className = `message show ${error ? 'err' : 'ok'}`; }
+        function showFormMessage(text, error = false) { $('formMessage').textContent = text; $('formMessage').className = `message show ${error ? 'err' : 'ok'}`; }
+        function switchTab(b, id) {
+            document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+            b.classList.add('active');
+            document.querySelectorAll('.tab-content').forEach(x => x.style.display = 'none');
+            $(id).style.display = 'block';
+            if (id === 'departments') loadDepartments();
+            if (id === 'positions') loadPositions();
+            if (id === 'documents') loadAllDocuments();
+            if (id === 'profile') {
+                if (!employees.length) loadEmployees().then(() => populateProfileEmployeeSelect());
+                else populateProfileEmployeeSelect();
+                if (selectedProfileId) loadProfile(selectedProfileId);
+            }
+        }
+        function openModal() { currentEmployeeId = null; resetEmployeeForm(); $('employeeModal').classList.add('show'); $('backOfficeUser').innerHTML = '<option value="">Save the employee record first to assign a user.</option>'; $('backOfficeUser').disabled = true; setAssignmentStatus(false); document.querySelector('#employeeModal .modal-head .panel-title').textContent = 'Add Employee'; }
+        function closeModal() { $('employeeModal').classList.remove('show'); }
+        function resetEmployeeForm() { document.querySelectorAll('#employeeModal input').forEach(x => { if (!x.readOnly) x.value = ''; }); $('empType').value = 'Permanent'; $('empStatus').value = 'Active'; $('gender').value = ''; $('marital').value = ''; $('accountType').value = ''; $('formMessage').className = 'message'; document.querySelectorAll('.modal-tab').forEach((x, i) => x.classList.toggle('active', i === 0)); document.querySelectorAll('.modal-section').forEach((x, i) => x.classList.toggle('active', i === 0)); }
+        function modalTab(b, id) { document.querySelectorAll('.modal-tab').forEach(x => x.classList.remove('active')); b.classList.add('active'); document.querySelectorAll('.modal-section').forEach(x => x.classList.remove('active')); $(id).classList.add('active'); }
+        function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+        function dateText(v) { return v ? String(v).substring(0, 10) : '—'; }
+        function statusPill(status) { const c = status === 'Active' ? 'green' : status === 'On Leave' ? 'amber' : 'red'; return `<span class="pill ${c}">${esc(status || '—')}</span>`; }
+        async function loadDashboard() { try { const r = await api('/dashboard'); const d = r.data || {};['totalEmployees', 'activeEmployees', 'onLeave', 'newThisMonth', 'inactiveEmployees'].forEach(k => { const map = { onLeave: 'onLeaveEmployees' }; const el = $(map[k] || k); if (el) el.textContent = Number(d[k] || 0).toLocaleString(); }); } catch (e) { notify(`Dashboard: ${e.message}`, true); } }
+        async function loadDepartments() { try { const r = await api('/departments?activeOnly=false'); departments = r.data || []; const rows = $('departmentRows'); if (rows) rows.innerHTML = departments.map(d => `<tr><td>${esc(d.code)}</td><td>${esc(d.name)}</td><td>${esc(d.headEmployeeId ?? '—')}</td><td>${Number(d.employeeCount || 0)}</td><td>${d.isActive ? statusPill('Active') : statusPill('Inactive')}</td></tr>`).join('') || '<tr><td colspan="5">No departments found.</td></tr>'; const options = '<option value="">Select...</option>' + departments.filter(d => d.isActive).map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join(''); $('department').innerHTML = options; $('deptFilter').innerHTML = '<option value="">All Departments</option>' + departments.filter(d => d.isActive).map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join(''); } catch (e) { notify(`Departments: ${e.message}`, true); } }
+        async function loadPositions() { try { const r = await api('/positions?activeOnly=false'); positions = r.data || []; const rows = $('positionRows'); if (rows) rows.innerHTML = positions.map(p => `<tr><td>${esc(p.code)}</td><td>${esc(p.title)}</td><td>${esc(p.departmentName)}</td><td>—</td><td>${p.isActive ? statusPill('Active') : statusPill('Inactive')}</td></tr>`).join('') || '<tr><td colspan="5">No positions found.</td></tr>'; const dep = val('department'); $('positionId')?.remove(); } catch (e) { notify(`Positions: ${e.message}`, true); } }
+        async function loadEmployees() {
+            const rows = $('employeeRows');
+            rows.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:20px;color:#718096">Loading employees...</td></tr>';
+
+            try {
+                const params = new URLSearchParams({
+                    page: '1',
+                    pageSize: '200',
+                    search: val('search'),
+                    status: val('statusFilter')
+                });
+
+                const departmentId = val('deptFilter');
+                if (departmentId) params.set('departmentId', departmentId);
+
+                const response = await api(`/employees?${params.toString()}`);
+                const data = response.data;
+
+                employees = Array.isArray(data)
+                    ? data
+                    : Array.isArray(data?.items)
+                        ? data.items
+                        : Array.isArray(data?.rows)
+                            ? data.rows
+                            : [];
+
+                renderEmployees();
+                if ($('profileEmployeeSelect')) populateProfileEmployeeSelect();
+
+                if (!employees.length && Number(response.pagination?.totalRecords || 0) > 0) {
+                    rows.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:20px;color:#b42332">The API reported employees, but returned no directory rows. Check the employee directory query.</td></tr>';
+                }
+            } catch (error) {
+                employees = [];
+                rows.innerHTML = `<tr><td colspan="9" style="color:#b42332;text-align:center;padding:20px">${esc(error.message)}</td></tr>`;
+                notify(`Employees: ${error.message}`, true);
+            }
+        }
+        function renderEmployees() {
+            const type = val('typeFilter');
+            const list = employees.filter(e => (e.employmentType ?? e.employment_type ?? '') === type || !type);
+
+            $('employeeRows').innerHTML = list.map(e => {
+                const firstName = e.firstName ?? e.first_name ?? '';
+                const middleName = e.middleName ?? e.middle_name ?? '';
+                const surname = e.surname ?? e.lastName ?? e.last_name ?? '';
+                const name = e.employeeName ?? e.employee_name ??
+                    [firstName, middleName, surname].filter(Boolean).join(' ').trim();
+
+                const employeeNumber = e.employeeNumber ?? e.employee_number ?? '';
+                const departmentName = e.departmentName ?? e.department_name ?? '';
+                const positionTitle = e.positionTitle ?? e.position_title ?? '';
+                const employmentType = e.employmentType ?? e.employment_type ?? '';
+                const employmentStatus = e.employmentStatus ?? e.employment_status ?? '';
+                const startDate = e.startDate ?? e.start_date ?? null;
+                const email = e.workEmail ?? e.work_email ?? e.personalEmail ?? e.personal_email ?? '';
+                const phone = e.mobileNumber ?? e.mobile_number ?? '—';
+                const id = Number(e.id ?? e.employeeId ?? e.employee_id);
+                const initial = `${firstName[0] || ''}${surname[0] || ''}`.toUpperCase();
+
+                return `<tr data-id="${Number.isFinite(id) ? id : ''}">
+                                            <td><div class="employee">
+                                                <div class="avatar">${esc(initial || '—')}</div>
+                                                <div><div class="employee-name">${esc(name || 'Name not available')}</div>
+                                                <div class="employee-sub">${esc(email)}</div></div>
+                                            </div></td>
+                                            <td>${esc(employeeNumber || '—')}</td>
+                                            <td>${esc(departmentName || '—')}</td>
+                                            <td>${esc(positionTitle || '—')}</td>
+                                            <td>${esc(employmentType || '—')}</td>
+                                            <td>${esc(dateText(startDate))}</td>
+                                            <td>${esc(phone)}</td>
+                                            <td>${statusPill(employmentStatus || 'Not set')}</td>
+                                            <td>${Number.isFinite(id) && id > 0
+                        ? `<span class="link" onclick="viewEmployee(${id})">View</span>`
+                        : '—'}</td>
+                                        </tr>`;
+            }).join('') || '<tr><td colspan="9" style="text-align:center;padding:20px;color:#718096">No employees found.</td></tr>';
+        }
+        let employeeSearchTimer = null;
+        function filterEmployees() {
+            clearTimeout(employeeSearchTimer);
+            employeeSearchTimer = setTimeout(loadEmployees, 250);
+        }
+        function resetFilters() { $('search').value = ''; $('deptFilter').value = ''; $('statusFilter').value = ''; $('typeFilter').value = ''; loadEmployees(); }
+        function populateProfileEmployeeSelect() {
+            const select = $('profileEmployeeSelect');
+            if (!select) return;
+
+            const current = String(selectedProfileId || select.value || '');
+            select.innerHTML = '<option value="">Choose an employee...</option>' +
+                employees.map(e => {
+                    const id = e.id ?? e.employeeId ?? e.employee_id;
+                    const name = e.employeeName ?? e.employee_name ??
+                        [e.firstName ?? e.first_name, e.middleName ?? e.middle_name, e.surname ?? e.lastName ?? e.last_name]
+                            .filter(Boolean).join(' ');
+                    const number = e.employeeNumber ?? e.employee_number ?? '';
+                    return `<option value="${esc(id)}">${esc(name || 'Unnamed employee')}${number ? ` (${esc(number)})` : ''}</option>`;
+                }).join('');
+
+            if (current) select.value = current;
+        }
+
+        function profileValue(value) {
+            if (value === null || value === undefined || value === '') return '—';
+            return String(value);
+        }
+
+        function maskBankAccount(value) {
+            const account = String(value ?? '').replace(/\\s+/g, '');
+            if (!account) return '—';
+            if (account.length <= 4) return '•'.repeat(account.length);
+            return '•'.repeat(Math.max(0, account.length - 4)) + account.slice(-4);
+        }
+
+        function profileField(label, value) {
+            return `<div class="profile-field"><label>${esc(label)}</label><div>${esc(profileValue(value))}</div></div>`;
+        }
+
+        function renderEmployeeProfile(e) {
+            const first = e.first_name ?? '';
+            const middle = e.middle_name ?? '';
+            const surname = e.surname ?? '';
+            const fullName = [first, middle, surname].filter(Boolean).join(' ') || e.employee_name || 'Employee';
+            const initials = `${first[0] || ''}${surname[0] || ''}`.toUpperCase() || '—';
+            const status = e.employment_status || (e.is_active ? 'Active' : 'Inactive');
+            const statusClass = status === 'Active' ? 'green' : status === 'On Leave' ? 'amber' : 'red';
+
+            $('profileDisplay').innerHTML = `
+                                    <div class="profile-layout">
+                                        <aside class="profile-summary">
+                                            <div class="big-avatar">${esc(initials)}</div>
+                                            <h3>${esc(fullName)}</h3>
+                                            <div class="profile-number">${esc(e.employee_number || 'Employee number not assigned')}</div>
+                                            <span class="pill ${statusClass}">${esc(status || 'Status not set')}</span>
+                                        </aside>
+                                        <div class="profile-content">
+                                            <section class="profile-card">
+                                                <div class="profile-card-head">Personal Information</div>
+                                                <div class="profile-fields">
+                                                    ${profileField('First Name', e.first_name)}
+                                                    ${profileField('Middle Name', e.middle_name)}
+                                                    ${profileField('Surname', e.surname)}
+                                                    ${profileField('Preferred Name', e.preferred_name)}
+                                                    ${profileField('Date of Birth', dateText(e.date_of_birth))}
+                                                    ${profileField('Gender', e.gender)}
+                                                    ${profileField('ID / Passport Number', e.identity_number)}
+                                                    ${profileField('Nationality', e.nationality)}
+                                                    ${profileField('Marital Status', e.marital_status)}
+                                                </div>
+                                            </section>
+                                            <section class="profile-card">
+                                                <div class="profile-card-head">Employment Information</div>
+                                                <div class="profile-fields">
+                                                    ${profileField('Employee Number', e.employee_number)}
+                                                    ${profileField('Department', e.department_name)}
+                                                    ${profileField('Job Title', e.position_title)}
+                                                    ${profileField('Employment Type', e.employment_type)}
+                                                    ${profileField('Employment Status', e.employment_status)}
+                                                    ${profileField('Start Date', dateText(e.start_date))}
+                                                    ${profileField('End Date', dateText(e.end_date))}
+                                                    ${profileField('Work Email', e.work_email)}
+                                                    ${profileField('Work Location', e.work_location)}
+                                                    ${profileField('Cost Centre', e.cost_centre)}
+                                                    ${profileField('Reporting Manager ID', e.reporting_manager_employee_id)}
+                                                    ${profileField('Probation End Date', dateText(e.probation_end_date))}
+                                                </div>
+                                            </section>
+                                            <section class="profile-card">
+                                                <div class="profile-card-head">Contact & Emergency Information</div>
+                                                <div class="profile-fields">
+                                                    ${profileField('Mobile Number', e.mobile_number)}
+                                                    ${profileField('Alternative Number', e.alternative_number)}
+                                                    ${profileField('Personal Email', e.personal_email)}
+                                                    ${profileField('Residential Address', e.residential_address)}
+                                                    ${profileField('Emergency Contact', e.emergency_contact_name)}
+                                                    ${profileField('Emergency Contact Number', e.emergency_contact_number)}
+                                                    ${profileField('Relationship', e.emergency_contact_relationship)}
+                                                </div>
+                                            </section>
+                                            <section class="profile-card">
+                                                <div class="profile-card-head">Banking Information</div>
+                                                <div class="profile-fields">
+                                                    ${profileField('Bank Name', e.bank_name)}
+                                                    ${profileField('Account Holder', e.account_holder)}
+                                                    ${profileField('Account Number', maskBankAccount(e.account_number))}
+                                                    ${profileField('Branch Code', e.branch_code)}
+                                                    ${profileField('Account Type', e.account_type)}
+                                                </div>
+                                            </section>
+                                            <section class="profile-card profile-documents">
+                                                <div class="profile-card-head profile-doc-head">
+                                                    <span>Employee Documents</span>
+                                                    <button class="btn primary" type="button" onclick="openDocumentModal(selectedProfileId)">＋ Upload Document</button>
+                                                </div>
+                                                <div class="grid-wrap">
+                                                    <table class="document-table">
+                                                        <thead><tr><th>Document</th><th>Type</th><th>Uploaded</th><th>Expiry</th><th>Status</th><th>Actions</th></tr></thead>
+                                                        <tbody id="profileDocumentRows"><tr><td colspan="6" style="text-align:center;padding:16px;color:#718096">Loading employee documents...</td></tr></tbody>
+                                                    </table>
+                                                </div>
+                                            </section>
+                                        </div>
+                                    </div>`;
+
+            $('editProfileButton').disabled = false;
+            $('profileUpdatedText').textContent = `Employee record #${e.ID ?? e.id ?? selectedProfileId}`;
+            loadEmployeeDocuments(selectedProfileId);
+        }
+
+        async function loadProfile(id) {
+            if (!id) {
+                selectedProfileId = null;
+                $('editProfileButton').disabled = true;
+                $('profileDisplay').innerHTML = '<div class="profile-empty"><strong>No employee selected</strong>Select an employee from the list above, or open an employee from the Employee Directory.</div>';
+                $('profileUpdatedText').textContent = 'Select an employee to view their profile.';
+                return;
+            }
+
+            selectedProfileId = Number(id);
+            $('profileEmployeeSelect').value = String(id);
+            $('profileDisplay').innerHTML = '<div class="profile-empty">Loading employee profile...</div>';
+            $('editProfileButton').disabled = true;
+
+            try {
+                const response = await api(`/employees/${encodeURIComponent(id)}`);
+                if (!response.data) throw new Error('The API did not return employee details.');
+                renderEmployeeProfile(response.data);
+            } catch (error) {
+                $('profileDisplay').innerHTML = `<div class="profile-empty"><strong>Unable to load employee profile</strong>${esc(error.message)}</div>`;
+                $('profileUpdatedText').textContent = 'Profile could not be loaded.';
+                notify(`Employee profile: ${error.message}`, true);
+            }
+        }
+
+        async function viewEmployee(id) {
+            const profileTab = document.querySelector('.tab[onclick*="profile"]');
+            switchTab(profileTab, 'profile');
+            if (!employees.length) await loadEmployees();
+            populateProfileEmployeeSelect();
+            await loadProfile(id);
+        }
+
+        async function editProfileEmployee() {
+            if (!selectedProfileId) return;
+            await openEmployeeEditor(selectedProfileId);
+        }
+
+        async function openEmployeeEditor(id) {
+            try {
+                const r = await api(`/employees/${id}`);
+                const e = r.data || {};
+                currentEmployeeId = id;
+                resetEmployeeForm();
+                const fields = {
+                    firstName: e.first_name, middleName: e.middle_name, surname: e.surname,
+                    preferred: e.preferred_name,
+                    dob: dateText(e.date_of_birth) === '—' ? '' : dateText(e.date_of_birth),
+                    gender: e.gender, identity: e.identity_number, nationality: e.nationality,
+                    marital: e.marital_status, empNo: e.employee_number, department: e.department_id,
+                    jobTitle: e.position_title, empType: e.employment_type, empStatus: e.employment_status,
+                    startDate: dateText(e.start_date) === '—' ? '' : dateText(e.start_date),
+                    endDate: dateText(e.end_date) === '—' ? '' : dateText(e.end_date),
+                    manager: e.reporting_manager_employee_id, location: e.work_location,
+                    costCentre: e.cost_centre,
+                    probation: dateText(e.probation_end_date) === '—' ? '' : dateText(e.probation_end_date),
+                    workEmail: e.work_email, mobile: e.mobile_number, altPhone: e.alternative_number,
+                    personalEmail: e.personal_email, address: e.residential_address,
+                    emergencyName: e.emergency_contact_name, emergencyPhone: e.emergency_contact_number,
+                    relationship: e.emergency_contact_relationship,
+                    bankName: e.bank_name, accountHolder: e.account_holder,
+                    accountNumber: e.account_number, branchCode: e.branch_code,
+                    accountType: e.account_type
+                };
+
+                await loadDepartments();
+                await loadPositions();
+                for (const [key, value] of Object.entries(fields)) {
+                    const element = $(key);
+                    if (element && value != null) element.value = value;
+                }
+                if (e.department_id) $('department').value = e.department_id;
+                $('employeeModal').classList.add('show');
+                document.querySelector('#employeeModal .modal-head .panel-title').textContent = 'Edit Employee';
+                await loadBackOfficeUsers(id);
+            } catch (error) {
+                notify(`Unable to open employee for editing: ${error.message}`, true);
+            }
+        }
+        async function saveEmployee() { const departmentId = Number(val('department')); const firstName = val('firstName'), surname = val('surname'), jobTitle = val('jobTitle'), startDate = val('startDate'); if (!firstName || !surname || !departmentId || !jobTitle || !startDate) { showFormMessage('Complete the required fields: first name, surname, department, job title and start date.', true); return; } const selectedPosition = positions.find(p => p.title.toLowerCase() === jobTitle.toLowerCase() && p.departmentId === departmentId); const dto = { employeeNumber: val('empNo') || null, firstName, middleName: val('middleName') || null, surname, preferredName: val('preferred') || null, dateOfBirth: val('dob') || null, gender: val('gender') || null, identityNumber: val('identity') || null, nationality: val('nationality') || null, maritalStatus: val('marital') || null, mobileNumber: val('mobile') || null, alternativeNumber: val('altPhone') || null, personalEmail: val('personalEmail') || null, residentialAddress: val('address') || null, emergencyContactName: val('emergencyName') || null, emergencyContactNumber: val('emergencyPhone') || null, emergencyContactRelationship: val('relationship') || null, bankName: val('bankName') || null, accountHolder: val('accountHolder') || null, accountNumber: val('accountNumber') || null, branchCode: val('branchCode') || null, accountType: val('accountType') || null, departmentId, positionId: selectedPosition?.id || null, employmentType: val('empType'), employmentStatus: val('empStatus'), startDate, endDate: val('endDate') || null, reportingManagerEmployeeId: Number(val('manager')) || null, workLocation: val('location') || null, costCentre: val('costCentre') || null, probationEndDate: val('probation') || null, workEmail: val('workEmail') || null }; try { const result = await api(currentEmployeeId ? `/employees/${currentEmployeeId}` : '/employees', { method: currentEmployeeId ? 'PUT' : 'POST', body: JSON.stringify(dto) }); showFormMessage(result.message || 'Employee saved successfully.'); await Promise.all([loadEmployees(), loadDashboard()]); if (currentEmployeeId) { selectedProfileId = currentEmployeeId; await loadProfile(currentEmployeeId); } setTimeout(closeModal, 800); } catch (e) { showFormMessage(e.message, true); } }
+        function addDepartment() {
+            $('departmentCode').value = '';
+            $('departmentName').value = '';
+            $('departmentFormMessage').textContent = '';
+            $('departmentFormMessage').className = 'message';
+            $('saveDepartmentButton').disabled = false;
+            $('saveDepartmentButton').textContent = 'Save Department';
+            $('departmentModal').classList.add('show');
+            setTimeout(() => $('departmentName').focus(), 50);
+        }
+
+        function closeDepartmentModal() {
+            $('departmentModal').classList.remove('show');
+        }
+
+        function showDepartmentMessage(message, error = false) {
+            const box = $('departmentFormMessage');
+            box.textContent = message;
+            box.className = `message show ${error ? 'err' : 'ok'}`;
+        }
+
+        async function saveDepartment() {
+            const code = val('departmentCode').toUpperCase();
+            const name = val('departmentName');
+
+            if (!code || !name) {
+                showDepartmentMessage('Please enter both the department code and department name.', true);
+                return;
+            }
+
+            const button = $('saveDepartmentButton');
+            button.disabled = true;
+            button.textContent = 'Saving...';
+
+            try {
+                const result = await api('/departments', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        code,
+                        name,
+                        isActive: true
+                    })
+                });
+
+                await loadDepartments();
+                await loadDashboard();
+                closeDepartmentModal();
+                notify(result.message || 'Department created successfully.');
+            } catch (error) {
+                showDepartmentMessage(error.message || 'Unable to save department.', true);
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Save Department';
+            }
+        }
+        async function addPosition() {
+            try {
+                if (!departments.length) await loadDepartments();
+
+                const activeDepartments = departments.filter(d => d.isActive);
+                if (!activeDepartments.length) {
+                    notify('Please create an active department before adding a job position.', true);
+                    return;
+                }
+
+                $('positionCode').value = '';
+                $('positionTitle').value = '';
+                $('positionDepartment').innerHTML =
+                    '<option value="">Select department...</option>' +
+                    activeDepartments.map(d =>
+                        `<option value="${d.id}">${esc(d.name)}</option>`
+                    ).join('');
+
+                $('positionFormMessage').textContent = '';
+                $('positionFormMessage').className = 'message';
+                $('savePositionButton').disabled = false;
+                $('savePositionButton').textContent = 'Save Position';
+                $('positionModal').classList.add('show');
+                setTimeout(() => $('positionCode').focus(), 50);
+            } catch (error) {
+                notify(`Unable to prepare position form: ${error.message}`, true);
+            }
+        }
+
+        function closePositionModal() {
+            $('positionModal').classList.remove('show');
+        }
+
+        function showPositionMessage(message, error = false) {
+            const box = $('positionFormMessage');
+            box.textContent = message;
+            box.className = `message show ${error ? 'err' : 'ok'}`;
+        }
+
+        async function savePosition() {
+            const code = val('positionCode').toUpperCase();
+            const title = val('positionTitle');
+            const departmentId = Number(val('positionDepartment'));
+
+            if (!code || !title || !departmentId) {
+                showPositionMessage('Please enter the position code, job title and select a department.', true);
+                return;
+            }
+
+            const button = $('savePositionButton');
+            button.disabled = true;
+            button.textContent = 'Saving...';
+
+            try {
+                const result = await api('/positions', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        code,
+                        title,
+                        departmentId,
+                        isActive: true
+                    })
+                });
+
+                await loadPositions();
+                closePositionModal();
+                notify(result.message || 'Job position created successfully.');
+            } catch (error) {
+                showPositionMessage(error.message || 'Unable to save job position.', true);
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Save Position';
+            }
+        }
+        function documentStatusPill(status) {
+            const cls = status === 'Current' ? 'green' :
+                status === 'Expiring' ? 'amber' :
+                    status === 'Archived' ? '' : 'red';
+            return `<span class="pill ${cls}">${esc(status || 'Current')}</span>`;
+        }
+
+        function formatFileSize(bytes) {
+            const size = Number(bytes || 0);
+            if (!size) return '—';
+            if (size < 1024) return `${size} B`;
+            if (size < 1024 * 1024) return `${(size / 1024).toFixed(1)} KB`;
+            return `${(size / (1024 * 1024)).toFixed(1)} MB`;
+        }
+
+        async function loadAllDocuments() {
+            const rows = $('allDocumentRows');
+            if (rows) rows.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:20px;color:#718096">Loading documents...</td></tr>';
+            try {
+                const result = await api('/documents');
+                allEmployeeDocuments = Array.isArray(result.data) ? result.data : [];
+                renderAllDocuments();
+            } catch (error) {
+                if (rows) rows.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:20px;color:#b42332">${esc(error.message)}</td></tr>`;
+                notify(`Documents: ${error.message}`, true);
+            }
+        }
+
+        function renderAllDocuments() {
+            const rows = $('allDocumentRows');
+            if (!rows) return;
+            const search = val('documentSearch').toLowerCase();
+            const status = val('documentStatusFilter');
+            const list = allEmployeeDocuments.filter(d => {
+                const text = `${d.documentName || ''} ${d.documentType || ''} ${d.employeeName || ''} ${d.employeeNumber || ''}`.toLowerCase();
+                return (!search || text.includes(search)) && (!status || d.documentStatus === status);
+            });
+
+            rows.innerHTML = list.map(d => `
+                                    <tr>
+                                        <td><strong>${esc(d.documentName)}</strong><div class="employee-sub">${esc(d.fileName || '')}</div></td>
+                                        <td>${esc(d.employeeName)}<div class="employee-sub">${esc(d.employeeNumber)}</div></td>
+                                        <td>${esc(d.documentType)}</td>
+                                        <td>${esc(dateText(d.uploadedAt))}</td>
+                                        <td>${esc(dateText(d.expiryDate))}</td>
+                                        <td>${esc(formatFileSize(d.fileSizeBytes))}</td>
+                                        <td>${documentStatusPill(d.documentStatus)}</td>
+                                        <td><div class="document-actions">
+                                            <button class="btn" type="button" onclick="downloadEmployeeDocument(${Number(d.id)})">Download</button>
+                                            ${d.documentStatus !== 'Archived' ? `<button class="btn" type="button" onclick="archiveEmployeeDocument(${Number(d.id)})">Archive</button>` : ''}
+                                        </div></td>
+                                    </tr>`).join('') || '<tr><td colspan="8" style="text-align:center;padding:20px;color:#718096">No documents found.</td></tr>';
+        }
+
+        function resetDocumentFilters() {
+            $('documentSearch').value = '';
+            $('documentStatusFilter').value = '';
+            renderAllDocuments();
+        }
+
+        async function loadEmployeeDocuments(employeeId) {
+            const rows = $('profileDocumentRows');
+            if (!rows || !employeeId) return;
+            rows.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:16px;color:#718096">Loading employee documents...</td></tr>';
+            try {
+                const result = await api(`/employees/${Number(employeeId)}/documents`);
+                const documents = Array.isArray(result.data) ? result.data : [];
+                rows.innerHTML = documents.map(d => `
+                                        <tr>
+                                            <td><strong>${esc(d.documentName)}</strong></td>
+                                            <td>${esc(d.documentType)}</td>
+                                            <td>${esc(dateText(d.uploadedAt))}</td>
+                                            <td>${esc(dateText(d.expiryDate))}</td>
+                                            <td>${documentStatusPill(d.documentStatus)}</td>
+                                            <td><div class="document-actions">
+                                                <button class="btn" type="button" onclick="downloadEmployeeDocument(${Number(d.id)})">Download</button>
+                                                ${d.documentStatus !== 'Archived' ? `<button class="btn" type="button" onclick="archiveEmployeeDocument(${Number(d.id)})">Archive</button>` : ''}
+                                            </div></td>
+                                        </tr>`).join('') || '<tr><td colspan="6" style="text-align:center;padding:16px;color:#718096">No documents uploaded for this employee.</td></tr>';
+            } catch (error) {
+                rows.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:16px;color:#b42332">${esc(error.message)}</td></tr>`;
+            }
+        }
+
+        async function openDocumentModal(employeeId = null) {
+            if (!employees.length) await loadEmployees();
+            const select = $('documentEmployee');
+            select.innerHTML = '<option value="">Select employee...</option>' +
+                employees.map(e => {
+                    const id = Number(e.id ?? e.employeeId ?? e.employee_id);
+                    const name = e.employeeName ?? e.employee_name ??
+                        [e.firstName ?? e.first_name, e.middleName ?? e.middle_name, e.surname ?? e.lastName ?? e.last_name]
+                            .filter(Boolean).join(' ');
+                    const number = e.employeeNumber ?? e.employee_number ?? '';
+                    return `<option value="${id}">${esc(number)} — ${esc(name)}</option>`;
+                }).join('');
+
+            select.value = employeeId ? String(employeeId) : '';
+            $('documentName').value = '';
+            $('documentType').value = '';
+            $('documentFile').value = '';
+            $('documentExpiry').value = '';
+            $('documentNotes').value = '';
+            $('documentFormMessage').className = 'message';
+            $('documentUploadButton').disabled = false;
+            $('documentUploadButton').textContent = 'Upload Document';
+            $('documentModal').classList.add('show');
+            setTimeout(() => $('documentName').focus(), 50);
+        }
+
+        function closeDocumentModal() {
+            $('documentModal').classList.remove('show');
+        }
+
+        function showDocumentFormMessage(message, error = false) {
+            const box = $('documentFormMessage');
+            box.textContent = message;
+            box.className = `message show ${error ? 'err' : 'ok'}`;
+        }
+
+        async function uploadEmployeeDocument() {
+            const button = $('documentUploadButton');
+            if (button.disabled) return;
+
+            const employeeId = Number(val('documentEmployee'));
+            const name = val('documentName');
+            const type = val('documentType');
+            const file = $('documentFile').files[0];
+            const expiryDate = val('documentExpiry');
+            const notes = val('documentNotes');
+
+            if (!employeeId || !name || !type || !file) {
+                showDocumentFormMessage('Select an employee, enter the document name and type, and choose a file.', true);
+                return;
+            }
+            if (file.size > 15 * 1024 * 1024) {
+                showDocumentFormMessage('The maximum file size is 15 MB.', true);
+                return;
+            }
+
+            const allowed = /\.(pdf|doc|docx|xls|xlsx|jpg|jpeg|png)$/i;
+            if (!allowed.test(file.name)) {
+                showDocumentFormMessage('Unsupported file type. Please choose a PDF, Word, Excel or image file.', true);
+                return;
+            }
+
+            const form = new FormData();
+            form.append('documentName', name);
+            form.append('documentType', type);
+            if (expiryDate) form.append('expiryDate', expiryDate);
+            if (notes) form.append('notes', notes);
+            form.append('file', file);
+
+            try {
+                button.disabled = true;
+                button.textContent = 'Uploading...';
+                const result = await apiForm(`/employees/${employeeId}/documents`, form);
+                await loadAllDocuments();
+                if (selectedProfileId && Number(selectedProfileId) === employeeId) {
+                    await loadEmployeeDocuments(employeeId);
+                }
+                closeDocumentModal();
+                notify(result.message || 'Document uploaded successfully.');
+            } catch (error) {
+                showDocumentFormMessage(error.message || 'Unable to upload document.', true);
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Upload Document';
+            }
+        }
+
+        async function downloadEmployeeDocument(id) {
+            try {
+                const response = await apiBlob(`/documents/${Number(id)}/download`);
+                const blob = await response.blob();
+                const disposition = response.headers.get('Content-Disposition') || '';
+                const match = disposition.match(/filename\\*?=(?:UTF-8''|")?([^";]+)/i);
+                const filename = match ? decodeURIComponent(match[1].replace(/"/g, '')) : `employee-document-${id}`;
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = filename;
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            } catch (error) {
+                notify(`Unable to download document: ${error.message}`, true);
+            }
+        }
+
+        async function archiveEmployeeDocument(id) {
+            if (!confirm('Archive this document? It will remain in the employee record but will be marked as archived.')) return;
+            try {
+                const result = await api(`/documents/${Number(id)}/archive`, { method: 'POST' });
+                await loadAllDocuments();
+                if (selectedProfileId) await loadEmployeeDocuments(selectedProfileId);
+                notify(result.message || 'Document archived successfully.');
+            } catch (error) {
+                notify(`Unable to archive document: ${error.message}`, true);
+            }
+        }
+
+        function exportEmployees() { const rows = [['Employee', 'Employee No.', 'Department', 'Job Title', 'Employment Type', 'Start Date', 'Contact', 'Status'], ...employees.map(e => [e.employeeName, e.employeeNumber, e.departmentName, e.positionTitle, e.employmentType, dateText(e.startDate), e.mobileNumber, e.employmentStatus])]; const csv = rows.map(r => r.map(v => '"' + String(v ?? '').replace(/"/g, '""') + '"').join(',')).join('\r\n'); const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' }), url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'employee-directory.csv'; a.click(); URL.revokeObjectURL(url); }
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                if ($('departmentModal')?.classList.contains('show')) closeDepartmentModal();
+                if ($('positionModal')?.classList.contains('show')) closePositionModal();
+                if ($('documentModal')?.classList.contains('show')) closeDocumentModal();
+            }
+
+            if (event.key === 'Enter' && $('departmentModal')?.classList.contains('show') &&
+                (event.target.id === 'departmentCode' || event.target.id === 'departmentName')) {
+                event.preventDefault();
+                saveDepartment();
+            }
+
+            if (event.key === 'Enter' && $('positionModal')?.classList.contains('show') &&
+                ['positionCode', 'positionTitle'].includes(event.target.id)) {
+                event.preventDefault();
+                savePosition();
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            $('assignUserAccount')?.addEventListener('click', assignBackOfficeUser);
+            $('clearUserAssignment')?.addEventListener('click', unassignBackOfficeUser);
+            if (!authToken()) notify('BackOffice authentication was not found. Please sign in again.', true); await loadDepartments(); await loadPositions(); await Promise.all([loadDashboard(), loadEmployees()]);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IQora ERP | Edit Customer</title>
+    <style>
+
+        :root {
+            --navy: #172b4d;
+            --navy-deep: #10213b;
+            --navy-mid: #243d63;
+            --gold: #c99535;
+            --gold-light: #f7edda;
+            --page: #f2f5f9;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --border: #e2e8f0;
+            --border-strong: #cbd5e1;
+            --text: #1e293b;
+            --muted: #718096;
+            --green: #16845b;
+            --red: #c74755;
+            --control-height: 32px;
+            --radius-sm: 6px;
+            --radius-md: 9px;
+            --radius-lg: 13px;
+            --shadow-soft: 0 2px 8px rgba(22, 39, 66, .045);
+            --shadow-card: 0 4px 16px rgba(22, 39, 66, .055);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            font: 12px "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background: var(--page);
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        .product-page {
+            min-height: 100vh;
+            height: 100vh;
+            overflow: auto;
+            overflow-x: hidden;
+            padding: 16px 19px;
+            background: var(--page);
+        }
+
+        /* Page heading */
+        .p-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 15px 17px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .p-eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0 0 5px;
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .p-head h1 {
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 21px;
+            line-height: 1.25;
+            font-weight: 750;
+            letter-spacing: -.35px;
+        }
+
+        .p-sub {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .p-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border: 1px solid #cce9da;
+            border-radius: 20px;
+            background: #eff9f3;
+            color: #14764f;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        /* Toolbar */
+        .p-toolbar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0 0;
+            padding: 8px 9px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .p-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 31px;
+            padding: 0 9px;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            background: #f4f6f9;
+            color: #34445b;
+            font-size: 11px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background .16s ease, border-color .16s ease, transform .16s ease;
+        }
+
+            .p-btn:hover {
+                background: #eaf0f7;
+                border-color: #d6dfeb;
+            }
+
+            .p-btn:active, .p-small-btn:active {
+                transform: translateY(1px);
+            }
+
+        .p-icon {
+            display: inline-grid;
+            place-items: center;
+            width: 18px;
+            height: 18px;
+            border-radius: 5px;
+            background: #64748b;
+            color: #fff;
+            font-size: 12px;
+            line-height: 1;
+            font-weight: 800;
+        }
+
+        .p-close .p-icon, .p-delete .p-icon {
+            background: var(--red);
+        }
+
+        .p-add .p-icon, .p-save .p-icon {
+            background: var(--green);
+        }
+
+        .p-reject {
+            background: #f4f5f7;
+            border-color: #e1e6ed;
+        }
+
+        .p-search {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            width: min(290px, 100%);
+            height: 32px;
+            padding: 0 9px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-md);
+            background: #fff;
+            color: var(--muted);
+            transition: border-color .15s ease, box-shadow .15s ease;
+        }
+
+            .p-search:focus-within {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 3px rgba(201, 149, 53, .12);
+            }
+
+        /* Consistent compact controls */
+        .product-page input,
+        .product-page select,
+        .product-page textarea {
+            width: 100%;
+            min-width: 0;
+            height: var(--control-height);
+            padding: 5px 8px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm) !important;
+            background: #fff;
+            color: var(--text);
+            outline: none;
+            box-shadow: none;
+            transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+        }
+
+            .product-page input:hover,
+            .product-page select:hover,
+            .product-page textarea:hover {
+                border-color: #aab8ca;
+            }
+
+            .product-page input:focus,
+            .product-page select:focus,
+            .product-page textarea:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 3px rgba(201, 149, 53, .13);
+            }
+
+            .product-page input:disabled,
+            .product-page input[readonly] {
+                background: #f3f6f9;
+                color: #64748b;
+                border-color: #e2e8f0;
+            }
+
+        .product-page textarea {
+            height: auto;
+            min-height: 62px;
+            resize: vertical;
+        }
+
+        .p-search input {
+            height: 28px;
+            padding-left: 2px;
+            border: 0;
+            box-shadow: none !important;
+        }
+
+            .p-search input:focus {
+                border: 0;
+            }
+
+        /* Top-level form layout */
+        .p-main-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 17px;
+            padding: 12px 0 13px;
+        }
+
+            .p-main-grid > div {
+                min-width: 0;
+                padding: 12px 13px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-lg);
+                background: var(--surface);
+                box-shadow: var(--shadow-soft);
+            }
+
+        .p-section-title {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0 0 10px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .p-fields {
+            display: grid;
+            grid-template-columns: 100px minmax(0, 1fr);
+            gap: 7px 9px;
+            align-items: center;
+        }
+
+            .p-fields label, .p-field label {
+                color: #52627a;
+                font-size: 11px;
+                font-weight: 600;
+            }
+
+        .p-inline {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 7px;
+            align-items: center;
+        }
+
+            .p-inline.two {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        .p-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            color: #52627a;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+            .p-check input,
+            .p-check-grid input {
+                width: 14px !important;
+                height: 14px !important;
+                min-height: 14px;
+                margin: 0;
+                padding: 0;
+                accent-color: var(--gold);
+            }
+
+        .p-actions {
+            display: flex;
+            gap: 7px;
+            margin-top: 8px;
+        }
+
+        .p-small-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 29px;
+            height: 29px;
+            padding: 0 10px;
+            border: 1px solid var(--navy);
+            border-radius: var(--radius-sm);
+            background: var(--navy);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 650;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background .15s ease, border-color .15s ease, transform .15s ease;
+        }
+
+            .p-small-btn:hover {
+                background: var(--navy-mid);
+                border-color: var(--navy-mid);
+            }
+
+            .p-small-btn.alt {
+                border-color: var(--border-strong);
+                background: #fff;
+                color: #34445b;
+            }
+
+                .p-small-btn.alt:hover {
+                    background: #f3f6fa;
+                }
+
+        /* Tabs */
+        .p-tabs-title {
+            margin: 0 0 7px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .p-tabs {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            padding: 5px 5px 0;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            background: #f5f7fa;
+            scrollbar-width: thin;
+        }
+
+        .p-tab {
+            flex: 1 0 auto;
+            min-width: 88px;
+            min-height: 34px;
+            padding: 6px 9px;
+            border: 1px solid transparent;
+            border-bottom: 2px solid transparent;
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            background: transparent;
+            color: #53627a;
+            font-size: 11px;
+            font-weight: 650;
+            cursor: pointer;
+            transition: background .15s ease, color .15s ease;
+        }
+
+            .p-tab:hover {
+                background: #eaf0f7;
+                color: light-dark(var(--erp-text), var(--navy));
+            }
+
+            .p-tab.active {
+                border-color: var(--border);
+                border-bottom: 2px solid var(--gold);
+                background: #fff;
+                color: light-dark(var(--erp-text), var(--navy));
+            }
+
+        .p-panel {
+            display: none;
+            padding: 13px 12px 10px;
+            border: 1px solid var(--border);
+            border-top: 0;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+            .p-panel.active {
+                display: block;
+            }
+
+        .p-grid-two {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 16px;
+        }
+
+        .p-card {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+            .p-card h3 {
+                margin: 0 0 10px;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 12px;
+                font-weight: 750;
+            }
+
+        .p-field {
+            display: grid;
+            grid-template-columns: 125px minmax(0, 1fr);
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 7px;
+        }
+
+            .p-field input, .p-field select {
+                max-width: 430px;
+            }
+
+        .p-field-pair-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: 14px;
+            align-items: center;
+            margin-bottom: 7px;
+        }
+
+        .p-field.p-field-pair {
+            grid-template-columns: 125px minmax(0, 1fr);
+            gap: 8px;
+            margin-bottom: 0;
+            min-width: 0;
+        }
+
+        .p-field-pair-row > .p-field:nth-child(2) {
+            grid-template-columns: 70px minmax(0, 1fr);
+        }
+
+        .p-field.p-field-pair input {
+            width: 100%;
+            max-width: none;
+            min-width: 0;
+        }
+
+        .p-check-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px 13px;
+            padding: 11px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface-soft);
+        }
+
+            .p-check-grid label {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                color: #43536e;
+                font-size: 11px;
+            }
+
+        /* Tables */
+        .p-table-wrap {
+            width: 100%;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+        }
+
+        .product-page table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 11px;
+        }
+
+        .product-page th {
+            padding: 8px 9px;
+            background: var(--navy);
+            color: #fff;
+            text-align: left;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+            .product-page th:first-child {
+                border-top-left-radius: 5px;
+            }
+
+            .product-page th:last-child {
+                border-top-right-radius: 5px;
+            }
+
+        .product-page td {
+            padding: 7px 9px;
+            border-bottom: 1px solid #e7ecf2;
+            white-space: nowrap;
+        }
+
+        .product-page tbody tr:nth-child(even) {
+            background: #f7f9fb;
+        }
+
+        .product-page tbody tr:hover {
+            background: #eef4fa;
+        }
+
+        .product-page tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .product-page tfoot td {
+            background: #edf2f8;
+            font-weight: 750;
+        }
+
+        .p-table-actions {
+            display: flex;
+            gap: 7px;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+
+        .p-green {
+            background: var(--green);
+            border-color: var(--green);
+            color: #fff;
+        }
+
+            .p-green:hover {
+                background: #116b49;
+                border-color: #116b49;
+            }
+
+        .p-red {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+        }
+
+            .p-red:hover {
+                background: #a93644;
+                border-color: #a93644;
+            }
+
+        .p-reorder {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(90px, 130px));
+            gap: 9px;
+            margin-bottom: 12px;
+        }
+
+            .p-reorder label {
+                display: block;
+                margin-bottom: 5px;
+                color: #52627c;
+                font-size: 10px;
+                font-weight: 650;
+            }
+
+        .p-image-box {
+            display: grid;
+            place-items: center;
+            min-height: 250px;
+            border: 1px dashed var(--border-strong);
+            border-radius: var(--radius-md);
+            background: #f8fafc;
+            color: #8793a5;
+        }
+
+            .p-image-box img {
+                display: none;
+                max-width: 100%;
+                max-height: 320px;
+                object-fit: contain;
+            }
+
+        .p-note {
+            margin: 0 0 9px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .p-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 11px 0 2px;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Classification toolbar */
+        .classification-toolbar {
+            display: grid;
+            grid-template-columns: minmax(90px, 1fr) 32px auto auto;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+            width: 100%;
+        }
+
+            .classification-toolbar input {
+                width: 100%;
+                min-width: 0;
+                max-width: none;
+            }
+
+            .classification-toolbar button {
+                height: 29px;
+                min-height: 29px;
+                min-width: 0;
+                padding: 0 9px;
+                white-space: nowrap;
+                font-size: 10px;
+            }
+
+            .classification-toolbar .classification-search {
+                width: 32px;
+                padding: 0;
+            }
+
+        fieldset.p-card {
+            min-width: 0;
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+            fieldset.p-card legend {
+                padding: 0 6px;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-weight: 700;
+            }
+
+        @media (max-width: 1100px) {
+            .p-field-pair-row {
+                grid-template-columns: minmax(0, 1fr);
+                row-gap: 7px;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .p-main-grid, .p-grid-two {
+                grid-template-columns: 1fr;
+            }
+
+            .p-search {
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .p-reorder {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .classification-toolbar {
+                grid-template-columns: minmax(80px, 1fr) 32px;
+            }
+
+                .classification-toolbar button[data-action="active-stores"],
+                .classification-toolbar button[data-action="alternative-barcodes"] {
+                    grid-row: 2;
+                }
+        }
+
+        @media (max-width: 560px) {
+            .product-page {
+                padding: 10px;
+            }
+
+            .p-head {
+                padding: 12px;
+                align-items: flex-start;
+            }
+
+                .p-head h1 {
+                    font-size: 18px;
+                }
+
+            .p-status {
+                display: none;
+            }
+
+            .p-fields, .p-field {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+
+            .p-check-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .p-toolbar {
+                gap: 5px;
+            }
+
+            .p-btn {
+                padding: 0 7px;
+            }
+
+            .p-field-pair-row > .p-field:nth-child(2) input {
+                width: 100%;
+                max-width: none;
+            }
+
+            .p-panel {
+                padding: 10px 8px;
+            }
+        }
+
+        /* Keep paired secondary inputs within their available column */
+        .p-field-pair-row > .p-field:nth-child(2) input {
+            width: 100%;
+            max-width: 175px;
+        }
+
+
+
+        /* ==========================================================
+        CUSTOMER-ONLY LAYOUT
+        Shared visual foundation is the Product Maintenance CSS.
+        ========================================================== */
+
+        .customer-page {
+            min-height: 100vh;
+            height: 100vh;
+            overflow: auto;
+            overflow-x: hidden;
+            padding: 16px 19px;
+            background: var(--page);
+        }
+
+            /* Customer header and toolbar reuse the product header/toolbar styles. */
+            .customer-page .p-head {
+                margin: 0;
+            }
+
+            .customer-page .p-toolbar {
+                margin-top: 10px;
+            }
+
+            .customer-page .toolbar-divider {
+                width: 1px;
+                height: 23px;
+                margin: 0 3px;
+                background: var(--border);
+            }
+
+            .customer-page .toolbar-spacer {
+                flex: 1;
+            }
+
+            .customer-page .tool-button {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                min-height: 31px;
+                padding: 0 9px;
+                border: 1px solid transparent;
+                border-radius: var(--radius-sm);
+                background: #f4f6f9;
+                color: #34445b;
+                font-size: 11px;
+                font-weight: 650;
+                line-height: 1;
+                cursor: pointer;
+                appearance: none;
+                box-shadow: none;
+                white-space: nowrap;
+                transition: background .16s ease, border-color .16s ease, transform .16s ease;
+            }
+
+                .customer-page .tool-button:hover {
+                    background: #eaf0f7;
+                    border-color: #d6dfeb;
+                }
+
+                .customer-page .tool-button:active {
+                    transform: translateY(1px);
+                }
+
+                .customer-page .tool-button .p-icon {
+                    display: inline-grid;
+                    flex: 0 0 18px;
+                    place-items: center;
+                    width: 18px;
+                    height: 18px;
+                    border-radius: 5px;
+                    background: #64748b;
+                    color: #fff;
+                    font-size: 12px;
+                    line-height: 1;
+                    font-weight: 800;
+                }
+
+                .customer-page .tool-button.p-close .p-icon,
+                .customer-page .tool-button.p-delete .p-icon {
+                    background: var(--red);
+                }
+
+                .customer-page .tool-button.p-add .p-icon,
+                .customer-page .tool-button.p-save .p-icon {
+                    background: var(--green);
+                }
+
+                .customer-page .tool-button.p-reject {
+                    background: #f4f5f7;
+                    border-color: #e1e6ed;
+                }
+
+            .customer-page .p-search {
+                flex: 0 1 290px;
+            }
+
+                .customer-page .p-search input {
+                    width: 100%;
+                    min-width: 0;
+                    height: 28px;
+                    padding: 0 22px 0 2px;
+                    border: 0;
+                    border-radius: 0;
+                    background: transparent;
+                    box-shadow: none !important;
+                }
+
+            .customer-page .search-symbol {
+                margin-left: -20px;
+                color: var(--muted);
+                pointer-events: none;
+            }
+
+            /* Two top cards: Account Details and Contact Details. */
+            .customer-page .top-details {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                gap: 17px;
+                padding: 12px 0 13px;
+            }
+
+                .customer-page .top-details > div {
+                    min-width: 0;
+                    padding: 12px 13px;
+                    border: 1px solid var(--border);
+                    border-radius: var(--radius-lg);
+                    background: var(--surface);
+                    box-shadow: var(--shadow-soft);
+                }
+
+            .customer-page .section-title {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                margin: 0 0 10px;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 13px;
+                font-weight: 750;
+            }
+
+                .customer-page .section-title::before {
+                    content: "";
+                    width: 3px;
+                    height: 15px;
+                    border-radius: 3px;
+                    background: var(--gold);
+                }
+
+            .customer-page .field-grid {
+                display: grid;
+                grid-template-columns: 100px minmax(0, 1fr);
+                gap: 7px 9px;
+                align-items: center;
+            }
+
+            .customer-page .field {
+                min-width: 0;
+            }
+
+                .customer-page .field label {
+                    color: #52627a;
+                    font-size: 11px;
+                    font-weight: 600;
+                }
+
+            .customer-page .inline-control {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                min-width: 0;
+            }
+
+                .customer-page .inline-control > * {
+                    min-width: 0;
+                }
+
+                .customer-page .inline-control .grow {
+                    flex: 1;
+                }
+
+                .customer-page .inline-control > label {
+                    flex: 0 0 auto;
+                }
+
+            .customer-page .check-wrap {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                color: #52627a;
+                font-size: 11px;
+                font-weight: 500;
+                white-space: nowrap;
+            }
+
+            .customer-page .small-action,
+            .customer-page .copy-button {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 29px;
+                height: 29px;
+                padding: 0 10px;
+                border: 1px solid var(--navy);
+                border-radius: var(--radius-sm);
+                background: var(--navy);
+                color: #fff;
+                font-size: 10px;
+                font-weight: 650;
+                cursor: pointer;
+                white-space: nowrap;
+            }
+
+                .customer-page .small-action:hover,
+                .customer-page .copy-button:hover {
+                    background: var(--navy-mid);
+                    border-color: var(--navy-mid);
+                }
+
+            /* Customer Information tabs use Product Maintenance tab styling. */
+            .customer-page .tabs-heading {
+                margin: 0 0 7px;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 13px;
+                font-weight: 750;
+            }
+
+            .customer-page .tab-list {
+                display: flex;
+                gap: 4px;
+                overflow-x: auto;
+                padding: 5px 5px 0;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+                background: #f5f7fa;
+                scrollbar-width: thin;
+            }
+
+            .customer-page .tab-button {
+                flex: 1 0 auto;
+                min-width: 90px;
+                min-height: 34px;
+                padding: 6px 9px;
+                border: 1px solid transparent;
+                border-bottom: 2px solid transparent;
+                border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+                background: transparent;
+                color: #53627a;
+                font-size: 11px;
+                font-weight: 650;
+                cursor: pointer;
+            }
+
+                .customer-page .tab-button:hover {
+                    background: #eaf0f7;
+                    color: light-dark(var(--erp-text), var(--navy));
+                }
+
+                .customer-page .tab-button.active {
+                    border-color: var(--border);
+                    border-bottom: 2px solid var(--gold);
+                    background: #fff;
+                    color: light-dark(var(--erp-text), var(--navy));
+                }
+
+            .customer-page .tab-panel {
+                display: none;
+                min-height: 330px;
+                padding: 13px 12px 10px;
+                border: 1px solid var(--border);
+                border-top: 0;
+                border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+                background: #fff;
+                box-shadow: var(--shadow-soft);
+            }
+
+                .customer-page .tab-panel.active {
+                    display: block;
+                }
+
+            /* Physical and Delivery Address cards. */
+            .customer-page .address-grid,
+            .customer-page .processing-grid {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+                gap: 16px;
+            }
+
+            .customer-page .sub-card {
+                min-width: 0;
+                padding: 12px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-md);
+                background: #fff;
+                box-shadow: var(--shadow-soft);
+            }
+
+                .customer-page .sub-card h3,
+                .customer-page .panel-heading {
+                    margin: 0 0 10px;
+                    color: light-dark(var(--erp-text), var(--navy));
+                    font-size: 12px;
+                    font-weight: 750;
+                }
+
+                    .customer-page .sub-card h3::before {
+                        content: "";
+                        display: inline-block;
+                        width: 3px;
+                        height: 13px;
+                        margin-right: 7px;
+                        border-radius: 3px;
+                        background: var(--gold);
+                        vertical-align: -2px;
+                    }
+
+            .customer-page .address-fields {
+                display: grid;
+                grid-template-columns: 100px minmax(0, 1fr);
+                gap: 7px 9px;
+                align-items: center;
+            }
+
+            .customer-page .address-footer {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+                align-items: end;
+                gap: 9px;
+                margin-top: 8px;
+            }
+
+                .customer-page .address-footer .field label {
+                    display: block;
+                    margin-bottom: 4px;
+                }
+
+            /* Processing, personal and user-defined fields. */
+            .customer-page .form-stack {
+                display: grid;
+                grid-template-columns: 125px minmax(0, 1fr);
+                gap: 7px 9px;
+                align-items: center;
+            }
+
+            .customer-page .method-card {
+                margin-top: 12px;
+                padding: 11px 12px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-md);
+                background: var(--surface-soft);
+            }
+
+                .customer-page .method-card legend {
+                    padding: 0 6px;
+                    color: #53627a;
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+
+            .customer-page .radio-row {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 18px;
+            }
+
+                .customer-page .radio-row label {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    color: #43536e;
+                    font-size: 11px;
+                }
+
+            .customer-page .personal-grid,
+            .customer-page .user-fields {
+                display: grid;
+                grid-template-columns: 145px minmax(0, 430px);
+                gap: 8px 10px;
+                align-items: center;
+            }
+
+            .customer-page .user-fields {
+                grid-template-columns: 125px minmax(0, 430px);
+            }
+
+            /* Customer monthly balances. */
+            .customer-page .balance-wrap {
+                width: 100%;
+                overflow: auto;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-md);
+            }
+
+            .customer-page .balance-table {
+                width: 100%;
+                min-width: 720px;
+                border-collapse: separate;
+                border-spacing: 0;
+                font-size: 11px;
+            }
+
+                .customer-page .balance-table th {
+                    padding: 8px 9px;
+                    background: var(--navy);
+                    color: #fff;
+                    text-align: right;
+                    font-size: 10px;
+                    font-weight: 700;
+                    white-space: nowrap;
+                }
+
+                    .customer-page .balance-table th:first-child,
+                    .customer-page .balance-table td:first-child {
+                        text-align: left;
+                    }
+
+                .customer-page .balance-table td {
+                    padding: 7px 9px;
+                    border-bottom: 1px solid #e7ecf2;
+                    text-align: right;
+                    white-space: nowrap;
+                }
+
+                .customer-page .balance-table tbody tr:nth-child(even) {
+                    background: #f7f9fb;
+                }
+
+                .customer-page .balance-table tbody tr:hover {
+                    background: #eef4fa;
+                }
+
+                .customer-page .balance-table tbody tr:last-child td {
+                    border-bottom: 0;
+                }
+
+                .customer-page .balance-table tfoot td {
+                    background: #edf2f8;
+                    font-weight: 750;
+                }
+
+                /* Emphasise non-zero monthly balance values only.
+                   The totals row is intentionally excluded. */
+                .customer-page .balance-table tbody td.balance-value-nonzero {
+                    color: #075bdb;
+                    font-weight: 700;
+                    cursor: pointer;
+                }
+
+            .customer-page .amount-negative {
+                color: var(--red);
+                font-weight: 650;
+            }
+
+            .customer-page .balance-loading {
+                padding: 18px;
+                color: #64748b;
+                text-align: center !important;
+            }
+
+            .customer-page .amount-positive {
+                color: #1768b5;
+                font-weight: 650;
+            }
+
+            .customer-page .form-footer {
+                display: flex;
+                justify-content: flex-end;
+                gap: 7px;
+                margin-top: 12px;
+                padding-top: 10px;
+                border-top: 1px solid var(--border);
+            }
+
+            .customer-page .footer-button {
+                min-height: 31px;
+                padding: 0 12px;
+                border: 1px solid var(--border-strong);
+                border-radius: var(--radius-sm);
+                background: #fff;
+                color: #34445b;
+                font-size: 11px;
+                font-weight: 650;
+                cursor: pointer;
+            }
+
+                .customer-page .footer-button:hover {
+                    background: #f3f6fa;
+                }
+
+                .customer-page .footer-button.primary {
+                    border-color: var(--navy);
+                    background: var(--navy);
+                    color: #fff;
+                }
+
+                    .customer-page .footer-button.primary:hover {
+                        background: var(--navy-mid);
+                    }
+
+            /* Product's shared form reset, with customer checkbox/radio exceptions. */
+            .customer-page input:not([type="checkbox"]):not([type="radio"]),
+            .customer-page select,
+            .customer-page textarea {
+                width: 100%;
+                min-width: 0;
+                height: var(--control-height);
+                padding: 5px 8px;
+                border: 1px solid var(--border-strong);
+                border-radius: var(--radius-sm);
+                background: #fff;
+                color: var(--text);
+                outline: none;
+                box-shadow: none;
+                transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+            }
+
+                .customer-page input:not([type="checkbox"]):not([type="radio"]):hover,
+                .customer-page select:hover,
+                .customer-page textarea:hover {
+                    border-color: #aab8ca;
+                }
+
+                .customer-page input:not([type="checkbox"]):not([type="radio"]):focus,
+                .customer-page select:focus,
+                .customer-page textarea:focus {
+                    border-color: var(--gold);
+                    box-shadow: 0 0 0 3px rgba(201,149,53,.13);
+                }
+
+            .customer-page input[type="checkbox"],
+            .customer-page input[type="radio"] {
+                width: 14px !important;
+                height: 14px !important;
+                min-height: 14px;
+                margin: 0;
+                padding: 0;
+                accent-color: var(--gold);
+            }
+
+            .customer-page textarea {
+                height: auto;
+                min-height: 62px;
+                resize: vertical;
+            }
+
+        @media (max-width: 1050px) {
+            .customer-page .top-details,
+            .customer-page .address-grid,
+            .customer-page .processing-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .customer-page {
+                padding: 10px;
+            }
+
+                .customer-page .p-head {
+                    align-items: flex-start;
+                }
+
+                .customer-page .p-status {
+                    display: none;
+                }
+
+                .customer-page .p-toolbar {
+                    gap: 4px;
+                }
+
+                .customer-page .toolbar-divider {
+                    display: none;
+                }
+
+                .customer-page .p-search {
+                    flex: 1 1 100%;
+                    width: 100%;
+                    margin-left: 0;
+                }
+
+                .customer-page .field-grid,
+                .customer-page .address-fields,
+                .customer-page .form-stack,
+                .customer-page .personal-grid,
+                .customer-page .user-fields {
+                    grid-template-columns: 1fr;
+                    gap: 5px;
+                }
+
+                .customer-page .inline-control {
+                    flex-wrap: wrap;
+                }
+
+                .customer-page .address-footer {
+                    grid-template-columns: 1fr 1fr;
+                }
+
+                .customer-page .tab-panel {
+                    padding: 11px 9px;
+                }
+        }
+
+        .customer-loading-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(15,29,52,.34);
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity .2s ease,visibility .2s ease
+        }
+
+            .customer-loading-overlay.active {
+                opacity: 1;
+                visibility: visible
+            }
+
+        .customer-loading-card {
+            min-width: 210px;
+            padding: 24px 30px;
+            background: #fff;
+            border: 1px solid rgba(255,255,255,.7);
+            border-radius: 16px;
+            box-shadow: 0 18px 55px rgba(8,22,45,.22);
+            text-align: center
+        }
+
+        .customer-loading-spinner {
+            width: 34px;
+            height: 34px;
+            margin: 0 auto 13px;
+            border: 3px solid #e5eaf1;
+            border-top-color: #c99535;
+            border-right-color: #172b4d;
+            border-radius: 50%;
+            animation: customerSpin .8s linear infinite
+        }
+
+        .customer-loading-title {
+            margin: 0 0 7px;
+            color: #172b4d;
+            font-size: 14px;
+            font-weight: 700
+        }
+
+        .customer-loading-message {
+            margin: 0;
+            color: #718096;
+            font-size: 11px
+        }
+
+        @keyframes customerSpin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .sales-rep-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 10050;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15,23,42,.48)
+        }
+
+            .sales-rep-modal.show {
+                display: flex
+            }
+
+        .sales-rep-dialog {
+
+
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #dbe3ee;
+            border-radius: 12px;
+            background: #f8fafc;
+            box-shadow: 0 18px 55px rgba(15,23,42,.24);
+            padding: 9px
+        }
+
+        .sales-rep-heading {
+            height: 40px;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 11px;
+            border-top: 3px solid #d59a32;
+            border-bottom: 1px solid #e3e9f1;
+            background: #fff;
+            color: #142b50
+        }
+
+        .sales-rep-heading-icon {
+            width: 26px;
+            height: 26px;
+            display: grid;
+            place-items: center;
+            border-radius: 6px;
+            background: #f7f0e3;
+            color: #b98528;
+            font-size: 15px
+        }
+
+        .sales-rep-heading-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 1px
+        }
+
+            .sales-rep-heading-copy strong {
+                font-size: 13px;
+                font-weight: 750
+            }
+
+            .sales-rep-heading-copy small {
+                font-size: 9px;
+                letter-spacing: .35px;
+                color: #64748b
+            }
+
+        .sales-rep-close {
+            margin-left: auto;
+            width: 27px;
+            height: 27px;
+            border: 1px solid #dbe3ee;
+            border-radius: 6px;
+            background: #fff;
+            color: #475569;
+            cursor: pointer
+        }
+
+        .sales-rep-searchbar {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 0 8px
+        }
+
+        .sales-rep-search-wrap {
+            position: relative;
+            flex: 1
+        }
+
+            .sales-rep-search-wrap input {
+                width: 100%;
+                height: 33px;
+                padding: 0 34px 0 11px;
+                border: 1px solid #cbd7e6;
+                border-radius: 6px;
+                background: #fff;
+                color: #183153;
+                font-size: 11px;
+                outline: none
+            }
+
+                .sales-rep-search-wrap input:focus {
+                    border-color: #8ba7cc;
+                    box-shadow: 0 0 0 2px rgba(50,91,145,.08)
+                }
+
+        .sales-rep-search-icon {
+            position: absolute;
+            right: 11px;
+            top: 8px;
+            color: #64748b;
+            font-size: 14px;
+            pointer-events: none
+        }
+
+        .sales-rep-count {
+            white-space: nowrap;
+            color: #64748b;
+            font-size: 10px
+        }
+
+        .sales-rep-table-wrap {
+            flex: 1;
+            min-height: 0;
+            overflow: auto;
+            border: 1px solid #dbe3ee;
+            border-radius: 7px;
+            background: #fff
+        }
+
+        .sales-rep-table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 11px;
+            color: #17345b
+        }
+
+            .sales-rep-table thead {
+                position: sticky;
+                top: 0;
+                z-index: 1;
+                background: #edf2f8
+            }
+
+            .sales-rep-table th {
+                height: 31px;
+                padding: 0 9px;
+                border-right: 1px solid #dce4ef;
+                border-bottom: 1px solid #d5dfeb;
+                text-align: left;
+                font-weight: 750;
+                color: #183153
+            }
+
+                .sales-rep-table th:first-child {
+                    width: 110px
+                }
+
+            .sales-rep-table td {
+                height: 29px;
+                padding: 0 9px;
+                border-bottom: 1px solid #e9eef4;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis
+            }
+
+            .sales-rep-table tbody tr {
+                cursor: pointer
+            }
+
+                .sales-rep-table tbody tr:nth-child(even) {
+                    background: #f7f9fc
+                }
+
+                .sales-rep-table tbody tr:hover {
+                    background: #edf3fb
+                }
+
+                .sales-rep-table tbody tr.selected {
+                    background: #e5edf8;
+                    outline: 1px solid #b8c9df;
+                    outline-offset: -1px;
+                    font-weight: 700
+                }
+
+        .sales-rep-empty {
+            padding: 25px;
+            text-align: center;
+            color: #718096;
+            font-size: 11px
+        }
+
+        .sales-rep-footer {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 0 0;
+            color: #64748b;
+            font-size: 10px
+        }
+
+        .sales-rep-hint {
+            margin-right: auto
+        }
+
+        .sales-rep-page {
+            height: 28px;
+            min-width: 28px;
+            border: 1px solid #dbe3ee;
+            border-radius: 6px;
+            background: #fff;
+            color: #183153;
+            cursor: pointer
+        }
+
+            .sales-rep-page:disabled {
+                opacity: .4;
+                cursor: default
+            }
+
+        .sales-rep-page-label {
+            padding: 0 3px;
+            color: #183153
+        }
+
+        .sales-rep-confirm, .sales-rep-cancel {
+            height: 30px;
+            padding: 0 15px;
+            border: 1px solid #cbd7e6;
+            border-radius: 6px;
+            background: #fff;
+            color: #183153;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .sales-rep-confirm {
+            border-color: #20395f;
+            background: #20395f;
+            color: #fff
+        }
+
+            .sales-rep-confirm:disabled {
+                opacity: .45;
+                cursor: default
+            }
+
+        .sales-rep-control .sales-rep-search {
+            flex: 0 0 32px;
+            min-width: 32px;
+            width: 32px;
+            padding: 0;
+            font-size: 17px
+        }
+
+        @media(max-width:620px) {
+            .sales-rep-dialog {
+
+                }
+
+            .sales-rep-footer {
+                flex-wrap: wrap
+            }
+
+            .sales-rep-hint {
+                width: 100%
+            }
+
+            .sales-rep-table th:first-child {
+                width: 90px
+            }
+        }
+    </style>
+
+    <style>
+        .customer-toast-host {
+            position: fixed;
+            top: 22px;
+            right: 24px;
+            z-index: 10050;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none
+        }
+
+        .customer-toast {
+            min-width: 260px;
+            max-width: 420px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: #10213f;
+            color: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,.22);
+            font-size: 13px;
+            line-height: 1.45;
+            border-left: 4px solid #d9a52e;
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: opacity .2s ease,transform .2s ease
+        }
+
+            .customer-toast.show {
+                opacity: 1;
+                transform: translateY(0)
+            }
+
+            .customer-toast.error {
+                border-left-color: #d9534f
+            }
+
+            .customer-toast.success {
+                border-left-color: #27ae60
+            }
+    </style>
+
+
+    <style id="customer-lookup-modal-styles">
+        /* Match the compact Product Maintenance search control. */
+        .customer-page .customer-lookup-search {
+            display: flex;
+            flex: 0 1 290px;
+            align-items: center;
+            gap: 4px;
+            width: min(290px, 100%);
+            height: 32px;
+            padding: 2px 3px 2px 9px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #fff;
+            box-shadow: none;
+        }
+
+            .customer-page .customer-lookup-search:focus-within {
+                border-color: #c99535;
+                box-shadow: 0 0 0 2px rgba(201,149,53,.12);
+            }
+            /* Override the page-wide readonly input styling so it does not show
+           as a second textbox inside the search control. */
+            .customer-page .customer-lookup-search input,
+            .customer-page .customer-lookup-search input[readonly] {
+                flex: 1 1 auto;
+                min-width: 0;
+                width: 100%;
+                height: 26px;
+                margin: 0;
+                padding: 0 2px;
+                border: 0 !important;
+                border-radius: 0 !important;
+                outline: 0;
+                background: transparent !important;
+                color: #1e293b;
+                box-shadow: none !important;
+                cursor: pointer;
+            }
+
+                .customer-page .customer-lookup-search input::placeholder {
+                    color: #718096;
+                    opacity: 1;
+                }
+
+        .customer-lookup-button {
+            flex: 0 0 26px;
+            width: 26px;
+            height: 26px;
+            display: grid;
+            place-items: center;
+            padding: 0;
+            border: 1px solid #dbe3ed;
+            border-radius: 5px;
+            background: #f1f5f9;
+            color: #172b4d;
+            font-size: 17px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+            .customer-lookup-button:hover {
+                border-color: #cbd5e1;
+                background: #e8eef6;
+            }
+
+        .customer-lookup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10050;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15,23,42,.48);
+        }
+
+            .customer-lookup-overlay.show {
+                display: flex;
+            }
+
+        .customer-lookup-dialog {
+
+
+            overflow: hidden;
+            border: 1px solid #dbe3ed;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 20px 60px rgba(15,23,42,.28);
+        }
+
+            .customer-lookup-dialog iframe {
+                display: block;
+
+                border: 0;
+            }
+
+        @media(max-width:600px) {
+            .customer-lookup-overlay {
+                padding: 5px;
+            }
+
+            .customer-lookup-dialog {
+
+
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="customer-header-theme-fix">
+        /* Customer page headings follow the selected ERP theme.
+        Dark mode: white heading text on the existing dark surfaces. */
+        .customer-page .p-head .p-eyebrow,
+        .customer-page .p-head h1,
+        .customer-page .p-head .p-sub,
+        .customer-page .p-section-title,
+        .customer-page .tabs-heading,
+        .customer-page .section-title,
+        .customer-page .panel-heading,
+        .customer-page .sub-card h3,
+        .customer-page .method-card legend,
+        .customer-page fieldset.p-card legend {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+
+        /* The eyebrow is text only — remove any inherited label background. */
+        .customer-page .p-head .p-eyebrow {
+            display: inline-block;
+            padding: 0 !important;
+            margin: 0 0 5px !important;
+            background: transparent !important;
+            border: 0 !important;
+            box-shadow: none !important;
+            text-shadow: none !important;
+        }
+
+        /* Record badge: dark surface with readable white text in dark mode. */
+        .customer-page .p-head .p-status {
+            background: light-dark(var(--erp-surface), #203b4b) !important;
+            border: 1px solid light-dark(var(--erp-border), #3b596b) !important;
+            color: light-dark(var(--erp-text), #ffffff) !important;
+            box-shadow: none !important;
+        }
+
+        /* In light mode, retain readable dark text and a light badge. */
+        html[data-theme="light"] .customer-page .p-head .p-eyebrow,
+        body[data-theme="light"] .customer-page .p-head .p-eyebrow,
+        html.theme-light .customer-page .p-head .p-eyebrow,
+        body.theme-light .customer-page .p-head .p-eyebrow,
+        html[data-mode="light"] .customer-page .p-head .p-eyebrow,
+        body[data-mode="light"] .customer-page .p-head .p-eyebrow,
+        html[data-theme="light"] .customer-page .p-head h1,
+        body[data-theme="light"] .customer-page .p-head h1,
+        html.theme-light .customer-page .p-head h1,
+        body.theme-light .customer-page .p-head h1,
+        html[data-mode="light"] .customer-page .p-head h1,
+        body[data-mode="light"] .customer-page .p-head h1,
+        html[data-theme="light"] .customer-page .p-head .p-sub,
+        body[data-theme="light"] .customer-page .p-head .p-sub,
+        html.theme-light .customer-page .p-head .p-sub,
+        body.theme-light .customer-page .p-head .p-sub,
+        html[data-mode="light"] .customer-page .p-head .p-sub,
+        body[data-mode="light"] .customer-page .p-head .p-sub,
+        html[data-theme="light"] .customer-page .p-section-title,
+        body[data-theme="light"] .customer-page .p-section-title,
+        html.theme-light .customer-page .p-section-title,
+        body.theme-light .customer-page .p-section-title,
+        html[data-mode="light"] .customer-page .p-section-title,
+        body[data-mode="light"] .customer-page .p-section-title,
+        html[data-theme="light"] .customer-page .tabs-heading,
+        body[data-theme="light"] .customer-page .tabs-heading,
+        html.theme-light .customer-page .tabs-heading,
+        body.theme-light .customer-page .tabs-heading,
+        html[data-mode="light"] .customer-page .tabs-heading,
+        body[data-mode="light"] .customer-page .tabs-heading,
+        html[data-theme="light"] .customer-page .section-title,
+        body[data-theme="light"] .customer-page .section-title,
+        html.theme-light .customer-page .section-title,
+        body.theme-light .customer-page .section-title,
+        html[data-mode="light"] .customer-page .section-title,
+        body[data-mode="light"] .customer-page .section-title,
+        html[data-theme="light"] .customer-page .panel-heading,
+        body[data-theme="light"] .customer-page .panel-heading,
+        html.theme-light .customer-page .panel-heading,
+        body.theme-light .customer-page .panel-heading,
+        html[data-mode="light"] .customer-page .panel-heading,
+        body[data-mode="light"] .customer-page .panel-heading,
+        html[data-theme="light"] .customer-page .sub-card h3,
+        body[data-theme="light"] .customer-page .sub-card h3,
+        html.theme-light .customer-page .sub-card h3,
+        body.theme-light .customer-page .sub-card h3,
+        html[data-mode="light"] .customer-page .sub-card h3,
+        body[data-mode="light"] .customer-page .sub-card h3,
+        html[data-theme="light"] .customer-page .method-card legend,
+        body[data-theme="light"] .customer-page .method-card legend,
+        html.theme-light .customer-page .method-card legend,
+        body.theme-light .customer-page .method-card legend,
+        html[data-mode="light"] .customer-page .method-card legend,
+        body[data-mode="light"] .customer-page .method-card legend {
+            color: #1e293b !important;
+        }
+
+        html[data-theme="light"] .customer-page .p-head .p-status,
+        body[data-theme="light"] .customer-page .p-head .p-status,
+        html.theme-light .customer-page .p-head .p-status,
+        body.theme-light .customer-page .p-head .p-status,
+        html[data-mode="light"] .customer-page .p-head .p-status,
+        body[data-mode="light"] .customer-page .p-head .p-status {
+            background: #eff9f3 !important;
+            border-color: #cce9da !important;
+            color: #14764f !important;
+        }
+    </style>
+
+
+    <style id="customer-lookup-toolbar-fix">
+        /* Keep customer lookup inside the toolbar and aligned with its right edge. */
+        .customer-page .p-toolbar {
+            display: flex;
+            align-items: center;
+            flex-wrap: nowrap;
+            min-width: 0;
+        }
+
+        .customer-page .toolbar-spacer {
+            flex: 1 1 auto;
+            min-width: 8px;
+        }
+
+        .customer-page .p-toolbar .customer-lookup-search {
+            flex: 0 1 270px;
+            width: 270px;
+            max-width: 100%;
+            min-width: 180px;
+            height: 32px;
+            margin: 0 0 0 auto;
+            padding: 2px 3px 2px 9px;
+            box-sizing: border-box;
+            overflow: hidden;
+            border: 1px solid #3b5264;
+            border-radius: 7px;
+            background: #203544;
+            box-shadow: none;
+        }
+
+            .customer-page .p-toolbar .customer-lookup-search input,
+            .customer-page .p-toolbar .customer-lookup-search input[readonly] {
+                flex: 1 1 auto;
+                width: 100%;
+                min-width: 0;
+                height: 26px;
+                padding: 0 3px;
+                border: 0 !important;
+                outline: 0;
+                background: transparent !important;
+                color: #edf4fa !important;
+                box-shadow: none !important;
+            }
+
+                .customer-page .p-toolbar .customer-lookup-search input::placeholder {
+                    color: #a9bac8;
+                    opacity: 1;
+                }
+
+        .customer-page .p-toolbar .customer-lookup-button {
+            flex: 0 0 26px;
+            width: 26px;
+            height: 26px;
+            border: 1px solid #435b6d;
+            border-radius: 5px;
+            background: #293f50;
+            color: #e8f0f7;
+        }
+
+            .customer-page .p-toolbar .customer-lookup-button:hover {
+                background: #365267;
+                border-color: #58758a;
+            }
+
+        /* Allow the toolbar to wrap cleanly on narrow screens. */
+        @media (max-width: 900px) {
+            .customer-page .p-toolbar {
+                flex-wrap: wrap;
+            }
+
+                .customer-page .p-toolbar .customer-lookup-search {
+                    flex: 1 1 100%;
+                    width: 100%;
+                    min-width: 0;
+                    margin-left: 0;
+                }
+
+            .customer-page .toolbar-spacer {
+                display: none;
+            }
+        }
+
+        /* Light theme counterpart. */
+        html[data-theme="light"] .customer-page .p-toolbar .customer-lookup-search,
+        body[data-theme="light"] .customer-page .p-toolbar .customer-lookup-search,
+        html.theme-light .customer-page .p-toolbar .customer-lookup-search,
+        body.theme-light .customer-page .p-toolbar .customer-lookup-search,
+        html[data-mode="light"] .customer-page .p-toolbar .customer-lookup-search,
+        body[data-mode="light"] .customer-page .p-toolbar .customer-lookup-search {
+            border-color: #cbd5e1;
+            background: #ffffff;
+        }
+
+            html[data-theme="light"] .customer-page .p-toolbar .customer-lookup-search input,
+            body[data-theme="light"] .customer-page .p-toolbar .customer-lookup-search input,
+            html.theme-light .customer-page .p-toolbar .customer-lookup-search input,
+            body.theme-light .customer-page .p-toolbar .customer-lookup-search input,
+            html[data-mode="light"] .customer-page .p-toolbar .customer-lookup-search input,
+            body[data-mode="light"] .customer-page .p-toolbar .customer-lookup-search input {
+                color: #1e293b !important;
+            }
+
+                html[data-theme="light"] .customer-page .p-toolbar .customer-lookup-search input::placeholder,
+                body[data-theme="light"] .customer-page .p-toolbar .customer-lookup-search input::placeholder,
+                html.theme-light .customer-page .p-toolbar .customer-lookup-search input::placeholder,
+                body.theme-light .customer-page .p-toolbar .customer-lookup-search input::placeholder,
+                html[data-mode="light"] .customer-page .p-toolbar .customer-lookup-search input::placeholder,
+                body[data-mode="light"] .customer-page .p-toolbar .customer-lookup-search input::placeholder {
+                    color: #718096;
+                }
+
+        html[data-theme="light"] .customer-page .p-toolbar .customer-lookup-button,
+        body[data-theme="light"] .customer-page .p-toolbar .customer-lookup-button,
+        html.theme-light .customer-page .p-toolbar .customer-lookup-button,
+        body.theme-light .customer-page .p-toolbar .customer-lookup-button,
+        html[data-mode="light"] .customer-page .p-toolbar .customer-lookup-button,
+        body[data-mode="light"] .customer-page .p-toolbar .customer-lookup-button {
+            border-color: #dbe3ed;
+            background: #f1f5f9;
+            color: #172b4d;
+        }
+    </style>
+
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <main class="customer-page product-page">
+        <header class="page-heading p-head">
+            <div>
+                <span class="eyebrow p-eyebrow">Customer management</span>
+                <h1>Edit Customer</h1>
+                <p class="heading-note p-sub">Maintain customer account, contact and processing information.</p>
+            </div>
+            <span class="record-status p-status">● Customer record</span>
+        </header>
+
+        <div class="toolbar p-toolbar" aria-label="Customer actions">
+            <button class="tool-button p-btn p-close" type="button" data-action="Close"><span class="tool-icon p-icon">×</span><span>Close</span></button>
+            <button class="tool-button p-btn p-add" type="button" data-action="Add"><span class="tool-icon p-icon">＋</span><span>Add</span></button>
+            <button class="tool-button p-btn p-delete" type="button" data-action="Delete"><span class="tool-icon p-icon">▤</span><span>Delete</span></button>
+            <button class="tool-button p-btn p-save" type="button" data-action="Save"><span class="tool-icon p-icon">▣</span><span>Save</span></button>
+            <button class="tool-button p-btn p-reject" type="button" data-action="Reject"><span class="tool-icon p-icon">↶</span><span>Reject</span></button>
+            <span class="toolbar-divider"></span>
+            <button class="tool-button p-btn" type="button" data-action="First"><span class="tool-icon p-icon">|◀</span><span>First</span></button>
+            <button class="tool-button p-btn" type="button" data-action="Previous"><span class="tool-icon p-icon">◀</span><span>Previous</span></button>
+            <button class="tool-button p-btn" type="button" data-action="Next"><span class="tool-icon p-icon">▶</span><span>Next</span></button>
+            <button class="tool-button p-btn" type="button" data-action="Last"><span class="tool-icon p-icon">▶|</span><span>Last</span></button>
+            <div class="toolbar-spacer"></div>
+            <div class="search-box p-search customer-lookup-search">
+                <input type="search" id="customerSearch" placeholder="Search customer number or name..." aria-label="Selected customer code" readonly>
+                <button type="button" id="openCustomerLookup" class="customer-lookup-button" title="Find customer" aria-label="Find customer">⌕</button>
+            </div>
+        </div>
+
+        <section class="top-details">
+            <div>
+                <h2 class="section-title p-section-title">Account Details</h2>
+                <div class="field-grid">
+                    <div class="field"><label for="customerNumber">Number</label></div>
+                    <div class="field"><input id="customerNumber"></div>
+
+                    <div class="field"><label for="customerDescription">Description</label></div>
+                    <div class="field"><input id="customerDescription"></div>
+
+                    <div class="field"><label for="customerCategory">Category</label></div>
+                    <div class="field"><select id="customerCategory"><option value="" selected></option><option>004 - CASH SALES</option><option>001 - RETAIL</option><option>002 - WHOLESALE</option><option>003 - CASH CUSTOMERS</option></select></div>
+
+                    <div class="field"><label for="vatNumber">VAT Number</label></div>
+                    <div class="field inline-control">
+                        <input id="vatNumber">
+                        <label for="ckNumber">CK No.</label>
+                        <input id="ckNumber">
+                    </div>
+
+                    <div class="field"><label for="customerStore">Store</label></div>
+                    <div class="field inline-control">
+                        <select id="customerStore" class="grow"><option>Loading stores...</option></select>
+                        <button class="small-action" type="button">Active Stores</button>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="section-title p-section-title">Contact Details</h2>
+                <div class="field-grid">
+                    <div class="field"><label for="contactPerson">Contact Person</label></div>
+                    <div class="field"><input id="contactPerson"></div>
+
+                    <div class="field"><label for="telephone1">Telephone Nr. 1</label></div>
+                    <div class="field inline-control">
+                        <input id="telephone1">
+                        <span>/</span>
+                        <input id="telephone2">
+                    </div>
+
+                    <div class="field"><label for="cellphone">Cellphone Nr.</label></div>
+                    <div class="field inline-control">
+                        <input id="cellphone" class="grow">
+                        <label for="dateOfBirth">D.O.B</label>
+                        <input id="dateOfBirth" type="date" style="max-width:150px">
+                    </div>
+
+                    <div class="field"><label for="email">Email Address</label></div>
+                    <div class="field"><input id="email" type="email"></div>
+
+                    <div class="field"><label for="jobTitle">Job Title</label></div>
+                    <div class="field"><select id="jobTitle"><option value="" selected></option><option>001 - Not Specified</option><option>Manager</option><option>Buyer</option><option>Accountant</option><option>Director</option></select></div>
+                </div>
+                <div class="inline-control" style="margin-top:9px; justify-content:flex-end; gap:16px;">
+                    <label class="check-wrap"><input type="checkbox" id="cashCustomer"> Cash Customer</label>
+                    <label class="check-wrap"><input type="checkbox" id="blocked"> Blocked</label>
+                </div>
+            </div>
+        </section>
+
+        <h2 class="tabs-heading p-tabs-title">Customer Information</h2>
+        <nav class="tab-list p-tabs" role="tablist" aria-label="Customer information tabs">
+            <button class="tab-button p-tab active" id="tab-details" type="button" role="tab" aria-selected="true" aria-controls="panel-details" data-tab="details">Details</button>
+            <button class="tab-button p-tab" id="tab-processing" type="button" role="tab" aria-selected="false" aria-controls="panel-processing" data-tab="processing">Processing</button>
+            <button class="tab-button p-tab" id="tab-personal" type="button" role="tab" aria-selected="false" aria-controls="panel-personal" data-tab="personal">Personal Details</button>
+            <button class="tab-button p-tab" id="tab-user-fields" type="button" role="tab" aria-selected="false" aria-controls="panel-user-fields" data-tab="user-fields">User Fields</button>
+            <button class="tab-button p-tab" id="tab-balances" type="button" role="tab" aria-selected="false" aria-controls="panel-balances" data-tab="balances">Balances</button>
+        </nav>
+
+        <!-- DETAILS -->
+        <section class="tab-panel p-panel active" id="panel-details" role="tabpanel" aria-labelledby="tab-details">
+            <div class="address-grid">
+                <div class="sub-card">
+                    <h3>Physical Address</h3>
+                    <div class="address-fields">
+                        <div class="field"><label for="physicalUnit">Unit Number</label></div><div class="field"><input id="physicalUnit"></div>
+                        <div class="field"><label for="physicalComplex">Complex</label></div><div class="field"><input id="physicalComplex"></div>
+                        <div class="field"><label for="physicalStreetNo">Street Number</label></div><div class="field"><input id="physicalStreetNo"></div>
+                        <div class="field"><label for="physicalStreet">Street Name</label></div><div class="field"><input id="physicalStreet"></div>
+                        <div class="field"><label for="physicalSuburb">Suburb/District</label></div><div class="field"><input id="physicalSuburb"></div>
+                        <div class="field"><label for="physicalCity">City/Town</label></div><div class="field"><input id="physicalCity"></div>
+                        <div class="field"><label for="physicalProvince">Province/State</label></div><div class="field"><input id="physicalProvince"></div>
+                    </div>
+                    <div class="address-footer">
+                        <div class="field"><label for="physicalPostal">Postal Code</label><input id="physicalPostal"></div>
+                        <div class="field"><label for="physicalCountry">Country Code</label><select id="physicalCountry"><option value="" selected></option><option>ZA - South Africa</option><option>ZW - Zimbabwe</option></select></div>
+                    </div>
+                </div>
+
+                <div class="sub-card">
+                    <h3>Delivery Address</h3>
+                    <div class="address-fields">
+                        <div class="field"><label for="deliveryUnit">Unit Number</label></div><div class="field"><input id="deliveryUnit"></div>
+                        <div class="field"><label for="deliveryComplex">Complex</label></div><div class="field"><input id="deliveryComplex"></div>
+                        <div class="field"><label for="deliveryStreetNo">Street Number</label></div><div class="field"><input id="deliveryStreetNo"></div>
+                        <div class="field"><label for="deliveryStreet">Street Name</label></div><div class="field"><input id="deliveryStreet"></div>
+                        <div class="field"><label for="deliverySuburb">Suburb/District</label></div><div class="field"><input id="deliverySuburb"></div>
+                        <div class="field"><label for="deliveryCity">City/Town</label></div><div class="field"><input id="deliveryCity"></div>
+                        <div class="field"><label for="deliveryProvince">Province/State</label></div><div class="field"><input id="deliveryProvince"></div>
+                    </div>
+                    <div class="address-footer">
+                        <div class="field"><label for="deliveryPostal">Postal Code</label><input id="deliveryPostal"></div>
+                        <div class="field"><label for="deliveryCountry">Country Code</label><select id="deliveryCountry"><option value="" selected></option><option>ZA - South Africa</option><option>ZW - Zimbabwe</option></select></div>
+                        <button class="copy-button" type="button" id="copyPhysical">Copy Physical Address</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROCESSING -->
+        <section class="tab-panel p-panel" id="panel-processing" role="tabpanel" aria-labelledby="tab-processing">
+            <div class="processing-grid">
+                <div>
+                    <h3 class="panel-heading">Account Processing</h3>
+                    <div class="form-stack">
+                        <div class="field"><label for="vatCode">VAT Code</label></div><div class="field"><select id="vatCode"><option>Loading VAT codes...</option></select></div>
+                        <div class="field"><label for="priceList">Price List</label></div><div class="field"><select id="priceList"><option>Loading price lists...</option></select></div>
+                        <div class="field"><label for="promotionPriceList">Promotion Price List</label></div><div class="field"><select id="promotionPriceList"><option value="" selected></option><option>P01 - Unclassified</option><option>P02 - Promotional</option></select></div>
+                        <div class="field"><label for="terms">Terms</label></div><div class="field"><select id="terms"><option value="" selected></option><option>000 - 0 Days</option><option>007 - 7 Days</option><option>030 - 30 Days</option><option>060 - 60 Days</option></select></div>
+                        <div class="field"><label for="salesRepCode">Sales Rep Code</label></div><div class="field inline-control sales-rep-control">
+                            <input id="salesRepCode" style="max-width:90px" readonly disabled aria-label="Sales representative code">
+                            <button class="small-action sales-rep-search" type="button" id="searchSalesRep" title="Search sales representatives" aria-label="Search sales representatives">⌕</button>
+                            <input id="salesRepName" readonly placeholder="Select sales representative">
+                        </div>
+                        <div class="field"><label for="creditLimit">Credit Limit</label></div><div class="field"><input id="creditLimit" type="text" inputmode="decimal" autocomplete="off"></div>
+                        <div class="field"><label for="singlesBale">Singles in a Bale</label></div><div class="field"><input id="singlesBale"></div>
+                        <div class="field"><label for="singlesPack">Singles in a Pack</label></div><div class="field"><input id="singlesPack"></div>
+                        <div class="field"><label for="stateVat">IE (State VAT)</label></div><div class="field"><input id="stateVat"></div>
+                        <div class="field"><label for="ieIndicator">IE Indicator</label></div><div class="field"><select id="ieIndicator"><option></option><option>Yes</option><option>No</option></select></div>
+                        <div class="field"><label for="stateUf">State UF</label></div><div class="field"><select id="stateUf"><option></option></select></div>
+                        <div class="field"><label for="municipalityCode">Municipality Code</label></div><div class="field"><input id="municipalityCode" style="max-width:220px"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="panel-heading">Credit & Account Options</h3>
+                    <div class="form-stack">
+                        <div class="field"><label for="cgicFee">CGIC Pro-rata Fee</label></div><div class="field"><input id="cgicFee"></div>
+                        <div class="field"><label for="discount">Discount</label></div><div class="field"><input id="discount"></div>
+                        <div class="field"><label for="ipoNumber">IPO Number</label></div><div class="field"><input id="ipoNumber"></div>
+                        <div class="field"><label for="cpfCnpj">CPF/CNPJ</label></div><div class="field"><input id="cpfCnpj"></div>
+                        <div class="field"><label for="bankStatementRef">Bank Statement Ref</label></div><div class="field"><input id="bankStatementRef"></div>
+                        <div class="field"><label for="bankPaymentReference">Bank Payment Reference</label></div>
+                        <div class="field" style="min-width:0">
+                            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px">
+                                <input id="bankPaymentReference" maxlength="100" autocomplete="off" spellcheck="false" style="flex:1 1 120px; min-width:0; width:100%" aria-describedby="bankPaymentHelp">
+                                <button type="button" class="p-small-btn" id="generateBankPaymentReference">Generate</button>
+                                <button type="button" class="p-small-btn alt" id="copyBankPaymentReference">Copy</button>
+                            </div>
+                            <small id="bankPaymentHelp" style="display:block; margin-top:5px; color:var(--muted)">Use this unique reference for customer bank payments. Save to register it.</small>
+                        </div>
+                    </div>
+
+                    <div style="margin:18px 0;">
+                        <label class="check-wrap"><input type="checkbox" id="hideCredit"> Hide Credit Limit &amp; Balance on Invoice</label>
+                    </div>
+
+                    <fieldset class="method-card">
+                        <legend>Processing Methods</legend>
+                        <div class="radio-row">
+                            <label><input type="radio" name="processingMethod" value="open"> Open Item</label>
+                            <label><input type="radio" name="processingMethod" value="balance"> Balance Forward</label>
+                        </div>
+                    </fieldset>
+
+                    <button class="small-action" type="button" style="margin-top:18px;">Retail All Customers</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PERSONAL DETAILS -->
+        <section class="tab-panel p-panel" id="panel-personal" role="tabpanel" aria-labelledby="tab-personal">
+            <h3 class="panel-heading">Personal & Loyalty Information</h3>
+            <div class="personal-grid">
+                <div class="field"><label for="firstName">First Name</label></div><div class="field"><input id="firstName"></div>
+                <div class="field"><label for="lastName">Last Name</label></div><div class="field"><input id="lastName"></div>
+                <div class="field"><label for="loyaltyCard">Loyalty Card Number</label></div><div class="field"><input id="loyaltyCard"></div>
+                <div class="field"><label for="loyaltyReferral">Loyalty Referral Code</label></div><div class="field"><input id="loyaltyReferral"></div>
+                <div class="field"><label for="gender">Gender</label></div><div class="field"><select id="gender"><option></option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select></div>
+                <div class="field"><label for="ethnicity">Ethnicity</label></div><div class="field"><select id="ethnicity"><option></option></select></div>
+                <div class="field"><label for="employmentStatus">Employment Status</label></div><div class="field"><select id="employmentStatus"><option></option><option>Employed</option><option>Self-employed</option><option>Unemployed</option><option>Retired</option><option>Student</option></select></div>
+                <div class="field"><label for="loyaltyTier">Loyalty Tier</label></div><div class="field"><select id="loyaltyTier"><option></option><option>Bronze</option><option>Silver</option><option>Gold</option><option>Platinum</option></select></div>
+                <div class="field"><label for="contactMethod">Contact Method</label></div><div class="field"><select id="contactMethod"><option></option><option>Email</option><option>Telephone</option><option>SMS</option><option>WhatsApp</option></select></div>
+            </div>
+        </section>
+
+        <!-- USER FIELDS -->
+        <section class="tab-panel p-panel" id="panel-user-fields" role="tabpanel" aria-labelledby="tab-user-fields">
+            <h3 class="panel-heading">User Defined Information</h3>
+            <div class="user-fields">
+                <div class="field"><label for="userField1">User Defined 1</label></div><div class="field"><input id="userField1"></div>
+                <div class="field"><label for="userField2">User Defined 2</label></div><div class="field"><input id="userField2"></div>
+                <div class="field"><label for="userField3">User Defined 3</label></div><div class="field"><input id="userField3"></div>
+                <div class="field"><label for="userField4">User Defined 4</label></div><div class="field"><input id="userField4"></div>
+                <div class="field"><label for="userField5">User Defined 5</label></div><div class="field"><input id="userField5"></div>
+                <div class="field"><label for="userField6">User Defined 6</label></div><div class="field"><input id="userField6"></div>
+            </div>
+        </section>
+
+        <!-- BALANCES -->
+        <section class="tab-panel p-panel" id="panel-balances" role="tabpanel" aria-labelledby="tab-balances">
+            <h3 class="panel-heading">Customer Monthly Balances</h3>
+            <div class="balance-wrap">
+                <table class="balance-table">
+                    <thead>
+                        <tr>
+                            <th>Period</th>
+                            <th>This Year Sales</th>
+                            <th>Last Year Balance</th>
+                            <th>Last Year Sales</th>
+                            <th>This Year Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody id="balanceRows">
+                        <tr><td colspan="5" class="balance-loading">Loading financial periods...</td></tr>
+                    </tbody>
+                    <tfoot>
+                        <tr><td>Totals</td><td></td><td></td><td></td><td></td></tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+    </main>
+
+
+    <div id="customerLookupOverlay" class="customer-lookup-overlay" role="dialog" aria-modal="true" aria-label="Customer lookup">
+        <div class="customer-lookup-dialog erp-modal">
+            <iframe id="customerLookupFrame" title="Customer listing"></iframe>
+        </div>
+    </div>
+
+    <div id="salesRepModal" class="sales-rep-modal" role="dialog" aria-modal="true" aria-labelledby="salesRepModalTitle">
+        <div class="sales-rep-dialog erp-modal">
+            <div class="sales-rep-heading">
+                <span class="sales-rep-heading-icon">♙</span>
+                <div class="sales-rep-heading-copy">
+                    <strong id="salesRepModalTitle">Sales Representative Listing</strong>
+                    <small>SELECT A SALES REPRESENTATIVE</small>
+                </div>
+                <button type="button" class="sales-rep-close" id="closeSalesRepModal" aria-label="Close">×</button>
+            </div>
+            <div class="sales-rep-searchbar">
+                <div class="sales-rep-search-wrap">
+                    <input id="salesRepSearch" type="search" placeholder="Search by sales representative code or description..." autocomplete="off">
+                    <span class="sales-rep-search-icon">⌕</span>
+                </div>
+                <span class="sales-rep-count" id="salesRepCount">0 sales representatives</span>
+            </div>
+            <div class="sales-rep-table-wrap">
+                <table class="sales-rep-table">
+                    <thead><tr><th>Code</th><th>Description</th></tr></thead>
+                    <tbody id="salesRepList"><tr><td colspan="2" class="sales-rep-empty">Loading sales representatives...</td></tr></tbody>
+                </table>
+            </div>
+            <div class="sales-rep-footer">
+                <span class="sales-rep-hint">Click a row to select. Double-click or press Enter to confirm.</span>
+                <button type="button" class="sales-rep-page" id="salesRepPrev" aria-label="Previous page">‹</button>
+                <span class="sales-rep-page-label" id="salesRepPageLabel">Page 1 of 1</span>
+                <button type="button" class="sales-rep-page" id="salesRepNext" aria-label="Next page">›</button>
+                <button type="button" class="sales-rep-confirm" id="selectSalesRep" disabled>Select Representative</button>
+                <button type="button" class="sales-rep-cancel" id="cancelSalesRep">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="customerLoadingOverlay" class="customer-loading-overlay" role="status" aria-live="polite" aria-hidden="true">
+        <div class="customer-loading-card">
+            <div class="customer-loading-spinner" aria-hidden="true"></div>
+            <h2 class="customer-loading-title">Please wait</h2>
+            <p id="customerLoadingMessage" class="customer-loading-message">Loading customers...</p>
+        </div>
+    </div>
+
+    <script src="js/customer.js?v=customer-lookup-202612"></script>
+
+    <style id="customer-tab-design-match">
+        /* Customer Information tabs: match the Supplier Information tab treatment.
+        This is presentation-only; existing tab buttons and switching logic remain unchanged. */
+        .customer-page .tab-list {
+            display: flex !important;
+            gap: 4px !important;
+            padding: 5px 5px 0 !important;
+            background: #172b36 !important;
+            border: 1px solid #344b5b !important;
+            border-radius: 10px 10px 0 0 !important;
+        }
+
+            .customer-page .tab-list .tab-button {
+                flex: 1 0 auto !important;
+                min-height: 35px !important;
+                padding: 7px 10px !important;
+                border: 1px solid #3b5363 !important;
+                border-bottom: 1px solid #3b5363 !important;
+                border-radius: 6px 6px 0 0 !important;
+                background: #293d4d !important;
+                color: #ffffff !important;
+                font-size: 11px !important;
+                font-weight: 650 !important;
+                box-shadow: none !important;
+                transition: background .15s ease, border-color .15s ease !important;
+            }
+
+                .customer-page .tab-list .tab-button:hover {
+                    background: #334b5c !important;
+                    border-color: #526d7f !important;
+                    color: #ffffff !important;
+                }
+
+                .customer-page .tab-list .tab-button.active,
+                .customer-page .tab-list .tab-button[aria-selected="true"] {
+                    background: #182935 !important;
+                    border: 1px solid #405968 !important;
+                    border-bottom: 1px solid #182935 !important;
+                    color: #ffffff !important;
+                    box-shadow: none !important;
+                }
+    </style>
+
+</body>
+</html>

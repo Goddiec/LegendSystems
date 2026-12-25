@@ -1,0 +1,2060 @@
+<link rel="stylesheet" href="css/erp-modal.css">
+<script src="/js/erp-theme.js?v=1"></script>
+<link rel="stylesheet" href="/css/erp-theme.css?v=3">
+<style>
+    #spBalances tbody td:not(:first-child) {
+        font-weight: 400;
+        color: inherit;
+        cursor: default;
+    }
+
+    #spBalances tbody td.sp-balance-nonzero {
+        color: #1456c0 !important;
+        font-weight: 800 !important;
+        cursor: pointer;
+    }
+
+        #spBalances tbody td.sp-balance-nonzero:hover {
+            text-decoration: underline;
+            background: #edf4ff;
+        }
+
+    #spBalances tfoot td {
+        font-weight: 800 !important;
+        color: inherit !important;
+        cursor: default !important;
+        text-decoration: none !important;
+    }
+
+
+
+    :root {
+        --navy: #172b4d;
+        --navy-deep: #10213b;
+        --navy-mid: #243d63;
+        --gold: light-dark(var(--erp-warning-text), #c99535);
+        --gold-light: #f7edda;
+        --page: #f2f5f9;
+        --surface: #ffffff;
+        --surface-soft: light-dark(var(--erp-muted), #f8fafc);
+        --border: #e2e8f0;
+        --border-strong: #cbd5e1;
+        --text: #1e293b;
+        --muted: light-dark(var(--erp-muted), #718096);
+        --green: #16845b;
+        --red: #c74755;
+        --control-height: 32px;
+        --radius-sm: 6px;
+        --radius-md: 9px;
+        --radius-lg: 13px;
+        --shadow-soft: 0 2px 8px rgba(22, 39, 66, .045);
+        --shadow-card: 0 4px 16px rgba(22, 39, 66, .055);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    html, body {
+        margin: 0;
+        min-height: 100%;
+        font: 12px "Segoe UI", Arial, sans-serif;
+        color: var(--text);
+        background: var(--page);
+    }
+
+    button, input, select, textarea {
+        font: inherit;
+    }
+
+    .supplier-page {
+        min-height: 100vh;
+        height: 100vh;
+        overflow: auto;
+        overflow-x: hidden;
+        padding: 16px 19px;
+        background: var(--page);
+    }
+
+    /* Page heading */
+    .sp-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 15px 17px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        box-shadow: var(--shadow-soft);
+    }
+
+    .sp-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin: 0 0 5px;
+        color: var(--gold);
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+    }
+
+    .sp-head h1 {
+        margin: 0;
+        color: light-dark(var(--erp-text), var(--navy));
+        font-size: 21px;
+        line-height: 1.25;
+        font-weight: 750;
+        letter-spacing: -.35px;
+    }
+
+    .sp-sub {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+    .sp-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border: 1px solid #cce9da;
+        border-radius: 20px;
+        background: #eff9f3;
+        color: #14764f;
+        font-size: 10px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    /* Toolbar */
+    .sp-toolbar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 10px 0 0;
+        padding: 8px 9px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        background: var(--surface);
+        box-shadow: var(--shadow-soft);
+    }
+
+    .sp-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 31px;
+        padding: 0 9px;
+        border: 1px solid transparent;
+        border-radius: var(--radius-sm);
+        background: #f4f6f9;
+        color: #34445b;
+        font-size: 11px;
+        font-weight: 650;
+        cursor: pointer;
+        transition: background .16s ease, border-color .16s ease, transform .16s ease;
+    }
+
+        .sp-btn:hover {
+            background: #eaf0f7;
+            border-color: #d6dfeb;
+        }
+
+        .sp-btn:active, .sp-primary:active {
+            transform: translateY(1px);
+        }
+
+    .sp-icon {
+        display: inline-grid;
+        place-items: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 5px;
+        background: #64748b;
+        color: light-dark(var(--erp-text), #fff);
+        font-size: 12px;
+        line-height: 1;
+        font-weight: 800;
+    }
+
+    .sp-close .sp-icon, .sp-delete .sp-icon {
+        background: var(--red);
+    }
+
+    .sp-add .sp-icon, .sp-save .sp-icon {
+        background: var(--green);
+    }
+
+    .sp-reject {
+        background: #f4f5f7;
+        border-color: #e1e6ed;
+    }
+
+    .sp-search {
+        display: flex;
+        align-items: center;
+        margin-left: auto;
+        width: min(290px, 100%);
+        height: 32px;
+        padding: 0 9px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        background: #fff;
+        color: var(--muted);
+        transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+        .sp-search:focus-within {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 149, 53, .12);
+        }
+
+    /* Consistent compact controls */
+    .supplier-page input,
+    .supplier-page select,
+    .supplier-page textarea {
+        width: 100%;
+        min-width: 0;
+        height: var(--control-height);
+        padding: 5px 8px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-sm) !important;
+        background: #fff;
+        color: var(--text);
+        outline: none;
+        box-shadow: none;
+        transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+
+        .supplier-page input:hover,
+        .supplier-page select:hover,
+        .supplier-page textarea:hover {
+            border-color: #aab8ca;
+        }
+
+        .supplier-page input:focus,
+        .supplier-page select:focus,
+        .supplier-page textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 149, 53, .13);
+        }
+
+        .supplier-page input:disabled,
+        .supplier-page input[readonly] {
+            background: #f3f6f9;
+            color: #64748b;
+            border-color: #e2e8f0;
+        }
+
+    .supplier-page textarea {
+        height: auto;
+        min-height: 62px;
+        resize: vertical;
+    }
+
+    .sp-search input {
+        height: 28px;
+        padding-left: 2px;
+        border: 0;
+        box-shadow: none !important;
+    }
+
+        .sp-search input:focus {
+            border: 0;
+        }
+
+    /* Top-level form layout */
+    .sp-top {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 17px;
+        padding: 12px 0 13px;
+    }
+
+        .sp-top > div {
+            min-width: 0;
+            padding: 12px 13px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: var(--surface);
+            box-shadow: var(--shadow-soft);
+        }
+
+    .sp-title {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin: 0 0 10px;
+        color: light-dark(var(--erp-text), var(--navy));
+        font-size: 13px;
+        font-weight: 750;
+    }
+
+    .sp-fields {
+        display: grid;
+        grid-template-columns: 100px minmax(0, 1fr);
+        gap: 7px 9px;
+        align-items: center;
+    }
+
+        .sp-fields label, .sp-field label {
+            color: #52627a;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+    .sp-inline {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 7px;
+        align-items: center;
+    }
+
+        .sp-inline.two {
+            grid-template-columns: 1fr 1fr;
+        }
+
+    .sp-check {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+        color: #52627a;
+        font-size: 11px;
+        font-weight: 500;
+    }
+
+        .sp-check input,
+        .sp-check-grid input {
+            width: 14px !important;
+            height: 14px !important;
+            min-height: 14px;
+            margin: 0;
+            padding: 0;
+            accent-color: var(--gold);
+        }
+
+    .p-actions {
+        display: flex;
+        gap: 7px;
+        margin-top: 8px;
+    }
+
+    .sp-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 29px;
+        height: 29px;
+        padding: 0 10px;
+        border: 1px solid var(--navy);
+        border-radius: var(--radius-sm);
+        background: var(--navy);
+        color: light-dark(var(--erp-text), #fff);
+        font-size: 10px;
+        font-weight: 650;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background .15s ease, border-color .15s ease, transform .15s ease;
+    }
+
+        .sp-primary:hover {
+            background: var(--navy-mid);
+            border-color: var(--navy-mid);
+        }
+
+        .sp-primary.alt {
+            border-color: var(--border-strong);
+            background: #fff;
+            color: #34445b;
+        }
+
+            .sp-primary.alt:hover {
+                background: #f3f6fa;
+            }
+
+    /* Tabs */
+    .sp-tabs-title {
+        margin: 0 0 7px;
+        color: light-dark(var(--erp-text), var(--navy));
+        font-size: 13px;
+        font-weight: 750;
+    }
+
+    .sp-tabs {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        padding: 5px 5px 0;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        background: #f5f7fa;
+        scrollbar-width: thin;
+    }
+
+    .sp-tab {
+        flex: 1 0 auto;
+        min-width: 88px;
+        min-height: 34px;
+        padding: 6px 9px;
+        border: 1px solid transparent;
+        border-bottom: 2px solid transparent;
+        border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+        background: transparent;
+        color: #53627a;
+        font-size: 11px;
+        font-weight: 650;
+        cursor: pointer;
+        transition: background .15s ease, color .15s ease;
+    }
+
+        .sp-tab:hover {
+            background: #eaf0f7;
+            color: light-dark(var(--erp-text), var(--navy));
+        }
+
+        .sp-tab.active {
+            border-color: var(--border);
+            border-bottom: 2px solid var(--gold);
+            background: #fff;
+            color: light-dark(var(--erp-text), var(--navy));
+        }
+
+    .sp-panel {
+        display: none;
+        padding: 13px 12px 10px;
+        border: 1px solid var(--border);
+        border-top: 0;
+        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        background: #fff;
+        box-shadow: var(--shadow-soft);
+    }
+
+        .sp-panel.active {
+            display: block;
+        }
+
+    .p-grid-two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .sp-card {
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: #fff;
+        box-shadow: var(--shadow-soft);
+    }
+
+        .sp-card h3 {
+            margin: 0 0 10px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 12px;
+            font-weight: 750;
+        }
+
+    .sp-field {
+        display: grid;
+        grid-template-columns: 125px minmax(0, 1fr);
+        gap: 8px;
+        align-items: center;
+        margin-bottom: 7px;
+    }
+
+        .sp-field input, .sp-field select {
+            max-width: 430px;
+        }
+
+    .sp-field-pair-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 14px;
+        align-items: center;
+        margin-bottom: 7px;
+    }
+
+    .sp-field.sp-field-pair {
+        grid-template-columns: 125px minmax(0, 1fr);
+        gap: 8px;
+        margin-bottom: 0;
+        min-width: 0;
+    }
+
+    .sp-field-pair-row > .sp-field:nth-child(2) {
+        grid-template-columns: 70px minmax(0, 1fr);
+    }
+
+    .sp-field.sp-field-pair input {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+    }
+
+    .sp-check-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px 13px;
+        padding: 11px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface-soft);
+    }
+
+        .sp-check-grid label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #43536e;
+            font-size: 11px;
+        }
+
+    /* Tables */
+    .sp-table-wrap {
+        width: 100%;
+        overflow: auto;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+    }
+
+    .supplier-page table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 11px;
+    }
+
+    .supplier-page th {
+        padding: 8px 9px;
+        background: var(--navy);
+        color: light-dark(var(--erp-text), #fff);
+        text-align: left;
+        font-size: 10px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+        .supplier-page th:first-child {
+            border-top-left-radius: 5px;
+        }
+
+        .supplier-page th:last-child {
+            border-top-right-radius: 5px;
+        }
+
+    .supplier-page td {
+        padding: 7px 9px;
+        border-bottom: 1px solid #e7ecf2;
+        white-space: nowrap;
+    }
+
+    .supplier-page tbody tr:nth-child(even) {
+        background: #f7f9fb;
+    }
+
+    .supplier-page tbody tr:hover {
+        background: #eef4fa;
+    }
+
+    .supplier-page tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .supplier-page tfoot td {
+        background: #edf2f8;
+        font-weight: 750;
+    }
+
+    .sp-table-actions {
+        display: flex;
+        gap: 7px;
+        justify-content: flex-end;
+        margin-top: 8px;
+    }
+
+    .p-green {
+        background: var(--green);
+        border-color: var(--green);
+        color: #fff;
+    }
+
+        .p-green:hover {
+            background: #116b49;
+            border-color: #116b49;
+        }
+
+    .p-red {
+        background: var(--red);
+        border-color: var(--red);
+        color: #fff;
+    }
+
+        .p-red:hover {
+            background: #a93644;
+            border-color: #a93644;
+        }
+
+    .p-reorder {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(90px, 130px));
+        gap: 9px;
+        margin-bottom: 12px;
+    }
+
+        .p-reorder label {
+            display: block;
+            margin-bottom: 5px;
+            color: #52627c;
+            font-size: 10px;
+            font-weight: 650;
+        }
+
+    .p-image-box {
+        display: grid;
+        place-items: center;
+        min-height: 250px;
+        border: 1px dashed var(--border-strong);
+        border-radius: var(--radius-md);
+        background: #f8fafc;
+        color: light-dark(var(--erp-muted), #8793a5);
+    }
+
+        .p-image-box img {
+            display: none;
+            max-width: 100%;
+            max-height: 320px;
+            object-fit: contain;
+        }
+
+    .p-note {
+        margin: 0 0 9px;
+        color: var(--muted);
+        font-size: 11px;
+    }
+
+    .p-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        padding: 11px 0 2px;
+        border-top: 1px solid var(--border);
+    }
+
+    /* Classification toolbar */
+    .classification-toolbar {
+        display: grid;
+        grid-template-columns: minmax(90px, 1fr) 32px auto auto;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        width: 100%;
+    }
+
+        .classification-toolbar input {
+            width: 100%;
+            min-width: 0;
+            max-width: none;
+        }
+
+        .classification-toolbar button {
+            height: 29px;
+            min-height: 29px;
+            min-width: 0;
+            padding: 0 9px;
+            white-space: nowrap;
+            font-size: 10px;
+        }
+
+        .classification-toolbar .classification-search {
+            width: 32px;
+            padding: 0;
+        }
+
+    fieldset.sp-card {
+        min-width: 0;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+        fieldset.sp-card legend {
+            padding: 0 6px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 700;
+        }
+
+    @media (max-width: 1100px) {
+        .sp-field-pair-row {
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: 7px;
+        }
+    }
+
+    @media (max-width: 900px) {
+        .sp-top, .p-grid-two {
+            grid-template-columns: 1fr;
+        }
+
+        .sp-search {
+            width: 100%;
+            margin-left: 0;
+        }
+
+        .p-reorder {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .classification-toolbar {
+            grid-template-columns: minmax(80px, 1fr) 32px;
+        }
+
+            .classification-toolbar button[data-action="active-stores"],
+            .classification-toolbar button[data-action="alternative-barcodes"] {
+                grid-row: 2;
+            }
+    }
+
+    @media (max-width: 560px) {
+        .supplier-page {
+            padding: 10px;
+        }
+
+        .sp-head {
+            padding: 12px;
+            align-items: flex-start;
+        }
+
+            .sp-head h1 {
+                font-size: 18px;
+            }
+
+        .sp-pill {
+            display: none;
+        }
+
+        .sp-fields, .sp-field {
+            grid-template-columns: 1fr;
+            gap: 4px;
+        }
+
+        .sp-check-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .sp-toolbar {
+            gap: 5px;
+        }
+
+        .sp-btn {
+            padding: 0 7px;
+        }
+
+        .sp-field-pair-row > .sp-field:nth-child(2) input {
+            width: 100%;
+            max-width: none;
+        }
+
+        .sp-panel {
+            padding: 10px 8px;
+        }
+    }
+
+    /* Keep paired secondary inputs within their available column */
+    .sp-field-pair-row > .sp-field:nth-child(2) input {
+        width: 100%;
+        max-width: 175px;
+    }
+
+
+    /* Supplier-specific layout using the Product Maintenance design system */
+    .supplier-page {
+        height: 100%;
+        min-height: 0;
+        overflow: auto;
+        overflow-x: hidden;
+        padding: 16px 19px;
+        background: var(--page);
+        color: var(--text);
+        font: 12px "Segoe UI", Arial, sans-serif;
+    }
+
+        .supplier-page * {
+            box-sizing: border-box;
+        }
+
+        .supplier-page .sp-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin: 0;
+            padding: 14px 17px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .supplier-page .sp-eyebrow {
+            margin: 0 0 5px;
+            color: var(--gold-dark);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+        }
+
+        .supplier-page .sp-head h1 {
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 20px;
+            line-height: 1.25;
+            font-weight: 800;
+        }
+
+        .supplier-page .sp-sub {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .supplier-page .sp-pill {
+            flex: 0 0 auto;
+            padding: 7px 11px;
+            border: 1px solid #c8ead9;
+            border-radius: 20px;
+            background: #eff9f4;
+            color: #08794f;
+            font-size: 10px;
+            font-weight: 750;
+        }
+
+        .supplier-page .sp-toolbar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 10px 0 0;
+            padding: 8px 9px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .supplier-page .sp-btn {
+            appearance: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 31px;
+            height: 31px;
+            padding: 0 9px;
+            margin: 0;
+            border: 1px solid #e2e7ef;
+            border-radius: var(--radius-sm);
+            background: #f4f6f9;
+            color: #34445b;
+            font: 650 11px "Segoe UI", Arial, sans-serif;
+            line-height: 1;
+            white-space: nowrap;
+            cursor: pointer;
+            box-shadow: none;
+            transition: background .15s ease, border-color .15s ease, transform .15s ease;
+        }
+
+            .supplier-page .sp-btn:hover {
+                background: #eaf0f7;
+                border-color: #d6dfeb;
+                color: light-dark(var(--erp-text), var(--navy));
+            }
+
+            .supplier-page .sp-btn:active {
+                transform: translateY(1px);
+            }
+
+        .supplier-page .sp-icon {
+            display: inline-grid;
+            flex: 0 0 18px;
+            place-items: center;
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            border: 0;
+            border-radius: 5px;
+            background: #64748b;
+            color: light-dark(var(--erp-text), #fff);
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .supplier-page .sp-close .sp-icon,
+        .supplier-page .sp-delete .sp-icon {
+            background: var(--red);
+        }
+
+        .supplier-page .sp-add .sp-icon,
+        .supplier-page .sp-save .sp-icon {
+            background: var(--green);
+        }
+
+        .supplier-page .sp-reject {
+            background: #f4f5f7;
+            border-color: #e1e6ed;
+        }
+
+            .supplier-page .sp-reject .sp-icon {
+                background: #64748b;
+            }
+
+        .supplier-page .sp-search {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex: 0 1 290px;
+            width: min(290px, 100%);
+            margin-left: auto;
+            padding: 0 9px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            background: #fff;
+            color: var(--muted);
+        }
+
+            .supplier-page .sp-search input {
+                height: 29px;
+                padding: 0 2px;
+                border: 0;
+                border-radius: 0;
+                box-shadow: none !important;
+            }
+
+                .supplier-page .sp-search input:focus {
+                    border: 0;
+                    box-shadow: none !important;
+                }
+
+        .supplier-page input:not([type="checkbox"]):not([type="radio"]),
+        .supplier-page select {
+            width: 100%;
+            min-width: 0;
+            height: var(--control-height);
+            padding: 5px 8px;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius-sm);
+            background: #fff;
+            color: var(--text);
+            font: 11px "Segoe UI", Arial, sans-serif;
+            outline: none;
+            box-shadow: none;
+            transition: border-color .15s ease, box-shadow .15s ease;
+        }
+
+            .supplier-page input:not([type="checkbox"]):not([type="radio"]):hover,
+            .supplier-page select:hover {
+                border-color: #aab8ca;
+            }
+
+            .supplier-page input:not([type="checkbox"]):not([type="radio"]):focus,
+            .supplier-page select:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 3px rgba(201,149,53,.13);
+            }
+
+        .supplier-page input[type="checkbox"],
+        .supplier-page input[type="radio"] {
+            width: 14px !important;
+            height: 14px !important;
+            min-height: 14px;
+            margin: 0;
+            padding: 0;
+            accent-color: var(--gold);
+        }
+
+        .supplier-page .sp-top {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 17px;
+            padding: 12px 0 13px;
+        }
+
+            .supplier-page .sp-top > div {
+                min-width: 0;
+                padding: 12px 13px;
+                border: 1px solid var(--border);
+                border-radius: var(--radius-lg);
+                background: #fff;
+                box-shadow: var(--shadow-soft);
+            }
+
+        .supplier-page .sp-title {
+            margin: 0 0 10px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .supplier-page .sp-fields {
+            display: grid;
+            grid-template-columns: 105px minmax(0, 1fr);
+            gap: 7px 9px;
+            align-items: center;
+        }
+
+            .supplier-page .sp-fields > label,
+            .supplier-page .sp-field > label,
+            .supplier-page .sp-address-row > label {
+                color: #52627a;
+                font-size: 11px;
+                font-weight: 600;
+            }
+
+        .supplier-page .sp-inline {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 7px;
+            min-width: 0;
+            align-items: center;
+        }
+
+            .supplier-page .sp-inline.two {
+                grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+            }
+
+        .supplier-page .sp-primary {
+            min-height: 29px;
+            height: 29px;
+            padding: 0 10px;
+            border: 1px solid var(--navy);
+            border-radius: var(--radius-sm);
+            background: var(--navy);
+            color: light-dark(var(--erp-text), #fff);
+            font: 650 10px "Segoe UI", Arial, sans-serif;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+            .supplier-page .sp-primary:hover {
+                background: var(--navy-mid);
+            }
+
+        .supplier-page .sp-checks {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 9px;
+        }
+
+        .supplier-page .sp-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #52627a;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .supplier-page .sp-tabs-title {
+            margin: 1px 0 7px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .supplier-page .sp-tabs {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            padding: 5px 5px 0;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+            background: #f5f7fa;
+        }
+
+        .supplier-page .sp-tab {
+            flex: 1 0 auto;
+            min-width: 100px;
+            min-height: 35px;
+            padding: 6px 10px;
+            border: 1px solid transparent;
+            border-bottom: 2px solid transparent;
+            border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+            background: transparent;
+            color: #53627a;
+            font: 650 11px "Segoe UI", Arial, sans-serif;
+            cursor: pointer;
+        }
+
+            .supplier-page .sp-tab:hover {
+                background: #eaf0f7;
+                color: light-dark(var(--erp-text), var(--navy));
+            }
+
+            .supplier-page .sp-tab.active {
+                border-color: var(--border);
+                border-bottom: 2px solid var(--gold);
+                background: #fff;
+                color: light-dark(var(--erp-text), var(--navy));
+            }
+
+        .supplier-page .sp-panel {
+            display: none;
+            min-height: 320px;
+            padding: 13px 12px 10px;
+            border: 1px solid var(--border);
+            border-top: 0;
+            border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+            .supplier-page .sp-panel.active {
+                display: block;
+            }
+
+        .supplier-page .sp-panel-grid,
+        .supplier-page .sp-address-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 16px;
+            align-items: start;
+        }
+
+        .supplier-page .sp-card {
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: #fff;
+            box-shadow: var(--shadow-soft);
+        }
+
+            .supplier-page .sp-card h3 {
+                margin: 0 0 10px;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 12px;
+                font-weight: 750;
+            }
+
+            .supplier-page .sp-card p {
+                margin: 0;
+                color: var(--muted);
+                font-size: 11px;
+                line-height: 1.55;
+            }
+
+        .supplier-page .sp-field {
+            display: grid;
+            grid-template-columns: 155px minmax(0, 1fr);
+            gap: 9px;
+            align-items: center;
+            margin-bottom: 8px;
+            max-width: none;
+        }
+
+            .supplier-page .sp-field input,
+            .supplier-page .sp-field select {
+                max-width: none;
+            }
+
+        .supplier-page .sp-radio {
+            max-width: none;
+            margin: 10px 0 0;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface-soft);
+        }
+
+            .supplier-page .sp-radio legend {
+                padding: 0 5px;
+                color: #52627a;
+                font-size: 11px;
+                font-weight: 700;
+            }
+
+        .supplier-page .sp-radio-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .supplier-page .sp-address-row {
+            display: grid;
+            grid-template-columns: 125px minmax(0, 1fr);
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 7px;
+        }
+
+        .supplier-page .sp-copy {
+            min-height: 30px;
+            padding: 0 11px;
+            border: 1px solid var(--navy);
+            border-radius: var(--radius-sm);
+            background: var(--navy);
+            color: light-dark(var(--erp-text), #fff);
+            font: 650 10px "Segoe UI", Arial, sans-serif;
+            cursor: pointer;
+        }
+
+            .supplier-page .sp-copy:hover {
+                background: var(--navy-mid);
+            }
+
+        .supplier-page .sp-address-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .supplier-page .sp-table-wrap {
+            width: 100%;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+        }
+
+        .supplier-page table {
+            width: 100%;
+            min-width: 700px;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 11px;
+        }
+
+        .supplier-page th {
+            padding: 8px 9px;
+            background: var(--navy);
+            color: light-dark(var(--erp-text), #fff);
+            text-align: right;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+            .supplier-page th:first-child,
+            .supplier-page td:first-child {
+                text-align: left;
+            }
+
+        .supplier-page td {
+            padding: 7px 9px;
+            border-bottom: 1px solid #e7ecf2;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .supplier-page tbody tr:nth-child(even) {
+            background: #f7f9fb;
+        }
+
+        .supplier-page tbody tr:hover {
+            background: #eef4fa;
+        }
+
+        .supplier-page tfoot td {
+            background: #edf2f8;
+            font-weight: 750;
+        }
+
+    @media (max-width: 950px) {
+        .supplier-page .sp-top,
+        .supplier-page .sp-panel-grid,
+        .supplier-page .sp-address-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 650px) {
+        .supplier-page {
+            padding: 10px;
+        }
+
+            .supplier-page .sp-head {
+                align-items: flex-start;
+            }
+
+            .supplier-page .sp-pill {
+                display: none;
+            }
+
+            .supplier-page .sp-search {
+                flex: 1 1 100%;
+                width: 100%;
+                margin-left: 0;
+            }
+
+            .supplier-page .sp-fields,
+            .supplier-page .sp-field,
+            .supplier-page .sp-address-row {
+                grid-template-columns: 1fr;
+                gap: 5px;
+            }
+
+            .supplier-page .sp-field {
+                margin-bottom: 9px;
+            }
+
+            .supplier-page .sp-inline {
+                grid-template-columns: minmax(0,1fr);
+            }
+
+            .supplier-page .sp-tabs {
+                gap: 3px;
+            }
+
+            .supplier-page .sp-tab {
+                min-width: 115px;
+            }
+    }
+
+
+
+    /* ==========================================================
+    FINAL DESIGN SYSTEM NORMALIZATION
+    Match Product Maintenance typography and palette exactly.
+    Scoped to Supplier only; does not affect the ERP shell.
+    ========================================================== */
+    #supplierPage,
+    #supplierPage * {
+        font-family: "Segoe UI", Arial, sans-serif !important;
+        box-sizing: border-box;
+    }
+
+    #supplierPage {
+        font-size: 12px !important;
+        font-weight: 400;
+        line-height: 1.4;
+        color: var(--text) !important;
+        background: var(--page) !important;
+    }
+
+        /* Main page heading: same hierarchy as Product Maintenance */
+        #supplierPage .sp-eyebrow {
+            color: var(--gold) !important;
+            font-size: 9px !important;
+            font-weight: 800 !important;
+            letter-spacing: 1.5px !important;
+            line-height: 1.3 !important;
+        }
+
+        #supplierPage .sp-head h1 {
+            color: light-dark(var(--erp-text), var(--navy)) !important;
+            font-size: 21px !important;
+            font-weight: 750 !important;
+            line-height: 1.25 !important;
+            letter-spacing: -.35px !important;
+        }
+
+        #supplierPage .sp-sub {
+            color: var(--muted) !important;
+            font-size: 11px !important;
+            font-weight: 400 !important;
+            line-height: 1.4 !important;
+        }
+
+        #supplierPage .sp-pill {
+            color: #14764f !important;
+            font-size: 10px !important;
+            font-weight: 700 !important;
+        }
+
+        /* Toolbar and record navigation */
+        #supplierPage .sp-btn {
+            color: #34445b !important;
+            font-size: 11px !important;
+            font-weight: 650 !important;
+            line-height: 1 !important;
+        }
+
+        #supplierPage .sp-icon {
+            color: light-dark(var(--erp-text), #fff) !important;
+            font-size: 12px !important;
+            font-weight: 800 !important;
+        }
+
+        #supplierPage .sp-search,
+        #supplierPage .sp-search input {
+            color: var(--muted) !important;
+            font-size: 11px !important;
+            font-weight: 400 !important;
+        }
+
+            #supplierPage .sp-search input::placeholder {
+                color: var(--muted) !important;
+                opacity: 1;
+            }
+
+        /* Section headings and all field labels */
+        #supplierPage .sp-title,
+        #supplierPage .sp-tabs-title {
+            color: light-dark(var(--erp-text), var(--navy)) !important;
+            font-size: 13px !important;
+            font-weight: 750 !important;
+            line-height: 1.3 !important;
+        }
+
+        #supplierPage .sp-fields label,
+        #supplierPage .sp-field label,
+        #supplierPage .sp-address-row label,
+        #supplierPage .sp-check {
+            color: #52627a !important;
+            font-size: 11px !important;
+            font-weight: 600 !important;
+            line-height: 1.35 !important;
+        }
+
+        /* Inputs: identical typography, text and placeholder colors */
+        #supplierPage input:not([type="checkbox"]):not([type="radio"]),
+        #supplierPage select,
+        #supplierPage textarea {
+            color: var(--text) !important;
+            font-family: "Segoe UI", Arial, sans-serif !important;
+            font-size: 11px !important;
+            font-weight: 400 !important;
+            line-height: normal !important;
+        }
+
+            #supplierPage input::placeholder,
+            #supplierPage textarea::placeholder {
+                color: var(--muted) !important;
+                opacity: 1;
+            }
+
+        /* Tabs and tab content */
+        #supplierPage .sp-tab {
+            color: #53627a !important;
+            font-size: 11px !important;
+            font-weight: 650 !important;
+            line-height: 1.2 !important;
+        }
+
+            #supplierPage .sp-tab.active {
+                color: light-dark(var(--erp-text), var(--navy)) !important;
+            }
+
+        #supplierPage .sp-panel,
+        #supplierPage .sp-panel p,
+        #supplierPage .sp-card p {
+            color: var(--muted) !important;
+            font-size: 11px !important;
+            font-weight: 400 !important;
+            line-height: 1.5 !important;
+        }
+
+        #supplierPage .sp-card h3 {
+            color: light-dark(var(--erp-text), var(--navy)) !important;
+            font-size: 12px !important;
+            font-weight: 750 !important;
+            line-height: 1.3 !important;
+        }
+
+        /* Small action buttons and address-copy actions */
+        #supplierPage .sp-primary,
+        #supplierPage .sp-copy {
+            color: light-dark(var(--erp-text), #fff) !important;
+            font-size: 10px !important;
+            font-weight: 650 !important;
+            line-height: 1 !important;
+        }
+
+            #supplierPage .sp-primary.alt {
+                color: #34445b !important;
+            }
+
+        /* Balance table uses the same ERP text hierarchy */
+        #supplierPage table {
+            color: var(--text) !important;
+            font-family: "Segoe UI", Arial, sans-serif !important;
+            font-size: 11px !important;
+        }
+
+        #supplierPage th {
+            color: light-dark(var(--erp-text), #fff) !important;
+            font-size: 10px !important;
+            font-weight: 700 !important;
+        }
+
+        #supplierPage td {
+            color: var(--text) !important;
+            font-size: 11px !important;
+            font-weight: 400 !important;
+        }
+
+    /* Same full-screen loading treatment used by Customer and Product pages */
+    .supplier-loading-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 99990;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(15, 29, 51, .34);
+        backdrop-filter: blur(3px);
+    }
+
+        .supplier-loading-overlay.active {
+            display: flex;
+        }
+
+    .supplier-loading-card {
+        width: 214px;
+        padding: 23px 24px;
+        border-radius: 14px;
+        background: #fff;
+        text-align: center;
+        box-shadow: 0 14px 38px rgba(15, 29, 51, .18);
+    }
+
+    .supplier-loading-spinner {
+        width: 32px;
+        height: 32px;
+        margin: 0 auto 12px;
+        border: 3px solid #e2e8f0;
+        border-top-color: #c99535;
+        border-right-color: light-dark(var(--erp-border), #172b4d);
+        border-radius: 50%;
+        animation: supplierLoadingSpin .8s linear infinite;
+    }
+
+    .supplier-loading-title {
+        margin: 0;
+        color: #172b4d;
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+    .supplier-loading-message {
+        margin: 8px 0 0;
+        color: #718096;
+        font-size: 11px;
+    }
+
+    @keyframes supplierLoadingSpin {
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    .sp-search {
+        display: flex;
+        align-items: center;
+        margin-left: auto;
+        width: min(290px, 100%);
+        height: 32px;
+        padding: 0 3px 0 9px;
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius-md);
+        background: #fff;
+        color: var(--muted);
+        transition: border-color .15s ease, box-shadow .15s ease;
+    }
+
+        .sp-search:focus-within {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(201, 149, 53, .12);
+        }
+
+        .sp-search input,
+        .supplier-page .sp-search input {
+            flex: 1;
+            min-width: 0;
+            width: 100%;
+            height: 28px;
+            padding: 4px 6px 4px 2px;
+            border: 0 !important;
+            border-radius: 0 !important;
+            outline: 0;
+            box-shadow: none !important;
+            background: transparent;
+        }
+
+            .sp-search input:focus {
+                border: 0 !important;
+                box-shadow: none !important;
+            }
+
+    .sp-search-button {
+        display: grid;
+        flex: 0 0 27px;
+        place-items: center;
+        width: 27px;
+        height: 26px;
+        padding: 0;
+        border: 1px solid #d7e0eb;
+        border-radius: 5px;
+        background: #f4f7fb;
+        color: light-dark(var(--erp-text), var(--navy));
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+        .sp-search-button:hover {
+            border-color: #c5d1df;
+            background: #eaf0f7;
+        }
+
+    .supplier-lookup-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 100000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background: rgba(15, 23, 42, .48);
+    }
+
+        .supplier-lookup-overlay.active {
+            display: flex;
+        }
+
+    .supplier-lookup-dialog {
+
+
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 18px 55px rgba(15, 23, 42, .25);
+    }
+
+        .supplier-lookup-dialog iframe {
+            display: block;
+
+            border: 0;
+            background: #f2f5f9;
+        }
+
+    @media (max-width: 600px) {
+        .supplier-lookup-overlay {
+            padding: 6px;
+        }
+
+        .supplier-lookup-dialog {
+
+
+        }
+    }
+
+
+
+    /* Keep the supplier search text vertically aligned inside the single search field. */
+    #supplierPage .sp-toolbar .sp-search {
+        display: flex !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+        height: 32px !important;
+        min-height: 32px !important;
+        padding: 0 3px 0 9px !important;
+        gap: 6px !important;
+        overflow: hidden !important;
+    }
+
+        #supplierPage .sp-toolbar .sp-search > input#supplierSearch {
+            display: block !important;
+            flex: 1 1 auto !important;
+            width: 0 !important;
+            min-width: 0 !important;
+            max-width: none !important;
+            height: 28px !important;
+            min-height: 28px !important;
+            margin: 0 !important;
+            padding: 0 5px !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            outline: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            color: var(--text) !important;
+            font: 400 11px/normal "Segoe UI", Arial, sans-serif !important;
+            line-height: normal !important;
+            text-indent: 0 !important;
+            vertical-align: middle !important;
+            appearance: none !important;
+            -webkit-appearance: none !important;
+            transform: none !important;
+        }
+
+            #supplierPage .sp-toolbar .sp-search > input#supplierSearch:focus {
+                border: 0 !important;
+                outline: 0 !important;
+                box-shadow: none !important;
+            }
+
+            #supplierPage .sp-toolbar .sp-search > input#supplierSearch::placeholder {
+                color: var(--muted) !important;
+                opacity: 1 !important;
+            }
+
+        #supplierPage .sp-toolbar .sp-search > .sp-search-button {
+            flex: 0 0 27px !important;
+            align-self: center !important;
+            margin: 0 !important;
+        }
+
+    /* ==========================================================
+       SUPPLIER HEADER + TOOLBAR
+       Match the Customer Maintenance reference screenshot.
+       These overrides are intentionally limited to the top area.
+       ========================================================== */
+    #supplierPage .sp-head {
+        min-height: 101px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 16px !important;
+        margin: 0 !important;
+        padding: 15px 17px !important;
+        border: 1px solid light-dark(var(--erp-border), #344b5d) !important;
+        border-radius: 13px !important;
+        background: light-dark(var(--erp-surface), #14232e) !important;
+        box-shadow: none !important;
+    }
+
+    #supplierPage .sp-eyebrow {
+        margin: 0 0 5px !important;
+        color: light-dark(var(--erp-text), #ffffff) !important;
+        font-size: 10px !important;
+        font-weight: 800 !important;
+        letter-spacing: 1.2px !important;
+        line-height: 1.3 !important;
+        text-transform: uppercase !important;
+    }
+
+    #supplierPage .sp-head h1 {
+        margin: 0 !important;
+        color: light-dark(var(--erp-text), #ffffff) !important;
+        font-size: 20px !important;
+        font-weight: 800 !important;
+        line-height: 1.25 !important;
+        letter-spacing: 0 !important;
+    }
+
+    #supplierPage .sp-sub {
+        margin: 5px 0 0 !important;
+        color: light-dark(var(--erp-text), #e4ebf2) !important;
+        font-size: 11px !important;
+        font-weight: 400 !important;
+        line-height: 1.4 !important;
+    }
+
+    #supplierPage .sp-pill {
+        flex: 0 0 auto !important;
+        padding: 7px 11px !important;
+        border: 1px solid light-dark(var(--erp-border), #40596b) !important;
+        border-radius: 20px !important;
+        background: light-dark(var(--erp-surface), #203b4c) !important;
+        color: light-dark(var(--erp-text), #ffffff) !important;
+        font-size: 10px !important;
+        font-weight: 750 !important;
+        white-space: nowrap !important;
+    }
+
+    #supplierPage .sp-toolbar {
+        min-height: 50px !important;
+        display: flex !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+        margin: 10px 0 0 !important;
+        padding: 8px 9px !important;
+        border: 1px solid light-dark(var(--erp-border), #344b5d) !important;
+        border-radius: 13px !important;
+        background: light-dark(var(--erp-surface), #1a2c3a) !important;
+        box-shadow: none !important;
+    }
+
+        #supplierPage .sp-toolbar .sp-btn {
+            min-height: 31px !important;
+            height: 31px !important;
+            padding: 0 9px !important;
+            border: 1px solid light-dark(var(--erp-border), #3a5365) !important;
+            border-radius: 6px !important;
+            background: light-dark(var(--erp-surface), #2a4050) !important;
+            color: light-dark(var(--erp-text), #eaf0f5) !important;
+            font: 650 11px "Segoe UI", Arial, sans-serif !important;
+            line-height: 1 !important;
+            box-shadow: none !important;
+        }
+
+            #supplierPage .sp-toolbar .sp-btn:hover {
+                border-color: #587184 !important;
+                background: light-dark(var(--erp-surface-raised), #344e60) !important;
+                color: light-dark(var(--erp-text), #ffffff) !important;
+            }
+
+        #supplierPage .sp-toolbar .sp-icon {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+
+        #supplierPage .sp-toolbar .sp-search {
+            height: 32px !important;
+            min-height: 32px !important;
+            border: 1px solid light-dark(var(--erp-border), #3a5365) !important;
+            border-radius: 6px !important;
+            background: light-dark(var(--erp-input), #1b2d3b) !important;
+            color: light-dark(var(--erp-muted), #dce5ed) !important;
+            box-shadow: none !important;
+        }
+
+            #supplierPage .sp-toolbar .sp-search input#supplierSearch {
+                color: light-dark(var(--erp-text), #eaf0f5) !important;
+            }
+
+                #supplierPage .sp-toolbar .sp-search input#supplierSearch::placeholder {
+                    color: light-dark(var(--erp-muted), #b8c5d0) !important;
+                    opacity: 1 !important;
+                }
+
+        #supplierPage .sp-toolbar .sp-search-button {
+            border: 1px solid light-dark(var(--erp-border), #40596b) !important;
+            background: light-dark(var(--erp-input), #2a4050) !important;
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+
+            #supplierPage .sp-toolbar .sp-search-button:hover {
+                border-color: #587184 !important;
+                background: light-dark(var(--erp-input), #344e60) !important;
+            }
+
+    @media (max-width: 650px) {
+        #supplierPage .sp-head {
+            min-height: 0 !important;
+            padding: 14px 12px !important;
+        }
+    }
+
+
+    /* ==========================================================
+       SUPPLIER PAGE — WHITE TYPOGRAPHY
+       Apply the ERP dark-theme text colour throughout the page.
+       Preserve coloured action icons and status indicators.
+       ========================================================== */
+    #supplierPage {
+        color: light-dark(var(--erp-text), #ffffff) !important;
+    }
+
+        #supplierPage h1,
+        #supplierPage h2,
+        #supplierPage h3,
+        #supplierPage p,
+        #supplierPage label,
+        #supplierPage legend,
+        #supplierPage span,
+        #supplierPage strong,
+        #supplierPage small,
+        #supplierPage .sp-eyebrow,
+        #supplierPage .sp-sub,
+        #supplierPage .sp-title,
+        #supplierPage .sp-tabs-title,
+        #supplierPage .sp-card p,
+        #supplierPage .sp-panel,
+        #supplierPage .sp-check,
+        #supplierPage .sp-fields > label,
+        #supplierPage .sp-field > label,
+        #supplierPage .sp-address-row > label {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+
+        #supplierPage .sp-head h1,
+        #supplierPage .sp-title,
+        #supplierPage .sp-tabs-title,
+        #supplierPage .sp-card h3 {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+
+        #supplierPage input:not([type="checkbox"]):not([type="radio"]),
+        #supplierPage select,
+        #supplierPage textarea,
+        #supplierPage table,
+        #supplierPage td {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+
+            #supplierPage input::placeholder,
+            #supplierPage textarea::placeholder,
+            #supplierPage .sp-search input::placeholder {
+                color: light-dark(var(--erp-muted), #c4d0da) !important;
+                opacity: 1 !important;
+            }
+
+        #supplierPage .sp-tab {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+
+            #supplierPage .sp-tab:hover,
+            #supplierPage .sp-tab.active {
+                color: light-dark(var(--erp-text), #ffffff) !important;
+            }
+
+        #supplierPage .sp-toolbar .sp-btn,
+        #supplierPage .sp-primary,
+        #supplierPage .sp-copy,
+        #supplierPage .sp-search-button {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+
+        #supplierPage .sp-pill {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+
+        #supplierPage input:disabled,
+        #supplierPage input[readonly],
+        #supplierPage select:disabled,
+        #supplierPage textarea:disabled {
+            color: light-dark(var(--erp-muted), #d7e0e8) !important;
+            -webkit-text-fill-color: light-dark(var(--erp-text), #d7e0e8) !important;
+        }
+
+        #supplierPage th {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+
+        #supplierPage .sp-panel p,
+        #supplierPage .sp-card p {
+            color: light-dark(var(--erp-text), #e2eaf0) !important;
+        }
+</style>
+
+<div class="supplier-page" id="supplierPage">
+    <header class="sp-head"><div><p class="sp-eyebrow">Supplier Management</p><h1>Edit Supplier</h1><p class="sp-sub">Maintain supplier account, banking, payment terms and address information.</p></div><span class="sp-pill">● Supplier record</span></header>
+    <div class="sp-toolbar">
+        <button class="sp-btn sp-close" data-action="close"><span class="sp-icon">×</span>Close</button>
+        <button class="sp-btn sp-add" data-action="add"><span class="sp-icon">＋</span>Add</button>
+        <button class="sp-btn sp-delete" data-action="delete"><span class="sp-icon">▤</span>Delete</button>
+        <button class="sp-btn sp-save" data-action="save"><span class="sp-icon">▣</span>Save</button>
+        <button class="sp-btn sp-reject" data-action="reject"><span class="sp-icon">↶</span>Reject</button>
+        <button class="sp-btn" data-action="first">|◀ First</button><button class="sp-btn" data-action="previous">◀ Previous</button><button class="sp-btn" data-action="next">▶ Next</button><button class="sp-btn" data-action="last">▶| Last</button>
+        <div class="sp-search">
+            <input type="search" id="supplierSearch" placeholder="Search supplier number or name..." autocomplete="off">
+            <button type="button" id="supplierSearchLookup" class="sp-search-button" title="Find supplier" aria-label="Find supplier">⌕</button>
+        </div>
+    </div>
+    <section class="sp-top">
+        <div>
+            <h2 class="sp-title">Account Details</h2><div class="sp-fields">
+                <label for="supplierNumber">Number</label><input id="supplierNumber" value="">
+                <label for="supplierDescription">Description</label><input id="supplierDescription" value="">
+                <label for="supplierCategory">Category</label><select id="supplierCategory"><option value="">Select category</option></select>
+                <label for="supplierVat">VAT Number</label><input id="supplierVat">
+                <label for="supplierStore">Store</label><div class="sp-inline"><select id="supplierStore"><option value="">Select store</option></select><button class="sp-primary" data-action="active-stores">Active Stores</button></div>
+            </div><div class="sp-checks"><label class="sp-check"><input type="checkbox" id="sendToStores">Send to Stores</label><label class="sp-check"><input type="checkbox" id="supplierBlocked">Blocked</label></div>
+        </div>
+        <div>
+            <h2 class="sp-title">Contact Details</h2><div class="sp-fields">
+                <label for="supplierContact">Contact Person</label><input id="supplierContact">
+                <label>Telephone Nr. 1</label><div class="sp-inline two"><input id="supplierTelephone1" aria-label="Telephone 1"><input id="supplierTelephone2" aria-label="Telephone 2"></div>
+                <label for="supplierCK">CK Number</label><input id="supplierCK">
+                <label for="supplierCellphone">Cellphone Nr.</label><input id="supplierCellphone">
+                <label for="supplierEmail">Email Address</label><input id="supplierEmail" type="email">
+            </div>
+        </div>
+    </section>
+
+    <h2 class="sp-tabs-title">Supplier Information</h2>
+    <div class="sp-tabs" role="tablist">
+        <button class="sp-tab active" role="tab" aria-selected="true" data-tab="spParameters">Parameters</button>
+        <button class="sp-tab" role="tab" aria-selected="false" data-tab="spBanking">Banking Details</button>
+        <button class="sp-tab" role="tab" aria-selected="false" data-tab="spTerms">Terms</button>
+        <button class="sp-tab" role="tab" aria-selected="false" data-tab="spAddress">Address</button>
+        <button class="sp-tab" role="tab" aria-selected="false" data-tab="spBalances">Balances</button>
+    </div>
+
+    <div class="sp-panel active" id="spParameters">
+        <div class="sp-panel-grid">
+            <div>
+                <div class="sp-field"><label for="productionLeadTime">Production Lead Time</label><input id="productionLeadTime" type="number" min="0" step=".01" value="0.00"></div>
+                <div class="sp-field"><label for="transitTime">Transit Time</label><input id="transitTime" type="number" min="0" step=".01" value="0.00"></div>
+                <div class="sp-field"><label for="customsTime">Customs Clearance Time</label><input id="customsTime" type="number" min="0" step=".01" value="0.00"></div>
+                <div class="sp-field"><label for="delayBuffer">Expected Delays Buffer</label><input id="delayBuffer" type="number" min="0" step=".01" value="0.00"></div>
+                <div class="sp-field"><label for="supplierCurrency">Currency</label><input id="supplierCurrency" value=""></div>
+                <div class="sp-field"><label for="fxRate">Fixed Deposit %</label><input id="fxRate" type="number" min="0" step=".0001" value="0.00"></div>
+                <div class="sp-field"><label for="tradeTerms">International Trade Terms (ITT)</label><select id="tradeTerms"><option>EXW - Ex Works</option><option>FCA - Free Carrier</option><option>CPT - Carriage Paid To</option><option>CIP - Carriage and Insurance Paid To</option><option>DAP - Delivered at Place</option><option>DPU - Delivered at Place Unloaded</option><option>DDP - Delivered Duty Paid</option><option>FAS - Free Alongside Ship</option><option>FOB - Free on Board</option><option>CFR - Cost and Freight</option><option>CIF - Cost, Insurance and Freight</option></select></div>
+            </div><div class="sp-card"><h3>Supplier Planning</h3><p style="color:#77849a;font-size:11px">Supplier lead times and trade terms can be used by procurement and landed-cost calculations.</p></div>
+        </div>
+    </div>
+
+    <div class="sp-panel" id="spBanking">
+        <div class="sp-panel-grid">
+            <div class="sp-card">
+                <h3>Banking Details</h3>
+                <div class="sp-fields">
+                    <label for="bankAccountHolder">Acc. Holder Name</label><input id="bankAccountHolder">
+                    <label for="bankAccountNumber">Account Number</label><input id="bankAccountNumber">
+                    <label for="bankIdNumber">Acc. Holder ID Num</label><input id="bankIdNumber">
+                    <label for="bankName">Bank Name</label><input id="bankName">
+                    <label for="bankAccountType">Account Type</label><select id="bankAccountType"><option value="">Select account type</option><option>Cheque / Current</option><option>Savings</option><option>Transmission</option><option>Business</option></select>
+                    <label for="bankBranchCode">Branch Code</label><input id="bankBranchCode">
+                    <label for="bankHolderRelationship">Acc. Holder Rel</label><select id="bankHolderRelationship"><option value="">Select relationship</option><option>Business</option><option>Director</option><option>Owner</option><option>Other</option></select>
+                    <label for="bankStatementRef">Bank Statement Ref</label><input id="bankStatementRef">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sp-panel" id="spTerms">
+        <div class="sp-panel-grid">
+            <div>
+                <div class="sp-field"><label for="paymentTerms">Payment Terms</label><select id="paymentTerms"><option value="">Select payment terms</option><option>000 - 0 Days</option><option>007 - 7 Days</option><option>030 - 30 Days</option><option>060 - 60 Days</option><option>090 - 90 Days</option></select></div>
+                <div class="sp-field"><label for="paymentMethod">Preferred Payment Method</label><select id="paymentMethod"><option value="">Select payment method</option><option>EFT</option><option>Cash</option><option>Card</option><option>Cheque</option></select></div>
+                <div class="sp-field"><label for="supplierCreditLimit">Credit Limit</label><input id="supplierCreditLimit" type="text" inputmode="decimal" value="R0.00"></div>
+                <div class="sp-field"><label for="supplierVatCode">VAT</label><select id="supplierVatCode"></select></div>
+                <fieldset class="sp-radio"><legend>Processing Methods</legend><div class="sp-radio-row"><label class="sp-check"><input type="radio" name="supplierProcessingMethod" value="1" checked>Open Item</label><label class="sp-check"><input type="radio" name="supplierProcessingMethod" value="0">Balance Forward</label></div></fieldset>
+            </div>
+        </div>
+    </div>
+
+    <div class="sp-panel" id="spAddress">
+        <div class="sp-address-grid">
+            <div class="sp-card">
+                <h3>Physical Address</h3>
+                <div class="sp-address-row"><label>Unit Number</label><input id="physicalUnit"></div><div class="sp-address-row"><label>Complex</label><input id="physicalComplex"></div><div class="sp-address-row"><label>Street Number</label><input id="physicalStreetNo"></div><div class="sp-address-row"><label>Street/Name of Farm</label><input id="physicalStreet"></div><div class="sp-address-row"><label>Suburb/District</label><input id="physicalSuburb"></div><div class="sp-address-row"><label>City/Town</label><input id="physicalCity"></div><div class="sp-address-row"><label>Province/Estate</label><input id="physicalProvince"></div><div class="sp-address-row"><label>Postal Code</label><input id="physicalPostal"></div><div class="sp-address-row"><label>Country Code</label><input id="physicalCountry"></div>
+            </div>
+            <div class="sp-card">
+                <h3>Delivery Address</h3>
+                <div class="sp-address-row"><label>Unit Number</label><input id="deliveryUnit"></div><div class="sp-address-row"><label>Complex</label><input id="deliveryComplex"></div><div class="sp-address-row"><label>Street Number</label><input id="deliveryStreetNo"></div><div class="sp-address-row"><label>Street/Name of Farm</label><input id="deliveryStreet"></div><div class="sp-address-row"><label>Suburb/District</label><input id="deliverySuburb"></div><div class="sp-address-row"><label>City/Town</label><input id="deliveryCity"></div><div class="sp-address-row"><label>Province/Estate</label><input id="deliveryProvince"></div><div class="sp-address-row"><label>Postal Code</label><input id="deliveryPostal"></div><div class="sp-address-row"><label>Country Code</label><input id="deliveryCountry"></div>
+            </div>
+        </div><div class="sp-address-actions"><button class="sp-copy" data-copy="physical">Copy Physical to Delivery</button><button class="sp-copy" data-copy="delivery">Copy Delivery to Physical</button></div>
+    </div>
+
+    <div class="sp-panel" id="spBalances">
+        <div class="sp-table-wrap">
+            <table>
+                <thead><tr><th>Period</th><th>This Year Balance</th><th>Last Year Balance</th><th>This Year Purchases</th><th>Last Year Purchases</th></tr></thead>
+                <tbody id="supplierBalanceRows"></tbody>
+                <tfoot><tr><td>Totals</td><td>R0.00</td><td>R0.00</td><td>R0.00</td><td>R0.00</td></tr></tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+
+<div id="supplierLookupOverlay" class="supplier-lookup-overlay" aria-hidden="true">
+    <div class="supplier-lookup-dialog erp-modal" role="dialog" aria-modal="true" aria-label="Select supplier">
+        <iframe id="supplierLookupFrame" title="Supplier Lookup" src="about:blank"></iframe>
+    </div>
+</div>
+
+<div id="supplierLoadingOverlay" class="supplier-loading-overlay" role="status" aria-live="polite" aria-hidden="true">
+    <div class="supplier-loading-card">
+        <div class="supplier-loading-spinner" aria-hidden="true"></div>
+        <h2 class="supplier-loading-title">Please wait</h2>
+        <p id="supplierLoadingMessage" class="supplier-loading-message">Loading suppliers...</p>
+    </div>
+</div>
+
+<script src="js/supplier.js?v=6"></script>

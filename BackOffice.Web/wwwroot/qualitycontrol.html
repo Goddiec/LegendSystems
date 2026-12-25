@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quality Control Management | IQora</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy2: #243d63;
+            --gold: #c99535;
+            --bg: #f2f5f9;
+            --white: #fff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #718096;
+            --green: #16845b;
+            --red: #c74755;
+            --amber: #b7791f;
+            --purple: #7457c5;
+            --shadow: 0 4px 16px rgba(23,43,77,.06)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 12px "Segoe UI",Arial,sans-serif
+        }
+
+        button, input, select, textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .shell {
+            max-width: 1600px;
+            margin: auto;
+            padding: 18px
+        }
+
+        .page-head {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 17px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 14px
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.25px;
+            text-transform: uppercase;
+            margin-bottom: 5px
+        }
+
+        .page-head h1 {
+            font-size: 21px;
+            margin: 0;
+            color: var(--navy);
+            font-weight: 700
+        }
+
+        .sub {
+            color: var(--muted);
+            margin-top: 5px
+        }
+
+        .head-right {
+            display: flex;
+            align-items: center;
+            gap: 9px
+        }
+
+        .status {
+            background: #e8f5ef;
+            color: var(--green);
+            padding: 7px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 11px
+        }
+
+        .btn {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--navy);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-weight: 650;
+            min-height: 31px
+        }
+
+            .btn:hover {
+                border-color: #aebed1;
+                background: #f8fafc
+            }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: #fff
+            }
+
+            .btn.gold {
+                background: var(--gold);
+                border-color: var(--gold);
+                color: #fff
+            }
+
+            .btn.danger {
+                color: var(--red)
+            }
+
+            .btn.small {
+                padding: 5px 8px;
+                min-height: 25px;
+                font-size: 11px
+            }
+
+        .tabs {
+            display: flex;
+            gap: 3px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 5px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+            overflow: auto
+        }
+
+        .tab {
+            border: 0;
+            background: transparent;
+            color: #64748b;
+            padding: 10px 13px;
+            border-radius: 6px;
+            white-space: nowrap;
+            font-weight: 650
+        }
+
+            .tab.active {
+                background: var(--navy);
+                color: #fff
+            }
+
+        .view {
+            display: none
+        }
+
+            .view.active {
+                display: block
+            }
+
+        .grid {
+            display: grid;
+            gap: 12px
+        }
+
+        .kpis {
+            grid-template-columns: repeat(5,minmax(0,1fr));
+            margin-bottom: 13px
+        }
+
+        .kpi, .panel {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: var(--shadow)
+        }
+
+        .kpi {
+            padding: 13px 15px
+        }
+
+        .kpi-label {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 600
+        }
+
+        .kpi-value {
+            font-size: 23px;
+            color: var(--navy);
+            font-weight: 750;
+            margin: 7px 0 4px
+        }
+
+        .kpi-note {
+            font-size: 10px;
+            color: var(--muted)
+        }
+
+        .up {
+            color: var(--green)
+        }
+
+        .down {
+            color: var(--red)
+        }
+
+        .panel {
+            padding: 14px;
+            margin-bottom: 13px
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px
+        }
+
+        .panel-title {
+            font-size: 13px;
+            font-weight: 750;
+            color: var(--navy)
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .two {
+            grid-template-columns: 1.25fr 1fr
+        }
+
+        .three {
+            grid-template-columns: repeat(3,minmax(0,1fr))
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 11px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 130px
+        }
+
+            .field label {
+                font-size: 10px;
+                color: #64748b;
+                font-weight: 700
+            }
+
+            .field input, .field select, .field textarea, .search {
+                border: 1px solid #d7e0eb;
+                border-radius: 6px;
+                background: #fff;
+                padding: 7px 9px;
+                min-height: 32px;
+                color: var(--text);
+                outline: none
+            }
+
+                .field input:focus, .field select:focus, .field textarea:focus, .search:focus {
+                    border-color: #7189aa;
+                    box-shadow: 0 0 0 2px #e8eef6
+                }
+
+            .field textarea {
+                min-height: 70px;
+                resize: vertical
+            }
+
+        .search {
+            min-width: 220px
+        }
+
+        .table-wrap {
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 7px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap
+        }
+
+        th {
+            background: #f5f7fa;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: .35px;
+            font-size: 9px;
+            text-align: left;
+            padding: 10px 9px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        td {
+            padding: 10px 9px;
+            border-bottom: 1px solid #edf1f5;
+            font-size: 11px
+        }
+
+        tbody tr:hover {
+            background: #f9fbfd
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0
+        }
+
+        .pill {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 4px 8px;
+            font-size: 10px;
+            font-weight: 700;
+            background: #eef2f7;
+            color: #536276
+        }
+
+            .pill.pass, .pill.approved, .pill.closed {
+                background: #e7f5ee;
+                color: var(--green)
+            }
+
+            .pill.fail, .pill.rejected, .pill.overdue {
+                background: #fdecef;
+                color: var(--red)
+            }
+
+            .pill.pending, .pill.review, .pill.hold {
+                background: #fff4df;
+                color: #9a6700
+            }
+
+            .pill.progress, .pill.open {
+                background: #eaf0fa;
+                color: #365b91
+            }
+
+            .pill.info {
+                background: #f0eefe;
+                color: var(--purple)
+            }
+
+        .bar-row {
+            display: grid;
+            grid-template-columns: 115px 1fr 35px;
+            gap: 9px;
+            align-items: center;
+            margin: 13px 0
+        }
+
+        .bar-track {
+            height: 9px;
+            background: #edf1f5;
+            border-radius: 20px;
+            overflow: hidden
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 20px;
+            background: var(--navy2)
+        }
+
+            .bar-fill.green {
+                background: var(--green)
+            }
+
+            .bar-fill.gold {
+                background: var(--gold)
+            }
+
+            .bar-fill.red {
+                background: var(--red)
+            }
+
+            .bar-fill.purple {
+                background: var(--purple)
+            }
+
+        .metric {
+            font-weight: 700;
+            text-align: right
+        }
+
+        .empty {
+            padding: 25px;
+            text-align: center;
+            color: var(--muted)
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 10px
+        }
+
+            .form-grid .wide {
+                grid-column: 1/-1
+            }
+
+        .actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            margin-top: 12px
+        }
+
+        .checkline {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #526176
+        }
+
+            .checkline input {
+                accent-color: var(--navy)
+            }
+
+        .inspection-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 9px
+        }
+
+            .inspection-card h3 {
+                font-size: 12px;
+                margin: 0 0 6px;
+                color: var(--navy)
+            }
+
+            .inspection-card p {
+                margin: 4px 0;
+                color: var(--muted)
+            }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15,23,42,.45);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            z-index: 20
+        }
+
+            .modal-backdrop.show {
+                display: flex
+            }
+
+        .modal {
+
+
+            overflow: auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px #0f172a44;
+            padding: 18px
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px
+        }
+
+            .modal-head h2 {
+                font-size: 16px;
+                color: var(--navy);
+                margin: 0
+            }
+
+        .close {
+            border: 0;
+            background: #f1f4f8;
+            border-radius: 6px;
+            padding: 6px 9px
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: var(--navy);
+            color: white;
+            padding: 11px 15px;
+            border-radius: 7px;
+            box-shadow: var(--shadow);
+            display: none;
+            z-index: 30
+        }
+
+            .toast.show {
+                display: block
+            }
+
+        .small-note {
+            font-size: 10px;
+            color: var(--muted);
+            line-height: 1.5
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 9px
+        }
+
+        .detail-box {
+            background: #f7f9fc;
+            padding: 10px;
+            border-radius: 7px
+        }
+
+            .detail-box label {
+                display: block;
+                color: var(--muted);
+                font-size: 9px;
+                margin-bottom: 5px
+            }
+
+            .detail-box strong {
+                color: var(--navy);
+                font-size: 12px
+            }
+
+        @media(max-width:1000px) {
+            .kpis {
+                grid-template-columns: repeat(3,1fr)
+            }
+
+            .two {
+                grid-template-columns: 1fr
+            }
+
+            .three {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:650px) {
+            .shell {
+                padding: 10px
+            }
+
+            .page-head {
+                padding: 14px;
+                align-items: flex-start
+            }
+
+                .page-head h1 {
+                    font-size: 18px
+                }
+
+            .head-right {
+                flex-direction: column;
+                align-items: flex-end
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2,1fr)
+            }
+
+            .kpi-value {
+                font-size: 20px
+            }
+
+            .three {
+                grid-template-columns: 1fr
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .tabs {
+                margin-left: -1px;
+                margin-right: -1px
+            }
+
+            .search {
+                min-width: 100%;
+                width: 100%
+            }
+
+            .toolbar .field {
+                flex: 1;
+                min-width: 120px
+            }
+        }
+
+        @media(max-width:390px) {
+            .form-grid {
+                grid-template-columns: 1fr
+            }
+
+            .kpis {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .page-head {
+                flex-direction: column
+            }
+
+            .head-right {
+                width: 100%;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff
+            }
+
+            .shell {
+                padding: 0
+            }
+
+            .tabs, .head-right, .toolbar button, .actions, .btn {
+                display: none !important
+            }
+
+            .view {
+                display: block !important
+            }
+
+            .panel, .kpi {
+                box-shadow: none;
+                break-inside: avoid
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div class="shell">
+        <header class="page-head">
+            <div><div class="eyebrow">Manufacturing · Operations</div><h1>Quality Control Management</h1><div class="sub">Manage inspections, non-conformances, corrective actions and quality performance.</div></div>
+            <div class="head-right"><span class="status">● Quality system active</span><button class="btn" onclick="window.print()">Print</button><button class="btn" onclick="toast('Close action can be connected to your BackOffice navigation.')">✕ Close</button></div>
+        </header>
+        <nav class="tabs" id="tabs">
+            <button class="tab active" data-view="overview">Overview</button><button class="tab" data-view="inspections">Inspections</button><button class="tab" data-view="nonconformance">Non-Conformance</button><button class="tab" data-view="corrective">Corrective Actions</button><button class="tab" data-view="checklists">Inspection Plans</button><button class="tab" data-view="suppliers">Supplier Quality</button><button class="tab" data-view="reports">Reports</button><button class="tab" data-view="settings">Quality Setup</button>
+        </nav>
+
+        <section class="view active" id="overview">
+            <div class="grid kpis">
+                <div class="kpi"><div class="kpi-label">Inspections this month</div><div class="kpi-value" id="kpiInspections">248</div><div class="kpi-note"><span class="up">↑ 8.4%</span> vs previous month</div></div>
+                <div class="kpi"><div class="kpi-label">First-pass yield</div><div class="kpi-value">96.2%</div><div class="kpi-note"><span class="up">↑ 1.7%</span> quality trend</div></div>
+                <div class="kpi"><div class="kpi-label">Open non-conformances</div><div class="kpi-value" id="kpiNC">12</div><div class="kpi-note"><span class="down">4 overdue</span> require attention</div></div>
+                <div class="kpi"><div class="kpi-label">Pending inspections</div><div class="kpi-value" id="kpiPending">18</div><div class="kpi-note">Across production and receiving</div></div>
+                <div class="kpi"><div class="kpi-label">Supplier acceptance</div><div class="kpi-value">98.1%</div><div class="kpi-note"><span class="up">↑ 0.6%</span> incoming material</div></div>
+            </div>
+            <div class="grid two">
+                <div class="panel">
+                    <div class="panel-head"><div class="panel-title">Inspection results</div><span class="muted">Current month</span></div>
+                    <div class="bar-row"><span>Passed</span><div class="bar-track"><div class="bar-fill green" style="width:88%"></div></div><span class="metric">218</span></div>
+                    <div class="bar-row"><span>Failed</span><div class="bar-track"><div class="bar-fill red" style="width:8%"></div></div><span class="metric">19</span></div>
+                    <div class="bar-row"><span>On hold</span><div class="bar-track"><div class="bar-fill gold" style="width:4%"></div></div><span class="metric">11</span></div>
+                    <div class="small-note">Illustrative dashboard figures. Percentages are based on sample inspection totals.</div>
+                </div>
+                <div class="panel">
+                    <div class="panel-head"><div class="panel-title">Non-conformance by category</div><span class="muted">Open items</span></div>
+                    <div class="bar-row"><span>Dimensional</span><div class="bar-track"><div class="bar-fill purple" style="width:75%"></div></div><span class="metric">5</span></div>
+                    <div class="bar-row"><span>Material</span><div class="bar-track"><div class="bar-fill gold" style="width:60%"></div></div><span class="metric">4</span></div>
+                    <div class="bar-row"><span>Workmanship</span><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div><span class="metric">2</span></div>
+                    <div class="bar-row"><span>Documentation</span><div class="bar-track"><div class="bar-fill red" style="width:15%"></div></div><span class="metric">1</span></div>
+                </div>
+            </div>
+            <div class="panel">
+                <div class="panel-head"><div class="panel-title">Recent quality activity</div><button class="btn small" onclick="switchTab('inspections')">View inspections</button></div>
+                <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Inspection</th><th>Item / Product</th><th>Source</th><th>Inspector</th><th>Date</th><th>Result</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+            </div>
+            <div class="grid three">
+                <div class="panel"><div class="panel-title">Due today</div><div class="kpi-value">7</div><div class="small-note">Incoming goods, in-process checks and final inspections.</div><button class="btn small" style="margin-top:10px" onclick="switchTab('inspections')">Open inspection queue</button></div>
+                <div class="panel"><div class="panel-title">Corrective actions</div><div class="kpi-value">6</div><div class="small-note">Actions awaiting implementation or effectiveness review.</div><button class="btn small" style="margin-top:10px" onclick="switchTab('corrective')">Review actions</button></div>
+                <div class="panel"><div class="panel-title">Supplier issues</div><div class="kpi-value">3</div><div class="small-note">Supplier-related issues currently being investigated.</div><button class="btn small" style="margin-top:10px" onclick="switchTab('suppliers')">View suppliers</button></div>
+            </div>
+        </section>
+
+        <section class="view" id="inspections">
+            <div class="panel">
+                <div class="panel-head"><div><div class="panel-title">Inspection Register</div><div class="small-note">Record and track quality checks at receiving, during production and before dispatch.</div></div><button class="btn primary" onclick="openModal('inspectionModal')">＋ New Inspection</button></div>
+                <div class="toolbar"><input class="search" id="inspectionSearch" placeholder="Search reference, item, inspector..." oninput="renderInspections()"><select id="inspectionType" onchange="renderInspections()"><option value="">All inspection types</option><option>Incoming</option><option>In-process</option><option>Final</option><option>First article</option><option>Re-inspection</option></select><select id="inspectionStatus" onchange="renderInspections()"><option value="">All results</option><option>Passed</option><option>Failed</option><option>On hold</option><option>Pending</option></select><button class="btn" onclick="exportCSV('inspections')">Export CSV</button></div>
+                <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Date</th><th>Type</th><th>Item / Product</th><th>Lot / Batch</th><th>Source / Order</th><th>Inspector</th><th>Sample Qty</th><th>Result</th><th>Action</th></tr></thead><tbody id="inspectionRows"></tbody></table></div>
+            </div>
+            <div class="panel"><div class="panel-head"><div class="panel-title">Inspection workflow</div></div><div class="grid three"><div class="detail-box"><strong>1 · Select source</strong><div class="small-note">Purchase receipt, production order, finished goods or dispatch.</div></div><div class="detail-box"><strong>2 · Record measurements</strong><div class="small-note">Use the applicable inspection plan and acceptance limits.</div></div><div class="detail-box"><strong>3 · Decide disposition</strong><div class="small-note">Pass, fail, hold, quarantine or send for re-inspection.</div></div></div></div>
+        </section>
+
+        <section class="view" id="nonconformance">
+            <div class="panel">
+                <div class="panel-head"><div><div class="panel-title">Non-Conformance Register (NCR)</div><div class="small-note">Capture defects, contain affected stock and track disposition to closure.</div></div><button class="btn primary" onclick="openModal('ncrModal')">＋ Raise NCR</button></div>
+                <div class="toolbar"><input class="search" id="ncrSearch" placeholder="Search NCR, item, description..." oninput="renderNCR()"><select id="ncrSeverity" onchange="renderNCR()"><option value="">All severities</option><option>Critical</option><option>Major</option><option>Minor</option></select><select id="ncrStatus" onchange="renderNCR()"><option value="">All statuses</option><option>Open</option><option>Under Investigation</option><option>Disposition</option><option>Closed</option></select><button class="btn" onclick="exportCSV('ncr')">Export CSV</button></div>
+                <div class="table-wrap"><table><thead><tr><th>NCR No.</th><th>Date</th><th>Origin</th><th>Item / Product</th><th>Defect description</th><th>Severity</th><th>Qty affected</th><th>Owner</th><th>Status</th><th>Action</th></tr></thead><tbody id="ncrRows"></tbody></table></div>
+            </div>
+            <div class="panel"><div class="panel-head"><div class="panel-title">Disposition guidance</div></div><div class="grid three"><div class="detail-box"><strong>Use as-is</strong><div class="small-note">Only with documented technical approval and any required concession.</div></div><div class="detail-box"><strong>Rework / repair</strong><div class="small-note">Define rework instructions and require re-inspection before release.</div></div><div class="detail-box"><strong>Scrap / return</strong><div class="small-note">Record quantity, stock movement, supplier return or authorised write-off.</div></div></div></div>
+        </section>
+
+        <section class="view" id="corrective">
+            <div class="panel">
+                <div class="panel-head"><div><div class="panel-title">Corrective & Preventive Actions (CAPA)</div><div class="small-note">Assign root-cause investigations, actions, due dates and effectiveness checks.</div></div><button class="btn primary" onclick="openModal('capaModal')">＋ New Action</button></div>
+                <div class="toolbar"><input class="search" id="capaSearch" placeholder="Search action, NCR, owner..." oninput="renderCAPA()"><select id="capaStatus" onchange="renderCAPA()"><option value="">All statuses</option><option>Open</option><option>In Progress</option><option>Verification</option><option>Closed</option></select><button class="btn" onclick="exportCSV('capa')">Export CSV</button></div>
+                <div class="table-wrap"><table><thead><tr><th>Action No.</th><th>Linked NCR</th><th>Root cause</th><th>Corrective / Preventive action</th><th>Owner</th><th>Due date</th><th>Status</th><th>Effectiveness</th><th>Action</th></tr></thead><tbody id="capaRows"></tbody></table></div>
+            </div>
+            <div class="panel"><div class="panel-title">CAPA lifecycle</div><div class="grid three"><div class="detail-box"><strong>Investigate</strong><div class="small-note">Containment, evidence collection and root-cause analysis (5 Whys / fishbone).</div></div><div class="detail-box"><strong>Implement</strong><div class="small-note">Assign accountable owner, target date and implementation evidence.</div></div><div class="detail-box"><strong>Verify</strong><div class="small-note">Confirm the action prevents recurrence before formally closing.</div></div></div></div>
+        </section>
+
+        <section class="view" id="checklists">
+            <div class="panel">
+                <div class="panel-head"><div><div class="panel-title">Inspection Plans & Checklists</div><div class="small-note">Define characteristics, tolerances, sampling and acceptance criteria by item or process.</div></div><button class="btn primary" onclick="openModal('planModal')">＋ Create Inspection Plan</button></div>
+                <div class="toolbar"><input class="search" id="planSearch" placeholder="Search plan, item, process..." oninput="renderPlans()"><select id="planType" onchange="renderPlans()"><option value="">All plan types</option><option>Incoming</option><option>In-process</option><option>Final</option></select></div>
+                <div class="table-wrap"><table><thead><tr><th>Plan Code</th><th>Description</th><th>Item / Process</th><th>Type</th><th>Sampling</th><th>Characteristics</th><th>Revision</th><th>Status</th><th>Action</th></tr></thead><tbody id="planRows"></tbody></table></div>
+            </div>
+            <div class="panel"><div class="panel-title">Typical inspection characteristics</div><div class="grid three"><div class="detail-box"><strong>Dimensional</strong><div class="small-note">Length, width, thickness, diameter, tolerance and measurement unit.</div></div><div class="detail-box"><strong>Visual / workmanship</strong><div class="small-note">Surface finish, colour, weld quality, damage and appearance.</div></div><div class="detail-box"><strong>Material / functional</strong><div class="small-note">Material grade, certificate, strength, operation and performance.</div></div></div></div>
+        </section>
+
+        <section class="view" id="suppliers">
+            <div class="panel">
+                <div class="panel-head"><div><div class="panel-title">Supplier Quality Performance</div><div class="small-note">Monitor incoming inspection outcomes, rejection rates and supplier corrective requests.</div></div><button class="btn" onclick="exportCSV('suppliers')">Export CSV</button></div>
+                <div class="toolbar"><input class="search" id="supplierSearch" placeholder="Search supplier..." oninput="renderSuppliers()"><select id="supplierRating" onchange="renderSuppliers()"><option value="">All performance</option><option>Preferred</option><option>Monitor</option><option>At Risk</option></select></div>
+                <div class="table-wrap"><table><thead><tr><th>Supplier</th><th>Inspections</th><th>Accepted</th><th>Rejected</th><th>Acceptance Rate</th><th>Open NCRs</th><th>Performance</th><th>Action</th></tr></thead><tbody id="supplierRows"></tbody></table></div>
+            </div>
+        </section>
+
+        <section class="view" id="reports">
+            <div class="panel">
+                <div class="panel-head"><div><div class="panel-title">Quality Reports</div><div class="small-note">Select a report to export the sample register data for review.</div></div><button class="btn" onclick="window.print()">Print report view</button></div>
+                <div class="grid three">
+                    <div class="inspection-card"><h3>Inspection Summary</h3><p>Inspection volumes, pass/fail rates and results by inspection type.</p><button class="btn small" onclick="exportCSV('inspections')">Export data</button></div>
+                    <div class="inspection-card"><h3>Non-Conformance Analysis</h3><p>NCR trends by category, severity, origin, product and disposition.</p><button class="btn small" onclick="exportCSV('ncr')">Export data</button></div>
+                    <div class="inspection-card"><h3>CAPA Effectiveness</h3><p>Open actions, overdue actions, closure lead time and recurrence.</p><button class="btn small" onclick="exportCSV('capa')">Export data</button></div>
+                    <div class="inspection-card"><h3>Supplier Scorecard</h3><p>Incoming acceptance rates and supplier issue history.</p><button class="btn small" onclick="exportCSV('suppliers')">Export data</button></div>
+                    <div class="inspection-card"><h3>First Pass Yield</h3><p>Good units accepted without rework or repeat inspection.</p><button class="btn small" onclick="toast('Report preview is based on illustrative sample figures.')">View report</button></div>
+                    <div class="inspection-card"><h3>Cost of Poor Quality</h3><p>Scrap, rework, returns, concessions and inspection costs.</p><button class="btn small" onclick="toast('Connect cost categories and GL postings to calculate this report.')">View report</button></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="view" id="settings">
+            <div class="grid two">
+                <div class="panel">
+                    <div class="panel-head"><div class="panel-title">Quality Parameters</div><button class="btn primary" onclick="saveSettings()">Save settings</button></div>
+                    <div class="form-grid">
+                        <div class="field"><label>NCR numbering prefix</label><input id="setNcr" value="NCR-"></div><div class="field"><label>Inspection numbering prefix</label><input id="setInsp" value="QC-"></div><div class="field"><label>CAPA numbering prefix</label><input id="setCapa" value="CAPA-"></div>
+                        <div class="field"><label>Default sample size</label><input id="setSample" type="number" min="1" value="5"></div><div class="field"><label>Default inspection frequency</label><select id="setFrequency"><option>Per receipt / batch</option><option>Per production order</option><option>Hourly</option><option>Daily</option></select></div><div class="field"><label>Require NCR for failed inspection</label><select id="setRequireNcr"><option>Yes</option><option>No</option></select></div>
+                    </div>
+                    <p class="small-note">These settings are held in this browser demo only. Production settings should be stored and audited by ApexAPI.</p>
+                </div>
+                <div class="panel">
+                    <div class="panel-title">Quality master data</div>
+                    <div class="inspection-card"><h3>Defect Categories</h3><p>Dimensional · Material · Workmanship · Visual · Documentation · Functional</p></div>
+                    <div class="inspection-card"><h3>Severity Levels</h3><p>Critical · Major · Minor</p></div>
+                    <div class="inspection-card"><h3>Inspection Dispositions</h3><p>Accept · Reject · Hold · Rework · Repair · Use as-is · Scrap · Return to supplier</p></div>
+                    <div class="inspection-card"><h3>Approval Controls</h3><p>Define who may release held stock, approve concessions, close NCRs and verify CAPA effectiveness.</p></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Inspection modal -->
+    <div class="modal-backdrop" id="inspectionModal">
+        <div class="modal erp-modal">
+            <div class="modal-head"><h2>New Quality Inspection</h2><button class="close" onclick="closeModal('inspectionModal')">✕</button></div>
+            <form id="inspectionForm">
+                <div class="form-grid">
+                    <div class="field"><label>Inspection type *</label><select name="type" required><option>Incoming</option><option>In-process</option><option>Final</option><option>First article</option><option>Re-inspection</option></select></div>
+                    <div class="field"><label>Inspection date *</label><input type="date" name="date" required></div>
+                    <div class="field"><label>Item code *</label><input name="item" required placeholder="e.g. RM-001"></div>
+                    <div class="field"><label>Item description</label><input name="description" placeholder="Product / material description"></div>
+                    <div class="field"><label>Lot / Batch number</label><input name="batch"></div>
+                    <div class="field"><label>Source / Order reference</label><input name="source" placeholder="PO / GRV / Production order"></div>
+                    <div class="field"><label>Inspector *</label><input name="inspector" required></div>
+                    <div class="field"><label>Sample quantity *</label><input type="number" name="qty" min="1" required value="1"></div>
+                    <div class="field"><label>Result *</label><select name="result"><option>Pending</option><option>Passed</option><option>Failed</option><option>On hold</option></select></div>
+                    <div class="field"><label>Inspection plan</label><input name="plan" placeholder="Plan code / revision"></div>
+                    <div class="field"><label>Disposition</label><select name="disposition"><option>Not applicable</option><option>Accept</option><option>Reject</option><option>Hold</option><option>Rework</option><option>Re-inspection</option></select></div>
+                    <div class="field"><label>Measured / accepted quantity</label><input type="number" name="accepted" min="0" value="0"></div>
+                    <div class="field wide"><label>Observations / measurements</label><textarea name="notes" placeholder="Record measured values, tolerance, findings and evidence reference..."></textarea></div>
+                </div><div class="actions"><button type="button" class="btn" onclick="closeModal('inspectionModal')">Cancel</button><button class="btn primary">Save Inspection</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- NCR modal -->
+    <div class="modal-backdrop" id="ncrModal">
+        <div class="modal erp-modal">
+            <div class="modal-head"><h2>Raise Non-Conformance Report</h2><button class="close" onclick="closeModal('ncrModal')">✕</button></div>
+            <form id="ncrForm">
+                <div class="form-grid">
+                    <div class="field"><label>Date *</label><input type="date" name="date" required></div><div class="field"><label>Origin *</label><select name="origin"><option>Incoming</option><option>Production</option><option>Final inspection</option><option>Customer complaint</option><option>Supplier</option><option>Internal audit</option></select></div><div class="field"><label>Item / Product *</label><input name="item" required></div>
+                    <div class="field"><label>Linked inspection / order</label><input name="source"></div><div class="field"><label>Defect category</label><select name="category"><option>Dimensional</option><option>Material</option><option>Workmanship</option><option>Visual</option><option>Documentation</option><option>Functional</option></select></div><div class="field"><label>Severity *</label><select name="severity"><option>Minor</option><option>Major</option><option>Critical</option></select></div>
+                    <div class="field"><label>Quantity affected *</label><input type="number" name="qty" min="1" value="1" required></div><div class="field"><label>Assigned owner *</label><input name="owner" required></div><div class="field"><label>Target date</label><input type="date" name="due"></div>
+                    <div class="field wide"><label>Defect description *</label><textarea name="description" required placeholder="Describe the requirement, actual condition and evidence..."></textarea></div><div class="field wide"><label>Immediate containment</label><textarea name="containment" placeholder="Quarantine, identify affected lots, stop process, notify supplier..."></textarea></div>
+                </div><div class="actions"><button type="button" class="btn" onclick="closeModal('ncrModal')">Cancel</button><button class="btn primary">Create NCR</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CAPA modal -->
+    <div class="modal-backdrop" id="capaModal">
+        <div class="modal erp-modal">
+            <div class="modal-head"><h2>New Corrective / Preventive Action</h2><button class="close" onclick="closeModal('capaModal')">✕</button></div>
+            <form id="capaForm">
+                <div class="form-grid">
+                    <div class="field"><label>Linked NCR</label><select name="ncr" id="capaNcrSelect"></select></div><div class="field"><label>Action type</label><select name="type"><option>Corrective</option><option>Preventive</option><option>Improvement</option></select></div><div class="field"><label>Owner *</label><input name="owner" required></div>
+                    <div class="field"><label>Due date *</label><input type="date" name="due" required></div><div class="field"><label>Status</label><select name="status"><option>Open</option><option>In Progress</option><option>Verification</option></select></div><div class="field"><label>Effectiveness</label><select name="effectiveness"><option>Not checked</option><option>Effective</option><option>Ineffective</option></select></div>
+                    <div class="field wide"><label>Root cause *</label><textarea name="root" required placeholder="Document verified root cause, not only the observed symptom..."></textarea></div><div class="field wide"><label>Corrective / preventive action *</label><textarea name="action" required placeholder="Define action, responsible person and objective evidence..."></textarea></div>
+                </div><div class="actions"><button type="button" class="btn" onclick="closeModal('capaModal')">Cancel</button><button class="btn primary">Save Action</button></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Plan modal -->
+    <div class="modal-backdrop" id="planModal">
+        <div class="modal erp-modal">
+            <div class="modal-head"><h2>Create Inspection Plan</h2><button class="close" onclick="closeModal('planModal')">✕</button></div>
+            <form id="planForm">
+                <div class="form-grid">
+                    <div class="field"><label>Plan code *</label><input name="code" required placeholder="IP-001"></div><div class="field"><label>Inspection type *</label><select name="type"><option>Incoming</option><option>In-process</option><option>Final</option></select></div><div class="field"><label>Revision</label><input name="revision" value="A"></div>
+                    <div class="field"><label>Item / Process *</label><input name="item" required></div><div class="field"><label>Sampling method</label><select name="sampling"><option>100% inspection</option><option>Sample of 5</option><option>Sample of 10</option><option>Per approved sampling plan</option></select></div><div class="field"><label>Status</label><select name="status"><option>Active</option><option>Draft</option><option>Obsolete</option></select></div>
+                    <div class="field wide"><label>Description *</label><input name="description" required></div><div class="field wide"><label>Inspection characteristics / acceptance criteria *</label><textarea name="characteristics" required placeholder="Characteristic | unit | lower limit | upper limit | method"></textarea></div>
+                </div><div class="actions"><button type="button" class="btn" onclick="closeModal('planModal')">Cancel</button><button class="btn primary">Save Inspection Plan</button></div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script>const inspections=[
+{ref:'QC-00248',date:'2026-11-09',type:'Final',item:'FG-1008 · Steel Frame Assembly',batch:'B-261109-04',source:'PROD-00481',inspector:'L. Moyo',qty:12,result:'Passed',notes:'Dimensions and weld visual check within specification.'},
+{ref:'QC-00247',date:'2026-11-09',type:'Incoming',item:'RM-0042 · Galvanised Sheet',batch:'LOT-88214',source:'GRV-00192',inspector:'T. Ndlovu',qty:20,result:'On hold',notes:'Certificate of conformity pending.'},
+{ref:'QC-00246',date:'2026-11-08',type:'In-process',item:'SF-220 · Support Bracket',batch:'B-261108-02',source:'PROD-00477',inspector:'L. Moyo',qty:8,result:'Failed',notes:'Hole position outside specified tolerance.'},
+{ref:'QC-00245',date:'2026-11-08',type:'Incoming',item:'RM-0015 · Fasteners M12',batch:'LOT-77120',source:'GRV-00188',inspector:'P. Dube',qty:50,result:'Passed',notes:'Visual and thread checks passed.'},
+{ref:'QC-00244',date:'2026-11-07',type:'First article',item:'FG-1012 · Mounting Plate',batch:'FA-0112',source:'PROD-00472',inspector:'T. Ndlovu',qty:3,result:'Passed',notes:'First article accepted.'},
+{ref:'QC-00243',date:'2026-11-07',type:'Final',item:'FG-1004 · Channel Section',batch:'B-261107-01',source:'PROD-00469',inspector:'P. Dube',qty:15,result:'Pending',notes:'Awaiting final measurement.'}
+];
+const ncrs=[
+{ref:'NCR-00128',date:'2026-11-08',origin:'Production',item:'SF-220 · Support Bracket',description:'Hole position outside tolerance',severity:'Major',qty:8,owner:'L. Moyo',status:'Under Investigation',due:'2026-11-12'},
+{ref:'NCR-00127',date:'2026-11-07',origin:'Incoming',item:'RM-0042 · Galvanised Sheet',description:'Supplier material certificate missing',severity:'Minor',qty:20,owner:'T. Ndlovu',status:'Open',due:'2026-11-10'},
+{ref:'NCR-00126',date:'2026-11-05',origin:'Customer complaint',item:'FG-1001 · Frame Assembly',description:'Coating damage reported on delivery',severity:'Major',qty:2,owner:'P. Dube',status:'Disposition',due:'2026-11-08'},
+{ref:'NCR-00125',date:'2026-11-03',origin:'Production',item:'FG-1006 · Bracket Set',description:'Weld spatter and inconsistent finish',severity:'Minor',qty:14,owner:'L. Moyo',status:'Open',due:'2026-11-11'},
+{ref:'NCR-00124',date:'2026-10-30',origin:'Supplier',item:'RM-0021 · Fastener Kit',description:'Incorrect coating specification',severity:'Critical',qty:100,owner:'T. Ndlovu',status:'Under Investigation',due:'2026-11-04'}
+];
+const capas=[
+{ref:'CAPA-00061',ncr:'NCR-00128',root:'Fixture wear caused repeatable positional drift.',action:'Inspect fixture and introduce scheduled calibration checks.',owner:'L. Moyo',due:'2026-11-14',status:'In Progress',effectiveness:'Not checked'},
+{ref:'CAPA-00060',ncr:'NCR-00127',root:'Supplier documentation was not included in dispatch pack.',action:'Update supplier dispatch checklist and receiving verification.',owner:'T. Ndlovu',due:'2026-11-12',status:'Open',effectiveness:'Not checked'},
+{ref:'CAPA-00059',ncr:'NCR-00126',root:'Packaging protection was insufficient for transport handling.',action:'Trial protective separators and update packing standard.',owner:'P. Dube',due:'2026-11-10',status:'Verification',effectiveness:'Not checked'},
+{ref:'CAPA-00058',ncr:'NCR-00125',root:'Welding parameter variation between operators.',action:'Standardise parameter sheet and retrain production operators.',owner:'L. Moyo',due:'2026-11-06',status:'In Progress',effectiveness:'Not checked'}
+];
+const plans=[
+{code:'IP-001',description:'Galvanised sheet receiving inspection',item:'RM-0042 · Galvanised Sheet',type:'Incoming',sampling:'Sample of 10',chars:6,revision:'B',status:'Active'},
+{code:'IP-002',description:'Steel frame in-process weld inspection',item:'SF-220 · Support Bracket',type:'In-process',sampling:'Per approved sampling plan',chars:8,revision:'A',status:'Active'},
+{code:'IP-003',description:'Finished frame final inspection',item:'FG-1008 · Steel Frame Assembly',type:'Final',sampling:'100% inspection',chars:10,revision:'C',status:'Active'},
+{code:'IP-004',description:'Fastener dimensional and visual check',item:'RM-0015 · Fasteners M12',type:'Incoming',sampling:'Sample of 5',chars:5,revision:'A',status:'Active'}
+];
+const suppliers=[
+{name:'Metro Steel Supplies',inspections:64,accepted:63,rejected:1,ncr:1,rating:'Preferred'},
+{name:'Precision Fasteners SA',inspections:48,accepted:45,rejected:3,ncr:1,rating:'Monitor'},
+{name:'Industrial Coatings CC',inspections:37,accepted:34,rejected:3,ncr:1,rating:'At Risk'},
+{name:'National Sheet & Coil',inspections:52,accepted:52,rejected:0,ncr:0,rating:'Preferred'}
+];
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function pill(s){let c=({'Passed':'pass','Failed':'fail','On hold':'hold','Pending':'pending','Open':'open','Under Investigation':'progress','Disposition':'review','Closed':'closed','In Progress':'progress','Verification':'review','Critical':'fail','Major':'hold','Minor':'info','Preferred':'pass','Monitor':'hold','At Risk':'fail','Active':'pass','Draft':'pending','Obsolete':'fail'}[s]||'');return `<span class="pill ${c}">${esc(s)}</span>`}
+function switchTab(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.view)));
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function openModal(id){$(id).classList.add('show');const f=$(id).querySelector('form');if(f){const d=f.querySelector('[type=date]');if(d&&!d.value)d.value=new Date().toISOString().slice(0,10)}if(id==='capaModal')fillNcrSelect()}
+function closeModal(id){$(id).classList.remove('show')}
+function renderRecent(){$('recentRows').innerHTML=inspections.slice(0,5).map(x=>`<tr><td><b>${esc(x.ref)}</b></td><td>${esc(x.type)}</td><td>${esc(x.item)}</td><td>${esc(x.source)}</td><td>${esc(x.inspector)}</td><td>${esc(x.date)}</td><td>${pill(x.result)}</td></tr>`).join('')}
+function renderInspections(){let q=$('inspectionSearch').value.toLowerCase(),type=$('inspectionType').value,status=$('inspectionStatus').value;let rows=inspections.filter(x=>(!q||Object.values(x).join(' ').toLowerCase().includes(q))&&(!type||x.type===type)&&(!status||x.result===status));$('inspectionRows').innerHTML=rows.length?rows.map(x=>`<tr><td><b>${esc(x.ref)}</b></td><td>${esc(x.date)}</td><td>${esc(x.type)}</td><td>${esc(x.item)}</td><td>${esc(x.batch)}</td><td>${esc(x.source)}</td><td>${esc(x.inspector)}</td><td>${x.qty}</td><td>${pill(x.result)}</td><td><button class="btn small" onclick="viewInspection('${x.ref}')">View</button></td></tr>`).join(''):`<tr><td colspan="10" class="empty">No inspections match your filters.</td></tr>`}
+function renderNCR(){let q=$('ncrSearch').value.toLowerCase(),sev=$('ncrSeverity').value,st=$('ncrStatus').value;let rows=ncrs.filter(x=>(!q||Object.values(x).join(' ').toLowerCase().includes(q))&&(!sev||x.severity===sev)&&(!st||x.status===st));$('ncrRows').innerHTML=rows.length?rows.map(x=>`<tr><td><b>${esc(x.ref)}</b></td><td>${esc(x.date)}</td><td>${esc(x.origin)}</td><td>${esc(x.item)}</td><td>${esc(x.description)}</td><td>${pill(x.severity)}</td><td>${x.qty}</td><td>${esc(x.owner)}</td><td>${pill(x.status)}</td><td><button class="btn small" onclick="advanceNCR('${x.ref}')">Update</button></td></tr>`).join(''):`<tr><td colspan="10" class="empty">No non-conformances found.</td></tr>`}
+function renderCAPA(){let q=$('capaSearch').value.toLowerCase(),st=$('capaStatus').value;let rows=capas.filter(x=>(!q||Object.values(x).join(' ').toLowerCase().includes(q))&&(!st||x.status===st));$('capaRows').innerHTML=rows.length?rows.map(x=>`<tr><td><b>${esc(x.ref)}</b></td><td>${esc(x.ncr)}</td><td>${esc(x.root)}</td><td>${esc(x.action)}</td><td>${esc(x.owner)}</td><td>${esc(x.due)}</td><td>${pill(x.status)}</td><td>${pill(x.effectiveness)}</td><td><button class="btn small" onclick="advanceCAPA('${x.ref}')">Update</button></td></tr>`).join(''):`<tr><td colspan="9" class="empty">No actions found.</td></tr>`}
+function renderPlans(){let q=$('planSearch').value.toLowerCase(),type=$('planType').value;let rows=plans.filter(x=>(!q||Object.values(x).join(' ').toLowerCase().includes(q))&&(!type||x.type===type));$('planRows').innerHTML=rows.map(x=>`<tr><td><b>${esc(x.code)}</b></td><td>${esc(x.description)}</td><td>${esc(x.item)}</td><td>${esc(x.type)}</td><td>${esc(x.sampling)}</td><td>${x.chars}</td><td>${esc(x.revision)}</td><td>${pill(x.status)}</td><td><button class="btn small" onclick="toast('Plan detail: ${esc(x.code)} · ${esc(x.revision)}')">View</button></td></tr>`).join('')}
+function renderSuppliers(){let q=$('supplierSearch').value.toLowerCase(),rating=$('supplierRating').value;let rows=suppliers.filter(x=>x.name.toLowerCase().includes(q)&&(!rating||x.rating===rating));$('supplierRows').innerHTML=rows.map(x=>{let rate=(x.accepted/x.inspections*100).toFixed(1);return `<tr><td><b>${esc(x.name)}</b></td><td>${x.inspections}</td><td>${x.accepted}</td><td>${x.rejected}</td><td><b>${rate}%</b></td><td>${x.ncr}</td><td>${pill(x.rating)}</td><td><button class="btn small" onclick="toast('Supplier scorecard: ${esc(x.name)}')">Scorecard</button></td></tr>`}).join('')}
+function viewInspection(ref){let x=inspections.find(i=>i.ref===ref);toast(`${x.ref}: ${x.result} · ${x.notes}`)}
+function advanceNCR(ref){let x=ncrs.find(i=>i.ref===ref),states=['Open','Under Investigation','Disposition','Closed'];x.status=states[(states.indexOf(x.status)+1)%states.length];renderNCR();updateKPIs();toast(`${ref} status changed to ${x.status}`)}
+function advanceCAPA(ref){let x=capas.find(i=>i.ref===ref),states=['Open','In Progress','Verification','Closed'];x.status=states[(states.indexOf(x.status)+1)%states.length];if(x.status==='Closed')x.effectiveness='Effective';renderCAPA();toast(`${ref} status changed to ${x.status}`)}
+function updateKPIs(){$('kpiInspections').textContent=inspections.length+242;$('kpiNC').textContent=ncrs.filter(x=>x.status!=='Closed').length;$('kpiPending').textContent=inspections.filter(x=>x.result==='Pending'||x.result==='On hold').length+16}
+function fillNcrSelect(){$('capaNcrSelect').innerHTML='<option value="">Not linked</option>'+ncrs.map(x=>`<option>${esc(x.ref)}</option>`).join('')}
+function nextRef(prefix,arr){let max=arr.reduce((m,x)=>Math.max(m,parseInt((x.ref||x.code||'').replace(/\D/g,''))||0),0);return prefix+String(max+1).padStart(5,'0')}
+$('inspectionForm').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let x={ref:nextRef($('setInsp').value||'QC-',inspections),date:d.date,type:d.type,item:d.item+(d.description?' · '+d.description:''),batch:d.batch,source:d.source,inspector:d.inspector,qty:+d.qty,result:d.result,notes:d.notes};inspections.unshift(x);e.target.reset();closeModal('inspectionModal');renderInspections();renderRecent();updateKPIs();toast(`Inspection ${x.ref} saved in this demo.`)});
+$('ncrForm').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let x={ref:nextRef($('setNcr').value||'NCR-',ncrs),date:d.date,origin:d.origin,item:d.item,description:d.description,severity:d.severity,qty:+d.qty,owner:d.owner,status:'Open',due:d.due};ncrs.unshift(x);e.target.reset();closeModal('ncrModal');renderNCR();updateKPIs();toast(`NCR ${x.ref} created in this demo.`)});
+$('capaForm').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));let x={ref:nextRef($('setCapa').value||'CAPA-',capas),ncr:d.ncr||'—',root:d.root,action:d.action,owner:d.owner,due:d.due,status:d.status,effectiveness:d.effectiveness};capas.unshift(x);e.target.reset();closeModal('capaModal');renderCAPA();toast(`Action ${x.ref} created in this demo.`)});
+$('planForm').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target));plans.unshift({code:d.code,description:d.description,item:d.item,type:d.type,sampling:d.sampling,chars:d.characteristics.split('\\n').filter(Boolean).length||1,revision:d.revision,status:d.status});e.target.reset();closeModal('planModal');renderPlans();toast('Inspection plan saved in this demo.')});
+function exportCSV(type){let data=type==='inspections'?inspections:type==='ncr'?ncrs:type==='capa'?capas:suppliers;if(!data.length)return toast('No data to export.');let keys=Object.keys(data[0]),csv=[keys.join(','),...data.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\\r\\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='quality_'+type+'.csv';a.click();URL.revokeObjectURL(a.href)}
+function saveSettings(){toast('Quality settings saved for this browser demo only.')}
+document.querySelectorAll('.modal-backdrop').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+renderRecent();renderInspections();renderNCR();renderCAPA();renderPlans();renderSuppliers();updateKPIs();</script>
+</body>
+</html>

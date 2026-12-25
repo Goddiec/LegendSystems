@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+
+<html data-report-selector="financial" lang="en">
+<head>
+<script>
+(() => {
+ const page = location.pathname.split('/').pop().toLowerCase();
+ function key() {
+   let company = '', user = '';
+   try { const p = window.parent; const h = new Headers(p.getApiHeaders?.() || {}); company = h.get('X-Company') || p.BackOfficeConfig?.companyDatabase || localStorage.getItem('companyDatabase') || localStorage.getItem('selectedCompany') || ''; const token = (h.get('Authorization') || '').replace(/^Bearer\s+/i,''); if(token) { const claims=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); user=claims.sub || claims.nameid || claims.unique_name || ''; } } catch (_) {}
+   return 'backoffice.report.filters.v2:' + encodeURIComponent(company) + ':' + encodeURIComponent(user) + ':' + page;
+ }
+ let saved = {}; try { saved=JSON.parse(localStorage.getItem(key()) || '{}') || {}; } catch (_) {}
+ const touched = new Set(), applied = new WeakMap();
+ const controls = () => Array.from(document.querySelectorAll('input,select,textarea')).filter(e => (e.id || e.name) && !['hidden','password','file','button','submit','reset'].includes(e.type) && !/lookupterm|searchterm|searchtext|password|token/i.test(e.id || e.name));
+ const id = e => e.id || (e.name + (e.type==='radio' ? ':'+e.value : ''));
+ const now = new Date(); const today = [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+ function restore(initial=false) {
+   for(const e of controls()) {
+     const k=id(e); if(touched.has(k)) continue;
+     const has=Object.prototype.hasOwnProperty.call(saved,k), v=saved[k];
+     if(e.tagName==='SELECT') {
+       if(!has || !Array.from(e.options).some(o=>o.value===String(v) && !o.disabled)) continue;
+       if(e.value!==String(v)) e.value=String(v);
+     } else if(e.type==='checkbox'||e.type==='radio') {
+       if(has && !applied.has(e)) { const changed=e.checked!==Boolean(v); e.checked=Boolean(v); applied.set(e,true); if(changed) e.dispatchEvent(new Event('change',{bubbles:true})); }
+     } else if(e.type==='date'||e.type==='datetime-local') {
+       const value=has ? String(v) : (e.type==='date'?today:today+'T00:00'); if(e.value!==value) e.value=value;
+     } else if(has && !applied.has(e)) { e.value=String(v); applied.set(e,true); }
+   }
+ }
+ function save() { try { const state={}; for(const e of controls()) state[id(e)]=['checkbox','radio'].includes(e.type)?e.checked:e.value; localStorage.setItem(key(),JSON.stringify(state)); } catch (_) {} }
+ window.__reportSettingsPost = function(target, payload, ...args) {
+   const type=String(payload?.type || '');
+   const result=target.postMessage(payload,...args);
+   if(/^(BACKOFFICE_REPORT_REQUEST|BACKOFFICE_REPORT_PARAMETERS|BACKOFFICE_OPEN_REPORT|report-dialog:submit)$/.test(type)||/^BACKOFFICE_.*_SUBMIT$/.test(type)) save();
+   return result;
+ };
+ for(const event of ['input','change']) document.addEventListener(event,e=>{if(e.isTrusted && e.target.matches?.('input,select,textarea')) touched.add(id(e.target));},true);
+ function start(){ restore(true); let queued=false; new MutationObserver(()=>{if(!queued){queued=true;queueMicrotask(()=>{queued=false;restore();});}}).observe(document.body,{childList:true,subtree:true}); window.addEventListener('load',()=>restore()); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
+})();
+</script>
+<script src="../js/api-config.js?v=20261210-central-batch"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>Cashbook Details</title>
+<style>
+        :root {
+            --navy: #19345d;
+            --gold: #d6a12b;
+            --border: #c9d9ef;
+            --muted: #647b9a
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: auto;
+            min-height: 0;
+            overflow: hidden;
+            font-family: Arial,Helvetica,sans-serif;
+            background: transparent;
+            color: #243b5e
+        }
+
+        .page {
+            overflow: hidden
+        }
+
+        .dialog {
+            position: relative;
+            background: #fff;
+            border: 1px solid #e5d4a7;
+            border-top: 3px solid var(--gold);
+            border-radius: 13px;
+            padding: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column
+        }
+
+        .heading {
+            padding-bottom: 7px;
+            border-bottom: 1px solid #e4ebf4;
+            margin-bottom: 9px;
+            position: relative;
+            padding-right: 30px;
+            flex-shrink: 0
+        }
+
+            .heading h1 {
+                font-size: 13px;
+                line-height: 16px;
+                margin: 0;
+                font-weight: 700;
+                color: light-dark(var(--erp-text), var(--navy))
+            }
+
+            .heading p {
+                font-size: 9px;
+                color: var(--muted);
+                margin: 3px 0 0
+            }
+
+        .close {
+            position: absolute;
+            right: 0;
+            top: -1px;
+            width: 22px;
+            height: 22px;
+            min-width: 22px;
+            padding: 0;
+            border: 1px solid #d9e4f2;
+            border-radius: 6px;
+            background: #f7f9fc;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 14px;
+            cursor: pointer
+        }
+
+            .close:hover {
+                background: #eaf1fb
+            }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-height: 0
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: 105px minmax(0,1fr) minmax(0,1fr);
+            gap: 7px 8px;
+            align-items: center
+        }
+
+        .label {
+            font-size: 9px;
+            font-weight: 700;
+            color: #526b8c
+        }
+
+        .control {
+            width: 100%;
+            height: 26px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: #fff;
+            color: #304867;
+            padding: 0 9px;
+            font-size: 10px;
+            outline: none
+        }
+
+            .control:focus {
+                border-color: #89a9d4;
+                box-shadow: 0 0 0 2px #e9f1fb
+            }
+
+        .span2 {
+            grid-column: 2/4
+        }
+
+        .options {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin: 9px 0 0 105px
+        }
+
+        .check {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 10px;
+            color: #334e70;
+            white-space: nowrap
+        }
+
+            .check input {
+                width: 14px;
+                height: 14px;
+                margin: 0;
+                accent-color: #6557ef
+            }
+
+        .message {
+            display: none;
+            margin-top: 8px;
+            padding: 6px 8px;
+            border: 1px solid #f3b6b6;
+            border-radius: 6px;
+            background: #fff2f2;
+            color: #b42323;
+            font-size: 9px;
+            max-height: none;
+            overflow: hidden;
+            flex-shrink: 0
+        }
+
+            .message.show {
+                display: block
+            }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            padding-top: 6px;
+            padding-bottom: 2px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 5
+        }
+
+        .button {
+            height: 25px;
+            min-width: 92px;
+            padding: 0 15px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .ok {
+            border: 1px solid var(--navy);
+            background: var(--navy);
+            color: white
+        }
+
+            .ok:hover {
+                background: #203e6a
+            }
+
+        .cancel {
+            border: 1px solid #efdfba;
+            background: #fff8e9;
+            color: #805c12
+        }
+
+            .cancel:hover {
+                background: #fff0cf
+            }
+
+        @media(max-width:430px) {
+            .fields {
+                grid-template-columns: 75px minmax(0,1fr) minmax(0,1fr);
+                gap: 6px 5px
+            }
+
+            .options {
+                margin-left: 80px;
+                gap: 10px
+            }
+
+            .dialog {
+}
+        }
+    </style>
+<link href="/css/erp-theme.css?v=3" rel="stylesheet"/>
+<script src="/js/erp-theme.js?v=1"></script>
+
+
+<style>
+html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;overflow:hidden!important;scrollbar-gutter:auto!important;box-sizing:border-box!important;background:transparent!important}
+html body .page,html body .workspace{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;background:transparent!important}
+html body #boSelectorPanel{--bo-bg:#f8fafc;--bo-fg:#183153;--bo-field:#fff;--bo-border:#cbd8e7;position:fixed!important;inset:0!important;box-sizing:border-box!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:12px 18px 14px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--bo-bg)!important;color:var(--bo-fg)!important;display:flex!important;flex-direction:column!important;gap:0!important;overflow:auto!important;scrollbar-width:thin;scrollbar-gutter:auto!important;font:12px Arial,Helvetica,sans-serif!important}
+html[data-theme=dark] body #boSelectorPanel,body[data-theme=dark] #boSelectorPanel{--bo-bg:#172936;--bo-fg:#e3edf5;--bo-field:#223542;--bo-border:#354a59;color-scheme:dark}
+#boSelectorPanel *{box-sizing:border-box}
+#boSelectorPanel > :is(.top-accent,.accent),#boSelectorPanel .subtitle,#boSelectorPanel :is(.heading,.header,.card-heading) p{display:none!important}
+html body #boSelectorPanel .bo-heading{position:relative!important;display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important;min-height:30px!important;flex:0 0 auto!important;width:100%!important;margin:0 0 10px!important;padding:0 32px 8px!important;border:0!important;border-bottom:1px solid var(--bo-border)!important;background:transparent!important}
+#boSelectorPanel .bo-heading :is(h1,h2,.title,.heading){font-size:14px!important;font-weight:700!important;line-height:20px!important;text-transform:uppercase!important;color:var(--bo-fg)!important;margin:0!important;padding:0!important;border:0!important}
+#boSelectorPanel .bo-heading :is(.close,.close-button,.close-dialog){position:absolute!important;right:0!important;top:0!important;width:26px!important;height:26px!important;min-width:26px!important;padding:0!important;margin:0!important;background:var(--bo-field)!important;color:var(--bo-fg)!important;border:1px solid var(--bo-border)!important;border-radius:6px!important}
+html body #boSelectorPanel > :is(form,.form,.form-body){display:flex!important;flex-direction:column!important;flex:1 0 auto!important;min-height:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;gap:7px!important;overflow:visible!important}
+html body #boSelectorPanel :is(.grid,.fields,.form-grid,.row,.output){grid-template-columns:var(--bo-label,100px) minmax(0,1fr)!important;gap:7px 10px!important;align-items:center!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-height:30px!important;overflow:visible!important}
+#boSelectorPanel :is(.row,.output){display:grid!important}
+#boSelectorPanel :is(.label,.field-label){font-size:12px!important;color:var(--bo-fg)!important;margin:0!important;padding:0!important}
+#boSelectorPanel :is(.pair,.range,.controls){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;min-width:0!important;width:100%!important;max-width:none!important}
+html body #boSelectorPanel :is(select,input:not([type=checkbox]):not([type=radio]):not([type=hidden])){height:30px!important;min-height:30px!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;font-size:12px!important;background:var(--bo-field)!important;color:var(--bo-fg)!important;border:1px solid var(--bo-border)!important;border-radius:6px!important}
+html body #boSelectorPanel select[multiple]{height:76px!important;min-height:76px!important}
+html body #boSelectorPanel :is(input,select,button):is(:focus,:focus-visible){outline:none!important;box-shadow:none!important}
+#boSelectorPanel :is(input,select):focus-visible{border-color:#7895a8!important}
+#boSelectorPanel :is(.search-button,.searchBtn,.search-btn,.lookup,.searchbox button){height:26px!important;top:2px!important;color:var(--bo-fg)!important;background:var(--bo-field)!important}
+#boSelectorPanel :is(.check,.check-wrap,.checkbox-row,.checkboxRow){font-size:12px!important;color:var(--bo-fg)!important;white-space:normal!important}
+#boSelectorPanel :is(.checks,.options,.age-options){flex-wrap:wrap!important;gap:8px 12px!important}
+html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;flex:0 0 auto!important;gap:8px!important;width:100%!important;max-width:none!important;margin:auto 0 0!important;padding:12px 0 0!important;border:0!important;background:transparent!important}
+#boSelectorPanel .bo-actions button{height:30px!important;min-width:92px!important;margin:0!important;border-radius:7px!important;font-size:12px!important;font-weight:600!important;cursor:pointer}
+#boSelectorPanel .bo-actions button:not(.cancel){background:#13b981!important;border:1px solid #13b981!important;color:white!important;order:0}
+#boSelectorPanel .bo-actions button.cancel{background:var(--bo-field)!important;border:1px solid var(--bo-border)!important;color:var(--bo-fg)!important;order:1}
+#boSelectorPanel button:disabled{opacity:.55!important;cursor:not-allowed!important}
+#boSelectorPanel [hidden]{display:none!important}
+@media(max-width:420px){html body #boSelectorPanel{padding:10px!important;--bo-label:75px!important}#boSelectorPanel .bo-heading{padding-inline:28px!important}}
+
+#boSelectorPanel{--bo-label:100px}</style><script>(()=>{function size(){try{const f=window.frameElement,h=f?.closest('dialog');if(!h)return;const apply=(e,o)=>Object.entries(o).forEach(([k,v])=>e.style.setProperty(k,v,'important'));apply(h,{width:'550px',height:'297px','max-width':'calc(100vw - 24px)','max-height':'calc(100vh - 24px)','min-width':'0','min-height':'0',padding:'0',border:'0',overflow:'hidden','scrollbar-gutter':'auto','box-sizing':'border-box'});apply(f,{position:'absolute',inset:'0',width:'100%',height:'100%','max-width':'none','max-height':'none','min-width':'0','min-height':'0',margin:'0',padding:'0',border:'0',display:'block','box-sizing':'border-box'});}catch(e){console.warn('Report selector sizing:',e)}}size();document.addEventListener('DOMContentLoaded',size);window.addEventListener('load',size);})();</script></head>
+<body>
+<main class="page">
+<section aria-label="Cashbook Details report filters" class="dialog" id="boSelectorPanel">
+<div class="heading bo-heading"><h1>Cashbook Details</h1><p>Select the print destination, store, cashbook account and date range.</p><button aria-label="Close" class="close" id="closeDialog" type="button">×</button></div>
+<form class="form" id="form">
+<div class="fields">
+<label class="label" for="printTo">Print To</label><select class="control span2" id="printTo"><option>Print to Screen</option><option>Printer</option><option>PDF</option></select>
+<label class="label" for="storeFrom">Store</label><select class="control" id="storeFrom"><option value="">Loading stores...</option></select><select class="control" id="storeTo"><option value="">Loading stores...</option></select>
+<label class="label" for="dateFrom">Date</label><input class="control" id="dateFrom" type="date"/><input class="control" id="dateTo" type="date"/>
+<label class="label" for="cashAccount">Cash/Bank Account</label><select class="control span2" id="cashAccount"><option value="">Select cashbook account</option></select>
+</div>
+<div class="message" id="message"></div>
+<div class="actions bo-actions"><button class="button ok" type="submit">OK</button><button class="button cancel" id="cancel" type="button">Cancel</button></div>
+</form>
+</section>
+</main>
+<script>
+        // Expand the embedding frame and its modal to prevent the action buttons
+        // from being clipped by the host's original short height.
+        (() => {
+        })();
+    </script>
+<script>
+        (() => {
+            const $ = id => document.getElementById(id);
+            const msg = $('message');
+            const fromStore = $('storeFrom');
+            const toStore = $('storeTo');
+            const account = $('cashAccount');
+
+            function getApiRoot() {
+                try {
+                    const parent = window.parent;
+                    if (parent && parent !== window && typeof parent.apiUrl === 'function') {
+                        return parent.apiUrl('api').replace(/\/+$/, '');
+                    }
+                    if (parent && parent !== window && parent.BackOfficeConfig?.apiBaseUrl) {
+                        return parent.BackOfficeConfig.apiBaseUrl.replace(/\/+$/, '') + '/api';
+                    }
+                } catch (_) { }
+
+                const configured = window.BackOfficeConfig?.apiBaseUrl ||
+                    window.API_BASE_URL || window.BACKOFFICE_API_BASE_URL ||
+                    localStorage.getItem('backoffice_api_url');
+
+                if (!configured) return '';
+                return configured.replace(/\/+$/, '').replace(/\/api$/i, '') + '/api';
+            }
+
+            function getApiHeaders() {
+                let result = { Accept: 'application/json' };
+                try {
+                    const parent = window.parent;
+                    if (parent && parent !== window && typeof parent.getApiHeaders === 'function') {
+                        result = Object.assign(result, parent.getApiHeaders());
+                    }
+                } catch (_) { }
+
+                if (!result.Authorization) {
+                    try {
+                        const token = window.getBackOfficeSessionToken() ||
+                            localStorage.getItem('authToken') ||
+                            window.getBackOfficeSessionToken();
+                        if (token) result.Authorization = /^Bearer\s/i.test(token) ? token : 'Bearer ' + token;
+                    } catch (_) { }
+                }
+                return result;
+            }
+
+            async function getJson(url) {
+                const response = await window.backOfficeFetch(url, {
+                    method: 'GET',
+                    headers: getApiHeaders(),
+                    credentials: 'include'
+                });
+                if (!response.ok) throw new Error('Request failed (' + response.status + ')');
+                return response.json();
+            }
+
+            function getArray(raw) {
+                if (Array.isArray(raw)) return raw;
+                const data = raw?.data ?? raw?.items ?? raw?.results;
+                return Array.isArray(data) ? data : [];
+            }
+
+            function fillSelect(element, items, emptyText) {
+                element.innerHTML = '';
+                if (!items.length) {
+                    element.add(new Option(emptyText, ''));
+                    element.disabled = true;
+                    return;
+                }
+                items.forEach(item => element.add(new Option(item.label, item.value)));
+                element.disabled = false;
+            }
+
+            async function loadStores() {
+                const apiRoot = getApiRoot();
+                if (!apiRoot) throw new Error('API base URL is not configured.');
+
+                fromStore.disabled = true;
+                toStore.disabled = true;
+                fillSelect(fromStore, [], 'Loading stores...');
+                fillSelect(toStore, [], 'Loading stores...');
+
+                const raw = await getJson(apiRoot + '/stores');
+                if (raw?.success === false) throw new Error(raw.message || 'Unable to load stores.');
+
+                const items = getArray(raw).map(item => {
+                    const code = item.code ?? item.Code ?? item.storeCode ?? item.StoreCode ?? '';
+                    const name = item.displayName ?? item.DisplayName ??
+                        item.alias ?? item.Alias ?? item.description ?? item.Description ?? '';
+                    return {
+                        value: String(code),
+                        label: name ? String(code) + ' - ' + String(name) : String(code)
+                    };
+                }).filter(item => item.value);
+
+                items.sort((a,b)=>a.value.localeCompare(b.value));
+                fillSelect(fromStore, items, 'No stores available');
+                fillSelect(toStore, items, 'No stores available');
+
+                if (items.length) {
+                    fromStore.selectedIndex = 0;
+                    toStore.selectedIndex = items.length - 1;
+                }
+            }
+
+            let accountRequest = 0;
+            async function loadAccounts() {
+                const apiRoot = getApiRoot();
+                if (!apiRoot) throw new Error('API base URL is not configured.');
+
+                const request = ++accountRequest;
+                const storeCode = fromStore.value;
+                account.disabled = true;
+                account.replaceChildren(new Option('Loading B60 bank accounts...', ''));
+
+                if (!storeCode) {
+                    account.replaceChildren(new Option('Select a store first', ''));
+                    return;
+                }
+
+                const url = apiRoot + '/ledger-accounts/lookup?storeCode=' +
+                    encodeURIComponent(storeCode) + '&categoryCode=B60';
+
+                try {
+                    const raw = await getJson(url);
+                    if (request !== accountRequest) return;
+                    if (raw?.success === false) {
+                        throw new Error(raw.message || 'Unable to load B60 bank accounts.');
+                    }
+
+                    const items = getArray(raw).map(item => {
+                        const code = item.number ?? item.Number ?? item.code ??
+                            item.Code ?? item.accountCode ?? item.AccountCode ?? '';
+                        const name = item.description ?? item.Description ??
+                            item.accountName ?? item.AccountName ?? item.name ?? item.Name ?? '';
+                        return {
+                            value: String(code),
+                            label: name ? String(code) + ' - ' + String(name) : String(code)
+                        };
+                    }).filter(item => item.value);
+
+                    account.replaceChildren();
+                    account.add(new Option('Select cashbook account', ''));
+                    items.forEach(item => account.add(new Option(item.label, item.value)));
+                    account.disabled = !items.length;
+                    if (items.length) account.selectedIndex = 1;
+
+                    if (!items.length) {
+                        account.options[0].text = 'No B60 bank accounts for this store';
+                    }
+                } catch (error) {
+                    if (request !== accountRequest) return;
+                    account.replaceChildren(new Option('Unable to load B60 bank accounts', ''));
+                    account.disabled = true;
+                    throw error;
+                }
+            }
+
+            function showError(error) {
+                msg.textContent = error?.message || 'Unable to load report filters.';
+                msg.classList.add('show');
+            }
+
+            function setToday() {
+                const now = new Date();
+                const today = [
+                    now.getFullYear(),
+                    String(now.getMonth() + 1).padStart(2, '0'),
+                    String(now.getDate()).padStart(2, '0')
+                ].join('-');
+                $('dateFrom').value = today;
+                $('dateTo').value = today;
+            }
+
+            function close() {
+                try {
+                    const frameDialog = window.frameElement?.closest('dialog');
+                    if (frameDialog?.open) { frameDialog.close(); return; }
+                } catch (_) { }
+
+                try {
+                    const doc = window.parent.document;
+                    for (const id of ['cashMovementDialog', 'reportCashMovementDialog', 'cashMovementModal']) {
+                        const dialog = doc.getElementById(id);
+                        if (dialog?.open) { dialog.close(); return; }
+                    }
+                    const frame = doc.querySelector('iframe[src*="cash_movement"]');
+                    const dialog = frame?.closest('dialog');
+                    if (dialog?.open) { dialog.close(); return; }
+                } catch (_) { }
+
+                try {
+                    window.__reportSettingsPost(window.parent, {
+                        type: 'report-dialog:cancel',
+                        report: 'cash-movement'
+                    }, location.origin);
+                } catch (_) { }
+            }
+
+            $('closeDialog').addEventListener('click', close);
+            $('cancel').addEventListener('click', close);
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape') { event.preventDefault(); close(); }
+            });
+
+            let pending = false;
+            let responseTimer;
+            const ok = document.querySelector('#form button[type="submit"]');
+            window.addEventListener('message', event => {
+                if (event.origin !== location.origin || event.source !== window.parent) return;
+                if (!['BACKOFFICE_CASHBOOK_ACCEPTED', 'BACKOFFICE_CASHBOOK_ERROR'].includes(event.data?.type)) return;
+                clearTimeout(responseTimer);
+                pending = false;
+                ok.disabled = false;
+                if (event.data.type === 'BACKOFFICE_CASHBOOK_ERROR') showError(new Error(event.data.message || 'Unable to open report.'));
+            });
+            $('form').addEventListener('submit', event => {
+                event.preventDefault();
+
+                if (fromStore.disabled || toStore.disabled || !fromStore.value || !toStore.value) {
+                    showError(new Error('Stores have not loaded. Please check your connection and try again.'));
+                    return;
+                }
+                if (!$('dateFrom').value || !$('dateTo').value) {
+                    showError(new Error('Please select both dates.'));
+                    return;
+                }
+                if ($('dateFrom').value > $('dateTo').value) {
+                    showError(new Error('Date From cannot be later than Date To.'));
+                    return;
+                }
+
+                if (fromStore.value > toStore.value || account.disabled || !account.value) {
+                    showError(new Error('Select a valid store range and cashbook account.')); return;
+                }
+                if (pending) return;
+                msg.classList.remove('show');
+                pending = true;
+                ok.disabled = true;
+                responseTimer = setTimeout(() => {
+                    pending = false;
+                    ok.disabled = false;
+                    showError(new Error('Report workspace did not respond. Refresh BackOffice and try again.'));
+                }, 4000);
+                window.__reportSettingsPost(window.parent, {
+                    type: 'report-dialog:submit',
+                    report: 'cash-movement',
+                    payload: {
+                        report: 'cash-movement',
+                        printTo: ({'Print to Screen':'screen','Printer':'printer','PDF':'pdf'})[$('printTo').value] || 'screen',
+                        Store: fromStore.value,
+                        StartDate: $('dateFrom').value,
+                        EndDate: $('dateTo').value,
+                        Account: account.value,
+                        storeFrom: fromStore.value,
+                        storeTo: toStore.value,
+                        dateFrom: $('dateFrom').value,
+                        dateTo: $('dateTo').value,
+                        cashAccount: account.value,
+                    }
+                }, location.origin);
+            });
+
+            fromStore.addEventListener('change', () => {
+                loadAccounts().catch(showError);
+            });
+
+            setToday();
+            loadStores()
+                .then(() => loadAccounts())
+                .catch(showError);
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,4372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Process Cash Books | IQora ERP</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy2: #243d63;
+            --gold: light-dark(var(--erp-warning-text), #c99535);
+            --bg: #f2f5f9;
+            --panel: #fff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: light-dark(var(--erp-muted), #718096);
+            --green: #16845b;
+            --red: #c74755;
+            --shadow: 0 5px 18px rgba(23,43,77,.06)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text)
+        }
+
+        .app {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 18px
+        }
+
+        .topbar {
+            background: #fff;
+            color: var(--navy);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            padding: 15px 18px;
+            min-height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 14px
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 21px;
+            color: var(--navy);
+            letter-spacing: 0
+        }
+
+            .brand small {
+                display: block;
+                font-size: 10px;
+                color: var(--gold);
+                font-weight: 800;
+                letter-spacing: 1.1px;
+                margin: 0 0 5px;
+                text-transform: uppercase
+            }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+            .top-actions button {
+                background: #fff;
+                color: #52627a;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                padding: 7px 11px;
+                font-size: 11px;
+                cursor: pointer
+            }
+
+        .workarea {
+            background: transparent;
+            border: 0;
+            box-shadow: none;
+            padding: 0
+        }
+
+        .screen-title {
+            font-size: 13px;
+            color: var(--navy);
+            font-weight: 750;
+            margin: 0 0 10px
+        }
+
+        .select-row {
+            display: grid;
+            grid-template-columns: minmax(260px,1.35fr) minmax(190px,.8fr) minmax(170px,.65fr) minmax(180px,.7fr);
+            gap: 10px;
+            align-items: end;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 13px;
+            box-shadow: var(--shadow)
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0
+        }
+
+            .field label {
+                font-size: 10px;
+                font-weight: 700;
+                color: #64748b
+            }
+
+            .field input, .field select {
+                height: 32px;
+                border: 1px solid #d7dfeb;
+                border-radius: 6px;
+                padding: 0 9px;
+                background: #fff;
+                color: var(--text);
+                font: 11px "Segoe UI";
+                width: 100%;
+                outline: none
+            }
+
+                .field input:focus, .field select:focus {
+                    border-color: #7892b5;
+                    box-shadow: 0 0 0 2px #172b4d12
+                }
+
+        .balance-box {
+            height: 32px;
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: left;
+            padding: 0 9px;
+            font-size: 14px;
+            font-weight: 750;
+            color: var(--navy)
+        }
+
+        .batch-tabs {
+            display: flex;
+            gap: 4px;
+            background: #e8edf4;
+            border-radius: 8px;
+            padding: 4px 4px 0;
+            margin: 0 0 0;
+            width: 100%;
+            overflow-x: auto
+        }
+
+        .batch-tab {
+            border: 0;
+            background: transparent;
+            padding: 9px 17px;
+            font-weight: 700;
+            color: #52627a;
+            cursor: pointer;
+            border-radius: 6px 6px 0 0;
+            font-size: 11px;
+            white-space: nowrap;
+            flex: 1;
+            text-align: center
+        }
+
+            .batch-tab.active {
+                background: #fff;
+                color: var(--navy);
+                box-shadow: 0 -2px 0 var(--gold) inset
+            }
+
+        .batch-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 13px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-bottom: 0;
+            border-radius: 10px 10px 0 0;
+            margin-top: 9px
+        }
+
+            .batch-info .left {
+                display: flex;
+                gap: 18px;
+                flex-wrap: wrap
+            }
+
+            .batch-info b {
+                color: var(--navy)
+            }
+
+        .batch-status {
+            color: #986b16;
+            font-weight: 700
+        }
+
+        .batch-info-right {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 18px;
+            flex-wrap: wrap
+        }
+
+        .last-year-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--navy);
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer
+        }
+
+            .last-year-toggle input {
+                width: 16px;
+                height: 16px;
+                margin: 0;
+                accent-color: var(--navy);
+                cursor: pointer
+            }
+
+                .last-year-toggle input:disabled {
+                    cursor: not-allowed;
+                }
+
+        @media (max-width: 700px) {
+            .batch-info {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .batch-info-right {
+                justify-content: flex-start
+            }
+        }
+
+        .grid-wrap {
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 0 0 9px 9px;
+            background: #fff;
+            min-height: 330px;
+            box-shadow: var(--shadow)
+        }
+
+        .entry-grid {
+            width: 100%;
+            min-width: 1120px;
+            border-collapse: collapse;
+            table-layout: fixed
+        }
+
+            .entry-grid th {
+                height: 34px;
+                background: #f7f9fc;
+                color: #64748b;
+                border-bottom: 1px solid var(--border);
+                padding: 6px 7px;
+                text-align: left;
+                font-size: 10px;
+                white-space: nowrap;
+                text-transform: none;
+                letter-spacing: 0;
+            }
+
+            .entry-grid td {
+                height: 35px;
+                border-bottom: 1px solid #edf1f6;
+                padding: 3px 4px;
+                background: #fff
+            }
+
+            .entry-grid tr.selected td {
+                background: #f0f6ff
+            }
+
+            .entry-grid input, .entry-grid select {
+                width: 100%;
+                height: 27px;
+                border: 1px solid transparent;
+                border-radius: 4px;
+                background: transparent;
+                padding: 2px 5px;
+                font: 11px "Segoe UI";
+                color: #263445;
+                outline: none
+            }
+
+                .entry-grid input:focus, .entry-grid select:focus {
+                    border: 1px solid #7892b5;
+                    background: #fff
+                }
+
+            .entry-grid .money {
+                text-align: left !important
+            }
+
+            .entry-grid .lookup-cell {
+                display: flex;
+                gap: 3px
+            }
+
+        .lookup {
+            width: 26px;
+            min-width: 26px;
+            border: 1px solid var(--border);
+            background: #f7f9fc;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            color: var(--navy)
+        }
+
+
+        .account-cell {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+            .account-cell .lookup-cell {
+                display: flex;
+                gap: 3px;
+            }
+
+        .account-description {
+            color: #16845b;
+            font-size: 10px;
+            line-height: 1.2;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding-left: 2px;
+        }
+
+        .description-cell {
+            display: flex;
+            gap: 3px;
+            min-width: 0;
+        }
+
+            .description-cell input {
+                text-transform: uppercase;
+                min-width: 0;
+                flex: 1;
+            }
+
+        .description-lookup {
+            width: 26px;
+            min-width: 26px;
+            border: 1px solid var(--border);
+            background: #f7f9fc;
+            border-radius: 5px;
+            cursor: pointer;
+            color: var(--navy);
+            font-size: 13px;
+        }
+
+        .grid-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 13px;
+            border: 1px solid var(--border);
+            border-top: 0;
+            background: #fff;
+            border-radius: 0 0 9px 9px
+        }
+
+            .grid-footer .totals {
+                display: flex;
+                gap: 22px;
+                flex-wrap: wrap
+            }
+
+        .totals span {
+            color: var(--muted)
+        }
+
+        .totals b {
+            color: var(--navy);
+            margin-left: 5px
+        }
+
+        .bottom-area {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 13px
+        }
+
+        .cashbook-action-bar {
+            justify-content: flex-start;
+            text-align: left;
+        }
+
+        .cashbook-action-status {
+            margin-left: 4px;
+            flex: 0 1 auto;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            height: 31px;
+            padding: 0 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #fff;
+            color: var(--navy);
+            font: 11px "Segoe UI";
+            font-weight: 650;
+            cursor: pointer
+        }
+
+            .btn:hover {
+                background: #f7f9fc
+            }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: light-dark(var(--erp-text), #fff)
+            }
+
+                .btn.primary:hover {
+                    background: var(--navy2)
+                }
+
+            .btn.gold {
+                background: var(--gold);
+                border-color: var(--gold);
+                color: light-dark(var(--erp-text), #fff)
+            }
+
+            .btn.danger {
+                color: var(--red)
+            }
+
+        .hint {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 9px
+        }
+
+        .summary-strip {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 12px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            margin-top: 12px;
+            box-shadow: var(--shadow)
+        }
+
+            .summary-strip div {
+                min-width: 140px;
+                flex: 1
+            }
+
+            .summary-strip label {
+                display: block;
+                color: var(--muted);
+                font-size: 10px;
+                font-weight: 650
+            }
+
+            .summary-strip strong {
+                display: block;
+                color: var(--navy);
+                font-size: 14px;
+                margin-top: 4px
+            }
+
+        .modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #0f1d33a8;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            z-index: 5
+        }
+
+            .modal-bg.show {
+                display: flex
+            }
+
+        .modal {
+            width: min(460px,100%);
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            box-shadow: 0 12px 40px #0004;
+            overflow: hidden
+        }
+
+            .modal h3 {
+                margin: 0;
+                background: var(--navy);
+                color: light-dark(var(--erp-text), #fff);
+                padding: 13px 16px;
+                font-size: 13px
+            }
+
+        .modal-content {
+            padding: 16px;
+            color: var(--text);
+            line-height: 1.5
+        }
+
+        .modal-actions {
+            padding: 11px 15px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 7px
+        }
+
+        @media(max-width:900px) {
+            .select-row {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:600px) {
+            .app {
+                padding: 10px
+            }
+
+            .topbar {
+                align-items: flex-start
+            }
+
+            .select-row {
+                grid-template-columns: 1fr
+            }
+
+            .batch-info {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .brand {
+                font-size: 18px
+            }
+
+            .grid-footer {
+                align-items: flex-start;
+                flex-direction: column
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff
+            }
+
+            .app {
+                padding: 0
+            }
+
+            .topbar, .select-row, .batch-info, .grid-wrap, .grid-footer, .summary-strip {
+                box-shadow: none
+            }
+
+            .top-actions, .bottom-area, .hint {
+                display: none
+            }
+        }
+
+        /* Keep the Cashbook page within the available window; scrolling belongs to the grid only. */
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            height: 100vh;
+            height: 100dvh;
+        }
+
+        .app {
+            height: 100vh;
+            height: 100dvh;
+            max-height: 100vh;
+            max-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 12px 18px;
+        }
+
+        .topbar {
+            flex: 0 0 auto;
+            margin-bottom: 10px;
+            padding: 11px 16px;
+            min-height: 66px;
+        }
+
+        .workarea {
+            flex: 1 1 auto;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .screen-title,
+        .select-row,
+        .batch-tabs,
+        .batch-info,
+        .grid-footer,
+        .summary-strip,
+        .bottom-area,
+        .hint {
+            flex: 0 0 auto;
+        }
+
+        .screen-title {
+            margin-bottom: 7px;
+        }
+
+        .select-row {
+            padding: 9px 11px;
+            margin-bottom: 9px;
+        }
+
+        .batch-info {
+            margin-top: 6px;
+            padding: 8px 12px;
+        }
+
+        .grid-wrap {
+            flex: 1 1 auto;
+            min-height: 0;
+            height: auto;
+            overflow: auto;
+            overscroll-behavior: contain;
+        }
+
+        .grid-footer {
+            padding: 8px 12px;
+        }
+
+        .summary-strip {
+            margin-top: 8px;
+            padding: 8px 10px;
+        }
+
+            .summary-strip div {
+                min-width: 120px;
+            }
+
+            .summary-strip strong {
+                margin-top: 2px;
+            }
+
+        .bottom-area {
+            margin-top: 8px;
+        }
+
+        .hint {
+            margin-top: 6px;
+        }
+
+        @media (max-height: 760px) {
+            .app {
+                padding-top: 8px;
+                padding-bottom: 8px;
+            }
+
+            .topbar {
+                min-height: 56px;
+                padding: 8px 13px;
+                margin-bottom: 7px;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .select-row {
+                padding: 7px 9px;
+                margin-bottom: 6px;
+            }
+
+            .batch-info {
+                padding: 6px 10px;
+            }
+
+            .summary-strip {
+                padding: 6px 9px;
+                margin-top: 6px;
+            }
+
+                .summary-strip strong {
+                    font-size: 12px;
+                }
+
+            .bottom-area {
+                margin-top: 6px;
+            }
+
+            .hint {
+                display: none;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .app {
+                padding: 8px;
+            }
+
+            .workarea {
+                min-width: 0;
+            }
+
+            .grid-wrap {
+                min-width: 0;
+            }
+        }
+
+        /* Shared IQora ERP styling — matched to Stock Adjustment */
+        :root {
+            --navy: #172b4d;
+            --navy2: #243d63;
+            --gold: light-dark(var(--erp-warning-text), #c99535);
+            --bg: #f2f5f9;
+            --panel: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: light-dark(var(--erp-muted), #718096);
+            --green: #16845b;
+            --red: #c74755;
+            --shadow: 0 3px 12px rgba(22,39,66,.05);
+        }
+
+        html, body {
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        button, input, select, textarea {
+            font: inherit;
+        }
+
+        .app {
+            padding: 10px 12px;
+            background: var(--bg);
+        }
+
+        .topbar {
+            min-height: 82px;
+            padding: 14px 17px;
+            margin-bottom: 10px;
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--gold);
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: var(--shadow);
+        }
+
+        .brand {
+            color: var(--navy);
+            font-size: 21px;
+            line-height: 1.25;
+            font-weight: 800;
+            letter-spacing: -.3px;
+        }
+
+            .brand small {
+                margin: 0 0 4px;
+                color: var(--gold);
+                font-size: 9px;
+                font-weight: 800;
+                letter-spacing: 1.6px;
+            }
+
+        .top-actions button {
+            min-height: 31px;
+            padding: 0 11px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #f4f6f9;
+            color: #34445b;
+            font: 11px "Segoe UI",Arial,sans-serif;
+            font-weight: 650;
+        }
+
+            .top-actions button:hover {
+                background: #edf1f6;
+            }
+
+        .screen-title {
+            margin: 0 0 9px;
+            color: var(--navy);
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: .25px;
+        }
+
+        .select-row {
+            padding: 10px;
+            gap: 10px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: var(--shadow);
+        }
+
+        .field label {
+            color: #43536b;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .field input, .field select {
+            height: 32px;
+            padding: 5px 9px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #fff;
+            color: #24334c;
+            font: 11px "Segoe UI",Arial,sans-serif;
+        }
+
+            .field input:focus, .field select:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 2px #c9953520;
+            }
+
+        .balance-box {
+            height: 32px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #f1f5f9;
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 750;
+        }
+
+        .batch-tabs {
+            gap: 5px;
+            padding: 7px 8px 0;
+            border: 1px solid var(--border);
+            border-bottom: 0;
+            border-radius: 9px 9px 0 0;
+            background: #fff;
+        }
+
+        .batch-tab {
+            min-height: 31px;
+            padding: 7px 14px;
+            border-radius: 6px 6px 0 0;
+            color: #52627a;
+            font-size: 11px;
+            font-weight: 650;
+        }
+
+            .batch-tab.active {
+                background: #f1f5f9;
+                color: var(--navy);
+                box-shadow: 0 -2px 0 var(--gold) inset;
+            }
+
+        .batch-info {
+            padding: 8px 12px;
+            border-color: var(--border);
+            background: #fff;
+        }
+
+            .batch-info, .batch-info b {
+                color: var(--navy);
+            }
+
+        .batch-status {
+            color: #986b16;
+            font-size: 10px;
+        }
+
+        .grid-wrap {
+            border: 1px solid var(--border);
+            border-radius: 0 0 9px 9px;
+            box-shadow: var(--shadow);
+            background: #fff;
+        }
+
+        .entry-grid th {
+            background: #f1f5f9;
+            color: var(--navy);
+            font-size: 10px;
+            font-weight: 750;
+            border-bottom: 1px solid #dbe3ee;
+            border-right: 1px solid #e5eaf1;
+        }
+
+        .entry-grid td {
+            border-bottom: 1px solid #e8edf3;
+            border-right: 1px solid #edf1f5;
+        }
+
+        .entry-grid tr:hover td {
+            background: #f8fafc;
+        }
+
+        .entry-grid tr.selected td {
+            background: #e9eff8;
+        }
+
+        .entry-grid input, .entry-grid select {
+            height: 29px;
+            border: 1px solid #d9e1eb;
+            border-radius: 5px;
+            font: 11px "Segoe UI",Arial,sans-serif;
+        }
+
+            .entry-grid input:focus, .entry-grid select:focus {
+                border-color: var(--gold);
+            }
+
+        .lookup {
+            height: 29px;
+            border: 1px solid #d5deea;
+            border-radius: 5px;
+            background: #f4f6f9;
+            color: var(--navy);
+        }
+
+        .grid-footer, .summary-strip, .bottom-area {
+            border-color: var(--border);
+        }
+
+        .grid-footer {
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(22,39,66,.04);
+        }
+
+        .summary-strip {
+            padding: 8px 10px;
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(22,39,66,.04);
+        }
+
+            .summary-strip label {
+                color: var(--muted);
+                font-size: 10px;
+                font-weight: 650;
+            }
+
+            .summary-strip strong {
+                color: var(--navy);
+                font-size: 14px;
+                font-weight: 750;
+            }
+
+        .btn {
+            min-height: 31px;
+            height: 31px;
+            padding: 0 11px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #f4f6f9;
+            color: #34445b;
+            font: 11px "Segoe UI",Arial,sans-serif;
+            font-weight: 650;
+        }
+
+            .btn:hover {
+                background: #edf1f6;
+                border-color: #cbd5e1;
+            }
+
+            .btn.primary {
+                background: var(--green);
+                border-color: var(--green);
+                color: #fff;
+            }
+
+            .btn.gold {
+                background: var(--gold);
+                border-color: var(--gold);
+                color: light-dark(var(--erp-text), #fff);
+            }
+
+            .btn.danger {
+                background: var(--red);
+                border-color: var(--red);
+                color: #fff;
+            }
+
+        .hint {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .modal {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 18px 55px rgba(10,25,45,.22);
+        }
+
+            .modal h3 {
+                padding: 13px 16px;
+                background: var(--navy);
+                font-size: 13px;
+                font-weight: 750;
+            }
+
+        .modal-content {
+            font-size: 12px;
+        }
+
+        .modal-actions {
+            background: #fff;
+        }
+
+        @media(max-width:600px) {
+            .app {
+                padding: 5px;
+            }
+
+            .topbar {
+                min-height: 72px;
+                padding: 11px 12px;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+        }
+
+
+        /* Cashbook grid column presentation */
+        .entry-grid thead th {
+            text-transform: none !important;
+        }
+
+        .entry-grid td:nth-child(8), .entry-grid th:nth-child(8) {
+            min-width: 190px;
+        }
+
+            .entry-grid td:nth-child(8) select {
+                min-width: 180px;
+                white-space: nowrap;
+            }
+
+            .entry-grid td:nth-child(8) select, .entry-grid th:nth-child(8) {
+                width: 100%;
+            }
+
+        .entry-grid .lookup-cell input:disabled {
+            background: #f1f5f9;
+            color: #64748b;
+            cursor: not-allowed;
+            opacity: 1;
+        }
+
+        /* Account lookup modal overlay */
+        .account-lookup-bg {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15, 27, 46, .55);
+            z-index: 100010;
+        }
+
+            .account-lookup-bg.show {
+                display: flex;
+            }
+
+        .account-lookup-window {
+
+
+            display: flex;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 18px 55px rgba(10,25,45,.22);
+        }
+
+            .account-lookup-window iframe {
+                display: block;
+
+                border: 0;
+                background: #fff;
+            }
+
+        /* BackOffice confirmation popup - matching Process Customer */
+        .confirm-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15,27,46,.38);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100020; /* Must appear above the Settings modal and loading layer. */
+            padding: 18px;
+        }
+
+            .confirm-overlay.show {
+                display: flex;
+            }
+
+        .confirm-dialog {
+
+            background: #fff;
+            border: 1px solid #dbe3ee;
+            border-radius: 10px;
+            box-shadow: 0 18px 55px rgba(15,27,46,.22);
+            overflow: hidden;
+            animation: confirmIn .14s ease-out;
+        }
+
+        @keyframes confirmIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px) scale(.985);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .confirm-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 17px 10px;
+        }
+
+        .confirm-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #fff4e5;
+            color: light-dark(var(--erp-warning-text), #bd7b16);
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex: none;
+        }
+
+        .confirm-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #172b4d;
+        }
+
+        .confirm-message {
+            padding: 0 17px 17px 57px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+        .confirm-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 11px 15px;
+            background: #f8fafc;
+            border-top: 1px solid #e8edf3;
+        }
+
+            .confirm-actions button {
+                height: 31px;
+                padding: 0 13px;
+                border-radius: 6px;
+                font: 600 11px "Segoe UI",Arial,sans-serif;
+                cursor: pointer;
+            }
+
+        .confirm-cancel {
+            background: #fff;
+            border: 1px solid #d7e0eb;
+            color: #334155;
+        }
+
+        .confirm-ok {
+            background: #c74755;
+            border: 1px solid #c74755;
+            color: #fff;
+        }
+
+        .confirm-actions button:focus-visible {
+            outline: 2px solid #8aa9d6;
+            outline-offset: 2px;
+        }
+
+        /* Cashbook action bar styled to match Stock Adjustment. */
+        .cashbook-action-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 8px;
+            margin-top: 10px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: var(--shadow);
+        }
+
+            .cashbook-action-bar .tool {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                min-height: 31px;
+                padding: 0 11px;
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                background: #f4f6f9;
+                color: #34445b;
+                font: 650 11px "Segoe UI",Arial,sans-serif;
+                cursor: pointer;
+                white-space: nowrap;
+            }
+
+                .cashbook-action-bar .tool:hover {
+                    background: #edf1f6;
+                    border-color: #cbd5e1;
+                }
+
+                .cashbook-action-bar .tool.primary {
+                    background: #16845b;
+                    border-color: #16845b;
+                    color: #fff;
+                }
+
+                .cashbook-action-bar .tool.danger {
+                    background: #c74755;
+                    border-color: #c74755;
+                    color: #fff;
+                }
+
+                .cashbook-action-bar .tool.accent {
+                    background: #f3f0ff;
+                    border-color: #ded5ff;
+                    color: #6545bd;
+                }
+
+                .cashbook-action-bar .tool .ico {
+                    display: inline-flex;
+                    width: 17px;
+                    height: 17px;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 4px;
+                    background: rgba(255,255,255,.18);
+                    font-size: 10px;
+                }
+
+        .cashbook-action-status {
+            margin: 0 0 0 3px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        @media(max-width:760px) {
+            .cashbook-action-bar .tool {
+                flex: 1 1 130px;
+            }
+
+            .cashbook-action-status {
+                flex-basis: 100%;
+            }
+        }
+
+        /* Full-page loading screen, consistent with Stock Adjustment. */
+        .page-loading-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 5000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(238, 242, 247, .78);
+            backdrop-filter: blur(3px);
+        }
+
+            .page-loading-overlay.show {
+                display: flex;
+            }
+
+        .page-loading-card {
+            min-width: 250px;
+            padding: 24px 30px;
+            border-radius: 12px;
+            background: #fff;
+            border: 1px solid #dce3ec;
+            box-shadow: 0 12px 40px rgba(20, 43, 75, .16);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            color: #17365d;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .page-loading-spinner {
+            width: 34px;
+            height: 34px;
+            border: 3px solid #dce5ef;
+            border-top-color: #17365d;
+            border-radius: 50%;
+            animation: cashbookLoadingSpin .8s linear infinite;
+        }
+
+        @keyframes cashbookLoadingSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+        /* Cashbook dark theme — aligned with the IQora ERP shell */
+        :root {
+            color-scheme: var(--erp-workspace-scheme);
+            --navy: #f1f5f9;
+            --navy2: #263e4c;
+            --gold: light-dark(var(--erp-warning-text), #d5a443);
+            --bg: light-dark(var(--erp-surface), #172b36);
+            --panel: light-dark(var(--erp-surface), #1b303d);
+            --border: light-dark(var(--erp-border), #3a5260);
+            --text: light-dark(var(--erp-text), #edf4f8);
+            --muted: light-dark(var(--erp-muted), #b4c4ce);
+            --green: #19b887;
+            --red: #df5967;
+            --shadow: none;
+        }
+
+        html, body {
+            background: light-dark(var(--erp-surface), #172b36) !important;
+            color: light-dark(var(--erp-text), #edf4f8) !important;
+            color-scheme: var(--erp-workspace-scheme) !important;
+        }
+
+        .app {
+            background: light-dark(var(--erp-surface), #172b36) !important;
+            color: light-dark(var(--erp-text), #edf4f8) !important;
+        }
+
+        .topbar {
+            background: light-dark(var(--erp-surface), #1b303d) !important;
+            border: 1px solid light-dark(var(--erp-border), #3a5260) !important;
+            border-top: 3px solid #d5a443 !important;
+            box-shadow: none !important;
+        }
+
+        .brand, .screen-title, .batch-info, .batch-info b,
+        .last-year-toggle, .totals b, .summary-strip strong,
+        .modal-content, .confirm-title {
+            color: light-dark(var(--erp-text), #edf4f8) !important;
+        }
+
+        .brand {
+            color: light-dark(var(--erp-text), #f3f7fa) !important;
+        }
+
+            .brand small, .eyebrow {
+                color: light-dark(var(--erp-warning-text), #d5a443) !important;
+            }
+
+        .top-actions button {
+            background: light-dark(var(--erp-surface), #263e4c) !important;
+            border-color: light-dark(var(--erp-border), #405b6a) !important;
+            color: light-dark(var(--erp-text), #edf4f8) !important;
+        }
+
+            .top-actions button:hover {
+                background: light-dark(var(--erp-surface-raised), #345365) !important;
+            }
+
+        /* Cashbook and batch selectors: remove the bright white strip */
+        .select-row {
+            background: light-dark(var(--erp-input), #1b303d) !important;
+            border: 1px solid light-dark(var(--erp-border), #3a5260) !important;
+            box-shadow: none !important;
+        }
+
+        .field label {
+            color: light-dark(var(--erp-muted), #dce7ed) !important;
+        }
+
+        .field input, .field select,
+        input, select, textarea {
+            background: light-dark(var(--erp-input), #263e4c) !important;
+            border: 1px solid light-dark(var(--erp-border), #405b6a) !important;
+            color: light-dark(var(--erp-text), #f1f6f9) !important;
+            color-scheme: var(--erp-workspace-scheme) !important;
+        }
+
+            .field input::placeholder, input::placeholder,
+            textarea::placeholder {
+                color: light-dark(var(--erp-muted), #aebfc9) !important;
+                opacity: 1 !important;
+            }
+
+            .field input:focus, .field select:focus,
+            input:focus, select:focus, textarea:focus {
+                border-color: #d5a443 !important;
+                box-shadow: 0 0 0 2px rgba(213,164,67,.16) !important;
+                outline: none !important;
+            }
+
+            select option {
+                background: light-dark(var(--erp-input), #203744) !important;
+                color: light-dark(var(--erp-text), #f1f6f9) !important;
+            }
+
+        .balance-box {
+            background: light-dark(var(--erp-surface), #263e4c) !important;
+            border: 1px solid light-dark(var(--erp-border), #405b6a) !important;
+            color: light-dark(var(--erp-warning-text), #f2c56d) !important;
+        }
+
+        /* Payment / receipt tabs and batch information */
+        .batch-tabs {
+            background: light-dark(var(--erp-surface), #1b303d) !important;
+            border: 1px solid light-dark(var(--erp-border), #3a5260) !important;
+            border-bottom: 0 !important;
+        }
+
+        .batch-tab {
+            background: transparent !important;
+            color: light-dark(var(--erp-muted), #d3e0e7) !important;
+        }
+
+            .batch-tab:hover {
+                background: light-dark(var(--erp-surface-raised), #294452) !important;
+            }
+
+            .batch-tab.active {
+                background: light-dark(var(--erp-surface), #263e4c) !important;
+                color: light-dark(var(--erp-text), #ffffff) !important;
+                box-shadow: 0 -2px 0 #d5a443 inset !important;
+            }
+
+        .batch-info {
+            background: light-dark(var(--erp-surface), #1b303d) !important;
+            border-color: light-dark(var(--erp-border), #3a5260) !important;
+            color: light-dark(var(--erp-text), #edf4f8) !important;
+        }
+
+            .batch-info b {
+                color: light-dark(var(--erp-text), #f1f6f9) !important;
+            }
+
+        .batch-status {
+            color: light-dark(var(--erp-warning-text), #f2c56d) !important;
+        }
+
+        .last-year-toggle {
+            color: light-dark(var(--erp-muted), #dce7ed) !important;
+        }
+
+            .last-year-toggle input {
+                accent-color: #d5a443 !important;
+            }
+
+        /* Transaction grid */
+        .grid-wrap {
+            background: light-dark(var(--erp-surface), #1b303d) !important;
+            border: 1px solid light-dark(var(--erp-border), #3a5260) !important;
+            box-shadow: none !important;
+        }
+
+        .entry-grid {
+            background: light-dark(var(--erp-surface), #1b303d) !important;
+            color: light-dark(var(--erp-text), #edf4f8) !important;
+        }
+
+            .entry-grid th {
+                background: light-dark(var(--erp-surface), #263e4c) !important;
+                color: light-dark(var(--erp-text), #f3f7fa) !important;
+                border-color: light-dark(var(--erp-border), #405968) !important;
+            }
+
+            .entry-grid td {
+                background: light-dark(var(--erp-surface), #1b303d) !important;
+                border-color: light-dark(var(--erp-border), #344d5b) !important;
+            }
+
+            .entry-grid tr:nth-child(even) td {
+                background: light-dark(var(--erp-surface), #1e3542) !important;
+            }
+
+            .entry-grid tr:hover td {
+                background: light-dark(var(--erp-surface-raised), #294452) !important;
+            }
+
+            .entry-grid tr.selected td {
+                background: #493d29 !important;
+            }
+
+            .entry-grid input, .entry-grid select {
+                background: light-dark(var(--erp-input), #263e4c) !important;
+                border: 1px solid light-dark(var(--erp-border), #405b6a) !important;
+                color: light-dark(var(--erp-text), #f1f6f9) !important;
+            }
+
+                .entry-grid input:focus, .entry-grid select:focus {
+                    background: light-dark(var(--erp-input), #2b4655) !important;
+                    border-color: #d5a443 !important;
+                }
+
+                .entry-grid input:disabled,
+                .entry-grid select:disabled {
+                    background: light-dark(var(--erp-input), #203744) !important;
+                    color: light-dark(var(--erp-muted), #aebfc9) !important;
+                    opacity: 1 !important;
+                }
+
+        .lookup, .description-lookup {
+            background: light-dark(var(--erp-surface), #263e4c) !important;
+            border: 1px solid light-dark(var(--erp-border), #405b6a) !important;
+            color: light-dark(var(--erp-text), #edf4f8) !important;
+        }
+
+            .lookup:hover, .description-lookup:hover {
+                background: light-dark(var(--erp-surface-raised), #345365) !important;
+                border-color: #d5a443 !important;
+            }
+
+        .account-description {
+            color: light-dark(var(--erp-success-text), #70d6ad) !important;
+        }
+
+        /* Totals and balances — fix the low-contrast dark figures */
+        .grid-footer, .summary-strip {
+            background: light-dark(var(--erp-surface-raised), #1b303d) !important;
+            border-color: light-dark(var(--erp-border), #3a5260) !important;
+            box-shadow: none !important;
+            color: light-dark(var(--erp-text), #edf4f8) !important;
+        }
+
+            .totals span, .summary-strip label {
+                color: light-dark(var(--erp-muted), #b4c4ce) !important;
+            }
+
+            .totals b, .summary-strip strong {
+                color: light-dark(var(--erp-warning-text), #f2c56d) !important;
+                opacity: 1 !important;
+                text-shadow: none !important;
+                font-variant-numeric: tabular-nums !important;
+            }
+
+            .summary-strip strong {
+                font-size: 14px !important;
+            }
+
+        /* Action bar */
+        .cashbook-action-bar {
+            background: light-dark(var(--erp-surface), #1b303d) !important;
+            border: 1px solid light-dark(var(--erp-border), #3a5260) !important;
+            box-shadow: none !important;
+        }
+
+            .cashbook-action-bar .tool,
+            .btn {
+                background: light-dark(var(--erp-surface), #263e4c) !important;
+                border: 1px solid light-dark(var(--erp-border), #405b6a) !important;
+                color: light-dark(var(--erp-text), #edf4f8) !important;
+                box-shadow: none !important;
+            }
+
+                .cashbook-action-bar .tool:hover,
+                .btn:hover {
+                    background: light-dark(var(--erp-surface-raised), #345365) !important;
+                    border-color: #587384 !important;
+                }
+
+                .cashbook-action-bar .tool.primary,
+                .btn.primary {
+                    background: light-dark(var(--erp-primary), #0788c8) !important;
+                    border-color: light-dark(var(--erp-primary), #0788c8) !important;
+                    color: #ffffff !important;
+                }
+
+                .cashbook-action-bar .tool.danger,
+                .btn.danger {
+                    background: #a83f4c !important;
+                    border-color: #bd5360 !important;
+                    color: #ffffff !important;
+                }
+
+                .cashbook-action-bar .tool.accent {
+                    background: #51447d !important;
+                    border-color: #7161a5 !important;
+                    color: #f2edff !important;
+                }
+
+                .cashbook-action-bar .tool .ico {
+                    background: rgba(255,255,255,.14) !important;
+                    color: inherit !important;
+                }
+
+        .hint, .cashbook-action-status {
+            color: light-dark(var(--erp-muted), #b4c4ce) !important;
+        }
+
+        /* Account lookup and confirmation dialogs */
+        .account-lookup-window, .account-lookup-window iframe {
+            background: light-dark(var(--erp-surface), #1b303d) !important;
+            border-color: light-dark(var(--erp-border), #405968) !important;
+        }
+
+        .modal {
+            background: light-dark(var(--erp-surface), #203744) !important;
+            border-color: light-dark(var(--erp-border), #496272) !important;
+            box-shadow: 0 18px 55px rgba(0,0,0,.4) !important;
+        }
+
+            .modal h3 {
+                background: light-dark(var(--erp-surface), #263e4c) !important;
+                color: light-dark(var(--erp-text), #f3f7fa) !important;
+            }
+
+        .modal-content {
+            background: light-dark(var(--erp-surface), #203744) !important;
+            color: light-dark(var(--erp-text), #edf4f8) !important;
+        }
+
+        .modal-actions, .confirm-actions {
+            background: light-dark(var(--erp-surface), #192f3b) !important;
+            border-color: light-dark(var(--erp-border), #405968) !important;
+        }
+
+        .confirm-dialog {
+            background: light-dark(var(--erp-surface), #203744) !important;
+            border-color: light-dark(var(--erp-border), #496272) !important;
+        }
+
+        .confirm-title {
+            color: light-dark(var(--erp-text), #f3f7fa) !important;
+        }
+
+        .confirm-message {
+            color: light-dark(var(--erp-muted), #c1ced6) !important;
+        }
+
+        .confirm-cancel {
+            background: light-dark(var(--erp-surface), #263e4c) !important;
+            border-color: light-dark(var(--erp-border), #405b6a) !important;
+            color: light-dark(var(--erp-text), #edf4f8) !important;
+        }
+
+        .confirm-ok {
+            background: #a83f4c !important;
+            border-color: #bd5360 !important;
+            color: #ffffff !important;
+        }
+
+        /* Loading overlay */
+        .page-loading-overlay {
+            background: rgba(8,18,29,.76) !important;
+        }
+
+        .page-loading-card {
+            background: light-dark(var(--erp-surface), #203744) !important;
+            border: 1px solid light-dark(var(--erp-border), #496272) !important;
+            color: light-dark(var(--erp-text), #f3f7fa) !important;
+            box-shadow: 0 18px 55px rgba(0,0,0,.4) !important;
+        }
+
+        .page-loading-spinner {
+            border-color: light-dark(var(--erp-border), #405968) !important;
+            border-top-color: #d5a443 !important;
+        }
+
+        @media print {
+            html, body, .app, .topbar, .select-row, .batch-tabs,
+            .batch-info, .grid-wrap, .grid-footer, .summary-strip,
+            .cashbook-action-bar {
+                background: #ffffff !important;
+                color: #111111 !important;
+                box-shadow: none !important;
+            }
+
+                .brand, .screen-title, .batch-info, .batch-info b,
+                .field label, .entry-grid th, .entry-grid td,
+                .totals span, .totals b, .summary-strip label,
+                .summary-strip strong, .hint {
+                    color: #111111 !important;
+                }
+        }
+
+
+        /* Header eyebrow text: white for consistent contrast */
+        .topbar .brand small {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="cashbook-responsive-screen-fit">
+        /* Desktop: use the available viewport and let the transaction grid
+           consume the remaining space without pushing the action buttons off-screen. */
+        @media (min-width: 901px) and (min-height: 701px) {
+            html, body {
+                width: 100%;
+                height: 100%;
+                min-height: 0;
+                overflow: hidden !important;
+            }
+
+            .app {
+                width: 100%;
+                max-width: none;
+                height: 100dvh !important;
+                min-height: 0 !important;
+                max-height: 100dvh !important;
+                margin: 0;
+                display: flex;
+                flex-direction: column;
+                overflow: hidden !important;
+            }
+
+            .workarea {
+                flex: 1 1 auto;
+                min-height: 0 !important;
+                overflow: hidden !important;
+            }
+
+            .grid-wrap {
+                flex: 1 1 auto;
+                min-height: 90px !important;
+                height: auto !important;
+                max-height: none !important;
+                overflow: auto !important;
+            }
+
+            .entry-grid thead th {
+                position: sticky;
+                top: 0;
+                z-index: 2;
+            }
+        }
+
+        /* Compact or short displays: restore page scrolling so all controls
+           remain reachable instead of being clipped by the fixed-height shell. */
+        @media (max-width: 900px), (max-height: 700px) {
+            html, body {
+                width: 100%;
+                height: auto !important;
+                min-height: 100%;
+                overflow-x: hidden !important;
+                overflow-y: auto !important;
+            }
+
+            body {
+                min-height: 100dvh;
+            }
+
+            .app {
+                width: 100%;
+                height: auto !important;
+                min-height: 100dvh !important;
+                max-height: none !important;
+                overflow: visible !important;
+                display: flex;
+                flex-direction: column;
+                padding: 10px !important;
+            }
+
+            .topbar {
+                flex: 0 0 auto;
+                flex-wrap: wrap;
+                min-width: 0;
+            }
+
+            .top-actions {
+                flex-wrap: wrap;
+            }
+
+            .workarea {
+                display: flex;
+                flex-direction: column;
+                flex: 0 0 auto !important;
+                width: 100%;
+                min-width: 0;
+                min-height: auto !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+
+            .select-row {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+
+            .batch-info {
+                flex-wrap: wrap;
+            }
+
+            .grid-wrap {
+                flex: 0 0 auto !important;
+                width: 100%;
+                min-width: 0;
+                min-height: 240px !important;
+                max-height: 52vh;
+                overflow: auto !important;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .entry-grid {
+                min-width: 1120px;
+            }
+
+                .entry-grid thead th {
+                    position: sticky;
+                    top: 0;
+                    z-index: 2;
+                }
+
+            .grid-footer,
+            .summary-strip,
+            .cashbook-action-bar,
+            .bottom-area {
+                flex: 0 0 auto;
+                min-width: 0;
+            }
+
+            .grid-footer {
+                flex-wrap: wrap;
+            }
+
+                .grid-footer .totals {
+                    gap: 10px 18px;
+                }
+
+            .cashbook-action-bar {
+                flex-wrap: wrap;
+            }
+
+            .cashbook-action-status {
+                flex-basis: 100%;
+            }
+
+            .hint {
+                display: block !important;
+                line-height: 1.45;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .app {
+                padding: 7px !important;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 10px;
+                padding: 11px 12px !important;
+            }
+
+            .top-actions {
+                width: 100%;
+            }
+
+            .select-row {
+                grid-template-columns: minmax(0, 1fr) !important;
+            }
+
+            .batch-tabs {
+                overflow-x: auto;
+            }
+
+            .batch-tab {
+                flex: 0 0 auto;
+                min-width: 120px;
+            }
+
+            .batch-info .left,
+            .batch-info-right {
+                width: 100%;
+                gap: 8px 14px;
+            }
+
+            .grid-wrap {
+                max-height: 48vh;
+                min-height: 210px !important;
+            }
+
+            .grid-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+                .grid-footer .button-group {
+                    width: 100%;
+                }
+
+                    .grid-footer .button-group .btn {
+                        flex: 1 1 auto;
+                    }
+
+            .summary-strip {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+                .summary-strip > div {
+                    min-width: 0;
+                }
+
+            .cashbook-action-bar .tool {
+                flex: 1 1 135px;
+            }
+
+            .cashbook-action-status {
+                flex-basis: 100%;
+            }
+        }
+
+        @media (max-height: 700px) and (min-width: 901px) {
+            .grid-wrap {
+                min-height: 100px !important;
+            }
+
+            .summary-strip {
+                gap: 8px;
+            }
+
+                .summary-strip > div {
+                    min-width: 100px;
+                }
+        }
+    </style>
+
+    <style id="banking-redesign">
+        :root {
+            --cb-muted: light-dark(#526879,#a7bdcc);
+            --cb-panel: light-dark(#fff,#192c38);
+            --cb-line: light-dark(#d5dfe7,#344b59);
+            --cb-text: light-dark(#203344,#eef5fa)
+        }
+
+        .topbar {
+            min-height: 72px !important;
+            padding: 12px 16px !important
+        }
+
+        .brand {
+            font-size: 23px !important
+        }
+
+        .cb-subtitle {
+            color: var(--cb-muted);
+            margin-top: 5px;
+            font-size: 12px
+        }
+
+        .select-row {
+            grid-template-columns: minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) !important;
+            margin-bottom: 8px !important
+        }
+
+        .cb-metrics {
+            display: grid !important;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 9px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            background: transparent !important;
+            margin: 0 0 9px !important
+        }
+
+            .cb-metrics > div {
+                min-width: 0 !important;
+                padding: 12px 14px;
+                border: 1px solid var(--cb-line);
+                border-radius: 9px;
+                background: var(--cb-panel)
+            }
+
+            .cb-metrics label {
+                font-size: 11px !important
+            }
+
+            .cb-metrics strong {
+                font-size: clamp(15px,1.5vw,23px) !important;
+                margin: 6px 0 !important;
+                overflow-wrap: anywhere
+            }
+
+            .cb-metrics small, .cb-grid-tools small {
+                display: block;
+                color: var(--cb-muted);
+                font-size: 11px
+            }
+
+        .cb-toolbar, .cb-grid-tools {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 8px 0;
+            flex: none
+        }
+
+        .cb-state {
+            color: var(--cb-muted)
+        }
+
+            .cb-state b {
+                color: var(--gold)
+            }
+
+        .cb-grid-tools {
+            padding: 9px 12px;
+            background: var(--cb-panel);
+            border: 1px solid var(--cb-line);
+            border-bottom: 0
+        }
+
+            .cb-grid-tools b {
+                font-size: 13px
+            }
+
+        .cb-search {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--cb-muted)
+        }
+
+            .cb-search input {
+                height: 30px;
+                border-radius: 5px;
+                padding: 5px 8px;
+                width: 230px;
+                max-width: 100%
+            }
+
+        .entry-grid .money {
+            text-align: right !important;
+            font-variant-numeric: tabular-nums
+        }
+
+        .entry-grid tr[hidden] {
+            display: none !important
+        }
+
+        .entry-grid tr.selected td {
+            background: light-dark(#eaf2fb,#293e4c) !important
+        }
+
+        .entry-grid th {
+            position: sticky;
+            top: 0;
+            z-index: 2
+        }
+
+        .batch-info {
+            margin-top: 0 !important;
+            border-radius: 0 !important
+        }
+
+        .grid-wrap {
+            border-radius: 0 !important
+        }
+
+        .cashbook-action-bar {
+            margin-top: 8px !important
+        }
+
+        .cb-toolbar .btn {
+            height: 34px !important
+        }
+
+        .app {
+            max-width: none !important
+        }
+
+        .entry-grid {
+            min-width: 1100px
+        }
+
+        .cb-metrics > div:last-child {
+            border-top: 2px solid #d5a443
+        }
+
+        .cb-metrics > div:nth-child(3) {
+            border-top: 2px solid #0788c8
+        }
+
+        @media(max-width:900px) {
+            .cb-metrics {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+
+            .select-row {
+                grid-template-columns: 1fr 1fr !important
+            }
+        }
+
+        @media(max-width:550px) {
+            .select-row {
+                grid-template-columns: 1fr !important
+            }
+
+            .cb-search {
+                width: 100%;
+                flex-wrap: wrap
+            }
+
+                .cb-search input {
+                    width: 100%
+                }
+
+            .cb-metrics > div {
+                padding: 9px
+            }
+
+            .cb-metrics strong {
+                font-size: 15px !important
+            }
+        }
+
+        @media(max-height:850px) {
+            html, body {
+                height: auto !important;
+                overflow-y: auto !important
+            }
+
+            .app, .workarea {
+                height: auto !important;
+                max-height: none !important;
+                overflow: visible !important
+            }
+
+            .grid-wrap {
+                min-height: 160px !important;
+                max-height: 45vh !important;
+                flex: auto !important
+            }
+        }
+
+        @media print {
+            .cb-toolbar, .cb-search {
+                display: none !important
+            }
+        }
+    </style>
+    <style id="sage-inspired-cashbook">
+        .app {
+            padding: 16px !important;
+            gap: 0
+        }
+
+        .topbar {
+            background: transparent !important;
+            border: 0 !important;
+            padding: 4px 2px 12px !important;
+            min-height: 0 !important
+        }
+
+            .topbar .brand small {
+                color: var(--gold) !important
+            }
+
+        .brand {
+            font-size: 25px !important
+        }
+
+        .select-row {
+            padding: 14px !important;
+            gap: 14px !important;
+            grid-template-columns: minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) !important
+        }
+
+        .cb-metrics {
+            gap: 12px !important;
+            margin: 4px 0 10px !important
+        }
+
+            .cb-metrics > div {
+                padding: 14px !important;
+                border-top: 1px solid var(--cb-line) !important
+            }
+
+            .cb-metrics strong {
+                font-size: clamp(16px,1.6vw,24px) !important
+            }
+
+        .cb-toolbar {
+            padding: 6px 0 12px
+        }
+
+            .cb-toolbar .btn {
+                height: 36px !important
+            }
+
+        .cb-workspace {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 auto;
+            min-height: 0;
+            border: 1px solid var(--cb-line);
+            border-radius: 9px;
+            background: var(--cb-panel);
+            padding: 12px;
+            overflow: hidden
+        }
+
+        .batch-tabs {
+            padding: 0 !important;
+            gap: 16px !important;
+            border: 0 !important;
+            border-bottom: 1px solid var(--cb-line) !important;
+            border-radius: 0 !important;
+            background: transparent !important
+        }
+
+        .batch-tab {
+            flex: 0 1 auto !important;
+            padding: 12px 18px !important;
+            font-size: 13px !important
+        }
+
+            .batch-tab.active {
+                background: transparent !important;
+                color: var(--gold) !important
+            }
+
+        .batch-info {
+            border: 0 !important;
+            padding: 10px 0 !important;
+            background: transparent !important
+        }
+
+        .cb-grid-tools {
+            border: 0;
+            padding: 8px 0 12px;
+            gap: 12px
+        }
+
+        .cb-filters {
+            display: flex;
+            align-items: end;
+            gap: 8px;
+            flex-wrap: wrap;
+            flex: 1;
+            justify-content: flex-end
+        }
+
+            .cb-filters label {
+                display: grid;
+                gap: 3px;
+                font-size: 11px;
+                color: var(--cb-muted)
+            }
+
+            .cb-filters input {
+                height: 32px;
+                padding: 5px 8px;
+                border-radius: 5px
+            }
+
+                .cb-filters input[type=search] {
+                    flex: 1;
+                    min-width: 180px;
+                    max-width: 340px
+                }
+
+        .grid-wrap {
+            border-radius: 6px !important;
+            min-height: 120px !important
+        }
+
+        .entry-grid {
+            min-width: 1100px
+        }
+
+            .entry-grid th {
+                height: 36px;
+                font-size: 11px !important
+            }
+
+            .entry-grid td {
+                height: 42px
+            }
+
+        .grid-footer {
+            border: 0 !important;
+            padding: 12px 0 0 !important;
+            background: transparent !important
+        }
+
+        .cashbook-action-bar {
+            padding: 10px !important
+        }
+
+            .cashbook-action-bar .tool.primary {
+                order: 9;
+                margin-left: auto
+            }
+
+        .cashbook-action-status {
+            order: 8;
+            flex: 1
+        }
+
+        .entry-grid th:nth-child(6), .entry-grid th:nth-child(7) {
+            text-align: right
+        }
+
+        .entry-grid tr.selected td {
+            background: light-dark(#eaf2fb,#293e4c) !important
+        }
+
+        @media(max-width:900px) {
+            .select-row {
+                grid-template-columns: 1fr 1fr !important
+            }
+
+            .cb-workspace {
+                overflow: visible
+            }
+
+            .cb-filters {
+                justify-content: flex-start
+            }
+
+                .cb-filters input[type=search] {
+                    max-width: none
+                }
+
+            .cashbook-action-bar .tool.primary {
+                margin-left: 0
+            }
+        }
+
+        @media(max-width:550px) {
+            .select-row {
+                grid-template-columns: 1fr !important
+            }
+
+            .cb-filters input[type=search] {
+                flex-basis: 100%
+            }
+
+            .app {
+                padding: 8px !important
+            }
+
+            .cb-workspace {
+                padding: 8px
+            }
+        }
+
+        @media(max-height:850px) {
+            .cb-workspace {
+                overflow: visible
+            }
+
+            .grid-wrap {
+                min-height: 180px !important
+            }
+        }
+
+        @media print {
+            .cb-filters {
+                display: none
+            }
+        }
+    </style>
+
+    <style id="cashbook-compact-header">
+        .app .cb-compact-header {
+            display: grid !important;
+            grid-template-columns: minmax(210px,1fr) minmax(0,2.5fr) auto;
+            align-items: center !important;
+            gap: 12px !important;
+            flex: none !important;
+            padding: 4px 2px 10px !important
+        }
+
+        .cb-heading {
+            min-width: 0
+        }
+
+            .cb-heading .brand {
+                font-size: 21px !important
+            }
+
+            .cb-heading .cb-subtitle {
+                font-size: 11px;
+                line-height: 1.35
+            }
+
+        .cb-compact-header .cb-metrics {
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 6px !important;
+            margin: 0 !important;
+            min-width: 0;
+            width: 100% !important;
+            align-items: stretch
+        }
+
+            .cb-compact-header .cb-metrics > div {
+                padding: 7px 9px !important;
+                border-radius: 6px !important;
+                min-width: 0 !important;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 3px
+            }
+
+            .cb-compact-header .cb-metrics label {
+                font-size: 10px !important;
+                line-height: 1.2;
+                white-space: normal !important;
+                margin: 0 !important
+            }
+
+            .cb-compact-header .cb-metrics strong {
+                font-size: clamp(12px,1.1vw,17px) !important;
+                line-height: 1.25;
+                margin: 0 !important;
+                white-space: normal !important;
+                overflow-wrap: anywhere
+            }
+
+            .cb-compact-header .cb-metrics small {
+                display: none !important
+            }
+
+        .cb-compact-header .top-actions {
+            display: flex !important;
+            gap: 6px !important;
+            flex-wrap: nowrap !important;
+            justify-content: flex-end
+        }
+
+        @media(max-width:1100px) {
+            .app .cb-compact-header {
+                grid-template-columns: minmax(0,1fr) auto
+            }
+
+            .cb-compact-header .cb-metrics {
+                grid-column: 1/-1;
+                grid-row: 2
+            }
+
+            .cb-compact-header .top-actions {
+                grid-column: 2;
+                grid-row: 1
+            }
+        }
+
+        @media(max-width:550px) {
+            .cb-compact-header .cb-metrics {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+
+            .cb-heading .brand {
+                font-size: 18px !important
+            }
+        }
+    </style>
+    <style id="cashbook-grid-space">
+        .cb-toolbar {
+            gap: 8px !important;
+            padding: 3px 0 6px !important;
+            align-items: center !important
+        }
+
+            .cb-toolbar > .button-group {
+                flex: none
+            }
+
+        .cb-inline-filters {
+            flex: 1 1 460px;
+            min-width: 0
+        }
+
+            .cb-inline-filters .cb-grid-tools {
+                padding: 0 !important;
+                background: transparent !important;
+                gap: 6px !important;
+                flex-wrap: nowrap
+            }
+
+                .cb-inline-filters .cb-grid-tools > div:first-child {
+                    display: none
+                }
+
+            .cb-inline-filters .cb-filters {
+                gap: 5px;
+                align-items: center;
+                flex-wrap: wrap
+            }
+
+                .cb-inline-filters .cb-filters label {
+                    display: flex;
+                    align-items: center;
+                    gap: 4px
+                }
+
+                .cb-inline-filters .cb-filters input {
+                    height: 32px
+                }
+
+                    .cb-inline-filters .cb-filters input[type=search] {
+                        min-width: 150px;
+                        max-width: none
+                    }
+
+        .cb-tabline {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--cb-line);
+            margin-bottom: 5px;
+            flex: none
+        }
+
+            .cb-tabline .batch-tabs {
+                flex: none;
+                border-bottom: 0 !important;
+                gap: 4px !important
+            }
+
+            .cb-tabline .batch-tab {
+                padding: 8px 12px !important
+            }
+
+            .cb-tabline .batch-info {
+                flex: 1 1 420px;
+                display: flex !important;
+                justify-content: space-between;
+                align-items: center;
+                gap: 8px;
+                padding: 3px 0 !important;
+                min-width: 0
+            }
+
+                .cb-tabline .batch-info .left, .cb-tabline .batch-info-right {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    flex-wrap: wrap
+                }
+
+        .cb-workspace {
+            padding: 8px !important
+        }
+
+            .cb-workspace .grid-wrap {
+                flex: 1 1 auto !important;
+                max-height: none !important;
+                min-height: 160px !important
+            }
+
+            .cb-workspace .grid-footer {
+                padding: 6px 0 0 !important
+            }
+
+        .cb-toolbar .cb-state {
+            white-space: nowrap
+        }
+
+        .cb-inline-filters #cbVisible {
+            display: block
+        }
+
+        .cb-inline-filters .cb-grid-tools > div:first-child {
+            display: block;
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%)
+        }
+
+        @media(max-width:900px) {
+            .cb-inline-filters {
+                flex-basis: 100%;
+                order: 3
+            }
+
+            .cb-tabline .batch-info {
+                flex-basis: 100%
+            }
+
+            .cb-inline-filters .cb-filters {
+                justify-content: flex-start
+            }
+        }
+    </style>
+    <style id="cashbook-marked-text-contrast">
+        /* Follow the ERP theme's existing color-scheme, without changing status colors. */
+        .app .topbar.cb-compact-header .cb-heading .brand small,
+        .app .cb-compact-header .cb-metrics strong,
+        .app .cb-workspace .grid-footer .totals b {
+            color: light-dark(#000000, #ffffff) !important;
+        }
+
+        @media print {
+            .app .topbar.cb-compact-header .cb-heading .brand small,
+            .app .cb-compact-header .cb-metrics strong,
+            .app .cb-workspace .grid-footer .totals b {
+                color: #000000 !important;
+            }
+        }
+    </style>
+    <style id="cashbook-integrated-lookup">
+        .app .entry-grid .lookup-cell,
+        .app .entry-grid .description-cell {
+            position: relative;
+            display: flex;
+            gap: 0;
+            min-width: 0;
+            align-items: center;
+        }
+
+            .app .entry-grid .lookup-cell input,
+            .app .entry-grid .description-cell input {
+                width: 100%;
+                min-width: 0;
+                flex: 1;
+                padding-right: 32px !important;
+            }
+
+            .app .entry-grid .lookup-cell > .lookup,
+            .app .entry-grid .description-cell > .description-lookup {
+                position: absolute;
+                right: 3px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 26px;
+                min-width: 26px;
+                height: 26px;
+                padding: 0 !important;
+                display: grid;
+                place-items: center;
+                background: transparent !important;
+                border: 0 !important;
+                box-shadow: none !important;
+                color: light-dark(#000,#fff) !important;
+                cursor: pointer;
+            }
+
+                .app .entry-grid .lookup-cell > .lookup:hover,
+                .app .entry-grid .description-cell > .description-lookup:hover {
+                    background: transparent !important;
+                    opacity: .75;
+                }
+
+        .app .entry-grid .lookup:focus-visible,
+        .app .entry-grid .description-lookup:focus-visible {
+            outline: 2px solid #0788c8;
+            outline-offset: -2px;
+        }
+
+        .app .entry-grid .lookup svg, .app .entry-grid .description-lookup svg {
+            width: 14px;
+            height: 14px;
+            pointer-events: none;
+        }
+    </style>
+    <style id="cashbook-balance-card-size">
+        .app .cb-compact-header .cb-metrics > div {
+            box-sizing: border-box;
+            min-height: 76px;
+            padding: 10px 12px !important;
+            gap: 5px;
+        }
+
+        .app .cb-compact-header .cb-metrics label {
+            font-size: 12px !important;
+            line-height: 1.25;
+        }
+
+        .app .cb-compact-header .cb-metrics strong {
+            font-size: clamp(16px, 1.35vw, 21px) !important;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        @media (max-width: 550px) {
+            .app .cb-compact-header .cb-metrics > div {
+                min-height: 68px;
+                padding: 8px !important;
+            }
+
+            .app .cb-compact-header .cb-metrics label {
+                font-size: 11px !important;
+            }
+
+            .app .cb-compact-header .cb-metrics strong {
+                font-size: 16px !important;
+            }
+        }
+    </style>
+    <style id="cashbook-metric-icons">
+        .app .cb-compact-header .cb-metrics > .cb-icon-card {
+            display: grid;
+            grid-template-columns: 36px minmax(0,1fr);
+            grid-template-rows: auto auto;
+            align-content: center;
+            align-items: center;
+            column-gap: 9px;
+            row-gap: 4px;
+        }
+
+        .cb-icon-card .cb-metric-icon {
+            grid-column: 1;
+            grid-row: 1/3;
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: transparent;
+            color: light-dark(#79510e,#e5b65d);
+        }
+
+            .cb-icon-card .cb-metric-icon svg {
+                width: 21px;
+                height: 21px;
+            }
+
+        .cb-icon-card > label {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .cb-icon-card > strong {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        @media(max-width:550px) {
+            .app .cb-compact-header .cb-metrics > .cb-icon-card {
+                grid-template-columns: 26px minmax(0,1fr);
+                column-gap: 6px
+            }
+
+            .cb-icon-card .cb-metric-icon {
+                width: 26px;
+                height: 30px
+            }
+
+                .cb-icon-card .cb-metric-icon svg {
+                    width: 17px;
+                    height: 17px
+                }
+        }
+    </style>
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div id="pageLoadingOverlay" class="page-loading-overlay show" aria-live="polite" aria-busy="true">
+        <div class="page-loading-card">
+            <div class="page-loading-spinner"></div>
+            <div id="pageLoadingMessage">Loading Cashbook...</div>
+        </div>
+    </div>
+    <div class="app">
+        <div class="topbar cb-compact-header">
+            <div class="cb-heading"><div class="brand"><small>FINANCE MANAGEMENT</small>Banking &amp; Cashbook</div><div class="cb-subtitle">Manage payments, receipts and bank allocations from one workspace.</div></div><section class="summary-strip cb-metrics" aria-label="Cashbook balances">
+                <div class="cb-icon-card"><span class="cb-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M4 10h16M6 10v8m6-8v8m6-8v8M3 21h18M4 18h16" /></svg></span><label>Current ledger balance</label><strong id="balance">—</strong><small>Posted balance</small></div>
+                <div class="cb-icon-card"><span class="cb-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3" /><path d="M3 9h18m0 3h-6a3 3 0 0 0 0 6h6m-5-3h.01" /></svg></span><label>Opening balance</label><strong id="openingBalance">—</strong><small>Ledger opening balance</small></div>
+                <div class="cb-icon-card"><span class="cb-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H5v18h7M13 3v6h6l-6-6m6 6v2M8 13h4m-4 4h2" /><circle cx="17" cy="17" r="5" /><path d="M17 14v3l2 1" /></svg></span><label id="cbDraftLabel">Draft payments</label><strong id="summaryBatch">—</strong><small>Current batch only</small></div>
+                <div class="cb-icon-card"><span class="cb-metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 16l5-5 4 3 5-7m-5 0h5v5" /></svg></span><label>Projected balance</label><strong id="projectedBalance">—</strong><small>After current batch</small></div>
+            </section><div class="top-actions"><button onclick="alert('Help documentation can be linked here.')">Help</button><button onclick="window.close()">Close ✕</button></div>
+        </div>
+        <main class="workarea">
+            <input type="file" id="cashbookBatchImportFile" accept=".csv,text/csv" hidden
+                   onchange="handleCashbookBatchImport(this)">
+
+
+            <section class="select-row">
+                <div class="field"><label for="cashbook">Bank account / Cashbook</label><select id="cashbook"></select></div>
+                <div class="field"><label for="batchType">Batch Type</label><select id="batchType"><option>Normal batch entry</option><option>Recurring batch</option><option>Imported batch</option></select></div>
+
+                <div class="field"><label for="store">Branch / Store</label><select id="store"></select></div>
+            </section>
+
+
+            <div class="cb-toolbar">
+                <div class="button-group"><button class="btn primary" onclick="cbNew('Receipts')">＋ New receipt</button><button class="btn" onclick="cbNew('Payments')">＋ New payment</button><button class="btn" onclick="batchAction('Import')">↑ Import CSV batch</button></div><div class="cb-inline-filters">
+                    <div class="cb-grid-tools"><div><b>Draft transactions</b><small id="cbVisible">All entries in the selected batch</small></div><div class="cb-filters"><input id="cbSearch" aria-label="Search transactions" type="search" placeholder="Search account, reference or description" oninput="cbFilter()"><label>From <input id="cbFrom" type="date" onchange="cbFilter()"></label><label>To <input id="cbTo" type="date" onchange="cbFilter()"></label><button class="btn" onclick="cbReset()">Reset</button></div></div>
+                </div><div class="cb-state">Batch status: <b id="summaryStatus">Unposted</b></div>
+            </div>
+            <div class="cb-workspace">
+                <div class="cb-tabline">
+                    <div class="batch-tabs">
+                        <button class="batch-tab active" data-kind="Payments">Money out · Payments</button>
+                        <button class="batch-tab" data-kind="Receipts">Money in · Receipts</button>
+                    </div>
+                    <div class="batch-info">
+                        <div class="left"><span>Entry Type: <b id="entryType">CB1 Payments</b></span><span>Entries: <b id="entryCount">0</b></span></div>
+                        <div class="batch-info-right">
+                            <span class="batch-status" id="batchStatus">● Open batch — Not updated</span>
+                            <label class="last-year-toggle" for="lastYearTransactions">
+                                <input type="checkbox" id="lastYearTransactions">
+                                <span>Last Year Transactions</span>
+                            </label>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="grid-wrap">
+                    <table class="entry-grid">
+                        <colgroup><col style="width:105px"><col style="width:100px"><col style="width:135px"><col style="width:135px"><col style="width:220px"><col style="width:135px"><col style="width:95px"><col style="width:225px"></colgroup>
+                        <thead><tr><th>Date</th><th>Account type</th><th>Reference</th><th>Account</th><th>Description</th><th>Bank Amount</th><th>Discount Amount</th><th>Tax</th></tr></thead>
+                        <tbody id="entryRows"></tbody>
+                    </table>
+                </div>
+                <div class="grid-footer"><div class="totals"><span>Batch total: <b id="batchTotal">—</b></span><span>Entries in batch: <b id="footerCount">0</b></span><span>Selected line: <b id="selectedLine">1</b></span></div><div class="button-group"><button class="btn" onclick="addRow()">＋ Add transaction</button><button class="btn danger" onclick="deleteRow()">Remove selected</button></div></div>
+
+            </div><div class="bottom-area cashbook-action-bar">
+                <button class="btn tool primary" onclick="processBatch()"><span class="ico">↑</span>Post transactions</button>
+                <button class="btn tool" onclick="batchAction('Import')"><span class="ico">⇧</span>Import CSV</button>
+                <button class="btn tool" onclick="batchAction('Export')"><span class="ico">⇩</span>Export CSV</button>
+                <button class="btn tool danger" onclick="batchAction('Delete')"><span class="ico">−</span>Delete Batch</button>
+                <button class="btn tool accent" onclick="batchAction('Settings')"><span class="ico">⚙</span>Settings</button>
+                <button class="btn tool" onclick="batchAction('Save')"><span class="ico">✓</span>Save draft</button>
+                <button class="btn tool" onclick="batchAction('Validate')"><span class="ico">◎</span>Validate draft</button>
+                <span class="hint cashbook-action-status" id="cashbookActionStatus">Ready for cashbook transactions</span>
+            </div>
+            <div class="hint">Select an account type, allocate each transaction, validate the draft and post when ready. Filters affect the display only; posting applies to the entire selected batch.</div>
+        </main>
+    </div>
+
+    <div class="account-lookup-bg" id="accountLookupModal" onclick="if(event.target===this) closeAccountLookup()">
+        <div class="account-lookup-window erp-modal" role="dialog" aria-modal="true" aria-label="Account lookup">
+            <iframe id="accountLookupFrame" title="Account lookup" src="about:blank"></iframe>
+        </div>
+    </div>
+    <div class="account-lookup-bg" id="descriptionLookupModal" onclick="if(event.target===this) closeDescriptionLookup()">
+        <div class="account-lookup-window erp-modal" role="dialog" aria-modal="true" aria-label="Cashbook description listing">
+            <iframe id="descriptionLookupFrame" title="Cashbook description listing" src="about:blank"></iframe>
+        </div>
+    </div>
+    <div class="confirm-overlay" id="deleteConfirmOverlay" aria-hidden="true">
+        <div class="confirm-dialog erp-modal erp-modal--compact" role="alertdialog" aria-modal="true" aria-labelledby="deleteConfirmTitle" aria-describedby="deleteConfirmMessage">
+            <div class="confirm-head">
+                <div class="confirm-icon" aria-hidden="true">!</div>
+                <div class="confirm-title" id="deleteConfirmTitle">Confirm action</div>
+            </div>
+            <div class="confirm-message" id="deleteConfirmMessage">Are you sure you want to continue?</div>
+            <div class="confirm-actions">
+                <button type="button" class="confirm-cancel" id="deleteConfirmCancel">Cancel</button>
+                <button type="button" class="confirm-ok" id="deleteConfirmOk">OK</button>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Resolve the central API configuration from the ERP shell.
+        // Cashbook may itself be inside an iframe, so walk all accessible
+        // ancestors rather than assuming the immediate parent is the shell.
+        function getCentralApiHost() {
+            let frame = window;
+            const visited = [];
+
+            while (frame && !visited.includes(frame)) {
+                visited.push(frame);
+                try {
+                    if (typeof frame.apiUrl === 'function' &&
+                        typeof frame.getApiHeaders === 'function') {
+                        return frame;
+                    }
+                    if (frame === frame.parent) break;
+                    frame = frame.parent;
+                } catch (error) {
+                    break;
+                }
+            }
+
+            try {
+                const opener = window.opener;
+                if (opener && typeof opener.apiUrl === 'function' &&
+                    typeof opener.getApiHeaders === 'function') {
+                    return opener;
+                }
+            } catch (error) { }
+
+            throw new Error('Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening Cashbook.');
+        }
+
+        const API_HOST = getCentralApiHost();
+        const API_BASE = API_HOST.apiUrl('api').replace(/\/+$/, '');
+
+        // Expose a safe bridge for lookup iframes opened by Cashbook.
+        // They must use the same central API host and selected-company headers.
+        if (typeof window.apiUrl !== 'function') {
+            window.apiUrl = endpoint => API_HOST.apiUrl(endpoint);
+        }
+        if (typeof window.getApiHeaders !== 'function') {
+            window.getApiHeaders = extraHeaders => API_HOST.getApiHeaders(extraHeaders || {});
+        }
+
+        function showPageLoading(message = "Loading Cashbook...") {
+            const overlay = document.getElementById("pageLoadingOverlay");
+            document.getElementById("pageLoadingMessage").textContent = message;
+            overlay.classList.add("show");
+            overlay.setAttribute("aria-busy", "true");
+        }
+        function hidePageLoading() {
+            const overlay = document.getElementById("pageLoadingOverlay");
+            overlay.classList.remove("show");
+            overlay.setAttribute("aria-busy", "false");
+        }
+
+        // Transaction dates are restricted to the configured financial-year periods.
+        let cashbookPeriodBounds = { currentStart: '', currentEnd: '', lastYearStart: '', lastYearEnd: '', loaded: false };
+
+        function periodValue(period, camelName, pascalName) {
+            return period?.[camelName] ?? period?.[pascalName] ?? '';
+        }
+
+        async function fetchPeriodSet(endpoint) {
+            const response = await API_HOST.apiFetch(`${API_BASE}/periods/${endpoint}`, {
+                headers: apiHeaders(), cache: 'no-store', credentials: 'same-origin'
+            });
+            const raw = await response.text();
+            let result = {};
+            try { result = raw ? JSON.parse(raw) : {}; }
+            catch { throw new Error(`The ${endpoint} periods API returned an invalid response.`); }
+            if (!response.ok || result.success === false)
+                throw new Error(result.message || `Unable to load ${endpoint} financial periods (${response.status}).`);
+            const data = result.data ?? result.Data ?? {};
+            return Array.isArray(data.periods) ? data.periods : (Array.isArray(data.Periods) ? data.Periods : []);
+        }
+
+        async function loadCashbookPeriodBounds() {
+            const toggle = document.getElementById('lastYearTransactions');
+            toggle.disabled = true;
+            try {
+                const [currentPeriods, lastPeriods] = await Promise.all([
+                    fetchPeriodSet('current-year'),
+                    fetchPeriodSet('last-year')
+                ]);
+                const currentFirst = currentPeriods.find(x => Number(x.periodNumber ?? x.PeriodNumber) === 1);
+                const currentLast = currentPeriods.find(x => Number(x.periodNumber ?? x.PeriodNumber) === 13);
+                const lastFirst = lastPeriods.find(x => Number(x.periodNumber ?? x.PeriodNumber) === 1);
+                const lastLast = lastPeriods.find(x => Number(x.periodNumber ?? x.PeriodNumber) === 13);
+                const currentStart = periodValue(currentFirst, 'startDate', 'StartDate');
+                const currentEnd = periodValue(currentLast, 'endDate', 'EndDate');
+                const lastYearStart = periodValue(lastFirst, 'startDate', 'StartDate');
+                const lastYearEnd = periodValue(lastLast, 'endDate', 'EndDate');
+                if (!currentStart || !currentEnd || !lastYearStart || !lastYearEnd)
+                    throw new Error('Financial periods 01 and 13 must be configured for both financial years.');
+                cashbookPeriodBounds = { currentStart, currentEnd, lastYearStart, lastYearEnd, loaded: true };
+                toggle.disabled = false;
+                applyDateRangeToGrid();
+                syncLastYearToggleAvailability();
+                return true;
+            } catch (error) {
+                console.error('Cashbook financial periods could not be loaded:', error);
+                toggle.checked = false;
+                toggle.disabled = true;
+                message('Financial Periods Unavailable', error.message || 'Unable to load financial periods. Transaction date validation cannot continue.');
+                return false;
+            }
+        }
+
+        function getAllowedTransactionDateRange() {
+            if (!cashbookPeriodBounds.loaded) return null;
+            return document.getElementById('lastYearTransactions').checked
+                ? { min: cashbookPeriodBounds.lastYearStart, max: cashbookPeriodBounds.lastYearEnd }
+                : { min: cashbookPeriodBounds.currentStart, max: cashbookPeriodBounds.currentEnd };
+        }
+
+        function syncLastYearToggleAvailability() {
+            const toggle = document.getElementById('lastYearTransactions');
+            if (!toggle) return;
+
+            // The financial-year selection must be made before entering/loading
+            // transaction lines. Once a real line exists, lock the selected year.
+            // The first line's date/reference are defaults, not a transaction.
+            // Do not lock the year selector merely because its date was switched
+            // to the last day of the selected financial year.
+            const hasTransactions = Array.isArray(rows) && rows.some(row => !isBlankEntry(row));
+            toggle.disabled = !cashbookPeriodBounds.loaded || hasTransactions;
+            const label = toggle.closest('.last-year-toggle');
+            if (label) {
+                label.style.opacity = toggle.disabled ? '0.55' : '1';
+                label.style.cursor = toggle.disabled ? 'not-allowed' : 'pointer';
+            }
+            toggle.title = hasTransactions
+                ? 'Delete all transaction lines before changing the financial year.'
+                : 'Select the financial year before entering transactions.';
+        }
+
+        function applyDateRangeToGrid() {
+            const range = getAllowedTransactionDateRange();
+            if (!range) return;
+            document.querySelectorAll('#entryRows input[type="date"]').forEach(input => {
+                input.min = range.min;
+                input.max = range.max;
+            });
+        }
+
+        function validateTransactionDates(actionLabel) {
+            const range = getAllowedTransactionDateRange();
+            if (!range) {
+                message('Financial Periods Unavailable', 'The configured financial periods have not loaded. Transactions cannot be saved until the periods API is available.');
+                return false;
+            }
+            const invalidIndex = rows.findIndex(row => !isBlankEntry(row) &&
+                (!row.date || row.date < range.min || row.date > range.max));
+            if (invalidIndex < 0) return true;
+            selectRow(invalidIndex);
+            message(
+                'Date Outside Financial Period',
+                `Cannot ${actionLabel}. Line ${invalidIndex + 1} has a transaction date outside the allowed range ${range.min} to ${range.max}. ${document.getElementById('lastYearTransactions').checked ? 'Last Year Transactions is enabled.' : 'Last Year Transactions is not enabled.'} Change the date or adjust the checkbox.`
+            );
+            return false;
+        }
+
+        function getAuthToken() {
+            return API_HOST.BackOfficeAuth?.token
+                || API_HOST.BACKOFFICE_ACCESS_TOKEN
+                || window.getBackOfficeSessionToken()
+                || "";
+        }
+
+        function getUserName() {
+            const auth = window.parent?.BackOfficeAuth || {};
+
+            // BackOfficeAuth.user can be an object. Never convert that object
+            // directly to a string, otherwise the API receives "[object Object]".
+            const userObjects = [
+                auth.user,
+                auth.User,
+                auth.userDetails,
+                auth.UserDetails,
+                auth.profile,
+                auth.Profile,
+                auth.currentUser,
+                auth.CurrentUser
+            ].filter(value => value && typeof value === 'object');
+
+            const directValues = [
+                auth.username, auth.userName, auth.userID, auth.userId,
+                auth.UserName, auth.UserID, auth.login, auth.Login,
+                ...userObjects.flatMap(user => [
+                    user.username, user.userName, user.userID, user.userId,
+                    user.UserName, user.UserID, user.login, user.Login,
+                    user.name, user.Name, user.accountName, user.AccountName
+                ])
+            ];
+
+            for (const value of directValues) {
+                if (typeof value === 'string' || typeof value === 'number') {
+                    const username = String(value).trim();
+                    if (username && username !== '[object Object]') return username;
+                }
+            }
+
+            // Fall back to the authenticated JWT claims if the auth object
+            // does not expose a plain username string.
+            const token = getAuthToken();
+            try {
+                const tokenPart = token.split('.')[1];
+                if (!tokenPart) return '';
+                const base64 = tokenPart.replace(/-/g, '+').replace(/_/g, '/');
+                const padded = base64 + '='.repeat((4 - base64.length % 4) % 4);
+                const payload = JSON.parse(atob(padded));
+                const claimValues = [
+                    payload.username,
+                    payload.userName,
+                    payload.UserName,
+                    payload.unique_name,
+                    payload.preferred_username,
+                    payload['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name'],
+                    payload.name,
+                    payload.sub
+                ];
+                for (const value of claimValues) {
+                    if (typeof value === 'string' || typeof value === 'number') {
+                        const username = String(value).trim();
+                        if (username && username !== '[object Object]') return username;
+                    }
+                }
+            } catch (error) {
+                console.warn('Unable to read username from authentication token:', error);
+            }
+
+            console.error('Cashbook could not resolve a username from BackOfficeAuth or the JWT.');
+            return '';
+        }
+
+        function apiHeaders(extraHeaders = {}) {
+            // The central helper supplies the JWT and the selected company's
+            // actual database name in X-Company (not its display name/code).
+            return API_HOST.getApiHeaders({
+                Accept: 'application/json',
+                ...extraHeaders
+            });
+        }
+
+        let cashbookAccounts = [];
+        let cashbookTaxes = [];
+        let balanceRequestVersion = 0;
+
+        async function loadCashbookTaxes() {
+            try {
+                const response = await API_HOST.apiFetch(`${API_BASE}/cashbook/taxes`, {
+                    headers: apiHeaders(), cache: 'no-store', credentials: 'same-origin'
+                });
+                const raw = await response.text();
+                let payload = {};
+                try { payload = raw ? JSON.parse(raw) : {}; }
+                catch { throw new Error('Tax types API returned an invalid response.'); }
+
+                if (!response.ok || payload.success === false)
+                    throw new Error(payload.message || `Unable to load tax types (${response.status}).`);
+
+                const source = Array.isArray(payload.data) ? payload.data
+                    : Array.isArray(payload.Data) ? payload.Data : [];
+
+                // Use only the tax records returned by the API. Some API responses
+                // already contain "001 - Description" in both code and description;
+                // split that once so the dropdown never displays duplicated labels.
+                const seen = new Set();
+                cashbookTaxes = source.map(item => {
+                    let code = '';
+                    let description = '';
+                    if (typeof item === 'string') {
+                        const text = item.trim();
+                        const match = text.match(/^(\d+)\s*-\s*(.*)$/);
+                        code = match ? match[1] : text;
+                        description = match ? match[2].trim() : text;
+                    } else {
+                        const rawCode = String(item.taxCode ?? item.TaxCode ?? item.tax_code ?? item.code ?? item.Code ?? '').trim();
+                        const rawDescription = String(item.taxDescription ?? item.TaxDescription ?? item.description ?? item.Description ?? '').trim();
+                        const codeMatch = rawCode.match(/^(\d+)\s*-\s*(.*)$/);
+                        const descriptionMatch = rawDescription.match(/^(\d+)\s*-\s*(.*)$/);
+                        code = codeMatch ? codeMatch[1] : rawCode;
+                        description = rawDescription || (codeMatch ? codeMatch[2] : code);
+                        if (descriptionMatch && descriptionMatch[1] === code)
+                            description = descriptionMatch[2].trim();
+                        else if (codeMatch && description === rawCode)
+                            description = codeMatch[2].trim();
+                    }
+                    if (!code) return null;
+                    const key = code.toLowerCase();
+                    if (seen.has(key)) return null;
+                    seen.add(key);
+                    return { code, description: description || code };
+                }).filter(Boolean);
+            } catch (error) {
+                console.error('Cashbook tax types loading failed:', error);
+                cashbookTaxes = [];
+            }
+        }
+
+        function taxOptions(selectedTax) {
+            const selected = String(selectedTax || '').trim();
+            // Do not invent or append options that were not returned by the tax API.
+            return cashbookTaxes.map(tax => {
+                const code = String(tax.code).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+                const description = String(tax.description).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+                return `<option value="${code}"${code === selected ? ' selected' : ''}>${code} - ${description}</option>`;
+            }).join('');
+        }
+
+        async function loadCashbookSettings(storeCode, preferredAccount = "") {
+            const cashbookSelect = document.getElementById("cashbook");
+            cashbookSelect.disabled = true;
+            cashbookSelect.innerHTML = '<option value="">Loading bank accounts...</option>';
+            document.getElementById("balance").textContent = "—";
+            document.getElementById("openingBalance").textContent = "—";
+            document.getElementById("projectedBalance").textContent = "—";
+
+            try {
+                const assigned = API_HOST.BackOfficeWorkspace?.enabled ? API_HOST.BackOfficeAuth?.user?.stores : null;
+                const selectedStore = assigned ? (assigned.includes(storeCode) ? storeCode : assigned[0]) : (storeCode || "000");
+                if (!selectedStore) throw new Error("Your ERP account has no assigned stores.");
+                const response = await API_HOST.apiFetch(API_BASE + "/cashbook/cashbooksettings?store=" + encodeURIComponent(selectedStore), {
+                    headers: apiHeaders(), cache: "no-store", credentials: "same-origin"
+                });
+                const raw = await response.text();
+                let data = {};
+                try { data = raw ? JSON.parse(raw) : {}; } catch { throw new Error("Cashbook settings API returned an invalid response."); }
+                if (!response.ok) throw new Error(data.message || raw || `Unable to load cashbook accounts (${response.status}).`);
+
+                cashbookAccounts = Array.isArray(data.cashbooks) ? data.cashbooks : (Array.isArray(data.Cashbooks) ? data.Cashbooks : []);
+                cashbookSelect.innerHTML = "";
+                cashbookAccounts.forEach(account => {
+                    const rawNumber = String(account.number ?? account.Number ?? "").trim();
+                    const formatted = String(account.formattedNumber ?? account.FormattedNumber ?? rawNumber).trim();
+                    const description = String(account.description ?? account.Description ?? "").trim();
+                    if (!rawNumber) return;
+                    const option = document.createElement("option");
+                    option.value = rawNumber;
+                    option.textContent = `${formatted} - ${description}`;
+                    cashbookSelect.appendChild(option);
+                });
+
+                // Always select the first cashbook account returned for this store.
+                cashbookSelect.selectedIndex = 0;
+                if (!cashbookSelect.options.length) {
+                    cashbookSelect.innerHTML = '<option value="">No bank accounts for this store</option>';
+                    return;
+                }
+                await loadSelectedCashbookBalance();
+                await loadSavedTransactions();
+            } catch (error) {
+                console.error("Cashbook settings loading failed:", error);
+                cashbookSelect.innerHTML = '<option value="">Unable to load bank accounts</option>';
+                message("Unable to Load Cashbook Accounts", error.message || "An unexpected error occurred.");
+            } finally {
+                cashbookSelect.disabled = false;
+            }
+        }
+
+        async function loadSelectedCashbookBalance() {
+            const requestVersion = ++balanceRequestVersion;
+            const ledgerNumber = document.getElementById("cashbook").value;
+            const storeCode = document.getElementById("store").value || "000";
+            document.getElementById("balance").textContent = "Loading...";
+            document.getElementById("openingBalance").textContent = "Loading...";
+            document.getElementById("projectedBalance").textContent = "—";
+            currentCashbookBalance = null;
+            if (!ledgerNumber) return;
+
+            try {
+                const url = `${API_BASE}/cashbook/balance?ledgerNumber=${encodeURIComponent(ledgerNumber)}&store=${encodeURIComponent(storeCode)}`;
+                const response = await API_HOST.apiFetch(url, { headers: apiHeaders(), cache: "no-store", credentials: "same-origin" });
+                const raw = await response.text();
+                let data = {};
+                try { data = raw ? JSON.parse(raw) : {}; } catch { throw new Error("Cashbook balance API returned an invalid response."); }
+                if (!response.ok) throw new Error(data.message || raw || `Unable to load balances (${response.status}).`);
+                if (requestVersion !== balanceRequestVersion) return;
+                const current = Number(data.balance ?? data.Balance ?? 0);
+                const opening = Number(data.openingBalance ?? data.OpeningBalance ?? 0);
+                currentCashbookBalance = Number.isFinite(current) ? current : 0;
+                document.getElementById("balance").textContent = fmt(current);
+                document.getElementById("openingBalance").textContent = fmt(opening);
+                updateProjectedBalance();
+            } catch (error) {
+                if (requestVersion !== balanceRequestVersion) return;
+                console.error("Cashbook balance loading failed:", error);
+                document.getElementById("balance").textContent = "—";
+                document.getElementById("openingBalance").textContent = "—";
+                message("Unable to Load Balances", error.message || "An unexpected error occurred.");
+            }
+        }
+
+        async function loadStores() {
+            const storeSelect = document.getElementById("store");
+            if (!storeSelect) return;
+
+            storeSelect.disabled = true;
+            storeSelect.innerHTML = '<option value="">Loading stores...</option>';
+
+            try {
+
+                const response = await API_HOST.apiFetch(`${API_BASE}/stores`, {
+                    method: "GET",
+                    headers: apiHeaders(),
+                    cache: "no-store",
+                    credentials: "same-origin"
+                });
+
+                const raw = await response.text();
+                let result = {};
+                try { result = raw ? JSON.parse(raw) : {}; }
+                catch { throw new Error("The Stores API returned an invalid response."); }
+
+                if (response.status === 401 || response.status === 403)
+                    throw new Error("You are not authorised to load stores. Please sign in again.");
+                if (!response.ok || result.success === false)
+                    throw new Error(result.message || `Unable to load stores (${response.status}).`);
+
+                const stores = Array.isArray(result.data) ? result.data : [];
+                storeSelect.innerHTML = "";
+
+                stores.forEach(store => {
+                    const code = String(store.code ?? store.Code ?? "").trim();
+                    const alias = String(store.alias ?? store.Alias ?? "").trim();
+                    const description = String(store.description ?? store.Description ?? "").trim();
+                    const displayName = String(store.displayName ?? store.DisplayName ?? (alias || description)).trim();
+                    if (!code) return;
+
+                    const option = document.createElement("option");
+                    option.value = code;
+                    option.textContent = `${code} - ${displayName || description || alias || code}`;
+                    storeSelect.appendChild(option);
+                });
+
+                if (!storeSelect.options.length) {
+                    storeSelect.innerHTML = '<option value="">No stores available</option>';
+                } else {
+                    await loadCashbookSettings(storeSelect.value);
+                }
+            } catch (error) {
+                console.error("Store loading failed:", error);
+                storeSelect.innerHTML = '<option value="">Unable to load stores</option>';
+                message("Unable to Load Stores", error.message || "An unexpected error occurred while loading stores.");
+            } finally {
+                storeSelect.disabled = false;
+            }
+        }
+
+        let kind = 'Payments', selected = 0, updated = false;
+        let currentCashbookBalance = null;
+        let savedTransactionsRequestVersion = 0;
+        const sample = { Payments: [], Receipts: [] };
+        const localToday = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+        const localTodayReference = () => localToday().replace(/-/g, '');
+        const newBlankRow = () => ({ date: localToday(), gcs: kind === 'Receipts' ? 'C' : 'S', account: '', ref: localTodayReference(), description: '', amount: '0.00', discountAmount: '0.00', tax: '002' });
+        let rows = [newBlankRow()];
+        function getCashbookCurrencySettings() {
+            let parameters = {};
+            try {
+                parameters = window.parent?.BackOfficeParameters
+                    || window.BackOfficeParameters
+                    || {};
+            } catch {
+                parameters = window.BackOfficeParameters || {};
+            }
+
+            const getValue = (...names) => {
+                for (const name of names) {
+                    const key = Object.keys(parameters).find(k => k.toLowerCase() === name.toLowerCase());
+                    if (key && parameters[key] !== null && parameters[key] !== undefined
+                        && String(parameters[key]).trim() !== '') {
+                        return String(parameters[key]).trim();
+                    }
+                }
+                return '';
+            };
+
+            return {
+                symbol: getValue('CurrencySymbol', 'currency_symbol') || 'R',
+                culture: getValue('culture_info', 'CultureInfo', 'cultureInfo') || 'en-ZA'
+            };
+        }
+
+        function formatCashbookNumber(value) {
+            const settings = getCashbookCurrencySettings();
+            let formatter;
+            try {
+                formatter = new Intl.NumberFormat(settings.culture, {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+            } catch {
+                formatter = new Intl.NumberFormat('en-ZA', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                });
+            }
+            return formatter.format(Number(value) || 0);
+        }
+
+        function parseCashbookImportedAmount(value) {
+            const settings = getCashbookCurrencySettings();
+            let text = String(value ?? '').trim();
+            if (!text) return 0;
+
+            if (settings.symbol) {
+                text = text.replace(new RegExp(settings.symbol.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'), '');
+            }
+
+            let parts;
+            try {
+                parts = new Intl.NumberFormat(settings.culture).formatToParts(12345.6);
+            } catch {
+                parts = new Intl.NumberFormat('en-ZA').formatToParts(12345.6);
+            }
+            const group = parts.find(part => part.type === 'group')?.value || ',';
+            const decimal = parts.find(part => part.type === 'decimal')?.value || '.';
+
+            text = text.replace(/[\s\u00a0\u202f]/g, '').replace(/[^0-9+\-.,]/g, '');
+            if (group) text = text.split(group).join('');
+            if (decimal && decimal !== '.') text = text.replace(decimal, '.');
+
+            // Also accept common CSV exports whose separators do not match the company culture.
+            if (text.includes(',') && !text.includes('.')) {
+                text = text.replace(',', '.');
+            } else if (text.includes(',') && text.includes('.')) {
+                if (text.lastIndexOf(',') > text.lastIndexOf('.')) {
+                    text = text.replace(/\\./g, '').replace(',', '.');
+                } else {
+                    text = text.replace(/,/g, '');
+                }
+            }
+
+            const amount = Number(text);
+            return Number.isFinite(amount) ? amount : NaN;
+        }
+
+        const fmt = n => `${getCashbookCurrencySettings().symbol} ${formatCashbookNumber(n)}`;
+        // Confirmation popup styled exactly like the Stock Adjustment page.
+        const confirmOverlay = document.getElementById('deleteConfirmOverlay');
+        const confirmTitle = document.getElementById('deleteConfirmTitle');
+        const confirmMessage = document.getElementById('deleteConfirmMessage');
+        const confirmOk = document.getElementById('deleteConfirmOk');
+        const confirmCancel = document.getElementById('deleteConfirmCancel');
+        let confirmResolver = null;
+        let confirmPreviousFocus = null;
+
+        function showConfirm(title, msg, okText = 'OK', showCancel = false) {
+            confirmTitle.textContent = title || 'Confirm action';
+            confirmMessage.textContent = msg || '';
+            confirmOk.textContent = okText;
+            confirmCancel.style.display = showCancel ? '' : 'none';
+            confirmPreviousFocus = document.activeElement;
+            confirmOverlay.classList.add('show');
+            confirmOverlay.setAttribute('aria-hidden', 'false');
+            confirmOk.focus();
+            return new Promise(resolve => { confirmResolver = resolve; });
+        }
+
+        function finishConfirm(value) {
+            confirmOverlay.classList.remove('show');
+            confirmOverlay.setAttribute('aria-hidden', 'true');
+            if (confirmResolver) { confirmResolver(value); confirmResolver = null; }
+            if (confirmPreviousFocus?.focus) confirmPreviousFocus.focus();
+        }
+
+        function message(title, msg) { showConfirm(title, msg, 'OK', false); }
+        function closeMessage() { finishConfirm(true); }
+
+        confirmOk.addEventListener('click', () => finishConfirm(true));
+        confirmCancel.addEventListener('click', () => finishConfirm(false));
+        confirmOverlay.addEventListener('click', event => {
+            if (event.target === confirmOverlay) finishConfirm(false);
+        });
+        document.addEventListener('keydown', event => {
+            if (!confirmOverlay.classList.contains('show')) return;
+            if (event.key === 'Escape') { event.preventDefault(); finishConfirm(false); }
+            else if (event.key === 'Enter') { event.preventDefault(); finishConfirm(true); }
+        });
+        function updateProjectedBalance() {
+            const projected = document.getElementById('projectedBalance');
+            if (!projected) return;
+            if (currentCashbookBalance === null || !Number.isFinite(Number(currentCashbookBalance))) {
+                projected.textContent = '—';
+                return;
+            }
+            const batchTotal = rows.reduce((sum, row) => sum + (Number(row.amount) || 0), 0);
+            projected.textContent = fmt(kind === 'Payments'
+                ? Number(currentCashbookBalance) - batchTotal
+                : Number(currentCashbookBalance) + batchTotal);
+        }
+
+        function render() {
+            rows.forEach(row => {
+                if (row.gcs === 'C' || row.gcs === 'S') row.tax = '002';
+                else if (!row.tax && cashbookTaxes.length) row.tax = cashbookTaxes[0].code;
+            });
+            document.getElementById('entryType').textContent = 'CB1 ' + kind;
+            document.getElementById('cbDraftLabel').textContent = 'Draft ' + kind.toLowerCase();
+            const allowedDateRange = getAllowedTransactionDateRange();
+            document.getElementById('entryCount').textContent = rows.length;
+            document.getElementById('footerCount').textContent = rows.length;
+            document.getElementById('entryRows').innerHTML = rows.map((r, i) => `<tr class="${i === selected ? 'selected' : ''}" onclick="selectRow(${i})">
+                                                             <td><input type="date" value="${r.date || ''}" ${allowedDateRange ? `min="${allowedDateRange.min}" max="${allowedDateRange.max}"` : ''} onchange="edit(${i},'date',this.value)"></td>
+                                                             <td><select onchange="changeGcs(${i},this.value)"><option value="G" ${r.gcs === 'G' ? 'selected' : ''}>Ledger</option><option value="C" ${r.gcs === 'C' ? 'selected' : ''}>Customer</option><option value="S" ${r.gcs === 'S' ? 'selected' : ''}>Supplier</option></select></td>
+                                                             <td><input value="${r.ref || ''}" oninput="edit(${i},'ref',this.value)"></td>
+                                                             <td><div class="account-cell"><div class="lookup-cell"><input value="${r.account || ''}" disabled title="Select an account using the lookup button"><button class="lookup" title="Search ${r.gcs === 'G' ? 'General Ledger' : r.gcs === 'S' ? 'Supplier' : 'Customer'} accounts" onclick="event.stopPropagation(); openAccountLookup(${i})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></div>${r.accountDescription ? `<small class="account-description" title="${String(r.accountDescription).replace(/"/g, '&quot;')}">${r.accountDescription}</small>` : ''}</div></td>
+                                                             <td><div class="description-cell"><input value="${String(r.description || '').replace(/"/g, '&quot;')}" oninput="this.value=this.value.toUpperCase();edit(${i},'description',this.value)"><button class="description-lookup" title="Select a standard cashbook description" onclick="event.stopPropagation();openDescriptionLookup(${i})"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></button></div></td>
+                                                             <td><input class="money" type="number" min="0" step="0.01" value="${Number(r.amount ?? 0).toFixed(2)}" oninput="edit(${i},'amount',this.value)" onchange="edit(${i},'amount',Number(this.value || 0).toFixed(2))" onblur="this.value=Number(this.value || 0).toFixed(2);edit(${i},'amount',this.value)"></td>
+                                                             <td><input class="money" type="number" min="0" step="0.01" value="${Number(r.discountAmount ?? 0).toFixed(2)}" ${r.gcs === 'G' ? 'disabled' : ''} oninput="edit(${i},'discountAmount',this.value)" onchange="edit(${i},'discountAmount',Number(this.value || 0).toFixed(2))" onblur="this.value=Number(this.value || 0).toFixed(2);edit(${i},'discountAmount',this.value)" placeholder="0.00"></td>
+                                                             <td><select ${r.gcs === 'C' || r.gcs === 'S' ? 'disabled' : ''} onchange="edit(${i},'tax',this.value)">${taxOptions(r.tax)}</select></td>
+                                                             </tr>`).join('');
+            const total = rows.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+            document.getElementById('batchTotal').textContent = fmt(total);
+            document.getElementById('summaryBatch').textContent = fmt(total);
+            updateProjectedBalance();
+            document.getElementById('selectedLine').textContent = rows.length ? selected + 1 : '—';
+            document.getElementById('entryCount').textContent = rows.length;
+            document.getElementById('footerCount').textContent = rows.length;
+            syncLastYearToggleAvailability();
+            cbFilter();
+        }
+        function cbFilter() {
+            const q = document.getElementById('cbSearch').value.trim().toLowerCase();
+            document.querySelectorAll('#entryRows tr').forEach((tr, i) => {
+                const r = rows[i];
+                const from = document.getElementById('cbFrom').value, to = document.getElementById('cbTo').value;
+                tr.hidden = (!!q && ![r.ref, r.account, r.accountDescription, r.description, r.date].some(v => String(v || '').toLowerCase().includes(q))) || (!!from && r.date < from) || (!!to && r.date > to);
+            });
+            document.getElementById('cbVisible').textContent = `${document.querySelectorAll('#entryRows tr:not([hidden])').length} of ${rows.length} entries shown · totals cover entire batch`;
+        }
+        function cbReset() {
+            ['cbSearch', 'cbFrom', 'cbTo'].forEach(id => document.getElementById(id).value = '');
+            cbFilter();
+        }
+        function cbNew(target) {
+            cbReset();
+            if (kind !== target) {
+                document.querySelector('.batch-tab[data-kind="' + target + '"]').click();
+                return;
+            }
+            const blank = rows.findIndex(isBlankEntry);
+            if (blank >= 0) selectRow(blank); else addRow();
+            document.querySelectorAll('#entryRows tr')[selected]?.querySelector('.lookup')?.focus();
+        }
+        function selectRow(i) {
+            if (i < 0 || i >= rows.length) return;
+            selected = i;
+            // Update only the row highlight and counter. Rebuilding the grid here
+            // destroys the focused input/select and closes native dropdowns/date pickers.
+            document.querySelectorAll('#entryRows tr').forEach((tr, index) => {
+                tr.classList.toggle('selected', index === selected);
+            });
+            document.getElementById('selectedLine').textContent = rows.length ? selected + 1 : '—';
+        }
+        let autoSaveTimer = null;
+        let autoSaveInProgress = false;
+        let autoSaveQueued = false;
+        let lastSavedRowsSignature = '';
+
+        function getRowsSignature(sourceRows = rows) {
+            return JSON.stringify(sourceRows.filter(r => !isBlankEntry(r)).map(r => ({
+                date: String(r.date || '').slice(0, 10), gcs: String(r.gcs || 'G').toUpperCase(),
+                account: String(r.account || '').trim(), ref: String(r.ref || '').trim(),
+                description: String(r.description || '').trim(), amount: Number(r.amount || 0),
+                discountAmount: Number(r.discountAmount || 0), tax: String(r.tax || '')
+            })));
+        }
+
+        function scheduleAutoSave() {
+            clearTimeout(autoSaveTimer);
+            // Do not save half-entered lines. Save as soon as every non-empty line is complete.
+            const enteredRows = rows.filter(row => !isBlankEntry(row));
+            if (!enteredRows.length) return;
+            if (getRowsSignature() === lastSavedRowsSignature) return;
+            const hasIncompleteLine = enteredRows.some(row =>
+                !row.date || !String(row.account || '').trim() || !String(row.description || '').trim()
+                || !(Number(row.amount) > 0));
+            if (hasIncompleteLine) return;
+
+            autoSaveTimer = setTimeout(async () => {
+                if (autoSaveInProgress) { autoSaveQueued = true; return; }
+                autoSaveInProgress = true;
+                try {
+                    document.getElementById('batchStatus').textContent = '● Saving changes...';
+                    await saveBatchToApi({ silent: true });
+                } finally {
+                    autoSaveInProgress = false;
+                    if (autoSaveQueued) { autoSaveQueued = false; scheduleAutoSave(); }
+                }
+            }, 700);
+        }
+
+        function edit(i, k, v) {
+            if (!rows[i]) return;
+            const previousValue = rows[i][k];
+            if (k === 'description') v = String(v ?? '').toUpperCase();
+            rows[i][k] = v;
+            if (k === 'date') {
+                const range = getAllowedTransactionDateRange();
+                if (!range || !v || v < range.min || v > range.max) {
+                    rows[i][k] = previousValue;
+                    render();
+                    message('Date Outside Financial Period', range
+                        ? `Select a date between ${range.min} and ${range.max}.`
+                        : 'Financial periods have not loaded. Please try again once the periods API is available.');
+                    return;
+                }
+            }
+            updated = false;
+            document.getElementById('batchStatus').textContent = '● Changes not saved';
+            syncLastYearToggleAvailability();
+            renderTotalsOnly();
+            scheduleAutoSave();
+        }
+        function renderTotalsOnly() { const total = rows.reduce((s, r) => s + (Number(r.amount) || 0), 0); document.getElementById('batchTotal').textContent = fmt(total); document.getElementById('summaryBatch').textContent = fmt(total); updateProjectedBalance(); }
+        function isBlankEntry(row) {
+            // A new line has a default date/reference; those defaults alone must not
+            // make it look like a transaction that should be saved.
+            return !String(row.account || '').trim() && !String(row.description || '').trim()
+                && Number(row.amount || 0) === 0 && Number(row.discountAmount || 0) === 0;
+        }
+
+        // An account must have transaction details before another line can be added
+        // or the batch can be saved/updated.
+        function hasAccountWithoutTransactionDetails(row) {
+            return !!String(row.account || '').trim()
+                && !String(row.ref || '').trim()
+                && !String(row.description || '').trim()
+                && Number(row.amount || 0) === 0;
+        }
+
+        function validateAccountTransactionDetails(actionLabel) {
+            const invalidIndex = rows.findIndex(hasAccountWithoutTransactionDetails);
+            if (invalidIndex < 0) return true;
+
+            selectRow(invalidIndex);
+            message(
+                'Incomplete Cashbook Line',
+                `Cannot ${actionLabel}. Line ${invalidIndex + 1} has an account selected, but the Reference and Description are empty and the Bank Amount is ${fmt(0)}. Enter the missing details before continuing.`
+            );
+            return false;
+        }
+
+        function addRow() {
+            if (!validateAccountTransactionDetails('add another line')) return;
+
+            const missingAccountIndex = rows.findIndex(row => !String(row.account || '').trim());
+            if (missingAccountIndex >= 0) {
+                selectRow(missingAccountIndex);
+                message('Account Required', 'Please select an Account for the existing line before adding another line.');
+                return;
+            }
+            const emptyIndex = rows.findIndex(isBlankEntry);
+            if (emptyIndex >= 0) {
+                selectRow(emptyIndex);
+                message('Empty Line Already Exists', 'Complete the existing empty line before adding another one. Only one empty line is allowed at a time.');
+                return;
+            }
+            rows.push(newBlankRow()); selected = rows.length - 1; updated = false; render();
+        }
+        function deleteRow() { if (!rows.length) return; rows.splice(selected, 1); if (!rows.length) rows.push(newBlankRow()); selected = Math.max(0, Math.min(selected, rows.length - 1)); updated = false; render() }
+        document.querySelectorAll('.batch-tab').forEach(b => b.addEventListener('click', async () => {
+            const nextKind = b.dataset.kind;
+            if (nextKind === kind) return;
+
+            // Finish any pending auto-save for the current tab before changing tabs.
+            clearTimeout(autoSaveTimer);
+            if (rows.some(r => !isBlankEntry(r)) && getRowsSignature(rows.filter(r => !isBlankEntry(r))) !== lastSavedRowsSignature) {
+                await saveBatchToApi({ silent: true });
+            }
+
+            kind = nextKind;
+            document.querySelectorAll('.batch-tab').forEach(x => x.classList.toggle('active', x === b));
+            rows = [newBlankRow()];
+            selected = 0;
+            updated = false;
+            currentDocNumber = null;
+            lastSavedRowsSignature = '';
+            document.getElementById('batchStatus').textContent = '● Loading pending transactions...';
+            document.getElementById('summaryStatus').textContent = 'Unposted';
+            render();
+            await loadSavedTransactions();
+            updateProjectedBalance();
+        }));
+        let accountLookupRow = -1;
+
+        function changeGcs(index, value) {
+            if (!rows[index]) return;
+            rows[index].gcs = value;
+            rows[index].account = '';
+            if (value === 'G') {
+                // General Ledger lines may choose any tax returned by the API.
+                rows[index].tax = rows[index].tax || cashbookTaxes[0]?.code || '002';
+            } else {
+                // Customer and Supplier lines are always zero-rated and locked.
+                rows[index].discountAmount = '0.00';
+                rows[index].tax = '002';
+            }
+            updated = false;
+            document.getElementById('batchStatus').textContent = '● Changes not saved';
+            render();
+            selectRow(index);
+            scheduleAutoSave();
+        }
+
+        function openAccountLookup(index) {
+            if (!rows[index]) return;
+
+            accountLookupRow = index;
+            const row = rows[index];
+            const lookupFiles = {
+                G: 'ledgeraccount_lookup.html',
+                C: 'customer_lookup.html',
+                S: 'supplier_lookup.html'
+            };
+            const lookupFile = lookupFiles[row.gcs] || lookupFiles.G;
+            const frame = document.getElementById('accountLookupFrame');
+
+            // The three lookup pages communicate their selection back with postMessage.
+            frame.src = lookupFile;
+            document.getElementById('accountLookupModal').classList.add('show');
+        }
+
+        function closeAccountLookup() {
+            document.getElementById('accountLookupModal').classList.remove('show');
+            document.getElementById('accountLookupFrame').src = 'about:blank';
+            accountLookupRow = -1;
+        }
+
+        function handleAccountLookupMessage(event) {
+            const data = event.data;
+            if (!data || typeof data !== 'object') return;
+
+            if (data.type === 'customer-lookup:close'
+                || data.type === 'supplier-lookup:close'
+                || data.type === 'ledger-account-lookup:close') {
+                closeAccountLookup();
+                return;
+            }
+
+            let code = '';
+            let accountDescription = '';
+            if (data.type === 'customer-lookup:selected') {
+                code = data.customer?.code ?? data.customer?.Code ?? '';
+                accountDescription = data.customer?.description ?? data.customer?.Description ?? data.customer?.name ?? data.customer?.Name ?? '';
+            } else if (data.type === 'supplier-lookup:selected') {
+                code = data.supplier?.code ?? data.supplier?.Code ?? '';
+                accountDescription = data.supplier?.description ?? data.supplier?.Description ?? data.supplier?.name ?? data.supplier?.Name ?? '';
+            } else if (data.type === 'ledger-account-lookup:selected') {
+                code = data.account?.number ?? data.account?.Number ?? '';
+                accountDescription = data.account?.description ?? data.account?.Description ?? '';
+            } else {
+                return;
+            }
+
+            if (accountLookupRow < 0 || !rows[accountLookupRow]) {
+                closeAccountLookup();
+                return;
+            }
+
+            rows[accountLookupRow].account = String(code).trim();
+            rows[accountLookupRow].accountDescription = String(accountDescription || '').trim();
+            updated = false;
+            document.getElementById('batchStatus').textContent = '● Changes not saved';
+
+            const selectedRow = accountLookupRow;
+            closeAccountLookup();
+            render();
+            selectRow(selectedRow);
+            scheduleAutoSave();
+        }
+
+
+        let descriptionLookupRow = -1;
+
+        function openDescriptionLookup(index) {
+            if (!rows[index]) return;
+            descriptionLookupRow = index;
+            const frame = document.getElementById('descriptionLookupFrame');
+            frame.src = 'cashbookdescriptions.html';
+            document.getElementById('descriptionLookupModal').classList.add('show');
+        }
+
+        function closeDescriptionLookup() {
+            document.getElementById('descriptionLookupModal').classList.remove('show');
+            document.getElementById('descriptionLookupFrame').src = 'about:blank';
+            descriptionLookupRow = -1;
+        }
+
+        function handleDescriptionLookupMessage(event) {
+            const data = event.data;
+            if (!data || typeof data !== 'object') return;
+
+            if (data.type === 'cashbook-description:close') {
+                closeDescriptionLookup();
+                return;
+            }
+            if (data.type !== 'cashbook-description:selected') return;
+
+            const index = descriptionLookupRow;
+            if (index < 0 || !rows[index]) {
+                closeDescriptionLookup();
+                return;
+            }
+
+            rows[index].description = String(data.description?.description ?? data.description?.Description ?? '').toUpperCase();
+            closeDescriptionLookup();
+            render();
+            selectRow(index);
+            updated = false;
+            document.getElementById('batchStatus').textContent = '● Changes not saved';
+            scheduleAutoSave();
+        }
+        window.addEventListener('message', handleDescriptionLookupMessage);
+
+        window.addEventListener('message', handleAccountLookupMessage);
+
+        function normalizeCashbookAccount(value) {
+            // Cashbook display codes may contain separators, e.g. 8400/000.
+            return String(value ?? '').replace(/[\/\s-]/g, '').trim();
+        }
+
+        // Tracks the currently loaded unposted Cashbook document so Save updates it instead of duplicating it.
+        let currentDocNumber = null;
+
+        async function saveBatchToApi(options = {}) {
+            const silent = options.silent === true;
+            if (!validateTransactionDates('save the cashbook batch')) return false;
+            if (!validateAccountTransactionDetails('save the cashbook batch')) return false;
+            const store = document.getElementById('store').value;
+            const cashbookAccount = normalizeCashbookAccount(document.getElementById('cashbook').value);
+            const userID = getUserName();
+            if (!userID) { message('User Not Found', 'Unable to identify the signed-in username. Please sign out and sign in again.'); return false; }
+            if (!store || !cashbookAccount) { message('Cashbook Required', 'Select a Store and Cashbook Account before saving.'); return false; }
+            const validRows = rows.filter(r => !isBlankEntry(r));
+            if (!validRows.length) { message('No Transactions', 'Enter at least one transaction before saving.'); return false; }
+            const invalid = validRows.filter(r => !r.date || !r.account || !r.description || !(Number(r.amount) > 0));
+            if (invalid.length) { message('Incomplete Batch', `${invalid.length} line(s) need a date, account, description and a Bank Amount greater than zero.`); return false; }
+
+            const payload = {
+                docNumber: currentDocNumber,
+                userID: String(userID), cashbookAccount, store, batchType: kind === 'Receipts' ? 'Receipts' : 'Payments',
+                transactions: validRows.map(r => ({
+                    date: r.date, gcs: r.gcs, account: r.account, reference: r.ref,
+                    description: r.description, bankAmount: Number(r.amount || 0),
+                    discount: Number(r.discountAmount || 0), taxType: r.tax || ''
+                }))
+            };
+            try {
+                const response = await API_HOST.apiFetch(`${API_BASE}/cashbook/transactions`, {
+                    method: 'POST', headers: apiHeaders({ 'Content-Type': 'application/json' }),
+                    body: JSON.stringify(payload), cache: 'no-store', credentials: 'same-origin'
+                });
+                const raw = await response.text();
+                let result = {}; try { result = raw ? JSON.parse(raw) : {}; } catch { throw new Error('The Cashbook Save API returned an invalid response.'); }
+                if (!response.ok || result.success === false) throw new Error(result.message || `Unable to save Cashbook transactions (${response.status}).`);
+                if (result.docNumber || result.DocNumber) currentDocNumber = result.docNumber || result.DocNumber;
+                updated = true;
+                lastSavedRowsSignature = getRowsSignature(validRows);
+                document.getElementById('batchStatus').textContent = `● Saved — ${currentDocNumber || 'Stored'}`;
+                document.getElementById('summaryStatus').textContent = 'Saved';
+                if (!silent) {
+                    await loadSavedTransactions();
+                    message('Batch Saved', `${validRows.length} transaction(s) saved successfully. Document: ${currentDocNumber || '—'}`);
+                }
+                return true;
+            } catch (error) {
+                console.error('Cashbook save failed:', error);
+                document.getElementById('batchStatus').textContent = '● Save failed';
+                if (!silent) message('Save Failed', error.message || 'Unable to save Cashbook transactions.');
+                return false;
+            }
+        }
+
+        async function loadSavedTransactions() {
+            const requestVersion = ++savedTransactionsRequestVersion;
+            const store = document.getElementById('store').value;
+            const cashbookAccount = normalizeCashbookAccount(document.getElementById('cashbook').value);
+            const userID = getUserName();
+            if (!store || !cashbookAccount) return;
+            // Clear the previous account's pending batch immediately so it is never
+            // displayed under a newly selected Cashbook while the API request runs.
+            currentDocNumber = null;
+            lastSavedRowsSignature = '';
+            rows = [newBlankRow()]; selected = 0; updated = false; render();
+            document.getElementById('batchStatus').textContent = '● Loading pending transactions...';
+            if (!userID) {
+                document.getElementById('batchStatus').textContent = '● Unable to identify signed-in user';
+                console.error('Cashbook loading skipped: username is empty. Check BackOfficeAuth and JWT claims.');
+                return;
+            }
+            try {
+                const query = new URLSearchParams({ userID: String(userID), cashbookAccount, store, batchType: kind === 'Receipts' ? 'Receipts' : 'Payments' });
+                const response = await API_HOST.apiFetch(`${API_BASE}/cashbook/transactions?${query}`, {
+                    headers: apiHeaders(), cache: 'no-store', credentials: 'same-origin'
+                });
+                const raw = await response.text();
+                if (requestVersion !== savedTransactionsRequestVersion) return;
+                let result = {}; try { result = raw ? JSON.parse(raw) : {}; } catch { throw new Error('The Cashbook Load API returned an invalid response.'); }
+                if (!response.ok || result.success === false) throw new Error(result.message || `Unable to load Cashbook transactions (${response.status}).`);
+                const list = Array.isArray(result.data) ? result.data : [];
+                if (!list.length) {
+                    currentDocNumber = null;
+                    rows = [newBlankRow()]; selected = 0; updated = false; render();
+                    document.getElementById('batchStatus').textContent = '● No saved transactions for this selection';
+                    document.getElementById('summaryStatus').textContent = 'Unposted';
+                    return;
+                }
+                currentDocNumber = result.docNumber ?? result.DocNumber ?? null;
+                rows = list.map(x => ({
+                    date: String(x.date ?? x.Date ?? '').slice(0, 10),
+                    gcs: String(x.gcs ?? x.GCS ?? (kind === 'Receipts' ? 'C' : 'S')).toUpperCase(),
+                    ref: x.reference ?? x.Reference ?? '',
+                    account: x.account ?? x.Account ?? '',
+                    description: x.description ?? x.Description ?? '',
+                    amount: Number(x.credit ?? x.Credit ?? 0).toFixed(2),
+                    discountAmount: Number(x.discount ?? x.Discount ?? 0).toFixed(2),
+                    tax: x.taxType ?? x.TaxType ?? ''
+                }));
+                selected = 0; updated = true; render();
+                lastSavedRowsSignature = getRowsSignature(rows);
+                document.getElementById('batchStatus').textContent = `● Loaded ${rows.length} saved transaction(s)`;
+                document.getElementById('summaryStatus').textContent = 'Saved';
+            } catch (error) {
+                if (requestVersion !== savedTransactionsRequestVersion) return;
+                console.error('Cashbook load failed:', error);
+                message('Load Failed', error.message || 'Unable to load saved Cashbook transactions.');
+            }
+        }
+
+
+        // Cashbook batch import/export uses a portable CSV format.
+        // Columns: Date, GCS, Reference, Account, Account Description,
+        // Description, Bank Amount, Discount Amount, Tax Type.
+        function csvEscape(value) {
+            const text = String(value ?? '');
+            return /[",\r\n;]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+        }
+
+        function exportCashbookBatchCsv() {
+            const exportRows = rows.filter(row => !isBlankEntry(row));
+            if (!exportRows.length) {
+                message('Nothing to Export', 'There are no cashbook transactions in the current tab to export.');
+                return;
+            }
+
+            const headers = [
+                'Date', 'GCS', 'Reference', 'Account', 'Account Description',
+                'Description', 'Bank Amount', 'Discount Amount', 'Tax Type'
+            ];
+            const lines = [headers.map(csvEscape).join(',')];
+
+            exportRows.forEach(row => {
+                lines.push([
+                    String(row.date || '').slice(0, 10),
+                    String(row.gcs || '').toUpperCase(),
+                    row.ref || '',
+                    row.account || '',
+                    row.accountDescription || '',
+                    String(row.description || '').toUpperCase(),
+                    Number(row.amount || 0).toFixed(2),
+                    Number(row.discountAmount || 0).toFixed(2),
+                    row.gcs === 'G' ? (row.tax || '') : '002'
+                ].map(csvEscape).join(','));
+            });
+
+            const blob = new Blob(['\uFEFF' + lines.join('\r\n')], {
+                type: 'text/csv;charset=utf-8;'
+            });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const store = String(document.getElementById('store').value || 'Store').trim();
+            const account = normalizeCashbookAccount(document.getElementById('cashbook').value) || 'Cashbook';
+            const safe = value => String(value).replace(/[^A-Za-z0-9_-]+/g, '_');
+            link.href = url;
+            link.download = `Cashbook_${kind}_${safe(store)}_${safe(account)}_${localToday()}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            URL.revokeObjectURL(url);
+            document.getElementById('cashbookActionStatus').textContent =
+                `Exported ${exportRows.length} ${kind.toLowerCase()} transaction(s)`;
+        }
+
+        function parseCsvText(text) {
+            const firstLine = String(text || '').replace(/^\uFEFF/, '').split(/\r\n|\n|\r/, 1)[0] || '';
+            const delimiter = (firstLine.match(/;/g) || []).length > (firstLine.match(/,/g) || []).length ? ';' : ',';
+            const records = [];
+            let row = [], field = '', quoted = false;
+            const source = String(text || '').replace(/^\uFEFF/, '');
+
+            for (let i = 0; i < source.length; i++) {
+                const ch = source[i];
+                if (ch === '"') {
+                    if (quoted && source[i + 1] === '"') {
+                        field += '"';
+                        i++;
+                    } else {
+                        quoted = !quoted;
+                    }
+                } else if (!quoted && ch === delimiter) {
+                    row.push(field);
+                    field = '';
+                } else if (!quoted && (ch === '\n' || ch === '\r')) {
+                    if (ch === '\r' && source[i + 1] === '\n') i++;
+                    row.push(field);
+                    if (row.some(cell => String(cell).trim() !== '')) records.push(row);
+                    row = [];
+                    field = '';
+                } else {
+                    field += ch;
+                }
+            }
+            row.push(field);
+            if (row.some(cell => String(cell).trim() !== '')) records.push(row);
+            return records;
+        }
+
+        function normalizeImportHeader(value) {
+            return String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        }
+
+        function parseImportedDate(value) {
+            const text = String(value || '').trim();
+            if (/^\d{4}-\d{2}-\d{2}$/.test(text)) return text;
+            let match = text.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/);
+            if (match) {
+                // CSV dates in day/month/year format are interpreted as South African dates.
+                return `${match[3]}-${match[2].padStart(2, '0')}-${match[1].padStart(2, '0')}`;
+            }
+            return '';
+        }
+
+        function parseImportedAmount(value) {
+            return parseCashbookImportedAmount(value);
+        }
+
+        async function handleCashbookBatchImport(input) {
+            const file = input?.files?.[0];
+            if (!file) return;
+
+            try {
+                if (!/\.csv$/i.test(file.name)) {
+                    throw new Error('Please select a CSV file. Exported Cashbook batches use the supported CSV format.');
+                }
+
+                const records = parseCsvText(await file.text());
+                if (records.length < 2) {
+                    throw new Error('The CSV file contains no transaction rows.');
+                }
+
+                const headers = records[0].map(normalizeImportHeader);
+                const findColumn = (...names) => headers.findIndex(header => names.includes(header));
+                const columns = {
+                    date: findColumn('date', 'transactiondate'),
+                    gcs: findColumn('gcs', 'accounttype'),
+                    ref: findColumn('reference', 'ref', 'referencenumber'),
+                    account: findColumn('account', 'accountcode', 'code'),
+                    accountDescription: findColumn('accountdescription'),
+                    description: findColumn('description', 'transactiondescription'),
+                    amount: findColumn('bankamount', 'amount', 'credit', 'debit'),
+                    discount: findColumn('discountamount', 'discount'),
+                    tax: findColumn('taxtype', 'tax')
+                };
+
+                const required = ['date', 'account', 'description', 'amount'];
+                const missing = required.filter(key => columns[key] < 0);
+                if (missing.length) {
+                    throw new Error('Missing required CSV column(s): ' + missing.join(', ') +
+                        '. Use the Export button to download a correctly formatted template.');
+                }
+
+                const imported = [];
+                const errors = [];
+                const allowedRange = getAllowedTransactionDateRange();
+
+                records.slice(1).forEach((record, index) => {
+                    const line = index + 2;
+                    const cell = key => columns[key] >= 0 ? String(record[columns[key]] ?? '').trim() : '';
+                    const date = parseImportedDate(cell('date'));
+                    const gcs = (cell('gcs') || (kind === 'Receipts' ? 'C' : 'S')).toUpperCase();
+                    const account = cell('account');
+                    const description = cell('description').toUpperCase();
+                    const amount = parseImportedAmount(cell('amount'));
+                    const discount = cell('discount') ? parseImportedAmount(cell('discount')) : 0;
+
+                    if (!date) errors.push(`Line ${line}: invalid date (use YYYY-MM-DD or DD/MM/YYYY).`);
+                    else if (!allowedRange || date < allowedRange.min || date > allowedRange.max)
+                        errors.push(`Line ${line}: date ${date} is outside the selected financial period.`);
+                    if (!['G', 'C', 'S'].includes(gcs)) errors.push(`Line ${line}: GCS must be G, C or S.`);
+                    if (!account) errors.push(`Line ${line}: account is required.`);
+                    if (!description) errors.push(`Line ${line}: description is required.`);
+                    if (!Number.isFinite(amount) || amount <= 0) errors.push(`Line ${line}: Bank Amount must be greater than zero.`);
+                    if (!Number.isFinite(discount) || discount < 0) errors.push(`Line ${line}: Discount Amount cannot be negative or invalid.`);
+
+                    if (date && allowedRange && date >= allowedRange.min && date <= allowedRange.max &&
+                        ['G', 'C', 'S'].includes(gcs) && account && description &&
+                        Number.isFinite(amount) && amount > 0 && Number.isFinite(discount) && discount >= 0) {
+                        imported.push({
+                            date,
+                            gcs,
+                            ref: cell('ref') || date.replace(/-/g, ''),
+                            account,
+                            accountDescription: cell('accountDescription'),
+                            description,
+                            amount: amount.toFixed(2),
+                            discountAmount: (gcs === 'G' ? 0 : discount).toFixed(2),
+                            tax: gcs === 'G' ? (cell('tax') || cashbookTaxes[0]?.code || '002') : '002'
+                        });
+                    }
+                });
+
+                if (errors.length) {
+                    const preview = errors.slice(0, 8).join('\n');
+                    const suffix = errors.length > 8 ? `\n...and ${errors.length - 8} more error(s).` : '';
+                    throw new Error(`${errors.length} issue(s) found. No rows were imported.\n${preview}${suffix}`);
+                }
+                if (!imported.length) throw new Error('No valid transaction rows were found in the CSV.');
+
+                const replace = await showConfirm(
+                    'Import Cashbook Batch',
+                    `Import ${imported.length} ${kind.toLowerCase()} transaction(s) from ${file.name}? This will replace the lines currently displayed in the ${kind} tab. The imported batch will be saved as pending transactions, not posted.`,
+                    'Import Batch',
+                    true
+                );
+                if (!replace) return;
+
+                clearTimeout(autoSaveTimer);
+                rows = imported;
+                selected = 0;
+                updated = false;
+                currentDocNumber = null;
+                lastSavedRowsSignature = '';
+                render();
+                document.getElementById('batchStatus').textContent = `● Imported ${imported.length} line(s) — saving...`;
+                document.getElementById('cashbookActionStatus').textContent =
+                    `Imported ${imported.length} ${kind.toLowerCase()} transaction(s)`;
+
+                const saved = await saveBatchToApi({ silent: true });
+                if (!saved) {
+                    document.getElementById('batchStatus').textContent = '● Import loaded — save failed';
+                    message('Import Loaded — Save Failed',
+                        'The imported rows are displayed, but the API did not save them. Check the API error and use Save to retry.');
+                    return;
+                }
+
+                await loadSavedTransactions();
+                message('Batch Imported', `${imported.length} transaction(s) imported and saved as pending ${kind.toLowerCase()}. Nothing has been posted to the ledger yet.`);
+            } catch (error) {
+                console.error('Cashbook batch import failed:', error);
+                message('Import Failed', error.message || 'Unable to import the selected CSV file.');
+            } finally {
+                if (input) input.value = '';
+            }
+        }
+
+        async function batchAction(action) {
+            if (action === 'Delete') {
+                const ok = await showConfirm('Delete Batch', 'Clear all lines currently displayed? This does not delete records already saved in the database.', 'Delete', true);
+                if (ok) { rows = [newBlankRow()]; selected = 0; updated = false; render(); }
+            } else if (action === 'Save') {
+                clearTimeout(autoSaveTimer);
+                await saveBatchToApi();
+            } else if (action === 'Validate') {
+                if (!validateTransactionDates('validate the cashbook batch')) return;
+                if (!validateAccountTransactionDetails('validate the cashbook batch')) return;
+                const invalid = rows.filter(r => !isBlankEntry(r) && (!r.date || !r.account || !r.description || !(Number(r.amount) > 0)));
+                message('Batch Validation', invalid.length ? invalid.length + ' line(s) need a date, account, description and amount.' : 'All lines passed basic validation.');
+            } else if (action === 'Import') {
+                const picker = document.getElementById('cashbookBatchImportFile');
+                if (picker) {
+                    picker.value = '';
+                    picker.click();
+                }
+            } else if (action === 'Export') {
+                exportCashbookBatchCsv();
+            } else {
+                message('Data Entry Settings', 'Configure default tax code, date and period entry options here.');
+            }
+        }
+
+        async function processBatch() {
+            if (!validateTransactionDates('post the cashbook batch')) return;
+            if (!validateAccountTransactionDetails('post the cashbook batch')) return;
+
+            const invalid = rows.filter(r => !isBlankEntry(r) &&
+                (!r.date || !r.account || !r.description || !(Number(r.amount) > 0)));
+            if (invalid.length) {
+                message('Cannot Post Batch', invalid.length + ' line(s) are incomplete.');
+                return;
+            }
+
+            const validRows = rows.filter(r => !isBlankEntry(r));
+            if (!validRows.length) {
+                message('No Transactions', 'Enter at least one transaction before posting.');
+                return;
+            }
+
+            const store = String(document.getElementById('store').value || '').trim();
+            const cashbookAccount = normalizeCashbookAccount(document.getElementById('cashbook').value);
+            const userId = String(getUserName() || '').trim();
+            const isLastYear = document.getElementById('lastYearTransactions').checked;
+
+            if (!store || !cashbookAccount || !userId) {
+                message('Posting Details Missing', 'Select a cashbook and store, and ensure the signed-in username is available.');
+                return;
+            }
+
+            const confirmed = await showConfirm(
+                'Process / Update Cashbook Batch',
+                `You are about to post ${validRows.length} ${kind.toLowerCase()} transaction(s) for ${cashbookAccount}. This will update the ledger balances. Continue?`,
+                'Post Batch',
+                false
+            );
+            if (!confirmed) return;
+
+            // Ensure the latest edits are persisted before the posting service selects
+            // pending journals by cashbook account, store and username.
+            clearTimeout(autoSaveTimer);
+            const saved = await saveBatchToApi({ silent: true });
+            if (!saved) return;
+
+            const endpoint = kind === 'Receipts'
+                ? `${API_BASE}/cashbook/post-receipts`
+                : `${API_BASE}/cashbook/post-payments`;
+
+            const postingPayload = {
+                cashbookAccount,
+                store,
+                userId,
+                isLastYear,
+                // tblledger contains BalanceThis01..13 and BalanceLast01..13.
+                // The posting service appends the resolved period number.
+                gl_column_name: isLastYear ? 'BalanceLast' : 'BalanceThis',
+                sup_column_name: isLastYear ? 'LastBalance' : 'Balance',
+                // Customer monthly balance columns still need confirmation.
+                cus_column_name: isLastYear ? 'LastBal' : 'Balance'
+            };
+
+            const processButton = document.querySelector('[onclick*="processBatch"]');
+            if (processButton) processButton.disabled = true;
+            document.getElementById('batchStatus').textContent = '● Posting batch...';
+
+            try {
+                const response = await API_HOST.apiFetch(endpoint, {
+                    method: 'POST',
+                    headers: apiHeaders({ 'Content-Type': 'application/json' }),
+                    body: JSON.stringify(postingPayload),
+                    cache: 'no-store',
+                    credentials: 'same-origin'
+                });
+
+                const raw = await response.text();
+                let result = {};
+                try {
+                    result = raw ? JSON.parse(raw) : {};
+                } catch {
+                    if (response.ok) {
+                        throw new Error('The posting API returned an unreadable response. The batch has not been cleared. Check the API logs before retrying.');
+                    }
+                    throw new Error(raw || `Posting failed (${response.status}).`);
+                }
+
+                if (!response.ok || result.success === false || result.Success === false) {
+                    throw new Error(result.message || result.Message || result.title ||
+                        `Unable to post ${kind.toLowerCase()} batch (${response.status}).`);
+                }
+
+                const postedCount = Number(
+                    result.postedCount ?? result.PostedCount ??
+                    result.posted ?? result.Posted ??
+                    result.count ?? result.Count ?? validRows.length
+                );
+                if (!Number.isFinite(postedCount) || postedCount <= 0) {
+                    throw new Error('The API did not confirm that any transactions were posted. The batch has not been cleared.');
+                }
+
+                // Only clear the UI after the API confirms a successful posting.
+                currentDocNumber = null;
+                lastSavedRowsSignature = '';
+                rows = [newBlankRow()];
+                selected = 0;
+                updated = false;
+                render();
+
+                document.getElementById('batchStatus').textContent = '● Posted successfully';
+                document.getElementById('summaryStatus').textContent = 'Posted';
+                await loadCashbookSettings(store, cashbookAccount);
+                await loadSavedTransactions();
+
+                message('Batch Posted', `${postedCount} ${kind.toLowerCase()} transaction(s) posted successfully. Ledger balances have been updated.`);
+            } catch (error) {
+                console.error('Cashbook posting failed:', error);
+                document.getElementById('batchStatus').textContent = '● Posting failed — batch retained';
+                document.getElementById('summaryStatus').textContent = 'Saved — not posted';
+                message('Posting Failed', error.message || 'The cashbook batch could not be posted. Your saved batch has been retained.');
+            } finally {
+                if (processButton) processButton.disabled = false;
+            }
+        }
+        document.getElementById('lastYearTransactions').addEventListener('change', function () {
+            // Default date/reference values on an otherwise empty line do not
+            // count as entered transactions, including the date changed below.
+            const hasGridEntries = rows.some(row => !isBlankEntry(row));
+            if (hasGridEntries) {
+                this.checked = !this.checked;
+                syncLastYearToggleAvailability();
+                message('Financial Year Locked', 'Delete all transaction lines before changing the financial year. Select Last Year Transactions before entering transactions.');
+                return;
+            }
+            const range = getAllowedTransactionDateRange();
+            if (range) {
+                // Keep the first blank line aligned with the selected year:
+                // last financial-year end when checked, today's date otherwise.
+                if (rows.length > 0 && isBlankEntry(rows[0])) {
+                    rows[0].date = this.checked ? cashbookPeriodBounds.lastYearEnd : localToday();
+                }
+                const invalidIndex = rows.findIndex(row => !isBlankEntry(row) &&
+                    (!row.date || row.date < range.min || row.date > range.max));
+                if (invalidIndex >= 0) {
+                    this.checked = !this.checked;
+                    message('Transaction Date Outside Period', `Line ${invalidIndex + 1} contains a date outside the selected period range. Update that transaction date before changing this setting.`);
+                    return;
+                }
+            }
+            render();
+        });
+
+        document.getElementById('cashbook').addEventListener('change', async () => {
+            showPageLoading('Loading cashbook balance and transactions...');
+            try {
+                clearTimeout(autoSaveTimer); currentDocNumber = null; lastSavedRowsSignature = '';
+                await loadSelectedCashbookBalance();
+                await loadSavedTransactions();
+            } finally { hidePageLoading(); }
+        });
+        document.getElementById('store').addEventListener('change', async () => {
+            showPageLoading('Loading cashbook accounts for the selected store...');
+            try {
+                clearTimeout(autoSaveTimer);
+                currentDocNumber = null;
+                await loadCashbookSettings(document.getElementById('store').value);
+            } finally { hidePageLoading(); }
+        });
+        (async function initialiseCashbook() {
+            showPageLoading("Loading financial periods and tax settings...");
+            try {
+                await loadCashbookPeriodBounds();
+                await loadCashbookTaxes();
+                render();
+                showPageLoading("Loading stores and cashbook accounts...");
+                await loadStores();
+            } catch (error) {
+                console.error("Cashbook initialisation failed:", error);
+                message("Cashbook Loading Failed", error.message || "Unable to initialise the Cashbook page.");
+            } finally {
+                hidePageLoading();
+            }
+        })();
+    </script>
+</body>
+</html>

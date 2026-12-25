@@ -1,0 +1,44 @@
+CENTRAL ERP ACCEPTANCE
+
+Use the BackOffice-CentralAuth checkout. V008 is already applied locally.
+No additional migration is required for password-only Web login or the
+Local OTP settings.
+
+Start Visual Studio 2022 with the existing Gmail configuration. Close
+Visual Studio first, then run from PowerShell 7 at the checkout root:
+
+  $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+  $devenv = & $vswhere -latest -version '[17.0,18.0)' -find 'Common7\IDE\devenv.exe' | Select-Object -First 1
+  $env:BACKOFFICE_CENTRAL_LIVE_EMAIL_TEST = '1'
+  Start-Process -FilePath $devenv -ArgumentList ('"' + (Resolve-Path .\BackOffice.API.sln).Path + '"')
+  Remove-Item Env:BACKOFFICE_CENTRAL_LIVE_EMAIL_TEST
+
+Choose Debug and Development API + Web, then press F5.
+
+1. Visit https://localhost:7055/central-login.html. Sign in as the owner
+   with email and password. The existing Demo mapping should open the ERP
+   dashboard and navigation without an email code. Check the mapped username
+   and permission group in the original header. Toggle light and dark mode.
+2. If the mapped group grants ERPCustomerCategory or ERPSupplierCategory,
+   open the corresponding category dialog from the original navigation. Each
+   dialog uses its own protected read route. Leave Demo records unchanged.
+3. Open https://localhost:7055/central-admin-login.html and sign in with
+   the same account. Check that the configured second factor is still required.
+4. In the portal choose Settings > OTP Configuration. Save changes with a
+   fresh second-factor session. Turning off the send limit and cooldown applies
+   to local administrator email OTP only. Endpoint throttling and the
+   configured verification attempt limit still apply.
+5. Repeat ordinary Web sign-in with SMTP disabled or internet access removed
+   while local API, certificate and MySQL remain available. Registration,
+   recovery and administrator email OTP still require a configured delivery
+   path. The local local mailbox can serve those flows when SMTP is off.
+6. For independent company and switching cases use PHASE63-64-WORKSPACE.txt.
+   The live local registry currently has one active company.
+
+The original ERP shell now starts after central login. The audited API routes
+cover company context, assigned stores, store detail and customer/supplier
+category reads. Live KPIs, other modules, reports and transaction writes remain
+outside company-JWT scope.
+Electron requires a reachable API and database, including on a local network.
+A fully disconnected mode would require separate local database,
+authentication and synchronization design.

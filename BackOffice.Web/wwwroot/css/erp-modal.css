@@ -1,0 +1,147 @@
+/* Adjust standard window dimensions here. Other modal sizes are variants of this file. */
+:root {
+    --erp-modal-width: 90vw;
+    --erp-modal-height: 85vh;
+    --erp-modal-max-width: 1200px;
+    --erp-modal-max-height: 800px;
+    --erp-modal-border-radius: 8px;
+    --erp-modal-header-height: 48px;
+    --erp-modal-footer-height: 52px;
+    --erp-modal-padding: 16px;
+    --erp-modal-viewport-gap: 8px;
+    --erp-modal-compact-max-width: 480px;
+    --erp-modal-compact-max-height: 440px;
+    --erp-modal-expanded-max-width: 1440px;
+    --erp-modal-expanded-max-height: 960px;
+    --erp-modal-expanded-width: 96vw;
+    --erp-modal-expanded-height: 94vh;
+}
+
+.erp-modal {
+    --modal-width: var(--erp-modal-width);
+    --modal-height: var(--erp-modal-height);
+    --modal-max-width: var(--erp-modal-max-width);
+    --modal-max-height: var(--erp-modal-max-height);
+    box-sizing: border-box;
+    width: min(var(--modal-width), calc(100vw - 2 * var(--erp-modal-viewport-gap))) !important;
+    height: var(--modal-height) !important;
+    max-width: min(var(--modal-max-width), calc(100vw - 2 * var(--erp-modal-viewport-gap))) !important;
+    max-height: min(var(--modal-max-height), calc(100dvh - 2 * var(--erp-modal-viewport-gap))) !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    border-radius: var(--erp-modal-border-radius) !important;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.erp-modal--compact {
+    --modal-height: auto;
+    --modal-max-width: var(--erp-modal-compact-max-width);
+    --modal-max-height: var(--erp-modal-compact-max-height);
+}
+
+.erp-modal--expanded {
+    --modal-width: var(--erp-modal-expanded-width);
+    --modal-height: var(--erp-modal-expanded-height);
+    --modal-max-width: var(--erp-modal-expanded-max-width);
+    --modal-max-height: var(--erp-modal-expanded-max-height);
+}
+
+dialog.erp-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    transform: none !important;
+}
+
+.erp-modal-document {
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* The iframe owns its content scroll. Keep a single scroll area for a form or grid in a modal. */
+:is(dialog[open], .erp-modal:not(dialog)):is(.erp-modal):has(> :is(
+    iframe, .erp-modal-body, .modal-body, .modalbody, .modal-content, .dialog-body, .dialog-content,
+    .invoice-modal-body, .target-modal-content, .workspace-licence-content, #dialog-body
+)) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.erp-modal > iframe,
+.erp-modal > :is(.app-dialog-body, .report-select-frame-wrap) > iframe {
+    display: block;
+    flex: 1 1 0;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    border: 0;
+}
+
+.erp-modal:has(> iframe:only-child) { padding: 0; }
+
+.erp-modal > :is(.erp-modal-body, .modal-body, .modalbody, .modal-content, .dialog-body, .dialog-content,
+    .invoice-modal-body, .target-modal-content, .workspace-licence-content, .app-dialog-body, #dialog-body),
+.erp-modal > form > :is(.erp-modal-body, .modal-body, .modal-content, .dialog-body, #dialog-body) {
+    flex: 1 1 auto;
+    min-height: 0;
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.erp-modal > form:has(> #dialog-body),
+.erp-modal > form:has(> .erp-modal-body) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+}
+
+.erp-modal :is(.erp-modal-header, .modal-header, .modal-head, .dialog-head, .invoice-modal-head, .target-modal-titlebar,
+   .lookup-dialog-header, .workspace-licence-header, .app-dialog-header) {
+    min-height: var(--erp-modal-header-height);
+    flex: 0 0 auto;
+}
+
+.erp-modal :is(.erp-modal-footer, .modal-footer, .modal-foot, .modalfoot, .dialog-foot, .dialog-actions, .modal-actions,
+    .invoice-modal-actions, .target-modal-footer, .licence-actions) {
+    min-height: var(--erp-modal-footer-height);
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+}
+
+.erp-modal :is(.erp-modal-header, .erp-modal-footer, .erp-modal-body) {
+    padding-inline: var(--erp-modal-padding);
+}
+
+.erp-modal:has(> .erp-modal-body) > :is(.erp-modal-header, .erp-modal-footer) { padding-block: 6px; }
+
+.erp-modal--collapsed {
+    --modal-height: auto;
+}
+
+.erp-modal--compact:has(> iframe) {
+    --modal-height: min(var(--erp-modal-compact-max-height), var(--erp-modal-height));
+}
+
+@media (max-width: 600px) {
+    .erp-modal { --erp-modal-padding: 12px; }
+}
+
+/* Lookup documents fill their parent frame and reserve room for the existing controls. */
+.erp-modal-document .erp-modal-header { min-height: var(--erp-modal-header-height); flex-shrink: 0; }
+.erp-modal-document .erp-modal-footer { min-height: var(--erp-modal-footer-height); flex-shrink: 0; }
+.erp-modal-document :is(.erp-modal-header, .erp-modal-footer) { padding-inline: var(--erp-modal-padding); }
+.erp-modal :is(.modal-header, .modal-head, .dialog-head, .modal-footer, .dialog-actions) { flex-shrink: 0; }
+.erp-modal:has(> form > .form-grid + .modal-actions) { display: flex; flex-direction: column; overflow: hidden; }
+.erp-modal > form:has(> .form-grid + .modal-actions) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.erp-modal > form > .form-grid:has(+ .modal-actions) { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.erp-modal > form > .modal-actions { flex-shrink: 0; }

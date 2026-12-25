@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approval Centre | IQora</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy2: #243d63;
+            --gold: light-dark(var(--erp-warning-text), #c99535);
+            --bg: #f2f5f9;
+            --white: #fff;
+            --line: #e2e8f0;
+            --text: #1e293b;
+            --muted: light-dark(var(--erp-muted), #718096);
+            --green: #16845b;
+            --red: #c74755;
+            --purple: #7457c5;
+            --amber: #b7791f;
+            --blue: #3974b9;
+            --shadow: 0 3px 12px rgba(22,43,77,.055)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font-family: "Segoe UI",Arial,sans-serif;
+            color: var(--text);
+            font-size: 12px
+        }
+
+        .page {
+            max-width: 1600px;
+            margin: auto;
+            padding: 18px
+        }
+
+        .header {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 14px
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 5px
+        }
+
+        .header h1 {
+            font-size: 21px;
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 700
+        }
+
+        .sub {
+            color: var(--muted);
+            margin-top: 4px
+        }
+
+        .head-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .status-pill {
+            background: #e9f7f0;
+            color: var(--green);
+            border-radius: 20px;
+            padding: 6px 10px;
+            font-weight: 700;
+            font-size: 11px
+        }
+
+        .btn {
+            border: 1px solid var(--line);
+            background: #fff;
+            color: light-dark(var(--erp-text), var(--navy));
+            height: 31px;
+            padding: 0 11px;
+            border-radius: 6px;
+            font: 600 11px "Segoe UI";
+            cursor: pointer
+        }
+
+            .btn:hover {
+                background: #f7f9fc
+            }
+
+            .btn.primary {
+                background: var(--navy);
+                color: light-dark(var(--erp-text), #fff);
+                border-color: var(--navy)
+            }
+
+            .btn.gold {
+                background: var(--gold);
+                border-color: var(--gold);
+                color: light-dark(var(--erp-text), #fff)
+            }
+
+            .btn.danger {
+                color: var(--red);
+                border-color: #efc9ce
+            }
+
+            .btn:disabled {
+                opacity: .45;
+                cursor: not-allowed
+            }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(5,minmax(0,1fr));
+            gap: 10px;
+            margin-bottom: 13px
+        }
+
+        .kpi {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px 14px;
+            box-shadow: var(--shadow);
+            min-height: 76px
+        }
+
+        .kpi-top {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-weight: 600
+        }
+
+        .kpi strong {
+            display: block;
+            font-size: 22px;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin-top: 6px
+        }
+
+        .kpi small {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 400
+        }
+
+        .kpi .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+            margin-top: 3px
+        }
+
+        .kpi.overdue strong {
+            color: var(--red)
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) 330px;
+            gap: 13px;
+            align-items: start
+        }
+
+        .panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            overflow: hidden
+        }
+
+        .panel-head {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px
+        }
+
+            .panel-head h2 {
+                font-size: 13px;
+                color: light-dark(var(--erp-text), var(--navy));
+                margin: 0
+            }
+
+            .panel-head .muted {
+                color: var(--muted);
+                font-size: 10px
+            }
+
+        .toolbar {
+            padding: 10px 12px;
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--line);
+            align-items: center
+        }
+
+        .field {
+            height: 31px;
+            border: 1px solid #d7e0ea;
+            border-radius: 6px;
+            padding: 0 9px;
+            background: #fff;
+            color: var(--text);
+            font: 11px "Segoe UI";
+            outline: none
+        }
+
+            .field:focus {
+                border-color: #8aa2c2;
+                box-shadow: 0 0 0 2px #e8eef6
+            }
+
+        .search {
+            min-width: 190px;
+            flex: 1
+        }
+
+        .tabs {
+            display: flex;
+            width: 100%;
+            background: #f7f9fc;
+            border-bottom: 1px solid var(--line);
+            overflow: auto
+        }
+
+        .tab {
+            flex: 1;
+            min-width: max-content;
+            border: 0;
+            border-bottom: 2px solid transparent;
+            background: transparent;
+            padding: 11px 10px;
+            color: #64748b;
+            font: 600 11px "Segoe UI";
+            cursor: pointer
+        }
+
+            .tab.active {
+                color: light-dark(var(--erp-text), var(--navy));
+                border-bottom-color: var(--gold);
+                background: #fff
+            }
+
+            .tab .count {
+                background: #e9eef5;
+                border-radius: 10px;
+                padding: 2px 6px;
+                margin-left: 4px;
+                font-size: 10px
+            }
+
+        .table-wrap {
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px
+        }
+
+        thead th {
+            background: #f7f9fc;
+            color: #64748b;
+            text-align: left;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .35px;
+            padding: 10px 11px;
+            border-bottom: 1px solid var(--line);
+            white-space: nowrap
+        }
+
+        tbody td {
+            padding: 10px 11px;
+            border-bottom: 1px solid #edf1f5;
+            vertical-align: middle
+        }
+
+        tbody tr {
+            cursor: pointer
+        }
+
+            tbody tr:hover {
+                background: #f8fafc
+            }
+
+            tbody tr.selected {
+                background: #f1f5fa
+            }
+
+        .doc {
+            font-weight: 700;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .subline {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 3px
+        }
+
+        .type {
+            display: inline-block;
+            padding: 4px 7px;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 10px;
+            background: #edf2f8;
+            color: #435875;
+            white-space: nowrap
+        }
+
+            .type.finance {
+                background: #f2edfc;
+                color: var(--purple)
+            }
+
+            .type.people {
+                background: #eaf5f1;
+                color: var(--green)
+            }
+
+            .type.proc {
+                background: #fff5e5;
+                color: #9a6818
+            }
+
+            .type.sales {
+                background: #eaf2fc;
+                color: #356ba9
+            }
+
+            .type.master {
+                background: #fceef0;
+                color: #b34d5a
+            }
+
+        .priority {
+            font-size: 10px;
+            font-weight: 700
+        }
+
+            .priority.High {
+                color: var(--red)
+            }
+
+            .priority.Normal {
+                color: var(--amber)
+            }
+
+            .priority.Low {
+                color: var(--muted)
+            }
+
+        .age {
+            font-variant-numeric: tabular-nums;
+            color: #64748b
+        }
+
+        .empty {
+            padding: 30px;
+            text-align: center;
+            color: var(--muted)
+        }
+
+        .side {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .detail-body {
+            padding: 13px 14px
+        }
+
+        .detail-title {
+            font-size: 15px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 700
+        }
+
+        .detail-meta {
+            color: var(--muted);
+            margin-top: 4px;
+            font-size: 10px
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 13px 0
+        }
+
+        .detail-item label {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 4px
+        }
+
+        .detail-item strong {
+            font-size: 11px;
+            color: var(--text)
+        }
+
+        .reason {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #f7f9fc;
+            border: 1px solid var(--line);
+            padding: 10px;
+            border-radius: 7px;
+            line-height: 1.5;
+            color: #526174;
+            margin: 10px 0
+        }
+
+        .section-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: light-dark(var(--erp-text), var(--navy));
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin: 13px 0 7px
+        }
+
+        .approval-actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-top: 13px
+        }
+
+            .approval-actions .btn {
+                flex: 1
+            }
+
+        .timeline {
+            border-left: 2px solid #e3eaf2;
+            margin: 10px 0 0 5px;
+            padding-left: 13px
+        }
+
+        .event {
+            position: relative;
+            margin: 0 0 12px
+        }
+
+            .event:before {
+                content: "";
+                position: absolute;
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: var(--gold);
+                left: -18px;
+                top: 3px
+            }
+
+            .event strong {
+                font-size: 10px
+            }
+
+            .event span {
+                display: block;
+                color: var(--muted);
+                font-size: 10px;
+                margin-top: 2px
+            }
+
+        .workflow-list {
+            padding: 4px 14px 12px
+        }
+
+        .workflow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid #edf1f5;
+            gap: 10px
+        }
+
+            .workflow:last-child {
+                border-bottom: 0
+            }
+
+            .workflow b {
+                font-size: 11px;
+                color: light-dark(var(--erp-text), var(--navy))
+            }
+
+            .workflow small {
+                display: block;
+                color: var(--muted);
+                font-size: 10px;
+                margin-top: 3px
+            }
+
+        .mini-count {
+            font-weight: 700;
+            color: light-dark(var(--erp-text), var(--navy));
+            background: #eef2f7;
+            border-radius: 12px;
+            padding: 3px 8px
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .footnote {
+            padding: 10px 14px;
+            color: var(--muted);
+            font-size: 10px;
+            border-top: 1px solid var(--line);
+            line-height: 1.5
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15,23,42,.38);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 10
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: 11px;
+            box-shadow: 0 18px 50px #0f172a33;
+            overflow: hidden
+        }
+
+        .modal-head {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--line);
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+            .modal-head h3 {
+                margin: 0;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 14px
+            }
+
+        .modal-body {
+            padding: 15px 16px
+        }
+
+            .modal-body label {
+                display: block;
+                font-size: 10px;
+                font-weight: 700;
+                color: #64748b;
+                margin: 10px 0 5px
+            }
+
+            .modal-body textarea, .modal-body input, .modal-body select {
+                width: 100%;
+                min-height: 32px;
+                border: 1px solid #d7e0ea;
+                border-radius: 6px;
+                padding: 7px 9px;
+                font: 11px "Segoe UI"
+            }
+
+            .modal-body textarea {
+                height: 80px;
+                resize: vertical
+            }
+
+        .modal-foot {
+            padding: 12px 16px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            justify-content: flex-end;
+            gap: 7px
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--navy);
+            color: light-dark(var(--erp-text), #fff);
+            padding: 10px 14px;
+            border-radius: 7px;
+            box-shadow: var(--shadow);
+            display: none;
+            z-index: 20;
+            font-size: 11px
+        }
+
+        .right-label {
+            font-size: 10px;
+            color: var(--muted)
+        }
+
+        .tagline {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 3px
+        }
+
+        @media(max-width:1050px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .side {
+                display: grid;
+                grid-template-columns: 1fr 1fr
+            }
+
+            .kpis {
+                grid-template-columns: repeat(3,1fr)
+            }
+        }
+
+        @media(max-width:650px) {
+            .page {
+                padding: 9px
+            }
+
+            .header {
+                align-items: flex-start;
+                padding: 13px
+            }
+
+                .header h1 {
+                    font-size: 18px
+                }
+
+            .head-actions {
+                flex-wrap: wrap;
+                justify-content: flex-end
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2,1fr)
+            }
+
+            .side {
+                display: flex
+            }
+
+            .kpi:last-child {
+                grid-column: span 2
+            }
+        }
+
+        .setup-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            background: rgba(15,23,42,.48);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px
+        }
+
+            .setup-backdrop.open {
+                display: flex
+            }
+
+        .setup-modal {
+
+
+            overflow: auto;
+            background: #fff;
+            border-radius: 13px;
+            border: 1px solid var(--line);
+            box-shadow: 0 22px 70px rgba(15,23,42,.25)
+        }
+
+        .setup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 18px 22px;
+            border-bottom: 1px solid var(--line)
+        }
+
+            .setup-header h2 {
+                font-size: 19px;
+                color: light-dark(var(--erp-text), var(--navy));
+                margin: 0
+            }
+
+            .setup-header p {
+                margin: 5px 0 0;
+                color: var(--muted)
+            }
+
+        .setup-tabs {
+            display: flex;
+            gap: 4px;
+            padding: 0 22px;
+            border-bottom: 1px solid var(--line);
+            background: #fbfcfe
+        }
+
+        .setup-tab {
+            border: 0;
+            background: transparent;
+            padding: 12px 14px;
+            color: var(--muted);
+            font: 600 11px 'Segoe UI';
+            cursor: pointer;
+            border-bottom: 2px solid transparent
+        }
+
+            .setup-tab.active {
+                color: light-dark(var(--erp-text), var(--navy));
+                border-bottom-color: var(--gold)
+            }
+
+        .setup-content {
+            padding: 18px 22px 22px
+        }
+
+        .setup-toolbar, .steps-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 13px
+        }
+
+            .setup-toolbar h3, .steps-heading h3 {
+                margin: 0;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 13px
+            }
+
+            .setup-toolbar small, .steps-heading small {
+                display: block;
+                color: var(--muted);
+                margin-top: 4px
+            }
+
+        .setup-table-wrap {
+            overflow: auto;
+            border: 1px solid var(--line);
+            border-radius: 8px
+        }
+
+        .setup-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 760px
+        }
+
+            .setup-table th {
+                background: #f7f9fc;
+                color: #64748b;
+                text-align: left;
+                font-size: 10px;
+                padding: 10px;
+                border-bottom: 1px solid var(--line)
+            }
+
+            .setup-table td {
+                padding: 10px;
+                border-bottom: 1px solid #edf1f5;
+                font-size: 11px
+            }
+
+            .setup-table tr:last-child td {
+                border-bottom: 0
+            }
+
+        .setup-status {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 10px
+        }
+
+            .setup-status.active {
+                background: #e8f6ef;
+                color: #16845b
+            }
+
+            .setup-status.inactive {
+                background: #f1f3f6;
+                color: #64748b
+            }
+
+        .setup-form-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 12px
+        }
+
+        .setup-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px
+        }
+
+            .setup-field.wide {
+                grid-column: span 3
+            }
+
+            .setup-field label {
+                font-size: 10px;
+                color: #64748b;
+                font-weight: 700
+            }
+
+            .setup-field .field {
+                width: 100%;
+                height: 35px
+            }
+
+        .steps-heading {
+            margin-top: 23px
+        }
+
+        .approval-steps-editor {
+            display: flex;
+            flex-direction: column;
+            gap: 9px
+        }
+
+        .approval-step-row {
+            display: grid;
+            grid-template-columns: 44px minmax(150px,1fr) minmax(220px,1.4fr) 38px;
+            gap: 9px;
+            align-items: end;
+            padding: 11px;
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 8px
+        }
+
+        .step-number {
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 7px;
+            background: #edf2f8;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 800
+        }
+
+        .approval-step-row label {
+            display: block;
+            font-size: 10px;
+            color: #64748b;
+            font-weight: 700;
+            margin-bottom: 5px
+        }
+
+        .approval-step-row input, .approval-step-row select {
+            width: 100%;
+            height: 35px
+        }
+
+        .step-remove {
+            height: 35px;
+            width: 35px;
+            border: 1px solid #f0cbd0;
+            background: #fff;
+            color: var(--red);
+            border-radius: 6px;
+            cursor: pointer
+        }
+
+        .setup-note {
+            margin-top: 14px;
+            padding: 11px 13px;
+            background: #f7f9fc;
+            border-left: 3px solid var(--gold);
+            color: #64748b;
+            border-radius: 5px;
+            line-height: 1.5
+        }
+
+        .setup-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 17px;
+            padding-top: 14px;
+            border-top: 1px solid var(--line)
+        }
+
+        @media(max-width:700px) {
+            .setup-backdrop {
+                padding: 6px
+            }
+
+            .setup-modal {
+                }
+
+            .setup-header, .setup-content {
+                padding-left: 13px;
+                padding-right: 13px
+            }
+
+            .setup-form-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .setup-field.wide {
+                grid-column: span 2
+            }
+
+            .approval-step-row {
+                grid-template-columns: 34px 1fr 35px
+            }
+
+                .approval-step-row .approver-field {
+                    grid-column: 2
+                }
+
+                .approval-step-row .step-remove {
+                    grid-column: 3;
+                    grid-row: 1
+                }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+
+    <style id="approval-centre-dark-theme">
+        /* Approval Centre — align the complete page with the BackOffice dark theme */
+        :root {
+            --navy: #f3f7fc;
+            --navy2: #263d50;
+            --gold: light-dark(var(--erp-warning-text), #e5ad45);
+            --bg: light-dark(var(--erp-surface), #172a38);
+            --white: #1b2e3c;
+            --line: light-dark(var(--erp-border), #344b5b);
+            --text: light-dark(var(--erp-text), #eef4fa);
+            --muted: light-dark(var(--erp-muted), #aebdca);
+            --green: #24bd91;
+            --red: #e35b68;
+            --purple: #9b7be0;
+            --amber: #e5ad45;
+            --blue: #36a6df;
+            --shadow: 0 3px 12px rgba(0,0,0,.16);
+        }
+
+        html, body {
+            background: light-dark(var(--erp-surface), #172a38) !important;
+            color: light-dark(var(--erp-text), #eef4fa) !important;
+        }
+
+        body, .page {
+            color: light-dark(var(--erp-text), #eef4fa) !important;
+        }
+
+        .header, .kpi, .panel, .setup-modal, .modal {
+            background: light-dark(var(--erp-surface), #1b2e3c) !important;
+            color: light-dark(var(--erp-text), #eef4fa) !important;
+            border-color: light-dark(var(--erp-border), #344b5b) !important;
+            box-shadow: 0 3px 12px rgba(0,0,0,.16) !important;
+        }
+
+            .header h1, .panel-head h2, .detail-title, .section-label,
+            .setup-header h2, .setup-toolbar h3, .steps-heading h3,
+            .modal-head h3, .workflow b, .mini-count, .doc,
+            .kpi strong, .step-number {
+                color: light-dark(var(--erp-text), #f4f7fb) !important;
+            }
+
+        .eyebrow {
+            color: light-dark(var(--erp-text), #ffffff) !important;
+        }
+
+        .sub, .muted, .right-label, .tagline, .detail-meta,
+        .kpi-top, .kpi small, .detail-item label, .footnote,
+        .workflow small, .setup-header p, .setup-toolbar small,
+        .steps-heading small, .setup-note, .event span {
+            color: light-dark(var(--erp-muted), #aebdca) !important;
+        }
+
+        .status-pill {
+            background: light-dark(#e1f3eb, #174b42) !important;
+            color: light-dark(var(--erp-success-text), #8ce2c4) !important;
+            border: 1px solid #287563 !important;
+        }
+
+        .btn, .step-remove {
+            background: light-dark(var(--erp-surface), #293f50) !important;
+            color: light-dark(var(--erp-text), #f1f6fb) !important;
+            border: 1px solid light-dark(var(--erp-border), #40596b) !important;
+        }
+
+            .btn:hover {
+                background: light-dark(var(--erp-surface-raised), #354f62) !important;
+            }
+
+            .btn.primary {
+                background: #087fbd !important;
+                color: #fff !important;
+                border-color: #087fbd !important;
+            }
+
+            .btn.gold {
+                background: light-dark(var(--erp-warning-text), #b9842f) !important;
+                color: #fff !important;
+                border-color: #c99535 !important;
+            }
+
+            .btn.danger, .step-remove {
+                color: light-dark(var(--erp-muted), #ff9da5) !important;
+                border-color: #8d4851 !important;
+            }
+
+            .btn:disabled {
+                opacity: .45 !important;
+            }
+
+        .field, .modal-body textarea, .modal-body input, .modal-body select,
+        .approval-step-row input, .approval-step-row select {
+            background: light-dark(var(--erp-input), #263b4a) !important;
+            color: light-dark(var(--erp-text), #f1f6fb) !important;
+            border: 1px solid light-dark(var(--erp-border), #40596b) !important;
+            color-scheme: var(--erp-workspace-scheme);
+        }
+
+            .field::placeholder, .modal-body textarea::placeholder {
+                color: light-dark(var(--erp-muted), #9aabba) !important;
+                opacity: 1;
+            }
+
+            .field:focus, .modal-body textarea:focus, .modal-body input:focus,
+            .modal-body select:focus {
+                border-color: #168fc8 !important;
+                box-shadow: 0 0 0 2px rgba(22,143,200,.2) !important;
+                outline: none;
+            }
+
+        .tabs {
+            background: light-dark(var(--erp-surface), #1b2e3c) !important;
+            border-color: light-dark(var(--erp-border), #344b5b) !important;
+        }
+
+        .tab {
+            color: light-dark(var(--erp-muted), #c0ccd7) !important;
+            background: light-dark(var(--erp-surface), #203545) !important;
+        }
+
+            .tab.active {
+                color: #fff !important;
+                background: #087fbd !important;
+                border-bottom-color: #20a4e5 !important;
+            }
+
+            .tab .count {
+                color: light-dark(var(--erp-text), #fff) !important;
+                background: light-dark(var(--erp-surface), #385267) !important;
+            }
+
+        thead th, .setup-table th {
+            background: light-dark(var(--erp-surface), #263b4a) !important;
+            color: light-dark(var(--erp-text), #f0f5fa) !important;
+            border-color: light-dark(var(--erp-border), #40596b) !important;
+        }
+
+        tbody td, .setup-table td {
+            color: light-dark(var(--erp-text), #e7eef5) !important;
+            border-color: light-dark(var(--erp-border), #344b5b) !important;
+        }
+
+        tbody tr:hover, tbody tr.selected {
+            background: light-dark(var(--erp-row-selected), #294354) !important;
+        }
+
+        .type {
+            background: light-dark(var(--erp-surface), #344b5d) !important;
+            color: light-dark(var(--erp-text), #e8f1f8) !important;
+        }
+
+            .type.finance {
+                background: #40365d !important;
+                color: light-dark(var(--erp-muted), #d8c9ff) !important;
+            }
+
+            .type.people {
+                background: #214c43 !important;
+                color: light-dark(var(--erp-muted), #9ce4ca) !important;
+            }
+
+            .type.proc {
+                background: #57472c !important;
+                color: light-dark(var(--erp-muted), #ffda91) !important;
+            }
+
+            .type.sales {
+                background: #244b69 !important;
+                color: #a9d9ff !important;
+            }
+
+            .type.master {
+                background: #593941 !important;
+                color: light-dark(var(--erp-muted), #ffc0c7) !important;
+            }
+
+        .priority.High {
+            color: light-dark(var(--erp-warning-text), #ff858e) !important;
+        }
+
+        .priority.Normal {
+            color: light-dark(var(--erp-warning-text), #f2c36c) !important;
+        }
+
+        .priority.Low {
+            color: light-dark(var(--erp-muted), #aebdca) !important;
+        }
+
+        .age {
+            color: light-dark(var(--erp-muted), #aebdca) !important;
+        }
+
+        .detail-item strong {
+            color: light-dark(var(--erp-text), #f1f6fb) !important;
+        }
+
+        .reason, .setup-note {
+            background: light-dark(var(--erp-surface), #223746) !important;
+            color: light-dark(var(--erp-muted), #d5e0e9) !important;
+            border-color: light-dark(var(--erp-border), #3b5364) !important;
+        }
+
+        .workflow {
+            border-color: light-dark(var(--erp-border), #344b5b) !important;
+        }
+
+        .mini-count {
+            background: light-dark(var(--erp-surface), #344b5d) !important;
+            color: light-dark(var(--erp-text), #f2f6fb) !important;
+        }
+
+        .timeline {
+            border-color: light-dark(var(--erp-border), #40596b) !important;
+        }
+
+        .event:before {
+            background: #e5ad45 !important;
+        }
+
+        .modal-backdrop, .setup-backdrop {
+            background: rgba(4,12,19,.76) !important;
+        }
+
+        .modal-head, .modal-foot, .setup-header, .setup-tabs,
+        .setup-actions, .panel-head, .toolbar, .footnote {
+            border-color: light-dark(var(--erp-border), #344b5b) !important;
+        }
+
+        .setup-tabs {
+            background: light-dark(var(--erp-surface), #203545) !important;
+        }
+
+        .setup-tab {
+            color: light-dark(var(--erp-muted), #bdcbd7) !important;
+        }
+
+            .setup-tab.active {
+                color: light-dark(var(--erp-text), #fff) !important;
+                border-bottom-color: #e5ad45 !important;
+            }
+
+        .setup-table-wrap {
+            border-color: light-dark(var(--erp-border), #344b5b) !important;
+        }
+
+        .setup-status.active {
+            background: light-dark(#e1f3eb, #174b42) !important;
+            color: light-dark(var(--erp-success-text), #8ce2c4) !important;
+        }
+
+        .setup-status.inactive {
+            background: light-dark(var(--erp-surface), #344453) !important;
+            color: light-dark(var(--erp-muted), #c0ccd7) !important;
+        }
+
+        .approval-step-row {
+            background: light-dark(var(--erp-surface), #223746) !important;
+            border-color: light-dark(var(--erp-border), #3b5364) !important;
+        }
+
+        .step-number {
+            background: light-dark(var(--erp-surface), #344b5d) !important;
+        }
+
+        .toast {
+            background: #087fbd !important;
+            color: #fff !important;
+        }
+
+        .empty {
+            color: light-dark(var(--erp-muted), #aebdca) !important;
+        }
+
+        @media(max-width:650px) {
+            .header {
+                flex-wrap: wrap;
+            }
+
+            .head-actions {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div class="page">
+        <header class="header">
+            <div><div class="eyebrow">BACKOFFICE • CONTROL CENTRE</div><h1>Approval Centre</h1><div class="sub">Review, approve and track requests across your organisation.</div></div>
+            <div class="head-actions"><span class="status-pill">● Approval workflow active</span><button class="btn gold" onclick="openApprovalSetup()">⚙ Approval Setup</button><button class="btn" onclick="showToast('Approval Centre closed.')">✕</button></div>
+        </header>
+        <section class="kpis">
+            <div class="kpi"><div class="kpi-top">Pending my approval <span class="dot"></span></div><strong id="kPending">12</strong><small>Requests awaiting your action</small></div>
+            <div class="kpi"><div class="kpi-top">Awaiting others <span class="dot" style="background:var(--blue)"></span></div><strong id="kOthers">8</strong><small>In progress in approval chains</small></div>
+            <div class="kpi overdue"><div class="kpi-top">Overdue <span class="dot" style="background:var(--red)"></span></div><strong id="kOverdue">3</strong><small>Past configured response time</small></div>
+            <div class="kpi"><div class="kpi-top">Approved this month <span class="dot" style="background:var(--green)"></span></div><strong id="kApproved">46</strong><small>Completed approvals</small></div>
+            <div class="kpi"><div class="kpi-top">Rejected this month <span class="dot" style="background:var(--purple)"></span></div><strong id="kRejected">4</strong><small>Returned or declined requests</small></div>
+        </section>
+        <div class="layout">
+            <main class="panel">
+                <div class="panel-head"><div><h2>Approval Inbox</h2><div class="muted">Select a request to review its details and take action.</div></div><button class="btn" onclick="exportQueue()">⇩ Export queue</button></div>
+                <div class="toolbar">
+                    <input class="field search" id="search" placeholder="Search request, reference, requester..." oninput="render()">
+                    <select class="field" id="typeFilter" onchange="render()"><option value="">All request types</option><optgroup label="Finance & Cashbook"><option>Cashbook Payment</option><option>Supplier Payment</option><option>Customer Receipt</option><option>Journal Entry</option><option>Credit Note</option><option>Refund</option><option>Petty Cash</option><option>Expense Claim</option></optgroup><optgroup label="Service & Repairs"><option value="JOB_CARD">Service Job Card</option></optgroup><optgroup label="Sales & Customers"><option>Sales Order</option><option>Customer</option><option>Price Change</option><option>Discount Override</option></optgroup><optgroup label="Procurement & Inventory"><option>Purchase Order</option><option>Supplier</option><option>GRV</option><option>Stock Adjustment</option><option>Stock Write-off</option><option>Inventory Transfer</option></optgroup><optgroup label="Human Resources"><option>Leave Request</option><option>Overtime</option><option>Payroll Change</option><option>Employee</option><option>Employee Claim</option></optgroup><optgroup label="Administration"><option>Asset Disposal</option><option>Master Data</option></optgroup></select>
+                    <select class="field" id="priorityFilter" onchange="render()"><option value="">All priorities</option><option>High</option><option>Normal</option><option>Low</option></select>
+                    <select class="field" id="statusFilter" onchange="render()"><option value="Pending">Pending my approval</option><option value="">All statuses</option><option>In Review</option><option>Pending</option><option>Approved</option><option>Rejected</option><option>Returned</option></select>
+                    <button class="btn" onclick="clearFilters()">Reset</button>
+                </div>
+                <div class="tabs" id="queueTabs">
+                    <button class="tab active" data-tab="mine" onclick="setTab('mine',this)">My Inbox <span class="count" id="tabMine">12</span></button>
+                    <button class="tab" data-tab="all" onclick="setTab('all',this)">All Requests <span class="count" id="tabAll">0</span></button>
+                    <button class="tab" data-tab="submitted" onclick="setTab('submitted',this)">Submitted by Me <span class="count" id="tabSubmitted">0</span></button>
+                    <button class="tab" data-tab="completed" onclick="setTab('completed',this)">Completed <span class="count" id="tabCompleted">0</span></button>
+                </div>
+                <div class="table-wrap"><table><thead><tr><th>Request / Reference</th><th>Type</th><th>Requested by</th><th>Submitted</th><th>Amount / Impact</th><th>Priority</th><th>Status</th></tr></thead><tbody id="queueBody"></tbody></table></div>
+                <div class="footnote">Live approval requests from API. Approval decisions are validated and recorded by the server.</div>
+            </main>
+            <aside class="side">
+                <section class="panel">
+                    <div class="panel-head"><div><h2>Request Details</h2><div class="right-label">Review selected request</div></div><span class="type" id="detailType">REQUEST</span></div>
+                    <div class="detail-body" id="detailBody"><div class="empty">Select a request from the inbox to view its details.</div></div>
+                </section>
+                <section class="panel">
+                    <div class="panel-head"><div><h2>Workflow Overview</h2><div class="right-label">Requests by business area</div></div></div>
+                    <div class="workflow-list" id="workflowList">
+                        <div class="workflow"><div><b>Procurement & Inventory</b><small>Purchase orders, GRVs, stock adjustments</small></div><span class="mini-count">5</span></div>
+                        <div class="workflow"><div><b>Finance</b><small>Credit notes, journals, payments</small></div><span class="mini-count">4</span></div>
+                        <div class="workflow"><div><b>People & HR</b><small>Employees, leave, payroll changes</small></div><span class="mini-count">2</span></div>
+                        <div class="workflow"><div><b>Customer & Supplier</b><small>New accounts and master-data changes</small></div><span class="mini-count">1</span></div>
+                    </div>
+                </section>
+                <section class="panel">
+                    <div class="panel-head"><h2>Approval Controls</h2><span class="type">ADMIN</span></div>
+                    <div class="workflow-list">
+                        <div class="workflow"><div><b>Approval matrix</b><small>Set approvers by value, branch and role</small></div><button class="btn" onclick="openApprovalSetup()">Manage</button></div>
+                        <div class="workflow"><div><b>Delegations</b><small>Temporary approver assignments</small></div><button class="btn" onclick="showToast('Delegation management is not yet connected.')">Manage</button></div>
+                        <div class="workflow"><div><b>Audit trail</b><small>View decision history and comments</small></div><button class="btn" onclick="showToast('Audit history is displayed in each request.')">View</button></div>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </div>
+    <div class="setup-backdrop" id="approvalSetupModal" onclick="if(event.target===this)closeApprovalSetup()">
+        <section class="setup-modal erp-modal">
+            <header class="setup-header">
+                <div><div class="eyebrow">ADMINISTRATION</div><h2>Approval Setup</h2><p>Create approval routes for transactions across your stores.</p></div>
+                <button class="btn" onclick="closeApprovalSetup()">✕</button>
+            </header>
+            <div class="setup-tabs"><button class="setup-tab active" id="setupTabRoutes" onclick="showSetupView('routes')">Approval Routes</button><button class="setup-tab" id="setupTabEditor" onclick="showSetupView('editor')">Create / Edit Route</button></div>
+            <div class="setup-content" id="setupRoutesView">
+                <div class="setup-toolbar"><div><h3>Configured routes</h3><small>Rules are evaluated using request type, store, department and amount.</small></div><button class="btn gold" onclick="newApprovalRoute()">＋ New approval route</button></div>
+                <div class="setup-table-wrap"><table class="setup-table"><thead><tr><th>Route</th><th>Request type</th><th>Store</th><th>Amount range</th><th>Approval steps</th><th>Status</th><th></th></tr></thead><tbody id="approvalRulesBody"><tr><td colspan="7" class="empty">Loading approval routes...</td></tr></tbody></table></div>
+            </div>
+            <div class="setup-content" id="setupEditorView" style="display:none">
+                <div class="setup-form-grid">
+                    <div class="setup-field wide"><label>Route name</label><input class="field" id="ruleName" maxlength="150" placeholder="e.g. Payroll approval - Store 001"></div>
+                    <div class="setup-field"><label>Request type</label><select class="field" id="ruleType"><option value="">Select request type</option><optgroup label="Finance & Cashbook"><option value="SUPPLIER_PAYMENT">Supplier Payment</option><option value="CASHBOOK_PAYMENT">Cashbook Payment</option><option value="CUSTOMER_RECEIPT">Customer Receipt</option><option value="JOURNAL_ENTRY">Journal Entry</option><option value="CREDIT_NOTE">Credit Note</option><option value="CUSTOMER_REFUND">Refund</option><option value="PETTY_CASH">Petty Cash</option><option value="EXPENSE_CLAIM">Expense Claim</option></optgroup><optgroup label="Procurement & Inventory"><option value="PURCHASE_ORDER">Purchase Order</option><option value="GRV_VARIANCE">GRV</option><option value="STOCK_ADJUSTMENT">Stock Adjustment</option><option value="STOCK_WRITE_OFF">Stock Write-off</option><option value="INVENTORY_TRANSFER">Inventory Transfer</option></optgroup><optgroup label="Sales & Customers"><option value="SALES_ORDER">Sales Order</option><option value="PRICE_CHANGE">Price Change</option></optgroup><optgroup label="Service & Repairs"><option value="JOB_CARD">Service Job Card</option></optgroup><optgroup label="Human Resources"><option value="HR_EMPLOYEE_DETAILS_UPDATE">Employee Details Update</option><option value="LEAVE_REQUEST">Leave Request</option><option value="TRAVEL_REQUEST">Business Travel</option><option value="OVERTIME_REQUEST">Overtime</option><option value="PAYROLL_CHANGE">Payroll Change</option><option value="PAYROLL_RUN">Payroll Run</option></optgroup></select></div>
+                    <div class="setup-field"><label>Store</label><input class="field" id="ruleStore" maxlength="3" placeholder="001 (blank = all stores)"></div>
+                    <div class="setup-field"><label>Department (optional)</label><input class="field" id="ruleDepartment" maxlength="50" placeholder="Blank = all departments"></div>
+                    <div class="setup-field"><label>Currency</label><select class="field" id="ruleCurrency"><option value="ZAR">ZAR - South African Rand</option></select></div>
+                    <div class="setup-field"><label>Minimum amount</label><input class="field" type="number" id="ruleMinAmount" min="0" step="0.01" placeholder="No minimum"></div>
+                    <div class="setup-field"><label>Maximum amount</label><input class="field" type="number" id="ruleMaxAmount" min="0" step="0.01" placeholder="No maximum"></div>
+                    <div class="setup-field"><label>Effective from</label><input class="field" type="date" id="ruleEffectiveFrom"></div>
+                    <div class="setup-field"><label>Effective to</label><input class="field" type="date" id="ruleEffectiveTo"></div>
+                </div>
+                <div class="steps-heading"><div><h3>Approval steps</h3><small>Each step is sent to the assigned user in sequence.</small></div><button class="btn" onclick="addApprovalStep()">＋ Add step</button></div>
+                <div id="approverLoadStatus" class="muted" style="margin:6px 0 10px;" aria-live="polite"></div><div id="approvalStepsEditor" class="approval-steps-editor"></div>
+                <div class="setup-note"><b>How it works:</b> Step 2 becomes active only after Step 1 approves. The request is fully approved after the final step. The same requester cannot approve their own request.</div>
+                <div class="setup-actions"><button class="btn" onclick="showSetupView('routes')">Cancel</button><button class="btn gold" id="saveApprovalRouteBtn" onclick="saveApprovalRoute()">Save approval route</button></div>
+            </div>
+        </section>
+    </div>
+    <div class="modal-backdrop" id="actionModal">
+        <div class="modal erp-modal"><div class="modal-head"><h3 id="modalTitle">Approve request</h3><button class="btn" onclick="closeModal()">✕</button></div><div class="modal-body"><div id="modalRequest" class="muted"></div><label for="decisionComment">Comment / reason</label><textarea id="decisionComment" placeholder="Enter a comment. A reason is required for rejection or return."></textarea><div id="returnToWrap" style="display:none"><label for="returnTo">Return request to</label><select id="returnTo"><option>Requester</option><option>Previous approver</option></select></div></div><div class="modal-foot"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" id="confirmAction" onclick="confirmDecision()">Confirm</button></div></div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script>
+        "use strict";
+        const API_HOST = window.parent && window.parent !== window ? window.parent : window;
+        if (typeof API_HOST.apiUrl !== "function" || typeof API_HOST.getApiHeaders !== "function") {
+            throw new Error("Central API configuration is unavailable. Ensure api-config.js is loaded before Approval Centre.");
+        }
+        const API_BASE_URL = `${API_HOST.apiUrl("api").replace(/\/+$/, "")}/approvals`;
+        let activeTab = "mine", selectedId = null, selectedRequest = null, actionType = null, requests = [], requestHistory = [], requestAttachments = [];
+        let approvalRules = [], approvalUsers = [], editingApprovalRuleIds = [];
+        function authHeaders(extraHeaders = {}) {
+            return API_HOST.getApiHeaders({
+                Accept: "application/json",
+                "Content-Type": "application/json",
+                ...extraHeaders
+            });
+        }
+        async function apiFetch(path, options = {}) {
+            const headers = authHeaders(options.headers || {});
+            const res = await window.backOfficeFetch(API_BASE_URL + path, { ...options, headers });
+            const raw = await res.text();
+            let data = {};
+            try { data = raw ? JSON.parse(raw) : {}; } catch { data = { message: raw }; }
+            if (res.status === 401) {
+                ["backoffice_token", "backoffice_user", "backoffice_permissions"].forEach(k => sessionStorage.removeItem(k));
+                location.replace("login.html");
+                throw new Error("Session expired.");
+            }
+            if (!res.ok || data.success === false) throw new Error(data.message || data.detail || `HTTP ${res.status}`);
+            return data;
+        }
+        function esc(v) { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+        const typeNames = { HR_EMPLOYEE_DETAILS_UPDATE: "Employee Details Update", SUPPLIER_PAYMENT: "Supplier Payment", CASHBOOK_PAYMENT: "Cashbook Payment", CUSTOMER_RECEIPT: "Customer Receipt", JOURNAL_ENTRY: "Journal Entry", PURCHASE_ORDER: "Purchase Order", GRV_VARIANCE: "GRV", STOCK_ADJUSTMENT: "Stock Adjustment", STOCK_WRITE_OFF: "Stock Write-off", CUSTOMER_REFUND: "Refund", EXPENSE_CLAIM: "Expense Claim", LEAVE_REQUEST: "Leave Request", TRAVEL_REQUEST: "Business Travel", JOB_CARD: "Service Job Card", OVERTIME_REQUEST: "Overtime", PAYROLL_CHANGE: "Payroll Change", CREDIT_NOTE: "Credit Note", PETTY_CASH: "Petty Cash", INVENTORY_TRANSFER: "Inventory Transfer", PRICE_CHANGE: "Price Change", SALES_ORDER: "Sales Order" };
+        function typeName(v) { return typeNames[v] || String(v || "Request").replaceAll("_", " "); }
+        function typeClass(t) { if (["HR_EMPLOYEE_DETAILS_UPDATE", "LEAVE_REQUEST", "TRAVEL_REQUEST", "OVERTIME_REQUEST", "PAYROLL_CHANGE", "EMPLOYEE_CREATE", "EMPLOYEE_CHANGE"].includes(t)) return "people"; if (["PURCHASE_ORDER", "GRV_VARIANCE", "STOCK_ADJUSTMENT", "STOCK_WRITE_OFF", "INVENTORY_TRANSFER"].includes(t)) return "proc"; if (["SUPPLIER_PAYMENT", "CASHBOOK_PAYMENT", "JOURNAL_ENTRY", "CUSTOMER_REFUND", "EXPENSE_CLAIM", "PETTY_CASH", "CREDIT_NOTE"].includes(t)) return "finance"; if (["SALES_ORDER", "PRICE_CHANGE", "SALES_DISCOUNT"].includes(t)) return "sales"; return "master"; }
+        function money(r) { return r.amount == null ? "—" : `${r.currencyCode || "ZAR"} ${Number(r.amount).toLocaleString("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; }
+        function dateFmt(v) { if (!v) return "—"; const d = new Date(String(v).replace(" ", "T")); return isNaN(d) ? v : d.toLocaleString("en-ZA", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }); }
+        function typeCode(label) { const m = { "Supplier Payment": "SUPPLIER_PAYMENT", "Cashbook Payment": "CASHBOOK_PAYMENT", "Customer Receipt": "CUSTOMER_RECEIPT", "Journal Entry": "JOURNAL_ENTRY", "Credit Note": "CREDIT_NOTE", "Refund": "CUSTOMER_REFUND", "Petty Cash": "PETTY_CASH", "Expense Claim": "EXPENSE_CLAIM", "Sales Order": "SALES_ORDER", "Price Change": "PRICE_CHANGE", "Purchase Order": "PURCHASE_ORDER", "GRV": "GRV_VARIANCE", "Stock Adjustment": "STOCK_ADJUSTMENT", "Stock Write-off": "STOCK_WRITE_OFF", "Inventory Transfer": "INVENTORY_TRANSFER", "Leave Request": "LEAVE_REQUEST", "Business Travel": "TRAVEL_REQUEST", "Overtime": "OVERTIME_REQUEST", "Payroll Change": "PAYROLL_CHANGE", "Employee Details Update": "HR_EMPLOYEE_DETAILS_UPDATE", "Service Job Card": "JOB_CARD" }; return m[label] || ""; }
+        async function loadSummary() { const x = await apiFetch("/summary"), d = x.data || {}; for (const [id, key] of [["kPending", "pending"], ["kOthers", "others"], ["kOverdue", "overdue"], ["kApproved", "approved"], ["kRejected", "rejected"]]) document.getElementById(id).textContent = d[key] ?? 0; }
+        async function loadRequests() { const q = new URLSearchParams({ view: activeTab, search: document.getElementById("search").value.trim() }); const typ = typeCode(document.getElementById("typeFilter").value), status = document.getElementById("statusFilter").value; if (typ) q.set("type", typ); if (status) q.set("status", status); const x = await apiFetch("/requests?" + q); const priority = document.getElementById("priorityFilter").value; requests = (x.data || []).filter(r => !priority || r.priority === priority); render(); if (selectedId && requests.some(r => +r.id === +selectedId)) await selectRequest(selectedId, false); else if (requests.length) await selectRequest(requests[0].id, false); else { selectedId = null; selectedRequest = null; document.getElementById("detailBody").innerHTML = '<div class="empty">No request selected.</div>'; } }
+        function render() {
+            const body = document.getElementById("queueBody"); body.innerHTML = requests.length ? requests.map(r => { const ref = r.sourceDocumentNumber || r.refNo || ("APR-" + r.id), age = r.requestedDate ? Math.max(0, Math.floor((Date.now() - new Date(String(r.requestedDate).replace(" ", "T"))) / 86400000)) : 0; return `<tr class="${+selectedId === +r.id ? "selected" : ""}" onclick="selectRequest(${+r.id})"><td><span class="doc">${esc(ref)}</span><span class="subline">${esc(r.title)}</span></td><td><span class="type ${typeClass(r.requestType)}">${esc(typeName(r.requestType))}</span></td><td>${esc(r.requester)}<span class="subline">${esc(r.department || r.store || "")}</span></td><td>${esc(dateFmt(r.requestedDate))}<span class="subline age">${age} day(s) ago</span></td><td>${esc(money(r))}</td><td><span class="priority ${esc(r.priority || "Normal")}">${esc(r.priority || "Normal")}</span></td><td><span class="type ${r.status === "Approved" ? "people" : r.status === "Rejected" ? "master" : r.status === "In Review" ? "sales" : "proc"}">${esc(r.status)}</span></td></tr>`; }).join("") : '<tr><td colspan="7" class="empty">No requests match these filters.</td></tr>';
+            document.getElementById("tabMine").textContent = activeTab === "mine" ? requests.length : ""; document.getElementById("tabAll").textContent = activeTab === "all" ? requests.length : ""; document.getElementById("tabSubmitted").textContent = activeTab === "submitted" ? requests.length : ""; document.getElementById("tabCompleted").textContent = activeTab === "completed" ? requests.length : "";
+            document.getElementById("workflowList").innerHTML = [["Procurement & Inventory", "Purchase orders, GRVs, stock adjustments", "proc"], ["Finance", "Supplier payments, journals and cashbook", "finance"], ["People & HR", "Employees, leave and payroll changes", "people"], ["Other requests", "Sales, customer and administration", "other"]].map(([n, d, c]) => `<div class="workflow"><div><b>${n}</b><small>${d}</small></div><span class="mini-count">${requests.filter(r => c === "other" ? !["proc", "finance", "people"].includes(typeClass(r.requestType)) : typeClass(r.requestType) === c).length}</span></div>`).join("");
+        }
+        async function selectRequest(id, toast = true) { selectedId = +id; try { const x = await apiFetch(`/requests/${selectedId}`); selectedRequest = x.data; requestHistory = x.history || []; requestAttachments = x.attachments || []; renderDetails(); render(); } catch (e) { if (toast) showToast(e.message); } }
+        function renderDetails() { const r = selectedRequest; if (!r) return; const supplier = r.requestType === "SUPPLIER_PAYMENT", leave = r.requestType === "LEAVE_REQUEST", expense = r.requestType === "EXPENSE_CLAIM", travel = r.requestType === "TRAVEL_REQUEST", jobCard = r.requestType === "JOB_CARD", canAct = ["Pending", "In Review"].includes(r.status), cs = r.cashbookStatus == null ? "—" : r.cashbookStatus; document.getElementById("detailType").textContent = typeName(r.requestType).toUpperCase(); document.getElementById("detailBody").innerHTML = `<div class="detail-title">${esc(r.title)}</div><div class="detail-meta">${esc(r.refNo)} • Submitted ${esc(dateFmt(r.requestedDate))}</div><div class="detail-grid"><div class="detail-item"><label>Requester</label><strong>${esc(r.requester)}</strong></div><div class="detail-item"><label>Store</label><strong>${esc(r.store)}</strong></div><div class="detail-item"><label>Amount</label><strong>${esc(money(r))}</strong></div><div class="detail-item"><label>Priority</label><strong>${esc(r.priority)}</strong></div><div class="detail-item"><label>Current stage</label><strong>${esc(r.currentStep || "—")}</strong></div><div class="detail-item"><label>Status</label><strong>${esc(r.status)}</strong></div>${supplier ? `<div class="detail-item"><label>Supplier</label><strong>${esc((r.supplierCode || "") + " - " + (r.supplierName || ""))}</strong></div><div class="detail-item"><label>Invoice</label><strong>${esc(r.invoiceNumber)}</strong></div><div class="detail-item"><label>Payment date</label><strong>${esc(r.paymentDate)}</strong></div><div class="detail-item"><label>Cashbook account</label><strong>${esc(r.cashbookAccount)}</strong></div><div class="detail-item"><label>Cashbook journal</label><strong>${esc(r.sourceDocumentNumber)}</strong></div><div class="detail-item"><label>Cashbook status</label><strong>${esc(cs)} ${cs === 50 ? "(Awaiting approval)" : cs === 0 ? "(Pending processing)" : ""}</strong></div>` : ""}${leave ? `<div class="detail-item"><label>Employee number</label><strong>${esc(r.leaveEmployeeNumber)}</strong></div><div class="detail-item"><label>Leave type</label><strong>${esc(r.leaveTypeName)}</strong></div><div class="detail-item"><label>Start date</label><strong>${esc(r.leaveStartDate)}</strong></div><div class="detail-item"><label>End date</label><strong>${esc(r.leaveEndDate)}</strong></div><div class="detail-item"><label>Return to work</label><strong>${esc(r.leaveReturnDate || "—")}</strong></div><div class="detail-item"><label>Calendar days requested</label><strong>${esc(r.leaveRequestedDays)}</strong></div><div class="detail-item"><label>Contact while away</label><strong>${esc(r.leaveContactNumber || "—")}</strong></div><div class="detail-item"><label>Handover colleague</label><strong>${esc(r.leaveHandoverTo || "—")}</strong></div>` : ""}${expense ? `<div class="detail-item"><label>Employee</label><strong>${esc(r.expenseEmployeeName || r.requester || "—")}</strong></div><div class="detail-item"><label>Employee number</label><strong>${esc(r.expenseEmployeeNumber || "—")}</strong></div><div class="detail-item"><label>Claim reference</label><strong>${esc(r.expenseClaimNumber || r.sourceDocumentNumber || "—")}</strong></div><div class="detail-item"><label>Expense category</label><strong>${esc(r.expenseCategory || "—")}</strong></div><div class="detail-item"><label>Expense date</label><strong>${esc(r.expenseDate || "—")}</strong></div><div class="detail-item"><label>Merchant</label><strong>${esc(r.expenseMerchant || "—")}</strong></div><div class="detail-item"><label>Payment method</label><strong>${esc(r.expensePaymentMethod || "—")}</strong></div><div class="detail-item"><label>Cost centre / project</label><strong>${esc(r.expenseCostCentre || "—")}</strong></div>` : ""}${travel ? `<div class="detail-item"><label>Employee</label><strong>${esc(r.travelEmployeeName || r.requester || "—")}</strong></div><div class="detail-item"><label>Employee number</label><strong>${esc(r.travelEmployeeNumber || "—")}</strong></div><div class="detail-item"><label>Travel reference</label><strong>${esc(r.travelRequestNumber || r.sourceDocumentNumber || "—")}</strong></div><div class="detail-item"><label>Destination</label><strong>${esc(r.travelDestination || "—")}</strong></div><div class="detail-item"><label>Departure</label><strong>${esc(r.travelDepartureDate || "—")}</strong></div><div class="detail-item"><label>Return</label><strong>${esc(r.travelReturnDate || "—")}</strong></div><div class="detail-item"><label>Transport</label><strong>${esc(r.travelTransport || "—")}</strong></div><div class="detail-item"><label>Accommodation</label><strong>${r.travelAccommodationRequired ? "Required" : "Not required"}</strong></div><div class="detail-item"><label>Estimated cost</label><strong>${r.travelEstimatedCost == null ? "Not specified" : esc("R " + Number(r.travelEstimatedCost).toFixed(2))}</strong></div><div class="detail-item"><label>Cost centre / project</label><strong>${esc(r.travelCostCentre || "—")}</strong></div>` : ""}${jobCard ? `<div class="detail-item"><label>Job card number</label><strong>${esc(r.jobCardNumber || r.sourceDocumentNumber || "—")}</strong></div><div class="detail-item"><label>Job date</label><strong>${esc(r.jobCardDate || "—")}</strong></div><div class="detail-item"><label>Customer</label><strong>${esc(r.jobCardCustomerName || "—")}</strong></div><div class="detail-item"><label>Contact person</label><strong>${esc(r.jobCardContactPerson || "—")}</strong></div><div class="detail-item"><label>Contact number</label><strong>${esc(r.jobCardContactNumber || "—")}</strong></div><div class="detail-item"><label>Item category</label><strong>${esc(r.jobCardItemCategory || "—")}</strong></div><div class="detail-item"><label>Item</label><strong>${esc(r.jobCardItemDescription || "—")}</strong></div><div class="detail-item"><label>Brand / model</label><strong>${esc([r.jobCardItemBrand, r.jobCardItemModel].filter(Boolean).join(" / ") || "—")}</strong></div><div class="detail-item"><label>Serial / IMEI</label><strong>${esc(r.jobCardSerialNumber || "—")}</strong></div><div class="detail-item"><label>Condition received</label><strong>${esc(r.jobCardItemCondition || "—")}</strong></div><div class="detail-item"><label>Expected completion</label><strong>${esc(r.jobCardExpectedDate || "—")}</strong></div><div class="detail-item"><label>Service type</label><strong>${esc(r.jobCardServiceType || "—")}</strong></div><div class="detail-item"><label>Assigned technician</label><strong>${esc(r.jobCardTechnician || "—")}</strong></div><div class="detail-item"><label>Estimated amount</label><strong>${esc(money({ amount: r.jobCardQuoteAmount, currencyCode: "ZAR" }))}</strong></div>` : ""}</div>${jobCard ? `<div class="section-label">Customer reported problem</div><div class="reason">${esc(r.jobCardComplaint || "—")}</div><div class="section-label">Assessment / work instructions</div><div class="reason">${esc(r.jobCardInstructions || "—")}</div><div class="section-label">Accessories received</div><div class="reason">${esc(r.jobCardAccessories || "—")}</div>` : ""}${expense ? `<div class="section-label">Expense description</div><div class="reason">${esc(r.expenseDescription || r.reason || "No description supplied.")}</div>` : ""}${leave ? `<div class="section-label">Leave reason</div><div class="reason">${esc(r.leaveReason || r.reason || "No reason supplied.")}</div>` : ""}${travel ? `<div class="section-label">Travel purpose</div><div class="reason">${esc(r.travelPurpose || "—")}</div><div class="section-label">Itinerary / additional details</div><div class="reason">${esc(r.travelDetails || r.reason || "No itinerary details supplied.")}</div>` : ""}<div class="section-label">Request summary</div><div class="reason">${esc(r.description || "No description supplied.")}</div><div class="section-label">Business justification</div><div class="reason">${esc(r.reason || "No business reason supplied.")}</div>${requestAttachments.length ? `<div class="section-label">Supporting documents</div><div class="reason">${requestAttachments.map(f => `<div>${esc(f.fileName)} <span class="muted">(${Math.max(1, Math.round((f.fileSize || 0) / 1024))} KB) • ${esc(f.uploadedBy || "")}</span></div>`).join("")}</div>` : ""}<div class="section-label">Approval history</div><div class="timeline">${requestHistory.length ? requestHistory.map(h => `<div class="event"><strong>${esc(h.action)}</strong><span>${esc(h.by)} • ${esc(dateFmt(h.date))}${h.comment ? " • " + esc(h.comment) : ""}</span></div>`).join("") : '<div class="muted">No history recorded.</div>'}</div><div class="approval-actions">${canAct ? '<button class="btn primary" onclick="openAction(&quot;approve&quot;)">✓ Approve</button><button class="btn" onclick="openAction(&quot;return&quot;)">↩ Return</button><button class="btn danger" onclick="openAction(&quot;reject&quot;)">✕ Reject</button>' : '<button class="btn" disabled>No action available</button>'}</div><div class="tagline">Live data from ApexAPI. Decisions are recorded by the server.</div>`; }
+        function setTab(tab, el) { activeTab = tab; document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === el)); document.getElementById("statusFilter").value = tab === "mine" ? "Pending" : ""; refreshAll(); }
+        function clearFilters() { ["search", "typeFilter", "priorityFilter"].forEach(id => document.getElementById(id).value = ""); document.getElementById("statusFilter").value = activeTab === "mine" ? "Pending" : ""; refreshAll(); }
+        async function refreshAll() { try { await Promise.all([loadSummary(), loadRequests()]); } catch (e) { showToast(e.message); document.getElementById("queueBody").innerHTML = `<tr><td colspan="7" class="empty">${esc(e.message)}</td></tr>`; } }
+        function openAction(t) { if (!selectedRequest) return; actionType = t; document.getElementById("modalTitle").textContent = t === "approve" ? "Approve request" : t === "reject" ? "Reject request" : "Return request"; document.getElementById("modalRequest").textContent = `${selectedRequest.refNo} — ${selectedRequest.title}`; document.getElementById("decisionComment").value = ""; document.getElementById("returnToWrap").style.display = "none"; document.getElementById("confirmAction").textContent = t === "approve" ? "Confirm approval" : t === "reject" ? "Confirm rejection" : "Return request"; document.getElementById("confirmAction").disabled = false; document.getElementById("actionModal").style.display = "flex"; }
+        function closeModal() { document.getElementById("actionModal").style.display = "none"; }
+        async function confirmDecision() { if (!selectedRequest || !actionType) return; const comment = document.getElementById("decisionComment").value.trim(); if (actionType !== "approve" && !comment) { showToast("Please enter a reason for returning or rejecting."); return; } const b = document.getElementById("confirmAction"); b.disabled = true; try { const x = await apiFetch(`/requests/${selectedRequest.id}/decision`, { method: "POST", body: JSON.stringify({ action: actionType, comment }) }); closeModal(); showToast(x.message || "Decision saved."); selectedId = null; await refreshAll(); } catch (e) { showToast(e.message); b.disabled = false; } }
+        function showToast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(window.toastTimer); window.toastTimer = setTimeout(() => t.style.display = "none", 3500); }
+        function exportQueue() { const rows = [["Reference", "Title", "Type", "Requester", "Store", "Amount", "Priority", "Status"], ...requests.map(r => [r.refNo, r.title, typeName(r.requestType), r.requester, r.store, money(r), r.priority, r.status])]; const csv = rows.map(row => row.map(v => '"' + String(v ?? "").replaceAll('"', '""') + '"').join(",")).join("\n"); const a = document.createElement("a"), url = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.href = url; a.download = "approval-queue.csv"; a.click(); URL.revokeObjectURL(url); }
+        const approvalTypeLabels = { JOB_CARD: "Service Job Card", HR_EMPLOYEE_DETAILS_UPDATE: "Employee Details Update", SUPPLIER_PAYMENT: "Supplier Payment", CASHBOOK_PAYMENT: "Cashbook Payment", CUSTOMER_RECEIPT: "Customer Receipt", JOURNAL_ENTRY: "Journal Entry", PURCHASE_ORDER: "Purchase Order", GRV_VARIANCE: "GRV", STOCK_ADJUSTMENT: "Stock Adjustment", STOCK_WRITE_OFF: "Stock Write-off", CUSTOMER_REFUND: "Refund", EXPENSE_CLAIM: "Expense Claim", LEAVE_REQUEST: "Leave Request", TRAVEL_REQUEST: "Business Travel", OVERTIME_REQUEST: "Overtime", PAYROLL_CHANGE: "Payroll Change", PAYROLL_RUN: "Payroll Run", CREDIT_NOTE: "Credit Note", PETTY_CASH: "Petty Cash", INVENTORY_TRANSFER: "Inventory Transfer", PRICE_CHANGE: "Price Change", SALES_ORDER: "Sales Order" };
+        function openApprovalSetup() { document.getElementById("approvalSetupModal").classList.add("open"); showSetupView("routes"); loadApprovalSetup(); }
+        function closeApprovalSetup() { document.getElementById("approvalSetupModal").classList.remove("open"); }
+        function showSetupView(view) { const routes = view === "routes"; document.getElementById("setupRoutesView").style.display = routes ? "block" : "none"; document.getElementById("setupEditorView").style.display = routes ? "none" : "block"; document.getElementById("setupTabRoutes").classList.toggle("active", routes); document.getElementById("setupTabEditor").classList.toggle("active", !routes); }
+        let approvalUsersLoaded = false;
+        let approvalUsersLoadPromise = null;
+        async function loadApprovalUsers(force = false) {
+            if (approvalUsersLoaded && !force) return approvalUsers;
+            if (approvalUsersLoadPromise && !force) return approvalUsersLoadPromise;
+            const status = document.getElementById("approverLoadStatus");
+            if (status) status.textContent = "Loading active users from tblusers...";
+            approvalUsersLoadPromise = (async () => {
+                try {
+                    const response = await apiFetch("/setup/users", { method: "GET" });
+                    approvalUsers = Array.isArray(response.data) ? response.data : [];
+                    approvalUsersLoaded = true;
+                    refreshApprovalStepUserDropdowns();
+                    if (status) status.textContent = approvalUsers.length
+                        ? `${approvalUsers.length} active user(s) loaded from tblusers.`
+                        : "No active users found in tblusers (blocked = 0).";
+                    return approvalUsers;
+                } catch (e) {
+                    approvalUsers = [];
+                    approvalUsersLoaded = false;
+                    refreshApprovalStepUserDropdowns();
+                    if (status) status.textContent = "User loading failed: " + e.message;
+                    console.error("Approval setup users could not be loaded:", e);
+                    showToast("Could not load approvers: " + e.message);
+                    throw e;
+                } finally {
+                    approvalUsersLoadPromise = null;
+                }
+            })();
+            return approvalUsersLoadPromise;
+        }
+        async function loadApprovalSetup() {
+            const usersTask = loadApprovalUsers(true).catch(() => null);
+            const rulesTask = apiFetch("/setup/rules").then(r => {
+                approvalRules = Array.isArray(r.data) ? r.data : [];
+                renderApprovalRules();
+            }).catch(e => {
+                console.error("Approval setup routes could not be loaded:", e);
+                showToast("Could not load approval routes: " + e.message);
+            });
+            await Promise.all([usersTask, rulesTask]);
+        }
+        function buildApproverOptions(selectedCode = "") {
+            if (!approvalUsers.length) return '<option value="">No active users loaded</option>';
+            return '<option value="">Select approver</option>' + approvalUsers.map(u => {
+                const fullName = [u.firstName, u.lastName].filter(Boolean).join(" ");
+                const displayName = fullName || u.description || u.username || `User ${u.id}`;
+                const details = [u.jobTitle, u.department].filter(Boolean).join(" · ");
+                const code = String(u.code || "").trim();
+                const noCode = !code;
+                return `<option value="${esc(code)}" ${noCode ? "disabled" : ""} ${code === String(selectedCode) ? "selected" : ""}>${esc(displayName)}${details ? ` — ${esc(details)}` : ""}${code ? ` (${esc(code)})` : " (missing user code — cannot assign)"}</option>`;
+            }).join("");
+        }
+        function refreshApprovalStepUserDropdowns() {
+            document.querySelectorAll("#approvalStepsEditor .step-user").forEach(select => {
+                const selectedCode = select.value;
+                select.innerHTML = buildApproverOptions(selectedCode);
+            });
+        }
+        function routeGroupKey(r) { return [r.ruleName, r.requestType, r.store || "", r.departmentCode || "", r.minimumAmount ?? "", r.maximumAmount ?? "", r.currencyCode || "ZAR", r.effectiveFrom || "", r.effectiveTo || ""].join("|"); }
+        function groupedApprovalRules() { const map = new Map(); approvalRules.forEach(r => { const k = routeGroupKey(r); if (!map.has(k)) map.set(k, { ...r, steps: [], ids: [] }); const g = map.get(k); g.steps.push(r); g.ids.push(+r.id); }); return [...map.values()].sort((a, b) => a.requestType.localeCompare(b.requestType) || String(a.store).localeCompare(String(b.store)) || a.ruleName.localeCompare(b.ruleName)); }
+        function fmtRuleAmount(v) { return v == null ? "No limit" : "R " + Number(v).toLocaleString("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function renderApprovalRules() { const body = document.getElementById("approvalRulesBody"), groups = groupedApprovalRules(); body.innerHTML = groups.length ? groups.map((g, i) => `<tr><td><b>${esc(g.ruleName)}</b><div class="subline">${esc(g.departmentCode || "All departments")}</div></td><td>${esc(approvalTypeLabels[g.requestType] || g.requestType)}</td><td>${esc(g.store || "All stores")}</td><td>${esc(fmtRuleAmount(g.minimumAmount))} – ${esc(fmtRuleAmount(g.maximumAmount))}</td><td>${g.steps.length} step(s)</td><td><span class="setup-status ${g.steps.every(x => x.isActive) ? "active" : "inactive"}">${g.steps.every(x => x.isActive) ? "Active" : "Inactive"}</span></td><td><button class="btn" onclick="editApprovalRoute(${i})">Edit</button> <button class="btn danger" onclick="toggleApprovalRoute(${i})">${g.steps.every(x => x.isActive) ? "Deactivate" : "Activate"}</button></td></tr>`).join("") : '<tr><td colspan="7" class="empty">No approval routes configured yet. Select “New approval route” to create your first route.</td></tr>'; }
+        function resetApprovalEditor() { editingApprovalRuleIds = [];["ruleName", "ruleStore", "ruleDepartment", "ruleMinAmount", "ruleMaxAmount", "ruleEffectiveFrom", "ruleEffectiveTo"].forEach(id => document.getElementById(id).value = ""); document.getElementById("ruleType").value = ""; document.getElementById("ruleCurrency").value = "ZAR"; document.getElementById("approvalStepsEditor").innerHTML = ""; addApprovalStep(); }
+        async function newApprovalRoute() {
+            showSetupView("editor");
+            try { await loadApprovalUsers(); } catch { /* status text explains the failure */ }
+            resetApprovalEditor();
+        }
+        async function editApprovalRoute(index) { const g = groupedApprovalRules()[index]; if (!g) return; try { await loadApprovalUsers(); } catch {/* status text explains the failure */ } editingApprovalRuleIds = g.ids; document.getElementById("ruleName").value = g.ruleName || ""; document.getElementById("ruleType").value = g.requestType; document.getElementById("ruleStore").value = g.store || ""; document.getElementById("ruleDepartment").value = g.departmentCode || ""; document.getElementById("ruleCurrency").value = g.currencyCode || "ZAR"; document.getElementById("ruleMinAmount").value = g.minimumAmount ?? ""; document.getElementById("ruleMaxAmount").value = g.maximumAmount ?? ""; document.getElementById("ruleEffectiveFrom").value = g.effectiveFrom || ""; document.getElementById("ruleEffectiveTo").value = g.effectiveTo || ""; document.getElementById("approvalStepsEditor").innerHTML = ""; g.steps.sort((a, b) => a.stepNo - b.stepNo).forEach(x => addApprovalStep(x)); showSetupView("editor"); }
+        function addApprovalStep(step = {}) { const host = document.getElementById("approvalStepsEditor"), n = host.children.length + 1; const row = document.createElement("div"); row.className = "approval-step-row"; row.innerHTML = `<div class="step-number">${n}</div><div><label>Step name</label><input class="field step-name" maxlength="120" value="${esc(step.stepName || `Approval step ${n}`)}" placeholder="e.g. Finance Manager"></div><div class="approver-field"><label>Approver</label><select class="field step-user">${buildApproverOptions(step.approverUserId || "")}</select></div><button type="button" class="step-remove" title="Remove step" onclick="this.closest('.approval-step-row').remove();renumberApprovalSteps()">✕</button>`; host.appendChild(row); renumberApprovalSteps(); }
+        function renumberApprovalSteps() { [...document.querySelectorAll("#approvalStepsEditor .approval-step-row")].forEach((r, i) => { r.querySelector(".step-number").textContent = i + 1; }); }
+        async function saveApprovalRoute() { const name = document.getElementById("ruleName").value.trim(), type = document.getElementById("ruleType").value, store = document.getElementById("ruleStore").value.trim(), department = document.getElementById("ruleDepartment").value.trim(), min = document.getElementById("ruleMinAmount").value, max = document.getElementById("ruleMaxAmount").value, from = document.getElementById("ruleEffectiveFrom").value, to = document.getElementById("ruleEffectiveTo").value; const rows = [...document.querySelectorAll("#approvalStepsEditor .approval-step-row")]; if (!name || !type) { showToast("Enter a route name and select a request type."); return; } if (!rows.length) { showToast("Add at least one approval step."); return; } if (min !== "" && max !== "" && Number(min) > Number(max)) { showToast("Minimum amount cannot exceed maximum amount."); return; } if (from && to && from > to) { showToast("Effective from date cannot be after effective to date."); return; } const steps = rows.map((r, i) => ({ stepNo: i + 1, stepName: r.querySelector(".step-name").value.trim() || `Approval step ${i + 1}`, approverUserId: r.querySelector(".step-user").value, approverType: "User", requiredApprovals: 1 })); if (steps.some(x => !x.approverUserId)) { showToast("Select an approver for every step."); return; } const btn = document.getElementById("saveApprovalRouteBtn"); btn.disabled = true; try { const payload = { ruleName: name, requestType: type, store, departmentCode: department, currencyCode: document.getElementById("ruleCurrency").value, minimumAmount: min === "" ? null : Number(min), maximumAmount: max === "" ? null : Number(max), effectiveFrom: from || null, effectiveTo: to || null, existingRuleIds: editingApprovalRuleIds, steps }; const x = await apiFetch("/setup/rules", { method: "POST", body: JSON.stringify(payload) }); showToast(x.message || "Approval route saved."); await loadApprovalSetup(); showSetupView("routes"); } catch (e) { showToast(e.message); } finally { btn.disabled = false; } }
+        async function toggleApprovalRoute(index) { const g = groupedApprovalRules()[index]; if (!g) return; const active = g.steps.every(x => x.isActive); try { await apiFetch("/setup/rules/status", { method: "POST", body: JSON.stringify({ ruleIds: g.ids, isActive: !active }) }); showToast(active ? "Approval route deactivated." : "Approval route activated."); await loadApprovalSetup(); } catch (e) { showToast(e.message); } }
+
+        document.getElementById("statusFilter").value = "Pending"; refreshAll();
+    </script>
+</body>
+</html>

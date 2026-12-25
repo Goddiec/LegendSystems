@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Item Details</title>
+    <style>
+        :root {
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #183153;
+            background: #fff;
+            font-size: 13px;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: transparent;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            padding: 0;
+        }
+
+        .window {
+            width: 100%;
+            max-width: none;
+            height: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid #dce5f0;
+            border-radius: 14px;
+            box-shadow: 0 16px 44px rgba(19, 42, 74, .16);
+        }
+
+        .titlebar {
+            min-height: 66px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #17345b;
+            background: linear-gradient(180deg, #fff 0%, #f8fafd 100%);
+            border-bottom: 1px solid #e5ebf3;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: .1px;
+        }
+
+        .title-icon {
+            width: 38px;
+            height: 38px;
+            flex: 0 0 38px;
+            display: grid;
+            place-items: center;
+            border-radius: 11px;
+            background: #fff4df;
+            color: #bd811b;
+            font-size: 18px;
+        }
+
+        .titlebar small {
+            display: block;
+            margin-top: 4px;
+            color: #75859b;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: .75px;
+        }
+
+        .close {
+            width: 34px;
+            height: 34px;
+            margin-left: auto;
+            border: 1px solid #dce4ef;
+            border-radius: 9px;
+            background: #fff;
+            color: #526985;
+            font-size: 18px;
+            cursor: pointer;
+            transition: .15s ease;
+        }
+
+            .close:hover {
+                background: #fff4f2;
+                border-color: #f0c5bf;
+                color: #b42318;
+            }
+
+        .content {
+            min-height: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 16px 20px;
+            background: #fbfcfe;
+        }
+
+        .fields {
+            display: grid;
+            align-items: center;
+            gap: 8px 12px;
+            margin: 0;
+        }
+
+            .fields label {
+                color: #435a78;
+                font-size: 12px;
+                font-weight: 650;
+            }
+
+            .fields input,
+            .fields select {
+                width: 100%;
+                min-width: 0;
+                height: 36px;
+                padding: 0 11px;
+                border: 1px solid #d3deeb;
+                border-radius: 8px;
+                background: #f6f8fb;
+                color: #263d5b;
+                font-family: inherit;
+                font-size: 12px;
+                outline: none;
+            }
+
+                .fields input:focus,
+                .fields select:focus {
+                    border-color: #c58b2a;
+                    box-shadow: 0 0 0 3px rgba(197, 139, 42, .12);
+                }
+
+        .item-fields {
+            grid-template-columns: 82px minmax(0, 1fr);
+            gap: 9px 12px;
+        }
+
+        .tax-fields {
+            grid-template-columns: 82px minmax(220px, 1fr);
+            gap: 8px 12px;
+        }
+
+            .tax-fields select {
+                background: #fff;
+                cursor: pointer;
+            }
+
+        .hint {
+            margin: 0;
+            padding: 10px 12px;
+            border: 1px solid #dce8f5;
+            border-radius: 8px;
+            background: #f2f7fd;
+            color: #536b89;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .table-wrap {
+            min-height: 180px;
+            flex: 1;
+            overflow: auto;
+            border: 1px solid #d8e2ee;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 2px 7px rgba(23, 49, 83, .035);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: fixed;
+        }
+
+        th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            padding: 11px 13px;
+            border-bottom: 1px solid #dbe4ef;
+            background: #f2f6fb;
+            color: #294666;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .2px;
+        }
+
+        td {
+            height: 40px;
+            padding: 9px 13px;
+            border-bottom: 1px solid #edf1f6;
+            color: #354d6b;
+            font-size: 12px;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        tbody tr.price-row {
+            cursor: pointer;
+            transition: background .12s ease;
+        }
+
+            tbody tr.price-row:hover {
+                background: #f6f9fe;
+            }
+
+            tbody tr.price-row.selected {
+                background: #edf4ff;
+                outline: 2px solid #a9c5eb;
+                outline-offset: -2px;
+            }
+
+        td.code {
+            width: 72px;
+            color: #355474;
+            font-weight: 700;
+        }
+
+        td.desc {
+            color: #344d6b;
+        }
+
+        td.price {
+            width: 180px;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            font-weight: 650;
+        }
+
+            td.price input {
+                width: min(100%, 160px);
+                height: 30px;
+                padding: 0 9px;
+                border: 1px solid #d3deeb;
+                border-radius: 7px;
+                background: #fff;
+                color: #1e3554;
+                text-align: right;
+                font-size: 12px;
+            }
+
+                td.price input:focus {
+                    outline: 0;
+                    border-color: #c58b2a;
+                    box-shadow: 0 0 0 3px rgba(197, 139, 42, .12);
+                }
+
+        .readonly {
+            background: #f5f7fa;
+            color: #687d96;
+            font-weight: 650;
+        }
+
+        .section-row td {
+            background: #f0edfb;
+            color: #51447d;
+            font-weight: 700;
+        }
+
+        .loading {
+            padding: 28px;
+            color: #71839b;
+            text-align: center;
+        }
+
+        .error {
+            color: #b42318;
+        }
+
+        .note {
+            margin: 0;
+            color: #75859a;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .footer {
+            min-height: 66px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 12px 20px;
+            border-top: 1px solid #e3eaf2;
+            background: #fff;
+        }
+
+        .status {
+            margin-right: auto;
+            color: #71839b;
+            font-size: 11px;
+        }
+
+        .btn {
+            min-height: 36px;
+            padding: 0 15px;
+            border: 1px solid #d3deeb;
+            border-radius: 8px;
+            background: #fff;
+            color: #294665;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .15s ease;
+        }
+
+            .btn:hover:not(:disabled) {
+                transform: translateY(-1px);
+                box-shadow: 0 3px 9px rgba(26, 54, 88, .10);
+            }
+
+            .btn.primary {
+                background: #243f66;
+                border-color: #243f66;
+                color: #fff;
+            }
+
+                .btn.primary:hover:not(:disabled) {
+                    background: #1c3457;
+                }
+
+            .btn.save {
+                background: #c58b2a;
+                border-color: #c58b2a;
+                color: #fff;
+            }
+
+            .btn:disabled {
+                opacity: .45;
+                cursor: not-allowed;
+            }
+
+        @media (max-width: 700px) {
+            .window {
+                border-radius: 0;
+            }
+
+            .titlebar {
+                min-height: 58px;
+                padding: 10px 13px;
+            }
+
+            .content {
+                padding: 12px;
+                gap: 10px;
+            }
+
+            .item-fields, .tax-fields {
+                grid-template-columns: 76px minmax(0, 1fr);
+            }
+
+            .footer {
+                flex-wrap: wrap;
+                padding: 10px 12px;
+            }
+
+            .status {
+                flex-basis: 100%;
+            }
+
+            .btn {
+                flex: 1 1 auto;
+                padding: 0 9px;
+            }
+
+            td.price {
+                width: 135px;
+            }
+
+            th, td {
+                padding-left: 9px;
+                padding-right: 9px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="item-details-backoffice-dark-theme">
+        :root {
+            color-scheme: var(--erp-workspace-scheme);
+            color: light-dark(var(--erp-text), #e8eff4);
+            background: transparent;
+        }
+
+        html, body {
+            background: transparent !important;
+            color: light-dark(var(--erp-text), #e8eff4) !important;
+        }
+
+        .window {
+            background: light-dark(var(--erp-surface), #1b2d3b) !important;
+            color: light-dark(var(--erp-text), #e8eff4) !important;
+            border: 1px solid light-dark(var(--erp-border), #40596a) !important;
+            box-shadow: 0 18px 48px rgba(0, 0, 0, .42) !important;
+        }
+
+        .titlebar {
+            color: light-dark(var(--erp-text), #f1f5f8) !important;
+            background: light-dark(var(--erp-surface), #172b3a) !important;
+            border-bottom: 1px solid light-dark(var(--erp-border), #40596a) !important;
+        }
+
+        .title-icon {
+            background: #3a3528 !important;
+            color: light-dark(var(--erp-warning-text), #e0b653) !important;
+        }
+
+        .titlebar small {
+            color: light-dark(var(--erp-muted), #aebdca) !important;
+        }
+
+        .close {
+            background: light-dark(var(--erp-surface), #263d4d) !important;
+            color: light-dark(var(--erp-text), #e8eff4) !important;
+            border: 1px solid light-dark(var(--erp-border), #496071) !important;
+        }
+
+            .close:hover {
+                background: #963d49 !important;
+                border-color: #ad515c !important;
+                color: #fff !important;
+            }
+
+        .content {
+            background: light-dark(var(--erp-surface), #1b2d3b) !important;
+        }
+
+        .fields label {
+            color: light-dark(var(--erp-muted), #dce7ee) !important;
+        }
+
+        .fields input,
+        .fields select,
+        .fields input[readonly],
+        .fields select:disabled {
+            background: light-dark(var(--erp-input), #263b4b) !important;
+            color: light-dark(var(--erp-text), #e5edf2) !important;
+            -webkit-text-fill-color: #e5edf2 !important;
+            border: 1px solid light-dark(var(--erp-border), #40596a) !important;
+            box-shadow: none !important;
+        }
+
+            .fields input:focus,
+            .fields select:focus {
+                border-color: #c99535 !important;
+                box-shadow: 0 0 0 2px rgba(201, 149, 53, .16) !important;
+            }
+
+            .fields select:disabled {
+                opacity: 1 !important;
+                cursor: not-allowed !important;
+                appearance: none !important;
+            }
+
+                .fields select:disabled option,
+                .fields select option {
+                    background: light-dark(var(--erp-input), #263b4b) !important;
+                    color: light-dark(var(--erp-text), #e5edf2) !important;
+                }
+
+        .tax-fields select {
+            background: light-dark(var(--erp-input), #263b4b) !important;
+            color: light-dark(var(--erp-muted), #aebdca) !important;
+            border-color: light-dark(var(--erp-border), #40596a) !important;
+        }
+
+        .hint {
+            background: light-dark(var(--erp-surface), #263b4b) !important;
+            border: 1px solid light-dark(var(--erp-border), #40596a) !important;
+            color: light-dark(var(--erp-muted), #b9c8d2) !important;
+        }
+
+        .table-wrap {
+            background: light-dark(var(--erp-surface), #1b2d3b) !important;
+            border: 1px solid light-dark(var(--erp-border), #40596a) !important;
+            box-shadow: none !important;
+        }
+
+        table {
+            background: light-dark(var(--erp-surface), #1b2d3b) !important;
+        }
+
+        th {
+            background: light-dark(var(--erp-surface), #294354) !important;
+            color: light-dark(var(--erp-text), #edf4f8) !important;
+            border-bottom: 1px solid light-dark(var(--erp-border), #496071) !important;
+        }
+
+        td {
+            background: light-dark(var(--erp-surface), #1b2d3b) !important;
+            color: light-dark(var(--erp-muted), #dce7ee) !important;
+            border-bottom: 1px solid light-dark(var(--erp-border), #304757) !important;
+        }
+
+            td.code {
+                color: light-dark(var(--erp-text), #e5edf2) !important;
+            }
+
+            td.desc {
+                color: light-dark(var(--erp-muted), #dce7ee) !important;
+            }
+
+            td.price {
+                color: light-dark(var(--erp-text), #edf4f8) !important;
+            }
+
+        tbody tr.price-row:hover td {
+            background: light-dark(var(--erp-surface-raised), #263f50) !important;
+        }
+
+        tbody tr.price-row.selected td {
+            background: light-dark(var(--erp-row-selected), #29485b) !important;
+            color: light-dark(var(--erp-text), #fff) !important;
+        }
+
+        tbody tr.price-row.selected {
+            outline: 2px solid #c99535 !important;
+            outline-offset: -2px !important;
+        }
+
+        .readonly {
+            background: light-dark(var(--erp-surface), #263b4b) !important;
+            color: light-dark(var(--erp-muted), #aebdca) !important;
+        }
+
+        .section-row td {
+            background: light-dark(var(--erp-surface), #263f50) !important;
+            color: light-dark(var(--erp-warning-text), #e6c779) !important;
+        }
+
+        .loading {
+            color: light-dark(var(--erp-muted), #aebdca) !important;
+        }
+
+        .error {
+            color: light-dark(var(--erp-muted), #ff9ca5) !important;
+        }
+
+        .note {
+            color: light-dark(var(--erp-muted), #aebdca) !important;
+        }
+
+        .footer {
+            background: light-dark(var(--erp-surface-raised), #172b3a) !important;
+            border-top: 1px solid light-dark(var(--erp-border), #40596a) !important;
+        }
+
+        .status {
+            color: light-dark(var(--erp-muted), #b9c8d2) !important;
+        }
+
+        .btn {
+            background: light-dark(var(--erp-surface), #263d4d) !important;
+            color: light-dark(var(--erp-text), #edf4f8) !important;
+            border: 1px solid light-dark(var(--erp-border), #496071) !important;
+        }
+
+            .btn:hover:not(:disabled) {
+                background: light-dark(var(--erp-surface-raised), #345267) !important;
+                border-color: #607b8e !important;
+            }
+
+            .btn.primary {
+                background: #17618a !important;
+                border-color: #2478a6 !important;
+                color: #fff !important;
+            }
+
+                .btn.primary:hover:not(:disabled) {
+                    background: #2077a5 !important;
+                }
+
+            .btn.save {
+                background: #c99535 !important;
+                border-color: #c99535 !important;
+                color: #fff !important;
+            }
+
+            .btn:disabled {
+                background: light-dark(var(--erp-surface), #263b4b) !important;
+                color: light-dark(var(--erp-muted), #8799a7) !important;
+                border-color: light-dark(var(--erp-border), #40596a) !important;
+                opacity: 1 !important;
+                cursor: not-allowed !important;
+            }
+
+        @media (max-width: 700px) {
+            .window {
+                border-color: light-dark(var(--erp-border), #40596a) !important;
+            }
+
+            .content {
+                background: light-dark(var(--erp-surface), #1b2d3b) !important;
+            }
+
+            .footer {
+                background: light-dark(var(--erp-surface-raised), #172b3a) !important;
+            }
+        }
+    </style>
+
+
+    <style id="item-details-layout-polish">
+        .window {
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            border-radius: 10px;
+            box-shadow: none !important;
+        }
+
+        .titlebar {
+            flex-shrink: 0;
+            min-height: 64px;
+            border-top: 3px solid #c99535;
+        }
+
+        .content {
+            gap: 10px;
+            padding: 14px 20px;
+            overflow: auto;
+        }
+
+        .item-fields, .tax-fields {
+            grid-template-columns: 100px minmax(0, 1fr);
+        }
+
+        .fields input, .fields select {
+            height: 34px;
+            font-size: 12px;
+            -webkit-text-fill-color: currentColor !important;
+        }
+
+        .hint {
+            padding: 8px 12px;
+        }
+
+        .table-wrap {
+            min-height: 100px;
+            scrollbar-gutter: stable;
+        }
+
+        th {
+            padding: 9px 13px;
+        }
+
+        td {
+            height: 34px;
+            padding: 6px 13px;
+        }
+
+        tbody tr.price-row:nth-child(even):not(.selected):not(:hover) td {
+            background: light-dark(#f5f8fb, #223746) !important;
+        }
+
+        tbody tr.price-row.selected {
+            outline-width: 1px !important;
+        }
+
+        .footer {
+            flex-shrink: 0;
+            min-height: 60px;
+        }
+
+        .btn.primary:not(:disabled) {
+            background: #c99535 !important;
+            border-color: #c99535 !important;
+            color: #17243b !important;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: none;
+        }
+
+        @media (max-width: 700px) {
+            .window {
+                border-radius: 0;
+            }
+
+            .content {
+                padding: 10px 12px;
+            }
+
+            .item-fields, .tax-fields {
+                grid-template-columns: 76px minmax(0, 1fr);
+            }
+
+            th:last-child {
+                width: 120px !important;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <div class="window">
+        <div class="titlebar"><div class="title-icon">▦</div><div>Inventory Item Details<small>SELECT A PRICE OR COST BASIS FOR THIS ITEM</small></div><button class="close" id="closeBtn" title="Close">×</button></div>
+        <div class="content">
+            <div class="fields item-fields">
+                <label for="itemCode">Item Code</label><input id="itemCode" readonly>
+                <label for="description">Description</label><input id="description" readonly>
+            </div>
+            <div class="fields tax-fields">
+                <label for="taxCode">Tax Code</label><select id="taxCode" disabled><option value="">Loading tax codes...</option></select>
+            </div>
+            <p class="hint">Double-click a price or select a row and click Use Selected Price. All prices are read-only.</p>
+            <div class="table-wrap"><table><thead><tr><th style="width:62px">Code</th><th>Description</th><th style="width:180px;text-align:right">Exclusive Price</th></tr></thead><tbody id="priceRows"><tr><td colspan="3" class="loading">Loading item prices...</td></tr></tbody></table></div>
+            <p class="note">Last Purchase Amount and Average Cost Price can also be selected as the invoice selling price.</p>
+        </div>
+        <div class="footer"><span class="status" id="status">Ready</span><button class="btn primary" id="selectBtn" disabled>Use Selected Price</button><button class="btn" id="cancelBtn">Cancel</button></div>
+    </div>
+    <script>
+        (() => {
+            "use strict";
+            function getCentralApiHost() {
+                let frame = window;
+                const visited = [];
+
+                while (frame && !visited.includes(frame)) {
+                    visited.push(frame);
+                    try {
+                        if (typeof frame.apiUrl === "function" &&
+                            typeof frame.getApiHeaders === "function") {
+                            return frame;
+                        }
+                        if (frame === frame.parent) break;
+                        frame = frame.parent;
+                    } catch (error) {
+                        break;
+                    }
+                }
+
+                try {
+                    const opener = window.opener;
+                    if (opener && typeof opener.apiUrl === "function" &&
+                        typeof opener.getApiHeaders === "function") {
+                        return opener;
+                    }
+                } catch (error) { }
+
+                throw new Error("Central API configuration is unavailable. Ensure api-config.js is loaded before opening Item Details.");
+            }
+
+            const API_HOST = getCentralApiHost();
+            const API_ROOT = API_HOST.apiUrl("api").replace(/\/+$/, "");
+            const API_BASE = `${API_ROOT}/items`;
+            const VAT_API = `${API_ROOT}/vat`;
+
+            // Expose the central helpers to any lookup iframe opened from this page.
+            if (typeof window.apiUrl !== "function") {
+                window.apiUrl = endpoint => API_HOST.apiUrl(endpoint);
+            }
+            if (typeof window.getApiHeaders !== "function") {
+                window.getApiHeaders = extraHeaders => API_HOST.getApiHeaders(extraHeaders || {});
+            }
+            const params = new URLSearchParams(window.location.search);
+            const itemCode = params.get("itemCode") || "";
+            const description = params.get("description") || "";
+            const storeCode = params.get("storeCode") || "";
+            const rowsBody = document.getElementById("priceRows");
+            const statusEl = document.getElementById("status");
+            const selectBtn = document.getElementById("selectBtn");
+            const taxSelect = document.getElementById("taxCode");
+            const vatInput = { value: "0.00" }; // VAT rate retained internally, not displayed.
+            const initialTaxCode = params.get("taxCode") || "";
+            let selected = null;
+            let priceRows = [];
+            let taxes = [];
+
+            document.getElementById("itemCode").value = itemCode;
+            document.getElementById("description").value = description;
+
+            function money(value) { return Number(value || 0).toLocaleString("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 4 }); }
+            function setStatus(message, isError = false) { statusEl.textContent = message; statusEl.classList.toggle("error", isError); }
+            function apiHeaders(extraHeaders = {}) {
+                const headers = {
+                    Accept: "application/json",
+                    ...(extraHeaders || {})
+                };
+                return API_HOST.getApiHeaders(headers);
+            }
+            async function api(url, options = {}) {
+                const requestHeaders = apiHeaders({
+                    ...(options.body ? { "Content-Type": "application/json" } : {}),
+                    ...(options.headers || {})
+                });
+                const response = await window.backOfficeFetch(url, {
+                    ...options,
+                    headers: requestHeaders,
+                    cache: "no-store"
+                });
+                const data = await response.json().catch(() => ({ success: false, message: "Invalid API response." }));
+                if (response.status === 401) throw new Error("Your session has expired. Please sign in again.");
+                if (!response.ok || data.success === false) throw new Error(data.message || `Request failed (${response.status}).`);
+                return data;
+            }
+            function normalizeRate(value) { const n = Number(value || 0); return n > 0 && n <= 1 ? n * 100 : n; }
+            async function loadTaxes() {
+                const result = await api(VAT_API);
+                // VatController returns { success: true, data: [...] }. Support the common
+                // wrapped variants as well, without silently treating an object as an empty list.
+                const list = Array.isArray(result) ? result :
+                    (Array.isArray(result.data) ? result.data :
+                        (Array.isArray(result.Data) ? result.Data :
+                            (Array.isArray(result.items) ? result.items :
+                                (Array.isArray(result.Items) ? result.Items : null))));
+                if (!list) throw new Error("VAT API response did not contain a tax list.");
+                taxes = list;
+                taxSelect.innerHTML = '<option value="">Select tax code...</option>';
+                taxes.forEach(t => {
+                    const code = String(t.taxCode ?? t.TaxCode ?? t.tax_code ?? "").trim();
+                    if (!code) return;
+                    const desc = String(t.taxDescription ?? t.TaxDescription ?? t.tax_description ?? "").trim();
+                    const rate = normalizeRate(t.taxValue ?? t.TaxValue ?? t.tax_value);
+                    const option = document.createElement("option");
+                    option.value = code; option.dataset.rate = String(rate);
+                    option.textContent = `${code} - ${desc} (${rate.toFixed(2)}%)`;
+                    taxSelect.appendChild(option);
+                });
+                if (initialTaxCode && [...taxSelect.options].some(o => o.value.trim() === initialTaxCode.trim())) taxSelect.value = initialTaxCode.trim();
+                else if (taxSelect.options.length > 1) taxSelect.selectedIndex = 1;
+                updateVatDisplay();
+            }
+            function updateVatDisplay() {
+                const option = taxSelect.selectedOptions[0];
+                vatInput.value = option?.dataset.rate ? Number(option.dataset.rate).toFixed(2) : "0.00";
+            }
+            taxSelect.addEventListener("change", updateVatDisplay);
+
+            function render(data) {
+                priceRows = data.prices || [];
+                rowsBody.innerHTML = "";
+                priceRows.forEach(p => addRow({ code: p.code, description: p.description, price: Number(p.price || 0), editable: true, kind: "price" }));
+                addRow({ code: "---", description: "Last Purchase Amount", price: Number(data.lastPurchaseAmount || 0), editable: false, kind: "lastPurchase" });
+                addRow({ code: "---", description: "Average Cost Price", price: Number(data.averageCost || 0), editable: false, kind: "averageCost" });
+            }
+            function addRow(item) {
+                const tr = document.createElement("tr"); tr.className = "price-row"; tr.dataset.code = item.code; tr.dataset.kind = item.kind; tr.dataset.value = String(item.price);
+                const code = document.createElement("td"); code.className = "code"; code.textContent = item.code;
+                const desc = document.createElement("td"); desc.className = "desc"; desc.textContent = item.description;
+                const price = document.createElement("td"); price.className = "price";
+                const value = document.createElement("span"); value.className = "price-value";
+                value.textContent = money(item.price);
+                price.appendChild(value); tr.append(code, desc, price);
+                tr.addEventListener("click", () => choose(tr, item));
+                tr.addEventListener("dblclick", () => { choose(tr, item); selectPrice(item); });
+                rowsBody.appendChild(tr);
+            }
+            function choose(tr, item) { rowsBody.querySelectorAll("tr").forEach(r => r.classList.remove("selected")); tr.classList.add("selected"); selected = { ...item, price: Number(tr.dataset.value || item.price || 0) }; selectBtn.disabled = false; }
+            async function load() {
+                if (!itemCode || !storeCode) { rowsBody.innerHTML = '<tr><td colspan="3" class="loading error">Item code and store code were not supplied.</td></tr>'; setStatus("Missing item details.", true); return; }
+                try { await loadTaxes(); const q = new URLSearchParams({ itemCode, storeCode }); const result = await api(`${API_BASE}/price-lists?${q}`); render(result.data); setStatus("Prices and tax codes loaded."); }
+                catch (e) { rowsBody.innerHTML = `<tr><td colspan="3" class="loading error">${escapeHtml(e.message)}</td></tr>`; setStatus(e.message, true); }
+            }
+            function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+            function selectPrice(item) {
+                const selectedTax = taxSelect.selectedOptions[0];
+                if (!selectedTax || !selectedTax.value) { setStatus("Select a tax code before continuing.", true); taxSelect.focus(); return; }
+                const chosen = {
+                    itemCode, description, storeCode, price: Number(selected?.price ?? item.price), priceSource: item.kind, priceCode: item.code,
+                    taxCode: selectedTax.value, taxValue: Number(selectedTax.dataset.rate || 0)
+                };
+                if (window.parent && window.parent !== window) { window.parent.postMessage({ type: "item-details:price-selected", item: chosen }, window.location.origin); setStatus("Selected price sent to invoice."); }
+                else if (window.opener && !window.opener.closed) { window.opener.postMessage({ type: "item-details:price-selected", item: chosen }, window.location.origin); window.close(); }
+                else { setStatus("This page was not opened by the invoice. Open it from the invoice View button.", true); }
+            }
+            function close() { if (window.parent && window.parent !== window) { window.parent.postMessage({ type: "item-details:close" }, window.location.origin); } else { window.close(); } }
+            selectBtn.addEventListener("click", () => { if (selected) selectPrice(selected); });
+            document.getElementById("closeBtn").addEventListener("click", close); document.getElementById("cancelBtn").addEventListener("click", close);
+            load();
+        })();
+    </script>
+</body>
+</html>

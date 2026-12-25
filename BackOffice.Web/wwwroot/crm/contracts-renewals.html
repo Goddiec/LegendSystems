@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/api-config.js?v=20261210-central-batch"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contracts &amp; Renewals | CRM</title>
+  <link rel="stylesheet" href="contracts-renewals.css">
+  <script src="contracts-renewals.js" defer></script>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="../css/erp-modal.css">
+</head>
+<body>
+<main class="page">
+  <header class="page-header">
+    <div><div class="eyebrow">CUSTOMER RELATIONSHIP MANAGEMENT</div><h1>Contracts &amp; Renewals</h1><p class="subtitle">Manage customer agreements, monitor contract value and stay ahead of renewal dates.</p></div>
+    <div class="header-actions"><button class="btn btn-secondary" id="exportBtn">Export contracts</button><button class="btn btn-primary" id="addContractBtn">＋ New contract</button></div>
+  </header>
+
+  <section class="kpi-grid">
+    <article class="kpi-card"><div class="kpi-top"><span>Active contracts</span><span class="kpi-icon blue">▤</span></div><strong id="activeContracts">0</strong><small>Currently in force</small></article>
+    <article class="kpi-card"><div class="kpi-top"><span>Total contract value</span><span class="kpi-icon green">R</span></div><strong id="contractValue">R0</strong><small>Active contract value</small></article>
+    <article class="kpi-card"><div class="kpi-top"><span>Renewals in 30 days</span><span class="kpi-icon amber">◷</span></div><strong id="renewalsDue">0</strong><small>Requires renewal planning</small></article>
+    <article class="kpi-card"><div class="kpi-top"><span>Expired contracts</span><span class="kpi-icon red">!</span></div><strong id="expiredContracts">0</strong><small>Review and follow up</small></article>
+  </section>
+
+  <section class="overview-grid">
+    <article class="panel">
+      <div class="panel-heading"><div><h2>Renewal pipeline</h2><p>Upcoming contract end dates</p></div><span class="period-pill">Next 90 days</span></div>
+      <div class="renewal-timeline" id="renewalTimeline"></div>
+    </article>
+    <article class="panel">
+      <div class="panel-heading"><div><h2>Contract status</h2><p>Current agreement portfolio</p></div></div>
+      <div class="status-overview" id="statusOverview"></div>
+      <div class="status-foot"><span><i class="dot active-dot"></i> Active</span><span><i class="dot pending-dot"></i> Pending</span><span><i class="dot expired-dot"></i> Expired</span></div>
+    </article>
+  </section>
+
+  <section class="panel contracts-panel">
+    <div class="panel-heading"><div><h2>Contract register</h2><p>Customer agreements, terms and renewal status</p></div><div class="inline-stats"><span><b id="pendingCount">0</b> Pending signature</span><span><b id="attentionCount">0</b> Need attention</span></div></div>
+    <div class="toolbar">
+      <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search contracts or customers..." aria-label="Search contracts"></div>
+      <select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option>Active</option><option>Pending</option><option>Expired</option><option>Cancelled</option></select>
+      <select id="typeFilter" aria-label="Filter by contract type"><option value="">All contract types</option><option>Service Agreement</option><option>Supply Agreement</option><option>Maintenance</option><option>Subscription</option><option>Partnership</option></select>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Contract</th><th>Customer</th><th>Type</th><th>Start date</th><th>End date</th><th>Contract value</th><th>Renewal</th><th>Status</th><th></th></tr></thead><tbody id="contractTable"></tbody></table></div>
+    <div class="table-footer"><span id="tableCount">Showing 0 contracts</span><span>Sample CRM data</span></div>
+  </section>
+
+  <section class="bottom-grid">
+    <article class="panel attention-panel">
+      <div class="panel-heading"><div><h2>Renewal actions</h2><p>Contracts approaching their end date</p></div><button class="text-btn" id="viewRenewalsBtn">View register</button></div>
+      <div class="action-list" id="actionList"></div>
+    </article>
+    <article class="panel activity-panel">
+      <div class="panel-heading"><div><h2>Recent contract activity</h2><p>Latest agreement updates</p></div></div>
+      <div class="activity-list" id="activityList"></div>
+    </article>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="contractModal" aria-hidden="true"><section class="modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-header"><div><h2 id="modalTitle">New contract</h2><p>Capture the customer agreement details.</p></div><button class="icon-btn" data-close="contractModal">×</button></div>
+  <form id="contractForm"><div class="form-grid">
+    <label>Contract name<input name="name" required placeholder="e.g. Annual supply agreement"></label>
+    <label>Customer name<input name="customer" required placeholder="Customer or account name"></label>
+    <label>Contract type<select name="type"><option>Service Agreement</option><option>Supply Agreement</option><option>Maintenance</option><option>Subscription</option><option>Partnership</option></select></label>
+    <label>Contract value (ZAR)<input name="value" type="number" min="0" step="0.01" required placeholder="0.00"></label>
+    <label>Start date<input name="start" type="date" required></label>
+    <label>End date<input name="end" type="date" required></label>
+    <label>Renewal notice (days)<input name="notice" type="number" min="0" value="30"></label>
+    <label>Contract owner<input name="owner" placeholder="Responsible employee"></label>
+    <label class="full">Notes<textarea name="notes" rows="3" placeholder="Key terms, renewal conditions or notes..."></textarea></label>
+  </div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-close="contractModal">Cancel</button><button type="submit" class="btn btn-primary">Save contract</button></div></form>
+</section></div>
+
+<div class="modal-backdrop" id="detailModal" aria-hidden="true"><section class="modal detail-modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="modal-header"><div><h2 id="detailTitle">Contract details</h2><p id="detailSubtitle"></p></div><button class="icon-btn" data-close="detailModal">×</button></div>
+  <div id="detailContent"></div>
+  <div class="modal-footer"><button class="btn btn-secondary" data-close="detailModal">Close</button><button class="btn btn-primary" id="renewContractBtn">Mark for renewal</button></div>
+</section></div>
+<div class="toast" id="toast" role="status"></div>
+</body></html>

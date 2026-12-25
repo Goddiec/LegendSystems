@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Year End Processing | IQora ERP</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy2: #243d63;
+            --gold: #c99535;
+            --bg: #f2f5f9;
+            --panel: #fff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: light-dark(var(--erp-muted), #718096);
+            --green: #16845b;
+            --red: #c74755;
+            --amber: #d18b16;
+            --shadow: 0 5px 18px rgba(23,43,77,.06)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text)
+        }
+
+        .app {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 16px
+        }
+
+        .topbar, .toolbar, .panel, .stat {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            box-shadow: var(--shadow)
+        }
+
+        .topbar {
+            padding: 17px 19px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 12px
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--gold);
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 5px
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-top: 5px
+        }
+
+        .year-pill {
+            border: 1px solid #cdebdc;
+            background: #effaf4;
+            color: var(--green);
+            font-weight: 700;
+            border-radius: 20px;
+            padding: 8px 12px;
+            white-space: nowrap
+        }
+
+        .toolbar {
+            padding: 9px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px
+        }
+
+        .btn {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: #42536d;
+            border-radius: 6px;
+            padding: 8px 12px;
+            font: 600 11px "Segoe UI";
+            cursor: pointer
+        }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: white
+            }
+
+            .btn.green {
+                background: var(--green);
+                border-color: var(--green);
+                color: white
+            }
+
+            .btn:disabled {
+                opacity: .45;
+                cursor: not-allowed
+            }
+
+        .toolbar .right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .select {
+            height: 34px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 0 10px;
+            background: #fff;
+            color: var(--text);
+            min-width: 150px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 12px;
+            margin-bottom: 14px
+        }
+
+        .stat {
+            padding: 14px 15px;
+            min-height: 94px
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 600
+        }
+
+        .stat-value {
+            font-size: 22px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 800;
+            margin-top: 8px
+        }
+
+        .stat-note {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 3px
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0,1.55fr) minmax(300px,.85fr);
+            gap: 14px
+        }
+
+        .panel {
+            padding: 16px;
+            margin-bottom: 14px
+        }
+
+        .panel-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 13px
+        }
+
+        .panel-title {
+            font-size: 14px;
+            font-weight: 800;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .panel-sub {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 4px
+        }
+
+        .status {
+            font-size: 10px;
+            font-weight: 700;
+            border-radius: 20px;
+            padding: 5px 9px;
+            background: #fff7e6;
+            color: #a66b05;
+            border: 1px solid #f4dfb5
+        }
+
+            .status.ready {
+                background: #effaf4;
+                color: var(--green);
+                border-color: #cdebdc
+            }
+
+        .progress-wrap {
+            background: #edf1f6;
+            height: 9px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 12px 0 7px
+        }
+
+        .progress {
+            height: 100%;
+            width: 0;
+            background: var(--green);
+            border-radius: 20px;
+            transition: width .2s
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 0
+        }
+
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px 2px;
+            border-bottom: 1px solid #edf1f5
+        }
+
+            .check-row:last-child {
+                border-bottom: 0
+            }
+
+        .check-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #64748b;
+            display: grid;
+            place-items: center;
+            font-weight: 800;
+            flex: none
+        }
+
+            .check-icon.done {
+                background: #e9f8f0;
+                color: var(--green)
+            }
+
+        .check-copy {
+            flex: 1;
+            min-width: 0
+        }
+
+        .check-name {
+            font-weight: 700;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .check-desc {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 3px
+        }
+
+        .check-action {
+            font-size: 10px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 700;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 6px 9px;
+            white-space: nowrap
+        }
+
+            .check-action:hover {
+                background: #f7f9fc
+            }
+
+        .review-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            user-select: none
+        }
+
+        .review-checkbox {
+            width: 14px;
+            height: 14px;
+            accent-color: var(--green);
+            cursor: pointer;
+            margin: 0
+        }
+
+        .check-row.is-complete {
+            background: #f5fbf7
+        }
+
+            .check-row.is-complete .check-name {
+                color: var(--green)
+            }
+
+        .period-table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+            .period-table th {
+                background: var(--navy);
+                color: #fff;
+                text-align: left;
+                font-size: 10px;
+                padding: 10px
+            }
+
+            .period-table td {
+                padding: 10px;
+                border-bottom: 1px solid #edf1f5;
+                font-size: 11px
+            }
+
+            .period-table tr:last-child td {
+                border-bottom: 0
+            }
+
+            .period-table tr:nth-child(even) {
+                background: #f8fafc
+            }
+
+        .tag {
+            display: inline-block;
+            border-radius: 12px;
+            padding: 4px 8px;
+            font-size: 9px;
+            font-weight: 700;
+            background: #f1f5f9;
+            color: #64748b
+        }
+
+            .tag.closed {
+                background: #eaf8f0;
+                color: var(--green)
+            }
+
+            .tag.open {
+                background: #fff5e5;
+                color: #a66b05
+            }
+
+        .info-box {
+            padding: 12px;
+            border: 1px solid #dbe6f3;
+            background: #f7faff;
+            border-radius: 8px;
+            color: #52627a;
+            line-height: 1.55;
+            font-size: 11px
+        }
+
+        .warning-box {
+            padding: 12px;
+            border: 1px solid #f2dfb9;
+            background: #fff9ed;
+            border-radius: 8px;
+            color: #8a641f;
+            line-height: 1.55;
+            font-size: 11px;
+            margin-top: 12px
+        }
+
+        .close-card {
+            border: 1px solid #e7d8b7;
+            background: linear-gradient(135deg,#fffdf8,#fff);
+            border-radius: 9px;
+            padding: 14px
+        }
+
+        .close-title {
+            font-weight: 800;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 13px
+        }
+
+        .close-desc {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.5;
+            margin: 7px 0 12px
+        }
+
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15,30,52,.48);
+            backdrop-filter: blur(3px);
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 50
+        }
+
+            .modal-backdrop.show {
+                display: flex
+            }
+
+        .modal {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px #172b4d40;
+            overflow: hidden
+        }
+
+        .modal-body {
+            padding: 22px
+        }
+
+        .modal-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin-bottom: 8px
+        }
+
+        .modal-text {
+            font-size: 12px;
+            color: #52627a;
+            line-height: 1.6
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 12px 18px;
+            background: #f7f9fc;
+            border-top: 1px solid var(--border)
+        }
+
+        .empty {
+            color: var(--muted);
+            text-align: center;
+            padding: 18px
+        }
+
+        @media(max-width:1000px) {
+            .grid {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+
+            .layout {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:600px) {
+            .app {
+                padding: 9px
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .toolbar .right {
+                margin-left: 0;
+                width: 100%
+            }
+
+            .select {
+                flex: 1;
+                min-width: 0
+            }
+
+            .period-table {
+                min-width: 560px
+            }
+
+            .table-scroll {
+                overflow: auto
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="year-end-status-progress-visibility-fix">
+        /* Keep status pills readable even when the shared theme styles load later. */
+        .status,
+        .tag,
+        .year-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 24px;
+            line-height: 1.25;
+            font-weight: 700 !important;
+            opacity: 1 !important;
+            text-shadow: none !important;
+            white-space: nowrap;
+        }
+
+        .status {
+            padding: 5px 10px !important;
+            border-radius: 20px !important;
+            background: #fff2d8 !important;
+            color: #80520a !important;
+            border: 1px solid #e9c77f !important;
+        }
+
+            .status.ready {
+                background: #e5f7ed !important;
+                color: #126b49 !important;
+                border-color: #9dd9b8 !important;
+            }
+
+        .tag {
+            padding: 4px 9px !important;
+            border-radius: 14px !important;
+            background: #edf2f7 !important;
+            color: #40536a !important;
+            border: 1px solid #d7e0e9 !important;
+        }
+
+            .tag.closed {
+                background: #e5f7ed !important;
+                color: #126b49 !important;
+                border-color: #9dd9b8 !important;
+            }
+
+            .tag.open {
+                background: #fff2d8 !important;
+                color: #80520a !important;
+                border-color: #e9c77f !important;
+            }
+
+        .year-pill {
+            padding: 8px 13px !important;
+            border-radius: 20px !important;
+            background: #e5f7ed !important;
+            color: #126b49 !important;
+            border: 1px solid #9dd9b8 !important;
+        }
+
+        /* A bright white track makes checklist progress visible in dark mode.
+           The green fill still indicates completed progress. */
+        .progress-wrap {
+            height: 10px !important;
+            background: #ffffff !important;
+            border: 1px solid #d5e0e8 !important;
+            border-radius: 20px !important;
+            overflow: hidden !important;
+        }
+
+        .progress {
+            min-width: 0;
+            background: #18a66a !important;
+            border-radius: 20px !important;
+        }
+
+        /* Dark palette: dark pills with crisp, high-contrast text. */
+        :where(html, body)[data-theme="dark"],
+        :where(html, body)[data-bs-theme="dark"],
+        html.dark, body.dark, html.dark-mode, body.dark-mode,
+        .dark, .dark-mode {
+            --status-track: #ffffff;
+        }
+
+            :where(html, body)[data-theme="dark"] .status,
+            :where(html, body)[data-bs-theme="dark"] .status,
+            html.dark .status, body.dark .status,
+            html.dark-mode .status, body.dark-mode .status,
+            .dark .status, .dark-mode .status,
+            :where(html, body)[data-theme="dark"] .tag,
+            :where(html, body)[data-bs-theme="dark"] .tag,
+            html.dark .tag, body.dark .tag,
+            html.dark-mode .tag, body.dark-mode .tag,
+            .dark .tag, .dark-mode .tag {
+                background: #294253 !important;
+                color: #f2f7fb !important;
+                border-color: #526d80 !important;
+            }
+
+                :where(html, body)[data-theme="dark"] .status.ready,
+                :where(html, body)[data-bs-theme="dark"] .status.ready,
+                html.dark .status.ready, body.dark .status.ready,
+                html.dark-mode .status.ready, body.dark-mode .status.ready,
+                .dark .status.ready, .dark-mode .status.ready,
+                :where(html, body)[data-theme="dark"] .tag.closed,
+                :where(html, body)[data-bs-theme="dark"] .tag.closed,
+                html.dark .tag.closed, body.dark .tag.closed,
+                html.dark-mode .tag.closed, body.dark-mode .tag.closed,
+                .dark .tag.closed, .dark-mode .tag.closed {
+                    background: #1e4a3c !important;
+                    color: #baf3d4 !important;
+                    border-color: #34775d !important;
+                }
+
+                :where(html, body)[data-theme="dark"] .tag.open,
+                :where(html, body)[data-bs-theme="dark"] .tag.open,
+                html.dark .tag.open, body.dark .tag.open,
+                html.dark-mode .tag.open, body.dark-mode .tag.open,
+                .dark .tag.open, .dark-mode .tag.open,
+                :where(html, body)[data-theme="dark"] .status:not(.ready),
+                :where(html, body)[data-bs-theme="dark"] .status:not(.ready),
+                html.dark .status:not(.ready), body.dark .status:not(.ready),
+                html.dark-mode .status:not(.ready), body.dark-mode .status:not(.ready),
+                .dark .status:not(.ready), .dark-mode .status:not(.ready) {
+                    background: #4a3a20 !important;
+                    color: #ffe2a6 !important;
+                    border-color: #806333 !important;
+                }
+
+            :where(html, body)[data-theme="dark"] .year-pill,
+            :where(html, body)[data-bs-theme="dark"] .year-pill,
+            html.dark .year-pill, body.dark .year-pill,
+            html.dark-mode .year-pill, body.dark-mode .year-pill,
+            .dark .year-pill, .dark-mode .year-pill {
+                background: #1e4a3c !important;
+                color: #baf3d4 !important;
+                border-color: #34775d !important;
+            }
+
+            :where(html, body)[data-theme="dark"] .progress-wrap,
+            :where(html, body)[data-bs-theme="dark"] .progress-wrap,
+            html.dark .progress-wrap, body.dark .progress-wrap,
+            html.dark-mode .progress-wrap, body.dark-mode .progress-wrap,
+            .dark .progress-wrap, .dark-mode .progress-wrap {
+                background: #ffffff !important;
+                border-color: #ffffff !important;
+            }
+
+        /* Light mode keeps dark lettering on pale status badges. */
+        html[data-theme="light"] .status,
+        body[data-theme="light"] .status,
+        html[data-bs-theme="light"] .status,
+        body[data-bs-theme="light"] .status,
+        html.theme-light .status, body.theme-light .status,
+        html[data-mode="light"] .status, body[data-mode="light"] .status {
+            background: #fff2d8 !important;
+            color: #80520a !important;
+            border-color: #e9c77f !important;
+        }
+
+            html[data-theme="light"] .status.ready,
+            body[data-theme="light"] .status.ready,
+            html[data-bs-theme="light"] .status.ready,
+            body[data-bs-theme="light"] .status.ready,
+            html.theme-light .status.ready, body.theme-light .status.ready,
+            html[data-mode="light"] .status.ready, body[data-mode="light"] .status.ready,
+            html[data-theme="light"] .tag.closed,
+            body[data-theme="light"] .tag.closed,
+            html[data-bs-theme="light"] .tag.closed,
+            body[data-bs-theme="light"] .tag.closed,
+            html.theme-light .tag.closed, body.theme-light .tag.closed,
+            html[data-mode="light"] .tag.closed, body[data-mode="light"] .tag.closed {
+                background: #e5f7ed !important;
+                color: #126b49 !important;
+                border-color: #9dd9b8 !important;
+            }
+    </style>
+
+
+    <style id="year-end-theme-fix">
+        /* Year End page: explicit theme palettes prevent dark text on dark panels. */
+        :root {
+            color-scheme: light;
+            --bg: #f2f5f9;
+            --panel: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #718096;
+            --heading: #172b4d;
+            --row-border: #edf1f5;
+            --row-alt: #f8fafc;
+            --soft: #f1f5f9;
+            --soft-text: #64748b;
+            --info-bg: #f7faff;
+            --info-border: #dbe6f3;
+            --info-text: #52627a;
+            --close-bg: linear-gradient(135deg,#fffdf8,#fff);
+            --close-border: #e7d8b7;
+            --modal-bg: #ffffff;
+            --modal-footer: #f7f9fc;
+        }
+
+        html, body {
+            min-height: 100%;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .app {
+            width: 100%;
+            max-width: none;
+        }
+
+        .topbar, .toolbar, .panel, .stat {
+            background: var(--panel);
+            border-color: var(--border);
+            color: var(--text);
+            box-shadow: var(--shadow);
+        }
+
+        .brand, .stat-value, .panel-title, .close-title,
+        .check-name, .check-action {
+            color: var(--heading);
+        }
+
+        .subtitle, .stat-label, .stat-note, .panel-sub,
+        .progress-meta, .check-desc, .close-desc {
+            color: var(--muted);
+        }
+
+        .toolbar label {
+            color: var(--text);
+        }
+
+        .select, .btn {
+            background: var(--panel);
+            color: var(--text);
+            border-color: var(--border);
+        }
+
+            .btn.primary {
+                background: var(--navy);
+                color: #fff;
+                border-color: var(--navy);
+            }
+
+            .btn.green {
+                background: var(--green);
+                color: #fff;
+                border-color: var(--green);
+            }
+
+        .check-row {
+            border-color: var(--row-border);
+        }
+
+        .check-icon {
+            background: var(--soft);
+            color: var(--soft-text);
+        }
+
+            .check-icon.done {
+                background: #e9f8f0;
+                color: #16845b;
+            }
+
+        .check-row.is-complete {
+            background: #f5fbf7;
+        }
+
+            .check-row.is-complete .check-name {
+                color: #16845b;
+            }
+
+        .check-action {
+            background: transparent;
+            border-color: var(--border);
+        }
+
+            .check-action:hover {
+                background: var(--soft);
+            }
+
+        .progress-wrap {
+            background: #edf1f6;
+        }
+
+        .period-table th {
+            background: var(--navy);
+            color: #fff;
+        }
+
+        .period-table td {
+            color: var(--text);
+            border-color: var(--row-border);
+        }
+
+        .period-table tr:nth-child(even) {
+            background: var(--row-alt);
+        }
+
+        .tag {
+            background: var(--soft);
+            color: var(--soft-text);
+        }
+
+            .tag.closed {
+                background: #eaf8f0;
+                color: #16845b;
+            }
+
+            .tag.open {
+                background: #fff5e5;
+                color: #a66b05;
+            }
+
+        .info-box {
+            background: var(--info-bg);
+            border-color: var(--info-border);
+            color: var(--info-text);
+        }
+
+        .warning-box {
+            background: #fff9ed;
+            border-color: #f2dfb9;
+            color: #8a641f;
+        }
+
+        .close-card {
+            background: var(--close-bg);
+            border-color: var(--close-border);
+        }
+
+        .modal {
+            background: var(--modal-bg);
+        }
+
+        .modal-title {
+            color: var(--heading);
+        }
+
+        .modal-text {
+            color: var(--info-text);
+        }
+
+        .modal-actions {
+            background: var(--modal-footer);
+            border-color: var(--border);
+        }
+
+        .empty {
+            color: var(--muted);
+        }
+
+        /* Dark mode selectors match the shared IQora ERP theme system. */
+        :where(html, body)[data-theme="dark"],
+        :where(html, body)[data-bs-theme="dark"],
+        html.dark, body.dark, html.dark-mode, body.dark-mode, .dark, .dark-mode {
+            color-scheme: dark;
+        }
+
+        :where(html, body)[data-theme="dark"],
+        :where(html, body)[data-bs-theme="dark"],
+        html.dark, body.dark, html.dark-mode, body.dark-mode, .dark, .dark-mode {
+            --bg: #111d28;
+            --panel: #192936;
+            --border: #344957;
+            --text: #edf4fa;
+            --muted: #aebfce;
+            --heading: #ffffff;
+            --row-border: #344957;
+            --row-alt: #1d3040;
+            --soft: #263b4b;
+            --soft-text: #d1dce6;
+            --info-bg: #203442;
+            --info-border: #3a5364;
+            --info-text: #d3dee8;
+            --close-bg: #203442;
+            --close-border: #40596a;
+            --modal-bg: #192936;
+            --modal-footer: #15232e;
+            --shadow: none;
+        }
+
+            :where(html, body)[data-theme="dark"] body,
+            :where(html, body)[data-bs-theme="dark"] body,
+            html.dark body, body.dark, html.dark-mode body, body.dark-mode,
+            .dark body, .dark-mode body,
+            :where(html, body)[data-theme="dark"] .app,
+            :where(html, body)[data-bs-theme="dark"] .app {
+                background: var(--bg) !important;
+                color: var(--text) !important;
+            }
+
+                :where(html, body)[data-theme="dark"] .topbar,
+                :where(html, body)[data-bs-theme="dark"] .topbar,
+                html.dark .topbar, body.dark .topbar,
+                html.dark-mode .topbar, body.dark-mode .topbar,
+                .dark .topbar, .dark-mode .topbar,
+                :where(html, body)[data-theme="dark"] .toolbar,
+                :where(html, body)[data-bs-theme="dark"] .toolbar,
+                html.dark .toolbar, body.dark .toolbar,
+                html.dark-mode .toolbar, body.dark-mode .toolbar,
+                .dark .toolbar, .dark-mode .toolbar,
+                :where(html, body)[data-theme="dark"] .panel,
+                :where(html, body)[data-bs-theme="dark"] .panel,
+                html.dark .panel, body.dark .panel,
+                html.dark-mode .panel, body.dark-mode .panel,
+                .dark .panel, .dark-mode .panel,
+                :where(html, body)[data-theme="dark"] .stat,
+                :where(html, body)[data-bs-theme="dark"] .stat,
+                html.dark .stat, body.dark .stat,
+                html.dark-mode .stat, body.dark-mode .stat,
+                .dark .stat, .dark-mode .stat {
+                    background: #192936 !important;
+                    border-color: #344957 !important;
+                    color: #edf4fa !important;
+                    box-shadow: none !important;
+                }
+
+                :where(html, body)[data-theme="dark"] .brand,
+                :where(html, body)[data-bs-theme="dark"] .brand,
+                html.dark .brand, body.dark .brand, html.dark-mode .brand,
+                body.dark-mode .brand, .dark .brand, .dark-mode .brand,
+                :where(html, body)[data-theme="dark"] .stat-value,
+                :where(html, body)[data-bs-theme="dark"] .stat-value,
+                html.dark .stat-value, body.dark .stat-value,
+                html.dark-mode .stat-value, body.dark-mode .stat-value,
+                .dark .stat-value, .dark-mode .stat-value,
+                :where(html, body)[data-theme="dark"] .panel-title,
+                :where(html, body)[data-bs-theme="dark"] .panel-title,
+                html.dark .panel-title, body.dark .panel-title,
+                html.dark-mode .panel-title, body.dark-mode .panel-title,
+                .dark .panel-title, .dark-mode .panel-title,
+                :where(html, body)[data-theme="dark"] .close-title,
+                :where(html, body)[data-bs-theme="dark"] .close-title,
+                html.dark .close-title, body.dark .close-title,
+                html.dark-mode .close-title, body.dark-mode .close-title,
+                .dark .close-title, .dark-mode .close-title,
+                :where(html, body)[data-theme="dark"] .check-name,
+                :where(html, body)[data-bs-theme="dark"] .check-name,
+                html.dark .check-name, body.dark .check-name,
+                html.dark-mode .check-name, body.dark-mode .check-name,
+                .dark .check-name, .dark-mode .check-name {
+                    color: #ffffff !important;
+                }
+
+                :where(html, body)[data-theme="dark"] .subtitle,
+                :where(html, body)[data-bs-theme="dark"] .subtitle,
+                html.dark .subtitle, body.dark .subtitle,
+                html.dark-mode .subtitle, body.dark-mode .subtitle,
+                .dark .subtitle, .dark-mode .subtitle,
+                :where(html, body)[data-theme="dark"] .stat-label,
+                :where(html, body)[data-bs-theme="dark"] .stat-label,
+                html.dark .stat-label, body.dark .stat-label,
+                html.dark-mode .stat-label, body.dark-mode .stat-label,
+                .dark .stat-label, .dark-mode .stat-label,
+                :where(html, body)[data-theme="dark"] .stat-note,
+                :where(html, body)[data-bs-theme="dark"] .stat-note,
+                html.dark .stat-note, body.dark .stat-note,
+                html.dark-mode .stat-note, body.dark-mode .stat-note,
+                .dark .stat-note, .dark-mode .stat-note,
+                :where(html, body)[data-theme="dark"] .panel-sub,
+                :where(html, body)[data-bs-theme="dark"] .panel-sub,
+                html.dark .panel-sub, body.dark .panel-sub,
+                html.dark-mode .panel-sub, body.dark-mode .panel-sub,
+                .dark .panel-sub, .dark-mode .panel-sub,
+                :where(html, body)[data-theme="dark"] .check-desc,
+                :where(html, body)[data-bs-theme="dark"] .check-desc,
+                html.dark .check-desc, body.dark .check-desc,
+                html.dark-mode .check-desc, body.dark-mode .check-desc,
+                .dark .check-desc, .dark-mode .check-desc,
+                :where(html, body)[data-theme="dark"] .close-desc,
+                :where(html, body)[data-bs-theme="dark"] .close-desc,
+                html.dark .close-desc, body.dark .close-desc,
+                html.dark-mode .close-desc, body.dark-mode .close-desc,
+                .dark .close-desc, .dark-mode .close-desc,
+                :where(html, body)[data-theme="dark"] .progress-meta,
+                :where(html, body)[data-bs-theme="dark"] .progress-meta,
+                html.dark .progress-meta, body.dark .progress-meta,
+                html.dark-mode .progress-meta, body.dark-mode .progress-meta,
+                .dark .progress-meta, .dark-mode .progress-meta {
+                    color: #b9c9d7 !important;
+                }
+
+                :where(html, body)[data-theme="dark"] .toolbar label,
+                :where(html, body)[data-bs-theme="dark"] .toolbar label,
+                html.dark .toolbar label, body.dark .toolbar label,
+                html.dark-mode .toolbar label, body.dark-mode .toolbar label,
+                .dark .toolbar label, .dark-mode .toolbar label,
+                :where(html, body)[data-theme="dark"] .period-table td,
+                :where(html, body)[data-bs-theme="dark"] .period-table td,
+                html.dark .period-table td, body.dark .period-table td,
+                html.dark-mode .period-table td, body.dark-mode .period-table td,
+                .dark .period-table td, .dark-mode .period-table td,
+                :where(html, body)[data-theme="dark"] .modal-title,
+                :where(html, body)[data-bs-theme="dark"] .modal-title,
+                html.dark .modal-title, body.dark .modal-title,
+                html.dark-mode .modal-title, body.dark-mode .modal-title,
+                .dark .modal-title, .dark-mode .modal-title {
+                    color: #edf4fa !important;
+                }
+
+                :where(html, body)[data-theme="dark"] .btn,
+                :where(html, body)[data-bs-theme="dark"] .btn,
+                html.dark .btn, body.dark .btn,
+                html.dark-mode .btn, body.dark-mode .btn,
+                .dark .btn, .dark-mode .btn,
+                :where(html, body)[data-theme="dark"] .select,
+                :where(html, body)[data-bs-theme="dark"] .select,
+                html.dark .select, body.dark .select,
+                html.dark-mode .select, body.dark-mode .select,
+                .dark .select, .dark-mode .select {
+                    background: #263b4b !important;
+                    color: #edf4fa !important;
+                    border-color: #40596a !important;
+                }
+
+                    :where(html, body)[data-theme="dark"] .btn.primary,
+                    :where(html, body)[data-bs-theme="dark"] .btn.primary,
+                    html.dark .btn.primary, body.dark .btn.primary,
+                    html.dark-mode .btn.primary, body.dark-mode .btn.primary,
+                    .dark .btn.primary, .dark-mode .btn.primary {
+                        background: #0787c9 !important;
+                        border-color: #0787c9 !important;
+                        color: #ffffff !important;
+                    }
+
+                :where(html, body)[data-theme="dark"] .check-row,
+                :where(html, body)[data-bs-theme="dark"] .check-row,
+                html.dark .check-row, body.dark .check-row,
+                html.dark-mode .check-row, body.dark-mode .check-row,
+                .dark .check-row, .dark-mode .check-row {
+                    border-color: #344957 !important;
+                    background: transparent;
+                }
+
+                    :where(html, body)[data-theme="dark"] .check-row.is-complete,
+                    :where(html, body)[data-bs-theme="dark"] .check-row.is-complete,
+                    html.dark .check-row.is-complete, body.dark .check-row.is-complete,
+                    html.dark-mode .check-row.is-complete, body.dark-mode .check-row.is-complete,
+                    .dark .check-row.is-complete, .dark-mode .check-row.is-complete {
+                        background: #1d3a35 !important;
+                    }
+
+                :where(html, body)[data-theme="dark"] .check-icon,
+                :where(html, body)[data-bs-theme="dark"] .check-icon,
+                html.dark .check-icon, body.dark .check-icon,
+                html.dark-mode .check-icon, body.dark-mode .check-icon,
+                .dark .check-icon, .dark-mode .check-icon {
+                    background: #263b4b !important;
+                    color: #d5e0e9 !important;
+                }
+
+                    :where(html, body)[data-theme="dark"] .check-icon.done,
+                    :where(html, body)[data-bs-theme="dark"] .check-icon.done,
+                    html.dark .check-icon.done, body.dark .check-icon.done,
+                    html.dark-mode .check-icon.done, body.dark-mode .check-icon.done,
+                    .dark .check-icon.done, .dark-mode .check-icon.done {
+                        background: #21463c !important;
+                        color: #a8e6c5 !important;
+                    }
+
+                :where(html, body)[data-theme="dark"] .check-name,
+                :where(html, body)[data-bs-theme="dark"] .check-name,
+                html.dark .check-name, body.dark .check-name,
+                html.dark-mode .check-name, body.dark-mode .check-name,
+                .dark .check-name, .dark-mode .check-name {
+                    color: #f4f7fb !important;
+                }
+
+                :where(html, body)[data-theme="dark"] .progress-wrap,
+                :where(html, body)[data-bs-theme="dark"] .progress-wrap,
+                html.dark .progress-wrap, body.dark .progress-wrap,
+                html.dark-mode .progress-wrap, body.dark-mode .progress-wrap,
+                .dark .progress-wrap, .dark-mode .progress-wrap {
+                    background: #293d4c !important;
+                }
+
+                :where(html, body)[data-theme="dark"] .period-table th,
+                :where(html, body)[data-bs-theme="dark"] .period-table th,
+                html.dark .period-table th, body.dark .period-table th,
+                html.dark-mode .period-table th, body.dark-mode .period-table th,
+                .dark .period-table th, .dark-mode .period-table th {
+                    background: #243d4e !important;
+                    color: #ffffff !important;
+                }
+
+                :where(html, body)[data-theme="dark"] .period-table tr:nth-child(even),
+                :where(html, body)[data-bs-theme="dark"] .period-table tr:nth-child(even),
+                html.dark .period-table tr:nth-child(even), body.dark .period-table tr:nth-child(even),
+                html.dark-mode .period-table tr:nth-child(even), body.dark-mode .period-table tr:nth-child(even),
+                .dark .period-table tr:nth-child(even), .dark-mode .period-table tr:nth-child(even) {
+                    background: #1d3040 !important;
+                }
+
+                :where(html, body)[data-theme="dark"] .info-box,
+                :where(html, body)[data-bs-theme="dark"] .info-box,
+                html.dark .info-box, body.dark .info-box,
+                html.dark-mode .info-box, body.dark-mode .info-box,
+                .dark .info-box, .dark-mode .info-box {
+                    background: #203442 !important;
+                    border-color: #3a5364 !important;
+                    color: #d3dee8 !important;
+                }
+
+                :where(html, body)[data-theme="dark"] .warning-box,
+                :where(html, body)[data-bs-theme="dark"] .warning-box,
+                html.dark .warning-box, body.dark .warning-box,
+                html.dark-mode .warning-box, body.dark-mode .warning-box,
+                .dark .warning-box, .dark-mode .warning-box {
+                    background: #3b3324 !important;
+                    border-color: #665331 !important;
+                    color: #f1d9a6 !important;
+                }
+
+                :where(html, body)[data-theme="dark"] .close-card,
+                :where(html, body)[data-bs-theme="dark"] .close-card,
+                html.dark .close-card, body.dark .close-card,
+                html.dark-mode .close-card, body.dark-mode .close-card,
+                .dark .close-card, .dark-mode .close-card {
+                    background: #1c2e3b !important;
+                    border-color: #40596a !important;
+                }
+
+                :where(html, body)[data-theme="dark"] .modal,
+                :where(html, body)[data-bs-theme="dark"] .modal,
+                html.dark .modal, body.dark .modal,
+                html.dark-mode .modal, body.dark-mode .modal,
+                .dark .modal, .dark-mode .modal {
+                    background: #192936 !important;
+                    border: 1px solid #344957;
+                }
+
+                :where(html, body)[data-theme="dark"] .modal-actions,
+                :where(html, body)[data-bs-theme="dark"] .modal-actions,
+                html.dark .modal-actions, body.dark .modal-actions,
+                html.dark-mode .modal-actions, body.dark-mode .modal-actions,
+                .dark .modal-actions, .dark-mode .modal-actions {
+                    background: #15232e !important;
+                    border-color: #344957 !important;
+                }
+
+        /* Light mode explicitly restores the light surfaces if the global theme CSS
+           leaves a dark-mode class or inherited text colour behind. */
+        html[data-theme="light"], body[data-theme="light"],
+        html[data-bs-theme="light"], body[data-bs-theme="light"],
+        html.theme-light, body.theme-light,
+        html[data-mode="light"], body[data-mode="light"] {
+            color-scheme: light;
+            --bg: #f2f5f9;
+            --panel: #ffffff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #718096;
+            --heading: #172b4d;
+            --row-border: #edf1f5;
+            --row-alt: #f8fafc;
+            --soft: #f1f5f9;
+            --soft-text: #64748b;
+            --info-bg: #f7faff;
+            --info-border: #dbe6f3;
+            --info-text: #52627a;
+            --close-bg: linear-gradient(135deg,#fffdf8,#fff);
+            --close-border: #e7d8b7;
+            --modal-bg: #ffffff;
+            --modal-footer: #f7f9fc;
+        }
+
+            html[data-theme="light"] body, body[data-theme="light"],
+            html[data-bs-theme="light"] body, body[data-bs-theme="light"],
+            html.theme-light body, body.theme-light,
+            html[data-mode="light"] body, body[data-mode="light"] {
+                background: #f2f5f9 !important;
+                color: #1e293b !important;
+            }
+
+                html[data-theme="light"] .topbar, body[data-theme="light"] .topbar,
+                html[data-bs-theme="light"] .topbar, body[data-bs-theme="light"] .topbar,
+                html.theme-light .topbar, body.theme-light .topbar,
+                html[data-mode="light"] .topbar, body[data-mode="light"] .topbar,
+                html[data-theme="light"] .toolbar, body[data-theme="light"] .toolbar,
+                html[data-bs-theme="light"] .toolbar, body[data-bs-theme="light"] .toolbar,
+                html.theme-light .toolbar, body.theme-light .toolbar,
+                html[data-mode="light"] .toolbar, body[data-mode="light"] .toolbar,
+                html[data-theme="light"] .panel, body[data-theme="light"] .panel,
+                html[data-bs-theme="light"] .panel, body[data-bs-theme="light"] .panel,
+                html.theme-light .panel, body.theme-light .panel,
+                html[data-mode="light"] .panel, body[data-mode="light"] .panel,
+                html[data-theme="light"] .stat, body[data-theme="light"] .stat,
+                html[data-bs-theme="light"] .stat, body[data-bs-theme="light"] .stat,
+                html.theme-light .stat, body.theme-light .stat,
+                html[data-mode="light"] .stat, body[data-mode="light"] .stat {
+                    background: #ffffff !important;
+                    border-color: #e2e8f0 !important;
+                    color: #1e293b !important;
+                    box-shadow: 0 5px 18px rgba(23,43,77,.06) !important;
+                }
+
+                html[data-theme="light"] .brand, body[data-theme="light"] .brand,
+                html[data-bs-theme="light"] .brand, body[data-bs-theme="light"] .brand,
+                html.theme-light .brand, body.theme-light .brand,
+                html[data-mode="light"] .brand, body[data-mode="light"] .brand,
+                html[data-theme="light"] .stat-value, body[data-theme="light"] .stat-value,
+                html[data-bs-theme="light"] .stat-value, body[data-bs-theme="light"] .stat-value,
+                html.theme-light .stat-value, body.theme-light .stat-value,
+                html[data-mode="light"] .stat-value, body[data-mode="light"] .stat-value,
+                html[data-theme="light"] .panel-title, body[data-theme="light"] .panel-title,
+                html[data-bs-theme="light"] .panel-title, body[data-bs-theme="light"] .panel-title,
+                html.theme-light .panel-title, body.theme-light .panel-title,
+                html[data-mode="light"] .panel-title, body[data-mode="light"] .panel-title,
+                html[data-theme="light"] .close-title, body[data-theme="light"] .close-title,
+                html[data-bs-theme="light"] .close-title, body[data-bs-theme="light"] .close-title,
+                html.theme-light .close-title, body.theme-light .close-title,
+                html[data-mode="light"] .close-title, body[data-mode="light"] .close-title,
+                html[data-theme="light"] .check-name, body[data-theme="light"] .check-name,
+                html[data-bs-theme="light"] .check-name, body[data-bs-theme="light"] .check-name,
+                html.theme-light .check-name, body.theme-light .check-name,
+                html[data-mode="light"] .check-name, body[data-mode="light"] .check-name {
+                    color: #172b4d !important;
+                }
+
+                html[data-theme="light"] .subtitle, body[data-theme="light"] .subtitle,
+                html[data-bs-theme="light"] .subtitle, body[data-bs-theme="light"] .subtitle,
+                html.theme-light .subtitle, body.theme-light .subtitle,
+                html[data-mode="light"] .subtitle, body[data-mode="light"] .subtitle,
+                html[data-theme="light"] .stat-label, body[data-theme="light"] .stat-label,
+                html[data-bs-theme="light"] .stat-label, body[data-bs-theme="light"] .stat-label,
+                html.theme-light .stat-label, body.theme-light .stat-label,
+                html[data-mode="light"] .stat-label, body[data-mode="light"] .stat-label,
+                html[data-theme="light"] .stat-note, body[data-theme="light"] .stat-note,
+                html[data-bs-theme="light"] .stat-note, body[data-bs-theme="light"] .stat-note,
+                html.theme-light .stat-note, body.theme-light .stat-note,
+                html[data-mode="light"] .stat-note, body[data-mode="light"] .stat-note,
+                html[data-theme="light"] .panel-sub, body[data-theme="light"] .panel-sub,
+                html[data-bs-theme="light"] .panel-sub, body[data-bs-theme="light"] .panel-sub,
+                html.theme-light .panel-sub, body.theme-light .panel-sub,
+                html[data-mode="light"] .panel-sub, body[data-mode="light"] .panel-sub,
+                html[data-theme="light"] .check-desc, body[data-theme="light"] .check-desc,
+                html[data-bs-theme="light"] .check-desc, body[data-bs-theme="light"] .check-desc,
+                html.theme-light .check-desc, body.theme-light .check-desc,
+                html[data-mode="light"] .check-desc, body[data-mode="light"] .check-desc,
+                html[data-theme="light"] .close-desc, body[data-theme="light"] .close-desc,
+                html[data-bs-theme="light"] .close-desc, body[data-bs-theme="light"] .close-desc,
+                html.theme-light .close-desc, body.theme-light .close-desc,
+                html[data-mode="light"] .close-desc, body[data-mode="light"] .close-desc {
+                    color: #718096 !important;
+                }
+
+                html[data-theme="light"] .period-table td, body[data-theme="light"] .period-table td,
+                html[data-bs-theme="light"] .period-table td, body[data-bs-theme="light"] .period-table td,
+                html.theme-light .period-table td, body.theme-light .period-table td,
+                html[data-mode="light"] .period-table td, body[data-mode="light"] .period-table td,
+                html[data-theme="light"] .toolbar label, body[data-theme="light"] .toolbar label,
+                html[data-bs-theme="light"] .toolbar label, body[data-bs-theme="light"] .toolbar label,
+                html.theme-light .toolbar label, body.theme-light .toolbar label,
+                html[data-mode="light"] .toolbar label, body[data-mode="light"] .toolbar label {
+                    color: #1e293b !important;
+                }
+
+                html[data-theme="light"] .btn, body[data-theme="light"] .btn,
+                html[data-bs-theme="light"] .btn, body[data-bs-theme="light"] .btn,
+                html.theme-light .btn, body.theme-light .btn,
+                html[data-mode="light"] .btn, body[data-mode="light"] .btn,
+                html[data-theme="light"] .select, body[data-theme="light"] .select,
+                html[data-bs-theme="light"] .select, body[data-bs-theme="light"] .select,
+                html.theme-light .select, body.theme-light .select,
+                html[data-mode="light"] .select, body[data-mode="light"] .select {
+                    background: #ffffff !important;
+                    color: #1e293b !important;
+                    border-color: #e2e8f0 !important;
+                }
+
+                    html[data-theme="light"] .btn.primary, body[data-theme="light"] .btn.primary,
+                    html[data-bs-theme="light"] .btn.primary, body[data-bs-theme="light"] .btn.primary,
+                    html.theme-light .btn.primary, body.theme-light .btn.primary,
+                    html[data-mode="light"] .btn.primary, body[data-mode="light"] .btn.primary {
+                        background: #172b4d !important;
+                        color: #ffffff !important;
+                        border-color: #172b4d !important;
+                    }
+
+        @media (max-width: 800px) {
+            .app {
+                padding: 10px;
+            }
+
+            .layout {
+                grid-template-columns: minmax(0,1fr);
+            }
+
+            .toolbar .right {
+                margin-left: 0;
+                width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .period-table {
+                min-width: 560px;
+            }
+
+            .table-scroll {
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .check-row {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .check-action {
+                margin-left: 39px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+
+    <style id="year-end-panel-header-fix">
+        /* Keep section headings on the same surface as their parent card. */
+        html body .app .layout .panel > .year-end-panel-heading,
+        html body .app .layout .panel > .year-end-panel-heading > div,
+        html body .app .layout .panel > .year-end-panel-heading .panel-title,
+        html body .app .layout .panel > .year-end-panel-heading .panel-sub {
+            background: transparent !important;
+            background-image: none !important;
+            box-shadow: none !important;
+            border: 0 !important;
+        }
+
+        .year-end-panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 13px;
+        }
+
+            .year-end-panel-heading > div {
+                min-width: 0;
+            }
+
+            .year-end-panel-heading > .status {
+                flex-shrink: 0;
+            }
+    </style>
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div class="app">
+        <header class="topbar"><div><div class="eyebrow">Finance Management</div><div class="brand">Year End Processing</div><div class="subtitle">Review your financial year, complete closing checks and prepare balances for the new year.</div></div><div class="year-pill" id="yearBadge">● Financial year loading</div></header>
+        <div class="toolbar">
+            <button class="btn" type="button" onclick="window.history.back()">✕ Close</button>
+            <button class="btn" type="button" id="refreshBtn">↻ Refresh</button>
+            <div class="right"><label for="yearSelect">Financial Year</label><select class="select" id="yearSelect"><option value="current-year">Current Financial Year</option></select><button class="btn primary" id="loadYearBtn" type="button">Load Year</button></div>
+        </div>
+        <section class="grid">
+            <div class="stat"><div class="stat-label">Financial Year</div><div class="stat-value" id="statYear">—</div><div class="stat-note" id="statRange">Configured financial year</div></div>
+            <div class="stat"><div class="stat-label">Configured Periods</div><div class="stat-value" id="statPeriods">—</div><div class="stat-note">Periods returned by financial settings</div></div>
+            <div class="stat"><div class="stat-label">Year-End Checklist</div><div class="stat-value" id="statChecklist">0 / 6</div><div class="stat-note">Manual review checklist</div></div>
+            <div class="stat"><div class="stat-label">Closing Status</div><div class="stat-value" id="statStatus" style="font-size:17px">Not started</div><div class="stat-note">No closing action has been posted</div></div>
+        </section>
+        <div class="layout">
+            <main>
+                <section class="panel">
+                    <div class="year-end-panel-heading"><div><div class="panel-title">Year-End Readiness</div><div class="panel-sub">Complete each review before proceeding with financial year close.</div></div><span class="status" id="readinessBadge">In progress</span></div>
+                    <div class="progress-wrap"><div class="progress" id="progressBar"></div></div><div class="progress-meta"><span id="progressText">0 of 6 checks completed</span><span id="progressPct">0%</span></div>
+                    <div class="checklist" id="checklist">
+                        <div class="check-row" data-check="reconcile"><div class="check-icon">1</div><div class="check-copy"><div class="check-name">Reconcile cashbooks and bank accounts</div><div class="check-desc">Confirm bank statements, cashbook balances and outstanding items are reconciled.</div></div><label class="check-action review-toggle"><input type="checkbox" class="review-checkbox"> <span>Mark reviewed</span></label></div>
+                        <div class="check-row" data-check="debtors"><div class="check-icon">2</div><div class="check-copy"><div class="check-name">Review accounts receivable</div><div class="check-desc">Review customer balances, credit notes and aged outstanding invoices.</div></div><label class="check-action review-toggle"><input type="checkbox" class="review-checkbox"> <span>Mark reviewed</span></label></div>
+                        <div class="check-row" data-check="creditors"><div class="check-icon">3</div><div class="check-copy"><div class="check-name">Review accounts payable</div><div class="check-desc">Confirm supplier invoices, payments and outstanding supplier balances.</div></div><label class="check-action review-toggle"><input type="checkbox" class="review-checkbox"> <span>Mark reviewed</span></label></div>
+                        <div class="check-row" data-check="stock"><div class="check-icon">4</div><div class="check-copy"><div class="check-name">Verify inventory and stock valuation</div><div class="check-desc">Complete stock counts, investigate variances and confirm closing stock values.</div></div><label class="check-action review-toggle"><input type="checkbox" class="review-checkbox"> <span>Mark reviewed</span></label></div>
+                        <div class="check-row" data-check="ledger"><div class="check-icon">5</div><div class="check-copy"><div class="check-name">Review general ledger and trial balance</div><div class="check-desc">Check ledger balances, journals, suspense accounts and control accounts.</div></div><label class="check-action review-toggle"><input type="checkbox" class="review-checkbox"> <span>Mark reviewed</span></label></div>
+                        <div class="check-row" data-check="reports"><div class="check-icon">6</div><div class="check-copy"><div class="check-name">Review year-end financial reports</div><div class="check-desc">Review the income statement, balance sheet and supporting schedules.</div></div><label class="check-action review-toggle"><input type="checkbox" class="review-checkbox"> <span>Mark reviewed</span></label></div>
+                    </div>
+                </section>
+                <section class="panel">
+                    <div class="year-end-panel-heading"><div><div class="panel-title">Financial Periods</div><div class="panel-sub">Periods loaded from your configured ledger financial-year settings.</div></div><span class="status" id="periodStatus">Waiting to load</span></div>
+                    <div class="table-scroll"><table class="period-table"><thead><tr><th>Period</th><th>Description</th><th>Start Date</th><th>End Date</th><th>Status</th></tr></thead><tbody id="periodRows"><tr><td colspan="5" class="empty">Select a financial year and click Load Year.</td></tr></tbody></table></div>
+                </section>
+            </main>
+            <aside>
+                <section class="panel">
+                    <div class="year-end-panel-heading"><div><div class="panel-title">Year-End Actions</div><div class="panel-sub">Prepare the accounting records for closing.</div></div></div>
+                    <div class="close-card">
+                        <div class="close-title">Financial Year Close</div><div class="close-desc">The final close should only be performed after all reconciliations, journals and financial reports have been reviewed and approved.</div><div id="previewSummary" class="info-box" style="margin-bottom:10px">Load the financial year to run the pre-close checks.</div>
+                        <button class="btn" type="button" id="previewBtn" style="width:100%;margin-bottom:8px">Run Pre-close Checks</button>
+                        <button class="btn primary" type="button" id="closeYearBtn" style="width:100%" disabled>Run Year End</button>
+                    </div>
+                    <div class="warning-box"><strong>Important:</strong> This page currently provides the year-end review interface and financial-period overview. It does not post closing journals, roll balances forward or lock periods. Those operations require dedicated backend endpoints and accounting rules.</div>
+                </section>
+                <section class="panel">
+                    <div class="year-end-panel-heading"><div><div class="panel-title">Closing Summary</div><div class="panel-sub">Current review progress</div></div></div>
+                    <div class="check-row"><div class="check-copy"><div class="check-name">Checklist completion</div><div class="check-desc" id="summaryChecklist">0 of 6 completed</div></div></div>
+                    <div class="check-row"><div class="check-copy"><div class="check-name">Financial periods loaded</div><div class="check-desc" id="summaryPeriods">Not loaded</div></div></div>
+                    <div class="check-row"><div class="check-copy"><div class="check-name">Closing approval</div><div class="check-desc">Pending authorised review</div></div></div>
+                </section>
+                <section class="panel"><div class="panel-title">Recommended sequence</div><div class="panel-sub" style="line-height:1.8;margin-top:8px">1. Complete reconciliations<br>2. Verify stock and control accounts<br>3. Review trial balance<br>4. Review financial statements<br>5. Obtain management approval<br>6. Run the authorised year-end close</div></section>
+            </aside>
+        </div>
+    </div>
+    <div class="modal-backdrop" id="messageModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal erp-modal"><div class="modal-body"><div class="modal-title" id="modalTitle">Information</div><div class="modal-text" id="modalText"></div></div><div class="modal-actions"><button class="btn" id="modalCancel" type="button" style="display:none">Cancel</button><button class="btn primary" id="modalOk" type="button">OK</button></div></div></div>
+    <script>
+        function getCentralApiHost() {
+            const candidates = [];
+            const visited = [];
+            let frame = window;
+
+            while (frame && !visited.includes(frame)) {
+                visited.push(frame);
+                candidates.push(frame);
+                try {
+                    if (frame === frame.parent) break;
+                    frame = frame.parent;
+                } catch (error) {
+                    break;
+                }
+            }
+
+            try {
+                if (window.opener && !visited.includes(window.opener)) {
+                    candidates.push(window.opener);
+                }
+            } catch (error) {
+                // An inaccessible opener is ignored.
+            }
+
+            for (const host of candidates) {
+                try {
+                    if (typeof host.apiUrl === "function" &&
+                        typeof host.getApiHeaders === "function") {
+                        return host;
+                    }
+                } catch (error) {
+                    // Continue with the next accessible host.
+                }
+            }
+
+            throw new Error("Central API configuration is unavailable. Ensure api-config.js is loaded before opening Year End Processing.");
+        }
+
+        const API_HOST = getCentralApiHost();
+        const API_ROOT = String(API_HOST.apiUrl("api")).replace(/\/+$/, "");
+        const checks = new Set();
+        let loadedPeriods = [];
+        let yearPreview = null;
+        let confirmAction = null;
+        function apiHeaders(extraHeaders = {}) {
+            return API_HOST.getApiHeaders({
+                Accept: "application/json",
+                "Content-Type": "application/json",
+                ...extraHeaders
+            });
+        }
+        function showMessage(title, message) { confirmAction = null; document.getElementById("modalCancel").style.display = "none"; document.getElementById("modalOk").textContent = "OK"; document.getElementById("modalTitle").textContent = title; document.getElementById("modalText").textContent = message; document.getElementById("messageModal").classList.add("show") }
+        function showConfirm(title, message, action) { confirmAction = action; document.getElementById("modalCancel").style.display = "inline-block"; document.getElementById("modalOk").textContent = "Confirm"; document.getElementById("modalTitle").textContent = title; document.getElementById("modalText").textContent = message; document.getElementById("messageModal").classList.add("show") }
+        function hideMessage() { document.getElementById("messageModal").classList.remove("show"); confirmAction = null }
+        document.getElementById("modalOk").addEventListener("click", async () => { const action = confirmAction; hideMessage(); if (action) await action() });
+        document.getElementById("modalCancel").addEventListener("click", hideMessage);
+        function value(o, a, b) { return o?.[a] ?? o?.[b] ?? "" }
+        function fmtDate(s) { if (!s) return "—"; const d = new Date(s); return Number.isNaN(d.getTime()) ? s : d.toLocaleDateString("en-ZA", { day: "2-digit", month: "short", year: "numeric" }) }
+        async function apiRequest(path, options = {}) { const response = await window.backOfficeFetch(`${API_ROOT}/year-end${path}`, { ...options, headers: { ...apiHeaders(), ...(options.headers || {}) }, cache: "no-store", credentials: "same-origin" }); const raw = await response.text(); let result = {}; try { result = raw ? JSON.parse(raw) : {} } catch { throw new Error("The server returned an invalid response.") } if (!response.ok || result.success === false) throw new Error(result.message || result.Message || `Request failed (${response.status}).`); return result.data ?? result.Data ?? result }
+        async function loadYear() {
+            const btn = document.getElementById("loadYearBtn"); btn.disabled = true; btn.textContent = "Loading…"; document.getElementById("periodStatus").textContent = "Loading"; yearPreview = null; document.getElementById("closeYearBtn").disabled = true;
+            try { const data = await apiRequest("/year-period"); loadedPeriods = data.periods ?? data.Periods ?? []; const fy = data.financialYear ?? data.FinancialYear ?? "—"; const start = data.yearStartDate ?? data.YearStartDate; const end = data.yearEndDate ?? data.YearEndDate; document.getElementById("yearBadge").textContent = `● Financial Year ${fy}`; document.getElementById("statYear").textContent = fy; document.getElementById("statPeriods").textContent = loadedPeriods.length; document.getElementById("statRange").textContent = `${fmtDate(start)} – ${fmtDate(end)}`; renderPeriods(); document.getElementById("periodStatus").textContent = "Loaded"; document.getElementById("periodStatus").className = "status ready"; document.getElementById("summaryPeriods").textContent = `${loadedPeriods.length} periods loaded for ${fy}`; await loadPreview(); }
+            catch (error) { document.getElementById("periodRows").innerHTML = `<tr><td colspan="5" class="empty">${escapeHtml(error.message)}</td></tr>`; document.getElementById("periodStatus").textContent = "Unavailable"; document.getElementById("periodStatus").className = "status"; showMessage("Unable to Load Financial Year", error.message) }
+            finally { btn.disabled = false; btn.textContent = "Load Year" }
+        }
+        function renderPeriods() { const body = document.getElementById("periodRows"); if (!loadedPeriods.length) { body.innerHTML = '<tr><td colspan="5" class="empty">No financial periods are configured.</td></tr>'; return } body.innerHTML = loadedPeriods.map(p => { const n = value(p, "periodNumber", "PeriodNumber"), desc = value(p, "description", "Description"), start = value(p, "startDate", "StartDate"), end = value(p, "endDate", "EndDate"), current = !!value(p, "isCurrent", "IsCurrent"); return `<tr><td>${escapeHtml(String(n).padStart(2, "0"))}</td><td>${escapeHtml(desc)}</td><td>${fmtDate(start)}</td><td>${fmtDate(end)}</td><td><span class="tag ${current ? "open" : ""}">${current ? "Current period" : "Configured"}</span></td></tr>` }).join("") }
+        function escapeHtml(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])) }
+        async function loadPreview() {
+            const box = document.getElementById("previewSummary"); box.textContent = "Checking trial balances and retained income…"; try { yearPreview = await apiRequest("/preview"); const unbalanced = yearPreview.unbalancedStores ?? []; const retained = yearPreview.retainedIncome ?? []; if (unbalanced.length) { box.innerHTML = `<strong style="color:#b33b48">Trial balance check failed.</strong><br>${unbalanced.length} store(s) are unbalanced. Year end is blocked.<br>${unbalanced.map(x => `${escapeHtml(x.store ?? x.Store)}: ${Number(x.trialBalance ?? x.TrialBalance).toLocaleString("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`).join("<br>")}` } else { box.innerHTML = `<strong style="color:#16845b">Trial balance check passed.</strong><br>All stores are balanced. Retained income accounts found: ${retained.length}.<br>Year end can proceed after all six manual reviews are marked complete.` } document.getElementById("summaryPeriods").textContent = `${loadedPeriods.length} periods loaded`; updateRunButton(); }
+            catch (error) { yearPreview = null; box.textContent = `Pre-close checks could not be completed: ${error.message}`; updateRunButton(); throw error }
+        }
+        function updateRunButton() { const ready = !!yearPreview && !!(yearPreview.canRun ?? yearPreview.CanRun) && checks.size === 6; document.getElementById("closeYearBtn").disabled = !ready; document.getElementById("statStatus").textContent = ready ? "Ready to close" : (yearPreview && !(yearPreview.isTrialBalanceBalanced ?? yearPreview.IsTrialBalanceBalanced) ? "Blocked" : "In progress") }
+        function updateChecklist() { const count = checks.size, total = 6, pct = Math.round(count / total * 100); document.getElementById("statChecklist").textContent = `${count} / ${total}`; document.getElementById("progressBar").style.width = `${pct}%`; document.getElementById("progressText").textContent = `${count} of ${total} checks completed`; document.getElementById("progressPct").textContent = `${pct}%`; document.getElementById("summaryChecklist").textContent = `${count} of ${total} completed`; const ready = count === total; document.getElementById("readinessBadge").textContent = ready ? "All checks reviewed" : "In progress"; document.getElementById("readinessBadge").className = `status ${ready ? "ready" : ""}`; updateRunButton() }
+        document.querySelectorAll(".check-row[data-check]").forEach((row, index) => { const checkbox = row.querySelector(".review-checkbox"); checkbox.addEventListener("change", () => { const key = row.dataset.check; if (checkbox.checked) { checks.add(key); row.classList.add("is-complete"); row.querySelector(".check-icon").classList.add("done"); row.querySelector(".check-icon").textContent = "✓"; row.querySelector(".review-toggle span").textContent = "Completed" } else { checks.delete(key); row.classList.remove("is-complete"); row.querySelector(".check-icon").classList.remove("done"); row.querySelector(".check-icon").textContent = String(index + 1); row.querySelector(".review-toggle span").textContent = "Mark reviewed" } updateChecklist() }) });
+        async function runYearEnd() { const start = yearPreview?.yearStartDate ?? yearPreview?.YearStartDate; if (!start) { showMessage("Financial Year Missing", "Reload the financial year and run the pre-close checks again."); return } const btn = document.getElementById("closeYearBtn"); btn.disabled = true; btn.textContent = "Processing…"; try { const result = await apiRequest("/run", { method: "POST", body: JSON.stringify({ yearStartDate: start, completedChecks: Array.from(checks) }) }); showMessage("Year End Completed", result.message ?? result.Message ?? "Year-end processing completed successfully."); checks.clear(); document.querySelectorAll(".check-row[data-check]").forEach((row, index) => { row.querySelector(".check-icon").classList.remove("done"); row.querySelector(".check-icon").textContent = index + 1; row.querySelector(".review-checkbox").checked = false; row.querySelector(".review-toggle span").textContent = "Mark reviewed"; row.classList.remove("is-complete") }); updateChecklist(); await loadYear(); } catch (error) { showMessage("Year End Failed", error.message); btn.disabled = false } finally { btn.textContent = "Run Year End" } }
+        document.getElementById("loadYearBtn").addEventListener("click", loadYear); document.getElementById("refreshBtn").addEventListener("click", loadYear); document.getElementById("previewBtn").addEventListener("click", async () => { try { await loadPreview() } catch (e) { showMessage("Pre-close Check Failed", e.message) } });
+        document.getElementById("closeYearBtn").addEventListener("click", () => showConfirm("Confirm Financial Year Close", "This will post retained income journals, roll customer, supplier, inventory, ledger and salesman balances, and advance all financial periods by one year. This operation should only be performed after a verified database backup. Do you want to continue?", runYearEnd));
+        loadYear();
+    </script>
+</body>
+</html>

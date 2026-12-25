@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IQora ERP | Inventory Category 4</title>
+    <style>
+
+        :root {
+            --navy: #1b3156;
+            --navy-dark: #142744;
+            --gold: #e8ad32;
+            --page: #f4f7fb;
+            --surface: #ffffff;
+            --border: #dce4ee;
+            --text: #183153;
+            --muted: light-dark(var(--erp-muted), #71829a);
+            --green: #14865f;
+            --red: #cf4657;
+            --row-alt: #f5f8fb;
+            --row-selected: #e8eff8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: transparent;
+            color: var(--text);
+            font: 12px "Segoe UI", Arial, sans-serif;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        .category-page {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            padding: 12px 14px 10px;
+            overflow: hidden;
+            background: #f8fafc;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .page-heading {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 43px;
+            margin: 0 0 10px;
+            padding: 0 2px 9px;
+            border-bottom: 1px solid #e5ebf2;
+        }
+
+        .heading-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .heading-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 27px;
+            height: 27px;
+            flex: 0 0 27px;
+            border-radius: 7px;
+            background: #f6f0e4;
+            color: #b8872b;
+            font-size: 14px;
+        }
+
+        .eyebrow {
+            display: none;
+        }
+
+        .page-heading h1 {
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .heading-note {
+            margin: 2px 0 0;
+            color: var(--muted);
+            font-size: 9px;
+            letter-spacing: .35px;
+            text-transform: uppercase;
+        }
+
+        .heading-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .record-status {
+            display: none;
+        }
+
+        .modal-close {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 29px;
+            height: 29px;
+            flex: 0 0 29px;
+            border: 1px solid #dce4ee;
+            border-radius: 7px;
+            background: #fff;
+            color: #526078;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+            .modal-close:hover {
+                color: #fff;
+                background: var(--navy);
+                border-color: var(--navy);
+            }
+
+        .toolbar {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            margin-bottom: 9px;
+            padding: 0 0 9px;
+            border-bottom: 1px solid #e5ebf2;
+        }
+
+        .tool-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 30px;
+            padding: 0 10px;
+            color: #34445c;
+            background: #f0f3f7;
+            border: 1px solid #e5eaf1;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .15s ease;
+        }
+
+            .tool-button:hover {
+                background: #e7edf5;
+                border-color: #d3dce8;
+            }
+
+            .tool-button.primary {
+                color: #fff;
+                background: var(--navy);
+                border-color: var(--navy);
+            }
+
+                .tool-button.primary:hover {
+                    background: var(--navy-dark);
+                }
+
+            .tool-button.danger {
+                color: #fff;
+                background: var(--red);
+                border-color: var(--red);
+            }
+
+                .tool-button.primary:disabled, .tool-button.danger:disabled,
+                .tool-button:disabled {
+                    opacity: .48;
+                    cursor: not-allowed;
+                }
+
+        .toolbar-spacer {
+            flex: 1;
+        }
+
+        .search-box {
+            position: relative;
+            width: min(360px, 42%);
+            min-width: 220px;
+        }
+
+            .search-box input {
+                width: 100%;
+                height: 33px;
+                padding: 0 34px 0 11px;
+                border: 1px solid #cbd7e6;
+                border-radius: 7px;
+                outline: none;
+                color: var(--text);
+                background: #fff;
+                font-size: 11px;
+            }
+
+                .search-box input:focus {
+                    border-color: var(--gold);
+                    box-shadow: 0 0 0 2px rgba(232,173,50,.13);
+                }
+
+        .search-icon {
+            position: absolute;
+            right: 11px;
+            top: 8px;
+            color: light-dark(var(--erp-muted), #71829a);
+            font-size: 14px;
+        }
+
+        .content-section {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            min-height: 0;
+            margin: 0;
+        }
+
+        .section-heading {
+            display: none;
+        }
+
+        .table-card {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+            border: 1px solid #dce4ee;
+            border-radius: 8px;
+            background: #fff;
+        }
+
+        .table-wrap {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            height: 32px;
+            padding: 7px 10px;
+            color: #183153;
+            background: #eaf0f6;
+            border-right: 1px solid #dce4ee;
+            border-bottom: 1px solid #d4deea;
+            text-align: left;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+            thead th:first-child {
+                width: 28%;
+            }
+
+            thead th:last-child {
+                width: auto;
+                border-right: 0;
+            }
+
+        tbody td {
+            height: 29px;
+            padding: 2px 8px;
+            color: #183153;
+            border-bottom: 1px solid #e8edf3;
+            font-size: 11px;
+        }
+
+        tbody tr:nth-child(even) {
+            background: var(--row-alt);
+        }
+
+        tbody tr:hover {
+            background: #edf3fa;
+        }
+
+        tbody tr.selected {
+            background: var(--row-selected);
+        }
+
+            tbody tr.selected td:first-child {
+                box-shadow: inset 3px 0 var(--gold);
+            }
+
+        .category-input {
+            width: 100%;
+            height: 25px;
+            padding: 3px 7px;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            outline: none;
+            color: var(--text);
+            background: transparent;
+            font-size: 11px;
+        }
+
+            .category-input:hover {
+                border-color: #d8e1ec;
+                background: #fff;
+            }
+
+            .category-input:focus {
+                border-color: var(--gold);
+                background: #fff;
+                box-shadow: 0 0 0 2px rgba(232,173,50,.12);
+            }
+
+            .category-input.code {
+                font-variant-numeric: tabular-nums;
+                font-weight: 600;
+            }
+
+        .row-action {
+            width: 26px;
+            height: 24px;
+            border: 0;
+            border-radius: 5px;
+            background: transparent;
+            color: #a0aabc;
+            cursor: pointer;
+        }
+
+            .row-action:hover {
+                color: var(--red);
+                background: #fff0f2;
+            }
+
+        .empty-state {
+            padding: 30px 14px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .table-footer {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 37px;
+            padding: 7px 10px;
+            color: light-dark(var(--erp-muted), #71829a);
+            background: #f8fafc;
+            border-top: 1px solid #e2e9f1;
+            font-size: 10px;
+        }
+
+        .message {
+            flex: 0 0 auto;
+            min-height: 17px;
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        @media(max-width:650px) {
+            .category-page {
+                padding: 10px;
+            }
+
+            .toolbar {
+                gap: 5px;
+            }
+
+            .tool-button {
+                padding: 0 8px;
+            }
+
+            .toolbar-spacer {
+                display: none;
+            }
+
+            .search-box {
+                order: 2;
+                width: 100%;
+                min-width: 100%;
+            }
+
+            thead th:first-child {
+                width: 35%;
+            }
+
+            .table-footer {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+</head>
+<body>
+    <main class="category-page">
+        <header class="page-heading">
+            <div class="heading-title">
+                <span class="heading-icon" aria-hidden="true">▤</span>
+                <div>
+                    <h1>Inventory Category 4 Listing</h1>
+                    <p class="heading-note">MANAGE FOURTH-LEVEL INVENTORY CATEGORIES</p>
+                </div>
+            </div>
+            <div class="heading-actions">
+                <span class="record-status">● Category setup</span>
+                <button class="modal-close" id="closeCategoryModal" type="button"
+                        aria-label="Close inventory category 3" title="Close">
+                    ×
+                </button>
+            </div>
+        </header>
+
+        <section class="toolbar" aria-label="Category 3 actions">
+            <label class="search-box">
+                <input id="searchInput" type="search" placeholder="Search category code or description..." autocomplete="off">
+                <span class="search-icon">⌕</span>
+            </label>
+            <span class="toolbar-spacer"></span>
+            <button class="tool-button" id="addRowBtn" type="button"><strong>＋</strong> Add</button>
+            <button class="tool-button danger" id="deleteRowBtn" type="button"><strong>▤</strong> Delete</button>
+            <button class="tool-button primary" id="saveBtn" type="button"><strong>▣</strong> Save</button>
+            <button class="tool-button" id="cancelBtn" type="button"><strong>↶</strong> Cancel</button>
+        </section>
+
+        <section class="content-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Category List</h2>
+                    <p>Select a row to edit its code or description. Use Add to create a new category.</p>
+                </div>
+            </div>
+
+            <div class="table-card">
+                <div class="table-wrap">
+                    <table aria-label="Inventory category 3">
+                        <thead><tr><th>Code</th><th>Description</th></tr></thead>
+                        <tbody id="categoryTableBody"></tbody>
+                    </table>
+                    <div class="empty-state" id="emptyState" hidden>No inventory categories found.</div>
+                </div>
+                <div class="table-footer">
+                    <span id="recordCount">0 categories</span>
+                    <span>All fourth-level categories are displayed.</span>
+                </div>
+            </div>
+            <div class="message" id="message" role="status" aria-live="polite"></div>
+        </section>
+    </main>
+    <script>(function () {
+            const closeButton = document.getElementById("closeCategoryModal");
+
+            function closeCategoryModal() {
+                // The parent BackOffice shell should listen for this message
+                // and hide/remove the modal host.
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({
+                        type: "BACKOFFICE_CLOSE_MODAL",
+                        modal: "inventorycategory4"
+                    }, window.location.origin);
+                } else {
+                    window.close();
+                }
+            }
+
+            closeButton?.addEventListener("click", closeCategoryModal);
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") closeCategoryModal();
+            });
+        })();</script>
+    <script src="js/inventorycategory4.js?v=1" defer></script>
+
+</body>
+</html>

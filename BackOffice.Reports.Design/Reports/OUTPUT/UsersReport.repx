@@ -1,0 +1,202 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<XtraReportsLayoutSerializer SerializerVersion="22.1.15.0" Ref="1" ControlType="BackOffice.Reports.Design.Reports.UsersReport, BackOffice.Reports.Design, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" Margins="23, 23, 23, 23" PaperKind="A4" PageWidth="827" PageHeight="1169" Version="22.1" DataMember="tblusers" DataSource="#Ref-0" Font="Arial, 9.75pt">
+  <Bands>
+    <Item1 Ref="2" ControlType="TopMarginBand" Name="TopMargin" HeightF="23" />
+    <Item2 Ref="3" ControlType="BottomMarginBand" Name="BottomMargin" HeightF="23">
+      <Controls>
+        <Item1 Ref="4" ControlType="XRPageInfo" Name="pageInfo1" PageInfo="DateTime" SizeF="313.5,23" LocationFloat="0,0" StyleName="PageInfo" />
+        <Item2 Ref="5" ControlType="XRPageInfo" Name="pageInfo2" TextFormatString="Page {0} of {1}" TextAlignment="TopRight" SizeF="313.5,23" LocationFloat="313,0" StyleName="PageInfo" />
+      </Controls>
+    </Item2>
+    <Item3 Ref="6" ControlType="ReportHeaderBand" Name="ReportHeader" HeightF="60">
+      <Controls>
+        <Item1 Ref="7" ControlType="XRLabel" Name="label1" Text="Report Title" SizeF="627,24.19433" LocationFloat="0,0" StyleName="Title" />
+      </Controls>
+    </Item3>
+    <Item4 Ref="8" ControlType="GroupHeaderBand" Name="GroupHeader1" GroupUnion="WithFirstDetail" HeightF="28">
+      <Controls>
+        <Item1 Ref="9" ControlType="XRTable" Name="table1" SizeF="627,28" LocationFloat="0,0">
+          <Rows>
+            <Item1 Ref="10" ControlType="XRTableRow" Name="tableRow1" Weight="1">
+              <Cells>
+                <Item1 Ref="11" ControlType="XRTableCell" Name="tableCell1" Weight="0.017283698208214182" Text="idx" TextAlignment="MiddleRight" StyleName="DetailCaption1" Borders="None">
+                  <StylePriority Ref="12" UseBorders="false" UseTextAlignment="false" />
+                </Item1>
+                <Item2 Ref="13" ControlType="XRTableCell" Name="tableCell2" Weight="0.023031002026425593" Text="code" StyleName="DetailCaption1" />
+                <Item3 Ref="14" ControlType="XRTableCell" Name="tableCell3" Weight="0.03848339610122608" Text="username" StyleName="DetailCaption1" />
+                <Item4 Ref="15" ControlType="XRTableCell" Name="tableCell4" Weight="0.037047357270211884" Text="user char" StyleName="DetailCaption1" />
+                <Item5 Ref="16" ControlType="XRTableCell" Name="tableCell5" Weight="0.042782039733594686" Text="description" StyleName="DetailCaption1" />
+                <Item6 Ref="17" ControlType="XRTableCell" Name="tableCell6" Weight="0.038117285550496226" Text="password" StyleName="DetailCaption1" />
+                <Item7 Ref="18" ControlType="XRTableCell" Name="tableCell7" Weight="0.026269185676148825" Text="sec id" TextAlignment="MiddleRight" StyleName="DetailCaption1">
+                  <StylePriority Ref="19" UseTextAlignment="false" />
+                </Item7>
+                <Item8 Ref="20" ControlType="XRTableCell" Name="tableCell8" Weight="0.03379339312442372" Text="group id" TextAlignment="MiddleRight" StyleName="DetailCaption1">
+                  <StylePriority Ref="21" UseTextAlignment="false" />
+                </Item8>
+                <Item9 Ref="22" ControlType="XRTableCell" Name="tableCell9" Weight="0.02447335001384242" Text="email" StyleName="DetailCaption1" />
+                <Item10 Ref="23" ControlType="XRTableCell" Name="tableCell10" Weight="0.052487131511195426" Text="loro username" StyleName="DetailCaption1" />
+                <Item11 Ref="24" ControlType="XRTableCell" Name="tableCell11" Weight="0.05212101791844224" Text="loro password" StyleName="DetailCaption1" />
+                <Item12 Ref="25" ControlType="XRTableCell" Name="tableCell12" Weight="0.026979312562105947" Text="admin" TextAlignment="MiddleRight" StyleName="DetailCaption1">
+                  <StylePriority Ref="26" UseTextAlignment="false" />
+                </Item12>
+                <Item13 Ref="27" ControlType="XRTableCell" Name="tableCell13" Weight="0.033452531367397766" Text="explorer" TextAlignment="MiddleRight" StyleName="DetailCaption1">
+                  <StylePriority Ref="28" UseTextAlignment="false" />
+                </Item13>
+                <Item14 Ref="29" ControlType="XRTableCell" Name="tableCell14" Weight="0.032369981732284815" Text="blocked" TextAlignment="MiddleRight" StyleName="DetailCaption1">
+                  <StylePriority Ref="30" UseTextAlignment="false" />
+                </Item14>
+                <Item15 Ref="31" ControlType="XRTableCell" Name="tableCell15" Weight="0.013692025362589713" Text="t1" TextAlignment="MiddleRight" StyleName="DetailCaption1">
+                  <StylePriority Ref="32" UseTextAlignment="false" />
+                </Item15>
+                <Item16 Ref="33" ControlType="XRTableCell" Name="tableCell16" Weight="0.013692025362589713" Text="t2" TextAlignment="MiddleRight" StyleName="DetailCaption1">
+                  <StylePriority Ref="34" UseTextAlignment="false" />
+                </Item16>
+                <Item17 Ref="35" ControlType="XRTableCell" Name="tableCell17" Weight="0.013692025362589713" Text="t3" TextAlignment="MiddleRight" StyleName="DetailCaption1">
+                  <StylePriority Ref="36" UseTextAlignment="false" />
+                </Item17>
+                <Item18 Ref="37" ControlType="XRTableCell" Name="tableCell18" Weight="0.013692025362589713" Text="t4" TextAlignment="MiddleRight" StyleName="DetailCaption1">
+                  <StylePriority Ref="38" UseTextAlignment="false" />
+                </Item18>
+                <Item19 Ref="39" ControlType="XRTableCell" Name="tableCell19" Weight="0.013692025362589713" Text="t5" TextAlignment="MiddleRight" StyleName="DetailCaption1">
+                  <StylePriority Ref="40" UseTextAlignment="false" />
+                </Item19>
+                <Item20 Ref="41" ControlType="XRTableCell" Name="tableCell20" Weight="0.013692025362589713" Text="t6" TextAlignment="MiddleRight" StyleName="DetailCaption1">
+                  <StylePriority Ref="42" UseTextAlignment="false" />
+                </Item20>
+                <Item21 Ref="43" ControlType="XRTableCell" Name="tableCell21" Weight="0.013692025362589713" Text="t7" TextAlignment="MiddleRight" StyleName="DetailCaption1">
+                  <StylePriority Ref="44" UseTextAlignment="false" />
+                </Item21>
+                <Item22 Ref="45" ControlType="XRTableCell" Name="tableCell22" Weight="0.013692025362589713" Text="t8" TextAlignment="MiddleRight" StyleName="DetailCaption1">
+                  <StylePriority Ref="46" UseTextAlignment="false" />
+                </Item22>
+                <Item23 Ref="47" ControlType="XRTableCell" Name="tableCell23" Weight="0.013692025362589713" Text="t9" TextAlignment="MiddleRight" StyleName="DetailCaption1">
+                  <StylePriority Ref="48" UseTextAlignment="false" />
+                </Item23>
+                <Item24 Ref="49" ControlType="XRTableCell" Name="tableCell24" Weight="0.0172868527864155" Text="t10" TextAlignment="MiddleRight" StyleName="DetailCaption1">
+                  <StylePriority Ref="50" UseTextAlignment="false" />
+                </Item24>
+                <Item25 Ref="51" ControlType="XRTableCell" Name="tableCell25" Weight="0.025540119152890436" Text="HR ID" StyleName="DetailCaption1" />
+                <Item26 Ref="52" ControlType="XRTableCell" Name="tableCell26" Weight="0.04387090460915695" Text="last version" StyleName="DetailCaption1" />
+                <Item27 Ref="53" ControlType="XRTableCell" Name="tableCell27" Weight="0.03811413097229491" Text="cellphone" StyleName="DetailCaption1" />
+                <Item28 Ref="54" ControlType="XRTableCell" Name="tableCell28" Weight="0.03883688225510398" Text="first name" StyleName="DetailCaption1" />
+                <Item29 Ref="55" ControlType="XRTableCell" Name="tableCell29" Weight="0.03776379939661832" Text="last name" StyleName="DetailCaption1" />
+                <Item30 Ref="56" ControlType="XRTableCell" Name="tableCell30" Weight="0.030924470040596654" Text="job title" StyleName="DetailCaption1" />
+                <Item31 Ref="57" ControlType="XRTableCell" Name="tableCell31" Weight="0.04314183808589856" Text="department" StyleName="DetailCaption1" />
+                <Item32 Ref="58" ControlType="XRTableCell" Name="tableCell32" Weight="0.03631829378897684" Text="language" StyleName="DetailCaption1" />
+                <Item33 Ref="59" ControlType="XRTableCell" Name="tableCell33" Weight="0.04314183808589856" Text="date format" StyleName="DetailCaption1" />
+                <Item34 Ref="60" ControlType="XRTableCell" Name="tableCell34" Weight="0.043142032775392185" Text="time format" StyleName="DetailCaption1" />
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item4>
+    <Item5 Ref="61" ControlType="DetailBand" Name="Detail" HeightF="25">
+      <Controls>
+        <Item1 Ref="62" ControlType="XRTable" Name="table2" SizeF="619.3372,25" LocationFloat="0,0" OddStyleName="DetailData3_Odd">
+          <Rows>
+            <Item1 Ref="63" ControlType="XRTableRow" Name="tableRow2" Weight="11.5">
+              <Cells>
+                <Item1 Ref="64" ControlType="XRTableCell" Name="tableCell36" Weight="0.04031470732818318" StyleName="DetailData1">
+                  <ExpressionBindings>
+                    <Item1 Ref="65" EventName="BeforePrint" PropertyName="Text" Expression="[code]" />
+                  </ExpressionBindings>
+                </Item1>
+                <Item2 Ref="66" ControlType="XRTableCell" Name="tableCell37" Weight="0.03848339305920274" StyleName="DetailData1">
+                  <ExpressionBindings>
+                    <Item1 Ref="67" EventName="BeforePrint" PropertyName="Text" Expression="[username]" />
+                  </ExpressionBindings>
+                </Item2>
+                <Item3 Ref="68" ControlType="XRTableCell" Name="tableCell38" Weight="0.03704735422818855" StyleName="DetailData1">
+                  <ExpressionBindings>
+                    <Item1 Ref="69" EventName="BeforePrint" PropertyName="Text" Expression="[user_char]" />
+                  </ExpressionBindings>
+                </Item3>
+                <Item4 Ref="70" ControlType="XRTableCell" Name="tableCell39" Weight="0.042782036691571344" StyleName="DetailData1">
+                  <ExpressionBindings>
+                    <Item1 Ref="71" EventName="BeforePrint" PropertyName="Text" Expression="[description]" />
+                  </ExpressionBindings>
+                </Item4>
+                <Item5 Ref="72" ControlType="XRTableCell" Name="tableCell40" Weight="0.038117282508472884" StyleName="DetailData1">
+                  <ExpressionBindings>
+                    <Item1 Ref="73" EventName="BeforePrint" PropertyName="Text" Expression="[password]" />
+                  </ExpressionBindings>
+                </Item5>
+                <Item6 Ref="74" ControlType="XRTableCell" Name="tableCell41" Weight="0.026269182634125487" TextAlignment="MiddleRight" StyleName="DetailData1">
+                  <ExpressionBindings>
+                    <Item1 Ref="75" EventName="BeforePrint" PropertyName="Text" Expression="[sec_id]" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="76" UseTextAlignment="false" />
+                </Item6>
+                <Item7 Ref="77" ControlType="XRTableCell" Name="tableCell42" Weight="0.033793390082400385" TextAlignment="MiddleRight" StyleName="DetailData1">
+                  <ExpressionBindings>
+                    <Item1 Ref="78" EventName="BeforePrint" PropertyName="Text" Expression="[group_id]" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="79" UseTextAlignment="false" />
+                </Item7>
+                <Item8 Ref="80" ControlType="XRTableCell" Name="tableCell43" Weight="0.024473348492830754" StyleName="DetailData1">
+                  <ExpressionBindings>
+                    <Item1 Ref="81" EventName="BeforePrint" PropertyName="Text" Expression="[email]" />
+                  </ExpressionBindings>
+                </Item8>
+                <Item9 Ref="82" ControlType="XRTableCell" Name="tableCell47" Weight="0.0022331650165089492" TextAlignment="MiddleRight" StyleName="DetailData1">
+                  <ExpressionBindings>
+                    <Item1 Ref="83" EventName="BeforePrint" PropertyName="Text" Expression="[explorer]" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="84" UseTextAlignment="false" />
+                </Item9>
+                <Item10 Ref="85" ControlType="XRTableCell" Name="tableCell48" Weight="0.032369978690261474" TextAlignment="MiddleRight" StyleName="DetailData1">
+                  <ExpressionBindings>
+                    <Item1 Ref="86" EventName="BeforePrint" PropertyName="Text" Expression="[blocked]" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="87" UseTextAlignment="false" />
+                </Item10>
+                <Item11 Ref="88" ControlType="XRTableCell" Name="tableCell49" Weight="0.013692023841578044" TextAlignment="MiddleRight" StyleName="DetailData1">
+                  <ExpressionBindings>
+                    <Item1 Ref="89" EventName="BeforePrint" PropertyName="Text" Expression="[t1]" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="90" UseTextAlignment="false" />
+                </Item11>
+                <Item12 Ref="91" ControlType="XRTableCell" Name="tableCell62" Weight="0.03883687921308064" StyleName="DetailData1">
+                  <ExpressionBindings>
+                    <Item1 Ref="92" EventName="BeforePrint" PropertyName="Text" Expression="[first_name]" />
+                  </ExpressionBindings>
+                </Item12>
+                <Item13 Ref="93" ControlType="XRTableCell" Name="tableCell63" Weight="0.03776379635459498" StyleName="DetailData1">
+                  <ExpressionBindings>
+                    <Item1 Ref="94" EventName="BeforePrint" PropertyName="Text" Expression="[last_name]" />
+                  </ExpressionBindings>
+                </Item13>
+                <Item14 Ref="95" ControlType="XRTableCell" Name="tableCell64" Weight="0.030924466998573315" StyleName="DetailData1">
+                  <ExpressionBindings>
+                    <Item1 Ref="96" EventName="BeforePrint" PropertyName="Text" Expression="[job_title]" />
+                  </ExpressionBindings>
+                </Item14>
+                <Item15 Ref="97" ControlType="XRTableCell" Name="tableCell65" Weight="0.043141835043875226" StyleName="DetailData1">
+                  <ExpressionBindings>
+                    <Item1 Ref="98" EventName="BeforePrint" PropertyName="Text" Expression="[department]" />
+                  </ExpressionBindings>
+                </Item15>
+                <Item16 Ref="99" ControlType="XRTableCell" Name="tableCell66" Weight="0.14347688861198388" StyleName="DetailData1">
+                  <ExpressionBindings>
+                    <Item1 Ref="100" EventName="BeforePrint" PropertyName="Text" Expression="[language]" />
+                  </ExpressionBindings>
+                </Item16>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item5>
+  </Bands>
+  <StyleSheet>
+    <Item1 Ref="101" Name="Title" BorderStyle="Inset" Padding="6,6,0,0,100" Font="Arial, 14.25pt" ForeColor="255,75,75,75" BackColor="Transparent" BorderColor="Black" Sides="None" StringFormat="Near;Near;0;None;Character;GenericDefault" BorderWidthSerializable="1" />
+    <Item2 Ref="102" Name="DetailCaption1" BorderStyle="Inset" Padding="6,6,0,0,100" Font="Arial, 8.25pt, style=Bold" ForeColor="White" BackColor="255,75,75,75" BorderColor="White" Sides="Left" StringFormat="Near;Center;0;None;Character;GenericDefault" TextAlignment="MiddleLeft" BorderWidthSerializable="2" />
+    <Item3 Ref="103" Name="DetailData1" BorderStyle="Inset" Padding="6,6,0,0,100" Font="Arial, 8.25pt" ForeColor="Black" BorderColor="Transparent" Sides="Left" StringFormat="Near;Center;0;None;Character;GenericDefault" TextAlignment="MiddleLeft" BorderWidthSerializable="2" />
+    <Item4 Ref="104" Name="DetailData3_Odd" BorderStyle="Inset" Padding="6,6,0,0,100" Font="Arial, 8.25pt" ForeColor="Black" BackColor="255,231,231,231" BorderColor="Transparent" Sides="None" StringFormat="Near;Center;0;None;Character;GenericDefault" TextAlignment="MiddleLeft" BorderWidthSerializable="1" />
+    <Item5 Ref="105" Name="PageInfo" BorderStyle="Inset" Padding="6,6,0,0,100" Font="Arial, 8.25pt, style=Bold" ForeColor="255,75,75,75" StringFormat="Near;Near;0;None;Character;GenericDefault" />
+  </StyleSheet>
+  <ComponentStorage>
+    <Item1 Ref="0" ObjectType="DevExpress.DataAccess.Sql.SqlDataSource,DevExpress.DataAccess.v22.1" Name="sqlDataSource1" Base64="PFNxbERhdGFTb3VyY2UgTmFtZT0ic3FsRGF0YVNvdXJjZTEiPjxDb25uZWN0aW9uIE5hbWU9ImxvY2FsaG9zdF9kZW1vX0Nvbm5lY3Rpb24iIEZyb21BcHBDb25maWc9InRydWUiIC8+PFF1ZXJ5IFR5cGU9IlNlbGVjdFF1ZXJ5IiBOYW1lPSJ0Ymx1c2VycyI+PFRhYmxlcz48VGFibGUgTmFtZT0idGJsdXNlcnMiIC8+PC9UYWJsZXM+PENvbHVtbnM+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9ImlkeCIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0iY29kZSIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0idXNlcm5hbWUiIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9InVzZXJfY2hhciIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0iZGVzY3JpcHRpb24iIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9InBhc3N3b3JkIiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJzZWNfaWQiIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9Imdyb3VwX2lkIiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJlbWFpbCIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0ibG9yb191c2VybmFtZSIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0ibG9yb19wYXNzd29yZCIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0iYWRtaW4iIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9ImV4cGxvcmVyIiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJibG9ja2VkIiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJ0MSIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0idDIiIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9InQzIiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJ0NCIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0idDUiIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9InQ2IiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJ0NyIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0idDgiIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9InQ5IiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJ0MTAiIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9IkhSX0lEIiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJsYXN0X3ZlcnNpb24iIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9ImNlbGxwaG9uZSIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0iZmlyc3RfbmFtZSIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0ibGFzdF9uYW1lIiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJqb2JfdGl0bGUiIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9ImRlcGFydG1lbnQiIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9Imxhbmd1YWdlIiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJkYXRlX2Zvcm1hdCIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0idGltZV9mb3JtYXQiIC8+PC9Db2x1bW5zPjwvUXVlcnk+PFJlc3VsdFNjaGVtYT48RGF0YVNldCBOYW1lPSJzcWxEYXRhU291cmNlMSI+PFZpZXcgTmFtZT0idGJsdXNlcnMiPjxGaWVsZCBOYW1lPSJpZHgiIFR5cGU9IkludDMyIiAvPjxGaWVsZCBOYW1lPSJjb2RlIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9InVzZXJuYW1lIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9InVzZXJfY2hhciIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJkZXNjcmlwdGlvbiIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJwYXNzd29yZCIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJzZWNfaWQiIFR5cGU9IkludDMyIiAvPjxGaWVsZCBOYW1lPSJncm91cF9pZCIgVHlwZT0iSW50MzIiIC8+PEZpZWxkIE5hbWU9ImVtYWlsIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9Imxvcm9fdXNlcm5hbWUiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0ibG9yb19wYXNzd29yZCIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJhZG1pbiIgVHlwZT0iSW50MzIiIC8+PEZpZWxkIE5hbWU9ImV4cGxvcmVyIiBUeXBlPSJJbnQzMiIgLz48RmllbGQgTmFtZT0iYmxvY2tlZCIgVHlwZT0iSW50MzIiIC8+PEZpZWxkIE5hbWU9InQxIiBUeXBlPSJJbnQzMiIgLz48RmllbGQgTmFtZT0idDIiIFR5cGU9IkludDMyIiAvPjxGaWVsZCBOYW1lPSJ0MyIgVHlwZT0iSW50MzIiIC8+PEZpZWxkIE5hbWU9InQ0IiBUeXBlPSJJbnQzMiIgLz48RmllbGQgTmFtZT0idDUiIFR5cGU9IkludDMyIiAvPjxGaWVsZCBOYW1lPSJ0NiIgVHlwZT0iSW50MzIiIC8+PEZpZWxkIE5hbWU9InQ3IiBUeXBlPSJJbnQzMiIgLz48RmllbGQgTmFtZT0idDgiIFR5cGU9IkludDMyIiAvPjxGaWVsZCBOYW1lPSJ0OSIgVHlwZT0iSW50MzIiIC8+PEZpZWxkIE5hbWU9InQxMCIgVHlwZT0iSW50MzIiIC8+PEZpZWxkIE5hbWU9IkhSX0lEIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9Imxhc3RfdmVyc2lvbiIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJjZWxscGhvbmUiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0iZmlyc3RfbmFtZSIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJsYXN0X25hbWUiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0iam9iX3RpdGxlIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9ImRlcGFydG1lbnQiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0ibGFuZ3VhZ2UiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0iZGF0ZV9mb3JtYXQiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0idGltZV9mb3JtYXQiIFR5cGU9IlN0cmluZyIgLz48L1ZpZXc+PC9EYXRhU2V0PjwvUmVzdWx0U2NoZW1hPjxDb25uZWN0aW9uT3B0aW9ucyBDbG9zZUNvbm5lY3Rpb249InRydWUiIC8+PC9TcWxEYXRhU291cmNlPg==" />
+  </ComponentStorage>
+</XtraReportsLayoutSerializer>

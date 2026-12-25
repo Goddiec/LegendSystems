@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Database Backup & Restore</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            font-family: Segoe UI,Arial,sans-serif;
+            background: #f3f6fa;
+            color: #172d4d
+        }
+
+        body {
+            padding: 20px
+        }
+
+        .page {
+            max-width: 1600px;
+            margin: auto
+        }
+
+        .pageHeader {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            background: #fff;
+            border: 1px solid #dce5ef;
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 3px 12px rgba(24,49,83,.04)
+        }
+
+        .headerText {
+            min-width: 0
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.3px;
+            color: #c58a25;
+            margin-bottom: 6px
+        }
+
+        .pageHeader h1 {
+            font-size: 22px;
+            margin: 0;
+            color: #183153;
+            font-weight: 700
+        }
+
+        .pageHeader p {
+            font-size: 12px;
+            color: #60738f;
+            margin: 6px 0 0
+        }
+
+        .recordBadge {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: #eff9f4;
+            border: 1px solid #c9e9d8;
+            color: #18794e;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 20px
+        }
+
+        .heading h1 {
+            font-size: 24px;
+            margin: 0;
+            color: #183153
+        }
+
+        .heading p {
+            font-size: 13px;
+            color: #6b7d95;
+            margin: 6px 0 0
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #e8f7ef;
+            color: #18794e;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #20b26b
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 18px
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #dce5ef;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(24,49,83,.04);
+            overflow: hidden
+        }
+
+        .cardHead {
+            padding: 16px 18px;
+            border-bottom: 1px solid #e5ebf2;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+            .cardHead h2 {
+                font-size: 15px;
+                margin: 0;
+                color: #183153
+            }
+
+            .cardHead p {
+                font-size: 11px;
+                color: light-dark(var(--erp-muted), #71839a);
+                margin: 4px 0 0
+            }
+
+        .cardBody {
+            padding: 18px
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #526987;
+            margin-bottom: 6px
+        }
+
+        input, select {
+            width: 100%;
+            height: 38px;
+            border: 1px solid #cbd8e7;
+            border-radius: 7px;
+            padding: 0 10px;
+            background: #fff;
+            color: #183153;
+            font-size: 13px
+        }
+
+        .field {
+            margin-bottom: 14px
+        }
+
+        .row2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .btn {
+            height: 36px;
+            border: 0;
+            border-radius: 7px;
+            padding: 0 14px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer
+        }
+
+        .primary {
+            background: #183153;
+            color: #fff
+        }
+
+        .gold {
+            background: #f4e7c7;
+            color: #183153;
+            border: 1px solid #d9b35b
+        }
+
+        .outline {
+            background: #fff;
+            color: #183153;
+            border: 1px solid #cbd8e7
+        }
+
+        .danger {
+            background: #fff1f1;
+            color: #b42318;
+            border: 1px solid #efb1b1
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .info {
+            background: #f2f7fc;
+            border: 1px solid #d9e7f5;
+            border-radius: 8px;
+            padding: 11px 12px;
+            font-size: 11px;
+            color: #526987;
+            line-height: 1.5;
+            margin: 12px 0
+        }
+
+        .warning {
+            background: #fff8e8;
+            border: 1px solid #f0d48a;
+            border-radius: 8px;
+            padding: 12px;
+            color: #785514;
+            font-size: 11px;
+            line-height: 1.5;
+            margin-top: 12px
+        }
+
+        .backupList {
+            grid-column: 1/-1
+        }
+
+        .tableWrap {
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 1px solid #e7edf3;
+            font-size: 12px
+        }
+
+        th {
+            background: #f8fafc;
+            color: #60738f;
+            font-weight: 600
+        }
+
+        td {
+            color: #183153
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600
+        }
+
+        .success {
+            background: #e7f6ee;
+            color: #18794e
+        }
+
+        .manual {
+            background: #edf2f8;
+            color: #526987
+        }
+
+        .tableActions {
+            display: flex;
+            gap: 6px
+        }
+
+        .smallBtn {
+            height: 28px;
+            padding: 0 9px;
+            font-size: 10px;
+            border-radius: 5px
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #8392a6;
+            font-size: 12px
+        }
+
+        @media(max-width:800px) {
+            body {
+                padding: 12px
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .backupList {
+                grid-column: auto
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .row2 {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+</head>
+<body>
+    <div class="page">
+        <div class="pageHeader">
+            <div class="headerText">
+                <div class="eyebrow">DATABASE MANAGEMENT</div>
+                <h1>Database Backup & Restore</h1>
+                <p>Protect your database with scheduled backups and controlled restoration.</p>
+            </div>
+            <div class="recordBadge"><span class="dot"></span> Database Connected</div>
+        </div>
+
+        <div class="grid">
+            <section class="card">
+                <div class="cardHead"><div><h2>Create Backup</h2><p>Export a database backup file</p></div></div>
+                <div class="cardBody">
+                    <div class="field">
+                        <label for="database">Database</label>
+                        <select id="database"><option>bit_drywall</option><option>fix_db</option></select>
+                    </div>
+                    <div class="row2">
+                        <div class="field"><label for="backupType">Backup Type</label><select id="backupType"><option value="full">Full Database</option><option value="structure">Structure Only</option><option value="data">Data Only</option></select></div>
+                        <div class="field"><label for="compression">Compression</label><select id="compression"><option value="zip">ZIP (.sql.zip)</option><option value="gzip">GZIP (.sql.gz)</option><option value="none">SQL File</option></select></div>
+                    </div>
+                    <div class="field"><label for="backupName">Backup Name</label><input id="backupName" placeholder="Auto-generated if left blank"></div>
+                    <div class="field"><label for="destination">Backup Destination</label><select id="destination"><option value="server">Server Backup Folder</option><option value="download">Download to My Computer</option><option value="cloud">Cloud Storage (if configured)</option></select></div>
+                    <div class="info"><strong>Recommended:</strong> Include the database name and timestamp in the backup filename. Keep backups in a separate location from the database server.</div>
+                    <div class="actions"><button class="btn primary" onclick="createBackup()">Create Backup Now</button><button class="btn outline" onclick="scheduleBackup()">Backup Schedule</button></div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="cardHead"><div><h2>Restore Database</h2><p>Restore from a previous backup file</p></div></div>
+                <div class="cardBody">
+                    <div class="field"><label for="restoreDatabase">Target Database</label><select id="restoreDatabase"><option>bit_drywall</option><option>fix_db</option></select></div>
+                    <div class="field"><label for="restoreFile">Backup File</label><input id="restoreFile" type="file" accept=".sql,.zip,.gz"></div>
+                    <div class="field"><label for="restoreMode">Restore Mode</label><select id="restoreMode"><option value="replace">Replace Existing Database</option><option value="merge">Restore / Merge (where supported)</option><option value="new">Restore to New Database</option></select></div>
+                    <div class="warning"><strong>Warning:</strong> Replacing an existing database may permanently overwrite current data. Create a backup of the current database before restoring.</div>
+                    <div class="actions" style="margin-top:14px"><button class="btn danger" onclick="restoreDatabase()">Restore Database</button><button class="btn outline" onclick="validateBackup()">Validate Backup</button></div>
+                </div>
+            </section>
+
+            <section class="card backupList">
+                <div class="cardHead"><div><h2>Backup History</h2><p>Recent backups and their status</p></div><button class="btn outline" onclick="refreshBackups()">Refresh</button></div>
+                <div class="tableWrap">
+                    <table>
+                        <thead><tr><th>Backup File</th><th>Database</th><th>Date Created</th><th>Size</th><th>Type</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody id="backupRows"><tr><td colspan="7" class="empty">No backup records loaded. Connect this section to your backup API.</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+    <script>function sendAction(action,payload={}){
+  window.parent.postMessage({type:'DATABASE_BACKUP_ACTION',action,payload},'*');
+}
+function createBackup(){
+  sendAction('create-backup',{
+    database:document.getElementById('database').value,
+    backupType:document.getElementById('backupType').value,
+    compression:document.getElementById('compression').value,
+    backupName:document.getElementById('backupName').value,
+    destination:document.getElementById('destination').value
+  });
+}
+function scheduleBackup(){sendAction('backup-schedule');}
+function restoreDatabase(){
+  const file=document.getElementById('restoreFile').files[0];
+  if(!file){alert('Please select a backup file first.');return;}
+  if(!confirm('Restore this backup? This operation may overwrite database data.'))return;
+  sendAction('restore-database',{database:document.getElementById('restoreDatabase').value,fileName:file.name,restoreMode:document.getElementById('restoreMode').value});
+}
+function validateBackup(){
+  const file=document.getElementById('restoreFile').files[0];
+  if(!file){alert('Please select a backup file first.');return;}
+  sendAction('validate-backup',{fileName:file.name});
+}
+function refreshBackups(){sendAction('list-backups');}</script>
+</body>
+</html>

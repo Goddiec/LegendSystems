@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Accounts | IQora ERP</title>
+    <link rel="stylesheet" href="accounts.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="../css/erp-modal.css">
+</head>
+<body>
+    <main class="accounts-page">
+        <section class="page-heading">
+            <div>
+                <div class="eyebrow">CRM / CUSTOMER MANAGEMENT</div>
+                <h1>Accounts</h1>
+                <p>Manage business customers, account relationships, ownership and customer value.</p>
+            </div>
+            <div class="heading-actions">
+                <button class="btn btn-outline" id="exportAccountsBtn"><i data-lucide="download"></i> Export</button>
+                <button class="btn btn-primary" id="addAccountBtn"><i data-lucide="plus"></i> Add Account</button>
+            </div>
+        </section>
+
+        <section class="toolbar">
+            <div class="filters">
+                <label class="filter-control"><i data-lucide="store"></i><select id="storeFilter"><option value="all">All stores</option><option>Johannesburg</option><option>Pretoria</option><option>Durban</option><option>Cape Town</option></select></label>
+                <label class="filter-control"><i data-lucide="user-round"></i><select id="ownerFilter"><option value="all">All owners</option><option>John Doe</option><option>Sarah Nkosi</option><option>Thabo Mokoena</option><option>Peter Maseko</option></select></label>
+                <label class="filter-control"><i data-lucide="activity"></i><select id="statusFilter"><option value="all">All statuses</option><option>Active</option><option>Prospect</option><option>At Risk</option><option>Inactive</option></select></label>
+                <label class="filter-control"><i data-lucide="building-2"></i><select id="typeFilter"><option value="all">All account types</option><option>Customer</option><option>Prospect</option><option>Partner</option><option>Supplier</option></select></label>
+            </div>
+            <div class="updated-label"><span class="live-dot"></span> Demo data · Updated just now</div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-top"><span>Total accounts</span><span class="stat-icon blue"><i data-lucide="building-2"></i></span></div>
+                <div class="stat-value" id="totalAccounts">1,284</div>
+                <div class="stat-foot"><span class="trend positive"><i data-lucide="trending-up"></i> 9.8%</span><span>vs. previous period</span></div>
+                <div class="sparkline spark-blue"><svg viewBox="0 0 120 34"><path d="M1 28 C14 23 18 26 29 18 S44 22 54 14 S70 18 81 10 S98 13 119 2" /></svg></div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>Active accounts</span><span class="stat-icon green"><i data-lucide="building"></i></span></div>
+                <div class="stat-value" id="activeAccounts">936</div>
+                <div class="stat-foot"><span class="trend positive"><i data-lucide="trending-up"></i> 6.4%</span><span>72.9% of accounts</span></div>
+                <div class="sparkline spark-green"><svg viewBox="0 0 120 34"><path d="M1 29 C13 25 18 28 27 19 S42 24 51 16 S67 19 78 11 S96 15 119 3" /></svg></div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>New accounts this month</span><span class="stat-icon purple"><i data-lucide="building-2"></i></span></div>
+                <div class="stat-value" id="newAccounts">38</div>
+                <div class="stat-foot"><span class="trend positive"><i data-lucide="trending-up"></i> 11.2%</span><span>vs. previous month</span></div>
+                <div class="sparkline spark-purple"><svg viewBox="0 0 120 34"><path d="M1 26 C13 20 19 25 29 17 S44 20 54 13 S70 17 81 9 S98 12 119 2" /></svg></div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>Accounts at risk</span><span class="stat-icon orange"><i data-lucide="alert-triangle"></i></span></div>
+                <div class="stat-value" id="riskAccounts">27</div>
+                <div class="stat-foot"><span class="trend negative"><i data-lucide="trending-up"></i> 3.2%</span><span>Require attention</span></div>
+                <div class="sparkline spark-orange"><svg viewBox="0 0 120 34"><path d="M1 29 C13 27 19 21 29 24 S43 15 54 18 S68 11 80 14 S99 7 119 2" /></svg></div>
+            </article>
+        </section>
+
+        <section class="overview-grid">
+            <article class="panel segment-panel">
+                <div class="panel-header"><div><h2>Account segmentation</h2><p>Accounts grouped by relationship status</p></div><span class="subtle-tag">1,284 accounts</span></div>
+                <div class="segment-content">
+                    <div class="segment-donut"><div><strong>1,284</strong><span>Total accounts</span></div></div>
+                    <div class="segment-legend">
+                        <div><i class="dot dot-green"></i><span>Active customers</span><strong>936</strong><small>72.9%</small></div>
+                        <div><i class="dot dot-blue"></i><span>Prospects</span><strong>214</strong><small>16.7%</small></div>
+                        <div><i class="dot dot-orange"></i><span>At risk</span><strong>27</strong><small>2.1%</small></div>
+                        <div><i class="dot dot-purple"></i><span>Partners</span><strong>63</strong><small>4.9%</small></div>
+                        <div><i class="dot dot-gray"></i><span>Inactive</span><strong>44</strong><small>3.4%</small></div>
+                    </div>
+                </div>
+            </article>
+            <article class="panel value-panel">
+                <div class="panel-header"><div><h2>Account relationship overview</h2><p>Key account portfolio indicators</p></div></div>
+                <div class="relationship-list">
+                    <div class="relationship-row"><span class="relationship-icon green"><i data-lucide="wallet"></i></span><div><strong>Top account value</strong><small>Highest recorded customer value</small></div><b>R 4.8m</b></div>
+                    <div class="relationship-row"><span class="relationship-icon blue"><i data-lucide="users"></i></span><div><strong>Accounts with contacts</strong><small>At least one linked contact</small></div><b>1,106</b></div>
+                    <div class="relationship-row"><span class="relationship-icon purple"><i data-lucide="user-check"></i></span><div><strong>Assigned account owners</strong><small>Accounts with a responsible owner</small></div><b>1,198</b></div>
+                    <div class="relationship-row"><span class="relationship-icon orange"><i data-lucide="clock"></i></span><div><strong>Follow-ups overdue</strong><small>Accounts needing a next action</small></div><b class="warning-value">18</b></div>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel accounts-panel">
+            <div class="panel-header list-header">
+                <div><h2>Account register</h2><p>View and manage your business customer records</p></div>
+                <div class="list-tools">
+                    <label class="search-box"><i data-lucide="search"></i><input id="accountSearch" type="search" placeholder="Search accounts..." /></label>
+                    <button class="btn btn-outline btn-small" id="resetFiltersBtn"><i data-lucide="rotate-ccw"></i> Reset</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>ACCOUNT</th><th>ACCOUNT CODE</th><th>INDUSTRY</th><th>TYPE</th><th>STORE</th><th>ACCOUNT OWNER</th><th>CONTACT</th><th>STATUS</th><th></th></tr></thead>
+                    <tbody id="accountsTableBody">
+                        <tr data-status="Active" data-store="Johannesburg" data-owner="John Doe" data-type="Customer"><td><div class="account-person"><span class="avatar avatar-blue">BW</span><div><strong>Brightway Supplies</strong><small>Established customer</small></div></div></td><td>ACC-001284</td><td>Wholesale</td><td>Customer</td><td>Johannesburg</td><td>John Doe</td><td><strong>Thabo Mokoena</strong><small>thabo@brightway.co.za</small></td><td><span class="status status-active">Active</span></td><td><button class="row-more" aria-label="Account actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                        <tr data-status="Active" data-store="Pretoria" data-owner="Sarah Nkosi" data-type="Customer"><td><div class="account-person"><span class="avatar avatar-pink">NT</span><div><strong>Nkosi Trading</strong><small>Established customer</small></div></div></td><td>ACC-001283</td><td>Retail</td><td>Customer</td><td>Pretoria</td><td>Sarah Nkosi</td><td><strong>Sarah Nkosi</strong><small>sarah@nkositrading.co.za</small></td><td><span class="status status-active">Active</span></td><td><button class="row-more" aria-label="Account actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                        <tr data-status="At Risk" data-store="Durban" data-owner="Thabo Mokoena" data-type="Customer"><td><div class="account-person"><span class="avatar avatar-green">PM</span><div><strong>PM Industrial</strong><small>Reduced recent activity</small></div></div></td><td>ACC-001282</td><td>Manufacturing</td><td>Customer</td><td>Durban</td><td>Thabo Mokoena</td><td><strong>Peter Maseko</strong><small>peter@pmindustrial.co.za</small></td><td><span class="status status-risk">At Risk</span></td><td><button class="row-more" aria-label="Account actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                        <tr data-status="Prospect" data-store="Cape Town" data-owner="John Doe" data-type="Prospect"><td><div class="account-person"><span class="avatar avatar-purple">MR</span><div><strong>Mathe Retail Group</strong><small>Potential customer</small></div></div></td><td>ACC-001281</td><td>Retail</td><td>Prospect</td><td>Cape Town</td><td>John Doe</td><td><strong>Linda Mathe</strong><small>linda@matherg.co.za</small></td><td><span class="status status-prospect">Prospect</span></td><td><button class="row-more" aria-label="Account actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                        <tr data-status="Inactive" data-store="Johannesburg" data-owner="Peter Maseko" data-type="Customer"><td><div class="account-person"><span class="avatar avatar-orange">KP</span><div><strong>Khumalo Projects</strong><small>No recent transactions</small></div></div></td><td>ACC-001280</td><td>Construction</td><td>Customer</td><td>Johannesburg</td><td>Peter Maseko</td><td><strong>David Khumalo</strong><small>david@khumaloprojects.co.za</small></td><td><span class="status status-inactive">Inactive</span></td><td><button class="row-more" aria-label="Account actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                        <tr data-status="Active" data-store="Pretoria" data-owner="Sarah Nkosi" data-type="Partner"><td><div class="account-person"><span class="avatar avatar-teal">AD</span><div><strong>Adams Distribution</strong><small>Business partner</small></div></div></td><td>ACC-001279</td><td>Distribution</td><td>Partner</td><td>Pretoria</td><td>Sarah Nkosi</td><td><strong>Zanele Adams</strong><small>zanele@adamsdist.co.za</small></td><td><span class="status status-active">Active</span></td><td><button class="row-more" aria-label="Account actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-footer"><span id="accountCount">Showing 6 sample accounts</span><span class="demo-note">Sample data · API integration pending</span></div>
+        </section>
+
+        <section class="bottom-grid">
+            <article class="panel attention-panel">
+                <div class="panel-header"><div><h2>Accounts needing attention</h2><p>Customer relationships requiring follow-up</p></div><a href="#" class="text-link" id="viewAtRiskBtn">View all</a></div>
+                <div class="attention-list">
+                    <div class="attention-row"><span class="avatar avatar-green">PM</span><div class="attention-person"><strong>PM Industrial</strong><small>Durban · Thabo Mokoena</small></div><div class="attention-reason"><strong>No activity for 45 days</strong><small>Last transaction: 01 Oct 2026</small></div><button class="small-action">Follow up</button></div>
+                    <div class="attention-row"><span class="avatar avatar-orange">KP</span><div class="attention-person"><strong>Khumalo Projects</strong><small>Johannesburg · Peter Maseko</small></div><div class="attention-reason"><strong>Account inactive</strong><small>Last interaction: 28 Oct 2026</small></div><button class="small-action">Follow up</button></div>
+                    <div class="attention-row"><span class="avatar avatar-purple">MR</span><div class="attention-person"><strong>Mathe Retail Group</strong><small>Cape Town · John Doe</small></div><div class="attention-reason"><strong>Prospect awaiting proposal</strong><small>Next action overdue</small></div><button class="small-action">Follow up</button></div>
+                </div>
+            </article>
+            <article class="panel activity-panel">
+                <div class="panel-header"><div><h2>Recent account updates</h2><p>Latest changes across your account portfolio</p></div></div>
+                <div class="updates-list">
+                    <div class="update-row"><span class="update-icon green"><i data-lucide="user-plus"></i></span><div><strong>New account created</strong><small>Adams Distribution · Sarah Nkosi</small></div><time>Today, 09:20</time></div>
+                    <div class="update-row"><span class="update-icon blue"><i data-lucide="refresh-cw"></i></span><div><strong>Account status updated</strong><small>Nkosi Trading · Active</small></div><time>Yesterday</time></div>
+                    <div class="update-row"><span class="update-icon orange"><i data-lucide="alert-circle"></i></span><div><strong>Account flagged for review</strong><small>PM Industrial · At Risk</small></div><time>12 Nov 2026</time></div>
+                </div>
+            </article>
+        </section>
+        <footer class="page-footer"><span>IQora ERP</span><span>Customer Relationship Management · Accounts</span></footer>
+    </main>
+
+    <div class="toast" id="toast"><i data-lucide="check-circle-2"></i><span id="toastText">Action completed</span></div>
+    <div class="modal-backdrop" id="accountModal">
+        <div class="modal erp-modal">
+            <div class="modal-heading"><div><h2>Add account</h2><p>Create a business account record.</p></div><button class="icon-button" id="closeAccountModal" aria-label="Close"><i data-lucide="x"></i></button></div>
+            <form id="accountForm">
+                <div class="form-row"><label>Account name *<input name="accountName" required placeholder="Enter business name"></label><label>Account type<select name="type"><option>Customer</option><option>Prospect</option><option>Partner</option><option>Supplier</option></select></label></div>
+                <div class="form-row"><label>Industry<input name="industry" placeholder="e.g. Retail, Construction"></label><label>Registration / Tax number<input name="registration" placeholder="Optional"></label></div>
+                <div class="form-row"><label>Email address<input name="email" type="email" placeholder="info@company.co.za"></label><label>Phone number<input name="phone" placeholder="+27"></label></div>
+                <div class="form-row"><label>Store / Branch<select name="store"><option>Johannesburg</option><option>Pretoria</option><option>Durban</option><option>Cape Town</option></select></label><label>Account owner<select name="owner"><option>John Doe</option><option>Sarah Nkosi</option><option>Thabo Mokoena</option><option>Peter Maseko</option></select></label></div>
+                <label>Address<input name="address" placeholder="Business address"></label>
+                <label>Notes<textarea name="notes" rows="3" placeholder="Additional account information"></textarea></label>
+                <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelAccountModal">Cancel</button><button type="submit" class="btn btn-primary">Save account</button></div>
+            </form>
+        </div>
+    </div>
+    <script src="accounts.js"></script>
+</body>
+</html>

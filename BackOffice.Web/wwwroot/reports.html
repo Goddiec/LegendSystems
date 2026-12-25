@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IQora ERP | Reports</title>
+    <link rel="stylesheet" href="lib/jquery-ui/jquery-ui.min.css">
+    <link rel="stylesheet" href="lib/devextreme/dx.common.css">
+    <link rel="stylesheet" href="lib/devextreme/dx.light.css">
+    <link rel="stylesheet" href="lib/analytics/dx-analytics.common.css">
+    <link rel="stylesheet" href="lib/analytics/dx-analytics.light.css">
+    <link rel="stylesheet" href="lib/reporting/dx-webdocumentviewer.css">
+    <link rel="stylesheet" href="css/reports.css?v=compact">
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+</head>
+<body>
+    <main class="report-shell">
+        <section id="reportError" class="report-error" role="alert" hidden></section>
+        <section id="reportLoading" class="report-loading">Preparing report viewer…</section>
+        <div id="reportViewer" class="report-viewer" aria-label="Report viewer" data-bind="dxReportViewer: viewerOptions"></div>
+    </main>
+
+    <!-- Dependencies: keep this order for DevExpress Reporting 22.1.15. -->
+    <script src="lib/jquery/jquery.min.js"></script>
+    <script src="lib/jquery-ui/jquery-ui.min.js"></script>
+    <script src="lib/knockout/knockout-latest.js"></script>
+    <script src="lib/cldr/cldr.js"></script>
+    <script src="lib/cldr/cldr-event.js"></script>
+    <script src="lib/cldr/cldr-supplemental.js"></script>
+    <script src="lib/cldr/cldr-unresolved.js"></script>
+    <script src="lib/globalize/globalize.js"></script>
+    <script src="lib/globalize/globalize-message.js"></script>
+    <script src="lib/globalize/globalize-number.js"></script>
+    <script src="lib/globalize/globalize-currency.js"></script>
+    <script src="lib/globalize/globalize-date.js"></script>
+    <script src="lib/devextreme/dx.all.js"></script>
+    <script src="lib/analytics/dx-analytics-core.js"></script>
+    <script src="lib/reporting/dx-webdocumentviewer.js?v=20261214-authenticated-export"></script>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <script src="js/reports.js?v=20261215-sales-journals"></script>
+</body>
+</html>

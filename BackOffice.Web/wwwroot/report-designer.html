@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IQora ERP | Report Designer</title>
+
+    <link rel="stylesheet" href="lib/jquery-ui/jquery-ui.min.css">
+    <link rel="stylesheet" href="lib/devextreme/dx.common.css">
+    <link rel="stylesheet" href="lib/devextreme/dx.light.css">
+    <link rel="stylesheet" href="lib/analytics/dx-analytics.common.css">
+    <link rel="stylesheet" href="lib/analytics/dx-analytics.light.css">
+    <link rel="stylesheet" href="lib/reporting/dx-querybuilder.css">
+    <link rel="stylesheet" href="lib/reporting/dx-webdocumentviewer.css">
+    <link rel="stylesheet" href="lib/reporting/dx-reportdesigner.css">
+    <link rel="stylesheet" href="css/report-designer.css">
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+</head>
+<body>
+    <main class="designer-shell">
+        <header class="designer-header">
+            <div>
+                <div class="eyebrow">IQora ERP</div>
+                <h1>Report Designer</h1>
+                <p>Create, edit, preview and save ERP report layouts.</p>
+            </div>
+            <button id="closeDesigner" type="button" class="close-button">Close designer</button>
+        </header>
+
+        <section id="designerError" class="designer-error" role="alert" hidden></section>
+        <section id="designerLoading" class="designer-loading">Loading DevExpress Report Designer…</section>
+        <div id="reportDesigner" class="report-designer" data-bind="dxReportDesigner: $data"></div>
+    </main>
+
+    <!-- Keep this dependency order for the DevExpress 22.1 client libraries. -->
+    <script src="lib/jquery/jquery.min.js"></script>
+    <script src="lib/jquery-ui/jquery-ui.min.js"></script>
+    <script src="lib/knockout/knockout-latest.js"></script>
+    <script src="lib/cldr/cldr.js"></script>
+    <script src="lib/cldr/cldr-event.js"></script>
+    <script src="lib/cldr/cldr-supplemental.js"></script>
+    <script src="lib/cldr/cldr-unresolved.js"></script>
+    <script src="lib/globalize/globalize.js"></script>
+    <script src="lib/globalize/globalize-message.js"></script>
+    <script src="lib/globalize/globalize-number.js"></script>
+    <script src="lib/globalize/globalize-currency.js"></script>
+    <script src="lib/globalize/globalize-date.js"></script>
+    <script src="lib/devextreme/dx.all.js"></script>
+    <script src="lib/analytics/dx-analytics-core.js"></script>
+    <script src="lib/reporting/dx-querybuilder.js"></script>
+    <script src="lib/reporting/dx-webdocumentviewer.js"></script>
+    <script src="lib/reporting/dx-reportdesigner.js"></script>
+
+    <!-- Load the shared ERP API configuration before the Report Designer starts. -->
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <script src="js/report-designer.js?v=20261205-api-config"></script>
+</body>
+</html>

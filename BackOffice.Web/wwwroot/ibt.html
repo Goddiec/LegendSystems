@@ -1,0 +1,2109 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Process Inventory Journal - IBT</title>
+    <style>
+        :root {
+            --frame: #9b7bf0;
+            --green: #08c98a;
+            --red: #ff2457;
+            --purple: #9877ed
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            font: 12px Arial,sans-serif;
+            color: #111;
+            background: #eee
+        }
+
+        .page {
+            height: 100vh;
+            min-height: 430px;
+            padding: 5px;
+            background: var(--frame);
+            display: flex
+        }
+
+        .window {
+            width: 100%;
+            background: #fff;
+            border: 1px solid #777;
+            border-radius: 7px;
+            padding: 5px;
+            display: flex;
+            flex-direction: column;
+            min-height: 0
+        }
+
+        .title {
+            height: 25px;
+            flex: 0 0 25px;
+            background: var(--frame);
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            padding-top: 2px;
+            position: relative
+        }
+
+        .close {
+            position: absolute;
+            right: 7px;
+            top: 0;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer
+        }
+
+        .filters {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 4px;
+            margin: 2px 1px 4px
+        }
+
+        .filter {
+            display: flex;
+            align-items: center;
+            min-width: 0
+        }
+
+            .filter label {
+                width: 65px;
+                flex: 0 0 65px;
+                padding-left: 4px
+            }
+
+            .filter select {
+                width: 100%;
+                height: 25px;
+                border: 1px solid #555;
+                border-radius: 5px;
+                padding: 2px 8px;
+                background: #fff;
+                color: #123
+            }
+
+        .band {
+            height: 25px;
+            flex: 0 0 25px;
+            border: 1px solid #888;
+            background: #f2f2f2;
+            display: grid;
+            place-items: center;
+            font-weight: bold;
+            font-size: 13px;
+            margin: 0 1px 5px
+        }
+
+        .grid {
+            flex: 1;
+            min-height: 80px;
+            border: 3px solid #666;
+            border-radius: 5px;
+            overflow: auto;
+            margin: 0 7px 2px
+        }
+
+        table {
+            width: 100%;
+            min-width: 1080px;
+            border-collapse: collapse;
+            table-layout: fixed
+        }
+
+        th {
+            height: 38px;
+            background: #444;
+            color: white;
+            text-align: left;
+            font-weight: normal;
+            padding: 3px 5px;
+            border-right: 2px solid #ddd;
+            vertical-align: bottom
+        }
+
+        td {
+            height: 29px;
+            padding: 2px 3px;
+            border-bottom: 1px solid #ddd;
+            border-right: 1px solid #eee
+        }
+
+        tbody tr:hover {
+            background: #f4f0ff
+        }
+
+        td input {
+            width: 100%;
+            height: 23px;
+            border: 1px solid #aaa;
+            border-radius: 2px;
+            padding: 2px 4px;
+            font: inherit
+        }
+
+        td .num {
+            text-align: left
+        }
+
+        td .calc {
+            background: #f5f5f5
+        }
+
+        .delete-cell {
+            text-align: left;
+        }
+
+        .row-delete {
+            width: 24px;
+            height: 23px;
+            padding: 0;
+            border: 1px solid #f0b8c0;
+            border-radius: 5px;
+            background: #fff1f2;
+            color: #d92d45;
+            font-size: 18px;
+            line-height: 18px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+            .row-delete:hover {
+                background: #ffe0e4;
+                border-color: #e58b98;
+            }
+
+            .row-delete:disabled {
+                opacity: .55;
+                cursor: wait;
+            }
+
+        .summary {
+            display: grid;
+            grid-template-columns: 180px 1fr 130px 72px 122px;
+            gap: 3px;
+            margin: 0 7px 7px;
+            align-items: center
+        }
+
+            .summary input {
+                height: 25px;
+                border: 1px solid #555;
+                border-radius: 6px;
+                padding: 2px 7px;
+                min-width: 0
+            }
+
+            .summary .total {
+                text-align: right;
+                font-weight: bold;
+                color: #004d9b
+            }
+
+            .summary label {
+                color: #ff2457;
+                text-align: right;
+                white-space: nowrap
+            }
+
+            .summary .fee {
+                border-color: #ff2457;
+                color: #ff2457;
+                text-align: right
+            }
+
+        .footer {
+            display: flex;
+            gap: 3px;
+            align-items: center;
+            min-height: 25px
+        }
+
+        .btn {
+            height: 20px;
+            min-width: 150px;
+            border: 1px solid #555;
+            border-radius: 6px;
+            color: #fff;
+            cursor: pointer;
+            padding: 1px 12px;
+            font: inherit
+        }
+
+        .green {
+            background: var(--green)
+        }
+
+        .red {
+            background: var(--red)
+        }
+
+        .purple {
+            background: var(--purple)
+        }
+
+        .cancel {
+            margin-left: auto
+        }
+
+        .status {
+            margin-left: 8px;
+            color: #555
+        }
+
+        @media(max-width:760px) {
+            .filters {
+                grid-template-columns: 1fr
+            }
+
+            .summary {
+                grid-template-columns: 1fr 1fr
+            }
+
+                .summary .ref {
+                    grid-column: 1/-1
+                }
+
+                .summary label {
+                    text-align: left
+                }
+
+            .btn {
+                min-width: 0;
+                flex: 1
+            }
+
+            .cancel {
+                margin-left: 0
+            }
+
+            .footer {
+                flex-wrap: wrap
+            }
+
+            .title {
+                font-size: 15px
+            }
+        }
+
+        @media print {
+            .page {
+                height: auto;
+                background: white;
+                padding: 0
+            }
+
+            .window {
+                border: 0
+            }
+
+            .footer, .close {
+                display: none
+            }
+
+            .grid {
+                overflow: visible
+            }
+        }
+
+        /* IQora ERP visual standard - aligned with Process Cashbook */
+        :root {
+            --navy: #172b4d;
+            --navy2: #243d63;
+            --gold: #c99535;
+            --page: #f2f5f9;
+            --surface: #fff;
+            --surface2: #f8fafc;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #718096;
+            --green: #16845b;
+            --red: #c74755;
+            --purple: #7457c5;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100%;
+            height: 100%;
+            margin: 0;
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text);
+            background: var(--page);
+        }
+
+        body {
+            padding: 10px;
+        }
+
+        button, input, select {
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .page {
+            width: 100%;
+            height: calc(100vh - 20px);
+            min-height: 500px;
+            padding: 0;
+            display: flex;
+            background: var(--page);
+        }
+
+        .window {
+            width: 100%;
+            min-width: 0;
+            min-height: 0;
+            padding: 10px 12px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            overflow: hidden;
+            background: var(--page);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(22,39,66,.05);
+        }
+
+        .title {
+            min-height: 94px;
+            flex: 0 0 94px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 16px 17px;
+            margin-bottom: 0;
+            border: 1px solid #d9e3ef;
+            border-radius: 13px;
+            background: #fff;
+            box-shadow: 0 3px 12px rgba(22,39,66,.045);
+            text-align: left;
+            color: var(--navy);
+        }
+
+        .title-copy {
+            min-width: 0;
+        }
+
+        .title-eyebrow {
+            margin-bottom: 6px;
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.7px;
+        }
+
+        .title-heading {
+            color: var(--navy);
+            font-size: 19px;
+            line-height: 1.2;
+            font-weight: 800;
+        }
+
+        .title-subtitle {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .title-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 0 0 auto;
+        }
+
+        .title-badge {
+            display: inline-flex;
+            align-items: center;
+            min-height: 28px;
+            padding: 0 12px;
+            border: 1px solid #cce9da;
+            border-radius: 20px;
+            background: #effaf4;
+            color: #14764f;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .close {
+            position: static;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            padding: 0;
+            border: 1px solid #d9e3ef;
+            border-radius: 7px;
+            background: #fff;
+            color: var(--navy);
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+            .close:hover {
+                background: #f4f6f9;
+                border-color: #c4d0df;
+            }
+
+        .filters {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 9px;
+            margin: 0;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: var(--surface);
+            box-shadow: 0 2px 8px rgba(22,39,66,.04);
+        }
+
+        .filter {
+            display: grid;
+            grid-template-columns: auto minmax(0,1fr);
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+            .filter label {
+                width: auto;
+                flex: initial;
+                padding: 0;
+                color: #43536b;
+                font-size: 11px;
+                font-weight: 650;
+                white-space: nowrap;
+            }
+
+            .filter select, input {
+                width: 100%;
+                min-width: 0;
+                height: 32px;
+                padding: 5px 9px;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                background: #fff;
+                color: #24334c;
+                font: 11px "Segoe UI",Arial,sans-serif;
+                outline: none;
+            }
+
+                .filter select:focus, input:focus {
+                    border-color: var(--gold);
+                    box-shadow: 0 0 0 2px #c9953520;
+                }
+
+                input[readonly], .calc {
+                    background: #f1f5f9;
+                    color: #64748b;
+                }
+
+        .band {
+            height: 34px;
+            flex: 0 0 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            border: 1px solid #dbe3ee;
+            border-left: 3px solid var(--gold);
+            border-radius: 7px;
+            background: #fff;
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.15px;
+        }
+
+        .grid {
+            flex: 1 1 auto;
+            min-height: 160px;
+            min-width: 0;
+            margin: 0;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(22,39,66,.035);
+        }
+
+        table {
+            width: 100%;
+            min-width: 1180px;
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: fixed;
+            font-size: 11px;
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            height: 38px;
+            padding: 8px 7px;
+            border: 0;
+            border-bottom: 1px solid #dbe3ee;
+            border-right: 1px solid #e4eaf2;
+            background: #f1f5f9;
+            color: var(--navy);
+            text-align: left;
+            vertical-align: middle;
+            font-size: 10px;
+            font-weight: 750;
+            white-space: normal;
+        }
+
+            thead th:last-child, tbody td:last-child {
+                border-right: 0;
+            }
+
+        tbody td {
+            height: 38px;
+            padding: 4px 5px;
+            border-bottom: 1px solid #e8edf3;
+            border-right: 1px solid #edf1f5;
+            background: #fff;
+        }
+
+        tbody tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        tbody tr:hover td {
+            background: #eef3fa;
+        }
+
+        tbody td input {
+            height: 29px;
+            padding: 4px 6px;
+            border: 1px solid #d5dde8;
+            border-radius: 5px;
+            font-size: 10px;
+        }
+
+            tbody td input:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 2px #c9953520;
+            }
+
+            tbody td input.num {
+                text-align: left;
+                font-variant-numeric: tabular-nums;
+            }
+
+            tbody td input.calc {
+                background: #f1f5f9;
+                color: #52627a;
+                font-weight: 650;
+            }
+
+        tbody td button {
+            width: 100%;
+            min-width: 0;
+            height: 28px;
+            padding: 0 6px;
+            border: 1px solid #d5deea;
+            border-radius: 5px;
+            background: #f4f6f9;
+            color: var(--navy);
+            font-size: 10px;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+            tbody td button:hover {
+                background: #e9eff8;
+                border-color: #b9c8dc;
+            }
+
+        .summary {
+            display: grid;
+            grid-template-columns: minmax(105px,.8fr) minmax(220px,2fr) minmax(120px,.9fr) auto minmax(125px,.9fr);
+            gap: 8px;
+            margin: 0;
+            padding: 9px;
+            align-items: center;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(22,39,66,.04);
+        }
+
+            .summary input {
+                height: 32px;
+            }
+
+            .summary .total {
+                text-align: right;
+                color: var(--navy);
+                font-weight: 750;
+                font-variant-numeric: tabular-nums;
+            }
+
+            .summary label {
+                color: #43536b;
+                text-align: right;
+                font-size: 11px;
+                font-weight: 700;
+                white-space: nowrap;
+            }
+
+            .summary .fee {
+                border-color: #e4c3c8;
+                color: var(--red);
+                text-align: right;
+                font-weight: 650;
+            }
+
+        .footer {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+            min-height: 42px;
+            margin: 0;
+            padding: 7px 9px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(22,39,66,.04);
+        }
+
+        .btn {
+            height: 31px;
+            min-width: 100px;
+            padding: 0 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: #34445b;
+            background: #f4f6f9;
+            font: 650 11px "Segoe UI",Arial,sans-serif;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+            .btn:hover {
+                filter: brightness(.97);
+            }
+
+            .btn.green {
+                background: #edf8f2;
+                color: #14764f;
+                border-color: #cce9da;
+            }
+
+            .btn.red {
+                background: #fff3f4;
+                color: #c74755;
+                border-color: #f2cbd1;
+            }
+
+            .btn.purple {
+                background: #f3f0ff;
+                color: #6545bd;
+                border-color: #ded5ff;
+            }
+
+        .cancel {
+            margin-left: auto;
+        }
+
+        .status {
+            margin-left: 4px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        @media(max-width:1000px) {
+            .filters {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+            .summary {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+            }
+
+                .summary .ref {
+                    grid-column: 1/-1;
+                }
+
+                .summary label {
+                    text-align: left;
+                }
+        }
+
+        @media(max-width:650px) {
+            .title {
+                min-height: 84px;
+                flex-basis: 84px;
+                padding: 12px;
+            }
+
+            .title-heading {
+                font-size: 16px;
+            }
+
+            .title-subtitle {
+                max-width: 230px;
+                line-height: 1.35;
+            }
+
+            .title-badge {
+                display: none;
+            }
+
+            body {
+                padding: 5px;
+            }
+
+            .page {
+                height: calc(100vh - 10px);
+                min-height: 480px;
+            }
+
+            .window {
+                padding: 8px;
+                gap: 8px;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+                padding: 8px;
+            }
+
+            .filter {
+                grid-template-columns: 80px minmax(0,1fr);
+            }
+
+            .band {
+                height: 32px;
+                flex-basis: 32px;
+            }
+
+            .summary {
+                grid-template-columns: 1fr 1fr;
+            }
+
+                .summary .ref {
+                    grid-column: 1/-1;
+                }
+
+            .footer {
+                gap: 5px;
+            }
+
+            .btn {
+                min-width: 0;
+                flex: 1 1 calc(50% - 5px);
+            }
+
+            .cancel {
+                margin-left: 0;
+            }
+
+            .status {
+                flex: 1 1 100%;
+                margin: 2px 0;
+                order: 5;
+            }
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: #fff;
+            }
+
+            .page {
+                height: auto;
+                background: #fff;
+            }
+
+            .window {
+                border: 0;
+                box-shadow: none;
+            }
+
+            .footer {
+                display: none;
+            }
+
+            .grid {
+                overflow: visible;
+            }
+        }
+
+        .page-loading-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 200000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(238,242,247,.72);
+            backdrop-filter: blur(4px);
+            opacity: 1;
+            visibility: visible;
+            transition: opacity .18s ease,visibility .18s ease
+        }
+
+            .page-loading-overlay.hidden {
+                opacity: 0;
+                visibility: hidden;
+                pointer-events: none
+            }
+
+        .page-loading-card {
+            width: min(340px,calc(100vw - 40px));
+            padding: 28px 30px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            box-shadow: 0 18px 55px rgba(15,35,65,.18);
+            text-align: center
+        }
+
+        .page-loading-spinner {
+            width: 42px;
+            height: 42px;
+            margin: 0 auto 15px;
+            border: 4px solid #e8edf5;
+            border-top-color: #17345b;
+            border-right-color: #d6a13b;
+            border-radius: 50%;
+            animation: ibtSpin .8s linear infinite
+        }
+
+        .page-loading-title {
+            margin: 0 0 7px;
+            color: #172b49;
+            font-size: 17px;
+            font-weight: 700
+        }
+
+        .page-loading-message {
+            margin: 0;
+            color: #68778c;
+            font-size: 12px;
+            line-height: 1.5
+        }
+
+        @keyframes ibtSpin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .item-lookup-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(13, 27, 48, .48);
+            backdrop-filter: blur(3px);
+        }
+
+            .item-lookup-overlay.show {
+                display: flex;
+            }
+
+        .item-lookup-window {
+            background: #fff;
+            border: 1px solid #d9e0e9;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 24px 70px rgba(10, 25, 45, .28);
+        }
+
+            .item-lookup-window iframe {
+                display: block;
+                border: 0;
+                background: #fff;
+            }
+    </style>
+
+    <style>
+        /* BackOffice confirmation popup - consistent with Stock Adjustment */
+        .confirm-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15,27,46,.38);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 300000;
+            padding: 18px
+        }
+
+            .confirm-overlay.show {
+                display: flex
+            }
+
+        .confirm-dialog {
+            background: #fff;
+            border: 1px solid #dbe3ee;
+            border-radius: 10px;
+            box-shadow: 0 18px 55px rgba(15,27,46,.22);
+            overflow: hidden;
+            animation: ibtConfirmIn .14s ease-out
+        }
+
+        @keyframes ibtConfirmIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px) scale(.985)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1)
+            }
+        }
+
+        .confirm-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 17px 10px
+        }
+
+        .confirm-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #fff4e5;
+            color: #bd7b16;
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 16px;
+            flex: none
+        }
+
+        .confirm-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #172b4d
+        }
+
+        .confirm-message {
+            padding: 0 17px 17px 57px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.55;
+            white-space: pre-line
+        }
+
+        .confirm-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 11px 15px;
+            background: #f8fafc;
+            border-top: 1px solid #e8edf3
+        }
+
+            .confirm-actions button {
+                height: 31px;
+                padding: 0 13px;
+                border-radius: 6px;
+                font: 600 11px "Segoe UI",Arial,sans-serif;
+                cursor: pointer
+            }
+
+        .confirm-cancel {
+            background: #fff;
+            border: 1px solid #d7e0eb;
+            color: #334155
+        }
+
+        .confirm-ok {
+            background: #c74755;
+            border: 1px solid #c74755;
+            color: #fff
+        }
+
+        .confirm-actions button:focus-visible {
+            outline: 2px solid #8aa9d6;
+            outline-offset: 2px
+        }
+    </style>
+
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <script src="/js/api-config.js?v=20261210-central-batch"></script>
+
+    <style id="ibt-dark-header-fix">
+        /* Keep the IBT page header readable when the BackOffice dark theme is active. */
+        :where(html, body)[data-theme="dark"] .title,
+        :where(html, body)[data-bs-theme="dark"] .title,
+        html.dark .title, body.dark .title,
+        html.dark-mode .title, body.dark-mode .title,
+        .dark .title, .dark-mode .title {
+            background: #142331 !important;
+            border-color: #34495a !important;
+            box-shadow: none !important;
+            color: #f1f5f9 !important;
+        }
+
+        :where(html, body)[data-theme="dark"] .title-heading,
+        :where(html, body)[data-bs-theme="dark"] .title-heading,
+        html.dark .title-heading, body.dark .title-heading,
+        html.dark-mode .title-heading, body.dark-mode .title-heading,
+        .dark .title-heading, .dark-mode .title-heading {
+            color: #f4f7fb !important;
+        }
+
+        :where(html, body)[data-theme="dark"] .title-subtitle,
+        :where(html, body)[data-bs-theme="dark"] .title-subtitle,
+        html.dark .title-subtitle, body.dark .title-subtitle,
+        html.dark-mode .title-subtitle, body.dark-mode .title-subtitle,
+        .dark .title-subtitle, .dark-mode .title-subtitle {
+            color: #bdcbd8 !important;
+        }
+
+        :where(html, body)[data-theme="dark"] .title-badge,
+        :where(html, body)[data-bs-theme="dark"] .title-badge,
+        html.dark .title-badge, body.dark .title-badge,
+        html.dark-mode .title-badge, body.dark-mode .title-badge,
+        .dark .title-badge, .dark-mode .title-badge {
+            background: #203b42 !important;
+            border-color: #315b59 !important;
+            color: #a8e6c5 !important;
+        }
+
+        :where(html, body)[data-theme="dark"] .title .close,
+        :where(html, body)[data-bs-theme="dark"] .title .close,
+        html.dark .title .close, body.dark .title .close,
+        html.dark-mode .title .close, body.dark-mode .title .close,
+        .dark .title .close, .dark-mode .title .close {
+            background: #263a49 !important;
+            border-color: #405667 !important;
+            color: #e7eef6 !important;
+        }
+
+        /* Also support themes applied to a wrapper rather than the document root. */
+        [data-theme="dark"] .title {
+            background: #142331 !important;
+            border-color: #34495a !important;
+            box-shadow: none !important;
+        }
+
+        [data-theme="dark"] .title-heading {
+            color: #f4f7fb !important;
+        }
+
+        [data-theme="dark"] .title-subtitle {
+            color: #bdcbd8 !important;
+        }
+
+        [data-theme="dark"] .title-badge {
+            background: #203b42 !important;
+            border-color: #315b59 !important;
+            color: #a8e6c5 !important;
+        }
+    </style>
+
+
+
+
+    <style id="ibt-responsive-layout-fix">
+        /* Scope overrides to this page, including the shared ERP theme. */
+        .window > header.title {
+            height: auto !important;
+            min-height: 76px !important;
+            flex: 0 0 auto !important;
+            padding: 10px 16px !important;
+        }
+
+            .window > header.title .title-heading {
+                display: block !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                height: auto !important;
+                font-size: 19px !important;
+                line-height: 1.25 !important;
+                color: #172b4d !important;
+            }
+
+        html[data-theme="dark"] .window > header.title .title-heading, body[data-theme="dark"] .window > header.title .title-heading, [data-bs-theme="dark"] .window > header.title .title-heading, .dark .window > header.title .title-heading, .dark-mode .window > header.title .title-heading {
+            color: #f4f7fb !important;
+        }
+
+        .window > .grid {
+            width: 100%;
+            min-width: 0;
+            overflow-x: hidden !important;
+            overflow-y: auto !important;
+        }
+
+            .window > .grid > table {
+                width: 100% !important;
+                min-width: 0 !important;
+                max-width: 100% !important;
+                table-layout: fixed !important;
+            }
+
+            .window > .grid th, .window > .grid td {
+                min-width: 0 !important;
+                padding-inline: 4px !important;
+                overflow-wrap: anywhere;
+            }
+
+                .window > .grid th:nth-child(2) {
+                    width: auto !important;
+                }
+
+                .window > .grid td input, .window > .grid td button {
+                    width: 100%;
+                    min-width: 0 !important;
+                    max-width: 100%;
+                    padding-inline: 3px;
+                }
+
+                    .window > .grid td input[type=number] {
+                        appearance: textfield;
+                    }
+
+                        .window > .grid td input[type=number]::-webkit-inner-spin-button, .window > .grid td input[type=number]::-webkit-outer-spin-button {
+                            appearance: none;
+                            margin: 0;
+                        }
+
+        @media(max-width:1000px) {
+            .window > .grid th, .window > .grid td {
+                padding-inline: 2px !important;
+            }
+        }
+
+        @media print {
+            .window > .grid {
+                overflow: visible !important;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="css/erp-modal.css">
+    <style id="ibt-compact-grid">
+        @media screen {
+            .page .grid {
+                --line-bg: #fff;
+                --line-selected: #e9eff8;
+                --line-input: #f4f7fa;
+                --line-border: #dce4eb;
+                --line-text: #172b3a;
+                --line-head: #e9eff5;
+            }
+
+            :is([data-theme="dark"],[data-bs-theme="dark"],.dark,.dark-mode) .page .grid {
+                --line-bg: #192b38;
+                --line-selected: #254252;
+                --line-input: #172a37;
+                --line-border: #405563;
+                --line-text: #eaf1f6;
+                --line-head: #263d4c;
+            }
+
+            .page .grid thead th {
+                padding: 7px 7px !important;
+                font-size: 11px;
+                line-height: 14px;
+                border-right: 0 !important;
+                background: var(--line-head) !important;
+                color: var(--line-text) !important;
+            }
+
+            .page .grid tbody td {
+                display: table-cell;
+                height: 36px;
+                padding: 3px 5px !important;
+                vertical-align: middle;
+                border-right: 0 !important;
+                border-bottom: 1px solid var(--line-border) !important;
+                background: var(--line-bg) !important;
+            }
+
+            .page .grid tbody tr:is(:hover,.selected) td {
+                background: var(--line-selected) !important;
+            }
+
+            .page .grid tbody input {
+                box-sizing: border-box;
+                width: 100%;
+                min-width: 0;
+                height: 27px !important;
+                padding: 3px 6px !important;
+                font-size: 11px;
+                border-radius: 4px;
+                background: var(--line-input) !important;
+                color: var(--line-text) !important;
+                border: 1px solid var(--line-border) !important;
+            }
+
+                .page .grid tbody input:focus-visible {
+                    outline: 1px solid #b98528;
+                    outline-offset: -1px;
+                }
+
+            .page .grid tbody .item-code-cell {
+                position: relative;
+                min-width: 0;
+            }
+
+            .page .grid .item-code-cell .code {
+                padding-right: 29px !important;
+                cursor: pointer;
+            }
+
+            .page .grid .item-lookup-btn {
+                position: absolute;
+                right: 6px;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 26px;
+                height: 25px;
+                padding: 0;
+                border: 0 !important;
+                background: transparent !important;
+                color: var(--line-text) !important;
+                box-shadow: none !important;
+                border-radius: 3px;
+            }
+
+                .page .grid .item-lookup-btn:hover {
+                    background: var(--line-selected) !important;
+                }
+
+            .page .grid .row-delete {
+                height: 26px;
+                border-radius: 4px;
+                padding: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: transparent !important;
+                color: var(--line-text) !important;
+                border: 1px solid var(--line-border) !important;
+            }
+
+                .page .grid .row-delete:hover {
+                    color: #d84b4b !important;
+                }
+        }
+
+        .page .grid {
+            outline: none !important;
+            box-shadow: none !important
+        }
+
+            .page .grid th:first-child {
+                width: 10.5% !important
+            }
+
+            .page .grid th:nth-child(2) {
+                width: 24% !important
+            }
+
+        @media(max-width:1250px) {
+            .window > .grid {
+                overflow-x: auto !important
+            }
+
+                .window > .grid > table {
+                    min-width: 1250px !important
+                }
+        }
+    </style>
+    <style id="ibt-confirm-theme-fix">
+        #ibtConfirmOverlay {
+            --cf-bg: #ffffff;
+            --cf-text: #17243b;
+            --cf-muted: #475569;
+            --cf-footer: #f4f6f8;
+            --cf-border: #dbe3eb;
+            --cf-button: #ffffff;
+            --cf-hover: #e9eef4;
+        }
+
+        :is([data-theme="dark"],[data-bs-theme="dark"],.dark,.dark-mode) #ibtConfirmOverlay {
+            --cf-bg: #192b38;
+            --cf-text: #f1f5f9;
+            --cf-muted: #c4d2de;
+            --cf-footer: #203544;
+            --cf-border: #405563;
+            --cf-button: #263a49;
+            --cf-hover: #344c5e;
+        }
+
+        #ibtConfirmOverlay .confirm-dialog {
+            background: var(--cf-bg) !important;
+            color: var(--cf-text) !important;
+            border: 1px solid var(--cf-border) !important;
+        }
+
+        #ibtConfirmOverlay .confirm-head {
+            background: var(--cf-bg) !important;
+        }
+
+        #ibtConfirmOverlay .confirm-title {
+            color: var(--cf-text) !important;
+        }
+
+        #ibtConfirmOverlay .confirm-message {
+            color: var(--cf-muted) !important;
+            background: var(--cf-bg) !important;
+        }
+
+        #ibtConfirmOverlay .confirm-actions {
+            background: var(--cf-footer) !important;
+            border-top: 1px solid var(--cf-border) !important;
+        }
+
+            #ibtConfirmOverlay .confirm-actions .confirm-cancel {
+                background: var(--cf-button) !important;
+                color: var(--cf-text) !important;
+                border: 1px solid var(--cf-border) !important;
+            }
+
+                #ibtConfirmOverlay .confirm-actions .confirm-cancel:hover {
+                    background: var(--cf-hover) !important;
+                }
+
+            #ibtConfirmOverlay .confirm-actions .confirm-ok {
+                background: #b83c49 !important;
+                color: #fff !important;
+                border: 1px solid #b83c49 !important;
+            }
+
+                #ibtConfirmOverlay .confirm-actions .confirm-ok:hover {
+                    background: #a32f3b !important;
+                }
+    </style>
+</head>
+<body>
+    <div id="pageLoadingOverlay" class="page-loading-overlay" role="status" aria-live="polite" aria-busy="true">
+        <div class="page-loading-card"><div class="page-loading-spinner" aria-hidden="true"></div><h2 class="page-loading-title">Please wait</h2><p id="pageLoadingMessage" class="page-loading-message">Loading Inter Branch Transfer...</p></div>
+    </div>
+    <div class="page">
+        <main class="window">
+            <header class="title">
+                <div class="title-copy">
+                    <div class="title-eyebrow">INVENTORY MANAGEMENT</div>
+                    <div class="title-heading">Process Inventory Journal</div>
+                    <div class="title-subtitle">Manage inter-branch inventory transfers and batch movements.</div>
+                </div>
+                <div class="title-actions">
+                    <span class="title-badge">Inter Branch Transfer</span>
+                    <button type="button" class="close" aria-label="Close" onclick="cancelBatch()">×</button>
+                </div>
+            </header>
+            <section class="filters">
+                <div class="filter"><label for="period">Period</label><select id="period"><option value="">Loading financial periods...</option></select></div>
+                <div class="filter"><label for="from">Store From</label><select id="from"><option value="">Loading stores...</option></select></div>
+                <div class="filter"><label for="to">Store To</label><select id="to"><option value="">Loading stores...</option></select></div>
+            </section>
+
+            <section class="grid">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width:8%">Item Code</th>
+                            <th>Description</th>
+                            <th style="width:8%">Reference</th>
+                            <th style="width:4%">Store<br>From</th>
+                            <th style="width:4%">Store<br>To</th>
+                            <th style="width:8%">Date</th>
+                            <th style="width:5%">Quantity</th>
+                            <th style="width:5%">Period<br>Qty</th>
+                            <th style="width:5.5%">Unit Cost</th>
+                            <th style="width:7%">Contra<br>Account</th>
+                            <th style="width:5.5%">New Qty</th>
+                            <th style="width:6%">Total<br>Value</th>
+                            <th style="width:3.5%">%</th>
+                            <th style="width:6%">Cost<br>Increase</th>
+                            <th style="width:3.5%">Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </section>
+            <section class="summary"><input id="count" readonly value="0 items"><input class="ref" id="batchRef" placeholder="Batch reference / description"><input class="total" id="total" readonly value="0.00"><label for="fee">Delivery Fee</label><input class="fee" id="fee" type="number" min="0" step=".01" value="0.00"></section>
+            <footer class="footer"><button type="button" class="btn green" id="postIbtButton" onclick="postIbtBatch()">Post Batch</button><button class="btn red" onclick="deleteRow()">Delete [Del]</button><button class="btn purple" onclick="settings()">Settings [F3]</button><button class="btn purple" onclick="print()">Print Batch [F6]</button><span class="status" id="status">Inter branch transfer batch</span><button class="btn red cancel" onclick="cancelBatch()">Cancel [Esc]</button></footer>
+        </main>
+    </div>
+    <div class="confirm-overlay" id="ibtConfirmOverlay" aria-hidden="true">
+        <div class="confirm-dialog erp-modal erp-modal--compact" role="alertdialog" aria-modal="true" aria-labelledby="ibtConfirmTitle" aria-describedby="ibtConfirmMessage">
+            <div class="confirm-head"><div class="confirm-icon" aria-hidden="true">!</div><div class="confirm-title" id="ibtConfirmTitle">Confirm action</div></div>
+            <div class="confirm-message" id="ibtConfirmMessage">Are you sure you want to continue?</div>
+            <div class="confirm-actions">
+                <button type="button" class="confirm-cancel" id="ibtConfirmCancel">Cancel</button>
+                <button type="button" class="confirm-ok" id="ibtConfirmOk">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="itemLookupModal" class="item-lookup-overlay" aria-hidden="true">
+        <div class="item-lookup-window erp-modal"><iframe id="itemLookupFrame" title="Item Lookup"></iframe></div>
+    </div>
+    <script>
+        // Resolve the central BackOffice API configuration through iframe ancestors.
+        function getCentralApiHost() {
+            let frame = window;
+            const visited = [];
+
+            while (frame && !visited.includes(frame)) {
+                visited.push(frame);
+                try {
+                    if (typeof frame.apiUrl === 'function' &&
+                        typeof frame.apiFetch === 'function' && typeof frame.getApiHeaders === 'function') {
+                        return frame;
+                    }
+                    if (frame === frame.parent) break;
+                    frame = frame.parent;
+                } catch (error) {
+                    break;
+                }
+            }
+
+            try {
+                const opener = window.opener;
+                if (opener && typeof opener.apiUrl === 'function' &&
+                    typeof opener.getApiHeaders === 'function') {
+                    return opener;
+                }
+            } catch (error) { }
+
+            throw new Error('Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening this page.');
+        }
+
+        const IBT_READ_ONLY = false;
+        const API_HOST = getCentralApiHost();
+        const API_BASE = API_HOST.apiUrl('api').replace(/\/+$/, '');
+
+        // Expose the central helpers to nested lookup iframes opened by this page.
+        if (typeof window.apiUrl !== 'function') {
+            window.apiUrl = endpoint => API_HOST.apiUrl(endpoint);
+        }
+        if (typeof window.getApiHeaders !== 'function') {
+            window.getApiHeaders = extraHeaders => API_HOST.getApiHeaders(extraHeaders || {});
+        }
+
+        function apiHeaders(extraHeaders = {}) {
+            return API_HOST.getApiHeaders(extraHeaders);
+        }
+        function showPageLoading(message = "Loading Inter Branch Transfer...") {
+            const overlay = document.getElementById("pageLoadingOverlay");
+            if (!overlay) return;
+            document.getElementById("pageLoadingMessage").textContent = message;
+            overlay.classList.remove("hidden");
+            overlay.setAttribute("aria-busy", "true");
+        }
+        function hidePageLoading() {
+            const overlay = document.getElementById("pageLoadingOverlay");
+            if (!overlay) return;
+            overlay.classList.add("hidden");
+            overlay.setAttribute("aria-busy", "false");
+        }
+        async function apiGet(url) {
+            const headers = apiHeaders({ "Accept": "application/json" });
+            const response = await API_HOST.apiFetch(url, { method: "GET", headers, credentials: "same-origin" });
+            const result = await response.json().catch(() => ({}));
+            if (!response.ok || result?.success === false)
+                throw new Error(result?.message || `Request failed (${response.status})`);
+            return result;
+        }
+        function setFilterStatus(message) {
+            const status = document.getElementById('status');
+            if (status) status.textContent = message;
+        }
+        async function loadPeriods() {
+            const select = document.getElementById('period');
+            select.innerHTML = '<option value="">Loading financial periods...</option>';
+            const result = await apiGet(`${API_BASE}/periods/current-year`);
+            const periods = result?.data?.periods || [];
+            select.innerHTML = '';
+            if (!periods.length) throw new Error('No financial periods were returned by the API.');
+            periods.forEach(p => {
+                const option = document.createElement('option');
+                option.value = `${p.periodType}|${p.periodNumber}`;
+                option.textContent = p.label || `${p.periodNumber} - ${p.startDate} - ${p.endDate} ${p.description || ''}`;
+                option.dataset.periodType = p.periodType ?? '';
+                option.dataset.periodNumber = p.periodNumber ?? '';
+                option.dataset.startDate = p.startDate ?? '';
+                option.dataset.endDate = p.endDate ?? '';
+                option.dataset.isCurrent = p.isCurrent ? 'true' : 'false';
+                select.appendChild(option);
+            });
+            const current = [...select.options].find(o => o.dataset.isCurrent === 'true');
+            if (current) current.selected = true;
+            else select.selectedIndex = 0;
+        }
+        async function loadStores() {
+            const from = document.getElementById('from');
+            const to = document.getElementById('to');
+            from.innerHTML = to.innerHTML = '<option value="">Loading stores...</option>';
+            const result = await apiGet(`${API_BASE}/ibt/stores`);
+            const stores = result?.data || [];
+            if (!stores.length) throw new Error('No stores were returned by the API.');
+            [from, to].forEach(select => {
+                select.innerHTML = '';
+                stores.forEach(store => {
+                    const code = store.code ?? store.Code ?? '';
+                    const alias = String(store.alias ?? store.Alias ?? '').trim();
+                    const description = String(store.description ?? store.Description ?? '').trim();
+
+                    const name = String(store.name ?? store.Name ?? '').trim();
+                    const display = alias || name || description;
+                    const option = document.createElement('option');
+                    option.value = code;
+                    option.textContent = display && display !== code ? `${code} - ${display}` : code;
+                    select.appendChild(option);
+                });
+            });
+            if (from.options.length) from.selectedIndex = 0;
+            if (to.options.length > 1) to.selectedIndex = 1;
+            else if (to.options.length) to.selectedIndex = 0;
+        }
+        async function loadIbtFilters() {
+            showPageLoading('Loading financial periods and stores...');
+            setFilterStatus('Loading financial periods and stores...');
+            try {
+                const results = await Promise.allSettled([loadPeriods(), loadStores()]);
+                const errors = results.filter(x => x.status === 'rejected').map(x => x.reason?.message || 'Unknown loading error');
+                if (errors.length) {
+                    setFilterStatus(errors.join(' | '));
+                    console.error('IBT filter loading failed:', errors);
+                } else {
+                    setFilterStatus('Financial periods and stores loaded');
+                    await loadPendingIbtBatch();
+                    if (!populatedRows().length) { tbody.replaceChildren(); selected = null; ensureDefaultRow(); }
+                }
+            } catch (error) {
+                setFilterStatus(error.message);
+                console.error('IBT filter loading failed:', error);
+            } finally {
+                hidePageLoading();
+            }
+        }
+
+        async function loadPendingIbtBatch() {
+            const storeFrom = String(document.getElementById('from')?.value || '').trim();
+            const storeTo = String(document.getElementById('to')?.value || '').trim();
+            if (!storeFrom || !storeTo || storeFrom === storeTo) {
+                setFilterStatus('Select two different stores to load your pending IBT batch.');
+                return;
+            }
+            // Do not replace an in-progress batch or silently discard unsaved work.
+            if (populatedRows().length) return;
+            setFilterStatus(`Loading pending IBT: ${storeFrom} → ${storeTo}...`);
+            try {
+                const result = await apiGet(`${API_BASE}/ibt/pending-lines?storeFrom=${encodeURIComponent(storeFrom)}&storeTo=${encodeURIComponent(storeTo)}`);
+                if (storeFrom !== document.getElementById("from").value || storeTo !== document.getElementById("to").value || populatedRows().length) return;
+                const records = result?.data || [];
+                if (!records.length) {
+                    setFilterStatus(`No pending IBT lines for ${storeFrom} → ${storeTo} under your login.`);
+                    return;
+                }
+                tbody.replaceChildren(); selected = null;
+                records.forEach(item => {
+                    const row = addRow(false, false);
+                    row.dataset.journalId = String(item.id);
+                    row.dataset.saved = 'true';
+                    row.dataset.savedRevision = '0';
+                    row.querySelector('.code').value = item.itemCode ?? item.account ?? '';
+                    row.querySelector('.desc').value = item.description ?? '';
+                    row.querySelector('.reference').value = item.reference ?? todayReference;
+                    row.cells[3].querySelector('input').value = item.storeFrom ?? storeFrom;
+                    row.cells[4].querySelector('input').value = item.storeTo ?? storeTo;
+                    row.querySelector('.date').value = String(item.date ?? '').slice(0, 10);
+                    applyIbtDateBounds(row);
+                    row.querySelector('.qty').value = Number(item.quantity ?? 0).toFixed(2);
+                    row.querySelector('.period').value = Number(item.periodQty ?? 0).toFixed(4);
+                    row.querySelector('.cost').value = Number(item.unitCost ?? 0).toFixed(2);
+                    row.querySelector('.account').value = item.contraAccount ?? '';
+                    row.querySelector('.pct').value = Number(item.costIncrease ?? 0).toFixed(2);
+                    row.style.background = '#edf8f2';
+                });
+                selected = tbody.rows[0] || null;
+                if (selected) selectRow(selected);
+                ensureDefaultRow(); calculate(); updateIbtFilterLock();
+                setFilterStatus(`Loaded ${records.length} pending IBT line(s) for ${storeFrom} → ${storeTo}.`);
+            } catch (error) {
+                console.error('Pending IBT load failed:', error);
+                setFilterStatus(`Unable to load pending IBT batch: ${error.message}`);
+            }
+        }
+
+        const tbody = document.getElementById('rows'); let selected = null;
+        const ibtSaveTimers = new WeakMap();
+        const ibtSaveQueues = new WeakMap();
+        const now = new Date();
+        const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        const todayReference = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+        function ibtPeriodDates() {
+            const option = document.getElementById('period').selectedOptions[0];
+            const min = option?.dataset.startDate || '';
+            const max = option?.dataset.endDate || '';
+            return /^\d{4}-\d{2}-\d{2}$/.test(min) && /^\d{4}-\d{2}-\d{2}$/.test(max) && min <= max ? { min, max } : null;
+        }
+        function validateIbtDate(input) {
+            const bounds = ibtPeriodDates();
+            const valid = !!bounds && !!input.value && input.value >= bounds.min && input.value <= bounds.max && !input.validity.badInput;
+            input.setCustomValidity(valid ? '' : bounds ? `Select a date between ${bounds.min} and ${bounds.max}.` : 'Select a valid financial period first.');
+            return valid;
+        }
+        function applyIbtDateBounds(row, initialise = false) {
+            const input = row.querySelector('.date');
+            const bounds = ibtPeriodDates();
+            input.min = bounds?.min || '';
+            input.max = bounds?.max || '';
+            input.disabled = !bounds;
+            input.required = true;
+            if (initialise && bounds) input.value = today < bounds.min ? bounds.min : today > bounds.max ? bounds.max : today;
+            validateIbtDate(input);
+        }
+        function updateIbtFilterLock() {
+            const hasRows = populatedRows().length > 0;
+            ['period', 'from', 'to'].forEach(id => {
+                const control = document.getElementById(id);
+                if (control) {
+                    control.disabled = hasRows;
+                    control.classList.toggle('filter-locked', hasRows);
+                    control.title = hasRows ? 'Clear all IBT rows before changing the period or stores.' : '';
+                }
+            });
+        }
+        function addRow(openLookup = false, focusCode = true) {
+            const tr = document.createElement('tr');
+            tr.dataset.revision = '0';
+            const from = document.getElementById('from').value, to = document.getElementById('to').value;
+            tr.innerHTML = `<td class="item-code-cell"><input class="code" placeholder="Select item" readonly><button class="item-lookup-btn" type="button" title="Search items" aria-label="Search items"
+                                        onclick="openIbtItemLookup(this.closest('tr'))"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button></td><td><input class="desc" placeholder="Description" readonly></td><td><input class="reference" value="${todayReference}" placeholder="Reference"></td><td><input value="${from}" readonly></td><td><input value="${to}" readonly></td><td><input class="date" type="date" value="${today}"></td><td><input class="num qty" type="number" min="0" step=".01" value="0"></td><td><input class="num period" type="number" min="0" step=".0001" value="0" readonly></td><td><input class="num cost" type="number" min="0" step=".01" value="0"></td><td><input class="account" placeholder="Account" readonly></td><td><input class="num calc newqty" readonly value="0.0000"></td><td><input class="num calc value" readonly value="0.00"></td><td><input class="num pct" type="number" min="0" step=".01" value="0"></td><td><input class="num calc increase" readonly value="0.00"></td><td class="delete-cell"><button class="row-delete" type="button" onclick="deleteIbtLine(this)" title="Delete this IBT line" aria-label="Delete this IBT line"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7"/></svg></button></td>`;
+            applyIbtDateBounds(tr, true);
+            tr.querySelectorAll('input').forEach(x => {
+                x.addEventListener('input', () => { if (x.type === 'date') validateIbtDate(x); selectRow(tr); calculate(); if (x.matches('.reference,.qty,.cost,.pct') || x.type === 'date') { tr.dataset.revision = String((Number(tr.dataset.revision) || 0) + 1); tr.dataset.saved = 'false'; scheduleIbtAutoSave(tr); if (x.matches('.qty')) ensureDefaultRow(); } });
+                x.addEventListener('change', () => { if (x.type === 'date' && !validateIbtDate(x)) { x.reportValidity(); return; } if (x.matches('.reference,.qty,.cost,.pct') || x.type === 'date') flushIbtAutoSave(tr); });
+                x.addEventListener('blur', () => { if (x.matches('.reference,.qty,.cost,.pct') || x.type === 'date') flushIbtAutoSave(tr); });
+            });
+            tr.addEventListener('click', () => selectRow(tr));
+            tbody.appendChild(tr); selectRow(tr); calculate(); updateIbtFilterLock();
+            if (openLookup) openIbtItemLookup(tr);
+            else if (focusCode) tr.querySelector('.code')?.focus();
+            return tr;
+        }
+        function populatedRows() { return [...tbody.rows].filter(r => r.querySelector('.code')?.value.trim() || r.dataset.journalId); }
+        function ensureDefaultRow() {
+            const last = tbody.lastElementChild;
+            if (last && (!last.querySelector('.code')?.value.trim() || Number(last.querySelector('.qty').value) <= 0)) return;
+            const previous = selected;
+            const row = addRow(false, false);
+            row.classList.remove('selected'); selected = null;
+            if (previous && tbody.contains(previous)) selectRow(previous);
+        }
+        let lookupTargetRow = null;
+        function openIbtItemLookup(row) {
+            if (!row) return;
+            const modal = document.getElementById('itemLookupModal');
+            const frame = document.getElementById('itemLookupFrame');
+            const sourceStoreCode = String(document.getElementById('from')?.value || '').trim();
+
+            if (!sourceStoreCode || !document.getElementById("to").value || sourceStoreCode === document.getElementById("to").value || !document.getElementById("period").value) {
+                setFilterStatus('Select a period and two different stores before loading inventory items.');
+                document.getElementById('from')?.focus();
+                return;
+            }
+            if (!frame || !modal) {
+                setFilterStatus('Item lookup window is missing from the IBT page.');
+                return;
+            }
+
+            lookupTargetRow = row;
+            // The shared lookup reads storeCode from its query string. For IBT,
+            // inventory must always be loaded from Store From, not Store To.
+            frame.src = `itemlist_lookup.html?storeCode=${encodeURIComponent(sourceStoreCode)}`;
+            modal.classList.add('show');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+        function closeIbtItemLookup() {
+            const modal = document.getElementById('itemLookupModal');
+            const frame = document.getElementById('itemLookupFrame');
+            modal.classList.remove('show');
+            modal.setAttribute('aria-hidden', 'true');
+            frame.src = 'about:blank';
+            const row = lookupTargetRow;
+            lookupTargetRow = null;
+            if (row && tbody.contains(row) && !row.querySelector('.code')?.value.trim()) {
+                row.remove(); selected = null; ensureDefaultRow(); calculate(); updateIbtFilterLock();
+            }
+            document.querySelector('.grid')?.focus();
+        }
+        function addSelectedIbtItem(item) {
+            if (!item) return;
+            const code = String(item.itemCode ?? item.code ?? item.ItemCode ?? '').trim();
+            if (!code) return;
+            const existing = [...tbody.rows].find(r => r.querySelector('.code')?.value.trim().toLowerCase() === code.toLowerCase());
+            if (existing && existing !== lookupTargetRow) {
+                selectRow(existing); closeIbtItemLookup();
+                setFilterStatus(`${code} is already in this batch. Existing row selected.`);
+                return;
+            }
+            let row = lookupTargetRow;
+            if (!row || !tbody.contains(row)) row = addRow(false);
+            row.querySelector('.code').value = code;
+            row.querySelector('.desc').value = item.description ?? item.Description ?? '';
+            row.querySelector('.account').value = item.contraAccount ?? item.adjustments ?? item.ContraAccount ?? '';
+            // Always default the reference to today's YYYYMMDD date for a new item.
+            if (!row.querySelector('.reference').value.trim()) row.querySelector('.reference').value = todayReference;
+            row.querySelector('.code').dispatchEvent(new Event('input', { bubbles: true }));
+            selectRow(row); calculate(); closeIbtItemLookup();
+            row.querySelector('.qty')?.focus();
+            setFilterStatus(`${code} added. Loading Store From SOH and Unit Cost...`);
+            loadIbtItemDetails(row, code).catch(error => {
+                console.error('IBT item details failed:', error);
+                setFilterStatus(`${code} was added, but Store From SOH/Unit Cost could not be loaded: ${error.message}`);
+            });
+        }
+
+        async function loadIbtItemDetails(row, itemCode) {
+            const store = String(document.getElementById('from')?.value || '').trim();
+            const periodOption = document.getElementById('period')?.selectedOptions?.[0];
+            const periodNumber = Number(periodOption?.dataset?.periodNumber || String(document.getElementById('period')?.value || '').split('|').pop());
+            if (!store) throw new Error('Select Store From first.');
+            if (!Number.isInteger(periodNumber) || periodNumber < 1 || periodNumber > 13)
+                throw new Error('The selected financial period is invalid.');
+
+            // The IBT API calculates PeriodQty from current SOH at Store From,
+            // and returns the cost_this_NN value for the selected financial period.
+            const result = await apiGet(`${API_BASE}/ibt/item-details?itemCode=${encodeURIComponent(itemCode)}&store=${encodeURIComponent(store)}&period=${periodNumber}`);
+            const data = result?.data || result;
+            if (!data || data.periodQty === undefined || data.unitCost === undefined)
+                throw new Error('The API did not return both Store From SOH and Unit Cost.');
+
+            if (!tbody.contains(row)) return;
+            row.querySelector('.period').value = Number(data.periodQty ?? 0).toFixed(4);
+            row.querySelector('.cost').value = Number(data.unitCost ?? 0).toFixed(4);
+            if (data.contraAccount !== undefined) row.querySelector('.account').value = data.contraAccount ?? '';
+            calculate();
+            setFilterStatus(`${itemCode}: Store From SOH ${Number(data.periodQty ?? 0).toFixed(4)} and Unit Cost ${Number(data.unitCost ?? 0).toFixed(4)} loaded. Ready for pending line save.`);
+            scheduleIbtAutoSave(row, 0);
+        }
+        window.addEventListener('message', event => {
+            const frame = document.getElementById('itemLookupFrame');
+            if (!frame || event.source !== frame.contentWindow || !event.data) return;
+            if (event.data.type === 'item-lookup:selected') addSelectedIbtItem(event.data.item);
+            else if (event.data.type === 'item-lookup:close') closeIbtItemLookup();
+        });
+
+        function selectRow(x) { if (x instanceof HTMLElement && x.tagName === 'BUTTON') x = x.closest('tr'); if (!x) return; if (selected) selected.classList.remove('selected'); selected = x; x.classList.add('selected') }
+        function calculate() { let sum = 0, n = 0; const fmt = (value, digits = 2) => Number(value || 0).toLocaleString('en-ZA', { minimumFractionDigits: digits, maximumFractionDigits: digits });[...tbody.children].forEach(r => { const v = c => Number(r.querySelector('.' + c)?.value) || 0, q = v('qty'), p = v('period'), c = v('cost'), pct = v('pct'), value = q * c; r.querySelector('.newqty').value = fmt(p - q, 4); r.querySelector('.value').value = fmt(value, 2); r.querySelector('.increase').value = fmt(value * pct / 100, 2); if (r.querySelector('.code').value.trim()) { sum += value; n++ } }); document.getElementById('count').value = n + ' item' + (n === 1 ? '' : 's'); document.getElementById('total').value = fmt(sum, 2) }
+        function deleteRow() { if (!selected) { alert("Select an item row first."); return; } deleteIbtLine(selected.querySelector(".row-delete")); }
+        function scheduleIbtAutoSave(row, delay = 600) {
+            if (IBT_READ_ONLY) return;
+            if (!row || !tbody.contains(row) || !row.querySelector('.code')?.value.trim()) return;
+            const previous = ibtSaveTimers.get(row);
+            if (previous) clearTimeout(previous);
+            const timer = setTimeout(() => {
+                ibtSaveTimers.delete(row);
+                saveIbtLine(row);
+            }, delay);
+            ibtSaveTimers.set(row, timer);
+        }
+        function flushIbtAutoSave(row) {
+            if (!row) return;
+            const timer = ibtSaveTimers.get(row);
+            if (timer) clearTimeout(timer);
+            ibtSaveTimers.delete(row);
+            scheduleIbtAutoSave(row, 0);
+        }
+        function saveIbtLine(row) {
+            if (!row) return Promise.resolve(false);
+            const previous = ibtSaveQueues.get(row) || Promise.resolve(true);
+            const next = previous.catch(() => false).then(() => saveIbtLineNow(row));
+            ibtSaveQueues.set(row, next);
+            return next;
+        }
+        async function saveIbtLineNow(row) {
+            if (IBT_READ_ONLY) return false;
+            if (!row || !tbody.contains(row)) return false;
+            const value = cls => row.querySelector('.' + cls)?.value ?? '';
+            const itemCode = value('code').trim();
+            const storeFrom = document.getElementById('from').value;
+            const storeTo = document.getElementById('to').value;
+            const periodOption = document.getElementById('period').selectedOptions[0];
+            if (!itemCode) return false;
+            if (!storeFrom || !storeTo || storeFrom === storeTo || !periodOption) {
+                setFilterStatus('Select a financial period and two different stores before saving IBT lines.');
+                return false;
+            }
+            const periodNumber = String(periodOption.dataset.periodNumber || periodOption.value.split('|').pop() || '').match(/\d+/)?.[0] || '';
+            const revision = Number(row.dataset.revision || 0);
+            const qty = Number(value('qty')) || 0;
+            if (!(qty > 0)) { setFilterStatus(`${itemCode}: Enter a quantity greater than zero before saving.`); return false; }
+            const periodQty = Number(value('period')) || 0;
+            const unitCost = Number(value('cost')) || 0;
+            const increase = qty * unitCost * (Number(value('pct')) || 0) / 100;
+            if (!validateIbtDate(row.querySelector('.date'))) {
+                setFilterStatus(`${itemCode}: ${row.querySelector('.date').validationMessage}`);
+                return false;
+            }
+            const dateValue = value('date');
+            const payload = {
+                id: Number(row.dataset.journalId || 0),
+                period: periodNumber,
+                periodEndDate: periodOption.dataset.endDate || '',
+                isCurrentPeriod: periodOption.dataset.isCurrent === 'true',
+                storeFrom, storeTo,
+                itemCode,
+                description: value('desc'),
+                reference: value('reference').trim() || todayReference,
+                quantity: qty,
+                periodQty,
+                unitCost,
+                contraAccount: value('account').trim(),
+                date: dateValue,
+                costIncrease: increase
+            };
+            if (!payload.reference) {
+                setFilterStatus(`${itemCode}: Reference is required before saving.`);
+                return false;
+            }
+            row.dataset.saving = 'true';
+            const saveButton = document.querySelector('.footer .btn[onclick="saveSelectedLine()"]');
+            try {
+                const headers = apiHeaders({
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                });
+                const response = await API_HOST.apiFetch(`${API_BASE}/ibt/pending-lines/line`, {
+                    method: 'POST', headers, credentials: 'same-origin', body: JSON.stringify(payload)
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || result?.success === false) throw new Error(result.message || result.error || `Save failed (${response.status})`);
+                const id = result?.data?.id ?? result?.id ?? result?.journalId;
+                if (id) row.dataset.journalId = String(id);
+                row.dataset.savedRevision = String(revision);
+                row.style.background = '#edf8f2';
+                setFilterStatus(`${itemCode} automatically saved to pending IBT (Journal ${row.dataset.journalId || 'saved'}).`);
+                if (Number(row.dataset.revision || 0) !== revision) {
+                    row.dataset.saved = 'false';
+                    scheduleIbtAutoSave(row, 0);
+                } else row.dataset.saved = 'true';
+                return true;
+            } catch (error) {
+                console.error('IBT auto-save failed:', error);
+                row.dataset.saved = 'false';
+                setFilterStatus(`Auto-save failed for ${itemCode}: ${error.message}`);
+                return false;
+            } finally {
+                delete row.dataset.saving;
+                if (saveButton) saveButton.disabled = false;
+            }
+        }
+        const ibtConfirmOverlay = document.getElementById('ibtConfirmOverlay');
+        const ibtConfirmTitle = document.getElementById('ibtConfirmTitle');
+        const ibtConfirmMessage = document.getElementById('ibtConfirmMessage');
+        const ibtConfirmOk = document.getElementById('ibtConfirmOk');
+        const ibtConfirmCancel = document.getElementById('ibtConfirmCancel');
+        let ibtConfirmResolver = null;
+        let ibtConfirmPreviousFocus = null;
+        function showIbtConfirm(title, message, okText = 'Continue', showCancel = true) {
+            ibtConfirmTitle.textContent = title || 'Confirm action';
+            ibtConfirmMessage.textContent = message || '';
+            ibtConfirmOk.textContent = okText;
+            ibtConfirmCancel.style.display = showCancel ? '' : 'none';
+            ibtConfirmPreviousFocus = document.activeElement;
+            ibtConfirmOverlay.classList.add('show');
+            ibtConfirmOverlay.setAttribute('aria-hidden', 'false');
+            ibtConfirmOk.focus();
+            return new Promise(resolve => { ibtConfirmResolver = resolve; });
+        }
+        function finishIbtConfirm(value) {
+            ibtConfirmOverlay.classList.remove('show');
+            ibtConfirmOverlay.setAttribute('aria-hidden', 'true');
+            if (ibtConfirmResolver) { ibtConfirmResolver(value); ibtConfirmResolver = null; }
+            if (ibtConfirmPreviousFocus?.focus) ibtConfirmPreviousFocus.focus();
+        }
+        ibtConfirmOk.addEventListener('click', () => finishIbtConfirm(true));
+        ibtConfirmCancel.addEventListener('click', () => finishIbtConfirm(false));
+        ibtConfirmOverlay.addEventListener('click', event => { if (event.target === ibtConfirmOverlay) finishIbtConfirm(false); });
+        document.addEventListener('keydown', event => {
+            if (!ibtConfirmOverlay.classList.contains('show')) return;
+            if (event.key === 'Escape') { event.preventDefault(); finishIbtConfirm(false); }
+            else if (event.key === 'Enter') { event.preventDefault(); finishIbtConfirm(true); }
+        });
+
+        async function deleteIbtLine(button) {
+            if (IBT_READ_ONLY) { setFilterStatus("Deletion is disabled during read-only acceptance testing."); return; }
+            const row = button?.closest('tr');
+            if (!row) return;
+            const itemCode = row.querySelector('.code')?.value?.trim() || 'this item';
+            if (!row.querySelector('.code').value.trim() && !row.dataset.journalId) { row.remove(); selected = null; ensureDefaultRow(); calculate(); updateIbtFilterLock(); return; }
+            const confirmed = await showIbtConfirm(
+                'Delete pending IBT line',
+                `Delete ${itemCode} from this pending IBT batch? This will also remove its pending journal record.`,
+                'Delete'
+            );
+            if (!confirmed) return;
+
+            const timer = ibtSaveTimers.get(row);
+            if (timer) clearTimeout(timer);
+            ibtSaveTimers.delete(row);
+            button.disabled = true;
+            try {
+                await (ibtSaveQueues.get(row) || Promise.resolve());
+                const id = Number(row.dataset.journalId || 0);
+                if (id > 0) {
+                    const headers = apiHeaders({ 'Accept': 'application/json' });
+                    const response = await API_HOST.apiFetch(`${API_BASE}/ibt/pending-lines/${id}`, {
+                        method: 'DELETE', headers, credentials: 'same-origin'
+                    });
+                    const result = await response.json().catch(() => ({}));
+                    if (!response.ok || result?.success === false)
+                        throw new Error(result.message || result.error || `Delete failed (${response.status})`);
+                }
+                if (selected === row) selected = null;
+                row.remove();
+                ensureDefaultRow(); calculate();
+                updateIbtFilterLock();
+                setFilterStatus(`${itemCode} removed from the pending IBT batch.`);
+            } catch (error) {
+                console.error('IBT line deletion failed:', error);
+                button.disabled = false;
+                await showIbtConfirm('Delete failed', error.message, 'OK', false);
+            }
+        }
+
+        async function saveSelectedLine() {
+            if (!selected) { await showIbtConfirm('No line selected', 'Select an IBT line first.', 'OK', false); return; }
+            await saveIbtLine(selected);
+        }
+        async function postIbtBatch() {
+            if (IBT_READ_ONLY) { setFilterStatus("Posting is disabled during read-only acceptance testing."); return; }
+            const storeFrom = document.getElementById('from').value;
+            const storeTo = document.getElementById('to').value;
+            const deliveryFee = Number(document.getElementById('fee').value) || 0;
+            const rows = populatedRows();
+            const invalidDate = rows.find(row => !validateIbtDate(row.querySelector('.date')));
+            if (invalidDate) { await showIbtConfirm('Invalid transaction date', invalidDate.querySelector('.date').validationMessage, 'OK', false); return; }
+            if (rows.some(row => !(Number(row.querySelector(".qty").value) > 0))) { await showIbtConfirm("Invalid quantity", "Every line must have a quantity greater than zero.", "OK", false); return; }
+            if (!storeFrom || !storeTo || storeFrom === storeTo) { await showIbtConfirm('Stores required', 'Select two different stores before posting.', 'OK', false); return; }
+            if (!rows.length) { await showIbtConfirm('Nothing to post', 'There are no IBT lines to post.', 'OK', false); return; }
+            if (deliveryFee < 0) { await showIbtConfirm('Invalid delivery fee', 'Delivery fee cannot be negative.', 'OK', false); return; }
+            const confirmed = await showIbtConfirm('Post IBT batch', `You are about to post ${rows.length} IBT line(s) from ${storeFrom} to ${storeTo}.\nDelivery fee: R ${deliveryFee.toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.\nDelivery fee will be allocated proportionally across the items. This action cannot be reversed. Continue?`, 'Post batch');
+            if (!confirmed) return;
+
+            const button = document.getElementById('postIbtButton');
+            button.disabled = true;
+            showPageLoading('Saving pending lines and posting IBT batch...');
+            try {
+                // Flush every line to the pending journal before asking the API to post.
+                const saved = await Promise.all(rows.map(row => saveIbtLine(row)));
+                if (saved.some(x => !x)) throw new Error('One or more lines could not be saved. Correct the errors before posting.');
+
+                const headers = apiHeaders({
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                });
+                const response = await API_HOST.apiFetch(`${API_BASE}/ibt/post-batch`, {
+                    method: 'POST', headers, credentials: 'same-origin',
+                    body: JSON.stringify({ storeFrom, storeTo, deliveryFee, lineIds: rows.map(row => Number(row.dataset.journalId)), batchReference: document.getElementById('batchRef').value.trim() })
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok || result?.success === false) throw new Error(result.message || result.error || `Posting failed (${response.status})`);
+
+                tbody.innerHTML = '';
+                selected = null;
+                document.getElementById('batchRef').value = '';
+                document.getElementById('fee').value = '0.00';
+                ensureDefaultRow(); calculate(); updateIbtFilterLock();
+                const successMessage = `IBT batch ${result.batchNumber} posted successfully. ${result.lineCount} line(s), value R ${Number(result.totalValue || 0).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}, delivery R ${Number(result.deliveryFee || 0).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}, landed value R ${Number(result.landedValue || 0).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.`;
+                setFilterStatus(successMessage);
+                // Hide the blocking page loader before opening the result dialog.
+                hidePageLoading();
+                await showIbtConfirm('Posting completed', successMessage, 'OK', false);
+            } catch (error) {
+                console.error('IBT posting failed:', error);
+                setFilterStatus(`IBT posting failed: ${error.message}`);
+                // Errors must be shown after the loading overlay is removed.
+                hidePageLoading();
+                await showIbtConfirm('IBT posting failed', error.message, 'OK', false);
+            } finally {
+                button.disabled = false;
+                hidePageLoading();
+            }
+        }
+        function settings() { alert('IBT batch settings will be configured here.') }
+        async function cancelBatch() { if (populatedRows().length && !(await showIbtConfirm('Cancel IBT batch', 'Clear all IBT lines from this screen? Pending journal lines already saved will remain pending.', 'Clear batch'))) return; tbody.innerHTML = ''; selected = null; document.getElementById('batchRef').value = ''; document.getElementById('fee').value = '0.00'; document.getElementById('status').textContent = 'Batch cleared'; ensureDefaultRow(); calculate(); updateIbtFilterLock(); }
+        document.getElementById('from').addEventListener('change', () => document.querySelectorAll('tbody tr').forEach(r => r.cells[3].querySelector('input').value = document.getElementById('from').value));
+        document.getElementById('to').addEventListener('change', () => document.querySelectorAll('tbody tr').forEach(r => r.cells[4].querySelector('input').value = document.getElementById('to').value));
+        document.getElementById('from').addEventListener('change', () => { if (document.getElementById('from').value && document.getElementById('from').value === document.getElementById('to').value) setFilterStatus('Warning: Store From and Store To are the same.'); });
+        document.getElementById('to').addEventListener('change', () => { if (document.getElementById('from').value && document.getElementById('from').value === document.getElementById('to').value) setFilterStatus('Warning: Store From and Store To are the same.'); });
+        document.getElementById('from').addEventListener('change', () => { if (!populatedRows().length) loadPendingIbtBatch(); });
+        document.getElementById('to').addEventListener('change', () => { if (!populatedRows().length) loadPendingIbtBatch(); });
+        document.getElementById('period').addEventListener('change', () => { [...tbody.rows].forEach(row => applyIbtDateBounds(row, !row.querySelector('.code').value.trim() && !row.dataset.journalId)); });
+        const gridElement = document.querySelector('.grid');
+        gridElement?.addEventListener('click', e => { if (e.target === gridElement) gridElement.focus(); });
+        // Capture keyboard shortcuts at window level so the BackOffice host and
+        // nested controls cannot consume Enter before the IBT page sees it.
+        window.addEventListener('keydown', e => {
+            if (ibtConfirmOverlay.classList.contains('show')) return;
+            const lookup = document.getElementById('itemLookupModal');
+            if (lookup?.classList.contains('show')) {
+                if (e.key === 'Escape') {
+                    e.preventDefault(); e.stopImmediatePropagation(); closeIbtItemLookup();
+                }
+                return;
+            }
+
+            const isEnter = e.key === 'Enter' || e.code === 'NumpadEnter' || e.keyCode === 13;
+            if (isEnter && !e.repeat) {
+                const target = e.target instanceof Element ? e.target : null;
+                const rowFromFocus = target?.closest('#rows tr');
+                const activeRow = rowFromFocus && tbody.contains(rowFromFocus) ? rowFromFocus :
+                    (selected && tbody.contains(selected) ? selected : null);
+                const focusIsInGrid = !!(target && (gridElement?.contains(target) || tbody.contains(target)));
+
+                // Enter in the grid, or Enter when no batch line exists, always
+                // opens item lookup. A populated row advances to a new line.
+                if (focusIsInGrid || !populatedRows().length && target === document.body) {
+                    e.preventDefault(); e.stopImmediatePropagation();
+                    let targetRow = activeRow;
+                    if (!targetRow || targetRow.querySelector('.code')?.value.trim()) {
+                        targetRow = [...tbody.rows].find(r => !r.querySelector('.code').value.trim()) || addRow(false);
+                    } else {
+                        selectRow(targetRow);
+                    }
+                    openIbtItemLookup(targetRow);
+                    return;
+                }
+            }
+
+            if (e.key === 'F2') { e.preventDefault(); e.stopImmediatePropagation(); const row = [...tbody.rows].find(r => !r.querySelector('.code').value.trim()) || addRow(false); openIbtItemLookup(row); }
+            if (e.key === 'F3') { e.preventDefault(); settings(); }
+            if (e.key === 'F6') { e.preventDefault(); print(); }
+            if (e.key === 'Delete' && selected && !(e.target instanceof HTMLInputElement && !e.target.readOnly)) { e.preventDefault(); deleteRow(); }
+            if (e.key === 'Escape') { e.preventDefault(); cancelBatch(); }
+        }, true);
+        document.getElementById('itemLookupModal').addEventListener('click', e => { if (e.target.id === 'itemLookupModal') closeIbtItemLookup(); });
+        document.getElementById("postIbtButton").disabled = IBT_READ_ONLY;
+        ensureDefaultRow(); calculate(); updateIbtFilterLock(); loadIbtFilters();</script>
+</body>
+</html>

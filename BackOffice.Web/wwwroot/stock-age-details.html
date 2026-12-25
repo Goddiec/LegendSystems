@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IQora ERP | Stock Age Details</title>
+    <style>
+        :root {
+            --navy: #183653;
+            --navy2: #274e70;
+            --gold: #c69a42;
+            --bg: #f3f5f8;
+            --line: #dce3eb;
+            --text: #293849;
+            --muted: #748295;
+            --shadow: 0 2px 8px rgba(24,54,83,.07)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden
+        }
+
+        body {
+            background: var(--bg);
+            font: 13px 'Segoe UI',Arial,sans-serif;
+            color: var(--text)
+        }
+
+        .page {
+            width: 100%;
+            height: 100dvh;
+            max-width: 1800px;
+            margin: 0 auto;
+            padding: 12px 18px;
+            display: flex;
+            flex-direction: column;
+            min-height: 0
+        }
+
+        .titlebar, .panel {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            box-shadow: var(--shadow)
+        }
+
+        .titlebar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px
+        }
+
+            .titlebar h1 {
+                margin: 0;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 17px
+            }
+
+        .subtitle {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .btn {
+            display: inline-block;
+            border: 1px solid #cfd8e2;
+            background: #fff;
+            color: #34465a;
+            border-radius: 5px;
+            padding: 8px 12px;
+            text-decoration: none;
+            font: 600 11px 'Segoe UI';
+            cursor: pointer
+        }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: #fff
+            }
+
+        .goldline {
+            height: 3px;
+            flex: 0 0 3px;
+            background: var(--gold);
+            border-radius: 3px;
+            margin: 8px 2px 10px
+        }
+
+        .panel {
+            overflow: hidden;
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column
+        }
+
+        .panelhead {
+            padding: 13px 15px;
+            border-bottom: 1px solid #e9eef3
+        }
+
+        .ptitle {
+            font-size: 13px;
+            font-weight: 750;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .psub {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 4px
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            align-items: end;
+            flex-wrap: wrap;
+            padding: 13px 15px;
+            border-bottom: 1px solid #e9eef3
+        }
+
+        .field label {
+            display: block;
+            font-size: 9px;
+            font-weight: 700;
+            color: #718096;
+            margin-bottom: 4px;
+            text-transform: uppercase
+        }
+
+        .field input, .field select {
+            height: 36px;
+            min-width: 220px;
+            border: 1px solid #ccd6e1;
+            border-radius: 5px;
+            background: #fff;
+            padding: 5px 9px;
+            color: #34465a;
+            font: 11px 'Segoe UI'
+        }
+
+        .summary {
+            display: flex;
+            gap: 22px;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 11px 15px;
+            background: #fbfcfd;
+            border-bottom: 1px solid #e9eef3;
+            font-size: 10px;
+            color: var(--muted)
+        }
+
+            .summary strong {
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 12px;
+                margin-left: 4px
+            }
+
+        .status {
+            padding: 7px 15px;
+            color: var(--muted);
+            font-size: 10px;
+            flex: 0 0 auto
+        }
+
+            .status.error {
+                color: #c34d4d
+            }
+
+        .table-wrap {
+            flex: 1;
+            min-height: 0;
+            overflow: auto;
+            max-height: none;
+            scrollbar-width: thin;
+            scrollbar-color: #9aa8b8 #eef2f6
+        }
+
+            .table-wrap::-webkit-scrollbar {
+                width: 10px;
+                height: 10px
+            }
+
+            .table-wrap::-webkit-scrollbar-track {
+                background: #eef2f6;
+                border-radius: 8px
+            }
+
+            .table-wrap::-webkit-scrollbar-thumb {
+                background: #9aa8b8;
+                border: 2px solid #eef2f6;
+                border-radius: 8px
+            }
+
+                .table-wrap::-webkit-scrollbar-thumb:hover {
+                    background: #718096
+                }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px
+        }
+
+        th {
+            text-align: left;
+            position: sticky;
+            top: 0;
+            background: #f7f9fb;
+            color: #718096;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: .35px;
+            padding: 8px 10px;
+            white-space: nowrap;
+            border-bottom: 1px solid #e9eef3;
+            z-index: 1
+        }
+
+        td {
+            padding: 7px 10px;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 10px
+        }
+
+        tfoot td {
+            position: sticky;
+            bottom: 0;
+            background: #f2f6fa;
+            border-top: 2px solid #cbd6e2;
+            font-weight: 750;
+            color: light-dark(var(--erp-text), var(--navy));
+            z-index: 2
+        }
+
+        tbody tr:hover td {
+            background: #fafbfd
+        }
+
+        .num {
+            text-align: right;
+            font-variant-numeric: tabular-nums
+        }
+
+        .empty {
+            padding: 44px 18px;
+            text-align: center;
+            color: var(--muted)
+        }
+
+            .empty strong {
+                display: block;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 13px;
+                margin-bottom: 6px
+            }
+
+        .hidden {
+            display: none
+        }
+
+        .panelhead {
+            flex: 0 0 auto
+        }
+
+        .filters, .summary {
+            flex: 0 0 auto
+        }
+
+        .panel > .filters:last-child {
+            padding-top: 8px;
+            padding-bottom: 8px
+        }
+
+        @media(max-width:620px) {
+            .page {
+                padding: 7px
+            }
+
+            .titlebar {
+                align-items: flex-start;
+                flex-direction: column;
+                padding: 9px 11px
+            }
+
+            .field {
+                flex: 1
+            }
+
+                .field input, .field select {
+                    width: 100%;
+                    min-width: 0
+                }
+
+            .summary {
+                gap: 10px;
+                padding: 8px 10px
+            }
+
+            .panelhead {
+                padding: 9px 11px
+            }
+
+            .filters {
+                padding: 9px 11px
+            }
+
+            .table-wrap table {
+                min-width: 900px
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+</head>
+<body>
+    <main class="page">
+        <header class="titlebar"><div><h1>STOCK AGE DETAILS</h1><div class="subtitle">Inventory items grouped by stock age · Stock values shown in ZAR</div></div><a class="btn" href="products-dashboard.html">← Back to Products Dashboard</a></header>
+        <div class="goldline"></div>
+        <section class="panel">
+            <div class="panelhead"><div class="ptitle" id="bucketTitle">Stock Age Items</div><div class="psub" id="bucketSubtitle">Items within the selected stock-age range</div></div>
+            <div class="filters">
+                <div class="field"><label for="storeFilter">Branch / Store</label><select id="storeFilter"><option value="ALL">All Stores</option></select></div>
+                <div class="field"><label for="searchItems">Search Items</label><input id="searchItems" type="search" placeholder="Item code or description"></div>
+                <button class="btn primary" id="refreshBtn" type="button">Refresh</button>
+            </div>
+            <div class="summary"><span>Total records <strong id="recordCount">0</strong></span><span>Total quantity <strong id="totalQtySummary">0</strong></span><span>Total stock value <strong id="stockValue">R0.00</strong></span><span>Scope <strong id="scopeLabel">All Stores</strong></span></div>
+            <div class="status" id="status" role="status" aria-live="polite">Loading stock age details...</div>
+            <div class="table-wrap" id="tableWrap"><table><thead><tr><th>Item Code</th><th>Description</th><th>Store Code</th><th>Store Description</th><th class="num">Quantity On Hand</th><th class="num">Stock Value (ZAR)</th><th class="num">Age (Days)</th><th>Last Purchase Date</th></tr></thead><tbody id="stockAgeRows"></tbody><tfoot><tr><td colspan="4">TOTALS (all matching records)</td><td class="num" id="totalQty">0</td><td class="num" id="totalStockValue">R0.00</td><td colspan="2"></td></tr></tfoot></table></div>
+            <div class="empty hidden" id="emptyState"><strong>No stock items found</strong>No items match this stock-age range and selected store.</div>
+            <div class="filters" style="justify-content:space-between;border-top:1px solid #e9eef3;border-bottom:0">
+                <div class="psub" id="pageInfo">Page 1 of 1</div>
+                <div style="display:flex;gap:8px;align-items:center"><button class="btn" id="prevPage" type="button">← Previous</button><button class="btn" id="nextPage" type="button">Next →</button></div>
+            </div>
+        </section>
+    </main>
+    <script>
+        (() => {
+            'use strict';
+            const $ = id => document.getElementById(id);
+            const params = new URLSearchParams(window.location.search);
+            const bucketMap = {
+                '0-30': { api: '0-30', title: '0–30 Days', description: 'Items purchased within the last 30 days' },
+                '31-60': { api: '31-60', title: '31–60 Days', description: 'Items purchased 31 to 60 days ago' },
+                '61-90': { api: '61-90', title: '61–90 Days', description: 'Items purchased 61 to 90 days ago' },
+                '91-180': { api: '91-180', title: '91–180 Days', description: 'Items purchased 91 to 180 days ago' },
+                '180-plus': { api: '180+', title: '180+ Days', description: 'Items purchased more than 180 days ago, or with no purchase date' }
+            };
+            const bucketKey = params.get('bucket') || '0-30';
+            const bucket = bucketMap[bucketKey] || bucketMap['0-30'];
+            const requestedStore = params.get('store') || 'ALL';
+            const API_HOST = window.parent && window.parent !== window ? window.parent : window;
+            const API_ROOT = typeof API_HOST.apiUrl === 'function' ? API_HOST.apiUrl('api').replace(/\/+$/, '') : '';
+            let allRows = [];
+            let requestVersion = 0;
+            let currentPage = 1;
+            let totalPages = 1;
+            $('bucketTitle').textContent = bucket.title + ' — Stock Age Details';
+            $('bucketSubtitle').textContent = bucket.description;
+            document.title = 'IQora ERP | ' + bucket.title + ' Stock Age';
+
+            function setStatus(message, error = false) { $('status').textContent = message; $('status').classList.toggle('error', error); }
+            function money(value) { const n = Number(value); return 'R' + (Number.isFinite(n) ? n : 0).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+            function qty(value) { const n = Number(value); return (Number.isFinite(n) ? n : 0).toLocaleString('en-ZA', { maximumFractionDigits: 3 }); }
+            function safe(value) { return String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
+            async function apiRequest(url, options = {}) {
+                if (!API_ROOT) throw new Error('Central API configuration was not found. Ensure api-config.js is loaded in BackOffice.');
+                if (typeof API_HOST.getApiHeaders !== 'function') throw new Error('Central API headers were not found. Please reload BackOffice.');
+                const headers = API_HOST.getApiHeaders({ Accept: 'application/json', ...(options.body ? { 'Content-Type': 'application/json' } : {}), ...(options.headers || {}) });
+                const response = await window.backOfficeFetch(url, { ...options, headers, cache: 'no-store' });
+                const raw = await response.text(); let result = {}; try { result = raw ? JSON.parse(raw) : {}; } catch { result = { message: raw }; }
+                if (!response.ok) throw new Error(result.message || result.title || `API request failed (${response.status}).`);
+                return result;
+            }
+            async function loadStores() {
+                const select = $('storeFilter');
+                try {
+                    const result = await apiRequest(`${API_ROOT}/stores`, { method: 'GET' });
+                    const stores = Array.isArray(result?.data) ? result.data : [];
+                    select.innerHTML = '<option value="ALL">All Stores</option>' + stores.map(store => {
+                        const code = String(store.code ?? store.Code ?? '');
+                        const alias = String(store.alias ?? store.Alias ?? '').trim();
+                        const description = String(store.description ?? store.Description ?? '').trim();
+                        const name = alias || description;
+                        const label = name ? `${code} - ${name}` : code;
+                        return `<option value="${safe(code)}">${safe(label)}</option>`;
+                    }).join('');
+                    if (requestedStore && requestedStore.toUpperCase() !== 'ALL' && [...select.options].some(o => o.value === requestedStore)) select.value = requestedStore;
+                    else select.value = 'ALL';
+                } catch (error) {
+                    select.innerHTML = '<option value="ALL">All Stores</option>';
+                    setStatus(error.message || 'Unable to load stores.', true);
+                }
+            }
+            function renderRows() {
+                const rows = allRows;
+                $('stockAgeRows').innerHTML = rows.map(row => `<tr><td>${safe(row.itemCode)}</td><td>${safe(row.description)}</td><td>${safe(row.storeCode)}</td><td>${safe(row.storeDescription || 'Store description unavailable')}</td><td class="num">${qty(row.qtyOnHand)}</td><td class="num">${money(row.stockValue)}</td><td class="num">${Number(row.ageDays) >= 9999 ? 'N/A' : qty(row.ageDays)}</td><td>${row.lastPurchDate ? new Date(row.lastPurchDate).toLocaleDateString('en-ZA') : 'No purchase date'}</td></tr>`).join('');
+                $('recordCount').textContent = (window.stockAgeTotalRows || 0).toLocaleString('en-ZA');
+                $('stockValue').textContent = money(window.stockAgeTotalValue || 0);
+                $('totalQtySummary').textContent = qty(window.stockAgeTotalQty || 0);
+                $('totalQty').textContent = qty(window.stockAgeTotalQty || 0);
+                $('totalStockValue').textContent = money(window.stockAgeTotalValue || 0);
+                $('scopeLabel').textContent = $('storeFilter').value === 'ALL' ? 'All Stores' : $('storeFilter').selectedOptions[0]?.textContent || $('storeFilter').value;
+                $('emptyState').classList.toggle('hidden', (window.stockAgeTotalRows || 0) > 0);
+                $('tableWrap').classList.toggle('hidden', (window.stockAgeTotalRows || 0) === 0);
+                $('pageInfo').textContent = `Page ${currentPage} of ${totalPages} · Showing ${rows.length} records per page`;
+                $('prevPage').disabled = currentPage <= 1;
+                $('nextPage').disabled = currentPage >= totalPages;
+            }
+            async function loadDetails() {
+                const version = ++requestVersion;
+                const storeCode = $('storeFilter').value === 'ALL' ? '' : $('storeFilter').value;
+                setStatus('Loading stock age items...'); $('stockAgeRows').innerHTML = ''; $('emptyState').classList.add('hidden'); $('tableWrap').classList.remove('hidden');
+                try {
+                    const result = await apiRequest(`${API_ROOT}/procurement/stock-age-details`, { method: 'POST', body: JSON.stringify({ bucket: bucket.api, storeCode, page: currentPage, search: $('searchItems').value.trim() }) });
+                    if (version !== requestVersion) return;
+                    allRows = Array.isArray(result?.rows) ? result.rows : (Array.isArray(result?.data?.rows) ? result.data.rows : []);
+                    const data = result?.data ?? result;
+                    currentPage = Number(data.page) || 1; totalPages = Math.max(1, Number(data.totalPages) || 1);
+                    window.stockAgeTotalRows = Number(data.totalRows) || 0;
+                    window.stockAgeTotalQty = Number(data.totalQty) || 0;
+                    window.stockAgeTotalValue = Number(data.totalStockValue) || 0;
+                    renderRows();
+                    setStatus(`${window.stockAgeTotalRows.toLocaleString('en-ZA')} matching records found. Showing page ${currentPage} of ${totalPages}.`);
+                } catch (error) {
+                    if (version !== requestVersion) return;
+                    allRows = []; window.stockAgeTotalRows = 0; window.stockAgeTotalQty = 0; window.stockAgeTotalValue = 0; renderRows(); setStatus(error.message || 'Unable to load stock age details.', true);
+                }
+            }
+            $('storeFilter').addEventListener('change', () => { currentPage = 1; loadDetails(); });
+            let searchTimer;
+            $('searchItems').addEventListener('input', () => { currentPage = 1; clearTimeout(searchTimer); searchTimer = setTimeout(loadDetails, 300); });
+            $('prevPage').addEventListener('click', () => { if (currentPage > 1) { currentPage--; loadDetails(); } });
+            $('nextPage').addEventListener('click', () => { if (currentPage < totalPages) { currentPage++; loadDetails(); } });
+            $('refreshBtn').addEventListener('click', () => { currentPage = 1; loadDetails(); });
+            (async () => { await loadStores(); await loadDetails(); })();
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IQora ERP | Document Conversion</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --gold: #c99535;
+            --page: #f1f4f8;
+            --border: #e2e8f0;
+            --muted: #718096;
+            --text: #1e293b
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden
+        }
+
+        body {
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text);
+            background: var(--page)
+        }
+
+        .page {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 13px
+        }
+
+        .header {
+            position: relative;
+            flex: 0 0 auto;
+            padding: 24px 17px 12px;
+            min-height: 68px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: 0 2px 9px #10213b0b;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 20px;
+            font-weight: 750
+        }
+
+            .header:before {
+                content: "SALES & CUSTOMER PROCESSING";
+                position: absolute;
+                top: 9px;
+                left: 17px;
+                color: var(--gold);
+                font-size: 9px;
+                font-weight: 800;
+                letter-spacing: 1.6px
+            }
+
+            .header small {
+                display: block;
+                margin-top: 3px;
+                color: var(--muted);
+                font-size: 10px;
+                font-weight: 500
+            }
+
+        .context {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 9px;
+            padding: 11px 13px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--gold);
+            border-radius: 9px
+        }
+
+        .context-label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 650
+        }
+
+        .context-value {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: #243653;
+            font-size: 12px;
+            font-weight: 700
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 11px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px
+        }
+
+        .selected-doc {
+            flex: 1;
+            min-width: 0
+        }
+
+        .convert-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 190px
+        }
+
+            .convert-field label {
+                color: var(--muted);
+                font-size: 10px;
+                font-weight: 650
+            }
+
+            .convert-field select {
+                height: 32px;
+                min-width: 190px;
+                padding: 0 9px;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                background: #fff;
+                color: light-dark(var(--erp-text), var(--navy));
+                font: 650 11px "Segoe UI",Arial
+            }
+
+        .selected-doc span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 4px
+        }
+
+        .selected-doc strong {
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 12px
+        }
+
+        .btn {
+            height: 32px;
+            padding: 0 13px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #f4f6f9;
+            color: #34445b;
+            font: 650 11px "Segoe UI",Arial,sans-serif;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+            .btn:hover {
+                background: #eaf0f7
+            }
+
+            .btn.primary {
+                background: var(--navy);
+                color: white;
+                border-color: var(--navy)
+            }
+
+            .btn:disabled {
+                opacity: .45;
+                cursor: not-allowed
+            }
+
+        .table-card {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            min-height: 150px;
+            overflow: hidden;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px
+        }
+
+        .table-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 750
+        }
+
+            .table-heading small {
+                margin-left: 9px;
+                color: var(--muted);
+                font-weight: 500
+            }
+
+            .table-heading span:last-child {
+                color: var(--muted);
+                font-size: 10px;
+                font-weight: 500
+            }
+
+        .table-wrap {
+            flex: 1;
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+            font-size: 11px
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            padding: 9px 8px;
+            text-align: left;
+            background: #edf2f7;
+            color: light-dark(var(--erp-text), var(--navy));
+            border-bottom: 1px solid #cbd5e1;
+            white-space: nowrap
+        }
+
+        tbody td {
+            height: 36px;
+            padding: 6px 8px;
+            border-bottom: 1px solid #edf0f4;
+            color: #475569
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fafbfd
+        }
+
+        tbody tr:hover {
+            background: #f2f6fb
+        }
+
+        .num {
+            text-align: right
+        }
+
+        .qty-input {
+            width: 82px;
+            height: 27px;
+            text-align: right;
+            padding: 3px 6px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font: 11px "Segoe UI",Arial
+        }
+
+        .empty {
+            padding: 42px 15px;
+            text-align: center;
+            color: var(--muted);
+            line-height: 1.6
+        }
+
+            .empty strong {
+                display: block;
+                margin-bottom: 4px;
+                color: #34445b;
+                font-size: 12px
+            }
+
+        .summary {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+            padding: 9px 12px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px
+        }
+
+        .metric span {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 3px
+        }
+
+        .metric strong {
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 12px
+        }
+
+        .summary-note {
+            margin-left: auto;
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .footer {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 0 0 auto;
+            padding: 9px 10px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 9px
+        }
+
+            .footer .spacer {
+                flex: 1
+            }
+
+        .note {
+            color: var(--muted);
+            font-size: 10px;
+            margin-right: 0
+        }
+
+        .footer .action-btn {
+            width: 140px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10px
+        }
+
+        .lookup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(15,23,42,.58);
+            align-items: stretch;
+            justify-content: stretch;
+            padding: 0
+        }
+
+            .lookup-overlay.show {
+                display: flex
+            }
+
+        .lookup-dialog {
+
+
+            background: #fff;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: none
+        }
+
+            .lookup-dialog iframe {
+                display: block;
+
+                border: 0
+            }
+
+        @media(max-width:700px) {
+            .context {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+
+            .page {
+                padding: 8px
+            }
+
+            .footer {
+                flex-wrap: wrap
+            }
+
+                .footer .spacer {
+                    display: none
+                }
+
+            .summary-note {
+                margin-left: 0
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <main class="page">
+        <header class="header" id="pageHeader">DOCUMENT CONVERSION<small id="pageSubheading">Select a source document and choose the document type to create.</small></header>
+        <section class="context"><div><span class="context-label">Document Type</span><div class="context-value" id="currentType">Tax Invoice</div></div><div><span class="context-label">Current Document Number</span><div class="context-value" id="currentNumber">—</div></div><div><span class="context-label">Customer</span><div class="context-value" id="currentCustomer">—</div></div><div><span class="context-label">Store</span><div class="context-value" id="currentStore">—</div></div></section>
+        <section class="toolbar"><div class="selected-doc"><span id="selectedDocumentLabel">Selected Document</span><strong id="selectedQuotation">No document selected</strong></div><div class="convert-field"><label for="convertToType">Convert To</label><select id="convertToType"></select></div><button class="btn" id="searchButton" type="button">Search Documents</button><button class="btn" id="clearButton" type="button" disabled>Clear</button></section>
+        <section class="table-card"><div class="table-heading"><div>Document Items <small id="lineCount">0 items</small></div><span id="quantityHint">Enter the quantity to transfer</span></div><div class="table-wrap"><table><thead><tr><th style="width:38px"><input type="checkbox" id="selectAll" aria-label="Select all items" disabled></th><th>Item Code</th><th>Description</th><th class="num">Document Qty</th><th class="num">Previously Processed</th><th class="num">Outstanding Qty</th><th class="num">Transfer Now</th><th class="num">Unit Price</th><th class="num">Line Total</th></tr></thead><tbody id="itemRows"><tr><td colspan="9"><div class="empty"><strong>No document selected</strong>Click Search Documents and select a document. Its items will appear here.</div></td></tr></tbody></table></div></section>
+        <section class="summary"><div class="metric"><span>Selected items</span><strong id="selectedCount">0</strong></div><div class="metric"><span>Quantity to invoice</span><strong id="selectedQty">0.000</strong></div><div class="metric"><span>Selected value</span><strong id="selectedValue">R0.00</strong></div><div class="summary-note">Unselected quantities remain available on the source document for later processing.</div></section>
+        <footer class="footer"><span class="note">Only the selected quantities will be transferred to the new document.</span><span class="spacer"></span><button class="btn action-btn" id="closeButton" type="button">Close</button><button class="btn primary action-btn" id="linkButton" type="button" disabled>Link Selected Items</button></footer>
+    </main>
+    <div class="lookup-overlay" id="quotationLookupOverlay" aria-hidden="true"><div class="lookup-dialog erp-modal"><iframe id="quotationLookupFrame" title="Select Quotation" src="about:blank"></iframe></div></div>
+    <script>
+        (function () {
+            'use strict';
+
+            // Resolve the central BackOffice API configuration from this page,
+            // any ancestor iframe, or the opener.
+            function getCentralApiHost() {
+                let frame = window;
+                const visited = [];
+
+                while (frame && !visited.includes(frame)) {
+                    visited.push(frame);
+                    try {
+                        if (typeof frame.apiUrl === "function" &&
+                            typeof frame.getApiHeaders === "function") {
+                            return frame;
+                        }
+                        if (frame === frame.parent) break;
+                        frame = frame.parent;
+                    } catch (error) {
+                        break;
+                    }
+                }
+
+                try {
+                    const opener = window.opener;
+                    if (opener && typeof opener.apiUrl === "function" &&
+                        typeof opener.getApiHeaders === "function") {
+                        return opener;
+                    }
+                } catch (error) { }
+
+                throw new Error("Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening this page.");
+            }
+
+            const API_HOST = getCentralApiHost();
+
+            // Expose the central helpers to quotation_list.html, which is
+            // loaded as a child iframe from this document.
+            if (typeof window.apiUrl !== "function") {
+                window.apiUrl = endpoint => API_HOST.apiUrl(endpoint);
+            }
+            if (typeof window.getApiHeaders !== "function") {
+                window.getApiHeaders = extraHeaders =>
+                    API_HOST.getApiHeaders(extraHeaders || {});
+            }
+
+            const $ = id => document.getElementById(id); const params = new URLSearchParams(location.search); const money = n => 'R' + Number(n || 0).toFixed(2); let quotation = null; let items = [];
+            const sourceType = params.get('documentType') || 'Quotation';
+            const conversionOptions = {
+                'Tax Invoice': ['Tax Invoice'],
+                'Credit Note': ['Credit Note'],
+                'Sales Order': ['Sales Order'],
+                'Quotation': []
+            };
+            const targets = conversionOptions[sourceType] || [];
+            const lookupType = sourceType === 'Tax Invoice' ? 'Quotation' : sourceType === 'Credit Note' ? 'Tax Invoice' : sourceType === 'Sales Order' ? 'Quotation' : 'Quotation';
+            $('currentType').textContent = sourceType; $('currentNumber').textContent = params.get('documentNumber') || '—'; $('currentCustomer').textContent = params.get('customerName') || params.get('customerCode') || '—'; $('currentStore').textContent = params.get('storeCode') || '—';
+            $('pageHeader').childNodes[0].textContent = sourceType.toUpperCase() + ' CONVERSION';
+            $('pageSubheading').textContent = targets.length ? 'Choose the destination document type and select the ' + sourceType + ' items to transfer.' : 'No conversion is available from ' + sourceType + '.';
+            $('convertToType').innerHTML = targets.length ? targets.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join('') : '<option value="">No available conversion</option>';
+            $('convertToType').disabled = !targets.length; $('searchButton').disabled = !targets.length;
+            $('selectedDocumentLabel').textContent = 'Selected ' + lookupType;
+            $('quantityHint').textContent = 'Enter the quantity to transfer to ' + (targets[0] || 'the new document');
+            $('convertToType').addEventListener('change', () => { $('quantityHint').textContent = 'Enter the quantity to transfer to ' + $('convertToType').value });
+            function close() { if (window.parent && window.parent !== window) window.parent.postMessage({ type: 'invoice-link:close' }, '*'); else window.close() }
+            function closeLookup() { const overlay = $('quotationLookupOverlay'); overlay.classList.remove('show'); overlay.setAttribute('aria-hidden', 'true'); $('quotationLookupFrame').src = 'about:blank' }
+            function openLookup() { if (!targets.length) return; const overlay = $('quotationLookupOverlay'); const query = new URLSearchParams(params); query.set('sourceDocumentType', lookupType); query.set('targetDocumentType', sourceType); $('quotationLookupFrame').src = new URL('quotation_list.html?' + query.toString(), location.href).toString(); overlay.classList.add('show'); overlay.setAttribute('aria-hidden', 'false') }
+            function render() { const body = $('itemRows'); if (!quotation) { body.innerHTML = '<tr><td colspan="9"><div class="empty"><strong>No document selected</strong>Click Search Documents and select a document. Its items will appear here.</div></td></tr>'; return } if (!items.length) { body.innerHTML = '<tr><td colspan="9"><div class="empty"><strong>No items found</strong>The selected quotation has no item lines.</div></td></tr>'; return } body.innerHTML = items.map((x, i) => `<tr data-index="${i}"><td><input class="line-check" type="checkbox" ${Number(x.invoiceNow || 0) > 0 ? 'checked' : ''}></td><td>${esc(x.itemCode)}</td><td>${esc(x.description)}</td><td class="num">${fmt(x.quotedQty)}</td><td class="num">${fmt(x.previouslyInvoiced)}</td><td class="num">${fmt(x.outstandingQty)}</td><td class="num"><input class="qty-input" type="number" min="0" max="${Number(x.outstandingQty) || 0}" step="0.001" value="${Number(x.invoiceNow || 0)}"></td><td class="num">${money(x.unitPrice)}</td><td class="num line-total">${money((Number(x.invoiceNow) || 0) * (Number(x.unitPrice) || 0))}</td></tr>`).join(''); body.querySelectorAll('tr[data-index]').forEach(row => { const i = Number(row.dataset.index), check = row.querySelector('.line-check'), qty = row.querySelector('.qty-input'); check.addEventListener('change', () => { if (check.checked && Number(qty.value) <= 0) qty.value = items[i].outstandingQty; else if (!check.checked) qty.value = 0; items[i].invoiceNow = Number(qty.value); update() }); qty.addEventListener('input', () => { let v = Math.max(0, Math.min(Number(qty.value) || 0, Number(items[i].outstandingQty) || 0)); items[i].invoiceNow = v; check.checked = v > 0; row.querySelector('.line-total').textContent = money(v * Number(items[i].unitPrice || 0)); update() }) }); $('lineCount').textContent = items.length + ' items'; $('selectAll').disabled = !items.length; update() }
+            function update() { let count = 0, qty = 0, total = 0; items.forEach(x => { let q = Number(x.invoiceNow) || 0; if (q > 0) { count++; qty += q; total += q * (Number(x.unitPrice) || 0) } }); $('selectedCount').textContent = count; $('selectedQty').textContent = fmt(qty); $('selectedValue').textContent = money(total); $('linkButton').disabled = !quotation || count === 0; $('clearButton').disabled = !quotation }
+            function fmt(v) { return Number(v || 0).toFixed(3) } function esc(v) { return String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+            $('searchButton').addEventListener('click', openLookup); $('quotationLookupOverlay').addEventListener('mousedown', e => { if (e.target === $('quotationLookupOverlay')) closeLookup() });
+            $('clearButton').addEventListener('click', () => { quotation = null; items = []; $('selectedQuotation').textContent = 'No ' + lookupType.toLowerCase() + ' selected'; render(); update() }); $('selectAll').addEventListener('change', e => { items.forEach(x => x.invoiceNow = e.target.checked ? Number(x.outstandingQty) || 0 : 0); render() }); $('closeButton').addEventListener('click', close); $('linkButton').addEventListener('click', () => { const selected = items.filter(x => Number(x.invoiceNow) > 0); if (!selected.length) return; window.parent.postMessage({ type: 'invoice-link:selected-items', sourceDocumentType: lookupType, targetDocumentType: sourceType, sourceDocument: quotation, quotation, items: selected, destination: { documentNumber: params.get('documentNumber'), customerCode: params.get('customerCode'), storeCode: params.get('storeCode') } }, '*'); });
+            window.addEventListener('message', e => {
+                if (!e.data) return;
+                // Receive the selected quotation from the nested document lookup iframe.
+                if (e.data.type === 'quotation:selected') {
+                    console.info('[DocumentLink] Received source document selection', e.data);
+                    const selectedDocument = e.data.quotation || null;
+                    const selectedLines = Array.isArray(e.data.items) ? e.data.items : [];
+                    if (!selectedDocument || !selectedLines.length) { quotation = null; items = []; $('selectedQuotation').textContent = 'No document selected'; render(); update(); return; }
+                    quotation = selectedDocument;
+                    items = selectedLines.map(x => ({ ...x, invoiceNow: 0 }));
+                    $('selectedQuotation').textContent = quotation.documentNumber || quotation.quotationNumber || 'Selected ' + lookupType;
+                    render(); update(); closeLookup();
+                    console.info('[DocumentLink] Loaded ' + items.length + ' item lines into conversion page');
+                    return;
+                }
+                if (e.data.type === 'quotation:cancel') closeLookup();
+            }); document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('quotationLookupOverlay').classList.contains('show')) closeLookup(); else close() } });
+        })();
+    </script>
+</body>
+</html>

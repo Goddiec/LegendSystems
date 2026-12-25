@@ -1,0 +1,138 @@
+/* Report selectors are sized by the parent dialog from their intrinsic content. */
+html[data-report-selector] {
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: auto !important;
+    scrollbar-gutter: stable;
+    overscroll-behavior: contain;
+}
+
+html[data-report-selector] body {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    font-size: 13px !important;
+}
+
+[data-report-selector] body > :is(.page, .dialog, main),
+[data-report-selector] .page > :is(.dialog, .dialog-content, .workspace),
+[data-report-selector] .workspace > .content-card,
+[data-report-selector] :is(.content-card, .dialog, .dialog-content) > form {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    box-sizing: border-box;
+    border: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+[data-report-selector] body :is(.top-accent) { display: none !important; }
+
+[data-report-selector] :is(.header, .heading, .card-heading) {
+    position: sticky !important;
+    inset: 0 0 auto !important;
+    z-index: 2;
+    min-height: 44px !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 6px 44px 6px 16px !important;
+    border-top: 3px solid var(--erp-accent, #c9a348) !important;
+    background: var(--erp-surface, Canvas) !important;
+}
+
+[data-report-selector] :is(.header, .heading, .card-heading) :is(h1, .title) {
+    margin: 0 !important;
+    font-size: 14px !important;
+}
+
+[data-report-selector] :is(.header, .heading, .card-heading) :is(.close, .close-dialog, .close-button, .report-selector-close) {
+    position: absolute !important;
+    inset: 7px 12px auto auto !important;
+}
+
+.report-selector-close {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    line-height: 1;
+}
+
+[data-report-selector] body > form > .output { padding: 8px 16px; }
+
+[data-report-selector] :is(.grid, .fields, .form-grid) {
+    display: grid !important;
+    grid-template-columns: 110px minmax(0, 1fr) !important;
+    gap: 8px !important;
+    align-items: center;
+    margin: 0 !important;
+    padding: 8px 16px !important;
+}
+
+[data-report-selector] :is(.pair, .range) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    min-width: 0;
+}
+
+[data-report-selector] :is(select, input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="button"], [type="submit"])) {
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    min-width: 0 !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    font-size: 13px !important;
+}
+
+[data-report-selector] :is(.label, .field-label) { font-size: 13px !important; }
+
+[data-report-selector] :is(.checks, .form-note, .message, #statusMessage) {
+    position: static !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding-inline: 16px !important;
+}
+
+[data-report-selector] :is(.message, .form-note, #statusMessage):empty { display: none !important; }
+
+[data-report-selector] :is(.actions, .footer) {
+    position: sticky !important;
+    inset: auto 0 0 !important;
+    display: flex !important;
+    justify-content: flex-end;
+    gap: 8px !important;
+    z-index: 1;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 8px 16px !important;
+    background: var(--erp-surface, Canvas) !important;
+}
+
+[data-report-selector] :is(.actions, .footer) > :is(button, input[type="button"], input[type="submit"]) {
+    box-sizing: border-box;
+    width: 90px !important;
+    min-width: 0 !important;
+    height: 30px !important;
+    min-height: 30px !important;
+    font-size: 13px !important;
+    padding-block: 0 !important;
+}
+
+@media (max-width: 370px) {
+    [data-report-selector] :is(.grid, .fields, .form-grid) {
+        grid-template-columns: minmax(0, 1fr) !important;
+    }
+}

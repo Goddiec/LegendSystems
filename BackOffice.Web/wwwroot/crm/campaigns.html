@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaigns | CRM</title>
+    <link rel="stylesheet" href="campaigns.css">
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="../css/erp-modal.css">
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <div>
+                <div class="eyebrow">CRM / MARKETING</div>
+                <h1>Campaigns</h1>
+                <p class="subtitle">Create, manage and measure campaigns across your customer channels.</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-light" id="exportBtn">Export CSV</button>
+                <button class="btn btn-primary" id="newCampaignBtn"><span>＋</span> New Campaign</button>
+            </div>
+        </header>
+
+        <section class="kpi-grid">
+            <article class="kpi-card"><div class="kpi-top"><span>Total campaigns</span><span class="kpi-icon blue">▤</span></div><strong id="totalCampaigns">0</strong><small>Across all campaign statuses</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Active campaigns</span><span class="kpi-icon green">◉</span></div><strong id="activeCampaigns">0</strong><small>Currently running</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Total reach</span><span class="kpi-icon purple">◎</span></div><strong id="totalReach">0</strong><small>Contacts targeted</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Conversion rate</span><span class="kpi-icon orange">↗</span></div><strong id="conversionRate">0%</strong><small>Conversions from reached contacts</small></article>
+        </section>
+
+        <section class="overview-grid">
+            <article class="panel performance-panel">
+                <div class="panel-heading"><div><h2>Campaign performance</h2><p>Engagement and conversion by campaign</p></div><span class="period-label">Campaign overview</span></div>
+                <div class="performance-chart" id="performanceChart"></div>
+                <div class="chart-legend"><span><i class="reach-dot"></i> Reach</span><span><i class="conversion-dot"></i> Conversions</span></div>
+            </article>
+            <article class="panel channel-panel">
+                <div class="panel-heading"><div><h2>Channel mix</h2><p>Campaigns by marketing channel</p></div></div>
+                <div class="channel-list" id="channelList"></div>
+            </article>
+        </section>
+
+        <section class="panel campaigns-panel">
+            <div class="panel-heading table-heading">
+                <div><h2>Campaign register</h2><p>Monitor campaign details, budgets and results</p></div>
+                <div class="table-tools">
+                    <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search campaigns..."></div>
+                    <select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option>Draft</option><option>Scheduled</option><option>Active</option><option>Paused</option><option>Completed</option><option>Cancelled</option></select>
+                    <select id="channelFilter" aria-label="Filter by channel"><option value="">All channels</option><option>Email</option><option>WhatsApp</option><option>SMS</option><option>Social Media</option><option>Phone</option><option>Multi-channel</option></select>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>CAMPAIGN</th><th>CHANNEL</th><th>START DATE</th><th>END DATE</th><th>BUDGET</th><th>REACH</th><th>CONVERSIONS</th><th>STATUS</th><th></th></tr></thead>
+                    <tbody id="campaignRows"></tbody>
+                </table>
+                <div class="empty-state" id="emptyState" hidden>No campaigns match your filters.</div>
+            </div>
+            <div class="table-footer"><span id="rowCount">0 campaigns</span><span>Campaign data overview</span></div>
+        </section>
+
+        <section class="bottom-grid">
+            <article class="panel budget-panel"><div class="panel-heading"><div><h2>Budget utilisation</h2><p>Planned budget against spend</p></div></div><div id="budgetSummary" class="budget-summary"></div></article>
+            <article class="panel upcoming-panel"><div class="panel-heading"><div><h2>Upcoming campaigns</h2><p>Scheduled to launch</p></div></div><div id="upcomingList" class="upcoming-list"></div></article>
+        </section>
+    </main>
+
+    <div class="modal-backdrop" id="campaignModal" hidden>
+        <section class="modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header"><div><h2 id="modalTitle">New campaign</h2><p>Enter the campaign details below.</p></div><button class="icon-btn" id="closeModal" aria-label="Close">×</button></div>
+            <form id="campaignForm">
+                <div class="form-grid">
+                    <label class="full">Campaign name<input name="name" required maxlength="120" placeholder="e.g. Summer product promotion"></label>
+                    <label>Campaign channel<select name="channel"><option>Email</option><option>WhatsApp</option><option>SMS</option><option>Social Media</option><option>Phone</option><option>Multi-channel</option></select></label>
+                    <label>Campaign status<select name="status"><option>Draft</option><option>Scheduled</option><option>Active</option><option>Paused</option><option>Completed</option><option>Cancelled</option></select></label>
+                    <label>Start date<input name="startDate" type="date" required></label>
+                    <label>End date<input name="endDate" type="date" required></label>
+                    <label>Budget (R)<input name="budget" type="number" min="0" step="0.01" value="0"></label>
+                    <label>Target audience<input name="audience" placeholder="e.g. Retail customers"></label>
+                    <label>Campaign owner<input name="owner" required placeholder="Responsible user"></label>
+                    <label>Target reach<input name="reach" type="number" min="0" value="0"></label>
+                    <label class="full">Description<textarea name="description" rows="3" placeholder="Campaign objectives and notes..."></textarea></label>
+                </div>
+                <div class="modal-actions"><button type="button" class="btn btn-light" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Save campaign</button></div>
+            </form>
+        </section>
+    </div>
+    <script src="campaigns.js"></script>
+</body>
+</html>

@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+(() => {
+ const page = location.pathname.split('/').pop().toLowerCase();
+ function key() {
+   let company = '', user = '';
+   try { const p = window.parent; const h = new Headers(p.getApiHeaders?.() || {}); company = h.get('X-Company') || p.BackOfficeConfig?.companyDatabase || localStorage.getItem('companyDatabase') || localStorage.getItem('selectedCompany') || ''; const token = (h.get('Authorization') || '').replace(/^Bearer\s+/i,''); if(token) { const claims=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); user=claims.sub || claims.nameid || claims.unique_name || ''; } } catch (_) {}
+   return 'backoffice.report.filters.v2:' + encodeURIComponent(company) + ':' + encodeURIComponent(user) + ':' + page;
+ }
+ let saved = {}; try { saved=JSON.parse(localStorage.getItem(key()) || '{}') || {}; } catch (_) {}
+ const touched = new Set(), applied = new WeakMap();
+ const controls = () => Array.from(document.querySelectorAll('input,select,textarea')).filter(e => (e.id || e.name) && !['hidden','password','file','button','submit','reset'].includes(e.type) && !/lookupterm|searchterm|searchtext|password|token/i.test(e.id || e.name));
+ const id = e => e.id || (e.name + (e.type==='radio' ? ':'+e.value : ''));
+ const now = new Date(); const today = [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+ function restore(initial=false) {
+   for(const e of controls()) {
+     const k=id(e); if(touched.has(k)) continue;
+     const has=Object.prototype.hasOwnProperty.call(saved,k), v=saved[k];
+     if(e.tagName==='SELECT') {
+       if(!has || !Array.from(e.options).some(o=>o.value===String(v) && !o.disabled)) continue;
+       if(e.value!==String(v)) e.value=String(v);
+     } else if(e.type==='checkbox'||e.type==='radio') {
+       if(has && !applied.has(e)) { const changed=e.checked!==Boolean(v); e.checked=Boolean(v); applied.set(e,true); if(changed) e.dispatchEvent(new Event('change',{bubbles:true})); }
+     } else if(e.type==='date'||e.type==='datetime-local') {
+       const value=has ? String(v) : (e.type==='date'?today:today+'T00:00'); if(e.value!==value) e.value=value;
+     } else if(has && !applied.has(e)) { e.value=String(v); applied.set(e,true); }
+   }
+ }
+ function save() { try { const state={}; for(const e of controls()) state[id(e)]=['checkbox','radio'].includes(e.type)?e.checked:e.value; localStorage.setItem(key(),JSON.stringify(state)); } catch (_) {} }
+ window.__reportSettingsPost = function(target, payload, ...args) {
+   const type=String(payload?.type || '');
+   const result=target.postMessage(payload,...args);
+   if(/^(BACKOFFICE_REPORT_REQUEST|BACKOFFICE_REPORT_PARAMETERS|BACKOFFICE_OPEN_REPORT|report-dialog:submit)$/.test(type)||/^BACKOFFICE_.*_SUBMIT$/.test(type)) save();
+   return result;
+ };
+ for(const event of ['input','change']) document.addEventListener(event,e=>{if(e.isTrusted && e.target.matches?.('input,select,textarea')) touched.add(id(e.target));},true);
+ function start(){ restore(true); let queued=false; new MutationObserver(()=>{if(!queued){queued=true;queueMicrotask(()=>{queued=false;restore();});}}).observe(document.body,{childList:true,subtree:true}); window.addEventListener('load',()=>restore()); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
+})();
+</script>
+    <script src="../js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balance Sheet</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: Arial,Helvetica,sans-serif;
+            background: #f7f8fa;
+            color: #183153
+        }
+
+        .balanceSheet-panel {
+            min-width: 0;
+            min-height: 0;
+            background: var(--erp-surface, #f8fafc);
+            border: 1px solid #d9b35b;
+            border-top: 4px solid #d9b35b;
+            border-radius: 12px;
+            padding: 10px 12px 16px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1px solid #dbe4ef;
+            padding-bottom: 6px;
+            margin-bottom: 8px;
+            flex-shrink: 0
+        }
+
+        .headerText {
+            min-width: 0
+        }
+
+        .title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #183153
+        }
+
+        .subtitle {
+            font-size: 10px;
+            color: #60738f;
+            margin-top: 3px
+        }
+
+        .close {
+            width: 26px;
+            height: 26px;
+            min-width: 26px;
+            border: 1px solid #c9d7e9;
+            background: #fff;
+            border-radius: 6px;
+            color: #183153;
+            font-size: 18px;
+            line-height: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex-shrink: 0
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 92px minmax(0,1fr);
+            align-items: center;
+            gap: 8px;
+            min-height: 26px
+        }
+
+        .label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #526987
+        }
+
+        select, input {
+            height: 26px;
+            width: 100%;
+            min-width: 0;
+            border: 1px solid #c5d5e8;
+            border-radius: 7px;
+            background: #fff;
+            padding: 4px 8px;
+            font-size: 11px;
+            color: #183153;
+            outline: none
+        }
+
+            select:focus, input:focus {
+                border-color: #8baed6;
+                box-shadow: 0 0 0 1px rgba(139,174,214,.2)
+            }
+
+        .pair {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+            gap: 8px;
+            min-width: 0
+        }
+
+        .footer {
+            margin-top: auto;
+            padding-top: 8px;
+            padding-bottom: 2px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2
+        }
+
+        .action {
+            height: 28px;
+            min-width: 82px;
+            flex-shrink: 0;
+            border: 1px solid #c5d5e8;
+            border-radius: 7px;
+            background: #fff;
+            color: #183153;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0 14px
+        }
+
+        .ok {
+            background: #183153;
+            color: #fff;
+            border-color: #183153
+        }
+
+        .cancel {
+            background: #f4e7c7;
+            border-color: #d9b35b;
+            color: #183153
+        }
+
+        .action:hover, .close:hover {
+            filter: brightness(.97)
+        }
+
+        @media(max-width:440px) {
+            .row {
+                grid-template-columns: 70px minmax(0,1fr)
+            }
+
+            .pair {
+                gap: 5px
+            }
+
+            .label {
+                font-size: 10px
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style>
+        html, body {
+            width: 100% !important;
+            height: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: transparent;
+        }
+
+        body {
+            display: block !important;
+            overflow: hidden !important;
+        }
+
+            body #balanceSheetPanel {
+                position: relative !important;
+                box-sizing: border-box !important;
+                width: 100% !important;
+                max-width: none !important;
+                height: 100vh !important;
+                max-height: none !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 12px 18px 58px !important;
+                border-left: 0 !important;
+                border-right: 0 !important;
+                scrollbar-width: none !important;
+                scrollbar-gutter: auto !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 0 !important;
+                overflow: hidden !important;
+            }
+
+        #balanceSheetPanel > .header {
+            position: relative !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            flex: 0 0 30px !important;
+            min-height: 30px !important;
+            margin: 0 0 10px !important;
+            padding: 0 32px 8px !important;
+        }
+
+        #balanceSheetPanel .headerText {
+            text-align: center;
+        }
+
+        #balanceSheetPanel .title {
+            text-transform: uppercase;
+            font-size: 14px !important;
+        }
+
+        #balanceSheetPanel .close {
+            position: absolute !important;
+            right: 0 !important;
+            top: 0 !important;
+            width: 26px !important;
+            height: 26px !important;
+        }
+
+        #balanceSheetPanel > .form {
+            display: flex !important;
+            flex-direction: column !important;
+            flex: 0 0 auto !important;
+            gap: 7px !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            width: 100% !important;
+        }
+
+        #balanceSheetPanel .row {
+            display: grid !important;
+            grid-template-columns: 80px minmax(0,1fr) !important;
+            align-items: center !important;
+            gap: 10px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            min-height: 30px !important;
+            width: 100% !important;
+            max-width: none !important;
+        }
+
+        #balanceSheetPanel .label {
+            margin: 0 !important;
+            padding: 0 !important;
+            font-size: 12px !important;
+        }
+
+        #balanceSheetPanel select, #balanceSheetPanel input {
+            box-sizing: border-box !important;
+            height: 30px !important;
+            min-height: 30px !important;
+            width: 100% !important;
+            min-width: 0 !important;
+            margin: 0 !important;
+            font-size: 12px !important;
+        }
+
+        #balanceSheetPanel .pair {
+            display: grid !important;
+            grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+            gap: 8px !important;
+            width: 100% !important;
+        }
+
+        #balanceSheetPanel input[type=date] {
+            width: 100% !important;
+            max-width: none !important;
+        }
+
+        #balanceSheetPanel > .footer {
+            display: flex !important;
+            position: absolute !important;
+            bottom: 14px !important;
+            right: 18px !important;
+            left: 18px !important;
+            flex: 0 0 auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            justify-content: flex-end !important;
+            align-items: center !important;
+            gap: 8px !important;
+            width: auto !important;
+        }
+
+        #balanceSheetPanel .action {
+            min-width: 92px !important;
+            height: 30px !important;
+            margin: 0 !important;
+        }
+
+        @media(max-width:400px) {
+            body #balanceSheetPanel {
+                padding: 10px 10px 54px !important;
+            }
+
+            #balanceSheetPanel > .footer {
+                left: 10px !important;
+                right: 10px !important;
+                bottom: 10px !important;
+            }
+
+            #balanceSheetPanel .row {
+                grid-template-columns: 62px minmax(0,1fr) !important;
+                gap: 6px !important;
+            }
+
+            #balanceSheetPanel input[type=date] {
+                width: 100% !important;
+                padding: 2px !important;
+            }
+        }
+
+        html body #balanceSheetPanel > .form, html body #balanceSheetPanel .pair, html body #balanceSheetPanel .row, html body #balanceSheetPanel select {
+            max-width: none !important;
+        }
+
+        @media(max-height:220px) {
+            body #balanceSheetPanel > .footer {
+                position: static !important;
+                margin-top: 12px !important;
+            }
+
+            body #balanceSheetPanel {
+                padding-bottom: 10px !important;
+            }
+        }
+
+        html body #balanceSheetPanel {
+            width: 100% !important;
+            max-width: 100% !important;
+        }
+
+        #balanceSheetPanel::-webkit-scrollbar {
+            display: none;
+        }
+
+        html body #balanceSheetPanel > .header, html body #balanceSheetPanel > .form {
+            box-sizing: border-box !important;
+            width: 100% !important;
+            max-width: none !important;
+            align-self: stretch !important;
+        }
+
+        @media(max-height:220px) {
+            html body #balanceSheetPanel {
+                overflow: auto !important;
+            }
+        }
+    </style>
+    <script>
+        // Size only this report's host dialog, without changing other selectors.
+        function sizeTrialBalanceDialog() {
+            try {
+                const frame = window.frameElement;
+                const host = frame && frame.closest('dialog');
+                if (!host || host.id !== 'balanceSheetDialog') return;
+                const styles = { width: '550px', height: '290px', 'max-width': 'calc(100vw - 24px)', 'max-height': 'calc(100vh - 24px)', 'min-width': '0', 'min-height': '0', padding: '0', overflow: 'hidden', 'box-sizing': 'border-box', 'scrollbar-gutter': 'auto', 'border': '0' };
+                Object.entries(styles).forEach(([key, value]) => host.style.setProperty(key, value, 'important'));
+                frame.style.setProperty('position', 'absolute', 'important');
+                frame.style.setProperty('inset', '0', 'important');
+                frame.style.setProperty('width', '100%', 'important');
+                frame.style.setProperty('min-width', '0', 'important');
+                frame.style.setProperty('max-height', 'none', 'important');
+                frame.style.setProperty('min-height', '0', 'important');
+                frame.style.setProperty('scrollbar-gutter', 'auto', 'important');
+                frame.setAttribute('scrolling', 'no');
+                frame.style.setProperty('height', '100%', 'important');
+                frame.style.setProperty('display', 'block', 'important');
+                frame.style.setProperty('border', '0', 'important');
+                frame.style.setProperty('margin', '0', 'important');
+                frame.style.setProperty('padding', '0', 'important');
+                frame.style.setProperty('max-width', 'none', 'important');
+                frame.style.setProperty('box-sizing', 'border-box', 'important');
+                host.style.setProperty('border', '0', 'important');
+                host.style.setProperty('scrollbar-gutter', 'auto', 'important');
+            } catch (_) { }
+        }
+        sizeTrialBalanceDialog();
+        document.addEventListener('DOMContentLoaded', sizeTrialBalanceDialog);
+        window.addEventListener('load', sizeTrialBalanceDialog);
+    </script>
+    <style>
+        html, body {
+            scrollbar-gutter: auto !important;
+            overflow: hidden !important;
+            border: 0 !important;
+        }
+
+            html body #balanceSheetPanel {
+                position: fixed !important;
+                inset: 0 !important;
+                width: auto !important;
+                height: auto !important;
+                max-width: none !important;
+                max-height: none !important;
+                padding: 12px 18px 14px !important;
+                border: 0 !important;
+                border-radius: 0 !important;
+            }
+
+                html body #balanceSheetPanel > .header {
+                    border-top: 3px solid transparent !important;
+                }
+
+                html body #balanceSheetPanel > .footer {
+                    position: static !important;
+                    margin-top: auto !important;
+                    width: 100% !important;
+                }
+
+        @media(max-width:400px) {
+            html body #balanceSheetPanel {
+                padding: 10px !important;
+            }
+        }
+
+        @media(max-height:220px) {
+            html body #balanceSheetPanel {
+                overflow: auto !important;
+            }
+
+                html body #balanceSheetPanel > .footer {
+                    margin-top: 12px !important;
+                }
+        }
+    </style>
+    <style>
+        :root[data-theme="dark"] #balanceSheetPanel {
+            background: #172936 !important;
+        }
+
+        :root[data-theme="light"] #balanceSheetPanel {
+            background: #f8fafc !important;
+        }
+    </style>
+    <style id="balanceSheet-focus-fix">
+        /* Remove the external focus ring; retain the normal control border. */
+        html body #balanceSheetPanel :is(input, select):is(:focus, :focus-visible, :focus-within) {
+            outline: none !important;
+            box-shadow: none !important;
+            border-color: var(--balanceSheet-focus-border, #8baed6) !important;
+        }
+
+        :root[data-theme="dark"] #balanceSheetPanel {
+            --balanceSheet-focus-border: #496578;
+        }
+    </style>
+    <style>
+        #balanceSheetPanel > #form {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 auto;
+            min-height: 0;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+
+        #balanceSheetPanel .fields {
+            display: grid;
+            grid-template-columns: 80px minmax(0,1fr);
+            gap: 7px 10px;
+            align-items: center;
+            width: 100%;
+        }
+
+        #balanceSheetPanel .checks {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 7px 10px;
+            margin: 10px 0 0 90px;
+        }
+
+        #balanceSheetPanel .check {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            line-height: 18px;
+            cursor: pointer;
+        }
+
+        html body #balanceSheetPanel .check input[type=checkbox] {
+            width: 14px !important;
+            height: 14px !important;
+            min-height: 14px !important;
+            flex: 0 0 14px;
+            accent-color: #16b981;
+        }
+
+        #balanceSheetPanel .footer {
+            display: flex;
+            position: static;
+            margin-top: auto;
+            padding: 12px 0 0;
+            width: 100%;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        #balanceSheetPanel .message {
+            display: none;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #b42323;
+            overflow-wrap: anywhere;
+        }
+
+        :root[data-theme=dark] #balanceSheetPanel .message {
+            color: #ffb4b4;
+        }
+
+        html body #balanceSheetPanel {
+            overflow-y: auto !important;
+            scrollbar-width: none;
+        }
+
+        @media(max-width:440px) {
+            #balanceSheetPanel .fields {
+                grid-template-columns: 70px minmax(0,1fr);
+                gap: 7px 6px
+            }
+
+            #balanceSheetPanel .checks {
+                margin-left: 76px;
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-height:300px) {
+            #balanceSheetPanel > #form {
+                flex: 1 0 auto
+            }
+
+            #balanceSheetPanel .footer {
+                margin-top: 12px
+            }
+        }
+    </style>
+    <style>
+        #balanceSheetPanel .checks {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        #balanceSheetPanel .check {
+            white-space: normal;
+        }
+
+        #balanceSheetPanel > #form {
+            flex: 1 0 auto;
+        }
+
+        #balanceSheetPanel .footer {
+            margin-top: auto;
+        }
+
+        #balanceSheetPanel .message.show {
+            display: block;
+        }
+
+        #balanceSheetPanel .message {
+            flex-shrink: 0;
+        }
+
+        @media(max-width:440px) {
+            #balanceSheetPanel .checks {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section id="balanceSheetPanel" class="balanceSheet-panel" role="dialog" aria-label="Balance Sheet report filters">
+        <div class="header"><div class="headerText"><div class="title">Balance Sheet</div></div><button type="button" class="close" id="closeDialog" aria-label="Close">×</button></div>
+        <form id="form">
+            <div class="fields">
+                <label class="label" for="printTo">Print To</label><select class="control" id="printTo"><option>Print to Screen</option><option>Printer</option><option>PDF</option></select>
+                <label class="label" for="store">Store</label><select class="control" id="store"><option value="">Loading stores...</option></select>
+                <label class="label" for="period">Period</label><select class="control" id="period"><option value="">Loading periods...</option></select>
+            </div>
+            <div class="checks">
+                <label class="check"><input type="checkbox" id="excludeZero" checked> Exclude Zero Balances</label>
+                <label class="check"><input type="checkbox" id="compare"> Compare Previous Period</label>
+                <label class="check"><input type="checkbox" id="detail"> Detailed Accounts</label>
+            </div>
+            <div class="message" id="message"></div>
+            <div class="footer"><button class="action ok" type="submit">OK</button><button class="action cancel" type="button" id="cancel">Cancel</button></div>
+        </form>
+    </section>
+
+    <script>
+        (() => {
+            const $ = id => document.getElementById(id);
+            const store = $('store');
+            const period = $('period');
+            const msg = $('message');
+
+            function getApiRoot() {
+                try {
+                    const parent = window.parent;
+                    if (parent && parent !== window && typeof parent.apiUrl === 'function') {
+                        return parent.apiUrl('api').replace(/\/+$/, '');
+                    }
+                    if (parent && parent !== window && parent.BackOfficeConfig?.apiBaseUrl) {
+                        return parent.BackOfficeConfig.apiBaseUrl.replace(/\/+$/, '') + '/api';
+                    }
+                } catch (_) { }
+
+                const configured = window.BackOfficeConfig?.apiBaseUrl ||
+                    window.API_BASE_URL || window.BACKOFFICE_API_BASE_URL ||
+                    localStorage.getItem('backoffice_api_url');
+
+                if (!configured) return '';
+                return configured.replace(/\/+$/, '').replace(/\/api$/i, '') + '/api';
+            }
+
+            function getApiHeaders() {
+                let result = { Accept: 'application/json' };
+                try {
+                    const parent = window.parent;
+                    if (parent && parent !== window && typeof parent.getApiHeaders === 'function') {
+                        result = Object.assign(result, parent.getApiHeaders());
+                    }
+                } catch (_) { }
+
+                if (!result.Authorization) {
+                    try {
+                        const token = window.getBackOfficeSessionToken() ||
+                            localStorage.getItem('authToken') ||
+                            window.getBackOfficeSessionToken();
+                        if (token) result.Authorization = /^Bearer\s/i.test(token) ? token : 'Bearer ' + token;
+                    } catch (_) { }
+                }
+                return result;
+            }
+
+            function showError(error) {
+                msg.textContent = error?.message || 'Unable to load report filters.';
+                msg.classList.add('show');
+            }
+
+            async function getJson(url) {
+                const response = await window.backOfficeFetch(url, {
+                    method: 'GET',
+                    headers: getApiHeaders(),
+                    credentials: 'include'
+                });
+                if (!response.ok) throw new Error('Request failed (' + response.status + ')');
+                return response.json();
+            }
+
+            function getArray(raw) {
+                if (Array.isArray(raw)) return raw;
+                const data = raw?.data ?? raw?.items ?? raw?.results;
+                return Array.isArray(data) ? data : [];
+            }
+
+            function fillSelect(element, items, emptyText) {
+                element.innerHTML = '';
+                if (!items.length) {
+                    element.add(new Option(emptyText, ''));
+                    element.disabled = true;
+                    return;
+                }
+                items.forEach(item => element.add(new Option(item.label, item.value)));
+                element.disabled = false;
+            }
+
+            async function loadStores() {
+                const apiRoot = getApiRoot();
+                if (!apiRoot) throw new Error('API base URL is not configured.');
+
+                store.disabled = true;
+                fillSelect(store, [], 'Loading stores...');
+
+                const raw = await getJson(apiRoot + '/stores');
+                if (raw?.success === false) throw new Error(raw.message || 'Unable to load stores.');
+
+                const items = getArray(raw).map(item => {
+                    const code = item.code ?? item.Code ?? item.storeCode ?? item.StoreCode ?? '';
+                    const name = item.displayName ?? item.DisplayName ??
+                        item.alias ?? item.Alias ?? item.description ?? item.Description ?? '';
+                    return {
+                        value: String(code),
+                        label: name ? String(code) + ' - ' + String(name) : String(code)
+                    };
+                }).filter(item => item.value);
+
+                fillSelect(store, items, 'No stores available');
+                if (items.length) store.selectedIndex = 0;
+            }
+
+            async function loadPeriods() {
+                const apiRoot = getApiRoot();
+                if (!apiRoot) throw new Error('API base URL is not configured.');
+
+                period.disabled = true;
+                fillSelect(period, [], 'Loading periods...');
+
+                // PeriodController returns:
+                // { success, data: { financialYear, periods: [...] } }
+                const endpoint = window.BACKOFFICE_PERIODS_API ||
+                    apiRoot + '/periods/current-year';
+                const raw = await getJson(endpoint);
+                if (raw?.success === false) {
+                    throw new Error(raw.message || 'Unable to load current financial-year periods.');
+                }
+
+                const data = raw?.data ?? raw?.Data ?? raw;
+                const periodRows = Array.isArray(data)
+                    ? data
+                    : (data?.periods ?? data?.Periods ?? []);
+
+                const items = periodRows.map(item => {
+                    const number = item.periodNumber ?? item.PeriodNumber ??
+                        item.period ?? item.Period ?? '';
+                    const label = item.label ?? item.Label ??
+                        item.description ?? item.Description ??
+                        item.periodDesc ?? item.PeriodDesc ?? number;
+                    const isCurrent = item.isCurrent ?? item.IsCurrent ?? false;
+
+                    return {
+                        value: String(number),
+                        label: String(label),
+                        isCurrent: isCurrent === true || String(isCurrent).toLowerCase() === 'true'
+                    };
+                }).filter(item => item.value);
+
+                fillSelect(period, items, 'No periods available');
+                if (!items.length) {
+                    throw new Error('No accounting periods are configured for the current financial year.');
+                }
+
+                // Select the period whose date range contains today's date.
+                const currentIndex = items.findIndex(item => item.isCurrent);
+                period.selectedIndex = currentIndex >= 0 ? currentIndex : 0;
+
+                if (currentIndex < 0) {
+                    console.warn('PeriodController did not mark a current period; selected the first configured period.');
+                }
+            }
+
+            function close() {
+                try {
+                    const frameDialog = window.frameElement?.closest('dialog');
+                    if (frameDialog?.open) { frameDialog.close(); return; }
+                } catch (_) { }
+
+                try {
+                    const doc = window.parent.document;
+                    for (const id of ['balanceSheetDialog', 'reportBalanceSheetDialog', 'balanceSheetModal']) {
+                        const dialog = doc.getElementById(id);
+                        if (dialog?.open) { dialog.close(); return; }
+                    }
+                    const frame = doc.querySelector('iframe[src*="balance_sheet"]');
+                    const dialog = frame?.closest('dialog');
+                    if (dialog?.open) { dialog.close(); return; }
+                } catch (_) { }
+
+                try {
+                    window.__reportSettingsPost(window.parent, { type: 'report-dialog:cancel', report: 'balance-sheet' }, '*');
+                } catch (_) { }
+            }
+
+            $('closeDialog').addEventListener('click', close);
+            $('cancel').addEventListener('click', close);
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape') { event.preventDefault(); close(); }
+            });
+
+            $('form').addEventListener('submit', event => {
+                event.preventDefault();
+
+                if (store.disabled || !store.value) {
+                    showError(new Error('Stores have not loaded. Please check your connection and try again.'));
+                    return;
+                }
+                if (period.disabled || !period.value) {
+                    showError(new Error('Financial periods have not loaded. Please check your connection and try again.'));
+                    return;
+                }
+                window.__reportSettingsPost(window.parent, {
+                    type: 'report-dialog:submit',
+                    report: 'balance-sheet',
+                    payload: {
+                        report: 'balance-sheet',
+                        printTo: $('printTo').value,
+                        store: store.value,
+                        period: period.value,
+                        excludeZeroBalances: $('excludeZero').checked,
+                        comparePreviousPeriod: $('compare').checked,
+                        detailedAccounts: $('detail').checked
+                    }
+                }, '*');
+            });
+
+            Promise.all([loadStores(), loadPeriods()]).catch(showError);
+        })();
+    </script>
+</body>
+</html>
