@@ -1,6 +1,6 @@
 (function () {
     'use strict';
-    const storageKey = 'backoffice_central_workspace';
+    const storageKey = 'legend_systems_central_workspace';
     const feedback = () => document.getElementById('workspace-status');
     const el = (name, value) => {
         const node = document.createElement(name);
@@ -88,7 +88,7 @@
         try {
             const profile = await central('me');
             const id = profile.id ?? profile.Id;
-            return id == null ? null : 'backoffice_last_company:' + String(id);
+            return id == null ? null : 'legend_systems_last_company:' + String(id);
         } catch { return null; }
     }
     function readLastCompany(key) {
@@ -301,7 +301,7 @@
             const dialog = el('dialog');
             dialog.className = 'company-switch-dialog erp-modal erp-modal--compact';
             dialog.setAttribute('aria-labelledby', 'company-switch-title');
-            dialog.innerHTML = `<div class="cs-head"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V5l8-2v18M13 9l6 2v10M8 8v2m0 3v2m0 3v3m8-8v2m0 3v3"/></svg></span><div><h2 id="company-switch-title">Switch Company</h2><p>IQora ERP · Company Workspace</p></div></div>
+            dialog.innerHTML = `<div class="cs-head"><span class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V5l8-2v18M13 9l6 2v10M8 8v2m0 3v2m0 3v3m8-8v2m0 3v3"/></svg></span><div><h2 id="company-switch-title">Switch Company</h2><p>Legend Systems ERP · Company Workspace</p></div></div>
                 <div class="cs-companies"><div><small>Current company</small><strong data-from></strong></div><span aria-hidden="true">→</span><div><small>Switch to</small><strong data-to></strong></div></div>
                 <div class="cs-warning"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 4.5 2.5 18a2 2 0 0 0 1.7 3h15.6a2 2 0 0 0 1.7-3L13.7 4.5a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4m0 4h.01"/></svg></span><div>Any unsaved changes in the current company will be lost. Your workspace will reload using the selected company's data and permissions.</div></div>
                 <div class="cs-actions"><button type="button" data-cancel>Cancel</button><button type="button" data-confirm>Switch Company</button></div>`;
@@ -322,8 +322,8 @@
 
     async function mount() {
         // Older module scripts may still read legacy storage directly.
-        sessionStorage.removeItem('backoffice_token');
-        localStorage.removeItem('backoffice_token');
+        sessionStorage.removeItem('legend_systems_token');
+        localStorage.removeItem('legend_systems_token');
         const picker = document.getElementById('workspace-company');
         const status = document.getElementById('workspace-status');
         const selection = saved();

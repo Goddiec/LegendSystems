@@ -5,8 +5,8 @@
     const forgot = document.getElementById('central-forgot');
     const reset = document.getElementById('central-reset');
     const logout = document.getElementById('central-logout');
-    const rememberKey = 'backoffice_central_remember_email';
-    const recoveryKey = 'backoffice_central_recovery_email';
+    const rememberKey = 'legend_systems_central_remember_email';
+    const recoveryKey = 'legend_systems_central_recovery_email';
 
     function show(message, failed = false) {
         feedback.textContent = message;
@@ -69,11 +69,11 @@
         const remember = document.getElementById('remember-email');
         remember.checked = Boolean(remembered);
         login.elements.email.value = remembered || '';
-        if (sessionStorage.getItem('backoffice_central_pending_approval') === 'true') {
-            sessionStorage.removeItem('backoffice_central_pending_approval');
+        if (sessionStorage.getItem('legend_systems_central_pending_approval') === 'true') {
+            sessionStorage.removeItem('legend_systems_central_pending_approval');
             show('Email verified. Your account is awaiting management approval.');
-        } else if (sessionStorage.getItem('backoffice_central_password_changed') === 'true') {
-            sessionStorage.removeItem('backoffice_central_password_changed');
+        } else if (sessionStorage.getItem('legend_systems_central_password_changed') === 'true') {
+            sessionStorage.removeItem('legend_systems_central_password_changed');
             show('Password changed. Sign in with your new password.');
         }
         const verificationLink = document.getElementById('verification-link');
@@ -89,7 +89,7 @@
             }
             catch (error) {
                 if (error.status === 'VerificationRequired') {
-                    sessionStorage.setItem('backoffice_central_pending_email', data.email.trim());
+                    sessionStorage.setItem('legend_systems_central_pending_email', data.email.trim());
                     verificationLink.hidden = false;
                 }
                 throw error;
@@ -110,7 +110,7 @@
             data.code = data.code.trim();
             await request('reset-password', data);
             sessionStorage.removeItem(recoveryKey);
-            sessionStorage.setItem('backoffice_central_password_changed', 'true');
+            sessionStorage.setItem('legend_systems_central_password_changed', 'true');
             window.location.replace('central-login.html');
         });
     }
@@ -138,7 +138,7 @@
         handle(document.getElementById('central-change-password'), 'Changing password…', async data => {
             if (data.password !== data.confirmPassword) throw new Error('The passwords do not match.');
             await request('change-password', data);
-            sessionStorage.setItem('backoffice_central_password_changed', 'true');
+            sessionStorage.setItem('legend_systems_central_password_changed', 'true');
             window.location.replace('central-login.html');
         });
         profile().then(account => {

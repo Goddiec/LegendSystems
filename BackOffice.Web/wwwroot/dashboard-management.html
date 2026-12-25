@@ -4,7 +4,7 @@
     <script src="js/api-config.js?v=20261210-central-batch"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>IQora ERP | Dashboard Management</title>
+    <title>Legend Systems ERP | Dashboard Management</title>
     <style>
         :root {
             --navy: #183653;
@@ -511,7 +511,7 @@ function apiHeaders(json=true){
  else {
   const auth=apiHost.BackOfficeAuth||{};
   if(auth.token) headers.Authorization='Bearer '+auth.token;
-  const company=auth.companyDatabase||sessionStorage.getItem('backoffice_company_database')||localStorage.getItem('backoffice_company_database');
+  const company=auth.companyDatabase||sessionStorage.getItem('legend_systems_company_database')||localStorage.getItem('legend_systems_company_database');
   if(company) headers['X-Company']=company;
  }
  if(json) headers['Content-Type']='application/json';

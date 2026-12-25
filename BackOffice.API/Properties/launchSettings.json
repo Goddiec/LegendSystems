@@ -6,13 +6,13 @@
       "dotnetRunMessages": true,
       "launchBrowser": true,
       "launchUrl": "swagger",
-      "applicationUrl": "https://localhost:7261;http://localhost:5111",
+      "applicationUrl": "https://localhost:7361;http://localhost:5311",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
         "Migrations__AutoApply": "true",
         "Logging__LogLevel__BackOffice.API.Database": "Debug",
         "CentralAuth__UseLocalCredentials": "true",
-        "ASPNETCORE_HTTPS_PORT": "7261",
+        "ASPNETCORE_HTTPS_PORT": "7361",
         "BACKOFFICE_CENTRAL_LIVE_EMAIL_TEST": "1"
       }
     },
@@ -21,13 +21,13 @@
       "dotnetRunMessages": true,
       "launchBrowser": true,
       "launchUrl": "swagger",
-      "applicationUrl": "https://localhost:7261;http://localhost:5111",
+      "applicationUrl": "https://localhost:7361;http://localhost:5311",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
         "Migrations__AutoApply": "true",
         "Logging__LogLevel__BackOffice.API.Database": "Debug",
         "CentralAuth__UseLocalCredentials": "true",
-        "ASPNETCORE_HTTPS_PORT": "7261",
+        "ASPNETCORE_HTTPS_PORT": "7361",
         "BACKOFFICE_CENTRAL_LIVE_EMAIL_TEST": "1"
       }
     },

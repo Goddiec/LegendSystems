@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <script src="js/pos-theme.js?v=1"></script>
     <link rel="stylesheet" href="css/pos-theme.css?v=1">
-    <title>Transaction Lookup | IQora POS</title>
+    <title>Transaction Lookup | Legend Systems POS</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/item-list.css">
     <link rel="stylesheet" href="css/customer-list.css">
@@ -201,7 +201,7 @@
             }
         }
 
-        /* IQora POS styled notification dialog */
+        /* Legend Systems POS styled notification dialog */
         .posNoticeBackdrop {
             position: fixed;
             inset: 0;
@@ -436,7 +436,7 @@
         <header class="itemSearchHeader">
             <div class="itemSearchBrand">
                 <div class="itemSearchMark">▦</div>
-                <div><strong>TRANSACTION LOOKUP</strong><small>IQora POS Transactions</small></div>
+                <div><strong>TRANSACTION LOOKUP</strong><small>Legend Systems POS Transactions</small></div>
             </div>
             <button class="itemSearchClose" onclick="closeTransactionListPage()" title="Close">×</button>
         </header>
@@ -517,9 +517,9 @@
         </section>
     </div>
 
-    <script>const API_BASE_URL = (sessionStorage.getItem('backoffice_pos_api') || 'https://localhost:7261');
-        const STORE_CODE = sessionStorage.getItem('backoffice_pos_store') || '';
-        const TILL_CODE = sessionStorage.getItem('backoffice_pos_till') || '';
+    <script>const API_BASE_URL = (sessionStorage.getItem('legend_systems_pos_api') || 'https://localhost:7361');
+        const STORE_CODE = sessionStorage.getItem('legend_systems_pos_store') || '';
+        const TILL_CODE = sessionStorage.getItem('legend_systems_pos_till') || '';
         const PAGE_SIZE = 20;
         let currentPage = 1, totalPages = 1, totalRecords = 0, transactions = [], selectedTransaction = null;
         let printerRequestCounter = 0;
@@ -624,7 +624,7 @@
                 const raw = await response.text();
                 let result = {}; try { result = raw ? JSON.parse(raw) : {}; } catch { result = { message: raw }; }
                 if (response.status === 401 || response.status === 403) {
-                    sessionStorage.removeItem('backoffice_pos_token');
+                    sessionStorage.removeItem('legend_systems_pos_token');
                     window.parent.postMessage({ type: 'POS_AUTH_REQUIRED' }, '*');
                     throw new Error('Authentication required. Please sign in again.');
                 }
@@ -705,17 +705,17 @@
         });
 
         function getStoredPosToken() {
-            const keys = ['backoffice_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token'];
+            const keys = ['legend_systems_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token'];
             for (const key of keys) { const token = sessionStorage.getItem(key) || localStorage.getItem(key); if (token && String(token).trim()) return String(token).trim(); }
             for (const storage of [sessionStorage, localStorage]) {
-                for (const key of ['backoffice_pos_auth', 'auth', 'user', 'loginData']) {
+                for (const key of ['legend_systems_pos_auth', 'auth', 'user', 'loginData']) {
                     try { const value = JSON.parse(storage.getItem(key) || '{}'); const token = value.token || value.accessToken || value.access_token || value.jwt || value.data?.token || value.data?.accessToken; if (token) return String(token).trim(); } catch { }
                 }
             }
             return '';
         }
         function getCompanyDatabase() {
-            const keys = ['backoffice_pos_company', 'companyDatabase', 'company_database', 'backoffice_company_database'];
+            const keys = ['legend_systems_pos_company', 'companyDatabase', 'company_database', 'legend_systems_company_database'];
             for (const storage of [sessionStorage, localStorage]) {
                 for (const key of keys) {
                     const value = storage.getItem(key);
@@ -759,7 +759,7 @@
                 const url = `${API_BASE_URL}/api/pos/TransactionList?store=${encodeURIComponent(STORE_CODE)}&till=${encodeURIComponent(TILL_CODE)}&page=${currentPage}&pageSize=${PAGE_SIZE}`;
                 const response = await fetch(url, { headers: authHeaders() });
                 const text = await response.text(); let data = {}; try { data = text ? JSON.parse(text) : {}; } catch { data = { message: text }; }
-                if (response.status === 401 || response.status === 403) { sessionStorage.removeItem('backoffice_pos_token'); window.parent.postMessage({ type: 'POS_AUTH_REQUIRED' }, '*'); throw new Error('Authentication required. Please sign in again.'); }
+                if (response.status === 401 || response.status === 403) { sessionStorage.removeItem('legend_systems_pos_token'); window.parent.postMessage({ type: 'POS_AUTH_REQUIRED' }, '*'); throw new Error('Authentication required. Please sign in again.'); }
                 if (!response.ok) throw new Error(data.message || `HTTP ${response.status}`);
                 transactions = data.transactions || data.Transactions || [];
                 currentPage = data.currentPage || data.CurrentPage || currentPage;

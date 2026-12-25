@@ -378,8 +378,8 @@ html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!impo
                 window.BackOfficeConfig?.apiBaseUrl ||
                 window.API_BASE_URL ||
                 (window.parent !== window ? window.parent.API_BASE_URL : "") ||
-                localStorage.getItem("backoffice_api_base_url") ||
-                localStorage.getItem("backoffice_api_url") ||
+                localStorage.getItem("legend_systems_api_url") ||
+                localStorage.getItem("legend_systems_api_url") ||
                 fallbackBase
             ).replace(new RegExp("/+$"), "").replace(new RegExp("/api$", "i"), "");
             const parentApiBase = (() => { try { return window.parent !== window && typeof window.parent.apiUrl === "function" ? String(window.parent.apiUrl("api")).replace(new RegExp("/+$"), "") : null } catch { return null } })();

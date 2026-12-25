@@ -6,11 +6,11 @@
       "dotnetRunMessages": true,
       "launchBrowser": true,
       "launchUrl": "central-login.html",
-      "applicationUrl": "https://localhost:7055;http://localhost:5109",
+      "applicationUrl": "https://localhost:7155;http://localhost:5309",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
         "CentralWeb__Enabled": "true",
-        "ASPNETCORE_HTTPS_PORT": "7055"
+        "ASPNETCORE_HTTPS_PORT": "7155"
       }
     },
     "Electron Central": {
@@ -20,7 +20,7 @@
       "workingDirectory": "$(ProjectDir)",
       "environmentVariables": {
         "NODE_ENV": "development",
-        "BACKOFFICE_WEB_CENTRAL_ORIGIN": "https://localhost:7055"
+        "BACKOFFICE_WEB_CENTRAL_ORIGIN": "https://localhost:7155"
       }
     },
     "Electron": {
@@ -38,11 +38,11 @@
       "dotnetRunMessages": true,
       "launchBrowser": true,
       "launchUrl": "central-login.html",
-      "applicationUrl": "https://localhost:7055;http://localhost:5109",
+      "applicationUrl": "https://localhost:7155;http://localhost:5309",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
         "CentralWeb__Enabled": "true",
-        "ASPNETCORE_HTTPS_PORT": "7055"
+        "ASPNETCORE_HTTPS_PORT": "7155"
       }
     },
     "IIS Express": {

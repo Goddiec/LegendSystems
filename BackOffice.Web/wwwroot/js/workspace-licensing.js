@@ -40,7 +40,7 @@
         const emblem = node('span', info.warning ? '!' : 'i', 'workspace-licence-icon');
         emblem.setAttribute('aria-hidden', 'true');
         const titles = node('div');
-        titles.append(heading, node('p', 'IQora ERP · Licence Management'));
+        titles.append(heading, node('p', 'Legend Systems ERP · Licence Management'));
         header.append(emblem, titles);
         const grid = node('dl', '', 'licence-fields');
         for (const [name, value] of [

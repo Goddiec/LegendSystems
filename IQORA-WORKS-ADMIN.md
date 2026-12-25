@@ -1,4 +1,4 @@
-# Deploy IQora Works Admin on IIS
+# Deploy Legend Systems Works Admin on IIS
 
 ## Opt in one existing owner to production email OTP
 
@@ -27,7 +27,7 @@ to local fixtures and does not support the production V013 schema.
            "Host": "smtp.gmail.com",
            "Port": 587,
            "From": "EXISTING_APPROVED_SENDER",
-           "DisplayName": "IQora Works Admin",
+           "DisplayName": "Legend Systems Works Admin",
            "Username": "EXISTING_SMTP_ACCOUNT",
            "Password": "EXISTING_SECRET_FROM_VAULT",
            "Tls": true,
@@ -144,7 +144,7 @@ Works Admin uses the exact same Web artifacts. There is no separate project to
 publish. Create a dedicated IIS site and application pool with No Managed Code.
 Use C:\WebApps\BackOffice.WorksAdmin as its physical path. For first installation,
 copy the whole staged Web package, including its generated web.config. Bind
-HTTPS on port 443 with hostname admin.iqora.co.za, SNI and the matching certificate.
+HTTPS on port 443 with hostname localhost:7155, SNI and the matching certificate.
 Set the approved host filter for the new instance. A request to its root must
 redirect to /central-admin-login.html. For updates to any existing site, copy
 as an overlay with /E /XF "appsettings*.json" "web.config", never /MIR.
@@ -238,7 +238,7 @@ deployment process. Do not mirror the directory. Run the existing production
 preflight before the copy. Publish the Web frontend independently. Configure the
 Works Admin HTTPS binding as described below. On the separately deployed public
 website, update only the existing Works Admin link in its own source to
-https://admin.iqora.co.za, then republish that website. The public landing page is
+https://localhost:7155, then republish that website. The public landing page is
 not tracked in this repository.
 
 ## Inventory and migrate the central schema
@@ -297,7 +297,7 @@ Merge the PlatformAdministration section from appsettings.Production.template.js
 into the existing private API settings or equivalent secured provider. Do not
 overwrite DefaultConnection, Security:CryptoKey or any JWT values. Keep
 CentralSessions:Enabled=true and CentralAuth:UseLocalCredentials=false. Add
-https://admin.iqora.co.za to CentralSessions:AllowedOrigins and Cors:AllowedOrigins,
+https://localhost:7155 to CentralSessions:AllowedOrigins and Cors:AllowedOrigins,
 keeping the current ERP entries. Do not add wildcard origins.
 
 Configure the approved SMTP endpoint, from-address, authentication and STARTTLS.
@@ -314,21 +314,21 @@ independent.
 The platform request guard accepts only HTTPS, the exact Works Admin Origin,
 and X-BackOffice-Central: 1. The platform cookie remains Secure, HttpOnly,
 host-only to the API, SameSite=Strict and scoped to /api/central-admin. The three
-public HTTPS hosts share the iqora.co.za site. The existing role and MFA policies
+public HTTPS hosts share the legend.local site. The existing role and MFA policies
 and recent-factor checks remain required.
 
 ## Portal and account activation
 
-1. Add the admin.iqora.co.za DNS record to the IIS frontend and install a
+1. Add the localhost:7155 DNS record to the IIS frontend and install a
    certificate covering the hostname. Publish BackOffice.Web Release to a clean
    staging directory. For a dedicated IIS site, deploy those same application
    binaries to C:\WebApps\BackOffice.WorksAdmin under a separate IIS app pool.
-   Use an HTTPS 443 binding for admin.iqora.co.za with SNI and the correct
-   certificate. Set AllowedHosts to admin.iqora.co.za for this instance. The root
+   Use an HTTPS 443 binding for localhost:7155 with SNI and the correct
+   certificate. Set AllowedHosts to localhost:7155 for this instance. The root
    redirects to /central-admin-login.html. The existing Web frontend configuration
-   maps this hostname to https://api.iqora.co.za.
-2. Leave C:\WebApps\BackOffice.Web and C:\WebApps\IQora.Web in place. Deploy the API
-   using IQORA-IIS-DEPLOYMENT.md and preserve deployed settings and web.config.
+   maps this hostname to https://localhost:7361.
+2. Leave C:\WebApps\BackOffice.Web and C:\WebApps\Legend Systems.Web in place. Deploy the API
+   using LEGEND SYSTEMS-IIS-DEPLOYMENT.md and preserve deployed settings and web.config.
 3. For an already provisioned PlatformOwner, sign in and enroll an authenticator
    if prompted. An active, verified and approved central account is required.
    The owner can grant the PlatformAdmin role through the existing portal to a

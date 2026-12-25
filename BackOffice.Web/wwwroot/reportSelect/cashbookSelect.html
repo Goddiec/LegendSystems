@@ -377,7 +377,7 @@ html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!impo
                         return window.parent.BackOfficeConfig.apiBaseUrl.replace(/\/+$/, '') + '/api';
                 } catch (_) { }
                 const configured = window.BackOfficeConfig?.apiBaseUrl || window.API_BASE_URL ||
-                    window.BACKOFFICE_API_BASE_URL || localStorage.getItem('backoffice_api_url');
+                    window.BACKOFFICE_API_BASE_URL || localStorage.getItem('legend_systems_api_url');
                 return configured ? configured.replace(/\/+$/, '').replace(/\/api$/i, '') + '/api' : '';
             }
 

@@ -20,8 +20,8 @@ async function loadStoreReceiptDetails() {
 
 // BackOffice POS PLU API integration
 const API_BASE_URL = window.POSApi.baseUrl;
-const STORE_CODE = sessionStorage.getItem('backoffice_pos_store') || '001';
-const TILL_NUMBER = sessionStorage.getItem('backoffice_pos_till') || '001';
+const STORE_CODE = sessionStorage.getItem('legend_systems_pos_store') || '001';
+const TILL_NUMBER = sessionStorage.getItem('legend_systems_pos_till') || '001';
 const CATEGORY_PAGE_SIZE = 25;
 const PLU_ITEM_PAGE_SIZE = 25;
 let itemPage = 1, itemTotalPages = 1, itemTotalRecords = 0;
@@ -42,10 +42,10 @@ let invoiceRecallInProgress = false;
 let negativeStockParameterLoaded = false;
 const stockCache = new Map();
 function getStoredPosToken() {
-    return sessionStorage.getItem('backoffice_pos_token') || '';
+    return sessionStorage.getItem('legend_systems_pos_token') || '';
 }
 function getStoredCompanyDatabase() {
-    return sessionStorage.getItem('backoffice_pos_company') || '';
+    return sessionStorage.getItem('legend_systems_pos_company') || '';
 }
 function getAuthHeaders() {
     const token = getStoredPosToken();
@@ -63,7 +63,7 @@ function getAuthHeaders() {
 // ============================================================
 function getPosPermissions() {
     try {
-        const value = JSON.parse(sessionStorage.getItem('backoffice_pos_permissions') || '{}');
+        const value = JSON.parse(sessionStorage.getItem('legend_systems_pos_permissions') || '{}');
         return value && typeof value === 'object' ? value : {};
     } catch {
         return {};
@@ -500,7 +500,7 @@ async function parseApiResponse(response) {
     let result = {};
     try { result = text ? JSON.parse(text) : {}; } catch { result = { message: text }; }
     if (response.status === 401) {
-        sessionStorage.removeItem('backoffice_pos_token');
+        sessionStorage.removeItem('legend_systems_pos_token');
         window.location.replace('login.html');
         throw new Error(`Authentication failed (${response.status}). Please sign in again.`);
     }
@@ -2185,7 +2185,7 @@ async function resume() {
 
 function getPOSUserName() {
     for (const storage of [sessionStorage, localStorage]) {
-        for (const key of ['backoffice_pos_auth', 'auth', 'user', 'loginData']) {
+        for (const key of ['legend_systems_pos_auth', 'auth', 'user', 'loginData']) {
             try {
                 const v = JSON.parse(storage.getItem(key) || '{}');
                 const user = v.user || v.data?.user || v;
@@ -2977,7 +2977,7 @@ async function printSavedSaleReceipt(saved, payment, saleItems) {
             cashier: getPOSUserName(),
             tillNumber: String(settings?.tillNumber || settings?.till || '001'),
             storeName: String(settings?.storeName || settings?.storeNumber || STORE_CODE),
-            companyName: String(settings?.companyName || settings?.businessName || 'IQora POS'),
+            companyName: String(settings?.companyName || settings?.businessName || 'Legend Systems POS'),
             companyAddress: String(settings?.companyAddress || settings?.address || ''),
             companyPhone: String(settings?.companyPhone || settings?.phone || ''),
             items,
@@ -3124,7 +3124,7 @@ window.addEventListener('message', async function (event) {
             if (!data.receipt?.documentNumber) throw new Error('Document number is missing.');
             const settings = window.posNativeSettings ? await window.posNativeSettings.load() : {};
             const receipt = {
-                companyName: String(settings?.companyName || settings?.businessName || 'IQora POS'),
+                companyName: String(settings?.companyName || settings?.businessName || 'Legend Systems POS'),
                 storeName: String(settings?.storeName || settings?.storeNumber || STORE_CODE),
                 companyAddress: String(settings?.companyAddress || settings?.address || ''),
                 companyPhone: String(settings?.companyPhone || settings?.phone || ''),
@@ -3489,7 +3489,7 @@ function loadLoggedInCashierName() {
 
     try {
 
-        const storedUser = sessionStorage.getItem('backoffice_pos_user');
+        const storedUser = sessionStorage.getItem('legend_systems_pos_user');
 
         if (!storedUser) {
             cashierElement.textContent = 'Unknown User';

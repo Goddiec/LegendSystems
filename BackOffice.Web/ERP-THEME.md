@@ -1,6 +1,6 @@
 # BackOffice Web theme
 
-ERP pages load `wwwroot/js/erp-theme.js` in the document head and then render against `wwwroot/css/erp-theme.css`. Dark is the default. The existing `backoffice_erp_theme` localStorage key is the persisted preference for each Web origin. Keep session, company, and sign-out state separate from that preference. Company Settings reads the active theme and updates the same key through the appearance checkbox.
+ERP pages load `wwwroot/js/erp-theme.js` in the document head and then render against `wwwroot/css/erp-theme.css`. Dark is the default. The existing `legend_systems_theme` localStorage key is the persisted preference for each Web origin. Keep session, company, and sign-out state separate from that preference. Company Settings reads the active theme and updates the same key through the appearance checkbox.
 
 Same-origin frames and windows read the preference as they load and receive storage events when it changes. Restored browser history entries reread the preference. Browser and Electron origins may have separate storage. If storage is unavailable, the current document retains its in-memory selection.
 

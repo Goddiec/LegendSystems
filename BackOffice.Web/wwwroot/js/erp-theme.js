@@ -3,7 +3,7 @@
 (function (window, document) {
     'use strict';
 
-    const STORAGE_KEY = 'backoffice_erp_theme';
+    const STORAGE_KEY = 'legend_systems_theme';
     const DEFAULT_MODE = 'dark';
 
     let activeMode = DEFAULT_MODE;

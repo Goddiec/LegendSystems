@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <script src="js/pos-theme.js?v=1"></script>
     <link rel="stylesheet" href="css/pos-theme.css?v=1">
-    <title>Airtime & Utilities | IQora POS</title>
+    <title>Airtime & Utilities | Legend Systems POS</title>
     <link rel="stylesheet" href="css/style.css">
     <style>
         :root {
@@ -1291,7 +1291,7 @@
         <header class="airtime-header">
             <div class="brand">
                 <div class="brand-icon">◷</div>
-                <div><div class="brand-title">IQora POS</div><div class="brand-subtitle">AIRTIME &amp; UTILITY SALES</div></div>
+                <div><div class="brand-title">Legend Systems POS</div><div class="brand-subtitle">AIRTIME &amp; UTILITY SALES</div></div>
             </div>
             <div class="header-right">
                 <div class="connection"><i></i><span>Connecting to Smartcall...</span></div>
@@ -1405,7 +1405,7 @@
             if (queryCompany && queryCompany.trim()) return queryCompany.trim();
 
             const keys = [
-                'backoffice_pos_company',
+                'legend_systems_pos_company',
                 'companyDatabase',
                 'company_database',
                 'BACKOFFICE_COMPANY_DATABASE'
@@ -1451,8 +1451,8 @@
 
             return String(
                 window.BACKOFFICE_API_URL ||
-                localStorage.getItem('backoffice_api_url') ||
-                (sessionStorage.getItem('backoffice_pos_api') || 'https://localhost:7261')
+                localStorage.getItem('legend_systems_api_url') ||
+                (sessionStorage.getItem('legend_systems_pos_api') || 'https://localhost:7361')
             ).replace(/\/api\/?$/i, '').replace(/\/+$/, '');
         }
 
@@ -1517,13 +1517,13 @@
         }
 
         function getBackOfficeToken() {
-            const keys = ['backoffice_pos_token', 'access_token', 'accessToken',
+            const keys = ['legend_systems_pos_token', 'access_token', 'accessToken',
                 'authToken', 'jwtToken', 'token', 'jwt', 'posToken'];
             for (const key of keys) {
                 const value = localStorage.getItem(key) || sessionStorage.getItem(key);
                 if (value && value.trim()) return value.trim();
             }
-            for (const key of ['backoffice_pos_auth', 'auth', 'user', 'loginData']) {
+            for (const key of ['legend_systems_pos_auth', 'auth', 'user', 'loginData']) {
                 for (const storage of [localStorage, sessionStorage]) {
                     const raw = storage.getItem(key);
                     if (!raw) continue;

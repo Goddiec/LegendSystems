@@ -9,8 +9,8 @@ protocol.registerSchemesAsPrivileged([{ scheme: 'iqora-print', privileges: { sta
 // ======================================================
 
 app.setName('BackOfficePOS');
-const localWebOrigin = process.env.BACKOFFICE_POS_WEB_ORIGIN === 'https://localhost:7015'
-    ? 'https://localhost:7015' : null;
+const localWebOrigin = process.env.BACKOFFICE_POS_WEB_ORIGIN === 'https://localhost:7115'
+    ? 'https://localhost:7115' : null;
 
 let mainWindow = null;
 
@@ -165,13 +165,13 @@ function build80mmReceipt(receipt) {
     body { font-family:Arial,Helvetica,sans-serif; font-size:10px; line-height:1.25; position:static; top:auto; }
     .center{text-align:center}.company-logo{display:block;max-width:58mm;max-height:25mm;width:auto;height:auto;margin:0 auto 3px;object-fit:contain}.brand{font-size:27px;font-weight:900;letter-spacing:1px;line-height:1.05}.tag{font-size:10px;font-weight:bold;letter-spacing:2px}.company{font-size:13px;font-weight:bold;margin-top:4px}.rule{border-top:1px solid #000;margin:5px 0}.heading{font-size:14px;font-weight:900;text-align:center;margin:4px 0}.pair{display:flex;justify-content:space-between;gap:5px;margin:2px 0}.pair span:last-child{text-align:right;min-width:0}.meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 6px}.meta div{min-width:0}.right{text-align:right;white-space:nowrap}table{width:100%;border-collapse:collapse;table-layout:fixed}th{text-align:left;border-bottom:1px solid #000;padding:2px 0}td{vertical-align:top;padding:2px 0}.detail td{padding-top:0;padding-bottom:4px}.total{font-size:17px;font-weight:900;border-top:1px solid #000;border-bottom:1px solid #000;padding:3px 0}.footer{white-space:pre-wrap;text-align:center;font-style:italic;margin:5px 0}.qr{width:24mm;height:24mm;image-rendering:pixelated;display:block;margin:5px auto}.powered{font-size:11px;font-weight:600;text-align:center}.powered b{font-weight:900}.website{text-align:center;font-size:10px}
     </style></head><body>
-    <div class="center">${logoSrc ? `<img class="company-logo" alt="" src="${logoSrc}">` : ''}<div class="company">${esc(field('description') || receipt.companyName || 'IQora POS')}</div>${address.length ? address.map(x => `<div>${esc(x)}</div>`).join('') : `<div>${esc(receipt.companyAddress || '')}</div>`}${field('tel') || receipt.companyPhone ? `<div>Tel: ${esc(field('tel') || receipt.companyPhone)}</div>` : ''}${receipt.vatRegistration ? `<div>VAT Reg No: ${esc(receipt.vatRegistration)}</div>` : ''}</div>
+    <div class="center">${logoSrc ? `<img class="company-logo" alt="" src="${logoSrc}">` : ''}<div class="company">${esc(field('description') || receipt.companyName || 'Legend Systems POS')}</div>${address.length ? address.map(x => `<div>${esc(x)}</div>`).join('') : `<div>${esc(receipt.companyAddress || '')}</div>`}${field('tel') || receipt.companyPhone ? `<div>Tel: ${esc(field('tel') || receipt.companyPhone)}</div>` : ''}${receipt.vatRegistration ? `<div>VAT Reg No: ${esc(receipt.vatRegistration)}</div>` : ''}</div>
     <div class="rule"></div><div class="heading">${esc(String(receipt.documentType || 'DOCUMENT').trim().toUpperCase())}</div>${receipt.isReprint ? '<div class="center"><b>REPRINT COPY</b></div>' : ''}
     <div class="meta"><div>Doc No : ${esc(receipt.documentNumber)}</div><div>Till: ${esc(receipt.tillNumber || '')}</div><div>Date : ${esc(receipt.date || '')}</div><div>Store: ${esc(receipt.storeCode || '')}</div><div>Cashier : ${esc(receipt.cashier || '')}</div><div>${receipt.posNumber ? 'POS: ' + esc(receipt.posNumber) : ''}</div></div>${receipt.customer ? `<div>Customer: ${esc(receipt.customer)}</div>` : ''}
     <div class="rule"></div><table><colgroup><col style="width:7%"><col style="width:57%"><col style="width:36%"></colgroup><thead><tr><th>#</th><th>Description</th><th class="right">Amount</th></tr></thead><tbody>${rows}</tbody></table>${(receipt.exclusive != null && receipt.vat != null) || Number(receipt.discount || 0) ? '<div class="rule"></div>' : ''}
     ${receipt.exclusive != null && receipt.vat != null ? pair('Subtotal (Excl. VAT)', money(receipt.exclusive)) + pair('VAT', money(receipt.vat)) : ''}${Number(receipt.discount || 0) ? pair('Discount', money(receipt.discount)) : ''}<div class="total">${pair('TOTAL', money(receipt.total))}</div>
     <div>Payment Method : ${esc(receipt.paymentMethod || '')}</div>${payments.length > 1 ? payments.map(x => pair(x.method, money(x.amount))).join('') : ''}${pair('Amount Received', money(receipt.received))}${pair('Change', money(receipt.change))}<div class="rule"></div>
-    <img class="qr" alt="IQora website QR" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQAAAABTUiuoAAACDElEQVR4nO2bQYrjMBBFX40EvbQhB8hR7KvNkfoG1lFygAZrGbD5s5Dt7iQbJ+DYzVStIuUtPogqfVUlJlZG+rOWBEcdddRRRx3dErUpImY1QI5Ym+ftdnMBjj6DNpKkHmj60aytBoAgSdItuo0AR59B85JC+UOkejQAzCy+R4CjL6D6e76aOsKjsz+c1v8PjXdrg4g1lzi8SYCjL5xWJSCDYIxK5+mwfmbY7lodnU4rlWsqYM3nSXNuTZfXpgIcffq0vlNIcDWl89V0m1kH0OooxaM3Wu6pSqLpQd38qfj7bnetji4uI8iaDoxsKNUAjJFULym2u1ZHS25JGlBHkNQHqasGfiaY59Yx0Dm3co1RfZlgNDWXiGCIkBensbtWR+c+YR2kLkfMzgPWEmRt/ihp9QYBjq6Lb5dRKuJUDmHyG99f7K7VUea+bZC6ZbNcWUv7ye+tg6A3Dr4aKH5DfVBZdgR3GYdBH95b5WSqZdnjlfAw6NLLmKqepforlv3y/NpagKMveMJ5dkxziXMlzBGoJGs3F+DoqpjeW00HkE+Q6jAYYFDK4Ri9l3E0dJkdl8ZgDySzaYDcvkGAoyvifhpJqgMiA83n6WYkubtWR+9RSQPWAqTz4L/LOCZaaXodp5qlvztaqYnvEODoinicHV/iYBAwql6ks2Ybv7tWR83/teCoo4466ugvQv8BagMZ1DD00MYAAAAASUVORK5CYII=">${String(receipt.footer ?? '').trim() ? `<div class="footer">${esc(String(receipt.footer).trim())}</div>` : ''}<div class="powered">Powered by <b>IQORA</b></div><div class="website">www.iqora.co.za</div></body></html>`;
+    <img class="qr" alt="Legend Systems website QR" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUoAAAFKAQAAAABTUiuoAAACDElEQVR4nO2bQYrjMBBFX40EvbQhB8hR7KvNkfoG1lFygAZrGbD5s5Dt7iQbJ+DYzVStIuUtPogqfVUlJlZG+rOWBEcdddRRRx3dErUpImY1QI5Ym+ftdnMBjj6DNpKkHmj60aytBoAgSdItuo0AR59B85JC+UOkejQAzCy+R4CjL6D6e76aOsKjsz+c1v8PjXdrg4g1lzi8SYCjL5xWJSCDYIxK5+mwfmbY7lodnU4rlWsqYM3nSXNuTZfXpgIcffq0vlNIcDWl89V0m1kH0OooxaM3Wu6pSqLpQd38qfj7bnetji4uI8iaDoxsKNUAjJFULym2u1ZHS25JGlBHkNQHqasGfiaY59Yx0Dm3co1RfZlgNDWXiGCIkBensbtWR+c+YR2kLkfMzgPWEmRt/ihp9QYBjq6Lb5dRKuJUDmHyG99f7K7VUea+bZC6ZbNcWUv7ye+tg6A3Dr4aKH5DfVBZdgR3GYdBH95b5WSqZdnjlfAw6NLLmKqepforlv3y/NpagKMveMJ5dkxziXMlzBGoJGs3F+DoqpjeW00HkE+Q6jAYYFDK4Ri9l3E0dJkdl8ZgDySzaYDcvkGAoyvifhpJqgMiA83n6WYkubtWR+9RSQPWAqTz4L/LOCZaaXodp5qlvztaqYnvEODoinicHV/iYBAwql6ks2Ybv7tWR83/teCoo4466ugvQv8BagMZ1DD00MYAAAAASUVORK5CYII=">${String(receipt.footer ?? '').trim() ? `<div class="footer">${esc(String(receipt.footer).trim())}</div>` : ''}<div class="powered">Powered by <b>LEGEND SYSTEMS</b></div><div class="website">www.legend.local</div></body></html>`;
 }
 
 // ======================================================
@@ -396,8 +396,8 @@ function createWindow() {
 
         show: false,
 
-        title: 'IQora POS',
-        icon: path.join(__dirname, '..', '..', 'brand', 'iqora.ico'),
+        title: 'Legend Systems POS',
+        icon: path.join(__dirname, '..', '..', 'brand', 'legend-icon.svg'),
 
         autoHideMenuBar: true,
 

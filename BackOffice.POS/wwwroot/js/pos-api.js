@@ -1,8 +1,8 @@
 (function () {
     'use strict';
 
-    const defaultUrl = 'https://localhost:7261';
-    const connectionKey = 'backoffice_pos_api';
+    const defaultUrl = 'https://localhost:7361';
+    const connectionKey = 'legend_systems_pos_api';
     const setupErrorKey = 'pos_startup_error';
 
     function connection(settings = {}) {
@@ -48,7 +48,7 @@
     }
 
     function clearSession() {
-        for (const key of ['backoffice_pos_token','backoffice_pos_user','backoffice_pos_permissions','backoffice_pos_company','backoffice_pos_store','backoffice_pos_till','backoffice_pos_api','backoffice_pos_binding','backoffice_pos_username','access_token','accessToken','jwtToken','token','jwt','authToken','posToken','backoffice_pos_auth','auth','user','loginData','currentUser']) {
+        for (const key of ['legend_systems_pos_token','legend_systems_pos_user','legend_systems_pos_permissions','legend_systems_pos_company','legend_systems_pos_store','legend_systems_pos_till','legend_systems_pos_api','legend_systems_pos_binding','legend_systems_pos_username','access_token','accessToken','jwtToken','token','jwt','authToken','posToken','legend_systems_pos_auth','auth','user','loginData','currentUser']) {
             sessionStorage.removeItem(key);
             localStorage.removeItem(key);
         }
@@ -64,11 +64,11 @@
         return JSON.stringify(["pos-v2", config.apiUrl, config.companyDatabase, config.storeNumber, config.tillNumber]);
     }
     function sessionMatches(config) {
-        return !!sessionStorage.getItem('backoffice_pos_token') &&
-            sessionStorage.getItem('backoffice_pos_binding') === binding(config) &&
-            sessionStorage.getItem('backoffice_pos_company') === config.companyDatabase &&
-            sessionStorage.getItem('backoffice_pos_store') === config.storeNumber &&
-            sessionStorage.getItem('backoffice_pos_till') === config.tillNumber &&
+        return !!sessionStorage.getItem('legend_systems_pos_token') &&
+            sessionStorage.getItem('legend_systems_pos_binding') === binding(config) &&
+            sessionStorage.getItem('legend_systems_pos_company') === config.companyDatabase &&
+            sessionStorage.getItem('legend_systems_pos_store') === config.storeNumber &&
+            sessionStorage.getItem('legend_systems_pos_till') === config.tillNumber &&
             sessionStorage.getItem(connectionKey) === config.apiUrl;
     }
     function openSettings(message) {

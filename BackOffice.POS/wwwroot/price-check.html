@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <script src="js/pos-theme.js?v=1"></script>
     <link rel="stylesheet" href="css/pos-theme.css?v=1">
-    <title>IQora POS - Price Check</title>
+    <title>Legend Systems POS - Price Check</title>
     <style>
         :root {
             color-scheme: dark;
@@ -351,22 +351,22 @@
 </head>
 <body>
     <div class="shell">
-        <header class="top"><div class="brand"><div class="mark">⌕</div><div><strong>IQora POS</strong><small>PRICE CHECK</small></div></div><button class="close" type="button" onclick="closePage()" title="Close">×</button></header>
+        <header class="top"><div class="brand"><div class="mark">⌕</div><div><strong>Legend Systems POS</strong><small>PRICE CHECK</small></div></div><button class="close" type="button" onclick="closePage()" title="Close">×</button></header>
         <main>
             <div class="heading"><div><h1>Price Check</h1><p>Scan an item's barcode to view its selling price and stock on hand.</p></div></div>
             <section class="scanbox"><label for="barcode">Scan or enter barcode / item code</label><div class="scanrow"><input id="barcode" type="text" autocomplete="off" placeholder="Scan barcode here..." autofocus><button id="lookupBtn" type="button" onclick="lookupItem()">⌕ &nbsp; Check Price</button></div><div class="hint">Barcode scanners are supported. Scan the item and press Enter, or click Check Price.</div></section>
             <div id="status" class="status" role="status"></div>
             <section id="result" class="result"><div class="itemtop"><div><div class="eyebrow">PRODUCT DETAILS</div><div id="itemName" class="itemname">—</div><div id="itemCode" class="itemcode">—</div></div><div id="sellingPrice" class="price">R0.00</div></div><div class="details"><div class="detail stock"><label>Stock on Hand (SOH)</label><strong id="stockOnHand">—</strong></div><div class="detail"><label>Barcode</label><strong id="itemBarcode">—</strong></div><div class="detail"><label>Category</label><strong id="itemCategory">—</strong></div></div></section>
             <div id="empty" class="empty"><div><b>Ready to scan</b>Product details, selling price and stock on hand will appear here.</div></div>
-        </main><footer class="footer"><span>IQora POS · Price Check</span><span>Store: <b id="storeLabel">001</b></span></footer>
+        </main><footer class="footer"><span>Legend Systems POS · Price Check</span><span>Store: <b id="storeLabel">001</b></span></footer>
     </div>
     <script>
-    const API_BASE_URL = (sessionStorage.getItem('backoffice_pos_api') || 'https://localhost:7261');
-        const params = new URLSearchParams(location.search); const STORE_CODE = (sessionStorage.getItem('backoffice_pos_store') || '').trim();
+    const API_BASE_URL = (sessionStorage.getItem('legend_systems_pos_api') || 'https://localhost:7361');
+        const params = new URLSearchParams(location.search); const STORE_CODE = (sessionStorage.getItem('legend_systems_pos_store') || '').trim();
         document.getElementById('storeLabel').textContent = STORE_CODE;
-        function getToken() { for (const k of ['backoffice_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token']) { const t = sessionStorage.getItem(k) || localStorage.getItem(k); if (t && String(t).trim()) return String(t).trim() } for (const s of [sessionStorage, localStorage]) for (const k of ['backoffice_pos_auth', 'auth', 'user', 'loginData']) { try { const o = JSON.parse(s.getItem(k) || '{}'); const t = o.token || o.accessToken || o.access_token || o.jwt || o.data?.token || o.data?.accessToken; if (t) return String(t).trim() } catch { } } return '' }
+        function getToken() { for (const k of ['legend_systems_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token']) { const t = sessionStorage.getItem(k) || localStorage.getItem(k); if (t && String(t).trim()) return String(t).trim() } for (const s of [sessionStorage, localStorage]) for (const k of ['legend_systems_pos_auth', 'auth', 'user', 'loginData']) { try { const o = JSON.parse(s.getItem(k) || '{}'); const t = o.token || o.accessToken || o.access_token || o.jwt || o.data?.token || o.data?.accessToken; if (t) return String(t).trim() } catch { } } return '' }
         function getCompanyDatabase() {
-            const keys = ['backoffice_pos_company', 'companyDatabase', 'company_database', 'backoffice_company_database'];
+            const keys = ['legend_systems_pos_company', 'companyDatabase', 'company_database', 'legend_systems_company_database'];
             for (const storage of [sessionStorage, localStorage]) {
                 for (const key of keys) {
                     const value = storage.getItem(key);

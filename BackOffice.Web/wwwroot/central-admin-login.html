@@ -3,12 +3,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sign in | IQora Works Admin</title>
+    <title>Sign in | Legend Systems Works Admin</title>
     <script src="js/erp-theme.js"></script>
     <link rel="stylesheet" href="css/erp-theme.css">
     <link rel="stylesheet" href="css/central-registration.css">
     <link rel="stylesheet" href="css/platform-otp.css?v=1">
-    <script defer src="js/api-config.js?v=iqora-production-routing-1"></script>
+    <script defer src="js/api-config.js?v=legend-local-routing-1"></script>
     <script defer src="js/central-admin.js?v=20261210-otp-countdown"></script>
     <style>
         body.platform-signin { grid-template-rows: auto 1fr; gap: 1rem; }
@@ -18,15 +18,15 @@
             align-items: center;
             gap: .45rem;
             padding: .6rem .9rem;
-            border: 1px solid #f4b51b;
+            border: 1px solid #9333EA;
             border-radius: 8px;
-            background: #08152f;
-            color: #f4b51b;
+            background: #18181B;
+            color: #9333EA;
             text-decoration: none;
             font-weight: 650;
         }
         .website-return:hover { background: #172b4d; color: #fff; }
-        .website-return:focus-visible { outline: 2px solid #f4b51b; outline-offset: 3px; }
+        .website-return:focus-visible { outline: 2px solid #9333EA; outline-offset: 3px; }
 
         /* Keep branding readable in both ERP themes. */
         html body.platform-signin .auth-shell .auth-brand p.eyebrow {
@@ -36,23 +36,23 @@
             box-shadow: none !important;
         }
     </style>
-    <link rel="icon" href="/brand/iqora-icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/brand/iqora.css">
+    <link rel="icon" href="/brand/legend-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/brand/legend.css">
 </head>
 <body class="platform-signin">
     <nav class="platform-site-navigation" aria-label="Website">
-        <a class="website-return" href="https://iqora.co.za/"><span aria-hidden="true">←</span> Return to Website</a>
+        <a class="website-return" href="#/"><span aria-hidden="true">←</span> Return to Website</a>
     </nav>
     <main class="auth-shell">
         <aside class="auth-brand iqora-login-brand">
-            <div class="iqora-login-lockup"><span class="iqora-name"><span>IQ</span>ora</span><span class="iqora-product">ERP</span><p>Your Intelligent Business Partner.</p><a href="https://iqora.co.za/">iqora.co.za</a></div>
+            <div class="iqora-login-lockup"><img class="legend-login-logo" src="/brand/legend-icon.svg" alt=""><span class="iqora-name"><span>Legend</span> Systems</span><span class="iqora-product">ERP</span><p>Your entire business. One powerful platform.</p><a href="#/">legend.local</a></div>
             <div>
                 <p class="eyebrow">Control centre</p><h2>Platform administration</h2>
                 <p>Sign in with a platform account and its assigned verification method.</p>
             </div>
         </aside>
         <section class="auth-panel">
-            <a class="back-link" href="https://erp.iqora.co.za/central-login.html">← Return to Web sign-in</a>
+            <a class="back-link" href="https://localhost:7155/central-login.html">← Return to Web sign-in</a>
             <h1>Administrator sign-in</h1>
             <form id="platform-login" class="auth-form">
                 <label>Email address <input type="email" name="email" autocomplete="username" required maxlength="254"></label>

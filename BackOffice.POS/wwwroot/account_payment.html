@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="js/pos-theme.js?v=1"></script>
     <link rel="stylesheet" href="css/pos-theme.css?v=1">
-    <title>Account Payment | IQora POS</title>
+    <title>Account Payment | Legend Systems POS</title>
     <style>
         :root {
             color-scheme: dark;
@@ -525,7 +525,7 @@
 <body>
     <div class="page">
         <header class="header">
-            <div class="brand"><div class="mark">▤</div><div><h1>Account Payment</h1><div class="subtitle">IQora POS · Receive payment against customer account</div></div></div>
+            <div class="brand"><div class="mark">▤</div><div><h1>Account Payment</h1><div class="subtitle">Legend Systems POS · Receive payment against customer account</div></div></div>
             <button class="close" type="button" onclick="closePage()" aria-label="Close">×</button>
         </header>
         <main class="content">
@@ -613,7 +613,7 @@
         function getLoggedInUserName() {
             // Match the login data structure used by the main POS application.
             for (const storage of [sessionStorage, localStorage]) {
-                for (const key of ['backoffice_pos_auth', 'auth', 'user', 'loginData']) {
+                for (const key of ['legend_systems_pos_auth', 'auth', 'user', 'loginData']) {
                     try {
                         const value = JSON.parse(storage.getItem(key) || '{}');
                         const user = value.user || value.data?.user || value;
@@ -625,13 +625,13 @@
 
             // Fallback to the username claims in the signed-in JWT (not the numeric user ID/sub claim).
             let token = '';
-            for (const key of ['backoffice_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token']) {
+            for (const key of ['legend_systems_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token']) {
                 token = sessionStorage.getItem(key) || localStorage.getItem(key) || '';
                 if (token) break;
             }
             if (!token) {
                 for (const storage of [sessionStorage, localStorage]) {
-                    for (const key of ['backoffice_pos_auth', 'auth', 'user', 'loginData']) {
+                    for (const key of ['legend_systems_pos_auth', 'auth', 'user', 'loginData']) {
                         try {
                             const value = JSON.parse(storage.getItem(key) || '{}');
                             token = value.token || value.accessToken || value.access_token || value.jwt || value.data?.token || value.data?.accessToken || '';
@@ -650,7 +650,7 @@
             return '';
         }
 
-        const DEFAULT_API_BASE_URL = (sessionStorage.getItem('backoffice_pos_api') || 'https://localhost:7261');
+        const DEFAULT_API_BASE_URL = (sessionStorage.getItem('legend_systems_pos_api') || 'https://localhost:7361');
 
         function resolveApiBaseUrl() {
             try {
@@ -664,7 +664,7 @@
 
             // Fallback to the same API URL configured in Till Settings.
             try {
-                const configured = localStorage.getItem('backoffice_api_url')
+                const configured = localStorage.getItem('legend_systems_api_url')
                     || localStorage.getItem('apiBaseUrl')
                     || localStorage.getItem('API_BASE_URL');
                 if (configured) return String(configured).replace(/\/api\/?$/i, '').replace(/\/+$/, '');
@@ -685,7 +685,7 @@
         function getCompanyDatabase() {
             // The login/startup flow stores the selected company database locally.
             const keys = [
-                'backoffice_pos_company',
+                'legend_systems_pos_company',
                 'companyDatabase',
                 'company_database'
             ];
@@ -711,14 +711,14 @@
 
         function getAuthHeaders(json = true) {
             let token = '';
-            const keys = ['backoffice_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token'];
+            const keys = ['legend_systems_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token'];
             for (const key of keys) {
                 token = sessionStorage.getItem(key) || localStorage.getItem(key) || '';
                 if (token) break;
             }
             if (!token) {
                 for (const storage of [sessionStorage, localStorage]) {
-                    for (const key of ['backoffice_pos_auth', 'auth', 'user', 'loginData']) {
+                    for (const key of ['legend_systems_pos_auth', 'auth', 'user', 'loginData']) {
                         try {
                             const value = JSON.parse(storage.getItem(key) || '{}');
                             token = value.token || value.accessToken || value.access_token || value.jwt || value.data?.token || value.data?.accessToken || '';

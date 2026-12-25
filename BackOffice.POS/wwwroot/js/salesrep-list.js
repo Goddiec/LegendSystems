@@ -1,15 +1,15 @@
 // BackOffice POS Sales Representative Lookup
-const API_BASE_URL = (sessionStorage.getItem('backoffice_pos_api') || 'https://localhost:7261');
+const API_BASE_URL = (sessionStorage.getItem('legend_systems_pos_api') || 'https://localhost:7361');
 let currentPage = 1, pageSize = 10, salesReps = [], totalRecords = 0, totalPages = 1, searchTimer = null, selectedRep = null;
 
 function getStoredPosToken() {
-    const keys = ['backoffice_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token'];
+    const keys = ['legend_systems_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token'];
     for (const key of keys) {
         const token = sessionStorage.getItem(key) || localStorage.getItem(key);
         if (token && token.trim()) return token.trim();
     }
     for (const storage of [sessionStorage, localStorage]) {
-        for (const key of ['backoffice_pos_auth', 'auth', 'user', 'loginData']) {
+        for (const key of ['legend_systems_pos_auth', 'auth', 'user', 'loginData']) {
             try {
                 const value = JSON.parse(storage.getItem(key) || '{}');
                 const token = value.token || value.accessToken || value.access_token || value.jwt;
@@ -21,7 +21,7 @@ function getStoredPosToken() {
 }
 function getCompanyDatabase() {
     // The POS startup/login flow stores the active database under this key.
-    const keys = ['backoffice_pos_company', 'companyDatabase', 'company_database'];
+    const keys = ['legend_systems_pos_company', 'companyDatabase', 'company_database'];
 
     for (const storage of [sessionStorage, localStorage]) {
         for (const key of keys) {

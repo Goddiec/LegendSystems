@@ -399,7 +399,7 @@ internal sealed partial class CentralCompanyProvisioning : BackgroundService
         }
     }
 
-    private static string JobDirectory => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BackOffice", "CompanyProvisioningJobs");
+    private static string JobDirectory => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LegendSystems", "CompanyProvisioningJobs");
     private static string JobPath(Guid job) => Path.Combine(JobDirectory, job.ToString("N") + ".dpapi");
 
     private Task<MySqlConnection> OpenProvisionerAsync(CancellationToken ct) =>

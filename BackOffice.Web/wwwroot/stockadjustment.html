@@ -4,12 +4,12 @@
     <script src="js/api-config.js?v=20261210-central-batch"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>IQora ERP | Stock Adjustment</title>
+    <title>Legend Systems ERP | Stock Adjustment</title>
     <style>
         :root {
-            --navy: #111f39;
-            --navy2: #1b2b49;
-            --gold: #d6a13b;
+            --navy: #18181B;
+            --navy2: #27272A;
+            --gold: #9333EA;
             --page: #eef0e9;
             --surface: #fffefa;
             --surface2: #f7f7f3;
@@ -235,7 +235,7 @@
 
             input:focus, select:focus {
                 border-color: var(--gold);
-                box-shadow: 0 0 0 2px #d6a13b22
+                box-shadow: 0 0 0 2px #9333EA22
             }
 
             input[readonly] {
@@ -522,7 +522,7 @@
             }
         }
 
-        /* IQora ERP reference styling - aligned with Process Cashbook */
+        /* Legend Systems ERP reference styling - aligned with Process Cashbook */
         :root {
             --navy: #172b4d;
             --navy2: #243d63;
@@ -1260,7 +1260,7 @@
 
 
     <style>
-        /* IQora ERP settings modal */
+        /* Legend Systems ERP settings modal */
         .stock-settings-overlay {
             position: fixed;
             inset: 0;
@@ -1301,13 +1301,13 @@
 
         .stock-settings-titlebar {
             min-height: 76px;
-            background: linear-gradient(120deg,#111f39,#1d3152);
+            background: linear-gradient(120deg,#18181B,#1d3152);
             display: flex;
             align-items: center;
             justify-content: space-between;
             padding: 15px 20px;
             color: #fff;
-            border-bottom: 3px solid #d6a13b
+            border-bottom: 3px solid #9333EA
         }
 
             .stock-settings-titlebar .title-left {
@@ -1323,9 +1323,9 @@
                 display: grid;
                 place-items: center;
                 border-radius: 10px;
-                background: rgba(214,161,59,.16);
-                border: 1px solid rgba(214,161,59,.45);
-                color: #e5b653;
+                background: rgba(147,51,234,.16);
+                border: 1px solid rgba(147,51,234,.45);
+                color: #C4B5FD;
                 font-size: 18px;
                 flex: none
             }
@@ -1406,7 +1406,7 @@
                 .stock-settings-account input:focus, .stock-settings-store input:focus {
                     outline: none;
                     border-color: #c99a39;
-                    box-shadow: 0 0 0 3px rgba(214,161,59,.13)
+                    box-shadow: 0 0 0 3px rgba(147,51,234,.13)
                 }
 
         .stock-settings-account-code-wrap {
@@ -1686,7 +1686,7 @@
             }
 
         :is([data-theme="dark"], [data-bs-theme="dark"], .dark, .dark-mode) .page .heading .eyebrow {
-            color: #e5b653 !important;
+            color: #C4B5FD !important;
             background: transparent !important;
         }
 
@@ -2135,7 +2135,7 @@
 
         async function deleteSelected() { if (!selected) { await showConfirm('No line selected', 'Please select an adjustment line first.', 'OK', false); return } const row = selected; const id = Number(row.dataset.journalId || 0); if (id && !(await showConfirm('Delete adjustment line', 'Delete this pending adjustment line?', 'Delete'))) return; if (id) { try { const storeCode = String(store.value || '').substring(0, 3); await apiDelete(`${API_BASE}/journals/stock-adjustments/line/${id}?store=${encodeURIComponent(storeCode)}`); } catch (e) { await showConfirm('Unable to delete line', e.message, 'OK', false); return; } } const timer = lineSaveTimers.get(row); if (timer) clearTimeout(timer); row.remove(); selected = null; ensureDefaultRow(); calculate(); status.textContent = 'Adjustment line deleted.' }
         function filterRows(q) { q = q.toLowerCase();[...tbody.rows].forEach(tr => tr.style.display = tr.innerText.toLowerCase().includes(q) ? '' : 'none') }
-        function saveDraft() { const data = { period: period.value, store: store.value, reference: batchReference.value, rows: [...tbody.rows].map(tr => [...tr.querySelectorAll('input')].map(x => x.value)) }; localStorage.setItem('backoffice_stock_adjustment_draft', JSON.stringify(data)); status.textContent = 'Draft saved in this browser' }
+        function saveDraft() { const data = { period: period.value, store: store.value, reference: batchReference.value, rows: [...tbody.rows].map(tr => [...tr.querySelectorAll('input')].map(x => x.value)) }; localStorage.setItem('legend_systems_stock_adjustment_draft', JSON.stringify(data)); status.textContent = 'Draft saved in this browser' }
         async function settings() {
             const selectedStore = String(store.value || '').trim().substring(0, 3);
             if (!selectedStore) {
@@ -2680,7 +2680,7 @@
             const printHost = document.getElementById('stockAdjustmentPrint');
             printHost.innerHTML = `
                                         <h1>Stock Adjustment Batch</h1>
-                                        <div class="print-subtitle">IQora ERP · Normal Inventory Adjustment</div>
+                                        <div class="print-subtitle">Legend Systems ERP · Normal Inventory Adjustment</div>
                                         <div class="print-meta">
                                             <div><strong>Store:</strong> ${safe(storeText)}</div>
                                             <div><strong>Financial period:</strong> ${safe(periodText)}</div>

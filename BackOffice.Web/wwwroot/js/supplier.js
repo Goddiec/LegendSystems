@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
     'use strict';
     // Use the host application's central API configuration. This page may
     // run inside an iframe, so resolve the helpers from the parent when present.
@@ -26,7 +26,7 @@
     function toast(message, type = 'info') {
         let host = document.querySelector('.supplier-toast-host');
         if (!host) { host = document.createElement('div'); host.className = 'supplier-toast-host'; Object.assign(host.style, { position: 'fixed', top: '85px', right: '22px', zIndex: '99999', display: 'grid', gap: '8px' }); document.body.appendChild(host); }
-        const item = document.createElement('div'); item.textContent = message; Object.assign(item.style, { background: '#10213b', color: '#fff', padding: '12px 16px', borderRadius: '9px', boxShadow: '0 8px 24px #0002', borderLeft: `4px solid ${type === 'error' ? '#c74755' : '#16845b'}`, maxWidth: '360px', font: '12px Segoe UI,Arial' }); host.appendChild(item); setTimeout(() => item.remove(), 3500);
+        const item = document.createElement('div'); item.textContent = message; Object.assign(item.style, { background: '#18181B', color: '#fff', padding: '12px 16px', borderRadius: '9px', boxShadow: '0 8px 24px #0002', borderLeft: `4px solid ${type === 'error' ? '#c74755' : '#16845b'}`, maxWidth: '360px', font: '12px Segoe UI,Arial' }); host.appendChild(item); setTimeout(() => item.remove(), 3500);
     }
     function busy(message) {
         state.busy++;

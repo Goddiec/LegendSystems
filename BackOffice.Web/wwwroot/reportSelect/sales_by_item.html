@@ -44,7 +44,7 @@
 <script src="../js/api-config.js?v=20261210-central-batch"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Sales by Item | IQora ERP</title>
+<title>Sales by Item | Legend Systems ERP</title>
 <style>
         :root {
             --navy: #172f55;
@@ -493,7 +493,7 @@ html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!impo
                     window.BACKOFFICE_API_BASE_URL ||
                     window.BackOfficeConfig?.apiBaseUrl ||
                     window.API_BASE_URL ||
-                    readStorage(['backoffice_api_base_url', 'backoffice_api_url']) ||
+                    readStorage(['legend_systems_api_url', 'legend_systems_api_url']) ||
                     (() => {
                         try {
                             return window.parent !== window ? window.parent.API_BASE_URL : '';
@@ -512,9 +512,9 @@ html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!impo
                     return parentAuth?.token || window.BackOfficeAuth?.token ||
                         window.BACKOFFICE_ACCESS_TOKEN || window.BackOfficeConfig?.accessToken ||
                         window.getBackOfficeSessionToken() ||
-                        readStorage(['backoffice_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken', 'Authorization']) || '';
+                        readStorage(['legend_systems_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken', 'Authorization']) || '';
                 } catch (_) {
-                    return readStorage(['backoffice_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken', 'Authorization']);
+                    return readStorage(['legend_systems_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken', 'Authorization']);
                 }
             }
 

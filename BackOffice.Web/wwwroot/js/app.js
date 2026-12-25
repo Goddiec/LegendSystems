@@ -49,11 +49,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     // JWT AUTHENTICATION GATE
     // ==========================================
     const AUTH_KEYS = {
-        token: "backoffice_token",
-        user: "backoffice_user",
-        permissions: "backoffice_permissions",
-        companyParameters: "backoffice_company_parameters",
-        companyDatabase: "backoffice_company_database"
+        token: "legend_systems_token",
+        user: "legend_systems_user",
+        permissions: "legend_systems_permissions",
+        companyParameters: "legend_systems_company_parameters",
+        companyDatabase: "legend_systems_company_database"
     };
 
     function decodeJwtPayload(token) {
@@ -3489,7 +3489,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                     font-size: 24px; font-weight: 800;
                 }
                 #backOfficePermissionDialog h2 {
-                    margin: 0 0 10px; color: #142541; font-size: 20px;
+                    margin: 0 0 10px; color: #18181B; font-size: 20px;
                 }
                 #backOfficePermissionDialog p {
                     margin: 0; color: #64748b; font-size: 13px; line-height: 1.65;
@@ -3499,7 +3499,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 }
                 #backOfficePermissionDialog button {
                     min-width: 100px; padding: 10px 20px; border: 0;
-                    border-radius: 7px; background: #142541; color: #fff;
+                    border-radius: 7px; background: #18181B; color: #fff;
                     font-weight: 700; cursor: pointer;
                 }`;
             document.head.appendChild(style);
@@ -4403,7 +4403,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         // Close the mobile sidebar after choosing a page.
         if (sidebar) sidebar.classList.remove("mobile-open");
 
-        document.title = `IQora ERP | ${pageName}`;
+        document.title = `Legend Systems ERP | ${pageName}`;
         console.log("BackOffice page opened:", pageName);
     }
 
@@ -4670,7 +4670,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const profileButton = document.querySelector(".user-profile");
     if (profileButton && !logoutBtn) {
         profileButton.addEventListener("click", () => {
-            if (confirm("Sign out of IQora ERP?")) window.BackOfficeAuth.logout();
+            if (confirm("Sign out of Legend Systems ERP?")) window.BackOfficeAuth.logout();
         });
     }
 
@@ -4710,5 +4710,5 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     renderPage(initialPage);
 
-    console.log("IQora ERP initialized successfully.");
+    console.log("Legend Systems ERP initialized successfully.");
 });

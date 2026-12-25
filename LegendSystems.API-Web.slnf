@@ -1,0 +1,10 @@
+{
+  "solution": {
+    "path": "BackOffice.API.sln",
+    "projects": [
+      "BackOffice.API\\BackOffice.API.csproj",
+      "BackOffice.Web\\BackOffice.Web.csproj",
+      "BackOffice.Reports.Design\\BackOffice.Reports.Design.csproj"
+    ]
+  }
+}

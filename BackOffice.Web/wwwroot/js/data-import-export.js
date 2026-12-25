@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
     "use strict";
 
     const $ = id => document.getElementById(id);
@@ -343,7 +343,7 @@
     const downloadGuideButton = $("downloadGuide");
     if (downloadGuideButton) {
         downloadGuideButton.addEventListener("click", () => {
-            const lines = ["IQora ERP - CSV Import Guide", "", "1. Download the template for the dataset you want to import.", "2. Keep the column names and their order unchanged.", "3. Use UTF-8 CSV format and one record per row.", "4. Do not include totals, blank heading rows or merged cells.", "5. Check codes and dates before importing.", "6. Always test with a small sample first.", "", "Note: Import and export use the authenticated BackOffice API. Only CSV files are supported."];
+            const lines = ["Legend Systems ERP - CSV Import Guide", "", "1. Download the template for the dataset you want to import.", "2. Keep the column names and their order unchanged.", "3. Use UTF-8 CSV format and one record per row.", "4. Do not include totals, blank heading rows or merged cells.", "5. Check codes and dates before importing.", "6. Always test with a small sample first.", "", "Note: Import and export use the authenticated BackOffice API. Only CSV files are supported."];
             download("data-transfer-guide.txt", lines.join("\r\n"), "text/plain;charset=utf-8");
         });
     }

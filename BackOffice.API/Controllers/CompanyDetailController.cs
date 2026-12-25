@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MySqlConnector;
 using System.Linq;
@@ -19,7 +19,7 @@ namespace BackOffice.API.Controllers
             _logger = logger;
         }
 
-        // GET https://localhost:7261/api/companydetail?storeCode=001
+        // GET https://localhost:7361/api/companydetail?storeCode=001
         // Returns the selected store's tblmultistore.description.
         [HttpGet]
         public async Task<IActionResult> GetCompanyDetail(

@@ -34,11 +34,11 @@
     <script src="js/api-config.js?v=20261210-central-batch"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IQora ERP | Process Customer</title>
+    <title>Legend Systems ERP | Process Customer</title>
     <style>
         :root {
             --navy: #172b4d;
-            --navy-deep: #10213b;
+            --navy-deep: #18181B;
             --navy-mid: #243d63;
             --gold: #c99535;
             --gold-light: #f7edda;
@@ -2775,7 +2775,7 @@
                     if (titleHeading) titleHeading.textContent = selected.toUpperCase();
 
                     updateButton.textContent = "Update " + selected + " [F3]";
-                    document.title = "IQora ERP | " + selected;
+                    document.title = "Legend Systems ERP | " + selected;
 
                     if (updateUrl) {
                         const url = new URL(window.location.href);
@@ -3947,7 +3947,7 @@
             const overlay = document.getElementById('deleteConfirmOverlay'); if (!overlay) return;
             const title = overlay.querySelector('#deleteConfirmTitle'), message = overlay.querySelector('#deleteConfirmMessage'), ok = overlay.querySelector('#deleteConfirmOk'), cancel = overlay.querySelector('#deleteConfirmCancel');
             let resolveChoice = null, previousFocus = null;
-            function show(heading, description, okText, showCancel) { title.textContent = heading || 'IQora ERP'; message.textContent = description || ''; ok.textContent = okText || 'OK'; cancel.textContent = showCancel === 'yesno' ? 'No' : 'Cancel'; cancel.style.display = showCancel ? '' : 'none'; previousFocus = document.activeElement; overlay.classList.add('show'); overlay.setAttribute('aria-hidden', 'false'); ok.focus(); return new Promise(resolve => { resolveChoice = resolve }) }
+            function show(heading, description, okText, showCancel) { title.textContent = heading || 'Legend Systems ERP'; message.textContent = description || ''; ok.textContent = okText || 'OK'; cancel.textContent = showCancel === 'yesno' ? 'No' : 'Cancel'; cancel.style.display = showCancel ? '' : 'none'; previousFocus = document.activeElement; overlay.classList.add('show'); overlay.setAttribute('aria-hidden', 'false'); ok.focus(); return new Promise(resolve => { resolveChoice = resolve }) }
             window.showAppMessage = (h, d) => show(h, d, 'OK', false);
             window.showDeleteConfirm = (h, d, label) => show(h, d, label || 'Delete', true);
             window.showYesNoConfirm = (h, d) => show(h, d, 'Yes', 'yesno');
@@ -5410,7 +5410,7 @@
 
                 default:
                     showAppMessage(
-                        "IQora ERP",
+                        "Legend Systems ERP",
                         "Please select a valid item type."
                     );
                     break;

@@ -1,4 +1,4 @@
-# IQora production API deployment on IIS
+# Legend Systems production API deployment on IIS
 
 ## Diagnose MySQL 1045
 
@@ -40,10 +40,10 @@ or account administration as a shortcut.
    existing installation's Security:CryptoKey, JWT key, issuer and audience exactly
    as provisioned. Supply installation secrets through the existing secured store.
    Restrict filesystem access to administrators and the API app-pool identity.
-3. Configure the Web deployment for https://api.iqora.co.za and enable CentralWeb
+3. Configure the Web deployment for https://localhost:7361 and enable CentralWeb
    for the hosted site. Keep Development configuration and Visual Studio profiles
    local. The central session and API CORS origins for this installation both include
-   https://erp.iqora.co.za.
+   https://localhost:7155.
 4. From the IIS host run the staged binary preflight. Use an administrator-owned
    shell configured with the same setting sources as the API pool. In particular,
    reproduce relevant pool-only overrides securely if present. The command does not

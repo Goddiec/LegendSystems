@@ -11,14 +11,14 @@ namespace BackOffice.API.Authentication;
 
 internal static class CentralLocalDevelopment
 {
-    private const string WebOrigin = "https://localhost:7055";
-    private const string ApiOrigin = "https://localhost:7261";
+    private const string WebOrigin = "https://localhost:7155";
+    private const string ApiOrigin = "https://localhost:7361";
 
     [SupportedOSPlatform("windows")]
     public static async Task<bool> TryAddAsync(WebApplicationBuilder builder)
     {
         var directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "BackOffice", "CentralAuth-Testing");
+            "LegendSystems", "CentralAuth-Testing");
         var otpKey = Path.Combine(directory, "otp.dpapi");
         if (!File.Exists(otpKey))
         {

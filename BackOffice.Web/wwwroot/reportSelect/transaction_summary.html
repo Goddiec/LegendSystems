@@ -603,8 +603,8 @@
                 }
                 if (!base) {
                     try {
-                        base = localStorage.getItem('backoffice_api_base_url') ||
-                            localStorage.getItem('backoffice_api_url') || '';
+                        base = localStorage.getItem('legend_systems_api_url') ||
+                            localStorage.getItem('legend_systems_api_url') || '';
                     } catch (_) { }
                 }
                 if (!base) base = window.location.protocol + '//' + window.location.hostname + ':7261';

@@ -178,9 +178,9 @@ internal class CentralOtpMailQueue(Func<CentralSmtpSettings> smtp, ILogger<Centr
         {
             var (subject, body) = message.Kind switch
             {
-                Purpose.PlatformEnrollment => ("Enroll your IQora Works Admin authenticator", $"""
+                Purpose.PlatformEnrollment => ("Enroll your Legend Systems Works Admin authenticator", $"""
                     Your one-time Works Admin enrollment code is {message.Code}.
-                    Open https://admin.iqora.co.za and continue your authenticator setup before {message.ExpiresAt:HH:mm} UTC.
+                    Open https://localhost:7155 and continue your authenticator setup before {message.ExpiresAt:HH:mm} UTC.
                     If you did not request this, do not share the code.
                     """),
                 Purpose.PlatformSignIn => ($"Verify your {ProductBrand.Erp} administrator sign-in", $"""

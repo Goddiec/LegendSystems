@@ -44,7 +44,7 @@
 <script src="../js/api-config.js?v=20261210-central-batch"></script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Detailed Ledger by Customer | IQora ERP</title>
+<title>Detailed Ledger by Customer | Legend Systems ERP</title>
 <style>
         :root {
             --navy: #172f55;
@@ -428,12 +428,12 @@ html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!impo
                     }
                     const configured = parent?.BackOfficeConfig?.apiBaseUrl || parent?.API_BASE_URL ||
                         window.BackOfficeConfig?.apiBaseUrl || window.API_BASE_URL ||
-                        window.BACKOFFICE_API_BASE_URL || readStorage(['backoffice_api_base_url']);
+                        window.BACKOFFICE_API_BASE_URL || readStorage(['legend_systems_api_url']);
                     const base = configured || `${location.protocol}//${location.hostname}:7261`;
                     return String(base).replace(/\/+$/, '').replace(/\/api$/i, '') + '/api';
                 } catch (_) {
                     const base = window.BackOfficeConfig?.apiBaseUrl || window.API_BASE_URL ||
-                        window.BACKOFFICE_API_BASE_URL || readStorage(['backoffice_api_base_url']) ||
+                        window.BACKOFFICE_API_BASE_URL || readStorage(['legend_systems_api_url']) ||
                         `${location.protocol}//${location.hostname}:7261`;
                     return String(base).replace(/\/+$/, '').replace(/\/api$/i, '') + '/api';
                 }
@@ -453,14 +453,14 @@ html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!impo
                     const auth = window.parent !== window ? window.parent.BackOfficeAuth : null;
                     token = auth?.token || window.BackOfficeAuth?.token ||
                         window.getBackOfficeSessionToken() ||
-                        readStorage(['backoffice_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken']);
+                        readStorage(['legend_systems_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken']);
                     company = auth?.getCompany?.() || readStorage([
-                        'backoffice_company_database', 'companyDatabase', 'companyDb', 'database',
+                        'legend_systems_company_database', 'companyDatabase', 'companyDb', 'database',
                         'company', 'selectedCompany', 'companyCode'
                     ]);
                 } catch (_) {
-                    token = readStorage(['backoffice_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken']);
-                    company = readStorage(['backoffice_company_database', 'companyDatabase', 'companyDb', 'database', 'company']);
+                    token = readStorage(['legend_systems_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken']);
+                    company = readStorage(['legend_systems_company_database', 'companyDatabase', 'companyDb', 'database', 'company']);
                 }
                 if (token) headers.Authorization = /^Bearer\s/i.test(token) ? token : `Bearer ${token}`;
                 if (company) headers['X-Company'] = company;

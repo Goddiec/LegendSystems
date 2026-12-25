@@ -13,10 +13,10 @@ app.Use(async (context, next) =>
     {
         var host = request.Host.Host;
         string? destination = null;
-        if (request.Path == "/" && string.Equals(host, "admin.iqora.co.za", StringComparison.OrdinalIgnoreCase))
+        if (request.Path == "/" && string.Equals(host, "localhost:7155", StringComparison.OrdinalIgnoreCase))
             destination = "/central-admin-login.html";
         else if ((request.Path == "/" || request.Path == "/login.html") &&
-            (centralWebEnabled || string.Equals(host, "erp.iqora.co.za", StringComparison.OrdinalIgnoreCase)))
+            (centralWebEnabled || string.Equals(host, "localhost:7155", StringComparison.OrdinalIgnoreCase)))
             destination = "/central-login.html";
 
         if (destination is not null)

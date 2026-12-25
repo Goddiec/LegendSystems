@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IQora ERP | Sign In</title>
-    <script src="/js/api-config.js?v=iqora-production-routing-1"></script>
+    <title>Legend Systems ERP | Sign In</title>
+    <script src="/js/api-config.js?v=legend-local-routing-1"></script>
     <style>
         :root {
-            --navy: #111f39;
-            --navy2: #1b2b49;
-            --gold: #d6a13b;
-            --gold2: #f0c66c;
+            --navy: #18181B;
+            --navy2: #27272A;
+            --gold: #9333EA;
+            --gold2: #C4B5FD;
             --muted: #748096;
             --green: #10b981
         }
@@ -53,7 +53,7 @@
             flex-direction: column;
             justify-content: space-between;
             padding: 36px;
-            background: linear-gradient(145deg,#142541,#0c172b);
+            background: linear-gradient(145deg,#18181B,#111113);
             color: #fff;
             overflow: hidden
         }
@@ -61,7 +61,7 @@
             .brand-panel:before, .brand-panel:after {
                 content: "";
                 position: absolute;
-                border: 1px solid rgba(214,161,59,.22);
+                border: 1px solid rgba(147,51,234,.22);
                 border-radius: 50%;
                 width: 360px;
                 height: 360px;
@@ -229,7 +229,7 @@
 
             .company-list:focus {
                 border-color: var(--gold);
-                box-shadow: 0 0 0 3px rgba(214,161,59,.14)
+                box-shadow: 0 0 0 3px rgba(147,51,234,.14)
             }
 
             .company-list option {
@@ -261,7 +261,7 @@
 
             .field input:focus {
                 border-color: var(--gold);
-                box-shadow: 0 0 0 3px rgba(214,161,59,.14)
+                box-shadow: 0 0 0 3px rgba(147,51,234,.14)
             }
 
         .password-input {
@@ -641,7 +641,7 @@
 
             .modal-input:focus {
                 border-color: var(--gold);
-                box-shadow: 0 0 0 3px rgba(214,161,59,.13)
+                box-shadow: 0 0 0 3px rgba(147,51,234,.13)
             }
 
         .modal-actions {
@@ -729,14 +729,14 @@
     <link rel="stylesheet" href="/css/erp-theme.css?v=3">
     <script src="/js/erp-theme.js?v=1"></script>
     <link rel="stylesheet" href="css/erp-modal.css">
-    <link rel="icon" href="/brand/iqora-icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/brand/iqora.css">
+    <link rel="icon" href="/brand/legend-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/brand/legend.css">
 </head>
 <body>
     <div class="login-shell">
-        <section class="brand-panel iqora-login-brand" aria-label="IQora ERP branding">
-            <div class="iqora-login-lockup"><span class="iqora-name"><span>IQ</span>ora</span><span class="iqora-product">ERP</span><p>Your Intelligent Business Partner.</p><a href="https://iqora.co.za" target="_blank" rel="noopener noreferrer">iqora.co.za</a></div>
-            <div class="brand-footer">© <span id="year"></span> IQora ERP. All rights reserved.</div>
+        <section class="brand-panel iqora-login-brand" aria-label="Legend Systems ERP branding">
+            <div class="iqora-login-lockup"><img class="legend-login-logo" src="/brand/legend-icon.svg" alt=""><span class="iqora-name"><span>Legend</span> Systems</span><span class="iqora-product">ERP</span><p>Your entire business. One powerful platform.</p><a href="#" target="_blank" rel="noopener noreferrer">legend.local</a></div>
+            <div class="brand-footer">© <span id="year"></span> Legend Systems ERP. All rights reserved.</div>
         </section>
         <main class="form-panel">
             <div class="form-inner">
@@ -785,13 +785,13 @@
         (() => {
             "use strict";
             const API_ROOT = window.apiUrl("api");
-            const TOKEN_KEY = "backoffice_token";
-            const USER_KEY = "backoffice_user";
-            const PERMISSIONS_KEY = "backoffice_permissions";
-            const COMPANY_KEY = "backoffice_company_database";
-            const LAST_COMPANY_KEY = "backoffice_last_company_database";
-            const COMPANIES_KEY = "backoffice_company_list";
-            const REMEMBER_COMPANY_KEY = "backoffice_remembered_company";
+            const TOKEN_KEY = "legend_systems_token";
+            const USER_KEY = "legend_systems_user";
+            const PERMISSIONS_KEY = "legend_systems_permissions";
+            const COMPANY_KEY = "legend_systems_company_database";
+            const LAST_COMPANY_KEY = "legend_systems_last_company_database";
+            const COMPANIES_KEY = "legend_systems_company_list";
+            const REMEMBER_COMPANY_KEY = "legend_systems_remembered_company";
             // A clean installation starts with a Demo entry only.
             // Real company databases are added by the user through Company Settings.
             const DEMO_COMPANY = "demo";
@@ -811,7 +811,7 @@
                 sessionStorage.removeItem(TOKEN_KEY);
                 sessionStorage.removeItem(USER_KEY);
                 sessionStorage.removeItem(PERMISSIONS_KEY);
-                sessionStorage.removeItem("backoffice_company_parameters");
+                sessionStorage.removeItem("legend_systems_company_parameters");
             } catch (error) {
                 console.warn("Could not clear stale login session data:", error);
             }
@@ -1171,7 +1171,7 @@
                         !parametersResult.data || typeof parametersResult.data !== "object") {
                         throw new Error(parametersResult.message || "Unable to load company parameters. Please try signing in again.");
                     }
-                    sessionStorage.setItem("backoffice_company_parameters", JSON.stringify(parametersResult.data));
+                    sessionStorage.setItem("legend_systems_company_parameters", JSON.stringify(parametersResult.data));
 
                     const params = new URLSearchParams(window.location.search);
                     const returnPage = params.get("returnPage");
@@ -1182,7 +1182,7 @@
                     sessionStorage.removeItem(TOKEN_KEY);
                     sessionStorage.removeItem(USER_KEY);
                     sessionStorage.removeItem(PERMISSIONS_KEY);
-                    sessionStorage.removeItem("backoffice_company_parameters");
+                    sessionStorage.removeItem("legend_systems_company_parameters");
                     console.error("BackOffice login failed:", error);
                     const message = error instanceof TypeError
                         ? "Cannot reach the BackOffice API. Check that the API is running and that its CORS settings allow this website."

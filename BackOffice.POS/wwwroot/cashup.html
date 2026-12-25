@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="js/pos-theme.js?v=1"></script>
     <link rel="stylesheet" href="css/pos-theme.css?v=1">
-    <title>Cashup Till (001) - IQora POS</title>
+    <title>Cashup Till (001) - Legend Systems POS</title>
     <link rel="stylesheet" href="css/style.css">
     <style>
         * {
@@ -209,7 +209,7 @@
             border-color: #dc2626
         }
 
-        /* IQora POS dark navy theme */
+        /* Legend Systems POS dark navy theme */
         .cashup-window {
             background: var(--pos-surface, #111827);
         }
@@ -516,8 +516,8 @@
         </div>
     </div>
     <script>
-        const API_BASE_URL = (sessionStorage.getItem('backoffice_pos_api') || 'https://localhost:7261');
-        const TILL_NUM = sessionStorage.getItem('backoffice_pos_till') || '';
+        const API_BASE_URL = (sessionStorage.getItem('legend_systems_pos_api') || 'https://localhost:7361');
+        const TILL_NUM = sessionStorage.getItem('legend_systems_pos_till') || '';
         const money = n => 'R' + (Number(n) || 0).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         function getToken() {
             try {
@@ -525,7 +525,7 @@
                 const token = host.BackOfficeAuth?.token;
                 if (token) return token;
             } catch { }
-            const keys = ['backoffice_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token', 'posToken'];
+            const keys = ['legend_systems_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token', 'posToken'];
             for (const key of keys) {
                 const token = sessionStorage.getItem(key) || localStorage.getItem(key);
                 if (token) return token;
@@ -535,7 +535,7 @@
         function getCompanyDatabase() {
             // X-Company must contain the selected DATABASE NAME, not a company code.
             const storageKeys = [
-                'backoffice_pos_company',
+                'legend_systems_pos_company',
                 'companyDatabase',
                 'company_database',
                 'BACKOFFICE_COMPANY_DATABASE'
@@ -730,7 +730,7 @@
             showCashupLoading('Please wait while cashup data is loaded...');
             document.getElementById('cashupStatus').textContent = 'Loading cashup data...';
             try {
-                const result = await apiGet(`/api/pos/cashup/cashup-init?tillNum=${encodeURIComponent(TILL_NUM)}&store=${encodeURIComponent(sessionStorage.getItem("backoffice_pos_store") || "")}`);
+                const result = await apiGet(`/api/pos/cashup/cashup-init?tillNum=${encodeURIComponent(TILL_NUM)}&store=${encodeURIComponent(sessionStorage.getItem("legend_systems_pos_store") || "")}`);
                 const shift = result.shift || result.Shift || {};
                 const floatId = Number(shift.floatId ?? shift.FloatId ?? shift.id ?? shift.ID ?? 0);
 
@@ -779,7 +779,7 @@
             if (cashupFinalising) return;
             // Always check the database for an open shift when Cashup is clicked.
             try {
-                const fresh = await apiGet(`/api/pos/cashup/cashup-init?tillNum=${encodeURIComponent(TILL_NUM)}&store=${encodeURIComponent(sessionStorage.getItem("backoffice_pos_store") || "")}`);
+                const fresh = await apiGet(`/api/pos/cashup/cashup-init?tillNum=${encodeURIComponent(TILL_NUM)}&store=${encodeURIComponent(sessionStorage.getItem("legend_systems_pos_store") || "")}`);
                 const freshShift = fresh.shift || fresh.Shift || {};
                 const activeFloatId = Number(freshShift.floatId ?? freshShift.FloatId ?? freshShift.id ?? freshShift.ID ?? 0);
                 if (!activeFloatId) {

@@ -32,7 +32,7 @@ provisioning worker applies migrations within its new, verified company schema.
 The licensing, subscription and module endpoints require CompanyLicensing:Enabled.
 V010 supplies the licence store, V011 the subscription package structure, and
 V012 the module registry. Verify the central V013 history using the read-only
-verifier described in IQORA-WORKS-ADMIN.md before changing feature flags.
+verifier described in LEGEND SYSTEMS-WORKS-ADMIN.md before changing feature flags.
 
 Keep Enforce=false during inventory and setup. List every active (and every
 planned) company. Review active dates, suspension, grace, allotted users and
@@ -86,7 +86,7 @@ dropping or overwriting that schema automatically.
 Publish both API and Web Release packages to clean staging folders. Deploy the
 Web package to the existing dedicated Works Admin site using the same host,
 bindings and settings. Existing ERP and POS code does not require republishing
-for this increment. Follow IQORA-WORKS-ADMIN.md for the IIS stop, backup and
+for this increment. Follow LEGEND SYSTEMS-WORKS-ADMIN.md for the IIS stop, backup and
 overlay sequence, preserving appsettings files and web.config.
 
 Before enabling either feature, run the staged API with
@@ -121,7 +121,7 @@ the same pool identity. Example settings to merge under PlatformAdministration:
 
     "SmtpManagement": {
       "Enabled": true,
-      "Directory": "C:\\ProgramData\\IQora\\WorksAdminSmtp",
+      "Directory": "C:\\ProgramData\\Legend Systems\\WorksAdminSmtp",
       "OwnerEmail": "REPLACE_WITH_EXISTING_VERIFIED_OWNER_EMAIL"
     }
 
@@ -169,8 +169,8 @@ are no new settings or migrations. Roll back by restoring the previous API
 and Works Admin Web packages after any running provisioning job has finished.
 
 On staging, open the Works Admin login at narrow and wide viewport sizes.
-Check that both website links open https://iqora.co.za/ in the current tab
-and Return to Web sign-in opens https://erp.iqora.co.za/central-login.html
+Check that both website links open #/ in the current tab
+and Return to Web sign-in opens https://localhost:7155/central-login.html
 in the current tab. Verify the website action remains available during OTP
 and authenticator enrollment, on the signed-in dashboard, and after sign-out.
 

@@ -426,18 +426,18 @@ var allowedOrigins = configuredOrigins
     .Select(origin => origin.Trim().TrimEnd('/'))
     .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-// IQORA browser applications use explicit HTTPS origins. Keep configured
+// LEGEND SYSTEMS browser applications use explicit HTTPS origins. Keep configured
 // origins during the migration so existing deployments remain compatible.
 if (builder.Environment.IsProduction())
 {
     allowedOrigins.UnionWith(new[]
     {
-        "https://erp.iqora.co.za",
-        "https://pos.iqora.co.za",
-        "https://app.iqora.co.za",
-        "https://admin.iqora.co.za",
-        "https://demo.iqora.co.za",
-        "https://receipts.iqora.co.za"
+        "https://localhost:7155",
+        "https://localhost:7115",
+        "http://localhost:7155",
+        "http://localhost:7115",
+        "https://127.0.0.1:7155",
+        "https://127.0.0.1:7115"
     });
 }
 

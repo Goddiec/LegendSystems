@@ -1,8 +1,8 @@
 :root {
-    --iqora-navy: #08152F;
+    --iqora-navy: #18181B;
     --iqora-blue: #172B4D;
-    --iqora-gold: #F4B51B;
-    --iqora-light-gold: #D99A00;
+    --iqora-gold: #9333EA;
+    --iqora-light-gold: #7C3AED;
     --iqora-white: #FFFFFF;
 }
 
@@ -140,7 +140,7 @@ html .auth-panel #central-login .primary-action {
 @media (prefers-color-scheme: light) {
     .login-card.iqora-pos-login {
         --panel: #FFFFFF;
-        --text: #08152F;
+        --text: #18181B;
         --muted: #435675;
     --blue-light: #075985;
         --border: #CBD5E1;
@@ -152,7 +152,7 @@ html .auth-panel #central-login .primary-action {
 html[data-theme="light"] .iqora-pos-login,
 body.light .iqora-pos-login {
     --panel: #FFFFFF;
-    --text: #08152F;
+    --text: #18181B;
     --muted: #435675;
     --blue-light: #075985;
     --border: #CBD5E1;

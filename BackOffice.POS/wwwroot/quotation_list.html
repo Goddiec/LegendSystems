@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <script src="js/pos-theme.js?v=1"></script>
     <link rel="stylesheet" href="css/pos-theme.css?v=1">
-    <title>Quotation List | IQora POS</title>
+    <title>Quotation List | Legend Systems POS</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/item-list.css">
     <link rel="stylesheet" href="css/customer-list.css">
@@ -201,7 +201,7 @@
             }
         }
 
-        /* IQora POS styled notification dialog */
+        /* Legend Systems POS styled notification dialog */
         .posNoticeBackdrop {
             position: fixed;
             inset: 0;
@@ -510,7 +510,7 @@
         <header class="itemSearchHeader">
             <div class="itemSearchBrand">
                 <div class="itemSearchMark">▦</div>
-                <div><strong>QUOTATION LIST</strong><small>IQora POS Quotations</small></div>
+                <div><strong>QUOTATION LIST</strong><small>Legend Systems POS Quotations</small></div>
             </div>
             <button class="itemSearchClose" onclick="closeQuotationListPage()" title="Close">×</button>
         </header>
@@ -561,21 +561,21 @@
     </div>
 
     <script>
-        const API_BASE_URL = (sessionStorage.getItem('backoffice_pos_api') || 'https://localhost:7261');
+        const API_BASE_URL = (sessionStorage.getItem('legend_systems_pos_api') || 'https://localhost:7361');
         const params = new URLSearchParams(window.location.search);
-        const STORE_CODE = sessionStorage.getItem('backoffice_pos_store') || '';
-        const TILL_CODE = sessionStorage.getItem('backoffice_pos_till') || '';
+        const STORE_CODE = sessionStorage.getItem('legend_systems_pos_store') || '';
+        const TILL_CODE = sessionStorage.getItem('legend_systems_pos_till') || '';
         const PAGE_SIZE = 20;
         let currentPage = 1, totalPages = 1, totalRecords = 0, quotations = [], selectedQuotationId = '';
 
         function getStoredPosToken() {
-            const keys = ['backoffice_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token'];
+            const keys = ['legend_systems_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token'];
             for (const key of keys) {
                 const token = sessionStorage.getItem(key) || localStorage.getItem(key);
                 if (token && String(token).trim()) return String(token).trim();
             }
             for (const storage of [sessionStorage, localStorage]) {
-                for (const key of ['backoffice_pos_auth', 'auth', 'user', 'loginData']) {
+                for (const key of ['legend_systems_pos_auth', 'auth', 'user', 'loginData']) {
                     try {
                         const value = JSON.parse(storage.getItem(key) || '{}');
                         const token = value.token || value.accessToken || value.access_token || value.jwt ||
@@ -589,10 +589,10 @@
 
         function getCompanyDatabase() {
             const keys = [
-                'backoffice_pos_company',
+                'legend_systems_pos_company',
                 'companyDatabase',
                 'company_database',
-                'backoffice_company_database'
+                'legend_systems_company_database'
             ];
 
             for (const storage of [sessionStorage, localStorage]) {
@@ -670,7 +670,7 @@
                 try { data = raw ? JSON.parse(raw) : {}; } catch { data = { message: raw }; }
 
                 if (response.status === 401 || response.status === 403) {
-                    sessionStorage.removeItem('backoffice_pos_token');
+                    sessionStorage.removeItem('legend_systems_pos_token');
                     window.parent.postMessage({ type: 'POS_AUTH_REQUIRED' }, '*');
                     throw new Error('Authentication required. Please sign in again.');
                 }

@@ -52,9 +52,9 @@ loginForm.addEventListener('submit', async event => {
 
     setLoading(true);
     showMessage('');
-    sessionStorage.removeItem('backoffice_pos_permissions');
-    sessionStorage.removeItem('backoffice_pos_user');
-    sessionStorage.removeItem('backoffice_pos_token');
+    sessionStorage.removeItem('legend_systems_pos_permissions');
+    sessionStorage.removeItem('legend_systems_pos_user');
+    sessionStorage.removeItem('legend_systems_pos_token');
 
     try {
         const latest = window.POSApi.terminal(await window.POSSettingsStorage.load());
@@ -98,13 +98,13 @@ loginForm.addEventListener('submit', async event => {
             return;
         }
 
-        sessionStorage.setItem('backoffice_pos_store', config.storeNumber);
-        sessionStorage.setItem('backoffice_pos_till', config.tillNumber);
-        sessionStorage.setItem('backoffice_pos_company', config.companyDatabase);
-        sessionStorage.setItem('backoffice_pos_binding', window.POSApi.binding(config));
-        sessionStorage.setItem('backoffice_pos_token', token);
-        sessionStorage.setItem('backoffice_pos_user', JSON.stringify(result.user || result.User || {}));
-        sessionStorage.setItem('backoffice_pos_permissions', JSON.stringify(result.permissions || result.Permissions || {}));
+        sessionStorage.setItem('legend_systems_pos_store', config.storeNumber);
+        sessionStorage.setItem('legend_systems_pos_till', config.tillNumber);
+        sessionStorage.setItem('legend_systems_pos_company', config.companyDatabase);
+        sessionStorage.setItem('legend_systems_pos_binding', window.POSApi.binding(config));
+        sessionStorage.setItem('legend_systems_pos_token', token);
+        sessionStorage.setItem('legend_systems_pos_user', JSON.stringify(result.user || result.User || {}));
+        sessionStorage.setItem('legend_systems_pos_permissions', JSON.stringify(result.permissions || result.Permissions || {}));
 
         window.location.replace('index.html');
     } catch (error) {

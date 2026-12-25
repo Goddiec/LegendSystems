@@ -597,7 +597,7 @@
 
                 const configured = window.API_BASE_URL ||
                     (window.BackOfficeConfig && window.BackOfficeConfig.apiBaseUrl) ||
-                    localStorage.getItem('backoffice_api_url');
+                    localStorage.getItem('legend_systems_api_url');
 
                 if (!configured) return '';
                 return configured.replace(/\/+$/, '').replace(/\/api$/i, '') + '/api';

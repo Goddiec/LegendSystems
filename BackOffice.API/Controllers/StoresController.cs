@@ -1,4 +1,4 @@
-﻿using BackOffice.API.Authentication;
+using BackOffice.API.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Http;
@@ -20,7 +20,7 @@ namespace BackOffice.API.Controllers
             _logger = logger;
         }
 
-        // GET https://localhost:7261/api/stores
+        // GET https://localhost:7361/api/stores
         [HttpGet]
         public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
         {

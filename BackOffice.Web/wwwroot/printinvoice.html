@@ -864,7 +864,7 @@ Please find attached document.</textarea>
             }
 
             let localPrinterReady = false;
-            const localAgent = 'http://127.0.0.1:18765';
+            const localAgent = 'http://127.0.0.1:18865';
             async function localRequest(path, options = {}) {
                 const response = await fetch(localAgent + path, { ...options, credentials: 'omit', cache: 'no-store', headers: { ...(path === '/print' ? { 'X-BackOffice-Print': '1' } : {}), ...(options.headers || {}) }, signal: AbortSignal.timeout(path === '/print' ? 110000 : 5000) });
                 if (!response.ok) { let body; try { body = await response.json(); } catch (_) { } throw new Error(body?.message || body?.detail || `Local print agent HTTP ${response.status}`); }

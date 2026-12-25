@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IQora ERP | Dashboard</title>
-    <link rel="icon" href="/brand/iqora-icon.svg" type="image/svg+xml">
+    <title>Legend Systems ERP | Dashboard</title>
+    <link rel="icon" href="/brand/legend-icon.svg" type="image/svg+xml">
     <meta name="theme-color" content="#132645">
 
     <link rel="stylesheet" href="css/style.css">
-    <script src="/js/api-config.js?v=iqora-production-routing-1"></script>
+    <script src="/js/api-config.js?v=legend-local-routing-1"></script>
     <link rel="stylesheet" href="css/central-workspace.css?v=20261212-switch-theme">
     <link rel="stylesheet" href="/css/report-workspace.css?v=1">
     <script src="/js/report-workspace-integration.js?v=8" defer></script>
@@ -206,7 +206,7 @@
         }
 
         .company-header-card:has(#workspace-company:not([hidden])):hover {
-            border-color: var(--erp-primary, #0785c9);
+            border-color: var(--erp-primary, #9333EA);
         }
 
         .company-header-card .company-header-icon {
@@ -285,7 +285,7 @@
         }
 
         .company-header-card #workspace-company:focus-visible {
-            outline: 2px solid var(--erp-primary, #0785c9);
+            outline: 2px solid var(--erp-primary, #9333EA);
             outline-offset: 2px;
         }
 
@@ -511,7 +511,7 @@
             #sidebar > .sidebar-menu::after { animation: none; background: none; }
         }
     </style>
-    <link rel="stylesheet" href="/brand/iqora.css">
+    <link rel="stylesheet" href="/brand/legend.css">
 </head>
 
 <body>
@@ -523,13 +523,13 @@
 
         <div class="header-brand">
             <div class="brand-logo-shell">
-                <div class="brand-logo"><img class="iqora-mark" src="/brand/iqora-icon.svg" alt=""></div>
+                <div class="brand-logo"><img class="iqora-mark" src="/brand/legend-icon.svg" alt=""></div>
                 <span class="brand-logo-glow" aria-hidden="true"></span>
             </div>
 
             <div class="brand-info">
                 <span class="brand-kicker">BUSINESS MANAGEMENT PLATFORM</span>
-                <span class="brand-name iqora-header-lockup"><span class="iqora-name"><span>IQ</span>ora</span><strong>ERP</strong></span>
+                <span class="brand-name iqora-header-lockup"><span class="iqora-name">Legend Systems</span><strong>ERP</strong></span>
                 <span class="brand-subtitle">
                     <span class="brand-status-dot" aria-hidden="true"></span>
                     Business Workspace
@@ -1315,7 +1315,7 @@
             <!-- FOOTER -->
             <footer class="app-footer">
 
-                <span>IQora ERP</span>
+                <span>Legend Systems ERP</span>
                 <span>Enterprise Management Platform</span>
 
             </footer>
@@ -1898,7 +1898,7 @@
     </style>
 
     <!-- SCRIPTS -->
-    <script src="js/api-config.js?v=iqora-production-routing-1"></script>
+    <script src="js/api-config.js?v=legend-local-routing-1"></script>
     <link rel="stylesheet" href="css/company-licensing.css">
     <script src="js/workspace-licensing.js"></script>
     <script src="js/central-workspace.js?v=20261213-subscription-packages"></script>
@@ -1958,7 +1958,7 @@
             // into sessionStorage before redirecting to this dashboard.
             function loadHeaderCompanyName() {
                 try {
-                    const rawParameters = sessionStorage.getItem("backoffice_company_parameters");
+                    const rawParameters = sessionStorage.getItem("legend_systems_company_parameters");
                     if (!rawParameters) return;
 
                     const parameters = JSON.parse(rawParameters);
@@ -2617,7 +2617,7 @@
                     if (otherMenu) otherMenu.classList.remove("open");
                 });
 
-                document.title = "IQora ERP | CRM | " + pageName;
+                document.title = "Legend Systems ERP | CRM | " + pageName;
 
                 const url = new URL(window.location.href);
                 url.searchParams.set("page", "CRM");
@@ -3354,7 +3354,7 @@
                 right: 10px;
                 width: 7px;
                 height: 7px;
-                border: 2px solid #142541;
+                border: 2px solid #18181B;
                 border-radius: 50%;
                 background: #f16a6a;
                 box-shadow: 0 0 0 3px rgba(241,106,106,.13);

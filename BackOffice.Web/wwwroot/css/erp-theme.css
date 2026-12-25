@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 /*
  * BACKOFFICE ERP — CENTRAL THEME
  * POS-inspired dark navy / blue theme.
@@ -38,41 +39,41 @@
     --erp-hover-surface: light-dark(#e6f0f7, #354c5e);
     --erp-hover-text: light-dark(#183f5c, #edf4fa);
     --erp-hover-border: light-dark(#718da3, #7290a5);
-    --erp-warning-text: #e5b65a;
+    --erp-warning-text: #C4B5FD;
     --erp-success-text: #73e0b7;
     --erp-error-text: #ff9ca2;
 
-    --erp-bg: #111d28;
-    --erp-bg-deep: #0d1721;
-    --erp-header: #151e28;
-    --erp-sidebar: #151e28;
-    --erp-nav-background: #151e28;
-    --erp-nav-surface: #223646;
-    --erp-nav-hover: #354c5e;
-    --erp-nav-border: #344957;
+    --erp-bg: #18181B;
+    --erp-bg-deep: #111113;
+    --erp-header: #18181B;
+    --erp-sidebar: #18181B;
+    --erp-nav-background: #18181B;
+    --erp-nav-surface: #27272A;
+    --erp-nav-hover: #3F3F46;
+    --erp-nav-border: #3F3F46;
     --erp-nav-text: #f4f7fb;
     --erp-nav-muted: #b7c6d6;
-    --erp-nav-active: #e5b65a;
+    --erp-nav-active: #9333EA;
     --erp-nav-shadow: 0 12px 32px rgb(0 0 0 / 30%);
     --erp-row-alternate: #1b2c39;
     --erp-row-hover: #263d4e;
     --erp-row-selected: #174b6a;
     --erp-row-selected-text: #fff;
-    --erp-focus: #46b8ee;
+    --erp-focus: #C4B5FD;
     --erp-scroll-thumb: #40586a;
     --erp-scroll-track: var(--erp-bg);
     --erp-modal-shadow: 0 14px 38px rgb(0 0 0 / 30%);
     --erp-chart-grid: #496173;
-    --erp-surface: #192936;
-    --erp-surface-raised: #1e3040;
-    --erp-surface-soft: #223646;
-    --erp-input: #253746;
-    --erp-border: #344957;
+    --erp-surface: #27272A;
+    --erp-surface-raised: #27272A;
+    --erp-surface-soft: #3F3F46;
+    --erp-input: #18181B;
+    --erp-border: #3F3F46;
     --erp-border-soft: #293d4c;
 
-    --erp-primary: #0785c9;
-    --erp-primary-hover: #0799e5;
-    --erp-primary-active: #066fa9;
+    --erp-primary: #9333EA;
+    --erp-primary-hover: #7C3AED;
+    --erp-primary-active: #6D28D9;
     --erp-secondary: #293d4c;
     --erp-secondary-hover: #354c5e;
     --erp-success: #16b981;
@@ -91,7 +92,7 @@
     --erp-radius-md: 8px;
     --erp-radius-lg: 12px;
     --erp-control-height: 34px;
-    --erp-font: "Segoe UI", Arial, sans-serif;
+    --erp-font: "Plus Jakarta Sans", "Segoe UI", sans-serif;
 
     /* Compatibility tokens used by existing pages */
     --navy: var(--erp-header);
@@ -100,7 +101,7 @@
     --navy-mid: var(--erp-surface-soft);
     --navy2: var(--erp-surface-raised);
     --navy-hover: var(--erp-secondary-hover);
-    --gold: var(--erp-warning);
+    --gold: var(--erp-primary);
     --gold-light: #5a4828;
     --background: var(--erp-bg);
     --bg: var(--erp-bg);
@@ -364,7 +365,7 @@ tbody tr.selected td, tr.selected td, .selected-row td {
     --border-strong: #496173;
     --text: var(--erp-text);
     --muted: var(--erp-muted);
-    --gold: var(--erp-warning);
+    --gold: var(--erp-primary);
     --gold-light: #5a4828;
     --white: var(--erp-text);
 }
@@ -1331,15 +1332,15 @@ body :is(small, .small, .hint, .note, .eyebrow, .page-eyebrow, .page-heading-sub
 /* Dark mode: all headings and normal text are white or readable soft-white. */
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --erp-bg: #111d28;
-    --erp-bg-deep: #0d1721;
-    --erp-header: #151e28;
-    --erp-sidebar: #151e28;
-    --erp-surface: #192936;
-    --erp-surface-raised: #1e3040;
-    --erp-surface-soft: #223646;
-    --erp-input: #253746;
-    --erp-border: #344957;
+    --erp-bg: #18181B;
+    --erp-bg-deep: #111113;
+    --erp-header: #18181B;
+    --erp-sidebar: #18181B;
+    --erp-surface: #27272A;
+    --erp-surface-raised: #27272A;
+    --erp-surface-soft: #3F3F46;
+    --erp-input: #18181B;
+    --erp-border: #3F3F46;
     --erp-border-soft: #293d4c;
     --erp-text: #f4f7fb;
     --erp-text-soft: #d5e0e9;
@@ -1384,19 +1385,19 @@ body :is(small, .small, .hint, .note, .eyebrow, .page-eyebrow, .page-heading-sub
     --erp-warning-text: #92400e;
     --erp-success-text: #047857;
     --erp-error-text: #b91c1c;
-    --erp-bg: #f7f9fb;
+    --erp-bg: #F4F4F5;
     --erp-bg-deep: #e3eaf0;
-    --erp-header: #ffffff;
+    --erp-header: #FFFFFF;
     --erp-row-alternate: #f6f8fa;
     --erp-row-hover: #ecf4fa;
-    --erp-row-selected: #d5eaf8;
+    --erp-row-selected: #F3E8FF;
     --erp-row-selected-text: #123c56;
-    --erp-focus: #006fab;
+    --erp-focus: #7C3AED;
     --erp-scroll-thumb: #879bac;
     --erp-modal-shadow: 0 14px 38px rgb(27 48 66 / 17%);
     --erp-chart-grid: #d1dae3;
-    --erp-primary: #0676b2;
-    --erp-primary-hover: #05649a;
+    --erp-primary: #9333EA;
+    --erp-primary-hover: #7C3AED;
     --erp-success: #087955;
     --erp-success-hover: #066347;
     --erp-surface: #ffffff;
@@ -1571,7 +1572,7 @@ html :is(.erp-shell-header,.erp-shell-sidebar) {
     --erp-text: var(--erp-nav-text);
     --erp-text-soft: var(--erp-nav-text);
     --erp-muted: var(--erp-nav-muted);
-    --erp-focus: #46b8ee;
+    --erp-focus: #C4B5FD;
     --erp-scroll-thumb: #40586a;
     --erp-scroll-track: var(--erp-nav-background);
     background-color: var(--erp-nav-background) !important;

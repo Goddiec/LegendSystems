@@ -321,8 +321,8 @@ html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!impo
                 candidates.push(window.API_BASE_URL);
 
                 try {
-                    candidates.push(localStorage.getItem('backoffice_api_base_url'));
-                    candidates.push(localStorage.getItem('backoffice_api_url'));
+                    candidates.push(localStorage.getItem('legend_systems_api_url'));
+                    candidates.push(localStorage.getItem('legend_systems_api_url'));
                 } catch (_) { }
 
                 const configured = candidates.find(v => typeof v === 'string' && v.trim());
@@ -353,7 +353,7 @@ html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!impo
                         typeof window.parent.BackOfficeAuth.getCompany === 'function') {
                         company = window.parent.BackOfficeAuth.getCompany();
                     }
-                    company = company || localStorage.getItem('backoffice_company_database') ||
+                    company = company || localStorage.getItem('legend_systems_company_database') ||
                         localStorage.getItem('companyDatabase') || localStorage.getItem('company');
                     if (company) headers['X-Company'] = company;
                 } catch (_) { }

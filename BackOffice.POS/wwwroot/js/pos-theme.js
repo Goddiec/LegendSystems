@@ -1,6 +1,6 @@
 (() => {
     'use strict';
-    const key = 'posTheme';
+    const key = 'legend_systems_pos_theme';
     const apply = theme => {
         const dark = theme !== 'light';
         document.documentElement.dataset.posTheme = dark ? 'dark' : 'light';

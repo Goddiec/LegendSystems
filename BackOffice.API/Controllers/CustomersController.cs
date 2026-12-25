@@ -19,7 +19,7 @@ namespace BackOffice.API.Controllers
             _logger = logger;
         }
 
-        // GET https://localhost:7261/api/customers/details?storeCode=001&customerCode=CUST001
+        // GET https://localhost:7361/api/customers/details?storeCode=001&customerCode=CUST001
         [HttpGet("details")]
         [CompanyOperation("GET", "ERPEditCustomer", "storeCode", "customerCode", StoreQuery = "storeCode")]
         public async Task<IActionResult> GetCustomerDetails(
@@ -156,7 +156,7 @@ namespace BackOffice.API.Controllers
         }
 
 
-        // GET https://localhost:7261/api/customers?storeCode=001&page=1&pageSize=50&search=
+        // GET https://localhost:7361/api/customers?storeCode=001&page=1&pageSize=50&search=
         [HttpGet]
         [CompanyOperation("GET", "ERPEditCustomer", "storeCode", "page", "pageSize", "search", StoreQuery = "storeCode")]
         public async Task<IActionResult> GetCustomers(

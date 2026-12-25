@@ -428,10 +428,10 @@ async function createWindow() {
 
         backgroundColor: '#eef0e9',
 
-        title: 'IQora ERP',
+        title: 'Legend Systems ERP',
 
         // Application window and taskbar icon.
-        icon: path.join(__dirname, '..', 'wwwroot', 'brand', 'iqora.ico'),
+        icon: path.join(__dirname, '..', 'wwwroot', 'brand', 'legend-icon.svg'),
 
         // Initial size before maximizing.
         width: 1440,
@@ -486,8 +486,8 @@ async function createWindow() {
             // application closes without showing the confirmation dialog.
             isLoggedIn = await mainWindow.webContents.executeJavaScript(`(() => {
                 const tokenKeys = [
-                    'backoffice_pos_token',
-                    'backoffice_token',
+                    'legend_systems_pos_token',
+                    'legend_systems_token',
                     'access_token',
                     'accessToken',
                     'jwtToken',
@@ -498,8 +498,8 @@ async function createWindow() {
                 ];
 
                 const authObjectKeys = [
-                    'backoffice_pos_auth',
-                    'backoffice_auth',
+                    'legend_systems_pos_auth',
+                    'legend_systems_auth',
                     'auth',
                     'loginData'
                 ];
@@ -569,7 +569,7 @@ async function createWindow() {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Close IQora ERP</title>
+<title>Close Legend Systems ERP</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;font-family:Segoe UI,Arial,sans-serif;background:#192b38;color:#edf4fa}
@@ -598,7 +598,7 @@ a:focus-visible{outline:2px solid #f0c66b;outline-offset:2px}
 <div class="icon">
 <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
 </div>
-<h1>Close IQora ERP?</h1>
+<h1>Close Legend Systems ERP?</h1>
 </div>
 <p class="message">Are you sure you want to exit the system?</p>
 <p class="detail">Please ensure all your work has been saved before closing.</p>
@@ -672,7 +672,7 @@ a:focus-visible{outline:2px solid #f0c66b;outline-offset:2px}
             show: false,
             frame: false,
             backgroundColor: '#f4f7fb',
-            title: 'Close IQora ERP',
+            title: 'Close Legend Systems ERP',
             webPreferences: {
                 contextIsolation: true,
                 nodeIntegration: false,
@@ -949,7 +949,7 @@ app.whenReady().then(async () => {
 
             type: 'error',
 
-            title: 'IQora ERP',
+            title: 'Legend Systems ERP',
 
             message: 'The application could not start.',
 

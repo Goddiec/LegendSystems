@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
     "use strict";
 
     // Use the central API configuration from the parent app when this page is in an iframe.
@@ -17,9 +17,9 @@
         "You have no permission to perform this function. Please contact your supervisor.";
 
     const KEYS = {
-        token: "backoffice_token",
-        user: "backoffice_user",
-        permissions: "backoffice_permissions"
+        token: "legend_systems_token",
+        user: "legend_systems_user",
+        permissions: "legend_systems_permissions"
     };
 
     const $ = id => document.getElementById(id);

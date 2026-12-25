@@ -7,7 +7,7 @@ using MySqlConnector;
 namespace BackOffice.API.Controllers;
 
 /// <summary>
-/// A read-only Treasury dashboard endpoint for IQora ERP.
+/// A read-only Treasury dashboard endpoint for Legend Systems ERP.
 /// This is a deliberately limited migration: it does not manufacture figures
 /// for legacy Treasury service results that have not yet been ported.
 /// </summary>

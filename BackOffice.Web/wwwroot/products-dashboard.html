@@ -4,7 +4,7 @@
     <script src="js/api-config.js?v=20261210-central-batch"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>IQora ERP | Products Dashboard</title>
+    <title>Legend Systems ERP | Products Dashboard</title>
     <style>
         :root {
             --navy: #183653;
@@ -966,7 +966,7 @@
 </head>
 <body>
     <div class="page">
-        <header class="titlebar"><div class="brand"><div class="brand-icon">▣</div><div><h1>IQora ERP</h1><div class="subtitle">Products dashboard · Product catalogue, stock health and branch performance</div></div></div><div class="actions"><button class="btn" onclick="refreshDashboard()">↻ Refresh</button><button class="btn gold" onclick="exportDashboard()">⇩ Export</button><button class="btn primary" onclick="toast('Opening product reports')">▤ Product Reports</button></div></header>
+        <header class="titlebar"><div class="brand"><div class="brand-icon">▣</div><div><h1>Legend Systems ERP</h1><div class="subtitle">Products dashboard · Product catalogue, stock health and branch performance</div></div></div><div class="actions"><button class="btn" onclick="refreshDashboard()">↻ Refresh</button><button class="btn gold" onclick="exportDashboard()">⇩ Export</button><button class="btn primary" onclick="toast('Opening product reports')">▤ Product Reports</button></div></header>
         <div class="goldline"></div>
         <div class="topline"><div><div class="welcome">Product Overview</div><div class="dateinfo">Executive view of product value, stock ageing, branch revenue and product movement</div></div><div class="filters"><div class="field"><label for="period">Reporting Period</label><select id="period"><option value="30">Last 30 Days</option><option value="90">Last 90 Days</option><option value="180">Last 6 Months</option><option value="365">Last 12 Months</option></select></div><div class="field"><label for="branch">Branch / Store</label><select id="branch" style="min-width:260px;width:260px"><option value="ALL">All Stores</option></select></div><button class="btn primary" onclick="applyFilters()">Apply Filters</button></div></div>
         <div class="filter-note" id="filterNote">Showing consolidated product and inventory information across all stores · Last 30 days</div>

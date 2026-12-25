@@ -357,7 +357,7 @@ html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!impo
                     window.BACKOFFICE_API_BASE_URL ||
                     window.BackOfficeConfig?.apiBaseUrl ||
                     window.API_BASE_URL ||
-                    readStorage(['backoffice_api_base_url', 'backoffice_api_url']) ||
+                    readStorage(['legend_systems_api_url', 'legend_systems_api_url']) ||
                     (() => {
                         try { return parentWindow?.API_BASE_URL || ''; } catch (_) { return ''; }
                     })() ||
@@ -385,7 +385,7 @@ html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!impo
                         window.BACKOFFICE_ACCESS_TOKEN ||
                         window.BackOfficeConfig?.accessToken ||
                         window.getBackOfficeSessionToken() ||
-                        readStorage(['backoffice_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken', 'Authorization']) || '';
+                        readStorage(['legend_systems_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken', 'Authorization']) || '';
                     company = parentAuth?.getCompany?.() ||
                         window.BackOfficeAuth?.getCompany?.() ||
                         readStorage(['companyDatabase', 'companyDb', 'database', 'company', 'selectedCompany', 'companyCode']) || '';

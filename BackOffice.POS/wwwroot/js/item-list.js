@@ -1,16 +1,16 @@
 // BackOffice POS Item Lookup API
-const API_BASE_URL = (sessionStorage.getItem('backoffice_pos_api') || 'https://localhost:7261');
-const STORE_CODE = sessionStorage.getItem('backoffice_pos_store') || '';
+const API_BASE_URL = (sessionStorage.getItem('legend_systems_pos_api') || 'https://localhost:7361');
+const STORE_CODE = sessionStorage.getItem('legend_systems_pos_store') || '';
 let currentPage = 1, pageSize = 10, filteredItems = [], totalRecords = 0, totalPages = 1, searchTimer = null;
 const currency = value => 'R' + Number(value || 0).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 function getStoredPosToken() {
-    const keys = ['backoffice_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token'];
+    const keys = ['legend_systems_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token'];
     for (const key of keys) {
         const token = sessionStorage.getItem(key) || localStorage.getItem(key);
         if (token && token.trim()) return token.trim();
     }
     for (const storage of [sessionStorage, localStorage]) {
-        for (const key of ['backoffice_pos_auth', 'auth', 'user', 'loginData']) {
+        for (const key of ['legend_systems_pos_auth', 'auth', 'user', 'loginData']) {
             try {
                 const value = JSON.parse(storage.getItem(key) || '{}');
                 const token = value.token || value.accessToken || value.access_token || value.jwt;
@@ -22,7 +22,7 @@ function getStoredPosToken() {
 }
 function getCompanyDatabase() {
     // The POS startup/login flow stores the active database under this key.
-    const keys = ['backoffice_pos_company', 'companyDatabase', 'company_database'];
+    const keys = ['legend_systems_pos_company', 'companyDatabase', 'company_database'];
 
     for (const storage of [sessionStorage, localStorage]) {
         for (const key of keys) {

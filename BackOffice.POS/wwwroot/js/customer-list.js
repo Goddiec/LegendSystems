@@ -12,26 +12,26 @@ function resolveApiBaseUrl() {
     }
 
     try {
-        const saved = localStorage.getItem('backoffice_api_url');
+        const saved = localStorage.getItem('legend_systems_api_url');
         if (saved) return String(saved).trim().replace(/\/+$/, '');
     } catch { }
 
-    return (sessionStorage.getItem('backoffice_pos_api') || 'https://localhost:7261');
+    return (sessionStorage.getItem('legend_systems_pos_api') || 'https://localhost:7361');
 }
 const API_BASE_URL = resolveApiBaseUrl();
-const STORE_CODE = sessionStorage.getItem('backoffice_pos_store') || '';
+const STORE_CODE = sessionStorage.getItem('legend_systems_pos_store') || '';
 let currentPage = 1, pageSize = 10, customers = [], totalRecords = 0, totalPages = 1, searchTimer = null;
 const currency = value => 'R' + Number(value || 0).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 function getStoredPosToken() {
-    for (const key of ['backoffice_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token']) { const token = sessionStorage.getItem(key) || localStorage.getItem(key); if (token && token.trim()) return token.trim(); }
-    for (const storage of [sessionStorage, localStorage]) for (const key of ['backoffice_pos_auth', 'auth', 'user', 'loginData']) { try { const v = JSON.parse(storage.getItem(key) || '{}'); const token = v.token || v.accessToken || v.access_token || v.jwt; if (token) return token; } catch { } }
+    for (const key of ['legend_systems_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token']) { const token = sessionStorage.getItem(key) || localStorage.getItem(key); if (token && token.trim()) return token.trim(); }
+    for (const storage of [sessionStorage, localStorage]) for (const key of ['legend_systems_pos_auth', 'auth', 'user', 'loginData']) { try { const v = JSON.parse(storage.getItem(key) || '{}'); const token = v.token || v.accessToken || v.access_token || v.jwt; if (token) return token; } catch { } }
     return '';
 }
 function getSelectedCompanyDatabase() {
     // Current POS Till Settings/login key, plus the shared API configuration key.
     const keys = [
-        'backoffice_pos_company',
-        'backoffice_company_database',
+        'legend_systems_pos_company',
+        'legend_systems_company_database',
         'companyDatabase',
         'company_database',
         'BACKOFFICE_COMPANY_DATABASE'

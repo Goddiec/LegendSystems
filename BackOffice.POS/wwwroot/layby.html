@@ -1,11 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="js/pos-theme.js?v=1"></script>
     <link rel="stylesheet" href="css/pos-theme.css?v=1">
-    <title>IQora POS - Layby</title>
+    <title>Legend Systems POS - Layby</title>
     <style>
         :root {
             --bg: #111827;
@@ -751,7 +751,7 @@
 <body>
     <div class="page">
         <header class="topbar">
-            <div class="brand"><div class="brand-mark">▦</div><div><strong>IQora POS</strong><small>LAYBY MANAGEMENT</small></div></div>
+            <div class="brand"><div class="brand-mark">▦</div><div><strong>Legend Systems POS</strong><small>LAYBY MANAGEMENT</small></div></div>
             <div class="top-right"><span class="status"><i></i> Till Open</span><span>Store: <b id="storeNumber">001</b></span><span>Till: <b id="tillNumber">001</b></span><span>Cashier: <b>Current User</b></span><button type="button" class="page-close" id="closeLaybyPage" aria-label="Close Layby" title="Close">×</button></div>
         </header>
         <main class="main">
@@ -826,7 +826,7 @@
         // Use apiFetch() for Layby API requests so X-Company is always included.
         function getCompanyDatabase() {
             const keys = [
-                'backoffice_pos_company',
+                'legend_systems_pos_company',
                 'companyDatabase',
                 'company_database'
             ];
@@ -855,7 +855,7 @@
 
         function getPosToken() {
             const keys = [
-                'backoffice_pos_token',
+                'legend_systems_pos_token',
                 'pos_token',
                 'token',
                 'accessToken'

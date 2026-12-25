@@ -44,7 +44,7 @@
     <script src="../js/api-config.js?v=20261210-central-batch"></script>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <title>Customer Monthly Statement | IQora ERP</title>
+    <title>Customer Monthly Statement | Legend Systems ERP</title>
     <style>
         :root {
             --navy: #172f55;
@@ -760,7 +760,7 @@
                     window.BACKOFFICE_API_BASE_URL ||
                     window.API_BASE_URL ||
                     parentBase ||
-                    readStorage(['backoffice_api_base_url']) ||
+                    readStorage(['legend_systems_api_url']) ||
                     `${location.protocol}//${location.hostname}:7261`
                 ).replace(/\/+$/, '').replace(/\/api$/i, '');
             }
@@ -784,9 +784,9 @@
                             window.BACKOFFICE_ACCESS_TOKEN ||
                             window.BackOfficeConfig?.accessToken ||
                             window.getBackOfficeSessionToken() ||
-                            readStorage(['backoffice_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken', 'Authorization']);
+                            readStorage(['legend_systems_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken', 'Authorization']);
                     } catch (_) {
-                        return readStorage(['backoffice_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken', 'Authorization']);
+                        return readStorage(['legend_systems_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken', 'Authorization']);
                     }
                 })();
 
@@ -794,9 +794,9 @@
                 try {
                     company = parentWindow?.BackOfficeAuth?.getCompany?.() ||
                         window.BackOfficeAuth?.getCompany?.() ||
-                        readStorage(['backoffice_company_database', 'companyDatabase', 'companyDb', 'database', 'company', 'selectedCompany', 'companyCode']);
+                        readStorage(['legend_systems_company_database', 'companyDatabase', 'companyDb', 'database', 'company', 'selectedCompany', 'companyCode']);
                 } catch (_) {
-                    company = readStorage(['backoffice_company_database', 'companyDatabase', 'companyDb', 'database', 'company', 'selectedCompany', 'companyCode']);
+                    company = readStorage(['legend_systems_company_database', 'companyDatabase', 'companyDb', 'database', 'company', 'selectedCompany', 'companyCode']);
                 }
 
                 if (token && !headers.Authorization && !headers.authorization) {

@@ -3,8 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Container Planner | IQora</title>
-    <script>try { document.documentElement.dataset.theme = localStorage.getItem('backoffice_erp_theme') === 'light' ? 'light' : 'dark' } catch { document.documentElement.dataset.theme = 'dark' }</script>
+    <title>Container Planner | Legend Systems</title>
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('legend_systems_theme') === 'light' ? 'light' : 'dark' } catch { document.documentElement.dataset.theme = 'dark' }</script>
     <script src="/js/erp-theme.js?v=1"></script>
     <script src="/js/api-config.js?v=20261210-central-batch"></script>
     <style>
@@ -32,7 +32,7 @@
         }
 
         :root[data-theme="dark"] {
-            --bg: #111d28;
+            --bg: #18181B;
             --panel: #1d2e3c;
             --text: #e5edf5;
             --muted: #aabaca;
@@ -817,7 +817,7 @@
     </style>
 </head>
 <body>
-    <main class="shell"><header class="head"><div><div class="eyebrow">IQora ERP / PROCUREMENT & LOGISTICS</div><h1>Container Planning Studio</h1><p class="muted">Plan purchases, manage capacity and estimate landed costs.</p></div><div class="actions"><span class="tag">ERP planning drafts</span><button onclick="loadDemo(true)">Load sample data</button><button onclick="print()">Print</button><button onclick="newPlan()">+ New plan</button><button class="gold" onclick="savePlan()">Save plan</button></div></header><nav class="tabs" id="tabs"></nav><div id="message" role="status" class="notice">Sample data only. Plans are saved in this browser, not the ERP database.</div><div id="content"></div></main><dialog id="dlg"><form id="itemForm"><h2>Add product / packaging</h2><div class="grid" id="fields"></div><div class="actions spaced"><button type="button" onclick="dlg.close()">Cancel</button><button class="primary">Add product</button></div></form></dialog>
+    <main class="shell"><header class="head"><div><div class="eyebrow">Legend Systems ERP / PROCUREMENT & LOGISTICS</div><h1>Container Planning Studio</h1><p class="muted">Plan purchases, manage capacity and estimate landed costs.</p></div><div class="actions"><span class="tag">ERP planning drafts</span><button onclick="loadDemo(true)">Load sample data</button><button onclick="print()">Print</button><button onclick="newPlan()">+ New plan</button><button class="gold" onclick="savePlan()">Save plan</button></div></header><nav class="tabs" id="tabs"></nav><div id="message" role="status" class="notice">Sample data only. Plans are saved in this browser, not the ERP database.</div><div id="content"></div></main><dialog id="dlg"><form id="itemForm"><h2>Add product / packaging</h2><div class="grid" id="fields"></div><div class="actions spaced"><button type="button" onclick="dlg.close()">Cancel</button><button class="primary">Add product</button></div></form></dialog>
     <script>
         const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), n = x => Number(x) || 0, fmt = (x, d = 2) => n(x).toLocaleString('en-ZA', { minimumFractionDigits: d, maximumFractionDigits: d }), money = x => 'R ' + fmt(x), clone = x => JSON.parse(JSON.stringify(x));
         const defaults = [{ name: '20ft Standard', v: 29, w: 28000, l: 5.9, b: 2.35, h: 2.39 }, { name: '40ft Standard', v: 59, w: 26500, l: 12.03, b: 2.35, h: 2.39 }, { name: '40ft High Cube', v: 70, w: 26300, l: 12.03, b: 2.35, h: 2.69 }, { name: 'Truck', v: 90, w: 28000, l: 13.6, b: 2.45, h: 2.7 }, { name: 'LCL / custom', v: 10, w: 5000, l: 0, b: 0, h: 0 }];

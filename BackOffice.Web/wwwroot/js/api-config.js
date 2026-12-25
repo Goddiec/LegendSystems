@@ -3,13 +3,10 @@
     if (window.__backOfficeApiConfigLoaded) return;
     window.__backOfficeApiConfigLoaded = true;
 
-    const DEFAULT_API_URL = 'https://localhost:7261';
-    const PRODUCTION_API_URL = 'https://api.iqora.co.za';
-    const PRODUCTION_HOSTS = new Set([
-        'erp.iqora.co.za', 'admin.iqora.co.za', 'pos.iqora.co.za',
-        'app.iqora.co.za', 'demo.iqora.co.za', 'receipts.iqora.co.za'
-    ]);
-    const COMPANY_DATABASE_KEY = 'backoffice_company_database';
+    const DEFAULT_API_URL = 'https://localhost:7361';
+    const PRODUCTION_API_URL = 'https://localhost:7361';
+    const PRODUCTION_HOSTS = new Set([]);
+    const COMPANY_DATABASE_KEY = 'legend_systems_company_database';
     function workspaceWindow() {
         let host = window;
         while (true) {
@@ -24,7 +21,7 @@
     } else {
         let savedUrl = '';
         try {
-            savedUrl = window.localStorage.getItem('backoffice_api_url') || '';
+            savedUrl = window.localStorage.getItem('legend_systems_api_url') || '';
         } catch (error) {
             console.warn('[BACKOFFICE] Could not read the saved API URL:', error);
         }
@@ -103,8 +100,8 @@
         if (central) return central.headers(extraHeaders);
         const auth = window.BackOfficeAuth || {};
         const token = auth.token ||
-            window.sessionStorage.getItem('backoffice_token') ||
-            window.localStorage.getItem('backoffice_token') ||
+            window.sessionStorage.getItem('legend_systems_token') ||
+            window.localStorage.getItem('legend_systems_token') ||
             '';
         const companyDatabase = window.getSelectedCompanyDb();
 
@@ -135,7 +132,7 @@
             try { return new Headers(host.BackOfficeWorkspace.headers()).get('Authorization')?.replace(/^Bearer\s+/i, '') || ''; }
             catch { return ''; }
         }
-        return window.BackOfficeAuth?.token || window.sessionStorage.getItem('backoffice_token') || window.localStorage.getItem('backoffice_token') || '';
+        return window.BackOfficeAuth?.token || window.sessionStorage.getItem('legend_systems_token') || window.localStorage.getItem('legend_systems_token') || '';
     };
     window.backOfficeFetch = function (input, options = {}) {
         const host = workspaceWindow();

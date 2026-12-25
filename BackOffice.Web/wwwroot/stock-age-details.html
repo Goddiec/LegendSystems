@@ -4,7 +4,7 @@
     <script src="js/api-config.js?v=20261210-central-batch"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>IQora ERP | Stock Age Details</title>
+    <title>Legend Systems ERP | Stock Age Details</title>
     <style>
         :root {
             --navy: #183653;
@@ -371,7 +371,7 @@
             let totalPages = 1;
             $('bucketTitle').textContent = bucket.title + ' — Stock Age Details';
             $('bucketSubtitle').textContent = bucket.description;
-            document.title = 'IQora ERP | ' + bucket.title + ' Stock Age';
+            document.title = 'Legend Systems ERP | ' + bucket.title + ' Stock Age';
 
             function setStatus(message, error = false) { $('status').textContent = message; $('status').classList.toggle('error', error); }
             function money(value) { const n = Number(value); return 'R' + (Number.isFinite(n) ? n : 0).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }

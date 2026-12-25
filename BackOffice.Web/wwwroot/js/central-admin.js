@@ -158,8 +158,8 @@
             submitCode(false);
         });
         resend.addEventListener('click', () => submitCode(true));
-        if (sessionStorage.getItem('backoffice_platform_password_changed') === 'true') {
-            sessionStorage.removeItem('backoffice_platform_password_changed');
+        if (sessionStorage.getItem('legend_systems_platform_password_changed') === 'true') {
+            sessionStorage.removeItem('legend_systems_platform_password_changed');
             notice('Password changed. Sign in again with your authenticator.');
         }
         login.addEventListener('submit', async event => {
@@ -1181,7 +1181,7 @@
                             password: administratorPassword, confirmPassword: administratorConfirmation } : null
                     });
                     administratorPassword = administratorConfirmation = '';
-                    sessionStorage.setItem('backoffice_company_provisioning_job', reply.job);
+                    sessionStorage.setItem('legend_systems_company_provisioning_job', reply.job);
                     await showProgress(reply.job);
                 } catch (error) { notice(error.message, true); submit.disabled = back.disabled = false; }
             });
@@ -1320,7 +1320,7 @@
                 else notice(error.message, true);
             }
         });
-        const latestJob = sessionStorage.getItem('backoffice_company_provisioning_job');
+        const latestJob = sessionStorage.getItem('legend_systems_company_provisioning_job');
         top.append(filtersForm, register, create);
         if (latestJob) top.append(actionButton('View provisioning progress', () => void provisioningWizard(latestJob)));
         results.replaceChildren(cards, top, table(response.rows, companyColumns, actions), navigation);
@@ -1453,7 +1453,7 @@
         try {
             if (data.password !== data.confirmPassword) throw new Error('The passwords do not match.');
             await request('change-password', data);
-            sessionStorage.setItem('backoffice_platform_password_changed', 'true');
+            sessionStorage.setItem('legend_systems_platform_password_changed', 'true');
             location.replace('central-admin-login.html');
         } catch (error) { notice(error.message, true); }
     });

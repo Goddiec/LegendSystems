@@ -305,7 +305,7 @@ html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!impo
                         window.API_BASE_URL ||
                         parentConfig?.apiBaseUrl ||
                         parentUrl ||
-                        readStorage(['backoffice_api_base_url']);
+                        readStorage(['legend_systems_api_url']);
                     const base = configured || `${location.protocol}//${location.hostname}:7261`;
                     return String(base).replace(/\/+$/, '').replace(/\/api$/i, '');
                 } catch (_) {
@@ -330,9 +330,9 @@ html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!impo
                     token = auth?.token || window.BackOfficeAuth?.token ||
                         window.BACKOFFICE_ACCESS_TOKEN ||
                         window.getBackOfficeSessionToken() ||
-                        readStorage(['backoffice_token', 'accessToken', 'access_token', 'token', 'jwt']);
+                        readStorage(['legend_systems_token', 'accessToken', 'access_token', 'token', 'jwt']);
                     company = auth?.getCompany?.() ||
-                        readStorage(['backoffice_company_database', 'companyDatabase',
+                        readStorage(['legend_systems_company_database', 'companyDatabase',
                             'companyDb', 'database', 'company', 'selectedCompany']);
                 } catch (_) { }
 

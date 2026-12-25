@@ -346,7 +346,7 @@ html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!impo
 
                 const configured = window.BackOfficeConfig?.apiBaseUrl ||
                     window.API_BASE_URL || window.BACKOFFICE_API_BASE_URL ||
-                    localStorage.getItem('backoffice_api_url');
+                    localStorage.getItem('legend_systems_api_url');
 
                 if (!configured) return '';
                 return configured.replace(/\/+$/, '').replace(/\/api$/i, '') + '/api';

@@ -1,9 +1,9 @@
-# IQora branding
+# Legend Systems branding
 
-IQora is the parent brand for IQora ERP and IQora POS. Use the tagline
-“Your Intelligent Business Partner.” and the public website https://iqora.co.za.
+Legend Systems is the parent brand for Legend Systems ERP and Legend Systems POS. Use the tagline
+“Your entire business. One powerful platform.” and the public website #.
 
-- The approved wordmark is IQora in two colours. The compact application icon is gold IQ lettering on a rounded midnight navy square. The brand directory
+- The approved wordmark is Legend Systems in two colours. The compact application icon is gold IQ lettering on a rounded midnight navy square. The brand directory
   contains the compact mark, transparent light and dark wordmarks, and a multi-size
   Windows icon used by the web and desktop clients.
 - Maintain the artwork and CSS tokens in BackOffice.Web/wwwroot/brand and copy the

@@ -4,7 +4,7 @@
     <script src="js/api-config.js?v=20261210-central-batch"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Approval Centre | IQora</title>
+    <title>Approval Centre | Legend Systems</title>
     <style>
         :root {
             --navy: #172b4d;
@@ -1362,7 +1362,7 @@
             let data = {};
             try { data = raw ? JSON.parse(raw) : {}; } catch { data = { message: raw }; }
             if (res.status === 401) {
-                ["backoffice_token", "backoffice_user", "backoffice_permissions"].forEach(k => sessionStorage.removeItem(k));
+                ["legend_systems_token", "legend_systems_user", "legend_systems_permissions"].forEach(k => sessionStorage.removeItem(k));
                 location.replace("login.html");
                 throw new Error("Session expired.");
             }

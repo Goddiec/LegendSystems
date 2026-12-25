@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
     "use strict";
 
     const API_HOST = window.parent && window.parent !== window
@@ -36,7 +36,7 @@
                 null,
 
             permissions: auth.permissions ||
-                readJson("backoffice_permissions", {})
+                readJson("legend_systems_permissions", {})
         };
     }
     function setMessage(text, type = "info") {

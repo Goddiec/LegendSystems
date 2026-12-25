@@ -3,13 +3,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Group Working Capital & Intercompany Treasury Dashboard</title>
+    <title>Group Working Capital & Intercompany Treasury Dashboard | Legend Systems</title>
+    <script src="js/erp-theme.js?v=1"></script>
+    <link rel="icon" href="/brand/legend-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/legend-treasury-theme.css">
     <style>
         :root {
-            --navy: #06284b;
-            --navy2: #103d61;
-            --gold: #efa91d;
-            --ink: #10213b;
+            --navy: #18181B;
+            --navy2: #27272A;
+            --gold: #9333EA;
+            --ink: #18181B;
             --muted: #64748b;
             --line: #d8e2eb;
             --bg: #edf3f7;
@@ -37,7 +40,7 @@
             display: grid;
             grid-template-columns: 240px minmax(300px,1fr) auto 130px;
             align-items: stretch;
-            background: linear-gradient(105deg,#061f3d,#0b355c);
+            background: linear-gradient(105deg,#18181B,#27272A);
             color: #fff;
             border-radius: 0 0 12px 12px;
             overflow: hidden;
@@ -162,7 +165,7 @@
         .ico {
             width: 43px;
             flex: 0 0 43px;
-            color: #0a315d
+            color: #18181B
         }
 
             .ico svg {
@@ -191,7 +194,7 @@
         .value {
             font-size: 22px;
             font-weight: 800;
-            color: #092b53;
+            color: #18181B;
             white-space: nowrap
         }
 
@@ -240,7 +243,7 @@
 
         .panel-title {
             height: 33px;
-            background: linear-gradient(90deg,#0a2d50,#103d61);
+            background: linear-gradient(90deg,#18181B,#27272A);
             color: #fff;
             padding: 6px 13px;
             font-size: 15px;
@@ -297,7 +300,7 @@
         tfoot td {
             background: #dceefa;
             font-weight: 800;
-            color: #092b53
+            color: #18181B
         }
 
         .cname {
@@ -1496,7 +1499,7 @@
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                background: #0b355c;
+                background: #27272A;
                 color: #fff;
                 font-weight: 700;
                 font-size: 16px;
@@ -2325,7 +2328,7 @@
 <body>
     <div class="dashboard">
         <header>
-            <div class="brand"><b><i>Bit</i>Drywall</b><small>SOUTHERN AFRICA</small></div><div class="heading"><h1>Group Working Capital &amp; Intercompany Treasury Dashboard</h1><p>Stock <span>•</span> Sales <span>•</span> Cash <span>•</span> Forex <span>•</span> Head Office Invoices <span>•</span> Supplier Commitments</p></div>
+            <div class="brand"><img src="/brand/legend-icon.svg" alt=""><div><b>Legend Systems</b><small>ERP</small></div></div><div class="heading"><h1>Group Working Capital &amp; Intercompany Treasury Dashboard</h1><p>Stock <span>•</span> Sales <span>•</span> Cash <span>•</span> Forex <span>•</span> Head Office Invoices <span>•</span> Supplier Commitments</p></div>
             <div class="filters"><div class="filter"><label>Period</label><select id="periodFilter"><option value="current">Current Period</option></select></div><div class="filter"><label>View</label><select id="viewFilter"><option value="country">By Country</option><option value="group">Group Total</option></select></div><div class="filter"><label>Reporting Currency</label><select id="currencyFilter"><option value="ZAR">South African Rand (R)</option></select></div></div><div class="header-actions"><a class="treasury-settings-link" href="TreasurySettings.html" title="Configure branch cash customer accounts">⚙ Settings</a><button type="button" class="treasury-close-btn" id="closeTreasuryDashboard" title="Close Treasury Dashboard" aria-label="Close Treasury Dashboard"><span class="close-icon" aria-hidden="true">×</span><span class="close-label">Close</span></button></div><div class="location"><b>Denver</b><small>Head Office</small></div>
         </header>
         <section class="kpis">
@@ -2390,7 +2393,7 @@
     <script>
 (function () {
   'use strict';
-  // IQora live treasury integration: endpoint contract from TreasurySourcesController.
+  // Legend Systems live treasury integration: endpoint contract from TreasurySourcesController.
   // Unsupported legacy finance metrics intentionally remain unavailable, not zero.
   const $ = id => document.getElementById(id);
   const currency = $('currencyFilter');
@@ -2411,7 +2414,7 @@
   async function api(path) {
     if (typeof window.apiUrl !== 'function' || typeof window.apiFetch !== 'function' ||
         typeof window.getApiHeaders !== 'function') {
-      throw new Error('The current IQora company API session is not available.');
+      throw new Error('The current Legend Systems company API session is not available.');
     }
     const response = await window.apiFetch(window.apiUrl(path), {
       method: 'GET', headers: window.getApiHeaders(), cache: 'no-store', credentials: 'include'
@@ -2554,7 +2557,7 @@
       render(data,consolidated);
     } catch(e) {
       if(ticket!==requestNumber)return;
-      console.error('[IQora Treasury]',e);
+      console.error('[Legend Systems Treasury]',e);
       status.textContent=`Treasury API unavailable: ${e.message}`;
       status.style.color='#ed7b7b';
       for(const id of ['kpiStock','kpiCash','kpiIntercompany','kpiUsd','kpiPayables','kpiFundingGap'])setText(id,unavailable);

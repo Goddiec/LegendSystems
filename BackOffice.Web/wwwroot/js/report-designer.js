@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
     "use strict";
 
     const designerElement = document.getElementById("reportDesigner");
@@ -45,8 +45,8 @@
         }
 
         const token = window.getBackOfficeSessionToken();
-        const company = sessionStorage.getItem("backoffice_company_database") ||
-            localStorage.getItem("backoffice_company_database");
+        const company = sessionStorage.getItem("legend_systems_company_database") ||
+            localStorage.getItem("legend_systems_company_database");
 
         if (!token) throw new Error("Your BackOffice session has expired. Sign in again.");
         if (!company || !/^[A-Za-z0-9_]+$/.test(company)) {

@@ -548,8 +548,8 @@
                         window.BACKOFFICE_API_BASE_URL ||
                         window.BackOfficeConfig?.apiBaseUrl ||
                         window.API_BASE_URL ||
-                        localStorage.getItem('backoffice_api_base_url') ||
-                        localStorage.getItem('backoffice_api_url') ||
+                        localStorage.getItem('legend_systems_api_url') ||
+                        localStorage.getItem('legend_systems_api_url') ||
                         '';
                 } catch (_) { }
 
@@ -580,7 +580,7 @@
                     if (token) headers.Authorization = `Bearer ${token}`;
 
                     let company =
-                        localStorage.getItem('backoffice_company_database') ||
+                        localStorage.getItem('legend_systems_company_database') ||
                         localStorage.getItem('companyDatabase') ||
                         localStorage.getItem('company') ||
                         '';

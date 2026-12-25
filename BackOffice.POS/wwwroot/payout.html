@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="js/pos-theme.js?v=1"></script>
     <link rel="stylesheet" href="css/pos-theme.css?v=1">
-    <title>Payout | IQora POS</title>
+    <title>Payout | Legend Systems POS</title>
     <style>
         :root {
             color-scheme: dark;
@@ -395,7 +395,7 @@
 </head>
 <body>
     <div class="page">
-        <header class="header"><div class="brand"><div class="mark">↗</div><div><h1>Payout</h1><div class="subtitle">IQora POS · Record cash paid out</div></div></div><button class="close" type="button" onclick="closePage()" aria-label="Close">×</button></header>
+        <header class="header"><div class="brand"><div class="mark">↗</div><div><h1>Payout</h1><div class="subtitle">Legend Systems POS · Record cash paid out</div></div></div><button class="close" type="button" onclick="closePage()" aria-label="Close">×</button></header>
         <main class="content">
             <section class="card">
                 <div class="cardhead"><h2>Payout Details</h2><p>Enter the details of the cash or funds being paid out.</p></div><div class="cardbody">
@@ -430,7 +430,7 @@
         amountInput.addEventListener('input', () => document.getElementById('summaryAmount').textContent = money(amountInput.value));
         const now = new Date(); document.getElementById('payoutDate').value = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-'); document.getElementById('payoutTime').value = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
         document.getElementById('payoutCategory').addEventListener('change', updateTransactionType);
-        function updateTransactionType() { const type = document.getElementById('payoutCategory').value; const isPayin = type === 'Payin'; document.getElementById('summaryTitle').textContent = isPayin ? 'Payin Summary' : 'Payout Summary'; document.getElementById('summaryLabel').textContent = isPayin ? 'Amount to Pay In' : 'Amount to Pay Out'; document.getElementById('summaryInstruction').textContent = isPayin ? 'Confirm the account and payment details for cash being added to the cash drawer.' : 'Ensure the account, payment method and reference are correct before submitting.'; document.querySelector('.subtitle').textContent = isPayin ? 'IQora POS · Record cash paid in' : 'IQora POS · Record cash paid out'; document.getElementById('savePayoutBtn').textContent = isPayin ? 'Save Payin' : 'Save Payout'; }
+        function updateTransactionType() { const type = document.getElementById('payoutCategory').value; const isPayin = type === 'Payin'; document.getElementById('summaryTitle').textContent = isPayin ? 'Payin Summary' : 'Payout Summary'; document.getElementById('summaryLabel').textContent = isPayin ? 'Amount to Pay In' : 'Amount to Pay Out'; document.getElementById('summaryInstruction').textContent = isPayin ? 'Confirm the account and payment details for cash being added to the cash drawer.' : 'Ensure the account, payment method and reference are correct before submitting.'; document.querySelector('.subtitle').textContent = isPayin ? 'Legend Systems POS · Record cash paid in' : 'Legend Systems POS · Record cash paid out'; document.getElementById('savePayoutBtn').textContent = isPayin ? 'Save Payin' : 'Save Payout'; }
         function updateAccountLookup() {
             const type = document.getElementById('accountType').value;
             const paidTo = document.getElementById('paidTo');
@@ -511,16 +511,16 @@
             }
             const notice = document.createElement('div'); notice.textContent = message; notice.style.cssText = 'position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:200;padding:13px 20px;background:var(--pos-surface,#243b50);border:1px solid var(--pos-border,#3a6688);border-radius:9px;color:var(--pos-ink,#e8eef5);box-shadow:0 8px 30px #0008;font-size:13px;max-width:90vw;text-align:center'; document.body.appendChild(notice); setTimeout(() => notice.remove(), 4000);
         }
-        const API_BASE_URL = (sessionStorage.getItem('backoffice_pos_api') || 'https://localhost:7261');
-        function getAuthToken() { const keys = ['backoffice_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token', 'authToken', 'jwt', 'posToken']; for (const store of [sessionStorage, localStorage]) { for (const key of keys) { const value = store.getItem(key); if (value) { try { const parsed = JSON.parse(value); if (typeof parsed === 'string') return parsed; if (parsed.token) return parsed.token; if (parsed.accessToken) return parsed.accessToken; } catch { return value.replace(/^Bearer\s+/i, ''); } } } for (const key of ['backoffice_pos_auth', 'auth', 'user', 'loginData']) { const value = store.getItem(key); if (value) { try { const parsed = JSON.parse(value); const token = parsed.token || parsed.access_token || parsed.accessToken || parsed.jwt; if (token) return token; } catch { } } } } return ''; }
+        const API_BASE_URL = (sessionStorage.getItem('legend_systems_pos_api') || 'https://localhost:7361');
+        function getAuthToken() { const keys = ['legend_systems_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token', 'authToken', 'jwt', 'posToken']; for (const store of [sessionStorage, localStorage]) { for (const key of keys) { const value = store.getItem(key); if (value) { try { const parsed = JSON.parse(value); if (typeof parsed === 'string') return parsed; if (parsed.token) return parsed.token; if (parsed.accessToken) return parsed.accessToken; } catch { return value.replace(/^Bearer\s+/i, ''); } } } for (const key of ['legend_systems_pos_auth', 'auth', 'user', 'loginData']) { const value = store.getItem(key); if (value) { try { const parsed = JSON.parse(value); const token = parsed.token || parsed.access_token || parsed.accessToken || parsed.jwt; if (token) return token; } catch { } } } } return ''; }
         function getTillContext() { const q = new URLSearchParams(location.search); const parent = window.parent && window.parent !== window ? window.parent : null; return { storeCode: (q.get('storeCode') || (parent && parent.POS_STORE_NUMBER) || '001').trim(), tillNumber: (q.get('tillNumber') || (parent && parent.POS_TILL_NUMBER) || '001').trim() }; }
-        function getUsername() { for (const store of [sessionStorage, localStorage]) { for (const key of ['backoffice_pos_user', 'currentUser', 'user', 'loginData']) { const v = store.getItem(key); if (!v) continue; try { const u = JSON.parse(v); const name = u.user_name || u.username || u.userName || u.name; if (name) return name; } catch { if (v.length < 80) return v; } } } return ''; }
+        function getUsername() { for (const store of [sessionStorage, localStorage]) { for (const key of ['legend_systems_pos_user', 'currentUser', 'user', 'loginData']) { const v = store.getItem(key); if (!v) continue; try { const u = JSON.parse(v); const name = u.user_name || u.username || u.userName || u.name; if (name) return name; } catch { if (v.length < 80) return v; } } } return ''; }
         function getCompanyDatabase() {
             const keys = [
-                'backoffice_pos_company',
+                'legend_systems_pos_company',
                 'companyDatabase',
                 'company_database',
-                'backoffice_company_database'
+                'legend_systems_company_database'
             ];
 
             for (const storage of [sessionStorage, localStorage]) {

@@ -1,8 +1,8 @@
 (function () {
     'use strict';
-    const emailKey = 'backoffice_central_pending_email';
-    const cooldownKey = 'backoffice_central_resend_after';
-    const noticeKey = 'backoffice_central_pending_approval';
+    const emailKey = 'legend_systems_central_pending_email';
+    const cooldownKey = 'legend_systems_central_resend_after';
+    const noticeKey = 'legend_systems_central_pending_approval';
     const notice = document.getElementById('central-approval-notice');
     if (notice) {
         notice.hidden = sessionStorage.getItem(noticeKey) !== 'true';

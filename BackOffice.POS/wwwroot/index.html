@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <script src="js/pos-theme.js?v=1"></script>
 
-    <title>IQora POS</title>
+    <title>Legend Systems POS</title>
     <link rel="stylesheet" href="css/style.css">
     <style>
         .toolbar {
@@ -596,8 +596,8 @@
         }
     </style>
 
-    <link rel="icon" href="/brand/iqora-icon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/brand/iqora.css">
+    <link rel="icon" href="/brand/legend-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/brand/legend.css">
     <style id="pos-inline-lookup-style">
         .sale .entryCell .lookup {
             position: relative;
@@ -667,8 +667,8 @@
         <header class="posHeader">
             <div class="brandRow">
                 <div class="brand">
-                    <div class="brandMark"><img class="iqora-mark" src="/brand/iqora-icon.svg" alt=""></div>
-                    <div><strong class="iqora-header-lockup"><span class="iqora-name"><span>IQ</span>ora</span><span>POS</span></strong><small id="posTerminalSubtitle">POINT OF SALE · Till 001</small></div>
+                    <div class="brandMark"><img class="iqora-mark" src="/brand/legend-icon.svg" alt=""></div>
+                    <div><strong class="iqora-header-lockup"><span class="iqora-name">Legend Systems</span><span>POS</span></strong><small id="posTerminalSubtitle">POINT OF SALE · Till 001</small></div>
                 </div>
                 <div class="headerMeta">
                     <span class="status"><i></i> Till Open</span><button class="metaChip" type="button" onclick="openTillSettings()" style="cursor:pointer;border:1px solid var(--border);background:var(--panel2);color:var(--text);font-weight:600">⚙ Settings</button>
@@ -946,7 +946,7 @@
             window.POSApi.clearSession();
             window._temporaryPosPermissionGrants?.clear();
             ['token', 'accessToken', 'jwt', 'authToken', 'posToken', 'user', 'currentUser', 'store', 'till',
-                'backoffice_pos_token', 'backoffice_pos_user', 'backoffice_pos_store', 'backoffice_pos_till', 'backoffice_pos_permissions'].forEach(function (key) {
+                'legend_systems_pos_token', 'legend_systems_pos_user', 'legend_systems_pos_store', 'legend_systems_pos_till', 'legend_systems_pos_permissions'].forEach(function (key) {
                     sessionStorage.removeItem(key);
                     localStorage.removeItem(key);
                 });
@@ -1416,7 +1416,7 @@
                 </div>
 
                 <div class="close-pos-title">
-                    Close IQora POS?
+                    Close Legend Systems POS?
                 </div>
 
             </div>
@@ -1426,7 +1426,7 @@
 
                 <p>
                     Are you sure you want to close
-                    IQora POS?
+                    Legend Systems POS?
                 </p>
 
                 <p class="close-pos-warning">

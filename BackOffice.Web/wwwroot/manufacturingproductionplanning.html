@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manufacturing & Production Planning | IQora</title>
+    <title>Manufacturing & Production Planning | Legend Systems</title>
     <style>
         :root {
             --navy: #172b4d;
@@ -2730,7 +2730,7 @@
 
             const headers = { 'Accept': 'application/json' };
             const token = window.getBackOfficeSessionToken();
-            const company = localStorage.getItem('backoffice_company_database') || sessionStorage.getItem('backoffice_company_database');
+            const company = localStorage.getItem('legend_systems_company_database') || sessionStorage.getItem('legend_systems_company_database');
             if (token) headers.Authorization = `Bearer ${token}`;
             if (company) headers['X-Company'] = company;
             return headers;
@@ -2908,7 +2908,7 @@
                 if (window.parent && window.parent !== window && typeof window.parent.getApiHeaders === 'function') return window.parent.getApiHeaders();
                 const headers = { 'Accept': 'application/json', 'Content-Type': 'application/json' };
                 const token = window.getBackOfficeSessionToken();
-                const company = localStorage.getItem('backoffice_company_database') || sessionStorage.getItem('backoffice_company_database');
+                const company = localStorage.getItem('legend_systems_company_database') || sessionStorage.getItem('legend_systems_company_database');
                 if (token) headers.Authorization = `Bearer ${token}`;
                 if (company) headers['X-Company'] = company;
                 return headers;

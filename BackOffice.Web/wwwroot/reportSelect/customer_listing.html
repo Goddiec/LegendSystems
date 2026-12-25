@@ -365,7 +365,7 @@ html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!impo
                 try { if (typeof configured === 'function') value = configured('api'); } catch (_) { }
                 value = value || parentValue('API_BASE_URL') || window.BACKOFFICE_API_BASE_URL ||
                     window.BackOfficeConfig?.apiBaseUrl || window.API_BASE_URL ||
-                    storageValue(['backoffice_api_base_url']) || `${location.protocol}//${location.hostname}:7261`;
+                    storageValue(['legend_systems_api_url']) || `${location.protocol}//${location.hostname}:7261`;
                 return String(value).replace(/\/+$/, '').replace(/\/api$/i, '');
             }
             function requestHeaders() {
@@ -379,12 +379,12 @@ html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!impo
                 try {
                     const auth = parentValue('BackOfficeAuth');
                     token = auth?.token || window.BackOfficeAuth?.token || window.BACKOFFICE_ACCESS_TOKEN ||
-                        window.getBackOfficeSessionToken() || storageValue(['backoffice_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken', 'Authorization']);
+                        window.getBackOfficeSessionToken() || storageValue(['legend_systems_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken', 'Authorization']);
                     company = auth?.getCompany?.() || window.BackOfficeAuth?.getCompany?.() ||
-                        storageValue(['backoffice_company_database', 'companyDatabase', 'companyDb', 'database', 'company', 'selectedCompany', 'companyCode']);
+                        storageValue(['legend_systems_company_database', 'companyDatabase', 'companyDb', 'database', 'company', 'selectedCompany', 'companyCode']);
                 } catch (_) {
-                    token = storageValue(['backoffice_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken', 'Authorization']);
-                    company = storageValue(['backoffice_company_database', 'companyDatabase', 'companyDb', 'database', 'company', 'selectedCompany', 'companyCode']);
+                    token = storageValue(['legend_systems_token', 'accessToken', 'token', 'access_token', 'jwtToken', 'jwt', 'authToken', 'Authorization']);
+                    company = storageValue(['legend_systems_company_database', 'companyDatabase', 'companyDb', 'database', 'company', 'selectedCompany', 'companyCode']);
                 }
                 if (token) headers.Authorization = /^Bearer\s/i.test(token) ? token : `Bearer ${token}`;
                 if (company) headers['X-Company'] = company;

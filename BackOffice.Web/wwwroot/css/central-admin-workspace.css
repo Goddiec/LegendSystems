@@ -462,10 +462,10 @@ html body #admin-shell:not([hidden]) {
     display: inline-flex;
     align-items: center;
     padding: .5rem .75rem;
-    border: 1px solid #f4b51b;
+    border: 1px solid #9333EA;
     border-radius: 8px;
-    color: #f4b51b;
+    color: #9333EA;
     text-decoration: none;
 }
 .admin-header .website-return:hover { background: #172b4d; color: #fff; }
-.admin-header .website-return:focus-visible { outline: 2px solid #f4b51b; outline-offset: 3px; }
+.admin-header .website-return:focus-visible { outline: 2px solid #9333EA; outline-offset: 3px; }

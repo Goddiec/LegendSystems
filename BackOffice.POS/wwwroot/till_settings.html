@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <script src="js/pos-theme.js?v=1"></script>
     <link rel="stylesheet" href="css/pos-theme.css?v=1">
-    <title>IQora POS - Till Settings</title>
+    <title>Legend Systems POS - Till Settings</title>
     <style>
         :root {
-            --bg: #0e1520;
-            --panel: #172230;
+            --bg: #18181B;
+            --panel: #27272A;
             --panel2: #202c3b;
             --border: #334155;
             --text: #e7edf5;
             --muted: #9aa9bb;
-            --blue: #087dcc;
-            --blue2: #0b91e8;
+            --blue: #9333EA;
+            --blue2: #7C3AED;
             --green: #16a34a;
             --red: #dc2626
         }
@@ -35,7 +35,7 @@
 
         .topbar {
             height: 62px;
-            background: var(--pos-surface, #121d2a);
+            background: var(--pos-surface, #27272A);
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
@@ -134,9 +134,9 @@
         }
 
             .nav.active {
-                background: #123b5c;
+                background: #3F3F46;
                 color: #dceeff;
-                border: 1px solid #17649a
+                border: 1px solid #7C3AED
             }
 
             .nav:hover {
@@ -213,7 +213,7 @@
                 height: 38px;
                 border: 1px solid var(--border);
                 border-radius: 7px;
-                background: var(--pos-soft, #101925);
+                background: var(--pos-soft, #18181B);
                 color: var(--text);
                 padding: 0 11px;
                 outline: none
@@ -227,7 +227,7 @@
 
             .field input:focus, .field select:focus {
                 border-color: var(--blue2);
-                box-shadow: 0 0 0 2px #087dcc22
+                box-shadow: 0 0 0 2px #9333EA22
             }
 
         .hint {
@@ -242,7 +242,7 @@
         .card {
             border: 1px solid var(--border);
             border-radius: 9px;
-            background: var(--pos-surface, #121c29);
+            background: var(--pos-surface, #27272A);
             padding: 15px;
             margin-top: 18px
         }
@@ -319,7 +319,7 @@
         }
 
             .printertable th {
-                background: var(--pos-surface, #111b28);
+                background: var(--pos-surface, #27272A);
                 color: var(--pos-muted, #aab8c9);
                 text-align: left;
                 font-size: 11px;
@@ -332,7 +332,7 @@
             }
 
             .printertable select, .printertable input {
-                background: var(--pos-soft, #101925);
+                background: var(--pos-soft, #18181B);
                 color: var(--text);
                 border: 1px solid var(--border);
                 border-radius: 6px;
@@ -386,7 +386,7 @@
         .notice {
             padding: 11px;
             border: 1px solid #285c83;
-            background: var(--pos-surface, #102b42);
+            background: var(--pos-surface, #27272A);
             color: var(--pos-ink, #bfdbfe);
             border-radius: 7px;
             font-size: 12px;
@@ -437,7 +437,7 @@
 </head>
 <body>
     <header class="topbar">
-        <div class="brand"><div class="logo">▦</div><div>IQora POS <small style="display:block;color:#8da1b7;font-size:10px;font-weight:400">TILL CONFIGURATION</small></div></div>
+        <div class="brand"><div class="logo">▦</div><div>Legend Systems POS <small style="display:block;color:#8da1b7;font-size:10px;font-weight:400">TILL CONFIGURATION</small></div></div>
         <div class="topmeta"><span class="pill">⚙ Settings</span><span class="pill">Terminal Setup</span></div>
     </header>
     <div class="container">
@@ -459,7 +459,7 @@
                         <div class="field"><label>Till Number</label><input id="tillNumber" placeholder="e.g. 001"></div>
                         <div class="field"><label>Store Number</label><input id="storeNumber" placeholder="e.g. 001"></div>
                         <div class="field"><label>Terminal Name</label><input id="terminalName" placeholder="e.g. Front Counter 1"></div>
-                        <div class="field"><label>POS Name</label><input id="posName" value="IQora POS"></div>
+                        <div class="field"><label>POS Name</label><input id="posName" value="Legend Systems POS"></div>
                         <div class="field"><label>Default Sales Code</label><input id="defaultSalesCode" placeholder="Select or enter sales code"></div>
                         <div class="field"><label>Start Field</label><select id="startField"><option>Item Code</option><option>Item Description</option><option>Customer Code</option></select></div>
                     </div>
@@ -506,7 +506,7 @@
                 <section class="section" id="other">
                     <div class="sectionhead"><h2>Other Settings</h2><p>Additional terminal preferences and system information.</p></div>
                     <div class="formgrid"><div class="field"><label>Cashier Display</label><select id="cashierDisplay"><option>Show cashier name</option><option>Show cashier code</option></select></div><div class="field"><label>Language</label><select id="language"><option>English</option></select></div><div class="field"><label>Currency</label><select id="currency"><option>ZAR - South African Rand</option></select></div><div class="field"><label>Decimal Places</label><select id="decimalPlaces"><option>2</option><option>3</option></select></div></div>
-                    <div class="card"><h3>System Information</h3><div class="formgrid"><div class="field"><label>Application Version</label><input value="IQora POS" readonly></div><div class="field"><label>Platform</label><input value="Windows / Electron" readonly></div></div></div>
+                    <div class="card"><h3>System Information</h3><div class="formgrid"><div class="field"><label>Application Version</label><input value="Legend Systems POS" readonly></div><div class="field"><label>Platform</label><input value="Windows / Electron" readonly></div></div></div>
                 </section>
                 <div class="actions"><span class="status" id="savedStatus">Settings saved</span><button class="btn-secondary" id="cancel">Cancel</button><button class="btn-primary" id="save">Save Settings</button></div>
             </main>

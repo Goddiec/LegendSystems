@@ -10,7 +10,7 @@ internal static class CompanyDatabaseCredentials
 {
     private const string Prefix = "local-company-";
     private static string DirectoryPath => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "BackOffice", "CentralAuth-Testing", "company-credentials");
+        "LegendSystems", "CentralAuth-Testing", "company-credentials");
     private sealed record Secret(string Server, int Port, string Database, string Username, string Password);
 
     private sealed record MigrationSecret(ulong CompanyId, string Server, int Port, string Database, string Username, string Password);
@@ -21,7 +21,7 @@ internal static class CompanyDatabaseCredentials
             throw new CompanyMigrationCredentialException("Protected company migration credentials require Windows.");
 
         var path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "BackOffice", "CompanyMigrationCredentials", FormattableString.Invariant($"{company.Id}.dpapi"));
+            "LegendSystems", "CompanyMigrationCredentials", FormattableString.Invariant($"{company.Id}.dpapi"));
         byte[] bytes;
         try
         {
@@ -91,7 +91,7 @@ internal static class CompanyDatabaseCredentials
             await using var command = new MySqlCommand("SELECT 1", db);
             await command.ExecuteScalarAsync(ct);
             if (!save) return;
-            var directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BackOffice", "CompanyMigrationCredentials");
+            var directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LegendSystems", "CompanyMigrationCredentials");
             Directory.CreateDirectory(directory);
             var path = Path.Combine(directory, FormattableString.Invariant($"{company.Id}.dpapi"));
             var temporary = path + "." + Guid.NewGuid().ToString("N") + ".tmp";

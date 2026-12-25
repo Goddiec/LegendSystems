@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="js/pos-theme.js?v=1"></script>
     <link rel="stylesheet" href="css/pos-theme.css?v=1">
-    <title>Issue Float - IQora POS</title>
+    <title>Issue Float - Legend Systems POS</title>
     <link rel="stylesheet" href="css/style.css">
     <style>
         * {
@@ -197,13 +197,13 @@
     </div>
     <div class="overlay hidden" id="modal"><div class="modal"><h3 id="modalTitle">Notice</h3><p id="modalMessage"></p><div class="modal-actions" id="modalActions"></div></div></div>
     <script>
-    const API_BASE_URL = (sessionStorage.getItem('backoffice_pos_api') || 'https://localhost:7261');
+    const API_BASE_URL = (sessionStorage.getItem('legend_systems_pos_api') || 'https://localhost:7361');
         const params = new URLSearchParams(location.search); const TILL_NUM = params.get('tillNum') || '001'; document.getElementById('tillNum').value = TILL_NUM;
-        function getToken() { try { const host = window.parent !== window ? window.parent : window; const t = host.BackOfficeAuth?.token; if (t) return t } catch { } for (const k of ['backoffice_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token', 'posToken']) { const t = sessionStorage.getItem(k) || localStorage.getItem(k); if (t) return t } return '' }
+        function getToken() { try { const host = window.parent !== window ? window.parent : window; const t = host.BackOfficeAuth?.token; if (t) return t } catch { } for (const k of ['legend_systems_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token', 'posToken']) { const t = sessionStorage.getItem(k) || localStorage.getItem(k); if (t) return t } return '' }
         function getCompanyDatabase() {
             // X-Company must be the configured company DATABASE name, not companyCode.
             const keys = [
-                'backoffice_pos_company',
+                'legend_systems_pos_company',
                 'companyDatabase',
                 'company_database',
                 'BACKOFFICE_COMPANY_DATABASE'

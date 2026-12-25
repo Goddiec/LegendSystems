@@ -1,10 +1,10 @@
 /* POS workspaces and iframe dialogs share the same saved appearance. */
 :root {
-    --pos-header-bg: #121820;
+    --pos-header-bg: #18181B;
     --pos-header-text: #f3f7fb;
     --pos-header-muted: #a9bdce;
-    --pos-header-control: #202b36;
-    --pos-header-border: #344252;
+    --pos-header-control: #27272A;
+    --pos-header-border: #3F3F46;
 }
 
 html[data-pos-theme="light"] {
@@ -13,14 +13,14 @@ html[data-pos-theme="light"] {
     --pos-surface: #fff;
     --pos-soft: #eef3f8;
     --pos-alternate: #f8fafc;
-    --pos-ink: #172b4d;
+    --pos-ink: #18181B;
     --pos-muted: #566779;
     --pos-border: #dce4ed;
     --pos-control-border: #8295aa;
-    --pos-hover: #eff6ff;
-    --pos-selected: #dbeafe;
+    --pos-hover: #F5F3FF;
+    --pos-selected: #F3E8FF;
     --pos-disabled: #e9eef4;
-    --pos-blue-ink: #075e98;
+    --pos-blue-ink: #7C3AED;
     --pos-green-ink: #146744;
     --pos-red-ink: #9b2634;
     --pos-amber-ink: #795010;
@@ -53,7 +53,7 @@ html[data-pos-theme="light"] {
     --panel2: var(--pos-header-control);
     --border: var(--pos-header-border);
 }
-.posHeader .iqora-name { --iqora-iq: #f4b51b; --iqora-ora: #fff; }
+.posHeader .iqora-name { --iqora-iq: #9333EA; --iqora-ora: #fff; }
 
 html[data-pos-theme="light"], html[data-pos-theme="light"] body {
     background-color: var(--pos-page);

@@ -2,7 +2,7 @@ namespace BackOffice.API.Authentication;
 
 internal static class PlatformProductionSetup
 {
-    internal const string PortalOrigin = "https://admin.iqora.co.za";
+    internal const string PortalOrigin = "https://localhost:7155";
 
     internal static bool Configure(WebApplicationBuilder builder)
     {
