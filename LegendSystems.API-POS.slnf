@@ -1,0 +1,10 @@
+{
+  "solution": {
+    "path": "LegendSystems.sln",
+    "projects": [
+      "LegendSystems.API\\LegendSystems.API.csproj",
+      "LegendSystems.POS\\LegendSystems.POS.csproj",
+      "LegendSystems.PrintAgent\\LegendSystems.PrintAgent.csproj"
+    ]
+  }
+}

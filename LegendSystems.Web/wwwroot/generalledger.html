@@ -1,0 +1,1738 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>General Ledger</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --gold: #c99535;
+            --page: #f2f5f9;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #718096;
+            --green: #16845b;
+            --red: #c74755;
+            --purple: #7457c5
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text);
+            background: var(--page)
+        }
+
+        body {
+            padding: 10px
+        }
+
+        .app {
+            height: calc(100vh - 20px);
+            min-height: 600px;
+            display: flex
+        }
+
+        .window {
+            width: 100%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            padding: 10px 12px 12px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--page);
+            box-shadow: 0 3px 12px #1627420d
+        }
+
+        .header {
+            min-height: 94px;
+            flex: 0 0 94px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 15px 17px;
+            background: #fff;
+            border: 1px solid #d9e3ef;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px #1627420b
+        }
+
+        .eyebrow {
+            margin-bottom: 6px;
+            color: var(--gold);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.7px
+        }
+
+        .heading {
+            font-size: 19px;
+            line-height: 1.2;
+            font-weight: 800;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .subtitle {
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .head-actions {
+            display: flex;
+            align-items: center;
+            gap: 9px
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            min-height: 28px;
+            padding: 0 12px;
+            border: 1px solid #cce9da;
+            border-radius: 20px;
+            background: #effaf4;
+            color: #14764f;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap
+        }
+
+        .close {
+            width: 30px;
+            height: 30px;
+            border: 1px solid #d9e3ef;
+            border-radius: 7px;
+            background: #fff;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 18px;
+            cursor: pointer
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 9px
+        }
+
+        .kpi {
+            padding: 10px 13px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: 0 2px 8px #16274208
+        }
+
+        .kpi-label {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 650
+        }
+
+        .kpi-value {
+            margin-top: 5px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 19px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums
+        }
+
+        .kpi-note {
+            margin-top: 2px;
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .panel {
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff;
+            box-shadow: 0 2px 8px #16274208
+        }
+
+        .toolbar {
+            display: grid;
+            grid-template-columns: minmax(260px, 1.6fr) 150px minmax(250px, 1.1fr) minmax(250px, 1.1fr) auto;
+            align-items: end;
+            gap: 8px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 0;
+        }
+
+        .toolbar .field.grow {
+            min-width: 0;
+            max-width: none;
+        }
+
+        .toolbar .field:has(#accountFilter),
+        .toolbar .field:has(#storeFilter) {
+            min-width: 0;
+        }
+
+        .toolbar > .btn {
+            justify-self: end;
+            min-width: 54px;
+        }
+
+        @media (max-width: 1100px) {
+            .toolbar {
+                grid-template-columns: minmax(220px, 1.5fr) minmax(130px, .7fr) minmax(190px, 1fr) minmax(210px, 1fr) auto;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .toolbar {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+                .toolbar .field.grow {
+                    grid-column: 1 / -1;
+                }
+
+                .toolbar > .btn {
+                    justify-self: end;
+                }
+        }
+
+        label {
+            color: #43536b;
+            font-size: 10px;
+            font-weight: 700
+        }
+
+        input, select {
+            width: 100%;
+            min-width: 0;
+            height: 32px;
+            padding: 5px 9px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: #fff;
+            color: #24334c;
+            font: 11px "Segoe UI",Arial,sans-serif;
+            outline: none
+        }
+
+            input:focus, select:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 2px #c9953520
+            }
+
+        .btn {
+            height: 31px;
+            padding: 0 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background: #f4f6f9;
+            color: #34445b;
+            font: 650 11px "Segoe UI",Arial,sans-serif;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+            .btn.green {
+                background: #edf8f2;
+                color: #14764f;
+                border-color: #cce9da
+            }
+
+            .btn.red {
+                background: #fff3f4;
+                color: var(--red);
+                border-color: #f2cbd1
+            }
+
+            .btn.purple {
+                background: #f3f0ff;
+                color: #6545bd;
+                border-color: #ded5ff
+            }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: #fff
+            }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            padding: 4px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #eaf0f6
+        }
+
+        .tab {
+            flex: 1;
+            height: 34px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: #56677f;
+            font: 700 11px "Segoe UI",Arial,sans-serif;
+            cursor: pointer
+        }
+
+            .tab.active {
+                background: #fff;
+                color: light-dark(var(--erp-text), var(--navy));
+                box-shadow: 0 2px 5px #172b4d18;
+                border-bottom: 2px solid var(--gold)
+            }
+
+        .table-wrap {
+            flex: 1;
+            min-height: 150px;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff
+        }
+
+        table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 11px
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            height: 37px;
+            padding: 8px;
+            border-bottom: 1px solid #dbe3ee;
+            background: #f1f5f9;
+            color: light-dark(var(--erp-text), var(--navy));
+            text-align: left;
+            font-size: 10px;
+            font-weight: 750;
+            white-space: nowrap
+        }
+
+        tbody td {
+            height: 38px;
+            padding: 6px 8px;
+            border-bottom: 1px solid #e8edf3;
+            color: #33445e;
+            white-space: nowrap
+        }
+
+        tbody tr:nth-child(even) td {
+            background: #f8fafc
+        }
+
+        tbody tr:hover td {
+            background: #eef3fa
+        }
+
+        tbody tr.selected td {
+            background: #fff7e8
+        }
+
+        .right {
+            text-align: right;
+            font-variant-numeric: tabular-nums
+        }
+
+        .ledger-amount {
+            color: #164bdb;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums
+        }
+
+        .positive {
+            color: var(--green);
+            font-weight: 700
+        }
+
+
+        .trial-balance-alert {
+            display: none;
+            border: 1px solid #f2a3a3;
+            border-left: 4px solid #dc2626;
+            background: #fff1f1;
+            color: #991b1b;
+            border-radius: 8px;
+            padding: 10px 13px;
+            margin-top: 8px;
+            font-size: 11px;
+            line-height: 1.45;
+        }
+
+            .trial-balance-alert strong {
+                color: #991b1b;
+            }
+
+            .trial-balance-alert .alert-title {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                font-weight: 800;
+                font-size: 12px;
+                margin-bottom: 4px;
+            }
+
+            .trial-balance-alert ul {
+                margin: 5px 0 0 18px;
+                padding: 0;
+            }
+
+            .trial-balance-alert li {
+                margin: 2px 0;
+            }
+
+            .trial-balance-alert.balanced {
+                border-color: #86d6ae;
+                border-left-color: #16a34a;
+                background: #effbf4;
+                color: #166534;
+            }
+
+                .trial-balance-alert.balanced strong {
+                    color: #166534;
+                }
+
+        .activity-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            padding: 7px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #fff;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .activity-totals {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 750;
+        }
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+            .pagination .btn {
+                height: 27px;
+                min-width: 30px;
+                padding: 0 9px;
+            }
+
+                .pagination .btn:disabled {
+                    opacity: .45;
+                    cursor: not-allowed;
+                }
+
+        .bottom {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+            padding: 8px 9px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #fff
+        }
+
+        .hint {
+            color: var(--muted);
+            font-size: 10px;
+            margin-left: 3px
+        }
+
+        .spacer {
+            flex: 1
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: #18181B66
+        }
+
+            .modal-backdrop.show {
+                display: flex
+            }
+
+        .modal {
+
+
+            overflow: auto;
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 15px 45px #18181B40
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px
+        }
+
+        .modal-title {
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 16px;
+            font-weight: 800
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 10px
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 7px;
+            margin-top: 15px
+        }
+
+        @media(max-width:900px) {
+            .kpis {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+        }
+
+        @media(max-width:600px) {
+            body {
+                padding: 5px
+            }
+
+            .window {
+                padding: 8px;
+                gap: 8px
+            }
+
+            .header {
+                min-height: 84px;
+                flex-basis: 84px;
+                padding: 12px
+            }
+
+            .heading {
+                font-size: 16px
+            }
+
+            .badge {
+                display: none
+            }
+
+            .kpis {
+                gap: 6px
+            }
+
+            .kpi-value {
+                font-size: 16px
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr
+            }
+
+            .toolbar .field {
+                flex: 1 1 42%
+            }
+
+            .bottom .btn {
+                flex: 1 1 42%
+            }
+        }
+        /* Full-page loading shield */
+        .ledger-loading-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(15, 27, 45, .34);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            cursor: wait;
+        }
+
+            .ledger-loading-overlay.active {
+                display: flex;
+            }
+
+        .ledger-loading-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 11px;
+            min-width: 245px;
+            max-width: min(360px, 92vw);
+            padding: 25px 30px;
+            border: 1px solid rgba(255,255,255,.8);
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 18px 55px rgba(15, 27, 45, .22);
+            text-align: center;
+        }
+
+        .ledger-loading-spinner {
+            width: 34px;
+            height: 34px;
+            border: 3px solid #e7edf4;
+            border-top-color: var(--gold);
+            border-right-color: var(--navy);
+            border-radius: 50%;
+            animation: ledgerLoadingSpin .75s linear infinite;
+        }
+
+        .ledger-loading-title {
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 14px;
+            font-weight: 750;
+        }
+
+        .ledger-loading-message {
+            margin: 0;
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        @keyframes ledgerLoadingSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ledger-loading-spinner {
+                animation-duration: 1.8s;
+            }
+        }
+
+        \n
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="general-ledger-dark-theme-fix">
+        /* Header badge */
+        .window > .header .head-actions > .badge {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-height: 30px !important;
+            width: auto !important;
+            padding: 0 13px !important;
+            border: 1px solid light-dark(var(--erp-info-border), #40596a) !important;
+            border-radius: 18px !important;
+            background: light-dark(var(--erp-info-surface), #263d4d) !important;
+            color: light-dark(var(--erp-info-text), #edf4f8) !important;
+            font: 700 10px "Segoe UI", Arial, sans-serif !important;
+            white-space: nowrap !important;
+        }
+
+        /* KPI cards: dark surfaces and readable figures */
+        .window > .kpis > .kpi {
+            background: light-dark(var(--erp-surface), #192c3a) !important;
+            border: 1px solid light-dark(var(--erp-border), #354b5b) !important;
+            border-radius: 9px !important;
+            box-shadow: none !important;
+        }
+
+        .window > .kpis .kpi-label,
+        .window > .kpis .kpi-note {
+            color: light-dark(var(--erp-muted), #b9c9d5) !important;
+        }
+
+        .window > .kpis .kpi-value {
+            color: light-dark(var(--erp-text), #f4f7fa) !important;
+        }
+
+        /* Tabs: dark inactive tabs and the same bright-blue active state as the reference */
+        .window > .tabs {
+            display: flex !important;
+            gap: 4px !important;
+            padding: 4px !important;
+            background: light-dark(var(--erp-surface), #172b3a) !important;
+            border: 1px solid light-dark(var(--erp-border), #354b5b) !important;
+            border-radius: 8px !important;
+        }
+
+            .window > .tabs > .tab {
+                flex: 1 1 0 !important;
+                min-width: 0 !important;
+                height: 36px !important;
+                border: 1px solid light-dark(var(--erp-border), #304758) !important;
+                border-radius: 6px !important;
+                background: light-dark(var(--erp-surface), #203545) !important;
+                color: light-dark(var(--erp-muted), #dce7ee) !important;
+                box-shadow: none !important;
+                font: 700 11px "Segoe UI", Arial, sans-serif !important;
+                cursor: pointer !important;
+            }
+
+                .window > .tabs > .tab:hover:not(.active) {
+                    background: light-dark(var(--erp-surface-raised), #2a4355) !important;
+                    color: light-dark(var(--erp-text), #ffffff) !important;
+                }
+
+                .window > .tabs > .tab.active,
+                .window > .tabs > .tab.active:hover {
+                    background: #078bd0 !important;
+                    border-color: #078bd0 !important;
+                    color: #ffffff !important;
+                    box-shadow: inset 0 1px 0 rgba(255,255,255,.12) !important;
+                    border-bottom: 1px solid #078bd0 !important;
+                }
+
+        /* Trial balance warning: keep warning emphasis without a large white panel */
+        .window > #trialBalanceAlert,
+        .window > #trialBalanceAlert.trial-balance-alert {
+            background: light-dark(var(--erp-danger-surface), #34252b) !important;
+            border: 1px solid light-dark(var(--erp-danger-border), #8e4b53) !important;
+            border-left: 4px solid light-dark(var(--erp-danger-border), #e0525d) !important;
+            border-radius: 8px !important;
+            color: light-dark(var(--erp-danger-text), #f2dfe1) !important;
+            padding: 11px 14px !important;
+            box-shadow: none !important;
+        }
+
+            .window > #trialBalanceAlert .alert-title,
+            .window > #trialBalanceAlert .alert-title strong,
+            .window > #trialBalanceAlert strong {
+                color: light-dark(var(--erp-danger-text), #ffb8bd) !important;
+            }
+
+            .window > #trialBalanceAlert ul,
+            .window > #trialBalanceAlert li,
+            .window > #trialBalanceAlert #trialBalanceAlertMessage {
+                color: light-dark(var(--erp-danger-text), #eadadd) !important;
+            }
+
+            .window > #trialBalanceAlert.balanced {
+                background: light-dark(var(--erp-success-surface), #1d352e) !important;
+                border-color: light-dark(var(--erp-success-border), #397a5d) !important;
+                border-left-color: light-dark(var(--erp-success-border), #22b879) !important;
+                color: light-dark(var(--erp-success-foreground), #d9f4e6) !important;
+            }
+
+                .window > #trialBalanceAlert.balanced .alert-title,
+                .window > #trialBalanceAlert.balanced strong {
+                    color: light-dark(var(--erp-success-foreground), #8de0b6) !important;
+                }
+
+                .window > #trialBalanceAlert.balanced ul,
+                .window > #trialBalanceAlert.balanced li,
+                .window > #trialBalanceAlert.balanced #trialBalanceAlertMessage {
+                    color: light-dark(var(--erp-success-foreground), #d9f4e6) !important;
+                }
+
+        /* Footer and totals strip */
+        .window > .bottom,
+        .window > .activity-footer {
+            background: light-dark(var(--erp-surface-raised), #192c3a) !important;
+            border: 1px solid light-dark(var(--erp-border), #354b5b) !important;
+            border-radius: 8px !important;
+            color: light-dark(var(--erp-muted), #dce7ee) !important;
+            box-shadow: none !important;
+        }
+
+            .window > .activity-footer .activity-totals {
+                color: light-dark(var(--erp-text), #edf4f8) !important;
+            }
+
+            .window > .activity-footer .pagination,
+            .window > .activity-footer .pagination span,
+            .window > .bottom .hint {
+                color: light-dark(var(--erp-muted), #b9c9d5) !important;
+            }
+
+                .window > .bottom .btn:not(.green):not(.primary):not(.purple):not(.red),
+                .window > .activity-footer .pagination .btn {
+                    background: light-dark(var(--erp-surface-raised), #263d4d) !important;
+                    border: 1px solid light-dark(var(--erp-border), #40596a) !important;
+                    color: light-dark(var(--erp-text), #edf4f8) !important;
+                }
+
+                    .window > .bottom .btn:disabled,
+                    .window > .activity-footer .pagination .btn:disabled {
+                        opacity: .45 !important;
+                    }
+
+        @media (max-width: 600px) {
+            .window > .header .head-actions > .badge {
+                display: none !important;
+            }
+
+            .window > .tabs > .tab {
+                font-size: 10px !important;
+                padding: 0 4px !important;
+            }
+        }
+    </style>
+
+
+    <style id="general-ledger-responsive-viewport-fix">
+        /* Larger displays: keep the whole ledger inside the available viewport. */
+        html, body {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        body {
+            padding: 10px;
+        }
+
+        .app {
+            width: 100%;
+            height: calc(100vh - 20px);
+            height: calc(100dvh - 20px);
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .window {
+            height: 100%;
+            min-height: 0;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .table-wrap {
+            flex: 1 1 0;
+            min-height: 120px;
+            min-width: 0;
+            overflow: auto;
+            overscroll-behavior: contain;
+        }
+
+        /* Compact displays: page scrolls so no controls or panels are clipped. */
+        @media (max-width: 900px), (max-height: 700px) {
+            html, body {
+                height: auto;
+                min-height: 100%;
+                overflow-x: hidden;
+                overflow-y: auto;
+            }
+
+            body {
+                padding: 6px;
+            }
+
+            .app {
+                height: auto;
+                min-height: calc(100vh - 12px);
+                min-height: calc(100dvh - 12px);
+                overflow: visible;
+            }
+
+            .window {
+                height: auto;
+                min-height: calc(100vh - 12px);
+                min-height: calc(100dvh - 12px);
+                overflow: visible;
+            }
+
+            .table-wrap {
+                flex: 0 0 auto;
+                height: clamp(280px, 52vh, 560px);
+                min-height: 260px;
+                max-height: 560px;
+                overflow: auto;
+            }
+
+            .toolbar {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+                .toolbar .field.grow {
+                    grid-column: 1 / -1;
+                }
+
+                .toolbar > .btn {
+                    justify-self: start;
+                }
+
+            .activity-footer {
+                align-items: flex-start;
+            }
+
+            .activity-totals {
+                flex-wrap: wrap;
+                gap: 8px 16px;
+            }
+
+            .bottom {
+                flex-wrap: wrap;
+            }
+
+                .bottom .spacer {
+                    display: none;
+                }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 5px;
+            }
+
+            .app,
+            .window {
+                min-height: calc(100vh - 10px);
+                min-height: calc(100dvh - 10px);
+            }
+
+            .window {
+                padding: 7px;
+                gap: 7px;
+            }
+
+            .header {
+                min-height: 76px;
+                flex-basis: auto;
+                padding: 10px;
+                gap: 8px;
+            }
+
+            .heading {
+                font-size: 16px;
+            }
+
+            .subtitle {
+                line-height: 1.4;
+            }
+
+            .head-actions {
+                gap: 4px;
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 6px;
+            }
+
+            .kpi {
+                padding: 8px;
+            }
+
+            .kpi-value {
+                font-size: 16px;
+            }
+
+            .toolbar {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 8px;
+            }
+
+                .toolbar .field.grow {
+                    grid-column: auto;
+                }
+
+                .toolbar > .btn {
+                    justify-self: stretch;
+                    width: 100%;
+                }
+
+            .tabs {
+                display: grid !important;
+                grid-template-columns: 1fr;
+            }
+
+            .tab {
+                min-height: 34px;
+                height: auto;
+            }
+
+            .table-wrap {
+                height: 56vh;
+                min-height: 250px;
+                max-height: 460px;
+            }
+
+            table {
+                min-width: 900px;
+            }
+
+            .activity-footer {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 9px;
+            }
+
+            .activity-totals {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+
+            .pagination {
+                flex-wrap: wrap;
+            }
+
+            .bottom .btn {
+                flex: 1 1 calc(50% - 7px);
+                min-width: 0;
+                padding: 0 7px;
+            }
+
+            .bottom .hint {
+                flex: 1 1 100%;
+                margin: 2px 0;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-height: 520px) and (min-width: 601px) {
+            .header {
+                min-height: 70px;
+                flex-basis: 70px;
+                padding: 8px 12px;
+            }
+
+            .table-wrap {
+                height: 300px;
+                min-height: 240px;
+                max-height: 300px;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div class="app">
+        <main class="window">
+            <header class="header"><div><div class="eyebrow">FINANCE MANAGEMENT</div><div class="heading">General Ledger</div><div class="subtitle">Manage chart of accounts, journals, account balances and ledger activity.</div></div><div class="head-actions"><span class="badge">Ledger Management</span><button class="close" onclick="closePage()" aria-label="Close">×</button></div></header>
+            <section class="kpis">
+                <div class="kpi"><div class="kpi-label">Total Debits</div><div class="kpi-value" id="kpiDebits">R 0.00</div><div class="kpi-note">For selected period</div></div>
+                <div class="kpi"><div class="kpi-label">Total Credits</div><div class="kpi-value" id="kpiCredits">R 0.00</div><div class="kpi-note">For selected period</div></div>
+                <div class="kpi"><div class="kpi-label">Net Movement</div><div class="kpi-value" id="kpiMovement">R 0.00</div><div class="kpi-note">Debits less credits</div></div>
+                <div class="kpi"><div class="kpi-label">Active Accounts</div><div class="kpi-value" id="kpiAccounts">0</div><div class="kpi-note">In chart of accounts</div></div>
+            </section>
+            <section class="panel toolbar">
+                <div class="field grow"><label for="search">Search account / description / reference</label><input id="search" placeholder="Account number, name, journal reference..." oninput="render()"></div>
+                <div class="field"><label for="period">Financial Period</label><select id="period" onchange="render()"><option value="01">January</option><option value="02">February</option><option value="03">March</option><option value="04">April</option><option value="05">May</option><option value="06">June</option><option value="07">July</option><option value="08">August</option><option value="09">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></div>
+                <div class="field"><label for="accountFilter">Account</label><select id="accountFilter" onchange="render()"><option value="">All Accounts</option></select></div>
+                <div class="field"><label for="storeFilter">Store</label><select id="storeFilter" onchange="render()"><option value="">All Stores</option></select></div><button class="btn" onclick="resetFilters()">Reset</button>
+            </section>
+            <nav class="tabs"><button class="tab active" onclick="setView('activity',this)">Ledger Activity</button><button class="tab" onclick="setView('accounts',this)">Chart of Accounts</button><button class="tab" onclick="setView('trial',this)">Trial Balance</button></nav>
+            <section class="table-wrap"><table><thead id="tableHead"></thead><tbody id="tableBody"></tbody></table></section>
+            <section id="trialBalanceAlert" class="trial-balance-alert" role="alert" aria-live="polite">
+                <div class="alert-title"><span id="trialBalanceAlertIcon">⚠</span><span id="trialBalanceAlertTitle">TRIAL BALANCE DOES NOT BALANCE</span></div>
+                <div id="trialBalanceAlertMessage"></div>
+                <ul id="trialBalanceAlertSteps">
+                    <li>Check that all journals for the selected financial year and store have been posted.</li>
+                    <li>Find unbalanced journal entries: total debits must equal total credits for each journal.</li>
+                    <li>Check opening balances and any manual changes to ledger balances.</li>
+                    <li>Confirm transactions have been posted to the correct financial periods and stores, then refresh the Trial Balance.</li>
+                </ul>
+            </section>
+            <section class="activity-footer" id="activityFooter">
+                <div class="activity-totals">
+                    <span id="activityTotalDebit">Total Debit: R 0,00</span>
+                    <span id="activityTotalCredit">Total Credit: R 0,00</span>
+                </div>
+                <div class="pagination">
+                    <span id="pageInfo">Page 1 of 1</span>
+                    <button class="btn" id="prevPage" type="button">‹ Previous</button>
+                    <button class="btn" id="nextPage" type="button">Next ›</button>
+                </div>
+            </section>
+            <footer class="bottom"><button class="btn green" onclick="openAccount()">+ New Account</button><button class="btn primary" onclick="newJournal()">Journal Entry</button><button class="btn purple" onclick="accountStatement()">Account Statement</button><button class="btn" type="button" onclick="exportCsv()">Export CSV</button><span class="hint" id="rowCount">0 records</span><span class="spacer"></span><button class="btn red" onclick="closePage()">Close [Esc]</button></footer>
+        </main>
+    </div>
+    <div class="modal-backdrop" id="accountModal">
+        <div class="modal erp-modal">
+            <div class="modal-head"><div class="modal-title">Add General Ledger Account</div><button class="close" onclick="closeModal()">×</button></div>
+            <div class="form-grid"><div class="field"><label for="newCode">Account Number</label><input id="newCode" placeholder="e.g. 4000"></div><div class="field"><label for="newName">Account Name</label><input id="newName" placeholder="Account description"></div><div class="field"><label for="newType">Account Type</label><select id="newType"><option>Asset</option><option>Liability</option><option>Equity</option><option>Income</option><option>Expense</option></select></div><div class="field"><label for="newCategory">Category</label><input id="newCategory" placeholder="e.g. Current Assets"></div><div class="field"><label for="newStore">Store</label><select id="newStore"><option value="">Select store</option></select></div><div class="field"><label for="newOpening">Opening Balance</label><input id="newOpening" type="number" step=".01" value="0"></div></div>
+            <div class="modal-actions"><button class="btn" onclick="closeModal()">Cancel</button><button class="btn green" onclick="saveAccount()">Save Account</button></div>
+        </div>
+    </div>
+    <div id="ledgerLoadingOverlay" class="ledger-loading-overlay" role="status" aria-live="polite" aria-hidden="true">
+        <div class="ledger-loading-card">
+            <div class="ledger-loading-spinner" aria-hidden="true"></div>
+            <h2 class="ledger-loading-title">Please wait</h2>
+            <p id="ledgerLoadingMessage" class="ledger-loading-message">Loading general ledger...</p>
+        </div>
+    </div>
+    <script>
+        const $ = id => document.getElementById(id);
+
+        function getLedgerCurrencySettings() {
+            let parameters = {};
+            try {
+                parameters = window.parent?.BackOfficeParameters || window.BackOfficeParameters || {};
+            } catch {
+                parameters = window.BackOfficeParameters || {};
+            }
+
+            const getValue = name => {
+                const key = Object.keys(parameters).find(k => k.toLowerCase() === name.toLowerCase());
+                return key ? parameters[key] : null;
+            };
+
+            return {
+                symbol: String(getValue('CurrencySymbol') ?? 'R').trim() || 'R',
+                culture: String(getValue('culture_info') ?? 'en-ZA').trim() || 'en-ZA'
+            };
+        }
+
+        function money(value) {
+            const settings = getLedgerCurrencySettings();
+            const amount = Number(value || 0);
+            let formatted;
+
+            try {
+                formatted = new Intl.NumberFormat(settings.culture, {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }).format(Number.isFinite(amount) ? amount : 0);
+            } catch {
+                formatted = new Intl.NumberFormat('en-ZA', {
+                    minimumFractionDigits: 2,
+                    maximumFractionDigits: 2
+                }).format(Number.isFinite(amount) ? amount : 0);
+            }
+
+            return `${settings.symbol} ${formatted}`;
+        }
+
+        function ledgerAmount(value) {
+            const amount = Number(value || 0);
+            return amount !== 0
+                ? `<span class="ledger-amount">${money(amount)}</span>`
+                : money(amount);
+        }
+        let accounts = [{ code: '1000', name: 'Cash on Hand', type: 'Asset', category: 'Current Assets', store: '001 - BitDenver', opening: 2500, active: true }, { code: '1010', name: 'Business Bank Account', type: 'Asset', category: 'Current Assets', store: '001 - BitDenver', opening: 125000, active: true }, { code: '1100', name: 'Trade Debtors Control', type: 'Asset', category: 'Current Assets', store: 'All Stores', opening: 48500, active: true }, { code: '2000', name: 'Trade Creditors Control', type: 'Liability', category: 'Current Liabilities', store: 'All Stores', opening: 0, active: true }, { code: '2100', name: 'VAT Output', type: 'Liability', category: 'Tax Control', store: 'All Stores', opening: 0, active: true }, { code: '4000', name: 'Sales', type: 'Income', category: 'Revenue', store: 'All Stores', opening: 0, active: true }, { code: '5000', name: 'Cost of Sales', type: 'Expense', category: 'Direct Costs', store: 'All Stores', opening: 0, active: true }, { code: '6100', name: 'Rent Expense', type: 'Expense', category: 'Operating Expenses', store: '001 - BitDenver', opening: 0, active: true }];
+        let entries = [{ date: '2026-11-01', period: '2026-11', account: '4000', description: 'Counter sales', reference: 'POS-001284', journal: '15 - POS Journal', store: '001 - BitDenver', debit: 0, credit: 18500 }, { date: '2026-11-02', period: '2026-11', account: '5000', description: 'Cost of goods sold', reference: 'POS-001284', journal: '15 - POS Journal', store: '001 - BitDenver', debit: 11200, credit: 0 }, { date: '2026-11-03', period: '2026-11', account: '1010', description: 'Supplier payment', reference: 'PAY-00128', journal: '10 - General Journal', store: '001 - BitDenver', debit: 0, credit: 5000 }, { date: '2026-11-04', period: '2026-11', account: '6100', description: 'Monthly premises rental', reference: 'RENT-NOV', journal: '10 - General Journal', store: '001 - BitDenver', debit: 8500, credit: 0 }, { date: '2026-10-28', period: '2026-10', account: '4000', description: 'Counter sales', reference: 'POS-001251', journal: '15 - POS Journal', store: '023 - BitGeorge', debit: 0, credit: 14200 }, { date: '2026-09-18', period: '2026-09', account: '1010', description: 'Bank deposit', reference: 'DEP-0098', journal: '18 - Deposits Journal', store: '001 - BitDenver', debit: 12000, credit: 0 }];
+        let view = 'activity', selectedAccount = null;
+        let currentPage = 1, pageSize = 50;
+        let totalPages = 1, totalCount = 0, totalDebit = 0, totalCredit = 0;
+        let activityRequestId = 0, activityTimer = null;
+        let accountRequestId = 0, chartAccounts = [], totalThisYearBalance = 0, totalLastYearBalance = 0;
+        let trialRequestId = 0, trialAccounts = [], trialTotalDebit = 0, trialTotalCredit = 0;
+        const storeDisplayNames = new Map();
+        function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])) }
+        function accountName(code) { return accounts.find(a => a.code === code)?.name || 'Unknown Account' }
+        function periodEntries() { const p = $('period').value, q = $('search').value.toLowerCase(), acc = $('accountFilter').value, store = $('storeFilter').value; return entries.filter(e => (!p || String(e.period || '').padStart(2, '0') === p) && (!acc || e.account === acc) && (!store || e.store === store) && (!q || [e.account, e.accountName, e.description, e.reference].join(' ').toLowerCase().includes(q))) }
+        function fillAccounts() { const s = $('accountFilter'), v = s.value; s.innerHTML = '<option value="">All Accounts</option>' + accounts.map(a => `<option value="${esc(a.code)}">${esc(a.code)} - ${esc(a.name)}</option>`).join(''); s.value = v }
+        function updateKpis() { const d = view === 'activity' ? totalDebit : view === 'trial' ? trialTotalDebit : periodEntries().reduce((n, e) => n + e.debit, 0), c = view === 'activity' ? totalCredit : view === 'trial' ? trialTotalCredit : periodEntries().reduce((n, e) => n + e.credit, 0); $('kpiDebits').textContent = money(d); $('kpiCredits').textContent = money(c); $('kpiMovement').textContent = money(d - c); $('kpiAccounts').textContent = accounts.filter(a => a.active).length }
+        function setView(v, btn) { view = v; currentPage = 1; $('trialBalanceAlert').style.display = v === 'trial' ? 'block' : 'none'; $('activityFooter').style.display = (v === 'activity' || v === 'accounts' || v === 'trial') ? 'flex' : 'none'; document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t === btn)); render() }
+        function render() {
+            if (view === 'activity') {
+                clearTimeout(activityTimer);
+                currentPage = 1;
+                activityTimer = setTimeout(() => loadLedgerActivity(1).catch(showActivityError), 250);
+                return;
+            }
+            if (view === 'trial') {
+                clearTimeout(activityTimer);
+                activityTimer = setTimeout(() => loadTrialBalance(1).catch(showActivityError), 180);
+                return;
+            }
+            updateKpis(); const h = $('tableHead'), b = $('tableBody'); h.innerHTML = ''; b.innerHTML = '';
+            if (view === 'activity') { h.innerHTML = '<tr><th>Date</th><th>Account</th><th>Description</th><th>Reference</th><th>Store</th><th class="right">Debit</th><th class="right">Credit</th></tr>'; const list = periodEntries(); list.forEach(e => { const tr = document.createElement('tr'); tr.innerHTML = `<td>${esc(e.date)}</td><td>${esc(e.account)} - ${esc(e.accountName || accountName(e.account))}</td><td>${esc(e.description)}</td><td>${esc(e.reference)}</td><td>${esc(e.storeName || e.store)}</td><td class="right">${e.debit ? ledgerAmount(e.debit) : '—'}</td><td class="right">${e.credit ? ledgerAmount(e.credit) : '—'}</td>`; tr.onclick = () => { selectedAccount = e.account; document.querySelectorAll('tbody tr').forEach(x => x.classList.remove('selected')); tr.classList.add('selected') }; b.appendChild(tr) }); $('rowCount').textContent = list.length + ' ledger entries' }
+            else if (view === 'accounts') {
+                clearTimeout(activityTimer);
+                activityTimer = setTimeout(() => loadChartOfAccounts(1).catch(showActivityError), 180);
+                return;
+            }
+            else { h.innerHTML = '<tr><th>Account Number</th><th>Account Name</th><th>Account Type</th><th class="right">Opening Balance</th><th class="right">Debit</th><th class="right">Credit</th><th class="right">Closing Balance</th></tr>'; const list = accounts.filter(a => a.active && (!$('accountFilter').value || a.code === $('accountFilter').value)); list.forEach(a => { const es = entries.filter(e => e.period === $('period').value && e.account === a.code && (!$('storeFilter').value || e.store === $('storeFilter').value)), debit = es.reduce((n, e) => n + e.debit, 0), credit = es.reduce((n, e) => n + e.credit, 0), closing = a.opening + debit - credit; const tr = document.createElement('tr'); tr.innerHTML = `<td>${esc(a.code)}</td><td>${esc(a.name)}</td><td>${esc(a.type)}</td><td class="right">${money(a.opening)}</td><td class="right">${money(debit)}</td><td class="right">${money(credit)}</td><td class="right"><b>${money(closing)}</b></td>`; b.appendChild(tr) }); $('rowCount').textContent = list.length + ' trial balance accounts' }
+        }
+        function resetFilters() { $('search').value = ''; $('accountFilter').value = ''; $('storeFilter').value = ''; render() }
+        function openAccount() { $('accountModal').classList.add('show'); $('newCode').focus() }
+        function closeModal() { $('accountModal').classList.remove('show') }
+        function saveAccount() { const code = $('newCode').value.trim(), name = $('newName').value.trim(); if (!code || !name) { alert('Enter an account number and account name.'); return } if (accounts.some(a => a.code === code)) { alert('That account number already exists.'); return } accounts.push({ code, name, type: $('newType').value, category: $('newCategory').value.trim(), store: $('newStore').value, opening: Number($('newOpening').value) || 0, active: true }); fillAccounts(); closeModal(); render() }
+        function newJournal() { if (window.parent !== window) { window.parent.postMessage({ type: 'backoffice:navigate', page: 'journalentry' }, '*'); return } alert('Open Journal Entry from the Finance Management menu to capture a journal.') }
+        function accountStatement() { if (!selectedAccount) { alert('Select an account from Ledger Activity or Chart of Accounts first.'); return } const a = accounts.find(x => x.code === selectedAccount); alert(`Account Statement\n${a.code} - ${a.name}\nPeriod: ${$('period').selectedOptions[0].text}\n\nConnect this action to your account statement report.`) }
+        function csvCell(value) {
+            let text = String(value ?? '');
+            // Keep CSV values safe for spreadsheet applications.
+            if (/^[=+\-@]/.test(text)) text = "'" + text;
+            return '"' + text.replace(/"/g, '""') + '"';
+        }
+
+        async function getAllExportRows(endpoint, params) {
+            const exportPageSize = 50;
+            let page = 1;
+            let pages = 1;
+            const allRows = [];
+
+            do {
+                const query = new URLSearchParams(params);
+                query.set('page', String(page));
+                query.set('pageSize', String(exportPageSize));
+
+                const result = await apiGet(`${endpoint}?${query.toString()}`);
+                const rows = result.data || result.Data || [];
+                allRows.push(...rows);
+
+                pages = Math.max(1, Number(
+                    result.totalPages ?? result.TotalPages ??
+                    Math.ceil(Number(result.totalCount ?? result.TotalCount ?? result.count ?? rows.length) / exportPageSize) ?? 1
+                ));
+                page++;
+            } while (page <= pages);
+
+            return allRows;
+        }
+
+        function buildCsvContent(headers, rows) {
+            return '\uFEFF' + [headers, ...rows]
+                .map(row => row.map(csvCell).join(','))
+                .join('\r\n');
+        }
+
+        async function saveCsvFile(csv, filename) {
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+
+            // Chrome / Edge: show the native Save As dialog so the user can choose a folder.
+            if (window.showSaveFilePicker) {
+                const handle = await window.showSaveFilePicker({
+                    suggestedName: filename,
+                    types: [{
+                        description: 'CSV file',
+                        accept: { 'text/csv': ['.csv'] }
+                    }]
+                });
+                const writable = await handle.createWritable();
+                await writable.write(blob);
+                await writable.close();
+                return;
+            }
+
+            // Fallback for browsers without the File System Access API.
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+            alert('Your browser does not support choosing a save location here. The CSV has been sent to your browser Downloads folder. You can choose the destination in your browser download settings.');
+        }
+
+        async function exportCsv() {
+            const button = document.querySelector('.bottom button[onclick="exportCsv()"]');
+            const originalText = button?.textContent || 'Export CSV';
+            if (button) {
+                button.disabled = true;
+                button.textContent = 'Preparing CSV...';
+            }
+
+            try {
+                let headers = [];
+                let rows = [];
+                let filename = 'general-ledger-export.csv';
+                const period = $('period').value;
+                const store = $('storeFilter').value;
+                const search = $('search').value.trim();
+                const storeLabel = store ? `-${store}` : '-all-stores';
+                const periodLabel = `-${period}`;
+
+                if (view === 'activity') {
+                    const params = { period };
+                    if (store) params.store = store;
+                    if ($('accountFilter').value) params.account = $('accountFilter').value;
+                    if (search) params.search = search;
+
+                    const data = await getAllExportRows('/generalledger/activity', params);
+                    headers = ['Date', 'Account Number', 'Account Name', 'Description', 'Reference', 'Store Code', 'Store Name', 'Debit', 'Credit'];
+                    rows = data.map(r => {
+                        const amount = Number(r.amount ?? r.Amount ?? 0);
+                        return [
+                            r.date ?? r.Date ?? '',
+                            r.account ?? r.Account ?? r.acc ?? r.Acc ?? '',
+                            r.accountName ?? r.AccountName ?? '',
+                            r.description ?? r.Description ?? '',
+                            r.reference ?? r.Reference ?? '',
+                            r.store ?? r.Store ?? '',
+                            r.storeName ?? r.StoreName ?? '',
+                            amount > 0 ? amount : 0,
+                            amount < 0 ? Math.abs(amount) : 0
+                        ];
+                    });
+                    filename = `ledger-activity${periodLabel}${storeLabel}.csv`;
+                } else if (view === 'accounts') {
+                    const params = {};
+                    if (store) params.store = store;
+                    if (search) params.search = search;
+
+                    const data = await getAllExportRows('/generalledger/accounts', params);
+                    headers = ['Account Number', 'Description', 'Category', 'Store Code', 'Store Name', 'This Year Balance', 'Last Year Balance', 'Status'];
+                    rows = data.map(r => {
+                        const blocked = Number(r.blocked ?? r.Blocked ?? 0) !== 0;
+                        return [
+                            r.number ?? r.Number ?? '',
+                            r.description ?? r.Description ?? '',
+                            r.categoryDisplay ?? r.CategoryDisplay ?? r.category ?? r.Category ?? '',
+                            r.store ?? r.Store ?? '',
+                            r.storeName ?? r.StoreName ?? '',
+                            Number(r.thisYearBalance ?? r.ThisYearBalance ?? 0),
+                            Number(r.lastYearBalance ?? r.LastYearBalance ?? 0),
+                            blocked ? 'Blocked' : 'Active'
+                        ];
+                    });
+                    filename = `chart-of-accounts${storeLabel}.csv`;
+                } else if (view === 'trial') {
+                    const params = { period };
+                    if (store) params.store = store;
+                    if (search) params.search = search;
+
+                    const data = await getAllExportRows('/generalledger/trial-balance', params);
+                    headers = ['Account Number', 'Description', 'Category', 'Store Code', 'Store Name', 'Debit', 'Credit'];
+                    rows = data.map(r => [
+                        r.number ?? r.Number ?? '',
+                        r.description ?? r.Description ?? '',
+                        (r.category ?? r.Category ?? '') + ((r.categoryDescription ?? r.CategoryDescription) ? ' - ' + (r.categoryDescription ?? r.CategoryDescription) : ''),
+                        r.store ?? r.Store ?? '',
+                        r.storeName ?? r.StoreName ?? '',
+                        Number(r.debit ?? r.Debit ?? 0),
+                        Number(r.credit ?? r.Credit ?? 0)
+                    ]);
+                    filename = `trial-balance${periodLabel}${storeLabel}.csv`;
+                } else {
+                    throw new Error('Select Ledger Activity, Chart of Accounts or Trial Balance before exporting.');
+                }
+
+                if (!rows.length) {
+                    alert('There are no records to export for the selected tab and filters.');
+                    return;
+                }
+
+                await saveCsvFile(buildCsvContent(headers, rows), filename);
+                $('rowCount').textContent = `${rows.length.toLocaleString()} records exported`;
+            } catch (error) {
+                if (error?.name !== 'AbortError') {
+                    console.error('[GENERAL LEDGER] CSV export failed:', error);
+                    alert(error.message || 'Unable to export the selected General Ledger data.');
+                }
+            } finally {
+                if (button) {
+                    button.disabled = false;
+                    button.textContent = originalText;
+                }
+            }
+        }
+        function closePage() { if (confirm('Close General Ledger?')) { if (window.parent !== window) window.parent.postMessage({ type: 'backoffice:close-page', page: 'generalledger' }, '*'); else $('rowCount').textContent = 'General Ledger closed' } }
+        // Resolve the central API configuration from the hosting page.
+        // Ancestor traversal supports pages opened inside nested ERP iframes.
+        function getCentralApiHost() {
+            let frame = window;
+            const visited = [];
+
+            while (frame && !visited.includes(frame)) {
+                visited.push(frame);
+                try {
+                    if (typeof frame.apiUrl === 'function' &&
+                        typeof frame.getApiHeaders === 'function') {
+                        return frame;
+                    }
+                    if (frame === frame.parent) break;
+                    frame = frame.parent;
+                } catch (error) {
+                    break;
+                }
+            }
+
+            try {
+                const opener = window.opener;
+                if (opener && typeof opener.apiUrl === 'function' &&
+                    typeof opener.getApiHeaders === 'function') {
+                    return opener;
+                }
+            } catch (error) { }
+
+            throw new Error('Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening General Ledger.');
+        }
+
+        const API_HOST = getCentralApiHost();
+        const API_BASE_URL = String(API_HOST.apiUrl('api')).replace(/\/+$/, '');
+
+        // Bridge the central helpers for any child page opened from this page.
+        if (typeof window.apiUrl !== 'function') {
+            window.apiUrl = endpoint => API_HOST.apiUrl(endpoint);
+        }
+        if (typeof window.getApiHeaders !== 'function') {
+            window.getApiHeaders = extraHeaders => API_HOST.getApiHeaders(extraHeaders || {});
+        }
+        let ledgerLoadingRequests = 0;
+        let ledgerLoadingTimer = null;
+
+        function showLedgerLoading(message = 'Loading general ledger...') {
+            ledgerLoadingRequests++;
+            $('ledgerLoadingMessage').textContent = message;
+            $('ledgerLoadingOverlay').classList.add('active');
+            $('ledgerLoadingOverlay').setAttribute('aria-hidden', 'false');
+        }
+
+        function hideLedgerLoading() {
+            ledgerLoadingRequests = Math.max(0, ledgerLoadingRequests - 1);
+            if (ledgerLoadingRequests !== 0) return;
+
+            clearTimeout(ledgerLoadingTimer);
+            ledgerLoadingTimer = setTimeout(() => {
+                if (ledgerLoadingRequests === 0) {
+                    $('ledgerLoadingOverlay').classList.remove('active');
+                    $('ledgerLoadingOverlay').setAttribute('aria-hidden', 'true');
+                }
+            }, 120);
+        }
+
+        function ledgerLoadingText(path) {
+            if (path.includes('/multistore/')) return 'Loading stores...';
+            if (path.includes('/trial-balance')) return 'Loading trial balance...';
+            if (path.includes('/accounts')) return 'Loading chart of accounts...';
+            if (path.includes('/activity')) return 'Loading ledger transactions...';
+            return 'Loading general ledger...';
+        }
+
+        async function apiGet(path) {
+            clearTimeout(ledgerLoadingTimer);
+            showLedgerLoading(ledgerLoadingText(path));
+            try {
+                const headers = API_HOST.getApiHeaders({ Accept: 'application/json' });
+                const response = await API_HOST.apiFetch(`${API_BASE_URL}${path}`, {
+                    method: 'GET',
+                    headers,
+                    credentials: 'same-origin'
+                });
+
+                if (response.status === 401) throw new Error('Your session has expired. Please sign in again.');
+                if (!response.ok) throw new Error(`Request failed (HTTP ${response.status}).`);
+                return await response.json();
+            } finally {
+                hideLedgerLoading();
+            }
+        }
+        async function loadStores() {
+            const result = await apiGet(API_HOST.BackOfficeWorkspace?.enabled ? '/stores' : '/multistore/list');
+            const stores = result.data || result.Data || [];
+            const select = $('storeFilter'), keep = select.value;
+            select.innerHTML = '<option value="">' + (API_HOST.BackOfficeWorkspace?.enabled ? 'All assigned stores' : 'All Stores') + '</option>';
+            const modalSelect = $('newStore');
+            modalSelect.innerHTML = '<option value="">Select store</option>';
+            storeDisplayNames.clear();
+
+            stores.forEach(s => {
+                const code = String(s.code ?? s.Code ?? '').trim();
+                const alias = String(s.alias ?? s.Alias ?? '').trim();
+                const description = String(s.description ?? s.Description ?? '').trim();
+                const storeLabel = alias || description || code;
+                if (!code) return;
+
+                const displayName = `${code} - ${storeLabel}`;
+                storeDisplayNames.set(code, displayName);
+
+                [select, modalSelect].forEach(target => {
+                    const option = document.createElement('option');
+                    option.value = code;
+                    option.textContent = displayName;
+                    target.appendChild(option);
+                });
+            });
+
+            if ([...select.options].some(o => o.value === keep) && keep) {
+                select.value = keep;
+            } else if (select.options.length > 1) {
+                // Select the first real store (index 1); index 0 is "All Stores".
+                select.selectedIndex = 1;
+            }
+        }
+
+        function showActivityError(error) {
+            $('tableHead').innerHTML = '<tr><th>Date</th><th>Account</th><th>Description</th><th>Reference</th><th>Store</th><th class="right">Debit</th><th class="right">Credit</th></tr>';
+            $('tableBody').innerHTML = `<tr><td colspan="7" style="padding:18px;color:#c74755">${esc(error?.message || 'Unable to load ledger activity.')}</td></tr>`;
+            $('rowCount').textContent = 'Unable to load records';
+            console.error(error);
+        }
+
+        function renderActivityPage() {
+            const h = $('tableHead'), b = $('tableBody');
+            h.innerHTML = '<tr><th>Date</th><th>Account</th><th>Description</th><th>Reference</th><th>Store</th><th class="right">Debit</th><th class="right">Credit</th></tr>';
+            b.innerHTML = '';
+
+            entries.forEach(e => {
+                const tr = document.createElement('tr');
+                const storeText = storeDisplayNames.get(e.store) || e.storeName || e.store || '';
+                tr.innerHTML = `<td>${esc(e.date)}</td><td>${esc(e.account)}${e.accountName ? ' - ' + esc(e.accountName) : ''}</td><td>${esc(e.description)}</td><td>${esc(e.reference)}</td><td>${esc(storeText)}</td><td class="right">${e.debit ? ledgerAmount(e.debit) : '—'}</td><td class="right">${e.credit ? ledgerAmount(e.credit) : '—'}</td>`;
+                tr.onclick = () => {
+                    selectedAccount = e.account;
+                    document.querySelectorAll('#tableBody tr').forEach(x => x.classList.remove('selected'));
+                    tr.classList.add('selected');
+                };
+                b.appendChild(tr);
+            });
+
+            $('activityTotalDebit').textContent = `Total Debit: ${money(totalDebit)}`;
+            $('activityTotalCredit').textContent = `Total Credit: ${money(totalCredit)}`;
+            $('rowCount').textContent = `${totalCount.toLocaleString()} ledger entries`;
+            $('pageInfo').textContent = `Page ${currentPage} of ${Math.max(1, totalPages)} · ${entries.length} shown`;
+            $('prevPage').disabled = currentPage <= 1;
+            $('nextPage').disabled = currentPage >= totalPages;
+            $('activityFooter').style.display = 'flex';
+            updateKpis();
+        }
+
+
+        function renderChartOfAccounts() {
+            const h = $('tableHead'), b = $('tableBody');
+            h.innerHTML = '<tr><th>Account Number</th><th>Description</th><th>Category</th><th>Store</th><th class="right">This Year Balance</th><th class="right">Last Year Balance</th><th>Status</th></tr>';
+            b.innerHTML = '';
+
+            chartAccounts.forEach(a => {
+                const tr = document.createElement('tr');
+                const storeText = storeDisplayNames.get(a.store) || a.storeName || a.store || '';
+                tr.innerHTML = `<td>${esc(a.number)}</td><td>${esc(a.description)}</td><td>${esc(a.category)}</td><td>${esc(a.store)}${storeText ? ' - ' + esc(storeText) : ''}</td><td class="right">${ledgerAmount(a.thisYearBalance)}</td><td class="right">${ledgerAmount(a.lastYearBalance)}</td><td>${a.blocked ? '<span style="color:#c74755;font-weight:700">Blocked</span>' : '<span class="positive">Active</span>'}</td>`;
+                tr.onclick = () => {
+                    selectedAccount = a.number;
+                    $('accountFilter').value = a.number;
+                    document.querySelectorAll('#tableBody tr').forEach(x => x.classList.remove('selected'));
+                    tr.classList.add('selected');
+                };
+                b.appendChild(tr);
+            });
+
+            $('activityTotalDebit').textContent = `Total This Year Balance: ${money(totalThisYearBalance)}`;
+            $('activityTotalCredit').textContent = `Total Last Year Balance: ${money(totalLastYearBalance)}`;
+            $('rowCount').textContent = `${totalCount.toLocaleString()} chart of accounts`;
+            $('pageInfo').textContent = `Page ${currentPage} of ${Math.max(1, totalPages)} · ${chartAccounts.length} shown`;
+            $('prevPage').disabled = currentPage <= 1;
+            $('nextPage').disabled = currentPage >= totalPages;
+            $('activityFooter').style.display = 'flex';
+            updateKpis();
+        }
+
+        async function loadChartOfAccounts(requestedPage = 1) {
+            const requestId = ++accountRequestId;
+            const params = new URLSearchParams();
+            params.set('page', String(requestedPage));
+            params.set('pageSize', String(pageSize));
+            if ($('storeFilter').value) params.set('store', $('storeFilter').value);
+            if ($('search').value.trim()) params.set('search', $('search').value.trim());
+
+            $('rowCount').textContent = 'Loading chart of accounts...';
+            $('tableBody').innerHTML = '<tr><td colspan="9" style="padding:18px;text-align:center;color:#718096">Loading accounts...</td></tr>';
+
+            const result = await apiGet(`/generalledger/accounts?${params.toString()}`);
+            if (requestId !== accountRequestId || view !== 'accounts') return;
+
+            const rows = result.data || result.Data || [];
+            chartAccounts = rows.map(r => ({
+                number: String(r.number ?? r.Number ?? '').trim(),
+                description: r.description ?? r.Description ?? '',
+                category: r.categoryDisplay ?? r.CategoryDisplay ?? r.category ?? r.Category ?? '',
+                store: String(r.store ?? r.Store ?? '').trim(),
+                storeName: r.storeName ?? r.StoreName ?? '',
+                thisYearBalance: Number(r.thisYearBalance ?? r.ThisYearBalance ?? 0),
+                lastYearBalance: Number(r.lastYearBalance ?? r.LastYearBalance ?? 0),
+                blocked: Number(r.blocked ?? r.Blocked ?? 0) !== 0
+            }));
+
+            totalCount = Number(result.totalCount ?? result.TotalCount ?? result.count ?? rows.length);
+            totalPages = Math.max(1, Number(result.totalPages ?? result.TotalPages ?? (Math.ceil(totalCount / pageSize) || 1)));
+            currentPage = Number(result.page ?? result.Page ?? requestedPage);
+            totalThisYearBalance = Number(result.totalThisYearBalance ?? result.TotalThisYearBalance ?? 0);
+            totalLastYearBalance = Number(result.totalLastYearBalance ?? result.TotalLastYearBalance ?? 0);
+            renderChartOfAccounts();
+        }
+
+
+        function renderTrialBalance() {
+            const difference = Math.abs(Number(trialTotalDebit || 0) - Number(trialTotalCredit || 0));
+            const alertBox = $('trialBalanceAlert');
+            if (alertBox) {
+                alertBox.style.display = 'block';
+                const isBalanced = difference < 0.01;
+                alertBox.classList.toggle('balanced', isBalanced);
+                $('trialBalanceAlertIcon').textContent = isBalanced ? '✓' : '⚠';
+                $('trialBalanceAlertTitle').textContent = isBalanced
+                    ? 'TRIAL BALANCE IS BALANCED'
+                    : 'TRIAL BALANCE DOES NOT BALANCE';
+                $('trialBalanceAlertMessage').innerHTML = isBalanced
+                    ? 'Total debits and credits agree. No action is required.'
+                    : `Total debits and credits differ by <strong>${money(difference)}</strong>. The Trial Balance must be corrected before you rely on these figures.`;
+                $('trialBalanceAlertSteps').style.display = isBalanced ? 'none' : 'block';
+            }
+            const h = $('tableHead'), b = $('tableBody');
+            h.innerHTML = '<tr><th>Account Number</th><th>Description</th><th>Category</th><th>Store</th><th class="right">Debit</th><th class="right">Credit</th></tr>';
+            b.innerHTML = '';
+            trialAccounts.forEach(a => {
+                const tr = document.createElement('tr');
+                const storeText = storeDisplayNames.get(a.store) || (a.storeName ? `${a.store} - ${a.storeName}` : a.store);
+                tr.innerHTML = `<td>${esc(a.number)}</td><td>${esc(a.description)}</td><td>${esc(a.category)}</td><td>${esc(storeText)}</td><td class="right">${a.debit ? ledgerAmount(a.debit) : '—'}</td><td class="right">${a.credit ? ledgerAmount(a.credit) : '—'}</td>`;
+                tr.onclick = () => {
+                    selectedAccount = a.number;
+                    document.querySelectorAll('#tableBody tr').forEach(x => x.classList.remove('selected'));
+                    tr.classList.add('selected');
+                };
+                b.appendChild(tr);
+            });
+            $('activityTotalDebit').textContent = `Total Debit: ${money(trialTotalDebit)}`;
+            $('activityTotalCredit').textContent = `Total Credit: ${money(trialTotalCredit)}`;
+            $('rowCount').textContent = `${totalCount.toLocaleString()} main accounts with balances`;
+            $('pageInfo').textContent = `Page ${currentPage} of ${Math.max(1, totalPages)} · ${trialAccounts.length} shown`;
+            $('prevPage').disabled = currentPage <= 1;
+            $('nextPage').disabled = currentPage >= totalPages;
+            $('activityFooter').style.display = 'flex';
+            updateKpis();
+        }
+
+        async function loadTrialBalance(requestedPage = 1) {
+            const requestId = ++trialRequestId;
+            const params = new URLSearchParams();
+            params.set('period', $('period').value);
+            params.set('page', String(requestedPage));
+            params.set('pageSize', String(pageSize));
+            if ($('storeFilter').value) params.set('store', $('storeFilter').value);
+            if ($('search').value.trim()) params.set('search', $('search').value.trim());
+
+            $('rowCount').textContent = 'Loading trial balance...';
+            $('tableHead').innerHTML = '<tr><th>Account Number</th><th>Description</th><th>Category</th><th>Store</th><th class="right">Debit</th><th class="right">Credit</th></tr>';
+            $('tableBody').innerHTML = '<tr><td colspan="6" style="padding:18px;text-align:center;color:#718096">Loading trial balance...</td></tr>';
+
+            const result = await apiGet(`/generalledger/trial-balance?${params.toString()}`);
+            if (requestId !== trialRequestId || view !== 'trial') return;
+            const rows = result.data || result.Data || [];
+            trialAccounts = rows.map(r => ({
+                number: String(r.number ?? r.Number ?? '').trim(),
+                description: r.description ?? r.Description ?? '',
+                category: (r.category ?? r.Category ?? '') + ((r.categoryDescription ?? r.CategoryDescription) ? ' - ' + (r.categoryDescription ?? r.CategoryDescription) : ''),
+                store: String(r.store ?? r.Store ?? '').trim(),
+                storeName: r.storeName ?? r.StoreName ?? '',
+                debit: Number(r.debit ?? r.Debit ?? 0),
+                credit: Number(r.credit ?? r.Credit ?? 0)
+            }));
+            totalCount = Number(result.totalCount ?? result.TotalCount ?? result.count ?? rows.length);
+            totalPages = Math.max(1, Number(result.totalPages ?? result.TotalPages ?? (Math.ceil(totalCount / pageSize) || 1)));
+            currentPage = Number(result.page ?? result.Page ?? requestedPage);
+            trialTotalDebit = Number(result.totalDebit ?? result.TotalDebit ?? 0);
+            trialTotalCredit = Number(result.totalCredit ?? result.TotalCredit ?? 0);
+            renderTrialBalance();
+        }
+
+        async function loadLedgerActivity(requestedPage = currentPage) {
+            const requestId = ++activityRequestId;
+            const params = new URLSearchParams();
+            params.set('period', $('period').value);
+            params.set('page', String(requestedPage));
+            params.set('pageSize', String(pageSize));
+            if ($('storeFilter').value) params.set('store', $('storeFilter').value);
+            if ($('accountFilter').value) params.set('account', $('accountFilter').value);
+            if ($('search').value.trim()) params.set('search', $('search').value.trim());
+
+            $('rowCount').textContent = 'Loading ledger entries...';
+            $('tableBody').innerHTML = '<tr><td colspan="7" style="padding:18px;text-align:center;color:#718096">Loading transactions...</td></tr>';
+
+            const result = await apiGet(`/generalledger/activity?${params.toString()}`);
+            if (requestId !== activityRequestId) return;
+
+            const rows = result.data || result.Data || [];
+            entries = rows.map(r => {
+                const amount = Number(r.amount ?? r.Amount ?? 0);
+                const acc = String(r.account ?? r.Account ?? r.acc ?? r.Acc ?? '').trim();
+                const store = String(r.store ?? r.Store ?? '').trim();
+                return {
+                    date: String(r.date ?? r.Date ?? '').substring(0, 10),
+                    period: String(r.period ?? r.Per ?? $('period').value).padStart(2, '0'),
+                    account: acc,
+                    accountName: r.accountName ?? r.AccountName ?? '',
+                    description: r.description ?? r.Description ?? '',
+                    reference: r.reference ?? r.Reference ?? '',
+                    store,
+                    storeName: r.storeName ?? r.StoreName ?? '',
+                    debit: amount > 0 ? amount : 0,
+                    credit: amount < 0 ? Math.abs(amount) : 0
+                };
+            });
+
+            totalCount = Number(result.totalCount ?? result.TotalCount ?? result.count ?? rows.length);
+            totalPages = Math.max(1, Number(result.totalPages ?? result.TotalPages ?? (Math.ceil(totalCount / pageSize) || 1)));
+            currentPage = Number(result.page ?? result.Page ?? requestedPage);
+            totalDebit = Number(result.totalDebit ?? result.TotalDebit ?? 0);
+            totalCredit = Number(result.totalCredit ?? result.TotalCredit ?? 0);
+
+            // Keep the selected account if it remains available in this result.
+            const accountSelect = $('accountFilter');
+            const selected = accountSelect.value;
+            const known = new Map();
+            rows.forEach(r => {
+                const code = String(r.account ?? r.Account ?? r.acc ?? r.Acc ?? '').trim();
+                const name = r.accountName ?? r.AccountName ?? '';
+                if (code) known.set(code, name);
+            });
+            if (known.size) {
+                const options = new Map();
+                [...accountSelect.options].forEach(o => { if (o.value) options.set(o.value, o.textContent); });
+                known.forEach((name, code) => options.set(code, `${code}${name ? ' - ' + name : ''}`));
+                accountSelect.innerHTML = '<option value="">All Accounts</option>' +
+                    [...options].sort((a, b) => a[0].localeCompare(b[0])).map(([code, label]) =>
+                        `<option value="${esc(code)}">${esc(label)}</option>`).join('');
+                if ([...accountSelect.options].some(o => o.value === selected)) accountSelect.value = selected;
+            }
+
+            renderActivityPage();
+        }
+
+        $('prevPage').addEventListener('click', () => {
+            if (currentPage > 1) {
+                const loader = view === 'accounts' ? loadChartOfAccounts : view === 'trial' ? loadTrialBalance : loadLedgerActivity;
+                loader(currentPage - 1).catch(showActivityError);
+            }
+        });
+        $('nextPage').addEventListener('click', () => {
+            if (currentPage < totalPages) {
+                const loader = view === 'accounts' ? loadChartOfAccounts : view === 'trial' ? loadTrialBalance : loadLedgerActivity;
+                loader(currentPage + 1).catch(showActivityError);
+            }
+        });
+
+        $('period').value = String(new Date().getMonth() + 1).padStart(2, '0');
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('accountModal').classList.contains('show')) closeModal(); else closePage() } });
+        (async () => { try { await loadStores() } catch (error) { console.error('Unable to load stores:', error) } fillAccounts(); await loadLedgerActivity(1).catch(showActivityError) })();
+    </script>
+</body>
+</html>

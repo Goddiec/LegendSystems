@@ -1,0 +1,51 @@
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=127.0.0.1;Port=3306;Database=backoffice_auth;User ID=legend_systems_app;Password=SET_LOCALLY;SslMode=Preferred"
+  },
+  "Security": {
+    "CryptoKey": "SET_LOCALLY_16_24_OR_32_BYTE_KEY"
+  },
+  "Jwt": {
+    "Issuer": "LegendSystemsAPI",
+    "Audience": "LegendSystemsERP",
+    "Key": "SET_LOCALLY_AT_LEAST_32_BYTES",
+    "ExpiryMinutes": 480
+  },
+  "CentralSessions": {
+    "Enabled": true,
+    "RefreshDays": 7,
+    "AllowedOrigins": [
+      "https://localhost:7155",
+      "https://localhost:7115"
+    ]
+  },
+  "CentralRegistration": {
+    "Enabled": true,
+    "LiveDeliveryApproved": false,
+    "OtpKey": "SET_LOCALLY_BASE64_32_BYTE_KEY",
+    "Smtp": {
+      "Host": "",
+      "Port": 587,
+      "From": "",
+      "Username": "",
+      "Password": ""
+    }
+  },
+  "Cors": {
+    "AllowedOrigins": [
+      "https://localhost:7155",
+      "https://localhost:7115",
+      "http://localhost:7155",
+      "http://localhost:7115"
+    ]
+  },
+  "Migrations": {
+    "AutoApply": false
+  },
+  "CentralAuthMigrations": {
+    "Enabled": false
+  },
+  "CentralAuth": {
+    "UseLocalCredentials": true
+  }
+}

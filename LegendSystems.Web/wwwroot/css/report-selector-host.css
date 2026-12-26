@@ -1,0 +1,23 @@
+:root {
+    --erp-selector-small: 480px;
+    --erp-selector-standard: 680px;
+    --erp-selector-financial: 780px;
+    --erp-selector-large: 900px;
+    --erp-selector-extra-large: 1000px;
+}
+
+dialog.erp-modal[data-report-selector-host] {
+    --modal-width: min(var(--erp-selector-width, var(--erp-selector-standard)), 95vw);
+    --modal-max-width: 95vw;
+    --modal-height: var(--erp-selector-height, 330px);
+    --modal-max-height: 90dvh;
+    border: 0 !important;
+    border-radius: 6px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+}
+
+dialog[data-report-selector-host]::backdrop { background: rgb(0 0 0 / 45%); }

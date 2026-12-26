@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/pos-theme.js?v=1"></script>
+    <script src="js/pos-api.js?v=dedicated-pos-v2"></script>
+    <link rel="stylesheet" href="css/pos-theme.css?v=1">
+    <title>Sales Representative Lookup | Legend Systems POS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/item-list.css">
+</head>
+<body class="itemSearchPage">
+    <div class="itemSearchApp">
+        <header class="itemSearchHeader">
+            <div class="itemSearchBrand">
+                <div class="itemSearchMark">▦</div>
+                <div><strong>SALES REP LOOKUP</strong><small>Legend Systems POS Employee Directory</small></div>
+            </div>
+            <button class="itemSearchClose" onclick="closeSalesRepLookupPage()" title="Close">×</button>
+        </header>
+        <main class="itemSearchContent">
+            <div class="itemSearchTitle">
+                <div><h1>Select a Sales Representative</h1><p>Search by sales representative code or description and select a representative for the sale.</p></div>
+                <div class="itemSearchCount" id="repCount">0 representatives</div>
+            </div>
+            <div class="itemSearchToolbar">
+                <div class="itemSearchInputWrap"><span>⌕</span><input id="repSearch" type="search" placeholder="Search by code or description..." autocomplete="off"><button id="clearRepSearch" title="Clear search">×</button></div>
+                <select id="repPageSize"><option value="10">10 per page</option><option value="20">20 per page</option><option value="50">50 per page</option></select>
+            </div>
+            <div class="itemTableWrap">
+                <table class="itemTable">
+                    <thead><tr><th style="width:20%">Rep Code</th><th>Description</th><th class="actionCol">Select</th></tr></thead>
+                    <tbody id="repTableBody"></tbody>
+                </table>
+                <div class="itemEmpty" id="repEmpty" style="display:none"><div>⌕</div><strong>No sales representatives found</strong><span>Try another code or description.</span></div>
+            </div>
+            <footer class="itemPagination"><div id="repPageInfo">Showing 0–0 of 0 representatives</div><div class="paginationControls"><button id="repFirst" title="First page">«</button><button id="repPrev">‹ Previous</button><span id="repPageNumbers"></span><button id="repNext">Next ›</button><button id="repLast" title="Last page">»</button></div></footer>
+        </main>
+    </div>
+    <script src="js/salesrep-list.js?v=dedicated-pos-v2"></script>
+</body>
+</html>

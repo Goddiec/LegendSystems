@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <script src="js/pos-theme.js?v=1"></script>
+    <script src="js/pos-api.js?v=dedicated-pos-v2"></script>
+    <link rel="stylesheet" href="css/pos-theme.css?v=1">
+    <title>Transaction Lookup | Legend Systems POS</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/item-list.css">
+    <link rel="stylesheet" href="css/customer-list.css">
+    <style>
+        .transactionTable .numeric {
+            text-align: right
+        }
+
+        .transactionTable .actionCol {
+            width: 90px;
+            text-align: center
+        }
+
+        .transactionActions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 16px
+        }
+
+            .transactionActions button {
+                border: 1px solid var(--border,#dbe2ea);
+                background: var(--surface,#fff);
+                color: var(--text,#334155);
+                border-radius: 8px;
+                padding: 9px 13px;
+                font-weight: 600;
+                cursor: pointer
+            }
+
+                .transactionActions button:disabled {
+                    opacity: .45;
+                    cursor: not-allowed
+                }
+
+            .transactionActions .danger {
+                color: var(--pos-red-ink, #dc2626)
+            }
+
+            .transactionActions .primary {
+                background: #2563eb;
+                color: #fff;
+                border-color: #2563eb
+            }
+
+        .transactionTable tbody tr.selected {
+            background: #2563eb !important;
+            color: #fff !important
+        }
+
+            .transactionTable tbody tr.selected td {
+                background: #2563eb !important;
+                color: #fff !important
+            }
+
+            .transactionTable tbody tr.selected:hover {
+                background: #1d4ed8 !important
+            }
+
+                .transactionTable tbody tr.selected:hover td {
+                    background: #1d4ed8 !important;
+                    color: #fff !important
+                }
+
+        .transactionTable tbody tr {
+            cursor: pointer
+        }
+
+        .transactionStatus {
+            font-size: 12px;
+            color: var(--muted,#64748b);
+            margin-left: auto
+        }
+
+        .transactionToolbar {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+            .transactionToolbar .itemSearchInputWrap {
+                flex: 1
+            }
+
+        .refreshTransaction {
+            border: 1px solid var(--border,#dbe2ea);
+            background: var(--surface,#fff);
+            color: var(--text,#334155);
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+            .refreshTransaction:hover {
+                background: var(--hover,#eef2f7);
+                border-color: #94a3b8
+            }
+
+            .refreshTransaction:disabled {
+                opacity: .6;
+                cursor: wait
+            }
+
+        .transactionTable {
+            table-layout: fixed
+        }
+
+            .transactionTable th:nth-child(1) {
+                width: 150px
+            }
+
+            .transactionTable th:nth-child(2) {
+                width: 220px
+            }
+
+            .transactionTable th:nth-child(3) {
+                width: 150px
+            }
+
+            .transactionTable th:nth-child(4) {
+                width: 125px
+            }
+
+            .transactionTable th:nth-child(5) {
+                width: 115px
+            }
+
+            .transactionTable th:nth-child(6) {
+                width: 150px
+            }
+
+            .transactionTable th:nth-child(7) {
+                width: 70px
+            }
+
+            .transactionTable th:nth-child(8) {
+                width: 90px
+            }
+
+            .transactionTable td {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap
+            }
+
+            .transactionTable .actionCol {
+                text-align: center
+            }
+
+        .selectTransaction {
+            border: 1px solid var(--border,#dbe2ea);
+            background: var(--surface,#fff);
+            border-radius: 6px;
+            padding: 5px 9px;
+            cursor: pointer
+        }
+
+            .selectTransaction:hover {
+                background: #2563eb;
+                color: #fff;
+                border-color: #2563eb
+            }
+
+        .transactionEmptyError {
+            color: var(--pos-muted, #64748b);
+            max-width: 700px;
+            margin: auto
+        }
+
+            .transactionEmptyError strong {
+                display: block;
+                margin-bottom: 6px
+            }
+
+            .transactionEmptyError span {
+                display: block;
+                white-space: normal;
+                overflow-wrap: anywhere
+            }
+
+        @media(max-width:700px) {
+            .transactionActions button {
+                flex: 1 1 calc(50% - 8px)
+            }
+
+            .transactionToolbar {
+                flex-wrap: wrap
+            }
+        }
+
+        /* Legend Systems POS styled notification dialog */
+        .posNoticeBackdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0,0,0,.58);
+            backdrop-filter: blur(2px);
+        }
+
+            .posNoticeBackdrop.show {
+                display: flex;
+            }
+
+        .posNoticeDialog {
+            width: min(100%, 440px);
+            overflow: hidden;
+            background: var(--pos-surface, #242629);
+            color: var(--pos-ink, #f4f5f7);
+            border: 1px solid var(--pos-border, #414449);
+            border-radius: 13px;
+            box-shadow: 0 22px 65px rgba(0,0,0,.48);
+            animation: posNoticeIn .16s ease-out;
+        }
+
+        @keyframes posNoticeIn {
+            from {
+                opacity: 0;
+                transform: translateY(7px) scale(.985);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .posNoticeHeader {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 21px 22px 14px;
+        }
+
+        .posNoticeIcon {
+            flex: 0 0 44px;
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            background: rgba(245, 180, 35, .16);
+            color: var(--pos-red-ink, #ffc533);
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .posNoticeTitle {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 750;
+        }
+
+        .posNoticeMessage {
+            padding: 0 22px 20px 22px;
+            color: var(--pos-muted, #b9bec7);
+            font-size: 14px;
+            line-height: 1.55;
+            white-space: pre-line;
+        }
+
+        .posNoticeFooter {
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px;
+            padding: 14px 22px;
+            border-top: 1px solid var(--pos-border, #3d4147);
+            background: rgba(0,0,0,.08);
+        }
+
+        .posNoticeButton {
+            min-width: 76px;
+            padding: 9px 17px;
+            border: 1px solid #0877ed;
+            border-radius: 7px;
+            background: #0877ed;
+            color: #fff;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+            .posNoticeButton:hover {
+                background: #0068d9;
+            }
+
+        .posNoticeClose {
+            margin-left: auto;
+            border: 0;
+            background: transparent;
+            color: var(--pos-muted, #aeb4bd);
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+            .posNoticeClose:hover {
+                color: #fff;
+            }
+
+
+        .printerModalBackdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.68);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 20px
+        }
+
+            .printerModalBackdrop.show {
+                display: flex
+            }
+
+        .printerModal {
+            width: min(520px,100%);
+            background: var(--pos-surface, #202326);
+            color: var(--pos-ink, #f4f6f8);
+            border: 1px solid var(--pos-border, #3d444d);
+            border-radius: 14px;
+            box-shadow: 0 24px 70px rgba(0,0,0,.5);
+            overflow: hidden
+        }
+
+        .printerModalHeader {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--pos-border, #3a414a)
+        }
+
+        .printerModalIcon {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            background: #163b57;
+            color: #45b6ff;
+            display: grid;
+            place-items: center;
+            font-size: 21px
+        }
+
+        .printerModalHeader h2 {
+            font-size: 17px;
+            margin: 0;
+            flex: 1
+        }
+
+        .printerModalClose {
+            border: 0;
+            background: transparent;
+            color: var(--pos-muted, #aeb8c2);
+            font-size: 24px;
+            cursor: pointer
+        }
+
+        .printerModalBody {
+            padding: 20px;
+            display: grid;
+            gap: 14px
+        }
+
+            .printerModalBody label {
+                font-size: 12px;
+                font-weight: 700;
+                color: var(--pos-muted, #b6c0cb);
+                display: block;
+                margin-bottom: 7px
+            }
+
+            .printerModalBody select {
+                width: 100%;
+                padding: 12px;
+                border-radius: 8px;
+                border: 1px solid var(--pos-border, #46515e);
+                background: var(--pos-soft, #151c24);
+                color: var(--pos-ink, #f5f7fa);
+                outline: none
+            }
+
+        .printerModalHint {
+            font-size: 12px;
+            color: var(--pos-muted, #9aa6b2);
+            line-height: 1.5
+        }
+
+        .printerModalFooter {
+            padding: 14px 20px;
+            border-top: 1px solid var(--pos-border, #3a414a);
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px
+        }
+
+            .printerModalFooter button {
+                border: 1px solid var(--pos-border, #46515e);
+                border-radius: 8px;
+                padding: 10px 16px;
+                font-weight: 700;
+                cursor: pointer;
+                background: var(--pos-surface, #303943);
+                color: var(--pos-ink, #f5f7fa)
+            }
+
+            .printerModalFooter .printNow {
+                background: #087fbd;
+                border-color: #087fbd;
+                color: white
+            }
+
+            .printerModalFooter button:disabled {
+                opacity: .5;
+                cursor: not-allowed
+            }
+    </style>
+</head>
+<body class="itemSearchPage customerSearchPage">
+    <div class="itemSearchApp">
+        <header class="itemSearchHeader">
+            <div class="itemSearchBrand">
+                <div class="itemSearchMark">▦</div>
+                <div><strong>TRANSACTION LOOKUP</strong><small>Legend Systems POS Transactions</small></div>
+            </div>
+            <button class="itemSearchClose" onclick="closeTransactionListPage()" title="Close">×</button>
+        </header>
+        <main class="itemSearchContent">
+            <div class="itemSearchTitle">
+                <div><h1>Select a Transaction</h1><p>View and manage the latest transactions for this till.</p></div>
+                <div class="itemSearchCount" id="transactionCount">0 transactions</div>
+            </div>
+            <div class="itemSearchToolbar transactionToolbar">
+                <div class="itemSearchInputWrap">
+                    <span>⌕</span>
+                    <input id="transactionSearch" type="search" placeholder="Search document number or description..." autocomplete="off">
+                    <button id="clearTransactionSearch" title="Clear search">×</button>
+                </div>
+                <button class="refreshTransaction" id="refreshTransactions"><span>↻</span> Refresh</button>
+            </div>
+            <div class="itemTableWrap">
+                <table class="itemTable transactionTable">
+                    <thead><tr><th>Doc Number</th><th>Description</th><th>Customer</th><th>Sale Date</th><th>Sale Time</th><th class="numeric">Total Amount</th><th>Till</th><th class="actionCol">Select</th></tr></thead>
+                    <tbody id="transactionTableBody"></tbody>
+                </table>
+                <div class="itemEmpty" id="transactionEmpty" style="display:none"><div>⌕</div><strong>No transactions found</strong><span>Try another document number or description.</span></div>
+            </div>
+            <footer class="itemPagination">
+                <div id="transactionPageInfo">Showing 0–0 of 0 transactions</div>
+                <div class="paginationControls">
+                    <button id="transactionFirstPage" title="First page">«</button>
+                    <button id="transactionPrevPage">‹ Previous</button>
+                    <span id="transactionPageNumbers"></span>
+                    <button id="transactionNextPage">Next ›</button>
+                    <button id="transactionLastPage" title="Last page">»</button>
+                </div>
+            </footer>
+            <div class="transactionActions">
+                <button id="reprintTransaction" disabled>🖨 Reprint Invoice</button>
+                <button id="printA4Transaction" disabled>▤ Print to A4</button>
+                <button id="emailTransaction" disabled>✉ Email Invoice</button>
+                <button id="whatsappTransaction" disabled>💬 WhatsApp</button>
+                <button id="reverseTransaction" class="danger" disabled>↩ Reverse</button>
+                <button class="primary" onclick="closeTransactionListPage()">Cancel / Close</button>
+                <span id="transactionStatus" class="transactionStatus"></span>
+            </div>
+        </main>
+    </div>
+
+    <div class="posNoticeBackdrop" id="posNoticeBackdrop" role="presentation">
+        <section class="posNoticeDialog" role="alertdialog" aria-modal="true"
+                 aria-labelledby="posNoticeTitle" aria-describedby="posNoticeMessage">
+            <header class="posNoticeHeader">
+                <div class="posNoticeIcon" aria-hidden="true">!</div>
+                <h2 class="posNoticeTitle" id="posNoticeTitle">Notice</h2>
+                <button type="button" class="posNoticeClose" id="posNoticeClose" aria-label="Close">×</button>
+            </header>
+            <div class="posNoticeMessage" id="posNoticeMessage"></div>
+            <footer class="posNoticeFooter">
+                <button type="button" class="posNoticeButton" id="posNoticeOk">OK</button>
+            </footer>
+        </section>
+    </div>
+
+
+    <div class="printerModalBackdrop" id="printerModalBackdrop" role="presentation">
+        <section class="printerModal" role="dialog" aria-modal="true" aria-labelledby="printerModalTitle">
+            <header class="printerModalHeader">
+                <div class="printerModalIcon">🖨</div>
+                <h2 id="printerModalTitle">Reprint Document</h2>
+                <button class="printerModalClose" id="printerModalClose" type="button" aria-label="Close">×</button>
+            </header>
+            <div class="printerModalBody">
+                <div><label>Printer From Till Settings</label><div class="printerModalHint" id="reprintAssignedPrinter">Loading assigned printer...</div></div>
+                <div><label>Number of Copies</label><div class="printerModalHint">1 copy (fixed)</div></div>
+                <div class="printerModalHint" id="printerModalHint">Choose the printer that should receive this document.</div>
+            </div>
+            <footer class="printerModalFooter">
+                <button id="cancelReprint" type="button">Cancel</button>
+                <button class="printNow" id="confirmReprint" type="button" disabled>Print Document</button>
+            </footer>
+        </section>
+    </div>
+
+    <script>const API_BASE_URL = (window.POSApi?.baseUrl || sessionStorage.getItem('legend_systems_pos_api') || 'https://localhost:7361');
+        const STORE_CODE = sessionStorage.getItem('legend_systems_pos_store') || '';
+        const TILL_CODE = sessionStorage.getItem('legend_systems_pos_till') || '';
+        const PAGE_SIZE = 20;
+        let currentPage = 1, totalPages = 1, totalRecords = 0, transactions = [], selectedTransaction = null;
+        let printerRequestCounter = 0;
+        const printerRequestWaiters = new Map();
+        let reprintBusy = false;
+        let pendingReprintReceipt = null;
+
+        function requestPOSBridge(type, payload = {}) {
+            return new Promise((resolve, reject) => {
+                const requestId = `reprint-${Date.now()}-${++printerRequestCounter}`;
+                const timeout = setTimeout(() => {
+                    printerRequestWaiters.delete(requestId);
+                    reject(new Error('The POS printer service did not respond.'));
+                }, type === "BACKOFFICE_POS_PRINT_REPRINT" ? 180000 : 15000);
+                printerRequestWaiters.set(requestId, { resolve, reject, timeout });
+                window.parent.postMessage({ type, requestId, ...payload }, '*');
+            });
+        }
+
+        window.addEventListener('message', event => {
+            if (event.source !== window.parent || event.origin !== window.location.origin) return;
+            const data = event.data || {};
+            const waiter = data.requestId ? printerRequestWaiters.get(data.requestId) : null;
+            if (!waiter) return;
+            if (!['BACKOFFICE_POS_GET_PRINTERS_RESULT', 'BACKOFFICE_POS_GET_REPRINT_SETTINGS_RESULT', 'BACKOFFICE_POS_PRINT_REPRINT_RESULT'].includes(data.type)) return;
+            clearTimeout(waiter.timeout);
+            printerRequestWaiters.delete(data.requestId);
+            if (data.success) waiter.resolve(data);
+            else waiter.reject(new Error(data.message || 'Printer operation failed.'));
+        });
+
+        function closePrinterModal() {
+            document.getElementById('printerModalBackdrop').classList.remove('show');
+            pendingReprintReceipt = null;
+        }
+
+        let permissionRequestCounter = 0;
+
+        function requestReprintPermission(actionLabel) {
+            return new Promise((resolve, reject) => {
+                const requestId = `reprint-permission-${Date.now()}-${++permissionRequestCounter}`;
+
+                const timeout = setTimeout(() => {
+                    window.removeEventListener('message', handler);
+                    reject(new Error('Manager authorisation timed out.'));
+                }, 60000);
+
+                function handler(event) {
+                    const data = event.data || {};
+                    if (
+                        data.type !== 'BACKOFFICE_POS_REPRINT_PERMISSION_RESULT' ||
+                        data.requestId !== requestId
+                    ) return;
+
+                    clearTimeout(timeout);
+                    window.removeEventListener('message', handler);
+                    resolve(data.authorised === true);
+                }
+
+                window.addEventListener('message', handler);
+
+                window.parent.postMessage({
+                    type: 'BACKOFFICE_POS_REPRINT_PERMISSION_REQUEST',
+                    requestId,
+                    permission: 'POSReprintInvoice',
+                    actionLabel
+                }, '*');
+            });
+        }
+
+        async function requireReprintPermission(actionLabel) {
+            try {
+                const authorised = await requestReprintPermission(actionLabel);
+
+                if (!authorised) {
+                    showPosNotice(
+                        'Permission Denied',
+                        'Manager authorisation is required to perform this action.'
+                    );
+                }
+
+                return authorised;
+            } catch (error) {
+                showPosNotice('Authorisation Failed', error.message);
+                return false;
+            }
+        }
+
+        async function printSelectedTransaction(forceA4 = false) {
+            if (!selectedTransaction || reprintBusy) return;
+            const transaction = selectedTransaction;
+            const documentNumber = String(transaction.docNumber ?? transaction.DocNumber ?? '').trim();
+            if (!documentNumber) { showPosNotice('Unable to Reprint', 'The selected transaction has no document number.'); return; }
+
+            reprintBusy = true;
+            setActionState();
+            document.getElementById('transactionStatus').textContent = 'Loading document...';
+            try {
+                if (!(await requireReprintPermission(forceA4 ? 'Print to A4' : 'Reprint Invoice'))) return;
+                const url = `${API_BASE_URL}/api/pos/RecallTransaction/print/${encodeURIComponent(documentNumber)}?storeCode=${encodeURIComponent(String(transaction.store ?? transaction.Store ?? STORE_CODE))}`;
+                const response = await fetch(url, { headers: authHeaders() });
+                const raw = await response.text();
+                let result = {}; try { result = raw ? JSON.parse(raw) : {}; } catch { result = { message: raw }; }
+                if (response.status === 401 || response.status === 403) {
+                    sessionStorage.removeItem('legend_systems_pos_token');
+                    window.parent.postMessage({ type: 'POS_AUTH_REQUIRED' }, '*');
+                    throw new Error('Authentication required. Please sign in again.');
+                }
+                if (!response.ok) throw new Error(result.message || result.title || `HTTP ${response.status}`);
+
+                const header = result.header || result.Header || {};
+                const lines = result.lines || result.Lines || [];
+                if (!lines.length) throw new Error('This document has no lines to print.');
+                const splitPayments = [];
+                const paymentFields = [
+                    ['Cash', header.cash ?? header.Cash],
+                    ['Credit Card', header.creditCard ?? header.CreditCard],
+                    ['EFT', header.eft ?? header.Eft],
+                    ['Debit Card', header.debitCard ?? header.DebitCard],
+                    ['Cheque', header.cheque ?? header.Cheque],
+                    ['Voucher', header.voucher ?? header.Voucher],
+                    ['Account', header.account ?? header.Account]
+                ];
+                paymentFields.forEach(([method, amount]) => { if (Math.abs(Number(amount || 0)) > 0) splitPayments.push({ method, amount: Number(amount) }); });
+                const dateValue = header.saleDate ?? header.SaleDate;
+                const timeValue = header.saleTime ?? header.SaleTime ?? '';
+                const formattedDate = dateValue ? new Date(dateValue).toLocaleDateString() : '';
+                const documentType = String(header.documentType ?? header.DocumentType ?? transaction.description ?? transaction.Description ?? 'DOCUMENT').trim();
+                const receipt = {
+                    documentNumber: String(header.documentNumber ?? header.DocumentNumber ?? documentNumber),
+                    documentType: documentType || 'DOCUMENT',
+                    documentTypeCode: Number(header.documentTypeCode ?? header.DocumentTypeCode),
+                    date: `${formattedDate}${timeValue ? ' ' + String(timeValue) : ''}`.trim(),
+                    customer: String(header.customer ?? header.Customer ?? ''),
+                    cashier: String(header.cashier ?? header.Cashier ?? ''),
+                    tillNumber: String(header.tillNumber ?? header.TillNumber ?? transaction.till ?? transaction.Till ?? ''),
+                    items: lines.map(line => ({
+                        itemCode: String(line.itemCode ?? line.ItemCode ?? ''),
+                        description: String(line.description ?? line.Description ?? ''),
+                        quantity: Number(line.quantity ?? line.Quantity ?? 0),
+                        price: Number(line.inclusivePrice ?? line.InclusivePrice ?? 0),
+                        lineTotal: Number(line.lineTotal ?? line.LineTotal ?? 0)
+                    })),
+                    subtotal: lines.reduce((sum, line) => sum + Number(line.lineTotal ?? line.LineTotal ?? 0), 0),
+                    exclusive: (header.total ?? header.Total) != null && (header.tax ?? header.Tax) != null ? Number(header.total ?? header.Total) - Number(header.tax ?? header.Tax) : undefined,
+                    vat: (header.tax ?? header.Tax) != null ? Number(header.tax ?? header.Tax) : undefined,
+                    discount: Number(header.discount ?? header.Discount ?? 0),
+                    total: Number(header.total ?? header.Total ?? transaction.totalAmount ?? transaction.TotalAmount ?? 0),
+                    paymentMethod: splitPayments.length > 1 ? 'Multiple' : (splitPayments[0]?.method || 'Account'),
+                    splitPayments,
+                    received: Number(header.totalTender ?? header.TotalTender ?? 0),
+                    change: Number(header.change ?? header.Change ?? 0),
+                    footer: 'REPRINT COPY'
+                };
+
+                const resultPrint = await requestPOSBridge('BACKOFFICE_POS_PRINT_REPRINT', {
+                    receipt, printerName: '', copies: 1, a4: forceA4 === true
+                });
+                showPosNotice('Document Reprinted', `${receipt.documentNumber} was sent to ${resultPrint.printerName || 'Default Windows Printer'}.`);
+            } catch (error) {
+                showPosNotice('Unable to Reprint Document', error.message || 'The document could not be prepared for printing.');
+            } finally {
+                reprintBusy = false;
+                setActionState();
+                document.getElementById('transactionStatus').textContent = '';
+            }
+        }
+
+        function showPosNotice(title, message) {
+            const backdrop = document.getElementById('posNoticeBackdrop');
+            document.getElementById('posNoticeTitle').textContent = title || 'Notice';
+            document.getElementById('posNoticeMessage').textContent = message || '';
+            backdrop.classList.add('show');
+            document.getElementById('posNoticeOk').focus();
+        }
+        function closePosNotice() {
+            document.getElementById('posNoticeBackdrop').classList.remove('show');
+        }
+        document.getElementById('posNoticeOk').addEventListener('click', closePosNotice);
+        document.getElementById('posNoticeClose').addEventListener('click', closePosNotice);
+        document.getElementById('posNoticeBackdrop').addEventListener('click', e => {
+            if (e.target.id === 'posNoticeBackdrop') closePosNotice();
+        });
+
+        function getStoredPosToken() {
+            const keys = ['legend_systems_pos_token', 'access_token', 'accessToken', 'jwtToken', 'token'];
+            for (const key of keys) { const token = sessionStorage.getItem(key) || localStorage.getItem(key); if (token && String(token).trim()) return String(token).trim(); }
+            for (const storage of [sessionStorage, localStorage]) {
+                for (const key of ['legend_systems_pos_auth', 'auth', 'user', 'loginData']) {
+                    try { const value = JSON.parse(storage.getItem(key) || '{}'); const token = value.token || value.accessToken || value.access_token || value.jwt || value.data?.token || value.data?.accessToken; if (token) return String(token).trim(); } catch { }
+                }
+            }
+            return '';
+        }
+        function getCompanyDatabase() {
+            const keys = ['legend_systems_pos_company', 'companyDatabase', 'company_database', 'legend_systems_company_database'];
+            for (const storage of [sessionStorage, localStorage]) {
+                for (const key of keys) {
+                    const value = storage.getItem(key);
+                    if (!value) continue;
+                    try {
+                        const parsed = JSON.parse(value);
+                        const database = typeof parsed === 'string' ? parsed :
+                            (parsed.database || parsed.companyDatabase || parsed.company_database || parsed.name);
+                        if (database && /^[A-Za-z0-9_]{1,64}$/.test(String(database).trim())) return String(database).trim();
+                    } catch {
+                        const database = value.trim();
+                        if (/^[A-Za-z0-9_]{1,64}$/.test(database)) return database;
+                    }
+                }
+            }
+            try {
+                const parent = window.parent;
+                if (parent && parent !== window) {
+                    const database = parent.POS_COMPANY_DATABASE || parent.companyDatabase || parent.BackOfficeAuth?.companyDatabase;
+                    if (database && /^[A-Za-z0-9_]{1,64}$/.test(String(database).trim())) return String(database).trim();
+                }
+            } catch { }
+            return '';
+        }
+
+        function authHeaders() {
+            const headers = { Accept: 'application/json' };
+            const database = getCompanyDatabase();
+            if (database) headers['X-Company'] = database;
+            const token = getStoredPosToken();
+            if (token) headers.Authorization = /^Bearer\\s/i.test(token) ? token : `Bearer ${token}`;
+            return headers;
+        }
+        async function loadTransactions() {
+            const tbody = document.getElementById('transactionTableBody');
+            document.getElementById('transactionStatus').textContent = 'Loading...';
+            document.getElementById('refreshTransactions').disabled = true;
+            document.getElementById('transactionEmpty').style.display = 'none';
+            tbody.innerHTML = '';
+            try {
+                const url = `${API_BASE_URL}/api/pos/TransactionList?store=${encodeURIComponent(STORE_CODE)}&till=${encodeURIComponent(TILL_CODE)}&page=${currentPage}&pageSize=${PAGE_SIZE}`;
+                const response = await fetch(url, { headers: authHeaders() });
+                const text = await response.text(); let data = {}; try { data = text ? JSON.parse(text) : {}; } catch { data = { message: text }; }
+                if (response.status === 401 || response.status === 403) { sessionStorage.removeItem('legend_systems_pos_token'); window.parent.postMessage({ type: 'POS_AUTH_REQUIRED' }, '*'); throw new Error('Authentication required. Please sign in again.'); }
+                if (!response.ok) throw new Error(data.message || `HTTP ${response.status}`);
+                transactions = data.transactions || data.Transactions || [];
+                currentPage = data.currentPage || data.CurrentPage || currentPage;
+                totalRecords = data.totalRecords || data.TotalRecords || 0;
+                totalPages = data.totalPages || data.TotalPages || 1;
+                renderTransactions();
+                document.getElementById('transactionStatus').textContent = '';
+                document.getElementById('refreshTransactions').disabled = false;
+            } catch (error) {
+                document.getElementById('transactionEmpty').style.display = 'block';
+                document.getElementById('transactionEmpty').innerHTML = `<div>!</div><strong>Unable to load transactions</strong><span class="transactionEmptyError">${escapeHtml(error.message)}</span>`;
+                document.getElementById('transactionStatus').textContent = 'Load failed';
+                document.getElementById('refreshTransactions').disabled = false;
+            }
+        }
+        function renderTransactions() {
+            const search = document.getElementById('transactionSearch').value.trim().toLowerCase();
+            const filtered = transactions.filter(t => (t.docNumber || t.DocNumber || '').toLowerCase().includes(search) || (t.description || t.Description || '').toLowerCase().includes(search));
+            const tbody = document.getElementById('transactionTableBody'), empty = document.getElementById('transactionEmpty');
+            document.getElementById('transactionCount').textContent = `${totalRecords} transactions`;
+            empty.style.display = filtered.length ? 'none' : 'block';
+            tbody.innerHTML = filtered.map(t => {
+                const id = t.id ?? t.ID, doc = t.docNumber ?? t.DocNumber ?? '', desc = t.description ?? t.Description ?? '', customer = t.customer ?? t.Customer ?? '', date = t.saleDate ?? t.SaleDate, time = t.saleTime ?? t.SaleTime ?? '', amount = t.totalAmount ?? t.TotalAmount ?? 0, till = t.till ?? t.Till ?? '';
+                const selected = selectedTransaction && String(selectedTransaction.id ?? selectedTransaction.ID) === String(id);
+                return `<tr data-id="${escapeHtml(id)}" class="${selected ? 'selected' : ''}" onclick="selectTransaction('${String(id).replace(/'/g, "\\'")}')"><td>${escapeHtml(doc)}</td><td>${escapeHtml(desc)}</td><td>${escapeHtml(customer)}</td><td>${formatDate(date)}</td><td>${escapeHtml(time)}</td><td class="numeric">${formatCurrency(amount)}</td><td>${escapeHtml(till)}</td><td class="actionCol"><button class="selectTransaction" onclick="event.stopPropagation();selectTransaction('${String(id).replace(/'/g, "\\'")}')">Select</button></td></tr>`;
+            }).join('');
+
+            // Automatically select the first visible transaction when the list
+            // loads (or when the page changes) and no row is currently selected.
+            if (filtered.length && !selectedTransaction) {
+                const firstTransaction = filtered[0];
+                const firstId = firstTransaction.id ?? firstTransaction.ID;
+                selectTransaction(firstId);
+            }
+
+            const from = totalRecords ? ((currentPage - 1) * PAGE_SIZE + 1) : 0, to = Math.min(currentPage * PAGE_SIZE, totalRecords);
+            document.getElementById('transactionPageInfo').textContent = `Showing ${from}–${to} of ${totalRecords} transactions`;
+            renderPagination();
+        }
+        function renderPagination() {
+            const container = document.getElementById('transactionPageNumbers'); container.innerHTML = '';
+            const start = Math.max(1, currentPage - 2), end = Math.min(totalPages, start + 4);
+            for (let p = start; p <= end; p++) { const b = document.createElement('button'); b.textContent = p; b.className = p === currentPage ? 'active' : ''; b.onclick = () => goPage(p); container.append(b); }
+            document.getElementById('transactionFirstPage').disabled = currentPage <= 1;
+            document.getElementById('transactionPrevPage').disabled = currentPage <= 1;
+            document.getElementById('transactionNextPage').disabled = currentPage >= totalPages;
+            document.getElementById('transactionLastPage').disabled = currentPage >= totalPages;
+        }
+        function goPage(page) { if (page < 1 || page > totalPages) return; currentPage = page; selectedTransaction = null; setActionState(); loadTransactions(); }
+        function selectTransaction(id) {
+            selectedTransaction = transactions.find(t => String(t.id ?? t.ID) === String(id)) || null;
+            document.querySelectorAll('#transactionTableBody tr').forEach(row => row.classList.toggle('selected', row.dataset.id === String(id)));
+            setActionState();
+        }
+        function setActionState() { ['reprintTransaction', 'printA4Transaction', 'emailTransaction', 'whatsappTransaction', 'reverseTransaction'].forEach(id => document.getElementById(id).disabled = !selectedTransaction || reprintBusy); }
+        function formatDate(value) { if (!value) return ''; const d = new Date(value); return isNaN(d) ? String(value) : d.toLocaleDateString(); }
+        function formatCurrency(value) { return Number(value || 0).toLocaleString('en-ZA', { style: 'currency', currency: 'ZAR' }); }
+        function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+        function closeTransactionListPage() { window.parent.postMessage({ type: 'CLOSE_TRANSACTION_LIST' }, '*'); }
+        document.getElementById('transactionSearch').addEventListener('input', renderTransactions);
+        document.getElementById('clearTransactionSearch').onclick = () => { document.getElementById('transactionSearch').value = ''; renderTransactions(); };
+        document.getElementById('refreshTransactions').onclick = () => loadTransactions();
+        document.getElementById('transactionFirstPage').onclick = () => goPage(1);
+        document.getElementById('transactionPrevPage').onclick = () => goPage(currentPage - 1);
+        document.getElementById('transactionNextPage').onclick = () => goPage(currentPage + 1);
+        document.getElementById('transactionLastPage').onclick = () => goPage(totalPages);
+        document.getElementById('reprintTransaction').onclick = () => printSelectedTransaction();
+
+        document.getElementById('printA4Transaction').onclick = async () => {
+            if (!selectedTransaction) return;
+            await printSelectedTransaction(true);
+        };
+
+        document.getElementById('emailTransaction').onclick = async () => {
+            if (!selectedTransaction) return;
+            if (!(await requireReprintPermission('Email Invoice'))) return;
+
+            // Continue with the email implementation.
+        };
+
+        document.getElementById('whatsappTransaction').onclick = async () => {
+            if (!selectedTransaction) return;
+            if (!(await requireReprintPermission('Send Invoice via WhatsApp'))) return;
+
+            // Continue with the WhatsApp implementation.
+        };
+
+        document.getElementById('printerModalClose').onclick = closePrinterModal;
+        document.getElementById('cancelReprint').onclick = closePrinterModal;
+        document.getElementById('printerModalBackdrop').addEventListener('click', e => { if (e.target.id === 'printerModalBackdrop' && !reprintBusy) closePrinterModal(); });
+        document.getElementById('reverseTransaction').onclick = () => {
+            if (!selectedTransaction) return;
+            const description = String(selectedTransaction.description ?? selectedTransaction.Description ?? '').trim().toUpperCase();
+            const docType = Number(selectedTransaction.docType ?? selectedTransaction.DocType ?? selectedTransaction.doc_type ?? selectedTransaction.doc_type_id ?? 0);
+            const isTaxInvoice = docType === 1 || description.includes('TAX INVOICE') || description === 'INVOICE';
+            if (!isTaxInvoice || description.includes('CREDIT NOTE')) {
+                showPosNotice('Cannot Reverse Transaction', 'Select a Tax Invoice. Credit Notes and other document types cannot be reversed from this action.');
+                return;
+            }
+            const documentNumber = String(selectedTransaction.docNumber ?? selectedTransaction.DocNumber ?? '').trim();
+            if (!documentNumber) { showPosNotice('Unable to Reverse Transaction', 'The selected transaction has no document number. Please refresh the transaction list and try again.'); return; }
+            window.parent.postMessage({
+                type: 'BACKOFFICE_POS_RECALL_INVOICE',
+                documentNumber,
+                storeCode: String(selectedTransaction.store ?? selectedTransaction.Store ?? STORE_CODE)
+            }, '*');
+            closeTransactionListPage();
+        };
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                const notice = document.getElementById('posNoticeBackdrop');
+                const printerModal = document.getElementById('printerModalBackdrop');
+                if (notice.classList.contains('show')) closePosNotice();
+                else if (printerModal.classList.contains('show') && !reprintBusy) closePrinterModal();
+                else closeTransactionListPage();
+            }
+        });
+        loadTransactions();</script>
+</body>
+</html>

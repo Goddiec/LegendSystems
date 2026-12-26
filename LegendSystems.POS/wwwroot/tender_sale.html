@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/pos-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/pos-theme.css?v=1">
+    <title>Legend Systems POS - Tender Sale</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            background: var(--pos-surface, #111820);
+            color: var(--pos-ink, #f4f7fa)
+        }
+
+        body {
+            padding: 12px;
+            box-sizing: border-box
+        }
+
+        .tenderModal {
+            width: 100%;
+            max-width: 1000px;
+            height: calc(100vh - 24px);
+            max-height: calc(100vh - 24px);
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-sizing: border-box
+        }
+
+        .tenderHeader,
+        .tenderFooter {
+            flex: 0 0 auto
+        }
+
+        .tenderBody {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden
+        }
+
+        .tenderClose {
+            display: none
+        }
+
+
+        .paymentMethods {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .splitPaymentToggle {
+            width: 100%;
+            margin: 12px 0;
+            padding: 10px;
+            border: 1px solid #1687d9;
+            background: var(--pos-surface, #172b3a);
+            color: var(--pos-blue-ink, #58b7ff);
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        .splitPaymentPanel {
+            margin: 10px 0;
+            padding: 12px;
+            background: var(--pos-surface, #18232d);
+            border: 1px solid var(--pos-border, #344655);
+            border-radius: 8px
+        }
+
+        .splitPaymentHeader {
+            font-weight: 700;
+            margin-bottom: 10px
+        }
+
+        .splitPaymentRow {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px
+        }
+
+            .splitPaymentRow select, .splitPaymentRow input {
+                min-width: 0;
+                flex: 1;
+                padding: 9px;
+                background: var(--pos-soft, #111820);
+                color: var(--pos-ink, #fff);
+                border: 1px solid var(--pos-border, #405363);
+                border-radius: 5px
+            }
+
+        .addSplitPayment {
+            width: 100%;
+            padding: 8px;
+            background: var(--pos-surface, #243442);
+            color: var(--pos-ink, #dce8f1);
+            border: 1px solid var(--pos-border, #405363);
+            border-radius: 5px;
+            cursor: pointer
+        }
+
+        .splitPaymentSummary {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid var(--pos-border, #344655)
+        }
+
+        .tenderBody {
+            overflow: hidden !important;
+        }
+
+            .tenderBody.split-active {
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
+            }
+
+        .tenderOrderList {
+            display: none !important;
+        }
+
+        .tenderLeft {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .tenderTotals {
+            margin-top: 0;
+        }
+
+        .tenderResult {
+            margin-top: 20px;
+        }
+
+        .tenderMessage {
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tenderModal">
+        <div class="tenderHeader">
+            <div>
+                <div class="tenderEyebrow">CHECKOUT</div>
+                <h2>Receive Payment</h2>
+                <p>Complete this transaction by selecting a payment method.</p>
+            </div>
+            <button class="tenderClose" onclick="closeTender()" aria-label="Close">×</button>
+        </div>
+
+        <div class="tenderBody">
+            <section class="tenderLeft">
+                <div class="tenderAmountCard">
+                    <span>AMOUNT DUE</span>
+                    <strong id="tenderDueDisplay">R0.00</strong>
+                    <small id="tenderItemCount">0 items</small>
+                </div>
+                <div class="tenderOrderList" id="tenderOrderList" style="display:none"></div>
+                <div class="tenderTotals">
+                    <div><span>Subtotal</span><strong id="tenderSubtotal">R0.00</strong></div>
+                    <div><span>VAT</span><strong id="tenderVat">R0.00</strong></div>
+                    <div class="grand"><span>Total</span><strong id="tenderTotal">R0.00</strong></div>
+                </div>
+                <div class="tenderResult">
+                    <div><span>Balance</span><strong id="paymentBalance">R0.00</strong></div>
+                    <div class="change"><span>Change Due</span><strong id="changeDue">R0.00</strong></div>
+                </div>
+                <div class="tenderMessage" id="tenderMessage">Enter the amount received from the customer.</div>
+            </section>
+
+            <section class="tenderRight">
+                <div class="paymentLabel">PAYMENT METHOD</div>
+                <div class="paymentMethods">
+                    <button class="paymentMethod active" data-method="cash" onclick="selectPaymentMethod('cash',this)">
+                        <span class="paymentIcon">💵</span><b>Cash</b><small>Receive cash</small>
+                    </button>
+                    <button class="paymentMethod" data-method="card" onclick="selectPaymentMethod('card',this)">
+                        <span class="paymentIcon">💳</span><b>Card</b><small>Card payment</small>
+                    </button>
+                    <button class="paymentMethod" data-method="eft" onclick="selectPaymentMethod('eft',this)">
+                        <span class="paymentIcon">🏦</span><b>EFT</b><small>Bank transfer</small>
+                    </button>
+                    <button class="paymentMethod" data-method="cheque" onclick="selectPaymentMethod('cheque',this)">
+                        <span class="paymentIcon">📝</span><b>Cheque</b><small>Cheque payment</small>
+                    </button>
+                    <button class="paymentMethod" data-method="voucher" onclick="selectPaymentMethod('voucher',this)">
+                        <span class="paymentIcon">🎟️</span><b>Voucher</b><small>Voucher payment</small>
+                    </button>
+                    <button class="paymentMethod" data-method="account" onclick="selectPaymentMethod('account',this)">
+                        <span class="paymentIcon">📋</span><b>Account</b><small>Charge to account</small>
+                    </button>
+                </div>
+
+                <button type="button" id="splitPaymentToggle" class="splitPaymentToggle" onclick="toggleSplitPayment()">＋ Split Payment</button>
+                <div id="splitPaymentPanel" class="splitPaymentPanel" style="display:none">
+                    <div class="splitPaymentHeader">Split payment amounts</div>
+                    <div class="splitPaymentRow">
+                        <select class="splitMethod"><option value="cash">Cash</option><option value="card">Card</option><option value="eft">EFT</option><option value="cheque">Cheque</option><option value="voucher">Voucher</option><option value="account">Account</option></select>
+                        <input class="splitAmount" type="number" min="0" step="0.01" placeholder="Amount" oninput="calculateTender()">
+                    </div>
+                    <div class="splitPaymentRow">
+                        <select class="splitMethod"><option value="cash">Cash</option><option value="card">Card</option><option value="eft">EFT</option><option value="cheque">Cheque</option><option value="voucher">Voucher</option><option value="account">Account</option></select>
+                        <input class="splitAmount" type="number" min="0" step="0.01" placeholder="Amount" oninput="calculateTender()">
+                    </div>
+                    <button type="button" class="addSplitPayment" onclick="addSplitPaymentRow()">＋ Add payment method</button>
+                    <div class="splitPaymentSummary"><span>Split total</span><strong id="splitPaymentTotal">R0.00</strong></div>
+                </div>
+
+                <div class="paymentEntry">
+                    <label for="paymentReceived">AMOUNT RECEIVED</label>
+                    <div class="receivedInput">
+                        <span>R</span>
+                        <input id="paymentReceived" type="number" min="0" step="0.01" value="0.00" oninput="calculateTender()">
+                    </div>
+                    <div class="quickAmounts">
+                        <button onclick="setReceivedAmount('exact')">Exact</button>
+                        <button onclick="setReceivedAmount(50)">R50</button>
+                        <button onclick="setReceivedAmount(100)">R100</button>
+                        <button onclick="setReceivedAmount(200)">R200</button>
+                        <button onclick="setReceivedAmount(500)">R500</button>
+                    </div>
+                </div>
+
+
+            </section>
+        </div>
+
+        <div class="tenderFooter">
+            <button class="tenderCancel" onclick="closeTender()">Cancel</button>
+            <button class="tenderComplete" id="completePaymentBtn" onclick="completePayment()">✓ Complete Sale</button>
+        </div>
+    </div>
+
+    <script src="js/tender-sale.js"></script>
+</body>
+</html>

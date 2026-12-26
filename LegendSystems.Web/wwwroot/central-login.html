@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in | Legend Systems ERP</title>
+    <script src="js/erp-theme.js"></script>
+    <link rel="stylesheet" href="css/erp-theme.css">
+    <link rel="stylesheet" href="css/central-registration.css">
+    <style>
+        /* The branding panel stays dark in both ERP themes. */
+        .auth-shell .auth-brand p.eyebrow {
+            background: transparent !important;
+            color: #cbd5e1 !important;
+            border: 0 !important;
+            box-shadow: none !important;
+            padding: 0;
+            margin: 0 0 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .auth-shell .auth-brand h2 {
+            color: #f8fafc !important;
+        }
+    </style>
+    <script defer src="js/api-config.js?v=legend-local-routing-1"></script>
+    <script defer src="js/central-workspace.js?v=20261211-workspace-init"></script>
+    <script defer src="js/central-session.js?v=20261209-password-login"></script>
+    <link rel="icon" href="/brand/legend-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/brand/legend.css">
+</head>
+<body>
+    <main class="auth-shell">
+        <aside class="auth-brand iqora-login-brand">
+            <div class="iqora-login-lockup"><img class="legend-login-logo" src="/brand/legend-icon.svg" alt=""><span class="iqora-name"><span>Legend</span> Systems</span><span class="iqora-product">ERP</span><p>Your entire business. One powerful platform.</p><a href="#" target="_blank" rel="noopener noreferrer">legend.local</a></div>
+
+        </aside>
+        <section class="auth-panel" aria-labelledby="page-title">
+            <h1 id="page-title">Sign in</h1>
+            <form class="auth-form" id="central-login">
+                <label>Email address <input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+                <label>Password <input name="password" type="password" autocomplete="current-password" maxlength="128" required></label>
+                <label class="show-password"><input type="checkbox" data-show-password> Show password</label>
+                <label class="show-password"><input type="checkbox" id="remember-email"> Remember email</label>
+                <a class="back-link" href="forgot-password.html">Forgot password?</a>
+                <button class="primary-action" type="submit">Sign in</button>
+                <a class="back-link" href="register.html">Create an account</a>
+                <a class="back-link" id="verification-link" href="verify-email.html" hidden>Verify your email</a>
+            </form>
+            <p class="feedback" id="feedback" role="status" aria-live="polite" hidden></p>
+        </section>
+    </main>
+</body>
+</html>

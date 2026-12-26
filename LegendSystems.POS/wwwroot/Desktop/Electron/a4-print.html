@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; worker-src 'self' blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; connect-src 'self';"><style>@page{size:A4;margin:0}html,body{margin:0;padding:0}canvas{display:block;width:210mm;height:297mm;object-fit:contain;break-after:page}canvas:last-child{break-after:auto}</style></head><body><script>
+window.renderInvoice = async base64 => {
+ const pdfjs = await import('./pdf.mjs');
+ pdfjs.GlobalWorkerOptions.workerSrc = new URL('./pdf.worker.mjs', location.href).href;
+ const data = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+ const pdf = await pdfjs.getDocument({data, isEvalSupported:false, useSystemFonts:true}).promise;
+ if(pdf.numPages > 100) throw new Error('Invoice exceeds page limit.');
+ for(let i=1;i<=pdf.numPages;i++) {
+  const page=await pdf.getPage(i), viewport=page.getViewport({scale:2.5});
+  const canvas=document.createElement('canvas'); canvas.width=Math.ceil(viewport.width); canvas.height=Math.ceil(viewport.height);
+  document.body.append(canvas); await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+ }
+ await pdf.destroy(); return {ok:true};
+};
+</script></body></html>

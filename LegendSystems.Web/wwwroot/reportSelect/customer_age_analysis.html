@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+
+<html data-report-selector="standard" lang="en">
+<head>
+<script>
+(() => {
+ const page = location.pathname.split('/').pop().toLowerCase();
+ function key() {
+   let company = '', user = '';
+   try { const p = window.parent; const h = new Headers(p.getApiHeaders?.() || {}); company = h.get('X-Company') || p.BackOfficeConfig?.companyDatabase || localStorage.getItem('companyDatabase') || localStorage.getItem('selectedCompany') || ''; const token = (h.get('Authorization') || '').replace(/^Bearer\s+/i,''); if(token) { const claims=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))); user=claims.sub || claims.nameid || claims.unique_name || ''; } } catch (_) {}
+   return 'backoffice.report.filters.v2:' + encodeURIComponent(company) + ':' + encodeURIComponent(user) + ':' + page;
+ }
+ let saved = {}; try { saved=JSON.parse(localStorage.getItem(key()) || '{}') || {}; } catch (_) {}
+ const touched = new Set(), applied = new WeakMap();
+ const controls = () => Array.from(document.querySelectorAll('input,select,textarea')).filter(e => (e.id || e.name) && !['hidden','password','file','button','submit','reset'].includes(e.type) && !/lookupterm|searchterm|searchtext|password|token/i.test(e.id || e.name));
+ const id = e => e.id || (e.name + (e.type==='radio' ? ':'+e.value : ''));
+ const now = new Date(); const today = [now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+ function restore(initial=false) {
+   for(const e of controls()) {
+     const k=id(e); if(touched.has(k)) continue;
+     const has=Object.prototype.hasOwnProperty.call(saved,k), v=saved[k];
+     if(e.tagName==='SELECT') {
+       if(!has || !Array.from(e.options).some(o=>o.value===String(v) && !o.disabled)) continue;
+       if(e.value!==String(v)) e.value=String(v);
+     } else if(e.type==='checkbox'||e.type==='radio') {
+       if(has && !applied.has(e)) { const changed=e.checked!==Boolean(v); e.checked=Boolean(v); applied.set(e,true); if(changed) e.dispatchEvent(new Event('change',{bubbles:true})); }
+     } else if(e.type==='date'||e.type==='datetime-local') {
+       const value=has ? String(v) : (e.type==='date'?today:today+'T00:00'); if(e.value!==value) e.value=value;
+     } else if(has && !applied.has(e)) { e.value=String(v); applied.set(e,true); }
+   }
+ }
+ function save() { try { const state={}; for(const e of controls()) state[id(e)]=['checkbox','radio'].includes(e.type)?e.checked:e.value; localStorage.setItem(key(),JSON.stringify(state)); } catch (_) {} }
+ window.__reportSettingsPost = function(target, payload, ...args) {
+   const type=String(payload?.type || '');
+   const result=target.postMessage(payload,...args);
+   if(/^(BACKOFFICE_REPORT_REQUEST|BACKOFFICE_REPORT_PARAMETERS|BACKOFFICE_OPEN_REPORT|report-dialog:submit)$/.test(type)||/^BACKOFFICE_.*_SUBMIT$/.test(type)) save();
+   return result;
+ };
+ for(const event of ['input','change']) document.addEventListener(event,e=>{if(e.isTrusted && e.target.matches?.('input,select,textarea')) touched.add(id(e.target));},true);
+ function start(){ restore(true); let queued=false; new MutationObserver(()=>{if(!queued){queued=true;queueMicrotask(()=>{queued=false;restore();});}}).observe(document.body,{childList:true,subtree:true}); window.addEventListener('load',()=>restore()); }
+ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
+})();
+</script>
+<script src="../js/api-config.js?v=20261210-central-batch"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Customer Age Analysis</title>
+<style>
+        :root {
+            --navy: #172f55;
+            --gold: #d39a2d;
+            --ink: #34465e;
+            --line: #cbd8e7;
+            --purple: #9278e8
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            min-height: 100%;
+            overflow: hidden;
+            background: transparent;
+            color: var(--ink);
+            font: 12px "Segoe UI",Arial,sans-serif
+        }
+
+        .page {
+            padding: 0;
+            display: flex;
+            align-items: stretch;
+            justify-content: stretch;
+            overflow: hidden
+        }
+
+        .dialog-content {
+            position: relative;
+            padding: 9px 10px 8px;
+            background: #fff;
+            border-top: 3px solid var(--gold);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column
+        }
+
+        .heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 0 7px;
+            margin-bottom: 7px;
+            border-bottom: 1px solid #e8edf3
+        }
+
+        .close-button {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            border: 1px solid #cbd8e7;
+            border-radius: 6px;
+            background: #fff;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 20px;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0
+        }
+
+            .close-button:hover {
+                background: #fee2e2;
+                border-color: #ef4444;
+                color: #b91c1c
+            }
+
+        .heading h1 {
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase
+        }
+
+        #customerAgeForm {
+            display: flex;
+            flex: 1 1 auto;
+            min-height: 0;
+            flex-direction: column
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 86px minmax(0,1fr);
+            gap: 5px 7px;
+            align-items: center
+        }
+
+        .field-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #52647d
+        }
+
+        .control {
+            width: 100%;
+            height: 25px;
+            min-width: 0;
+            padding: 3px 8px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: #fff;
+            color: var(--ink);
+            font: 10px "Segoe UI",Arial,sans-serif;
+            outline: none
+        }
+
+            .control:focus {
+                border-color: #8ba6c8;
+                box-shadow: 0 0 0 2px rgba(59,112,168,.10)
+            }
+
+        .range {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+            gap: 6px;
+            min-width: 0;
+            width: 100%;
+            align-items: center
+        }
+
+            .range > * {
+                min-width: 0;
+                max-width: 100%
+            }
+
+        .customer-control {
+            display: flex;
+            gap: 4px;
+            min-width: 0;
+            width: 100%
+        }
+
+            .customer-control .control {
+                flex: 1 1 auto
+            }
+
+        .search-button {
+            width: 25px;
+            min-width: 25px;
+            height: 25px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: #f7f9fc;
+            color: light-dark(var(--erp-text), var(--navy));
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0
+        }
+
+            .search-button:hover {
+                background: #eaf1fb
+            }
+
+            .search-button svg {
+                width: 14px;
+                height: 14px
+            }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 5px;
+            margin: 0;
+            height: 25px;
+            color: #52647d;
+            font-size: 10px;
+            white-space: nowrap
+        }
+
+            .checkbox-row input {
+                width: 13px;
+                height: 13px;
+                margin: 0;
+                accent-color: #7258ed
+            }
+
+        .period-row {
+            display: grid;
+            grid-template-columns: 86px minmax(0,1fr);
+            gap: 5px 7px;
+            align-items: center;
+            margin-top: 5px
+        }
+
+            .period-row .range {
+                gap: 6px
+            }
+
+        .period-option-row {
+            margin-top: 5px
+        }
+
+        .period-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            height: 25px;
+            margin: 0;
+            color: #52647d;
+            font-size: 10px;
+            white-space: nowrap
+        }
+
+            .period-option input {
+                width: 13px;
+                height: 13px;
+                margin: 0;
+                accent-color: #7258ed
+            }
+
+        .actions {
+            position: absolute;
+            right: 10px;
+            bottom: 18px;
+            z-index: 5;
+            display: flex;
+            justify-content: flex-end;
+            gap: 6px;
+            margin: 0;
+            padding: 0;
+            background: #fff
+        }
+
+        .action {
+            height: 24px;
+            min-width: 93px;
+            padding: 0 15px;
+            border-radius: 7px;
+            font: 700 10px "Segoe UI",Arial,sans-serif;
+            cursor: pointer
+        }
+
+        .ok {
+            border: 1px solid var(--navy);
+            background: var(--navy);
+            color: #fff
+        }
+
+            .ok:hover {
+                background: #203e6a
+            }
+
+        .cancel {
+            border: 1px solid #efdfba;
+            background: #fff8e9;
+            color: #805c12
+        }
+
+            .cancel:hover {
+                background: #fff0cf
+            }
+
+        .note {
+            display: none;
+            margin-top: 7px;
+            padding: 6px 8px;
+            border: 1px solid #f0dfbd;
+            border-radius: 6px;
+            background: #fff8e9;
+            color: #805c12;
+            font-size: 10px;
+            max-height: 42px;
+            overflow: auto
+        }
+
+            .note.error {
+                border-color: #f0caca;
+                background: #fff1f1;
+                color: #9a3030
+            }
+
+        @media(max-width:440px) {
+            .form-grid, .period-row {
+                grid-template-columns: 68px minmax(0,1fr);
+                gap: 5px
+            }
+
+                .range, .period-row .range {
+                    gap: 4px
+                }
+
+            .actions {
+                right: 8px;
+                bottom: 17px
+            }
+
+            .action {
+                min-width: 80px
+            }
+
+            .manage-button {
+                width: 65%
+            }
+        }
+
+        .sort-row {
+            display: grid;
+            grid-template-columns: 86px minmax(0,1fr);
+            gap: 5px 7px;
+            align-items: center;
+            margin-top: 5px
+        }
+
+        .age-options {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 5px 0 0 93px
+        }
+
+            .age-options .checkbox-row {
+                height: 25px
+            }
+    </style>
+<link href="/css/erp-theme.css?v=3" rel="stylesheet"/>
+<script src="/js/erp-theme.js?v=1"></script>
+
+
+<style>
+html,body{margin:0!important;padding:0!important;width:100%!important;height:100%!important;overflow:hidden!important;scrollbar-gutter:auto!important;box-sizing:border-box!important;background:transparent!important}
+html body .page,html body .workspace{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important;border:0!important;background:transparent!important}
+html body #boSelectorPanel{--bo-bg:#f8fafc;--bo-fg:#183153;--bo-field:#fff;--bo-border:#cbd8e7;position:fixed!important;inset:0!important;box-sizing:border-box!important;width:auto!important;height:auto!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:12px 18px 14px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--bo-bg)!important;color:var(--bo-fg)!important;display:flex!important;flex-direction:column!important;gap:0!important;overflow:auto!important;scrollbar-width:thin;scrollbar-gutter:auto!important;font:12px Arial,Helvetica,sans-serif!important}
+html[data-theme=dark] body #boSelectorPanel,body[data-theme=dark] #boSelectorPanel{--bo-bg:#172936;--bo-fg:#e3edf5;--bo-field:#223542;--bo-border:#354a59;color-scheme:dark}
+#boSelectorPanel *{box-sizing:border-box}
+#boSelectorPanel > :is(.top-accent,.accent),#boSelectorPanel .subtitle,#boSelectorPanel :is(.heading,.header,.card-heading) p{display:none!important}
+html body #boSelectorPanel .bo-heading{position:relative!important;display:flex!important;justify-content:center!important;align-items:center!important;text-align:center!important;min-height:30px!important;flex:0 0 auto!important;width:100%!important;margin:0 0 10px!important;padding:0 32px 8px!important;border:0!important;border-bottom:1px solid var(--bo-border)!important;background:transparent!important}
+#boSelectorPanel .bo-heading :is(h1,h2,.title,.heading){font-size:14px!important;font-weight:700!important;line-height:20px!important;text-transform:uppercase!important;color:var(--bo-fg)!important;margin:0!important;padding:0!important;border:0!important}
+#boSelectorPanel .bo-heading :is(.close,.close-button,.close-dialog){position:absolute!important;right:0!important;top:0!important;width:26px!important;height:26px!important;min-width:26px!important;padding:0!important;margin:0!important;background:var(--bo-field)!important;color:var(--bo-fg)!important;border:1px solid var(--bo-border)!important;border-radius:6px!important}
+html body #boSelectorPanel > :is(form,.form,.form-body){display:flex!important;flex-direction:column!important;flex:1 0 auto!important;min-height:0!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;gap:7px!important;overflow:visible!important}
+html body #boSelectorPanel :is(.grid,.fields,.form-grid,.row,.output){grid-template-columns:var(--bo-label,100px) minmax(0,1fr)!important;gap:7px 10px!important;align-items:center!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-height:30px!important;overflow:visible!important}
+#boSelectorPanel :is(.row,.output){display:grid!important}
+#boSelectorPanel :is(.label,.field-label){font-size:12px!important;color:var(--bo-fg)!important;margin:0!important;padding:0!important}
+#boSelectorPanel :is(.pair,.range,.controls){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;min-width:0!important;width:100%!important;max-width:none!important}
+html body #boSelectorPanel :is(select,input:not([type=checkbox]):not([type=radio]):not([type=hidden])){height:30px!important;min-height:30px!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;font-size:12px!important;background:var(--bo-field)!important;color:var(--bo-fg)!important;border:1px solid var(--bo-border)!important;border-radius:6px!important}
+html body #boSelectorPanel select[multiple]{height:76px!important;min-height:76px!important}
+html body #boSelectorPanel :is(input,select,button):is(:focus,:focus-visible){outline:none!important;box-shadow:none!important}
+#boSelectorPanel :is(input,select):focus-visible{border-color:#7895a8!important}
+#boSelectorPanel :is(.search-button,.searchBtn,.search-btn,.lookup,.searchbox button){height:26px!important;top:2px!important;color:var(--bo-fg)!important;background:var(--bo-field)!important}
+#boSelectorPanel :is(.check,.check-wrap,.checkbox-row,.checkboxRow){font-size:12px!important;color:var(--bo-fg)!important;white-space:normal!important}
+#boSelectorPanel :is(.checks,.options,.age-options){flex-wrap:wrap!important;gap:8px 12px!important}
+html body #boSelectorPanel .bo-actions{position:static!important;inset:auto!important;display:flex!important;justify-content:flex-end!important;align-items:center!important;flex:0 0 auto!important;gap:8px!important;width:100%!important;max-width:none!important;margin:auto 0 0!important;padding:12px 0 0!important;border:0!important;background:transparent!important}
+#boSelectorPanel .bo-actions button{height:30px!important;min-width:92px!important;margin:0!important;border-radius:7px!important;font-size:12px!important;font-weight:600!important;cursor:pointer}
+#boSelectorPanel .bo-actions button:not(.cancel){background:#13b981!important;border:1px solid #13b981!important;color:white!important;order:0}
+#boSelectorPanel .bo-actions button.cancel{background:var(--bo-field)!important;border:1px solid var(--bo-border)!important;color:var(--bo-fg)!important;order:1}
+#boSelectorPanel button:disabled{opacity:.55!important;cursor:not-allowed!important}
+#boSelectorPanel [hidden]{display:none!important}
+@media(max-width:420px){html body #boSelectorPanel{padding:10px!important;--bo-label:75px!important}#boSelectorPanel .bo-heading{padding-inline:28px!important}}
+
+#boSelectorPanel{--bo-label:130px}</style><script>(()=>{function size(){try{const f=window.frameElement,h=f?.closest('dialog');if(!h)return;const apply=(e,o)=>Object.entries(o).forEach(([k,v])=>e.style.setProperty(k,v,'important'));apply(h,{width:'650px',height:'352px','max-width':'calc(100vw - 24px)','max-height':'calc(100vh - 24px)','min-width':'0','min-height':'0',padding:'0',border:'0',overflow:'hidden','scrollbar-gutter':'auto','box-sizing':'border-box'});apply(f,{position:'absolute',inset:'0',width:'100%',height:'100%','max-width':'none','max-height':'none','min-width':'0','min-height':'0',margin:'0',padding:'0',border:'0',display:'block','box-sizing':'border-box'});}catch(e){console.warn('Report selector sizing:',e)}}size();document.addEventListener('DOMContentLoaded',size);window.addEventListener('load',size);})();</script></head>
+<body>
+<main class="page">
+<section aria-labelledby="customerAgeTitle" class="dialog-content" id="boSelectorPanel">
+<header class="heading bo-heading">
+<div><h1 id="customerAgeTitle">Customer Age Analysis</h1></div>
+<button aria-label="Close" class="close-button" id="closeButton" type="button">×</button>
+</header>
+<form id="customerAgeForm">
+<div class="form-grid">
+<label class="field-label" for="mode">Ageing basis</label><select class="control" id="mode" name="mode"><option value="date">Open item dates</option><option value="balance">Period balances</option></select>
+<label class="field-label" for="printTo">Print To</label>
+<select class="control" id="printTo" name="printTo"><option value="screen">Print to Screen</option><option value="printer">Printer</option><option value="pdf">PDF</option></select>
+<label class="field-label" for="storeFrom">Store</label>
+<div class="range"><select class="control" id="storeFrom" name="storeFrom"><option value="">Loading stores...</option></select><select class="control" id="storeTo" name="storeTo"><option value="">Loading stores...</option></select></div>
+<label class="field-label" for="customerFrom">Customer</label>
+<div class="range">
+<div class="customer-control"><input aria-label="Customer From" class="control" id="customerFrom" name="customerFrom" type="text"/><button aria-label="Search Customer From" class="search-button" data-search="from" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.3"></circle><path d="m16.2 16.2 5 5"></path></svg></button></div>
+<div class="customer-control"><input aria-label="Customer To" class="control" id="customerTo" name="customerTo" type="text" value="ZZZZZZZZZ"/><button aria-label="Search Customer To" class="search-button" data-search="to" type="button"><svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.3"></circle><path d="m16.2 16.2 5 5"></path></svg></button></div>
+</div>
+<label class="field-label" for="range">Range</label>
+<div class="range"><select class="control" id="range" name="range"><option value="both">Both</option><option value="debtors">Debtors</option><option value="creditors">Creditors</option></select><label class="checkbox-row"><input checked="" id="excludeZeroBalances" name="excludeZeroBalances" type="checkbox"/>Exclude Zero Balances</label></div>
+</div>
+<div class="period-row">
+<label class="field-label" for="period">Period</label>
+<select class="control" id="period" name="period"></select>
+</div>
+<div class="sort-row">
+<label class="field-label" for="sortBy">Sort By</label>
+<select class="control" id="sortBy" name="sortBy" style="max-width:50%"><option value="description">Description</option><option value="customerCode">Customer Code</option><option value="balance">Balance</option></select>
+</div>
+<div class="age-options">
+<label class="period-option"><input id="lastYearBalances" name="lastYearBalances" type="checkbox"/>Use last year balances</label>
+<label class="period-option"><input id="hideDescription" name="hideDescription" type="checkbox"/>Hide Description</label>
+</div>
+<div aria-live="polite" class="note" id="message" role="status"></div>
+<div class="actions bo-actions"><button class="action ok" type="submit">OK</button><button class="action cancel" id="cancelButton" type="button">Cancel</button></div>
+</form>
+</section>
+</main>
+<script>
+        (() => {
+            const form = document.getElementById('customerAgeForm');
+            const message = document.getElementById('message');
+            const storeFrom = document.getElementById('storeFrom');
+            const storeTo = document.getElementById('storeTo');
+            const period = document.getElementById('period');
+
+            function getApiRoot() {
+                try {
+                    const parent = window.parent;
+                    if (parent && parent !== window && typeof parent.apiUrl === 'function') {
+                        return parent.apiUrl('api').replace(/\/+$/, '');
+                    }
+                    if (parent && parent !== window && parent.BackOfficeConfig?.apiBaseUrl) {
+                        return parent.BackOfficeConfig.apiBaseUrl.replace(/\/+$/, '') + '/api';
+                    }
+                } catch (_) { }
+
+                const configured = window.BackOfficeConfig?.apiBaseUrl ||
+                    window.API_BASE_URL || window.BACKOFFICE_API_BASE_URL ||
+                    localStorage.getItem('legend_systems_api_url');
+
+                if (!configured) return '';
+                return configured.replace(/\/+$/, '').replace(/\/api$/i, '') + '/api';
+            }
+
+            function getApiHeaders() {
+                let headers = { Accept: 'application/json' };
+
+                try {
+                    const parent = window.parent;
+                    if (parent && parent !== window && typeof parent.getApiHeaders === 'function') {
+                        headers = Object.assign(headers, parent.getApiHeaders());
+                    }
+                } catch (_) { }
+
+                if (!headers.Authorization) {
+                    try {
+                        const token = window.getBackOfficeSessionToken() ||
+                            localStorage.getItem('authToken') ||
+                            window.getBackOfficeSessionToken();
+                        if (token) headers.Authorization = /^Bearer\s/i.test(token)
+                            ? token : 'Bearer ' + token;
+                    } catch (_) { }
+                }
+
+                return headers;
+            }
+
+            async function getJson(url) {
+                const response = await window.backOfficeFetch(url, {
+                    method: 'GET',
+                    headers: getApiHeaders(),
+                    credentials: 'include'
+                });
+
+                if (!response.ok) {
+                    throw new Error('Request failed (' + response.status + ')');
+                }
+
+                return response.json();
+            }
+
+            function getRows(raw) {
+                if (Array.isArray(raw)) return raw;
+                const data = raw?.data ?? raw?.Data ?? raw?.items ?? raw?.Items ??
+                    raw?.results ?? raw?.Results;
+                return Array.isArray(data) ? data : [];
+            }
+
+            function fillSelect(select, items, emptyText) {
+                select.innerHTML = '';
+
+                if (!items.length) {
+                    select.add(new Option(emptyText, ''));
+                    select.disabled = true;
+                    return;
+                }
+
+                items.forEach(item => select.add(new Option(item.label, item.value)));
+                select.disabled = false;
+            }
+
+            async function loadStores() {
+                const root = getApiRoot();
+                if (!root) throw new Error('API base URL is not configured.');
+
+                storeFrom.disabled = true;
+                storeTo.disabled = true;
+                fillSelect(storeFrom, [], 'Loading stores...');
+                fillSelect(storeTo, [], 'Loading stores...');
+
+                const raw = await getJson(root + '/stores');
+                if (raw?.success === false) {
+                    throw new Error(raw.message || 'Unable to load stores.');
+                }
+
+                const items = getRows(raw).map(item => {
+                    const code = item.code ?? item.Code ?? item.storeCode ?? item.StoreCode ?? '';
+                    const name = item.displayName ?? item.DisplayName ??
+                        item.alias ?? item.Alias ??
+                        item.description ?? item.Description ?? '';
+                    return {
+                        value: String(code),
+                        label: name ? String(code) + ' - ' + String(name) : String(code)
+                    };
+                }).filter(item => item.value);
+
+                fillSelect(storeFrom, items, 'No stores available');
+                fillSelect(storeTo, items, 'No stores available');
+
+                if (items.length) {
+                    storeFrom.selectedIndex = 0;
+                    storeTo.selectedIndex = items.length - 1;
+                }
+            }
+
+            const lastYear = document.getElementById('lastYearBalances');
+            let periodRequest = 0;
+            async function loadPeriods() {
+                const seq = ++periodRequest;
+                fillSelect(period, [], 'Loading periods...');
+                try {
+                    const root = getApiRoot();
+                    if (!root) throw new Error('API base URL is not configured.');
+                    const previous = lastYear.checked;
+                    const raw = await getJson(root + '/periods/' + (previous ? 'last-year' : 'current-year'));
+                    if (seq !== periodRequest) return;
+                    if (raw?.success === false) throw new Error(raw.message || 'Unable to load financial periods.');
+                    const payload = raw.data ?? raw.Data ?? raw;
+                    const list = payload.periods ?? payload.Periods ?? [];
+                    const items = list.map(p => ({
+                        value: String(p.periodNumber ?? p.PeriodNumber ?? ''),
+                        label: p.label ?? p.Label ?? `${p.periodNumber ?? p.PeriodNumber} - ${p.startDate ?? p.StartDate} - ${p.endDate ?? p.EndDate}`,
+                        configured: p.isConfiguredCurrent ?? p.IsConfiguredCurrent,
+                        current: p.isCurrent ?? p.IsCurrent
+                    })).filter(p => /^([1-9]|1[0-3])$/.test(p.value)).sort((a, b) => Number(a.value) - Number(b.value));
+                    fillSelect(period, items, 'No periods available');
+                    if (!items.length) throw new Error('No configured financial periods found.');
+                    period.value = (items.find(p => p.configured) || items.find(p => p.current) || items[items.length - 1]).value;
+                    message.style.display = 'none';
+                } catch (error) {
+                    if (seq !== periodRequest) return;
+                    fillSelect(period, [], 'Unable to load periods');
+                    showMessage(error.message);
+                }
+            }
+            lastYear.addEventListener('change', loadPeriods);
+
+            function showMessage(text, isError = true) {
+                message.textContent = text;
+                message.style.display = 'block';
+                message.classList.add('show');
+                if (isError) message.classList.add('error');
+                else message.classList.remove('error');
+            }
+
+            function closePage() {
+                try {
+                    window.dispatchEvent(new CustomEvent('customer-age:cancel'));
+                } catch (_) { }
+
+                const frame = window.frameElement;
+                const parentWindow = window.parent;
+
+                // First close the actual host dialog containing this page.
+                try {
+                    if (parentWindow && parentWindow !== window) {
+                        const parentDoc = parentWindow.document;
+                        let hostDialog = frame ? frame.closest('dialog') : null;
+
+                        if (!hostDialog || !hostDialog.open) {
+                            for (const candidate of parentDoc.querySelectorAll('dialog[open]')) {
+                                if (frame && candidate.contains(frame)) {
+                                    hostDialog = candidate;
+                                    break;
+                                }
+                            }
+                        }
+
+                        if (hostDialog && hostDialog.open) {
+                            hostDialog.close();
+                            if (frame) frame.src = 'about:blank';
+                            return;
+                        }
+
+                        // Support pages hosted inside a Bootstrap modal.
+                        let bootstrapModal = frame ? frame.closest('.modal') : null;
+                        if (!bootstrapModal && frame) {
+                            bootstrapModal = Array.from(parentDoc.querySelectorAll('.modal.show'))
+                                .find(candidate => candidate.contains(frame));
+                        }
+
+                        if (bootstrapModal) {
+                            try {
+                                const instance = parentWindow.bootstrap?.Modal?.getInstance(bootstrapModal) ||
+                                    parentWindow.bootstrap?.Modal?.getOrCreateInstance(bootstrapModal);
+                                if (instance) {
+                                    instance.hide();
+                                    if (frame) frame.src = 'about:blank';
+                                    return;
+                                }
+                            } catch (_) { }
+
+                            bootstrapModal.classList.remove('show');
+                            bootstrapModal.style.display = 'none';
+                            bootstrapModal.setAttribute('aria-hidden', 'true');
+                            if (frame) frame.src = 'about:blank';
+                            return;
+                        }
+
+                        // Try the known host elements used by the report shell.
+                        for (const id of [
+                            'customerAgeAnalysisDialog',
+                            'customerAgeAnalysisModal',
+                            'customer-age-analysis-modal'
+                        ]) {
+                            const host = parentDoc.getElementById(id);
+                            if (!host) continue;
+
+                            if (host.tagName === 'DIALOG' && host.open) {
+                                host.close();
+                                if (frame) frame.src = 'about:blank';
+                                return;
+                            }
+
+                            if (host.classList.contains('modal')) {
+                                host.classList.remove('show');
+                                host.style.display = 'none';
+                                host.setAttribute('aria-hidden', 'true');
+                                if (frame) frame.src = 'about:blank';
+                                return;
+                            }
+                        }
+
+                        // Notify the parent shell when it owns the modal lifecycle.
+                        const closeMessages = [
+                            { type: 'BACKOFFICE_CLOSE_MODAL', modal: 'customerageanalysis' },
+                            { type: 'BACKOFFICE_CLOSE_MODAL', modal: 'customer-age-analysis' },
+                            { type: 'BACKOFFICE_CLOSE_REPORT', report: 'customer-age-analysis', action: 'close' },
+                            { type: 'BACKOFFICE_CLOSE_DIALOG', dialog: 'customerAgeAnalysisDialog' },
+                            { type: 'CLOSE_MODAL', modal: 'customer-age-analysis' },
+                            { type: 'CLOSE_REPORT_DIALOG', report: 'customer-age-analysis' }
+                        ];
+
+                        closeMessages.forEach(payload => window.__reportSettingsPost(parentWindow, payload, '*'));
+
+                        // Remove the page from the iframe after asking the host to close it.
+                        if (frame) {
+                            window.setTimeout(() => {
+                                try {
+                                    if (frame.isConnected) frame.src = 'about:blank';
+                                } catch (_) { }
+                            }, 100);
+                        }
+                    } else {
+                        window.close();
+                    }
+                } catch (error) {
+                    console.error('Customer Age Analysis close request failed:', error);
+                    try { window.close(); } catch (_) { }
+                }
+            }
+
+            document.getElementById('cancelButton').addEventListener('click', closePage);
+            document.getElementById('closeButton').addEventListener('click', closePage);
+            document.addEventListener('keydown', event => {
+                if (event.key === 'Escape') {
+                    event.preventDefault();
+                    closePage();
+                }
+            });
+
+            form.addEventListener('submit', event => {
+                event.preventDefault();
+
+                if (storeFrom.disabled || storeTo.disabled || !storeFrom.value || !storeTo.value) {
+                    showMessage('Stores have not loaded. Please check your connection and try again.');
+                    return;
+                }
+
+                if (period.disabled || !period.value) {
+                    showMessage('Financial periods have not loaded. Please check your connection and try again.');
+                    return;
+                }
+
+                const data = Object.fromEntries(new FormData(form).entries());
+                data.period = Number(data.period);
+                data.excludeZeroBalances = document.getElementById('excludeZeroBalances').checked;
+                data.lastYearBalances = document.getElementById('lastYearBalances').checked;
+                data.hideDescription = document.getElementById('hideDescription').checked;
+
+                window.dispatchEvent(new CustomEvent('customer-age:submit', { detail: data }));
+
+                try {
+                    if (window.parent !== window) {
+                        window.__reportSettingsPost(window.parent, {
+                            type: 'BACKOFFICE_CUSTOMER_AGE_SUBMIT',
+                            data
+                        }, window.location.origin);
+                    }
+                } catch (_) { }
+            });
+
+            document.querySelectorAll('[data-search]').forEach(button => {
+                button.addEventListener('click', () => {
+                    const side = button.dataset.search;
+                    const input = document.getElementById(side === 'from' ? 'customerFrom' : 'customerTo');
+                    const detail = { side, currentValue: input.value };
+
+                    window.dispatchEvent(new CustomEvent('customer-age:search-customer', { detail }));
+
+                    try {
+                        if (window.parent !== window) {
+                            window.__reportSettingsPost(window.parent, {
+                                type: 'BACKOFFICE_CUSTOMER_AGE_SEARCH',
+                                ...detail
+                            }, '*');
+                        }
+                    } catch (_) { }
+                });
+            });
+
+            const manageCategories = document.getElementById('manageCategories');
+            if (manageCategories) {
+                manageCategories.addEventListener('click', () => {
+                    window.dispatchEvent(new CustomEvent('customer-age:manage-categories'));
+                    try {
+                        if (window.parent !== window) {
+                            window.__reportSettingsPost(window.parent, {
+                                type: 'BACKOFFICE_CUSTOMER_AGE_MANAGE_CATEGORIES'
+                            }, '*');
+                        }
+                    } catch (_) { }
+                });
+            }
+
+            Promise.all([loadStores(), loadPeriods()]).catch(error => {
+                showMessage(error.message || 'Unable to load report filters.');
+            });
+        })();
+    </script>
+</body>
+</html>

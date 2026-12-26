@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Self-Service | Legend Systems</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy2: #243d63;
+            --gold: #c99535;
+            --bg: #f2f5f9;
+            --white: #fff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #718096;
+            --green: #16845b;
+            --red: #c74755;
+            --purple: #7457c5;
+            --blue: #3976bd;
+            --shadow: 0 5px 18px rgba(23,43,77,.06)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font: 12px "Segoe UI",Arial,sans-serif;
+            color: var(--text)
+        }
+
+        button, input, select, textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .shell {
+            max-width: 1500px;
+            margin: auto;
+            padding: 20px
+        }
+
+        .topbar {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 17px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 16px
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 5px
+        }
+
+        .topbar h1 {
+            font-size: 22px;
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .sub {
+            color: var(--muted);
+            margin-top: 5px
+        }
+
+        .top-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center
+        }
+
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 11px;
+            background: #f6f8fb;
+            border: 1px solid var(--border);
+            border-radius: 9px
+        }
+
+        .avatar {
+            width: 31px;
+            height: 31px;
+            border-radius: 50%;
+            background: #e9eef7;
+            color: light-dark(var(--erp-text), var(--navy));
+            display: grid;
+            place-items: center;
+            font-weight: 800
+        }
+
+        .btn {
+            border: 1px solid var(--border);
+            background: white;
+            color: light-dark(var(--erp-text), var(--navy));
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-weight: 650
+        }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: #fff
+            }
+
+            .btn.gold {
+                background: var(--gold);
+                border-color: var(--gold);
+                color: #fff
+            }
+
+            .btn.danger {
+                color: var(--red)
+            }
+
+            .btn.small {
+                padding: 6px 9px;
+                font-size: 11px
+            }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 225px minmax(0,1fr);
+            gap: 16px
+        }
+
+        .sidebar, .panel, .stat {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            box-shadow: var(--shadow)
+        }
+
+        .sidebar {
+            padding: 12px;
+            height: max-content;
+            position: sticky;
+            top: 12px
+        }
+
+        .nav-label {
+            font-size: 9px;
+            color: #9aa5b5;
+            font-weight: 800;
+            letter-spacing: 1px;
+            padding: 10px 9px 6px
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 7px;
+            color: #526176;
+            cursor: pointer;
+            margin: 2px 0;
+            font-weight: 600
+        }
+
+            .nav:hover, .nav.active {
+                background: #edf2f8;
+                color: light-dark(var(--erp-text), var(--navy))
+            }
+
+            .nav.active {
+                border-left: 3px solid var(--gold);
+                padding-left: 7px
+            }
+
+            .nav .ico {
+                width: 18px;
+                text-align: center;
+                font-size: 15px
+            }
+
+        .nav-count {
+            margin-left: auto;
+            background: #fff0d7;
+            color: #91651c;
+            border-radius: 20px;
+            padding: 2px 7px;
+            font-size: 10px
+        }
+
+        .content {
+            min-width: 0
+        }
+
+        .welcome {
+            padding: 17px 19px;
+            background: linear-gradient(110deg,#172b4d,#29466f);
+            color: white;
+            border-radius: 11px;
+            margin-bottom: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px
+        }
+
+            .welcome h2 {
+                font-size: 17px;
+                margin: 0 0 5px
+            }
+
+            .welcome p {
+                margin: 0;
+                color: #d3ddeb
+            }
+
+            .welcome .badge {
+                background: #ffffff1c;
+                color: #fff;
+                border: 1px solid #ffffff40
+            }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 750;
+            background: #edf7f2;
+            color: var(--green);
+            white-space: nowrap
+        }
+
+            .badge.pending {
+                background: #fff4df;
+                color: #946a1e
+            }
+
+            .badge.rejected {
+                background: #fff0f1;
+                color: var(--red)
+            }
+
+            .badge.info {
+                background: light-dark(var(--erp-info-surface), #edf3ff);
+                color: var(--blue)
+            }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 11px;
+            margin-bottom: 14px
+        }
+
+        .stat {
+            padding: 13px 15px
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 22px;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin-top: 8px
+        }
+
+        .stat .hint {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 3px
+        }
+
+        .panel {
+            padding: 16px;
+            margin-bottom: 14px
+        }
+
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 13px
+        }
+
+        .panel h3 {
+            font-size: 14px;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin: 0
+        }
+
+        .panel p.helper {
+            color: var(--muted);
+            margin: 5px 0 0;
+            line-height: 1.5
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .grid3 {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 12px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 11px
+        }
+
+            .field label {
+                font-weight: 650;
+                color: #526176;
+                font-size: 11px
+            }
+
+            .field input, .field select, .field textarea {
+                width: 100%;
+                border: 1px solid #d7dee8;
+                border-radius: 6px;
+                padding: 8px 9px;
+                min-height: 33px;
+                background: #fff;
+                color: var(--text);
+                outline: none
+            }
+
+            .field textarea {
+                min-height: 76px;
+                resize: vertical
+            }
+
+                .field input:focus, .field select:focus, .field textarea:focus {
+                    border-color: #7893b8;
+                    box-shadow: 0 0 0 2px #e8eef7
+                }
+
+            .field small {
+                font-size: 10px;
+                color: var(--muted)
+            }
+
+        .required {
+            color: var(--red)
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            padding-top: 8px;
+            border-top: 1px solid var(--border);
+            margin-top: 7px
+        }
+
+        .section {
+            display: none
+        }
+
+            .section.active {
+                display: block
+            }
+
+        .tabs {
+            display: flex;
+            gap: 4px;
+            border-bottom: 1px solid var(--border);
+            margin: -2px 0 15px;
+            overflow: auto
+        }
+
+        .tab {
+            padding: 9px 13px;
+            border: 0;
+            background: none;
+            color: var(--muted);
+            font-weight: 700;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent
+        }
+
+            .tab.active {
+                color: light-dark(var(--erp-text), var(--navy));
+                border-bottom-color: var(--gold)
+            }
+
+        .table-wrap {
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px
+        }
+
+        th {
+            text-align: left;
+            background: #f5f7fa;
+            color: #657286;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .35px;
+            padding: 10px 9px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        td {
+            padding: 10px 9px;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 11px
+        }
+
+        tr:last-child td {
+            border-bottom: 0
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 10px
+        }
+
+        .quick {
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 13px;
+            background: #fff;
+            text-align: left;
+            min-height: 88px
+        }
+
+            .quick:hover {
+                border-color: #b8c6d8;
+                background: #fafbfd
+            }
+
+            .quick .qico {
+                font-size: 19px
+            }
+
+            .quick b {
+                display: block;
+                color: light-dark(var(--erp-text), var(--navy));
+                margin: 7px 0 3px
+            }
+
+            .quick span:last-child {
+                color: var(--muted);
+                font-size: 10px
+            }
+
+        .notice {
+            padding: 11px 13px;
+            border-radius: 8px;
+            background: #f2f6fc;
+            border: 1px solid #dfe8f4;
+            color: #526176;
+            line-height: 1.5;
+            margin-bottom: 12px
+        }
+
+            .notice strong {
+                color: light-dark(var(--erp-text), var(--navy))
+            }
+
+        .upload {
+            border: 1px dashed #aebbd0;
+            border-radius: 8px;
+            padding: 14px;
+            background: #fafbfd
+        }
+
+            .upload input {
+                width: 100%;
+                font-size: 11px
+            }
+
+        .file-list {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 7px
+        }
+
+        .request-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px
+        }
+
+        .request-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px
+        }
+
+        .request-card b {
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .request-card p {
+            color: var(--muted);
+            margin: 6px 0 0;
+            line-height: 1.4
+        }
+
+        .message {
+            padding: 10px;
+            border-radius: 9px;
+            margin: 8px 0;
+            max-width: 85%;
+            background: #f2f5f9
+        }
+
+            .message.mine {
+                background: #edf3ff;
+                margin-left: auto
+            }
+
+            .message small {
+                display: block;
+                color: var(--muted);
+                margin-top: 5px
+            }
+
+        .empty {
+            text-align: center;
+            padding: 28px;
+            color: var(--muted)
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: #172b4d;
+            color: #fff;
+            padding: 11px 15px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            display: none;
+            z-index: 10
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: #172b4d66;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 20
+        }
+
+        .modal {
+            background: #fff;
+            border-radius: 12px;
+            padding: 18px;
+
+            overflow: auto
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px
+        }
+
+            .modal-head h3 {
+                margin: 0;
+                color: light-dark(var(--erp-text), var(--navy))
+            }
+
+        .close {
+            border: 0;
+            background: #f1f4f8;
+            border-radius: 6px;
+            padding: 6px 9px
+        }
+
+        .steps {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+            margin: 10px 0 15px
+        }
+
+        .step {
+            height: 5px;
+            border-radius: 5px;
+            background: #e7ebf1;
+            flex: 1
+        }
+
+            .step.done {
+                background: var(--green)
+            }
+
+        .footer-note {
+            text-align: center;
+            color: #9aa5b5;
+            font-size: 10px;
+            padding: 10px
+        }
+
+        @media(max-width:900px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .sidebar {
+                position: static;
+                display: flex;
+                overflow: auto;
+                gap: 4px;
+                padding: 7px
+            }
+
+            .nav-label {
+                display: none
+            }
+
+            .nav {
+                white-space: nowrap;
+                padding: 9px
+            }
+
+            .nav-count {
+                display: none
+            }
+
+            .stats {
+                grid-template-columns: repeat(2,1fr)
+            }
+
+            .quick-grid {
+                grid-template-columns: repeat(2,1fr)
+            }
+        }
+
+        @media(max-width:600px) {
+            .shell {
+                padding: 10px
+            }
+
+            .topbar {
+                padding: 13px;
+                align-items: flex-start
+            }
+
+                .topbar h1 {
+                    font-size: 18px
+                }
+
+            .top-actions .btn {
+                display: none
+            }
+
+            .user-chip {
+                padding: 5px
+            }
+
+            .welcome {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .stats {
+                gap: 7px
+            }
+
+            .stat {
+                padding: 10px
+            }
+
+                .stat strong {
+                    font-size: 19px
+                }
+
+            .grid2, .grid3 {
+                grid-template-columns: 1fr;
+                gap: 0
+            }
+
+            .quick-grid {
+                grid-template-columns: repeat(2,1fr)
+            }
+
+            .panel {
+                padding: 12px
+            }
+
+            .panel-head {
+                align-items: flex-start
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+
+    <style id="backoffice-ess-dark-theme">
+        :root {
+            --bg: light-dark(var(--erp-surface), #192c38);
+            --border: light-dark(var(--erp-border), #344957);
+            --text: light-dark(var(--erp-text), #edf3f8);
+            --muted: light-dark(var(--erp-muted), #a9bac7);
+            --white: #1b2e3b;
+        }
+
+        body {
+            background: light-dark(var(--erp-surface), #192c38) !important;
+            color: light-dark(var(--erp-text), #edf3f8) !important;
+        }
+
+        /* Main surfaces */
+        .topbar, .sidebar, .panel, .stat, .modal,
+        .user-chip, .request-card, .message,
+        .upload, .notice, .quick, .table-wrap {
+            background-color: light-dark(var(--erp-surface), #1b2e3b) !important;
+            color: light-dark(var(--erp-text), #edf3f8) !important;
+            border-color: light-dark(var(--erp-border), #3a5060) !important;
+            box-shadow: none;
+        }
+
+            .topbar h1, .panel h3, .modal-head h3,
+            .stat strong, .quick b, .request-card b,
+            .notice strong, form h3, .content h2 {
+                color: light-dark(var(--erp-text), #f4f7fb) !important;
+            }
+
+        .eyebrow {
+            color: light-dark(var(--erp-warning-text), #e3b653) !important;
+        }
+
+        .sub, .muted, .stat-top, .stat .hint,
+        .panel p.helper, .field small, .file-list,
+        .request-card p, .message small, .empty,
+        .footer-note, .notice, .notice strong {
+            color: light-dark(var(--erp-muted), #b8c7d2) !important;
+        }
+
+        /* Profile chip and avatar */
+        .user-chip {
+            background: light-dark(var(--erp-surface), #243b4b) !important;
+        }
+
+            .user-chip b, #userName {
+                color: light-dark(var(--erp-text), #f4f7fb) !important;
+            }
+
+        .avatar {
+            background: #dce8f0 !important;
+            color: #173044 !important;
+        }
+
+        /* Sidebar navigation */
+        .nav {
+            color: light-dark(var(--erp-muted), #c0ced8) !important;
+        }
+
+            .nav:hover, .nav.active {
+                background: light-dark(var(--erp-surface-raised), #2a4354) !important;
+                color: light-dark(var(--erp-text), #ffffff) !important;
+            }
+
+            .nav.active {
+                border-left-color: #d6a746 !important;
+            }
+
+        .nav-label {
+            color: light-dark(var(--erp-muted), #9fb1bf) !important;
+        }
+
+        .nav-count {
+            background: light-dark(var(--erp-surface), #3b5060) !important;
+            color: light-dark(var(--erp-warning-text), #f3d58f) !important;
+        }
+
+        /* Welcome banner */
+        .welcome {
+            background: linear-gradient(110deg, #203d65, #294c78) !important;
+            color: #ffffff !important;
+        }
+
+            .welcome h2, .welcome p {
+                color: light-dark(var(--erp-text), #ffffff) !important;
+            }
+
+        /* Buttons and quick actions */
+        .btn {
+            background: light-dark(var(--erp-surface), #2a4151) !important;
+            color: light-dark(var(--erp-text), #edf4f9) !important;
+            border-color: light-dark(var(--erp-border), #405969) !important;
+        }
+
+            .btn:hover {
+                background: light-dark(var(--erp-surface-raised), #354f61) !important;
+            }
+
+            .btn.primary {
+                background: #078acb !important;
+                border-color: #078acb !important;
+                color: #ffffff !important;
+            }
+
+            .btn.gold {
+                background: #b8892e !important;
+                border-color: #b8892e !important;
+                color: #ffffff !important;
+            }
+
+            .btn.danger {
+                color: light-dark(var(--erp-muted), #ffb8c0) !important;
+                border-color: #8b4650 !important;
+            }
+
+        .quick {
+            background: light-dark(var(--erp-surface), #2a4050) !important;
+            border-color: light-dark(var(--erp-border), #405969) !important;
+            text-align: left;
+        }
+
+            .quick:hover {
+                background: light-dark(var(--erp-surface-raised), #334d5e) !important;
+                border-color: #5a7485 !important;
+            }
+
+            .quick, .quick b, .quick span,
+            .quick .qico, .quick span:last-child {
+                color: light-dark(var(--erp-text), #edf4f9) !important;
+            }
+
+        /* Tabs */
+        .tabs {
+            border-bottom-color: light-dark(var(--erp-border), #405564) !important;
+        }
+
+        .tab {
+            color: light-dark(var(--erp-muted), #c3d0da) !important;
+            background: light-dark(var(--erp-surface), #263d4d) !important;
+            border: 1px solid light-dark(var(--erp-border), #405564) !important;
+            border-bottom: 2px solid light-dark(var(--erp-border), #405564) !important;
+            border-radius: 6px 6px 0 0;
+        }
+
+            .tab:hover {
+                background: light-dark(var(--erp-surface-raised), #304a5b) !important;
+                color: light-dark(var(--erp-text), #ffffff) !important;
+            }
+
+            .tab.active {
+                background: #078acb !important;
+                color: #ffffff !important;
+                border-color: #078acb !important;
+                border-bottom-color: #078acb !important;
+            }
+
+        /* Form controls */
+        .field label, label {
+            color: light-dark(var(--erp-muted), #dce6ed) !important;
+        }
+
+        .field input, .field select, .field textarea,
+        input:not([type="file"]), select, textarea {
+            background: light-dark(var(--erp-input), #263b4a) !important;
+            color: light-dark(var(--erp-text), #f1f5f8) !important;
+            border-color: light-dark(var(--erp-border), #435969) !important;
+            color-scheme: var(--erp-workspace-scheme);
+        }
+
+            .field input::placeholder, input::placeholder,
+            textarea::placeholder {
+                color: light-dark(var(--erp-muted), #9aabb8) !important;
+                opacity: 1;
+            }
+
+            .field input:focus, .field select:focus,
+            .field textarea:focus, input:focus, select:focus, textarea:focus {
+                border-color: #168fc8 !important;
+                box-shadow: 0 0 0 2px #168fc833 !important;
+                outline: none;
+            }
+
+            select option {
+                background: light-dark(var(--erp-input), #263b4a) !important;
+                color: light-dark(var(--erp-text), #f1f5f8) !important;
+            }
+
+        input:disabled {
+            background: light-dark(var(--erp-input), #203442) !important;
+            color: light-dark(var(--erp-muted), #aebdc8) !important;
+        }
+
+        input[type="file"] {
+            color: light-dark(var(--erp-muted), #dce6ed) !important;
+        }
+
+            input[type="file"]::file-selector-button {
+                background: light-dark(var(--erp-input), #30495a);
+                color: light-dark(var(--erp-text), #ffffff);
+                border: 1px solid #526a79;
+                border-radius: 5px;
+                padding: 6px 10px;
+                margin-right: 8px;
+            }
+
+        .required {
+            color: light-dark(var(--erp-muted), #ff929d) !important;
+        }
+
+        /* Tables */
+        table {
+            color: light-dark(var(--erp-text), #e8eff4) !important;
+        }
+
+        th {
+            background: light-dark(var(--erp-surface), #263d4d) !important;
+            color: light-dark(var(--erp-text), #f2f6fa) !important;
+            border-bottom-color: light-dark(var(--erp-border), #405564) !important;
+        }
+
+        td {
+            color: light-dark(var(--erp-muted), #dce6ed) !important;
+            border-bottom-color: light-dark(var(--erp-border), #344957) !important;
+        }
+
+        tbody tr:hover {
+            background: light-dark(var(--erp-surface-raised), #233a49) !important;
+        }
+
+        /* Notices, uploads and activity */
+        .notice {
+            background: light-dark(var(--erp-surface), #243b4a) !important;
+            border-color: light-dark(var(--erp-border), #405969) !important;
+            color: light-dark(var(--erp-muted), #d5e0e8) !important;
+        }
+
+            .notice strong {
+                color: light-dark(var(--erp-text), #ffffff) !important;
+            }
+
+        .upload {
+            background: light-dark(var(--erp-surface), #223846) !important;
+            border-color: #536b7b !important;
+        }
+
+        .request-card {
+            background: light-dark(var(--erp-surface), #203644) !important;
+        }
+
+            .request-card b {
+                color: light-dark(var(--erp-text), #f2f6fa) !important;
+            }
+
+            .request-card p {
+                color: light-dark(var(--erp-muted), #b9c8d2) !important;
+            }
+
+        .message {
+            background: light-dark(var(--erp-surface), #263d4d) !important;
+        }
+
+            .message.mine {
+                background: #234568 !important;
+            }
+
+            .message, .message div {
+                color: light-dark(var(--erp-text), #edf3f8) !important;
+            }
+
+                .message small {
+                    color: light-dark(var(--erp-muted), #b9c8d2) !important;
+                }
+
+        /* Status badges remain readable */
+        .badge {
+            background: #174c3d !important;
+            color: light-dark(var(--erp-muted), #a9f0d1) !important;
+            border: 1px solid #26765d !important;
+        }
+
+            .badge.pending {
+                background: #514222 !important;
+                color: light-dark(var(--erp-muted), #ffe2a0) !important;
+                border-color: #92743a !important;
+            }
+
+            .badge.rejected {
+                background: #542d35 !important;
+                color: light-dark(var(--erp-muted), #ffc0c7) !important;
+                border-color: #8b4650 !important;
+            }
+
+            .badge.info {
+                background: light-dark(var(--erp-info-surface), #203f61) !important;
+                color: light-dark(var(--erp-info-text), #b9ddff) !important;
+                border-color: light-dark(var(--erp-info-border), #37658e) !important;
+            }
+
+        .welcome .badge {
+            background: #ffffff1c !important;
+            color: light-dark(var(--erp-text), #ffffff) !important;
+            border-color: #ffffff40 !important;
+        }
+
+        /* Modal, separators and feedback */
+        .modal-backdrop {
+            background: #07131dcc !important;
+        }
+
+        .close {
+            background: light-dark(var(--erp-surface), #304858) !important;
+            color: light-dark(var(--erp-text), #ffffff) !important;
+            border: 1px solid light-dark(var(--erp-border), #496171) !important;
+        }
+
+        hr {
+            border-top-color: light-dark(var(--erp-border), #405564) !important;
+        }
+
+        .form-actions {
+            border-top-color: light-dark(var(--erp-border), #405564) !important;
+        }
+
+        .step {
+            background: light-dark(var(--erp-surface), #405564) !important;
+        }
+
+            .step.done {
+                background: #16845b !important;
+            }
+
+        .toast {
+            background: light-dark(var(--erp-surface), #102638) !important;
+            color: light-dark(var(--erp-text), #ffffff) !important;
+            border: 1px solid light-dark(var(--erp-border), #405969) !important;
+        }
+
+        .footer-note {
+            color: light-dark(var(--erp-muted), #91a5b3) !important;
+        }
+
+        /* Ensure inline dark text and light surfaces in dynamic content are corrected */
+        .content [style*="color:light-dark(var(--erp-text), var(--navy))"],
+        .content [style*="color: light-dark(var(--erp-text), var(--navy))"],
+        .content [style*="color:#172b4d"],
+        .content [style*="color: #172b4d"] {
+            color: light-dark(var(--erp-text), #f1f5f8) !important;
+        }
+
+        .content [style*="background:#fff"],
+        .content [style*="background: #fff"],
+        .content [style*="background: white"],
+        .content [style*="background-color:#fff"],
+        .content [style*="background-color: #fff"] {
+            background: light-dark(var(--erp-surface), #1b2e3b) !important;
+            color: light-dark(var(--erp-text), #edf3f8) !important;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                background: light-dark(var(--erp-surface), #1b2e3b) !important;
+            }
+        }
+    </style>
+
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div class="shell">
+        <header class="topbar">
+            <div><div class="eyebrow">BackOffice · People & Culture</div><h1>Employee Self-Service</h1><div class="sub">Your personal HR workspace — submit details, requests and supporting documents.</div></div>
+            <div class="top-actions"><button class="btn" onclick="showSection('myprofile')">My Profile</button><div class="user-chip"><div class="avatar" id="userAvatar">--</div><div><b id="userName">Loading profile...</b><div class="muted">Employee Portal</div></div></div></div>
+        </header>
+        <div id="profileLoadMessage" class="notice" style="display:none;margin-bottom:12px" role="status"></div>
+        <div class="layout">
+            <aside class="sidebar">
+                <div class="nav-label">MY WORKSPACE</div>
+                <div class="nav active" data-section="home" onclick="showSection('home')"><span class="ico">⌂</span> Overview</div>
+                <div class="nav" data-section="onboarding" onclick="showSection('onboarding')"><span class="ico">♙</span> My Details <span class="nav-count">1</span></div>
+                <div class="nav" data-section="requests" onclick="showSection('requests')"><span class="ico">▤</span> My Requests</div>
+                <div class="nav" data-section="leave" onclick="showSection('leave')"><span class="ico">▦</span> Leave Request</div>
+                <div class="nav" data-section="claims" onclick="showSection('claims')"><span class="ico">R</span> Expense Claims</div>
+                <div class="nav" data-section="travel" onclick="showSection('travel')"><span class="ico">✈</span> Travel Request</div>
+                <div class="nav" data-section="messages" onclick="showSection('messages')"><span class="ico">✉</span> HR Messages <span class="nav-count" id="messageCount">1</span></div>
+                <div class="nav-label">ACCOUNT</div>
+                <div class="nav" data-section="myprofile" onclick="showSection('myprofile')"><span class="ico">⚙</span> My Profile</div>
+            </aside>
+            <main class="content">
+                <section class="section active" id="home">
+                    <div class="welcome"><div><h2>Welcome to your HR workspace, <span id="welcomeName">...</span></h2><p>Manage your employee information and communicate with HR in one place.</p></div><span class="badge pending" id="employmentBadge">Profile awaiting HR review</span></div>
+                    <div class="stats">
+                        <div class="stat"><div class="stat-top">Profile status <span>♙</span></div><strong style="font-size:17px" id="profileStatus">Loading...</strong><div class="hint">HR verification required</div></div>
+                        <div class="stat"><div class="stat-top">Open requests <span>▤</span></div><strong id="openCount">—</strong><div class="hint">Awaiting HR action</div></div>
+                        <div class="stat"><div class="stat-top">Leave balance <span>▦</span></div><strong id="leaveBalanceTotal">—</strong><div class="hint" id="leaveBalanceHint">Annual leave available</div></div>
+                        <div class="stat"><div class="stat-top">Claims this month <span>R</span></div><strong id="claimTotal">—</strong><div class="hint">Submitted expenses</div></div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-head"><div><h3>Quick actions</h3><p class="helper">Start a request or update your employee information.</p></div></div>
+                        <div class="quick-grid">
+                            <button class="quick" onclick="showSection('onboarding')"><span class="qico">♙</span><b>Submit my details</b><span>New employee registration</span></button>
+                            <button class="quick" onclick="showSection('leave')"><span class="qico">▦</span><b>Request leave</b><span>Apply for time off</span></button>
+                            <button class="quick" onclick="showSection('claims')"><span class="qico">🧾</span><b>Submit a claim</b><span>Fuel, meals and expenses</span></button>
+                            <button class="quick" onclick="showSection('travel')"><span class="qico">✈</span><b>Request travel</b><span>Business travel approval</span></button>
+                        </div>
+                    </div>
+                    <div class="panel"><div class="panel-head"><div><h3>Recent activity</h3><p class="helper">Track the latest updates to your submissions.</p></div><button class="btn small" onclick="showSection('requests')">View all</button></div><div id="recentActivity"><div class="empty">Loading your employee information...</div></div></div>
+                    <div class="notice"><strong>How it works:</strong> Submit your details or a request, attach supporting documents where needed, and HR will review it. On a phone, use the <b>Take photo</b> option to open the rear camera and photograph receipts or documents. You can follow request status and reply to HR from this portal.</div>
+                </section>
+
+                <section class="section" id="onboarding">
+                    <div class="panel">
+                        <div class="panel-head"><div><h3>Employee information / onboarding</h3><p class="helper">Complete your details and send them to HR. Your record will remain pending until HR verifies and approves it.</p></div><span class="badge pending">Pending approval</span></div>
+                        <div class="notice">Please enter accurate information. Fields marked <span class="required">*</span> are required. HR may contact you if information or documents are missing.</div>
+                        <form id="employeeForm">
+                            <h3>Personal details</h3><div class="grid3">
+                                <div class="field"><label>First name <span class="required">*</span></label><input required name="firstName" value=""></div>
+                                <div class="field"><label>Middle name</label><input name="middleName"></div>
+                                <div class="field"><label>Surname <span class="required">*</span></label><input required name="surname" value=""></div>
+                                <div class="field"><label>Preferred name</label><input name="preferredName"></div>
+                                <div class="field"><label>Date of birth <span class="required">*</span></label><input required type="date" name="dob"></div>
+                                <div class="field"><label>Identity / passport number <span class="required">*</span></label><input required name="idNumber"></div>
+                                <div class="field"><label>Nationality</label><input name="nationality"></div>
+                                <div class="field"><label>Marital status</label><select name="marital"><option value="">Select</option><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option><option>Other</option></select></div>
+                                <div class="field"><label>Gender (optional)</label><select name="gender"><option value="">Prefer not to say</option><option>Female</option><option>Male</option><option>Other</option></select></div>
+                            </div>
+                            <h3>Contact details</h3><div class="grid2">
+                                <div class="field"><label>Mobile number <span class="required">*</span></label><input required name="mobile" type="tel" placeholder="+27 ..."></div>
+                                <div class="field"><label>Alternative contact number</label><input name="altMobile" type="tel"></div>
+                                <div class="field"><label>Email address <span class="required">*</span></label><input required name="email" type="email" placeholder="you@example.com"></div>
+                                <div class="field"><label>Alternative email</label><input name="altEmail" type="email"></div>
+                                <div class="field"><label>Residential address <span class="required">*</span></label><input required name="address"></div>
+                                <div class="field"><label>City / town</label><input name="city"></div>
+                                <div class="field"><label>Province</label><select name="province"><option value="">Select province</option><option>Eastern Cape</option><option>Free State</option><option>Gauteng</option><option>KwaZulu-Natal</option><option>Limpopo</option><option>Mpumalanga</option><option>North West</option><option>Northern Cape</option><option>Western Cape</option></select></div>
+                                <div class="field"><label>Postal code</label><input name="postal"></div>
+                            </div>
+                            <h3>Emergency contact</h3><div class="grid3">
+                                <div class="field"><label>Contact full name <span class="required">*</span></label><input required name="emergencyName"></div>
+                                <div class="field"><label>Relationship <span class="required">*</span></label><input required name="emergencyRelationship"></div>
+                                <div class="field"><label>Contact number <span class="required">*</span></label><input required name="emergencyPhone" type="tel"></div>
+                            </div>
+                            <h3>Employment information</h3><div class="grid3">
+                                <div class="field"><label>Employee number</label><input name="employeeNo" placeholder="Assigned by HR" disabled></div>
+                                <div class="field"><label>Department / team</label><input name="department" placeholder="HR to confirm"></div>
+                                <div class="field"><label>Job title</label><input name="jobTitle" placeholder="HR to confirm"></div>
+                                <div class="field"><label>Work location / branch</label><input name="branch"></div>
+                                <div class="field"><label>Manager / supervisor</label><input name="manager"></div>
+                                <div class="field"><label>Proposed / start date</label><input type="date" name="startDate"></div>
+                            </div>
+                            <h3>Banking details <span class="muted" style="font-size:10px;font-weight:400">(for payroll — restricted HR/payroll access)</span></h3><div class="grid3">
+                                <div class="field"><label>Bank name</label><input name="bank"></div>
+                                <div class="field"><label>Account holder</label><input name="accountHolder"></div>
+                                <div class="field"><label>Account number</label><input name="accountNumber"></div>
+                                <div class="field"><label>Branch code</label><input name="branchCode"></div>
+                                <div class="field"><label>Account type</label><select name="accountType"><option value="">Select</option><option>Cheque / Current</option><option>Savings</option><option>Transmission</option></select></div>
+                            </div>
+                            <h3>Supporting documents</h3><div class="upload"><div class="field"><label>Upload ID / passport, proof of address, bank confirmation and qualifications</label><div class="capture-row"><input type="file" id="employeeFiles" multiple accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"><button type="button" class="btn small" onclick="document.getElementById('employeeCamera').click()">📷 Take photo</button><input type="file" id="employeeCamera" class="camera-input" accept="image/*" capture="environment" multiple></div><small>Choose existing files or take a photo of a document using your phone camera.</small><div class="file-list" id="employeeFileNames">No files selected</div></div></div>
+                            <div class="field" style="margin-top:12px"><label>Additional information for HR</label><textarea name="employeeNotes" placeholder="Anything HR should know about your submission..."></textarea></div>
+                            <div class="form-actions"><button type="reset" class="btn">Clear form</button><button type="submit" class="btn primary">Submit details to HR</button></div>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="section" id="requests">
+                    <div class="panel">
+                        <div class="panel-head"><div><h3>My requests</h3><p class="helper">All leave, expense, travel and general HR submissions in one place.</p></div><button class="btn primary" onclick="showSection('claims')">＋ New request</button></div>
+                        <div class="tabs"><button class="tab active" onclick="filterRequests('All',this)">All</button><button class="tab" onclick="filterRequests('Pending',this)">Pending</button><button class="tab" onclick="filterRequests('Approved',this)">Approved</button><button class="tab" onclick="filterRequests('More information',this)">More information</button><button class="tab" onclick="filterRequests('Rejected',this)">Rejected</button></div>
+                        <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Request type</th><th>Submitted</th><th>Details</th><th>Amount / dates</th><th>Status</th></tr></thead><tbody id="requestRows"><tr><td colspan="6" class="empty">No request data has been connected yet.</td></tr></tbody></table></div>
+                    </div>
+                </section>
+
+                <section class="section" id="leave">
+                    <div class="panel">
+                        <div class="panel-head"><div><h3>Leave request</h3><p class="helper">Apply for annual, sick, family responsibility or other leave.</p></div></div>
+                        <div class="notice">Select any start and end dates you need, including weekends and public holidays. Leave deductions are calculated using your employee working schedule; only scheduled working days are deducted. Supporting documents can be attached where required.</div>
+                        <div id="leaveBalanceCards" class="grid3" style="margin:14px 0"><div class="notice">Loading your leave balances...</div></div>
+                        <form id="leaveForm">
+                            <div class="grid2">
+                                <div class="field"><label>Leave type <span class="required">*</span></label><select name="leaveType" id="leaveType" required><option value="">Loading leave types...</option></select></div>
+                                <div class="field"><label>Contact number while on leave</label><input name="leaveContact" type="tel"></div>
+                                <div class="field"><label>Start date <span class="required">*</span></label><input id="leaveStart" name="leaveStart" type="date" required></div>
+                                <div class="field"><label>End date <span class="required">*</span></label><input id="leaveEnd" name="leaveEnd" type="date" required></div>
+                                <div class="field"><label>Return-to-work date</label><input name="returnDate" type="date"></div>
+                                <div class="field"><label>Handover to / covering colleague</label><input name="handover"></div>
+                            </div>
+                            <div class="notice" id="leaveDaysPreview" style="margin:8px 0 14px">Select your start and end dates to calculate the scheduled working days that will be deducted.</div>
+                            <div class="field"><label>Reason / notes <span class="required">*</span></label><textarea name="leaveReason" required placeholder="Provide a brief reason and any relevant handover information..."></textarea></div>
+                            <div class="upload field"><label>Supporting document (if applicable)</label><div class="capture-row"><input type="file" id="leaveFiles" multiple accept=".pdf,.png,.jpg,.jpeg"><button type="button" class="btn small" onclick="document.getElementById('leaveCamera').click()">📷 Take photo</button><input type="file" id="leaveCamera" class="camera-input" accept="image/*" capture="environment" multiple></div><small>Attach a document or photograph it directly with your phone.</small><div class="file-list" id="leaveFileNames">No files selected</div></div>
+                            <div class="form-actions"><button class="btn" type="reset">Clear</button><button class="btn primary" id="submitLeaveButton" type="submit">Submit leave request</button></div>
+                        </form>
+                        <div style="margin-top:24px">
+                            <div class="panel-head"><div><h3>My leave requests</h3><p class="helper">Track requests and approval status.</p></div><button class="btn" type="button" onclick="loadMyLeaveRequests()">↻ Refresh</button></div>
+                            <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Leave type</th><th>Dates</th><th>Working days</th><th>Submitted</th><th>Status</th></tr></thead><tbody id="leaveRequestRows"><tr><td colspan="6" class="empty">Loading leave requests...</td></tr></tbody></table></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section" id="claims">
+                    <div class="panel">
+                        <div class="panel-head"><div><h3>Expense claim</h3><p class="helper">Claim approved business expenses such as fuel, meals, accommodation, parking and other work-related costs.</p></div></div>
+                        <div class="notice"><strong>Important:</strong> Submit one expense per line and attach the receipt or supporting proof. HR / Finance may request additional information before processing payment.</div>
+                        <form id="claimForm">
+                            <div class="grid3">
+                                <div class="field"><label>Claim category <span class="required">*</span></label><select name="claimCategory" required><option value="">Select category</option><option>Fuel</option><option>Meals / food</option><option>Accommodation</option><option>Parking / tolls</option><option>Travel / transport</option><option>Telephone / data</option><option>Office supplies</option><option>Other</option></select></div>
+                                <div class="field"><label>Expense date <span class="required">*</span></label><input name="expenseDate" type="date" required></div>
+                                <div class="field"><label>Amount (ZAR) <span class="required">*</span></label><input name="claimAmount" type="number" min="0.01" step="0.01" required placeholder="0.00"></div>
+                                <div class="field"><label>Supplier / merchant</label><input name="merchant" placeholder="e.g. Fuel station / restaurant"></div>
+                                <div class="field"><label>Payment method</label><select name="paymentMethod"><option>Paid personally</option><option>Company card</option><option>Company account</option><option>Other</option></select></div>
+                                <div class="field"><label>Cost centre / project</label><input name="costCentre"></div>
+                            </div><div class="field"><label>Business purpose / description <span class="required">*</span></label><textarea name="claimDescription" required placeholder="Explain what the expense was for and why it was necessary for work..."></textarea></div>
+                            <div class="upload field"><label>Receipt / invoice / proof of payment <span class="required">*</span></label><div class="capture-row"><input type="file" id="claimFiles" multiple accept=".pdf,.png,.jpg,.jpeg"><button type="button" class="btn small" onclick="document.getElementById('claimCamera').click()">📷 Photograph receipt</button><input type="file" id="claimCamera" class="camera-input" accept="image/*" capture="environment" multiple></div><small>Choose a receipt file or use your phone camera to photograph it. PDF, JPG and PNG supported.</small><div class="file-list" id="claimFileNames">No files selected</div></div>
+                            <div class="form-actions"><button class="btn" type="reset">Clear</button><button class="btn primary" type="submit">Submit expense claim</button></div>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="section" id="travel">
+                    <div class="panel">
+                        <div class="panel-head"><div><h3>Business travel request</h3><p class="helper">Request approval before arranging business trips, accommodation or transport.</p></div></div>
+                        <form id="travelForm">
+                            <div class="grid2">
+                                <div class="field"><label>Travel purpose <span class="required">*</span></label><input name="travelPurpose" required placeholder="e.g. Client visit, training, site inspection"></div>
+                                <div class="field"><label>Destination <span class="required">*</span></label><input name="destination" required></div>
+                                <div class="field"><label>Departure date <span class="required">*</span></label><input name="departure" type="date" required></div>
+                                <div class="field"><label>Return date <span class="required">*</span></label><input name="travelReturn" type="date" required></div>
+                                <div class="field"><label>Transport required</label><select name="transport"><option>Company vehicle</option><option>Flight</option><option>Personal vehicle (mileage claim)</option><option>Public transport</option><option>Car hire</option><option>Other</option></select></div>
+                                <div class="field"><label>Accommodation required?</label><select name="accommodation"><option>No</option><option>Yes</option></select></div>
+                                <div class="field"><label>Estimated total cost (ZAR)</label><input name="travelCost" type="number" min="0" step=".01"></div>
+                                <div class="field"><label>Cost centre / project</label><input name="travelCostCentre"></div>
+                            </div><div class="field"><label>Itinerary / additional details <span class="required">*</span></label><textarea name="travelDetails" required placeholder="Include who you are visiting, planned activities and any special arrangements..."></textarea></div>
+                            <div class="upload field"><label>Quotation / itinerary / supporting documents</label><div class="capture-row"><input type="file" id="travelFiles" multiple accept=".pdf,.png,.jpg,.jpeg"><button type="button" class="btn small" onclick="document.getElementById('travelCamera').click()">📷 Take photo</button><input type="file" id="travelCamera" class="camera-input" accept="image/*" capture="environment" multiple></div><small>Choose a document or take a photo of a quotation or supporting document.</small><div class="file-list" id="travelFileNames">No files selected</div></div>
+                            <div class="form-actions"><button class="btn" type="reset">Clear</button><button class="btn primary" type="submit">Submit travel request</button></div>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="section" id="messages">
+                    <div class="panel">
+                        <div class="panel-head"><div><h3>Messages to HR</h3><p class="helper">Ask HR a question, respond to a request for information or follow up on a submission.</p></div><span class="badge info">HR communication</span></div>
+                        <div id="chatMessages"><div class="message"><b>HR Team</b><div>Welcome! Once you submit your employee details, our team will review the information and contact you if anything is missing.</div><small>HR Team · Today</small></div></div>
+                        <form id="messageForm" style="margin-top:13px"><div class="field"><label>Subject</label><input name="messageSubject" placeholder="e.g. Question about my leave request"></div><div class="field"><label>Message to HR <span class="required">*</span></label><textarea name="messageBody" required placeholder="Type your message..."></textarea></div><div class="form-actions"><button class="btn primary" type="submit">Send message</button></div></form>
+                    </div>
+                </section>
+
+                <section class="section" id="myprofile">
+                    <div class="panel">
+                        <div class="panel-head"><div><h3>My profile</h3><p class="helper">Your portal account and employee record information.</p></div><span class="badge info" id="profileVerificationBadge">Loading...</span></div>
+                        <div class="grid2"><div><div class="muted">Portal user</div><b id="profilePortalUser">Loading...</b></div><div><div class="muted">Employee number</div><b id="profileEmployeeNumber">Loading...</b></div><div><div class="muted">Employment status</div><b id="profileEmploymentStatus">Loading...</b></div><div><div class="muted">Department / job title</div><b id="profileDepartment">Loading...</b></div></div>
+                        <hr style="border:0;border-top:1px solid var(--border);margin:16px 0"><div class="notice">You can update personal details by opening <b>My Details</b>. Changes to verified information should be reviewed by HR before becoming the official employee record.</div><button class="btn primary" onclick="showSection('onboarding')">Open my details</button>
+                    </div>
+                </section>
+                <div class="footer-note">Employee Self-Service · BackOffice prototype · Secure sign-in and HR permissions required in production</div>
+            </main>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <div class="modal-backdrop" id="confirmModal"><div class="modal erp-modal"><div class="modal-head"><h3 id="modalTitle">Submission received</h3><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div><div class="form-actions"><button class="btn primary" onclick="closeModal()">Close</button></div></div></div>
+
+    <script>
+        "use strict";
+
+        // Resolve the central BackOffice API configuration from this page's
+        // parent/ancestor shell. This also supports pages opened in nested iframes.
+        function getCentralApiHost() {
+            let frame = window;
+            const visited = [];
+
+            while (frame && !visited.includes(frame)) {
+                visited.push(frame);
+                try {
+                    if (typeof frame.apiUrl === "function" &&
+                        typeof frame.getApiHeaders === "function") {
+                        return frame;
+                    }
+                    if (frame === frame.parent) break;
+                    frame = frame.parent;
+                } catch (error) {
+                    break;
+                }
+            }
+
+            try {
+                const opener = window.opener;
+                if (opener && typeof opener.apiUrl === "function" &&
+                    typeof opener.getApiHeaders === "function") {
+                    return opener;
+                }
+            } catch (error) { }
+
+            throw new Error("Central API configuration is unavailable. Open Employee Self-Service through BackOffice index.html.");
+        }
+
+        const API_HOST = getCentralApiHost();
+        const EMPLOYEE_API_BASE = `${API_HOST.apiUrl("api")}/employee`;
+        const ESS_LEAVE_API = `${API_HOST.apiUrl("api")}/employee-self-service/leave`;
+        const ESS_EXPENSE_API = `${API_HOST.apiUrl("api")}/employee-self-service/expenses`;
+        const ESS_TRAVEL_API = `${API_HOST.apiUrl("api")}/employee-self-service/travel`;
+        const ESS_REQUESTS_API = `${API_HOST.apiUrl("api")}/employee-self-service/requests`;
+        const ESS_DETAILS_API = `${API_HOST.apiUrl("api")}/employee-self-service/details`;
+        let employeeProfile = null;
+        let leaveTypesCache = [];
+        // ISO weekdays returned by the accrual API: Monday=1 ... Sunday=7.
+        let employeeWorkingDays = [1, 2, 3, 4, 5];
+        let employeeWorkingScheduleLoaded = false;
+        let allMyRequests = [];
+        let activeRequestFilter = "All";
+
+        // Central helper supplies the active bearer token and selected company's
+        // actual database name in X-Company. Never read either value from storage.
+        function getEssHeaders(extra = {}) {
+            return API_HOST.getApiHeaders(extra);
+        }
+
+        function showSection(id) {
+            document.querySelectorAll(".section").forEach(x =>
+                x.classList.toggle("active", x.id === id));
+            document.querySelectorAll(".nav").forEach(x =>
+                x.classList.toggle("active", x.dataset.section === id));
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toast(message) {
+            const element = document.getElementById("toast");
+            element.textContent = message;
+            element.style.display = "block";
+            window.setTimeout(() => element.style.display = "none", 3500);
+        }
+
+        function setText(id, value, fallback = "—") {
+            const element = document.getElementById(id);
+            if (element) element.textContent =
+                value === null || value === undefined || value === "" ? fallback : String(value);
+        }
+
+        function setField(form, name, value) {
+            const field = form?.elements?.namedItem(name);
+            if (!field || value === null || value === undefined) return;
+            if (field.type === "date") {
+                const date = new Date(value);
+                field.value = Number.isNaN(date.getTime()) ? "" :
+                    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+            } else {
+                field.value = value;
+            }
+        }
+
+        function formatDate(value) {
+            if (!value) return "—";
+            const date = new Date(value);
+            return Number.isNaN(date.getTime()) ? String(value) :
+                date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+        }
+
+        function showProfileMessage(message, isError = false) {
+            const box = document.getElementById("profileLoadMessage");
+            if (!box) return;
+            box.style.display = "block";
+            box.textContent = message;
+            box.style.borderColor = isError ? "#f1cbd1" : "";
+            box.style.background = isError ? "#fff1f2" : "";
+            box.style.color = isError ? "#b42336" : "";
+        }
+
+        function applyEmployeeProfile(data) {
+            employeeProfile = data;
+            const first = data.first_name || data.firstName || "";
+            const middle = data.middle_name || data.middleName || "";
+            const surname = data.surname || data.last_name || data.lastName || "";
+            const preferred = data.preferred_name || data.preferredName || "";
+            const displayName = [preferred || first, middle, surname].filter(Boolean).join(" ").trim()
+                || data.username || "Employee";
+            const initials = displayName.split(/\s+/).filter(Boolean).slice(0, 2)
+                .map(x => x[0].toUpperCase()).join("");
+
+            setText("userName", displayName);
+            setText("userAvatar", initials || "EM");
+            setText("welcomeName", preferred || first || displayName);
+            setText("profilePortalUser", data.username || displayName);
+            setText("profileEmployeeNumber", data.employee_number || data.employeeNumber);
+            setText("profileEmploymentStatus", data.employment_status || data.employmentStatus || (data.employee_is_active ? "Active" : "—"));
+            setText("profileDepartment",
+                [data.department_name || data.departmentName, data.position_title || data.positionTitle]
+                    .filter(Boolean).join(" / "), "Not assigned");
+
+            const active = data.employee_is_active ?? data.is_active ?? data.isActive;
+            setText("profileStatus", active === true || active === 1 ? "Active" : "Employee record loaded");
+            setText("employmentBadge",
+                (data.employment_status || data.employmentStatus || (active ? "Active" : "Employee record loaded")));
+            setText("profileVerificationBadge", "Employee record linked");
+
+            const form = document.getElementById("employeeForm");
+            const values = {
+                firstName: first,
+                middleName: middle,
+                surname: surname,
+                preferredName: preferred,
+                dob: data.date_of_birth || data.dateOfBirth,
+                idNumber: data.identity_number || data.identityNumber,
+                nationality: data.nationality,
+                marital: data.marital_status || data.maritalStatus,
+                gender: data.gender,
+                mobile: data.mobile_number || data.mobileNumber,
+                altMobile: data.alternative_number || data.alternativeNumber,
+                email: data.personal_email || data.personalEmail,
+                address: data.residential_address || data.residentialAddress,
+                emergencyName: data.emergency_contact_name || data.emergencyContactName,
+                emergencyPhone: data.emergency_contact_number || data.emergencyContactNumber,
+                emergencyRelationship: data.emergency_contact_relationship || data.emergencyContactRelationship,
+                employeeNo: data.employee_number || data.employeeNumber,
+                department: data.department_name || data.departmentName,
+                jobTitle: data.position_title || data.positionTitle,
+                branch: data.work_location || data.workLocation,
+                manager: data.reporting_manager_name || data.reportingManagerName,
+                startDate: data.start_date || data.startDate
+            };
+            Object.entries(values).forEach(([name, value]) => setField(form, name, value));
+
+            // Bank fields are deliberately not populated: /api/employee/me does not
+            // currently return banking details.
+            // Dashboard request metrics are loaded separately from the authenticated
+            // Employee Self-Service request APIs after the profile has been resolved.
+        }
+
+        async function loadMyEmployeeProfile() {
+            const authHeaders = getEssHeaders();
+            if (!authHeaders.Authorization && !authHeaders.authorization) {
+                showProfileMessage("Your BackOffice login session was not found. Please sign in again, then reopen Employee Self-Service.", true);
+                setText("userName", "Authentication required");
+                setText("welcomeName", "Employee");
+                setText("profileStatus", "Not loaded");
+                return;
+            }
+
+            try {
+                const response = await window.backOfficeFetch(`${EMPLOYEE_API_BASE}/me`, {
+                    method: "GET",
+                    headers: getEssHeaders({ "Accept": "application/json" }),
+                    cache: "no-store"
+                });
+
+                let result;
+                try { result = await response.json(); }
+                catch { throw new Error(`The employee API returned an invalid response (HTTP ${response.status}).`); }
+
+                if (!response.ok || result.success !== true) {
+                    throw new Error(result.message || `Unable to load employee profile (HTTP ${response.status}).`);
+                }
+
+                if (result.linked === false || result.data?.isEmployeeLinked === false) {
+                    showProfileMessage(result.message || "Your BackOffice user account is not linked to an HR employee record. Please contact HR.", true);
+                    setText("userName", result.data?.username || "Unlinked account");
+                    setText("welcomeName", "Employee");
+                    setText("profileStatus", "Not linked");
+                    setText("profileVerificationBadge", "Not linked");
+                    setText("profilePortalUser", result.data?.username || "—");
+                    setText("profileEmployeeNumber", result.data?.employeeNumber || "Not assigned");
+                    return;
+                }
+
+                if (!result.data) throw new Error("The employee API returned no profile data.");
+                applyEmployeeProfile(result.data);
+                const message = document.getElementById("profileLoadMessage");
+                if (message) message.style.display = "none";
+            } catch (error) {
+                console.error("Employee Self-Service profile load failed:", error);
+                showProfileMessage(error.message || "Unable to load your employee profile.", true);
+                setText("userName", "Profile unavailable");
+                setText("welcomeName", "Employee");
+                setText("profileStatus", "Load failed");
+                setText("profileVerificationBadge", "Load failed");
+            }
+        }
+
+        async function loadLeaveBalances() {
+            const box = document.getElementById("leaveBalanceCards");
+            const select = document.getElementById("leaveType");
+
+            try {
+                const response = await window.backOfficeFetch(`${ESS_LEAVE_API}/balances`, {
+                    headers: getEssHeaders({ "Accept": "application/json" }),
+                    cache: "no-store"
+                });
+
+                const result = await response.json();
+                if (!response.ok || !result.success)
+                    throw new Error(result.message || `HTTP ${response.status}`);
+
+                leaveTypesCache = result.data || [];
+
+                // The accrual API supplies the employee's actual weekly schedule.
+                // Keep the Monday-Friday default only as a fallback for older APIs.
+                employeeWorkingScheduleLoaded =
+                    Array.isArray(result.workingDays) && result.workingDays.length > 0;
+
+                employeeWorkingDays = employeeWorkingScheduleLoaded
+                    ? result.workingDays.map(Number).filter(day => Number.isInteger(day) && day >= 1 && day <= 7)
+                    : [1, 2, 3, 4, 5];
+
+                if (select) {
+                    select.innerHTML = '<option value="">Select leave type</option>' +
+                        leaveTypesCache.map(x =>
+                            `<option value="${escapeHtml(x.code)}" data-document="${x.requiresDocument ? "1" : "0"}">${escapeHtml(x.name)}${x.requiresDocument ? " (supporting document required)" : ""}</option>`
+                        ).join("");
+                }
+
+                if (box) {
+                    box.innerHTML = leaveTypesCache.map(x => {
+                        if (x.isAccrualBased && x.annual) {
+                            const b = x.annual;
+                            const scheduleNames = Array.isArray(result.workingDayNames)
+                                ? result.workingDayNames
+                                : employeeWorkingDays.map(day =>
+                                    ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][day - 1]);
+
+                            return `<div class="panel" style="padding:12px;grid-column:span 2">
+                                                <div class="muted">${escapeHtml(x.name)} · Since ${escapeHtml(b.employmentStartDate || result.employmentStartDate || "employment start")}</div>
+                                                <strong style="font-size:26px;color:var(--green)">${Number(b.available || 0).toFixed(2)}</strong>
+                                                <div class="muted">Available working days</div>
+                                                <small>Accrued ${Number(b.earned || 0).toFixed(2)} · Approved/taken ${Number(b.used || 0).toFixed(2)} · Pending ${Number(b.pending || 0).toFixed(2)}</small>
+                                                <small style="display:block;margin-top:5px">Monthly accrual: ${Number(b.monthlyAccrual || 0).toFixed(4)} days · Annual entitlement: ${Number(b.annualEntitlement || 0).toFixed(2)} days</small>
+                                                <small style="display:block;margin-top:3px">Carry-forward: ${Number(b.carriedForward || 0).toFixed(2)} days · HR adjustment: ${Number(b.adjustment || 0).toFixed(2)} days</small>
+                                                <small style="display:block;margin-top:3px">Completed employment months: ${Number(b.completedMonths || 0)}</small>
+                                                <small style="display:block;margin-top:3px">Your working days: ${escapeHtml(scheduleNames.join(", "))}</small>
+                                            </div>`;
+                        }
+
+                        return `<div class="panel" style="padding:12px">
+                                            <div class="muted">${escapeHtml(x.name)}</div>
+                                            <strong style="font-size:22px">${Number(x.available || 0).toFixed(2)}</strong>
+                                            <div class="muted">Available days</div>
+                                            <small>Entitled ${Number(x.entitled || 0).toFixed(2)} · Used ${Number(x.used || 0).toFixed(2)}</small>
+                                        </div>`;
+                    }).join("") || '<div class="notice">No active leave types have been configured.</div>';
+                }
+
+                const annualLeave = leaveTypesCache.find(x =>
+                    String(x.code || "").toUpperCase() === "ANNUAL");
+                const annualAvailable = annualLeave?.annual?.available ?? annualLeave?.available;
+
+                setText("leaveBalanceTotal",
+                    annualAvailable == null ? "—" : `${Number(annualAvailable).toFixed(2)} days`);
+                setText("leaveBalanceHint",
+                    annualLeave?.isAccrualBased
+                        ? `Annual leave · ${Number(annualLeave.annual?.monthlyAccrual || 0).toFixed(4)} days accrue monthly`
+                        : (annualLeave ? "Annual leave available" : "No annual leave configured"));
+
+                updateLeaveDaysPreview();
+            } catch (error) {
+                setText("leaveBalanceTotal", "Unavailable");
+                setText("leaveBalanceHint", "Could not load leave balance");
+
+                if (box)
+                    box.innerHTML = `<div class="notice">Unable to load leave balances: ${escapeHtml(error.message)}</div>`;
+
+                if (select)
+                    select.innerHTML = '<option value="">Leave types unavailable</option>';
+            }
+        }
+
+        function escapeHtml(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+
+        function updateLeaveDaysPreview() {
+            const startInput = document.getElementById("leaveStart");
+            const endInput = document.getElementById("leaveEnd");
+            const output = document.getElementById("leaveDaysPreview");
+            if (!output) return;
+
+            const startValue = startInput?.value || "";
+            const endValue = endInput?.value || "";
+
+            if (!startValue || !endValue) {
+                output.textContent = "Select your start and end dates to calculate the scheduled working days that will be deducted.";
+                return;
+            }
+
+            // Parse YYYY-MM-DD as UTC date-only values to avoid timezone/DST shifts.
+            const parseDateOnly = value => {
+                const parts = value.split("-").map(Number);
+                if (parts.length !== 3 || parts.some(Number.isNaN)) return null;
+                return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+            };
+
+            const from = parseDateOnly(startValue);
+            const to = parseDateOnly(endValue);
+            if (!from || !to || Number.isNaN(from.getTime()) || Number.isNaN(to.getTime())) {
+                output.textContent = "Please enter valid start and end dates.";
+                return;
+            }
+            if (to < from) {
+                output.textContent = "End date cannot be before start date.";
+                return;
+            }
+
+            let calendarDays = 0;
+            let scheduledDays = 0;
+            for (let day = new Date(from); day <= to; day.setUTCDate(day.getUTCDate() + 1)) {
+                calendarDays++;
+                const isoDay = day.getUTCDay() === 0 ? 7 : day.getUTCDay();
+                if (employeeWorkingDays.includes(isoDay)) scheduledDays++;
+            }
+
+            const scheduleNote = employeeWorkingScheduleLoaded
+                ? "Calculation uses your employee working schedule."
+                : "Employee schedule has not loaded; this estimate uses Monday-Friday. The server will validate the actual schedule when you submit.";
+
+            output.textContent =
+                `${calendarDays} calendar day(s) selected. ${scheduledDays} scheduled working day(s) will be deducted. ${scheduleNote}`;
+        }
+
+        async function loadMyLeaveRequests() {
+            const body = document.getElementById("leaveRequestRows");
+            if (!body) return;
+            try {
+                const response = await window.backOfficeFetch(`${ESS_LEAVE_API}/requests`, { headers: getEssHeaders({ "Accept": "application/json" }), cache: "no-store" });
+                const result = await response.json();
+                if (!response.ok || !result.success) throw new Error(result.message || `HTTP ${response.status}`);
+                const rows = result.data || [];
+                body.innerHTML = rows.length ? rows.map(x => `<tr><td>${escapeHtml(x.reference)}</td><td>${escapeHtml(x.leaveType)}</td><td>${formatDate(x.startDate)} – ${formatDate(x.endDate)}</td><td>${Number(x.days).toFixed(0)}</td><td>${escapeHtml(x.submittedAt)}</td><td><span class="badge ${String(x.status).toLowerCase() === "approved" ? "success" : String(x.status).toLowerCase() === "rejected" ? "danger" : "pending"}">${escapeHtml(x.status)}</span>${x.comment ? `<small style="display:block">${escapeHtml(x.comment)}</small>` : ""}</td></tr>`).join("") : '<tr><td colspan="6" class="empty">You have not submitted any leave requests yet.</td></tr>';
+            } catch (error) { body.innerHTML = `<tr><td colspan="6" class="empty">Unable to load leave requests: ${escapeHtml(error.message)}</td></tr>`; }
+        }
+
+        async function submitEmployeeDetails(event) {
+            event.preventDefault();
+            const form = event.currentTarget;
+            if (!form.reportValidity()) return;
+
+            const authHeaders = getEssHeaders();
+            if (!authHeaders.Authorization && !authHeaders.authorization) {
+                toast("Your BackOffice session has expired. Please sign in again and retry.");
+                return;
+            }
+
+            const button = form.querySelector('button[type="submit"]');
+            const originalText = button?.textContent || "Submit details to HR";
+            if (button) { button.disabled = true; button.textContent = "Submitting..."; }
+
+            try {
+                const data = new FormData(form);
+                // The employee number is disabled/read-only in the portal and is
+                // resolved securely by the API from the authenticated user.
+                data.delete("employeeNo");
+                for (const inputId of ["employeeFiles", "employeeCamera"]) {
+                    const input = document.getElementById(inputId);
+                    for (const file of (input?.files || [])) data.append("files", file, file.name);
+                }
+
+                const response = await window.backOfficeFetch(ESS_DETAILS_API, {
+                    method: "POST",
+                    headers: getEssHeaders({ "Accept": "application/json" }),
+                    body: data,
+                    cache: "no-store"
+                });
+
+                let result;
+                try { result = await response.json(); }
+                catch { throw new Error(`The employee details API returned an invalid response (HTTP ${response.status}).`); }
+
+                if (!response.ok || result.success !== true) {
+                    throw new Error(result.message || `Unable to submit employee details (HTTP ${response.status}).`);
+                }
+
+                const reference = result.data?.refNo || result.data?.reference || "Submitted";
+                openModal(
+                    "Details submitted to HR",
+                    `<div class="notice"><strong>Your employee details have been submitted successfully.</strong><br>Reference: ${escapeHtml(reference)}<br>Status: ${escapeHtml(result.data?.status || "Pending")}<br><br>HR will review your submission. Your official employee record will only be updated after approval.</div>`
+                );
+
+                form.reset();
+                const fileNames = document.getElementById("employeeFileNames");
+                if (fileNames) fileNames.textContent = "No files selected";
+                await loadAllMyRequests();
+                showSection("requests");
+            } catch (error) {
+                console.error("Employee details submission failed:", error);
+                toast(error.message || "Unable to submit your employee details. Please try again.");
+            } finally {
+                if (button) { button.disabled = false; button.textContent = originalText; }
+            }
+        }
+
+        async function submitLeaveRequest(event) {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const data = new FormData();
+            data.append("LeaveTypeCode", form.elements.leaveType.value);
+            data.append("StartDate", form.elements.leaveStart.value);
+            data.append("EndDate", form.elements.leaveEnd.value);
+            data.append("ReturnToWorkDate", form.elements.returnDate.value);
+            data.append("ContactNumber", form.elements.leaveContact.value);
+            data.append("HandoverTo", form.elements.handover.value);
+            data.append("Reason", form.elements.leaveReason.value);
+            [...(document.getElementById("leaveFiles")?.files || []), ...(document.getElementById("leaveCamera")?.files || [])].forEach(file => data.append("Files", file, file.name));
+            const button = document.getElementById("submitLeaveButton");
+            if (button) { button.disabled = true; button.textContent = "Submitting..."; }
+            try {
+                const response = await window.backOfficeFetch(ESS_LEAVE_API, { method: "POST", headers: getEssHeaders(), body: data });
+                const result = await response.json();
+                if (!response.ok || !result.success) throw new Error(result.message || `Unable to submit leave request (HTTP ${response.status}).`);
+                toast(`Leave request ${result.data?.reference || ""} submitted to Approval Centre.`);
+                form.reset();
+                document.getElementById("leaveFileNames").textContent = "No files selected";
+                updateLeaveDaysPreview();
+                await Promise.all([loadLeaveBalances(), loadMyLeaveRequests(), loadAllMyRequests()]);
+            } catch (error) { toast(error.message || "Unable to submit leave request."); }
+            finally { if (button) { button.disabled = false; button.textContent = "Submit leave request"; } }
+        }
+
+        async function submitExpenseClaim(event) {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const data = new FormData();
+            data.append("ClaimCategory", form.elements.claimCategory.value);
+            data.append("ExpenseDate", form.elements.expenseDate.value);
+            data.append("Amount", form.elements.claimAmount.value);
+            data.append("Merchant", form.elements.merchant.value);
+            data.append("PaymentMethod", form.elements.paymentMethod.value);
+            data.append("CostCentre", form.elements.costCentre.value);
+            data.append("Description", form.elements.claimDescription.value);
+            [...(document.getElementById("claimFiles")?.files || []), ...(document.getElementById("claimCamera")?.files || [])]
+                .forEach(file => data.append("Files", file, file.name));
+
+            const button = form.querySelector('button[type="submit"]');
+            if (button) { button.disabled = true; button.textContent = "Submitting..."; }
+            try {
+                const response = await window.backOfficeFetch(ESS_EXPENSE_API, { method: "POST", headers: getEssHeaders(), body: data });
+                let result;
+                try { result = await response.json(); }
+                catch { throw new Error(`The expense API returned an invalid response (HTTP ${response.status}).`); }
+                if (!response.ok || result.success !== true)
+                    throw new Error(result.message || `Unable to submit expense claim (HTTP ${response.status}).`);
+                toast(`Expense claim ${result.data?.reference || ""} submitted to Approval Centre.`);
+                form.reset();
+                const labels = document.getElementById("claimFileNames");
+                if (labels) labels.textContent = "No files selected";
+                await loadAllMyRequests();
+                showSection("requests");
+            } catch (error) {
+                toast(error.message || "Unable to submit expense claim.");
+            } finally {
+                if (button) { button.disabled = false; button.textContent = "Submit expense claim"; }
+            }
+        }
+
+        async function submitTravelRequest(event) {
+            event.preventDefault();
+            const form = event.currentTarget;
+            if (!form.reportValidity()) return;
+            const departure = form.elements.departure.value;
+            const returnDate = form.elements.travelReturn.value;
+            if (returnDate < departure) { toast("Return date cannot be before the departure date."); return; }
+
+            const data = new FormData();
+            data.append("Purpose", form.elements.travelPurpose.value.trim());
+            data.append("Destination", form.elements.destination.value.trim());
+            data.append("DepartureDate", departure);
+            data.append("ReturnDate", returnDate);
+            data.append("Transport", form.elements.transport.value);
+            data.append("AccommodationRequired", form.elements.accommodation.value === "Yes" ? "true" : "false");
+            data.append("EstimatedCost", form.elements.travelCost.value);
+            data.append("CostCentre", form.elements.travelCostCentre.value);
+            data.append("Details", form.elements.travelDetails.value.trim());
+            [...(document.getElementById("travelFiles")?.files || []), ...(document.getElementById("travelCamera")?.files || [])]
+                .forEach(file => data.append("Files", file, file.name));
+
+            const button = form.querySelector('button[type="submit"]');
+            if (button) { button.disabled = true; button.textContent = "Submitting..."; }
+            try {
+                const response = await window.backOfficeFetch(ESS_TRAVEL_API, { method: "POST", headers: getEssHeaders(), body: data });
+                let result;
+                try { result = await response.json(); }
+                catch { throw new Error(`The travel API returned an invalid response (HTTP ${response.status}).`); }
+                if (!response.ok || result.success !== true)
+                    throw new Error(result.message || `Unable to submit business travel request (HTTP ${response.status}).`);
+                toast(`Business travel request ${result.data?.reference || ""} submitted to Approval Centre.`);
+                form.reset();
+                const labels = document.getElementById("travelFileNames");
+                if (labels) labels.textContent = "No files selected";
+                await loadAllMyRequests();
+                showSection("requests");
+            } catch (error) {
+                console.error("Business travel submission failed:", error);
+                toast(error.message || "Unable to submit business travel request.");
+            } finally {
+                if (button) { button.disabled = false; button.textContent = "Submit travel request"; }
+            }
+        }
+
+        // File-picker labels remain available for the connected employee and leave forms.
+        function bindFileNames(inputId, cameraId, targetId) {
+            const input = document.getElementById(inputId);
+            const camera = document.getElementById(cameraId);
+            const output = document.getElementById(targetId);
+            const update = () => {
+                const files = [...(input?.files || []), ...(camera?.files || [])];
+                if (output) output.textContent = files.length
+                    ? files.map(file => file.name).join(" · ")
+                    : "No files selected";
+            };
+            input?.addEventListener("change", update);
+            camera?.addEventListener("change", update);
+        }
+
+        ["employee", "leave", "claim", "travel"].forEach(prefix =>
+            bindFileNames(`${prefix}Files`, `${prefix}Camera`, `${prefix}FileNames`));
+
+        function closeModal() {
+            const modal = document.getElementById("confirmModal");
+            if (modal) modal.style.display = "none";
+        }
+
+        function openModal(title, html) {
+            document.getElementById("modalTitle").textContent = title;
+            document.getElementById("modalBody").innerHTML = html;
+            document.getElementById("confirmModal").style.display = "flex";
+        }
+
+        async function loadAllMyRequests() {
+            const body = document.getElementById("requestRows");
+            if (!body) return;
+            body.innerHTML = '<tr><td colspan="6" class="empty">Loading your requests...</td></tr>';
+
+            try {
+                const headers = getEssHeaders({ "Accept": "application/json" });
+                const [leaveResponse, employeeResponse, expenseResponse, travelResponse] = await Promise.all([
+                    window.backOfficeFetch(`${ESS_LEAVE_API}/requests`, { headers, cache: "no-store" }),
+                    window.backOfficeFetch(ESS_REQUESTS_API, { headers, cache: "no-store" }),
+                    window.backOfficeFetch(`${ESS_EXPENSE_API}/requests`, { headers, cache: "no-store" }),
+                    window.backOfficeFetch(`${ESS_TRAVEL_API}/requests`, { headers, cache: "no-store" })
+                        .catch(() => ({ ok: false, status: 0, json: async () => ({ success: false, data: [], message: "Travel request service is not available." }) }))
+                ]);
+
+                const [leaveResult, employeeResult, expenseResult, travelResult] = await Promise.all([
+                    leaveResponse.json(), employeeResponse.json(), expenseResponse.json(),
+                    travelResponse.json().catch(() => ({ success: false, data: [], message: "Travel request service returned an invalid response." }))
+                ]);
+                if (!leaveResponse.ok || leaveResult.success !== true)
+                    throw new Error(leaveResult.message || `Unable to load leave requests (HTTP ${leaveResponse.status}).`);
+                if (!employeeResponse.ok || employeeResult.success !== true)
+                    throw new Error(employeeResult.message || `Unable to load employee requests (HTTP ${employeeResponse.status}).`);
+                if (!expenseResponse.ok || expenseResult.success !== true)
+                    throw new Error(expenseResult.message || `Unable to load expense claims (HTTP ${expenseResponse.status}).`);
+                // Travel is an additive module: if its endpoint is not deployed yet,
+                // keep the already-working Leave, Employee Details and Expense lists available.
+                if (!travelResponse.ok || travelResult.success !== true)
+                    console.warn("Business travel requests could not be loaded:", travelResult.message || `HTTP ${travelResponse.status}`);
+
+                const leaveRows = (leaveResult.data || []).map(x => ({
+                    id: `leave-${x.id}`,
+                    reference: x.reference || "—",
+                    requestType: "Leave Request",
+                    submittedAt: x.submittedAt || "—",
+                    details: x.leaveType || "Leave",
+                    amountDates: `${formatDate(x.startDate)} – ${formatDate(x.endDate)} (${Number(x.days || 0).toFixed(0)} days)`,
+                    status: x.status || "Pending",
+                    comment: x.comment || x.hrComment || ""
+                }));
+
+                const employeeRows = (employeeResult.data || []).map(x => ({
+                    id: `employee-${x.id}`,
+                    reference: x.refNo || x.requestNumber || "—",
+                    requestType: x.title || (x.requestType === "EMPLOYEE_DETAILS_UPDATE" ? "Employee Details Update" : (x.requestType || "HR Request")),
+                    submittedAt: x.date || x.submittedAt || "—",
+                    details: x.details || "Employee information update",
+                    amountDates: "—",
+                    status: x.status || "Pending",
+                    comment: x.hrComment || x.comment || ""
+                }));
+
+                const expenseRows = (expenseResult.data || []).map(x => ({
+                    id: `expense-${x.id}`,
+                    reference: x.reference || "—",
+                    requestType: "Expense Claim",
+                    submittedAt: x.submittedAt || "—",
+                    details: `${x.category || "Expense"}${x.merchant ? ` · ${x.merchant}` : ""}`,
+                    amountDates: `R ${Number(x.amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} · ${formatDate(x.expenseDate)}`,
+                    amount: Number(x.amount || 0),
+                    expenseDate: x.expenseDate || "",
+                    status: x.status || "Pending",
+                    comment: x.comment || ""
+                }));
+
+                const travelRows = (travelResponse.ok && travelResult.success === true ? (travelResult.data || []) : []).map(x => ({
+                    id: `travel-${x.id}`,
+                    reference: x.reference || "—",
+                    requestType: "Business Travel",
+                    submittedAt: x.submittedAt || "—",
+                    details: `${x.purpose || "Business travel"} · ${x.destination || "Destination not specified"}`,
+                    amountDates: `${formatDate(x.departureDate)} – ${formatDate(x.returnDate)}${x.estimatedCost == null ? "" : ` · R ${Number(x.estimatedCost).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}`,
+                    status: x.status || "Pending",
+                    comment: x.comment || ""
+                }));
+
+                allMyRequests = [...leaveRows, ...employeeRows, ...expenseRows, ...travelRows].sort((a, b) => {
+                    const da = Date.parse(a.submittedAt) || 0;
+                    const db = Date.parse(b.submittedAt) || 0;
+                    return db - da;
+                });
+                renderRequests();
+                renderDashboardSummary();
+            } catch (error) {
+                console.error("Unable to load Employee Self-Service requests:", error);
+                setText("openCount", "—");
+                setText("claimTotal", "—");
+                const recent = document.getElementById("recentActivity");
+                if (recent) recent.innerHTML = `<div class="empty">Unable to load recent activity: ${escapeHtml(error.message || "Please try again.")}</div>`;
+                body.innerHTML = `<tr><td colspan="6" class="empty">Unable to load requests: ${escapeHtml(error.message || "Please check your connection and sign-in.")}</td></tr>`;
+            }
+        }
+
+        function renderDashboardSummary() {
+            const pendingStatuses = new Set(["pending", "submitted", "in review", "returned", "more information"]);
+            const openCount = allMyRequests.filter(x =>
+                pendingStatuses.has(String(x.status || "").trim().toLowerCase())).length;
+            setText("openCount", openCount);
+
+            const now = new Date();
+            const monthClaims = allMyRequests.filter(x => {
+                if (!String(x.id || "").startsWith("expense-") || !x.submittedAt) return false;
+                const date = new Date(String(x.submittedAt).replace(" ", "T"));
+                return !Number.isNaN(date.getTime()) &&
+                    date.getFullYear() === now.getFullYear() &&
+                    date.getMonth() === now.getMonth();
+            });
+            const claimTotal = monthClaims.reduce((sum, x) => sum + Number(x.amount || 0), 0);
+            setText("claimTotal", `R ${claimTotal.toLocaleString(undefined, {
+                minimumFractionDigits: 2, maximumFractionDigits: 2
+            })}`);
+
+            const recent = document.getElementById("recentActivity");
+            if (!recent) return;
+            const latest = allMyRequests.slice(0, 3);
+            if (!latest.length) {
+                recent.innerHTML = '<div class="empty">You have not submitted any requests yet.</div>';
+                return;
+            }
+
+            recent.innerHTML = latest.map(x => {
+                const status = String(x.status || "Pending");
+                const normalized = status.toLowerCase();
+                const statusClass = normalized === "approved" ? "" :
+                    normalized === "rejected" ? "rejected" :
+                        normalized === "more information" || normalized === "returned" ? "info" : "pending";
+                return `<div class="request-card">
+                                        <div class="request-top">
+                                            <b>${escapeHtml(x.requestType)} · ${escapeHtml(x.reference)}</b>
+                                            <span class="badge ${statusClass}">${escapeHtml(status)}</span>
+                                        </div>
+                                        <p>${escapeHtml(x.details || "Request submitted")} · ${escapeHtml(x.submittedAt || "")}</p>
+                                    </div>`;
+            }).join("");
+        }
+
+        function renderRequests() {
+            const body = document.getElementById("requestRows");
+            if (!body) return;
+            const rows = activeRequestFilter === "All"
+                ? allMyRequests
+                : allMyRequests.filter(x => String(x.status).toLowerCase() === activeRequestFilter.toLowerCase());
+
+            if (!rows.length) {
+                body.innerHTML = `<tr><td colspan="6" class="empty">${allMyRequests.length ? "No requests match this status." : "You have not submitted any requests yet."}</td></tr>`;
+                return;
+            }
+
+            body.innerHTML = rows.map(x => {
+                const status = String(x.status || "Pending");
+                const statusClass = status.toLowerCase() === "approved" ? "success" :
+                    status.toLowerCase() === "rejected" ? "danger" :
+                        status.toLowerCase() === "more information" || status.toLowerCase() === "returned" ? "info" : "pending";
+                return `<tr>
+                                        <td><strong>${escapeHtml(x.reference)}</strong></td>
+                                        <td>${escapeHtml(x.requestType)}</td>
+                                        <td>${escapeHtml(x.submittedAt)}</td>
+                                        <td>${escapeHtml(x.details)}</td>
+                                        <td>${escapeHtml(x.amountDates)}</td>
+                                        <td><span class="badge ${statusClass}">${escapeHtml(status)}</span>${x.comment ? `<small style="display:block;margin-top:4px">${escapeHtml(x.comment)}</small>` : ""}</td>
+                                    </tr>`;
+            }).join("");
+        }
+
+        function filterRequests(status, button) {
+            activeRequestFilter = status || "All";
+            document.querySelectorAll("#requests .tab").forEach(x => x.classList.toggle("active", x === button));
+            renderRequests();
+        }
+
+        // Prevent prototype-only local submissions from being presented as saved requests.
+        ["messageForm"].forEach(id => {
+            const form = document.getElementById(id);
+            form?.addEventListener("submit", event => {
+                event.preventDefault();
+                toast("This request has not been connected to the BackOffice API yet. No information was saved.");
+            });
+        });
+
+        const employeeForm = document.getElementById("employeeForm");
+        employeeForm?.addEventListener("submit", submitEmployeeDetails);
+
+        const leaveForm = document.getElementById("leaveForm");
+        leaveForm?.addEventListener("submit", submitLeaveRequest);
+        const claimForm = document.getElementById("claimForm");
+        claimForm?.addEventListener("submit", submitExpenseClaim);
+        const travelForm = document.getElementById("travelForm");
+        travelForm?.addEventListener("submit", submitTravelRequest);
+        ["leaveStart", "leaveEnd"].forEach(name => {
+            const input = document.getElementById(name);
+            input?.addEventListener("input", updateLeaveDaysPreview);
+            input?.addEventListener("change", updateLeaveDaysPreview);
+        });
+        updateLeaveDaysPreview();
+        document.addEventListener("DOMContentLoaded", () => { loadMyEmployeeProfile(); loadLeaveBalances(); loadMyLeaveRequests(); loadAllMyRequests(); });
+        if (document.readyState !== "loading") { loadMyEmployeeProfile(); loadLeaveBalances(); loadMyLeaveRequests(); loadAllMyRequests(); }
+        renderRequests();
+    </script>
+</body>
+</html>

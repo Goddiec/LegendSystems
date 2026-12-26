@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-16"?>
+<configuration>
+  <connectionStrings>
+    <add name="41.77.30.252_fix_db_Connection" connectionString="Server=localhost;Database=your_database;User ID=your_user;Password=SET_LOCALLY;" />
+    <add name="localhost_demo_Connection" connectionString="Server=localhost;Database=your_database;User ID=your_user;Password=SET_LOCALLY;" />
+  </connectionStrings>
+</configuration>

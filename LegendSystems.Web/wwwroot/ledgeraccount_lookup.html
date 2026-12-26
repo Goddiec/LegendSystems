@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Ledger Account Listing</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy2: #243d63;
+            --gold: #c99535;
+            --green: #16845b;
+            --red: #c74755;
+            --text: #24364f;
+            --muted: #718096;
+            --border: #dce4ee;
+            --header: #f1f5f9
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            overflow: hidden;
+            background: transparent;
+            color: var(--text);
+            font: 12px "Segoe UI",Arial,sans-serif
+        }
+
+        .window {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            background: #fff;
+            overflow: hidden
+        }
+
+        .titlebar {
+            height: 40px;
+            flex: 0 0 40px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            border-bottom: 1px solid #e4eaf2;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 700
+        }
+
+        .title-icon {
+            width: 27px;
+            height: 27px;
+            margin-right: 9px;
+            display: grid;
+            place-items: center;
+            border-radius: 7px;
+            background: #fbf4e8;
+            color: #b88632;
+            font-size: 15px
+        }
+
+        .content {
+            position: relative;
+            min-height: 0;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 10px 10px 48px
+        }
+
+        .toolbar {
+            display: grid;
+            grid-template-columns: minmax(0,1fr) auto;
+            gap: 8px;
+            margin-bottom: 8px
+        }
+
+        input {
+            width: 100%;
+            height: 34px;
+            padding: 6px 10px;
+            border: 1px solid #d4a04a;
+            border-radius: 7px;
+            outline: none;
+            font: inherit
+        }
+
+            input:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 2px #c995352b
+            }
+
+        .count {
+            align-self: center;
+            color: var(--muted);
+            white-space: nowrap;
+            font-size: 10px
+        }
+
+        .table-wrap {
+            min-height: 0;
+            flex: 1;
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 7px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+            font-size: 11px
+        }
+
+        col.number {
+            width: 150px
+        }
+
+        col.description {
+            width: auto
+        }
+
+        col.balance {
+            width: 145px
+        }
+
+        th.balance, td.balance {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        col.category {
+            width: 190px
+        }
+
+        col.store {
+            width: 85px
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            height: 34px;
+            padding: 7px 9px;
+            text-align: left;
+            color: light-dark(var(--erp-text), var(--navy));
+            background: var(--header);
+            border-bottom: 1px solid var(--border);
+            font-size: 10.5px;
+            font-weight: 700
+        }
+
+        tbody td {
+            height: 30px;
+            padding: 5px 9px;
+            border-bottom: 1px solid #e8edf3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f7f9fc
+        }
+
+        tbody tr:hover {
+            background: #edf3fb;
+            cursor: pointer
+        }
+
+        tbody tr.selected {
+            background: #dce7f5;
+            outline: 1px solid #8fa9ca;
+            outline-offset: -1px;
+            color: #172b4d;
+            font-weight: 600
+        }
+
+        .empty td {
+            text-align: center;
+            color: var(--muted);
+            padding: 24px
+        }
+
+        .footer {
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            bottom: 6px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            color: var(--muted);
+            font-size: 10px
+        }
+
+        .actions {
+            display: flex;
+            gap: 7px
+        }
+
+        button {
+            height: 32px;
+            min-width: 96px;
+            padding: 0 13px;
+            border: 1px solid #cbd6e4;
+            border-radius: 6px;
+            background: #fff;
+            color: #52647e;
+            font: 600 11px "Segoe UI",Arial,sans-serif;
+            cursor: pointer
+        }
+
+            button.primary {
+                background: var(--navy2);
+                border-color: var(--navy2);
+                color: #fff
+            }
+
+            button:hover {
+                filter: brightness(.97)
+            }
+
+        @media(max-width:760px) {
+            .table-wrap {
+                overflow: auto
+            }
+
+            table {
+                min-width: 760px
+            }
+
+            .footer {
+                font-size: 9px
+            }
+
+            .actions button {
+                min-width: 75px;
+                padding: 0 8px
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div class="window erp-modal-document">
+        <div class="titlebar erp-modal-header"><span class="title-icon">▤</span>General Ledger Account Listing</div>
+        <main class="content">
+            <div class="toolbar">
+                <input id="ledgerSearch" type="search" placeholder="Search account number, description or category..." autocomplete="off" aria-label="Search ledger accounts">
+                <span class="count" id="recordCount">0 accounts</span>
+            </div>
+            <div class="table-wrap">
+                <table aria-label="General ledger accounts">
+                    <colgroup><col class="number"><col class="description"><col class="balance"><col class="category"><col class="store"></colgroup>
+                    <thead><tr><th>Account Number</th><th>Description</th><th class="balance">Balance</th><th>Category</th><th>Store</th></tr></thead>
+                    <tbody id="ledgerTableBody"><tr class="empty"><td colspan="5">Loading ledger accounts...</td></tr></tbody>
+                </table>
+            </div>
+            <div class="footer erp-modal-footer">
+                <span id="statusText">Select an account and press Enter or click Select Account.</span>
+                <div class="actions"><button class="primary" type="button" id="selectButton">Select Account</button><button type="button" id="cancelButton">Cancel</button></div>
+            </div>
+        </main>
+    </div>
+    <script>
+        (() => {
+            function getCentralApiHost() {
+                const candidates = [];
+                let frame = window;
+
+                // Find the central configuration in this window or any ancestor iframe.
+                while (frame) {
+                    try {
+                        if (typeof frame.apiUrl === "function" &&
+                            typeof frame.getApiHeaders === "function") {
+                            return frame;
+                        }
+
+                        if (frame === frame.parent) break;
+                        frame = frame.parent;
+                    } catch (error) {
+                        break;
+                    }
+                }
+
+                // Also support lookup pages opened in a separate popup window.
+                try {
+                    if (window.opener) candidates.push(window.opener);
+                } catch (error) {
+                    console.warn("Unable to inspect the opener window.", error);
+                }
+
+                for (const candidate of candidates) {
+                    try {
+                        if (typeof candidate.apiUrl === "function" &&
+                            typeof candidate.getApiHeaders === "function") {
+                            return candidate;
+                        }
+                    } catch (error) {
+                        console.warn("Unable to read API configuration from opener.", error);
+                    }
+                }
+
+                throw new Error(
+                    "Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening this page."
+                );
+            }
+
+            const API_HOST = getCentralApiHost();
+            const API_BASE_URL = String(API_HOST.apiUrl("api")).replace(/\/+$/, "");
+            const API_URL = `${API_BASE_URL}/ledger-accounts/lookup`;
+            const body = document.getElementById("ledgerTableBody");
+            const search = document.getElementById("ledgerSearch");
+            const status = document.getElementById("statusText");
+            const count = document.getElementById("recordCount");
+            let rows = [], selected = null, timer = null, controller = null;
+            const lookupParams = new URLSearchParams(window.location.search);
+            const lookupTarget = lookupParams.get("target") || "";
+            const lookupChannelName = lookupParams.get("channel") || "";
+            const lookupChannel = lookupChannelName && ("BroadcastChannel" in window)
+                ? new BroadcastChannel(lookupChannelName)
+                : null;
+
+            function storeCode() {
+                try {
+                    const parentDocument = window.parent && window.parent !== window
+                        ? window.parent.document
+                        : document;
+                    // Process Supplier uses #store; Ledger Maintenance may use #ledgerStore.
+                    const selector =
+                        parentDocument.getElementById("storeFrom") ||
+                        parentDocument.getElementById("store") ||
+                        parentDocument.getElementById("ledgerStore");
+
+                    if (!selector) {
+                        return String(new URLSearchParams(window.location.search).get("storeCode") || "").trim();
+                    }
+
+                    const selectedText = selector.selectedOptions?.[0]?.textContent?.trim() || "";
+                    // Store dropdown labels are displayed as "001 - Store Name".
+                    if (selectedText.length >= 3) {
+                        const prefix = selectedText.substring(0, 3).trim();
+                        if (prefix) return prefix;
+                    }
+
+                    return String(selector.value || "").trim();
+                } catch {
+                    return "";
+                }
+            }
+            function getReturnWindow() {
+                try {
+                    if (window.opener && !window.opener.closed) return window.opener;
+                } catch (_) { }
+                try {
+                    if (window.parent && window.parent !== window) return window.parent;
+                } catch (_) { }
+                return null;
+            }
+
+            function closeLookup() {
+                if (lookupChannel) {
+                    lookupChannel.postMessage({ type: "ledger-account-lookup:close" });
+                    lookupChannel.close();
+                }
+                const receiver = getReturnWindow();
+                if (receiver) receiver.postMessage({ type: "ledger-account-lookup:close" }, "*");
+                window.close();
+            }
+            const balanceFormatter = new Intl.NumberFormat("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            function formatBalance(value) {
+                if (value == null || value === "" || !Number.isFinite(Number(value))) return "—";
+                return balanceFormatter.format(Number(value));
+            }
+
+            function render() {
+                body.innerHTML = "";
+                if (!rows.length) {
+                    body.innerHTML = '<tr class="empty"><td colspan="5">No ledger accounts found for this store.</td></tr>';
+                    return;
+                }
+                rows.forEach(account => {
+                    const tr = document.createElement("tr");
+                    tr.dataset.number = account.number;
+                    if (selected && selected.number === account.number) tr.classList.add("selected");
+                    [account.number, account.description, formatBalance(account.balance), account.category, account.store].forEach((value, index) => {
+                        const td = document.createElement("td");
+                        if (index === 2) td.className = "balance";
+                        td.textContent = value ?? ""; tr.appendChild(td);
+                    });
+                    tr.addEventListener("click", () => choose(account));
+                    tr.addEventListener("dblclick", () => { choose(account); confirmSelection(); });
+                    body.appendChild(tr);
+                });
+            }
+            function choose(account) {
+                selected = account; render();
+                status.textContent = `${account.number} — ${account.description}`;
+            }
+            async function load() {
+                const store = storeCode();
+                if (!store) {
+                    rows = []; selected = null; render(); count.textContent = "0 accounts";
+                    status.textContent = "Please select a store on the parent page before choosing an account.";
+                    return;
+                }
+                if (controller) controller.abort();
+                controller = new AbortController();
+                body.innerHTML = '<tr class="empty"><td colspan="5">Loading ledger accounts...</td></tr>';
+                try {
+                    const url = new URL(API_URL);
+                    url.searchParams.set("storeCode", store);
+                    url.searchParams.set("search", search.value.trim());
+                    const headers = API_HOST.getApiHeaders({
+                        Accept: "application/json"
+                    });
+                    const response = await window.backOfficeFetch(url, {
+                        method: "GET",
+                        headers,
+                        signal: controller.signal,
+                        cache: "no-store"
+                    });
+                    const result = await response.json();
+                    if (!response.ok || result.success !== true) throw new Error(result.message || `Request failed (${response.status}).`);
+                    rows = (result.data || []).map(x => ({
+                        number: String(x.number ?? x.Number ?? ""),
+                        description: String(x.description ?? x.Description ?? ""),
+                        category: String(x.category ?? x.Category ?? ""),
+                        balance: x.balance ?? x.Balance ?? null,
+                        store: String(x.store ?? x.Store ?? store)
+                    }));
+                    selected = rows[0] || null;
+                    count.textContent = `${rows.length} accounts`;
+                    render();
+                    status.textContent = rows.length ? "Select an account and press Enter or click Select Account." : "No ledger accounts found for this store.";
+                } catch (error) {
+                    if (error.name === "AbortError") return;
+                    rows = []; selected = null; render(); count.textContent = "0 accounts";
+                    status.textContent = error.message || "Unable to load ledger accounts. Check the API connection.";
+                    console.error("Ledger account lookup failed:", error);
+                }
+            }
+            function confirmSelection() {
+                if (!selected) { status.textContent = "Please select a ledger account."; return; }
+                const message = {
+                    type: "ledger-account-lookup:selected",
+                    target: lookupTarget,
+                    account: selected
+                };
+
+                if (lookupChannel) {
+                    lookupChannel.postMessage(message);
+                    lookupChannel.close();
+                    window.close();
+                    return;
+                }
+
+                const receiver = getReturnWindow();
+                if (receiver) {
+                    receiver.postMessage(message, "*");
+                    window.close();
+                } else {
+                    status.textContent = `Selected: ${selected.number}`;
+                }
+            }
+            search.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(load, 250); });
+            document.getElementById("selectButton").addEventListener("click", confirmSelection);
+            document.getElementById("cancelButton").addEventListener("click", closeLookup);
+            document.addEventListener("keydown", event => {
+                if (event.key === "Escape") closeLookup();
+                if (event.key === "Enter" && document.activeElement !== search) { event.preventDefault(); confirmSelection(); }
+            });
+            load();
+            search.focus();
+        })();</script>
+</body>
+</html>

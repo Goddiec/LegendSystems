@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#172b4d">
+    <title>Sales Workspace | Legend Systems</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy2: #243d63;
+            --gold: light-dark(var(--erp-warning-text), #c99535);
+            --bg: #f2f5f9;
+            --white: #fff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: light-dark(var(--erp-muted), #718096);
+            --green: #16845b;
+            --red: #c74755;
+            --purple: #7457c5;
+            --blue: #3976bd;
+            --shadow: 0 5px 18px rgba(23,43,77,.06)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            font: 13px "Segoe UI",Arial,sans-serif;
+            color: var(--text)
+        }
+
+        button, input, select, textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .app {
+            max-width: 1500px;
+            margin: auto;
+            padding: 18px
+        }
+
+        .header {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px 19px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 15px
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            margin-bottom: 4px
+        }
+
+        .header h1 {
+            font-size: 21px;
+            color: light-dark(var(--erp-text), var(--navy));
+            margin: 0
+        }
+
+        .sub {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 5px
+        }
+
+        .user {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: #f6f8fb;
+            border: 1px solid var(--border);
+            padding: 6px 10px;
+            border-radius: 10px
+        }
+
+        .avatar {
+            width: 34px;
+            height: 34px;
+            background: #e7edf6;
+            color: light-dark(var(--erp-text), var(--navy));
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 800
+        }
+
+        .user small {
+            display: block;
+            color: var(--muted);
+            margin-top: 2px
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 215px minmax(0,1fr);
+            gap: 15px
+        }
+
+        .side, .panel, .kpi {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            box-shadow: var(--shadow)
+        }
+
+        .side {
+            padding: 10px;
+            height: max-content;
+            position: sticky;
+            top: 12px
+        }
+
+        .nav-label {
+            font-size: 9px;
+            letter-spacing: 1px;
+            color: light-dark(var(--erp-muted), #9aa5b5);
+            font-weight: 800;
+            padding: 11px 9px 6px
+        }
+
+        .nav {
+            padding: 10px;
+            border-radius: 7px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            color: #536176;
+            font-weight: 650;
+            cursor: pointer;
+            margin: 2px 0
+        }
+
+            .nav:hover, .nav.active {
+                background: #edf2f8;
+                color: light-dark(var(--erp-text), var(--navy))
+            }
+
+            .nav.active {
+                border-left: 3px solid var(--gold);
+                padding-left: 7px
+            }
+
+            .nav .ico {
+                width: 18px;
+                text-align: center;
+                font-size: 15px
+            }
+
+        .content {
+            min-width: 0
+        }
+
+        .page {
+            display: none
+        }
+
+            .page.active {
+                display: block
+            }
+
+        .welcome {
+            background: linear-gradient(110deg,light-dark(var(--erp-surface), #172b4d),light-dark(var(--erp-surface-raised), #29466f));
+            border-radius: 11px;
+            color: light-dark(var(--erp-text), #fff);
+            padding: 17px 19px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 13px
+        }
+
+            .welcome h2 {
+                margin: 0 0 5px;
+                font-size: 17px
+            }
+
+            .welcome p {
+                margin: 0;
+                color: light-dark(var(--erp-muted), #d5deea);
+                font-size: 11px
+            }
+
+        .period {
+            background: #ffffff1c;
+            color: light-dark(var(--erp-text), #fff);
+            border: 1px solid #ffffff55;
+            border-radius: 7px;
+            padding: 7px 9px
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 10px;
+            margin-bottom: 13px
+        }
+
+        .kpi {
+            padding: 13px 14px
+        }
+
+        .kpi-label {
+            color: var(--muted);
+            font-size: 11px;
+            display: flex;
+            justify-content: space-between
+        }
+
+        .kpi strong {
+            display: block;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 22px;
+            margin-top: 8px
+        }
+
+        .kpi .delta {
+            font-size: 10px;
+            margin-top: 4px;
+            color: var(--green)
+        }
+
+            .kpi .delta.down {
+                color: var(--red)
+            }
+
+        .columns {
+            display: grid;
+            grid-template-columns: minmax(0,1.6fr) minmax(260px,1fr);
+            gap: 12px
+        }
+
+        .panel {
+            padding: 15px;
+            margin-bottom: 13px;
+            min-width: 0
+        }
+
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px
+        }
+
+        .panel h3 {
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 14px
+        }
+
+        .helper {
+            color: var(--muted);
+            font-size: 10px;
+            margin: 5px 0 0
+        }
+
+        .btn {
+            background: #fff;
+            border: 1px solid var(--border);
+            color: light-dark(var(--erp-text), var(--navy));
+            padding: 8px 11px;
+            border-radius: 7px;
+            font-weight: 700;
+            font-size: 11px
+        }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: light-dark(var(--erp-text), #fff)
+            }
+
+            .btn.gold {
+                background: var(--gold);
+                border-color: var(--gold);
+                color: light-dark(var(--erp-text), #fff)
+            }
+
+            .btn.sm {
+                padding: 6px 8px;
+                font-size: 10px
+            }
+
+            .btn:active {
+                transform: translateY(1px)
+            }
+
+        .chart-wrap {
+            height: 245px;
+            position: relative
+        }
+
+            .chart-wrap canvas {
+                width: 100%;
+                height: 100%;
+                display: block
+            }
+
+        .legend {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 7px
+        }
+
+        .dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 5px
+        }
+
+        .bar-list {
+            display: grid;
+            gap: 13px
+        }
+
+        .bar-row {
+            display: grid;
+            grid-template-columns: 82px 1fr 55px;
+            gap: 8px;
+            align-items: center;
+            font-size: 10px
+        }
+
+        .bar-track {
+            height: 8px;
+            background: #edf1f6;
+            border-radius: 10px;
+            overflow: hidden
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            background: var(--navy2)
+        }
+
+        .bar-value {
+            text-align: right;
+            font-weight: 700;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .table-wrap {
+            overflow: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 610px
+        }
+
+        th {
+            text-align: left;
+            background: #f5f7fa;
+            color: #657286;
+            font-size: 9px;
+            letter-spacing: .4px;
+            text-transform: uppercase;
+            padding: 10px 9px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        td {
+            padding: 10px 9px;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 11px
+        }
+
+        tr:last-child td {
+            border: 0
+        }
+
+        .badge {
+            display: inline-flex;
+            padding: 4px 8px;
+            border-radius: 20px;
+            background: #edf7f2;
+            color: var(--green);
+            font-size: 9px;
+            font-weight: 750;
+            white-space: nowrap
+        }
+
+            .badge.pending {
+                background: #fff4df;
+                color: #946a1e
+            }
+
+            .badge.draft {
+                background: light-dark(var(--erp-draft-surface), #edf3ff);
+                color: var(--blue)
+            }
+
+            .badge.expired {
+                background: #fff0f1;
+                color: var(--red)
+            }
+
+        .tabs {
+            display: flex;
+            gap: 3px;
+            border-bottom: 1px solid var(--border);
+            margin: -2px 0 13px;
+            overflow: auto
+        }
+
+        .tab {
+            border: 0;
+            background: none;
+            color: var(--muted);
+            padding: 9px 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            border-bottom: 2px solid transparent
+        }
+
+            .tab.active {
+                color: light-dark(var(--erp-text), var(--navy));
+                border-bottom-color: var(--gold)
+            }
+
+        .toolbar {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 12px
+        }
+
+            .toolbar input, .toolbar select, .field input, .field select, .field textarea {
+                border: 1px solid #d7dee8;
+                border-radius: 6px;
+                padding: 8px 9px;
+                min-height: 34px;
+                background: white;
+                color: var(--text);
+                outline: none
+            }
+
+            .toolbar input {
+                flex: 1;
+                min-width: 160px
+            }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 11px
+        }
+
+            .field label {
+                font-size: 11px;
+                color: #526176;
+                font-weight: 650
+            }
+
+            .field input, .field select, .field textarea {
+                width: 100%
+            }
+
+            .field textarea {
+                min-height: 70px;
+                resize: vertical
+            }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            border-top: 1px solid var(--border);
+            padding-top: 11px;
+            margin-top: 8px
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: var(--muted)
+        }
+
+        .customer-cards {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 10px
+        }
+
+        .customer {
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 12px
+        }
+
+            .customer b {
+                color: light-dark(var(--erp-text), var(--navy))
+            }
+
+            .customer p {
+                margin: 5px 0;
+                color: var(--muted);
+                font-size: 10px
+            }
+
+        .customer-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px
+        }
+
+        .commission-box {
+            background: #f7f9fc;
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 9px
+        }
+
+            .commission-box strong {
+                font-size: 21px;
+                color: light-dark(var(--erp-text), var(--navy));
+                display: block;
+                margin: 5px 0
+            }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .modal-bg {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #14243e88;
+            z-index: 10;
+            align-items: center;
+            justify-content: center;
+            padding: 15px
+        }
+
+        .modal {
+
+
+            overflow: auto;
+            background: #fff;
+            border-radius: 12px;
+            padding: 17px;
+            box-shadow: 0 20px 60px #0003
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 13px
+        }
+
+            .modal-head h3 {
+                margin: 0;
+                color: light-dark(var(--erp-text), var(--navy))
+            }
+
+        .x {
+            border: 0;
+            background: #f0f3f7;
+            border-radius: 6px;
+            padding: 6px 9px
+        }
+
+        .toast {
+            display: none;
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            background: var(--navy);
+            color: light-dark(var(--erp-text), #fff);
+            padding: 11px 15px;
+            border-radius: 8px;
+            z-index: 20
+        }
+
+        .mobile-nav {
+            display: none
+        }
+
+        .footer {
+            text-align: center;
+            color: light-dark(var(--erp-muted), #9aa5b5);
+            font-size: 10px;
+            padding: 9px
+        }
+
+        @media(max-width:950px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .side {
+                position: static;
+                display: flex;
+                overflow: auto;
+                gap: 3px;
+                padding: 6px
+            }
+
+            .nav-label {
+                display: none
+            }
+
+            .nav {
+                white-space: nowrap;
+                padding: 9px
+            }
+
+            .columns {
+                grid-template-columns: 1fr
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2,1fr)
+            }
+
+            .customer-cards {
+                grid-template-columns: repeat(2,1fr)
+            }
+        }
+
+        @media(max-width:600px) {
+            body {
+                font-size: 12px
+            }
+
+            .app {
+                padding: 9px 9px 75px
+            }
+
+            .header {
+                padding: 12px;
+                border-radius: 11px
+            }
+
+                .header h1 {
+                    font-size: 18px
+                }
+
+            .user {
+                padding: 5px
+            }
+
+                .user small {
+                    display: none
+                }
+
+            .side {
+                position: fixed;
+                z-index: 5;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                top: auto;
+                border-radius: 13px 13px 0 0;
+                border: 1px solid var(--border);
+                border-bottom: 0;
+                box-shadow: 0 -5px 20px #172b4d12;
+                justify-content: space-around;
+                padding: 5px 2px calc(5px + env(safe-area-inset-bottom));
+                gap: 0
+            }
+
+            .nav {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+                font-size: 9px;
+                padding: 6px 5px;
+                margin: 0;
+                min-width: 0;
+                flex: 1;
+                text-align: center
+            }
+
+                .nav.active {
+                    border-left: 0;
+                    border-top: 2px solid var(--gold);
+                    padding-top: 4px
+                }
+
+                .nav .ico {
+                    font-size: 17px
+                }
+
+            .welcome {
+                padding: 14px;
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+                .welcome h2 {
+                    font-size: 16px
+                }
+
+            .kpis {
+                gap: 7px
+            }
+
+            .kpi {
+                padding: 10px
+            }
+
+                .kpi strong {
+                    font-size: 19px
+                }
+
+            .panel {
+                padding: 12px
+            }
+
+            .panel-head {
+                align-items: flex-start
+            }
+
+            .chart-wrap {
+                height: 215px
+            }
+
+            .customer-cards {
+                grid-template-columns: 1fr
+            }
+
+            .grid2 {
+                grid-template-columns: 1fr;
+                gap: 0
+            }
+
+            .toolbar input {
+                min-width: 100%;
+                width: 100%
+            }
+
+            .toolbar select {
+                flex: 1;
+                min-width: 0
+            }
+
+            .btn {
+                padding: 8px 9px
+            }
+
+            .modal {
+                padding: 14px
+            }
+
+            .hide-mobile {
+                display: none
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header"><div><div class="eyebrow">BackOffice · Sales & CRM</div><h1>My Sales Workspace</h1><div class="sub">Customers, quotations, sales performance and commission.</div></div><div class="user"><div class="avatar">JD</div><div><b>Jordan Demo</b><small>Sales Representative</small></div></div></header>
+        <div class="layout">
+            <aside class="side">
+                <div class="nav active" data-page="dashboard" onclick="showPage('dashboard')"><span class="ico">⌂</span>Overview</div>
+                <div class="nav" data-page="customers" onclick="showPage('customers')"><span class="ico">♙</span>Customers</div>
+                <div class="nav" data-page="quotations" onclick="showPage('quotations')"><span class="ico">▤</span>Quotes</div>
+                <div class="nav" data-page="sales" onclick="showPage('sales')"><span class="ico">▣</span>Sales</div>
+                <div class="nav" data-page="commission" onclick="showPage('commission')"><span class="ico">R</span>Commission</div>
+            </aside>
+            <main class="content">
+                <section class="page active" id="dashboard">
+                    <div class="welcome"><div><h2>Good morning, Jordan</h2><p>Here is your sales performance and activity at a glance.</p></div><select class="period" id="periodSelect" onchange="changePeriod()"><option value="month">This month</option><option value="quarter">This quarter</option><option value="year">This year</option></select></div>
+                    <div class="kpis">
+                        <div class="kpi"><div class="kpi-label">Sales this month <span>↗</span></div><strong id="salesKpi">R 248,650</strong><div class="delta" id="salesDelta">↑ 18.4% vs last month</div></div>
+                        <div class="kpi"><div class="kpi-label">Last month sales <span>◷</span></div><strong>R 209,900</strong><div class="delta">Previous period</div></div>
+                        <div class="kpi"><div class="kpi-label">Commission earned <span>R</span></div><strong id="commissionKpi">R 12,432.50</strong><div class="delta">Estimated · subject to approval</div></div>
+                        <div class="kpi"><div class="kpi-label">Open quotations <span>▤</span></div><strong id="quoteKpi">8</strong><div class="delta">R 186,400 potential value</div></div>
+                    </div>
+                    <div class="columns">
+                        <div class="panel"><div class="panel-head"><div><h3>Sales performance</h3><p class="helper">Last month compared with this month · daily sales</p></div><span class="badge">+18.4%</span></div><div class="chart-wrap"><canvas id="salesChart" aria-label="Sales comparison chart"></canvas></div><div class="legend"><span><i class="dot" style="background:#aebbd0"></i>Last month</span><span><i class="dot" style="background:#243d63"></i>This month</span></div></div>
+                        <div class="panel"><div class="panel-head"><div><h3>Sales by product group</h3><p class="helper">Contribution to this month's sales</p></div></div><div class="bar-list"><div class="bar-row"><span>Hardware</span><div class="bar-track"><div class="bar-fill" style="width:82%"></div></div><span class="bar-value">R 92k</span></div><div class="bar-row"><span>Drywall</span><div class="bar-track"><div class="bar-fill" style="width:66%;background:#3976bd"></div></div><span class="bar-value">R 74k</span></div><div class="bar-row"><span>Ceilings</span><div class="bar-track"><div class="bar-fill" style="width:44%;background:#c99535"></div></div><span class="bar-value">R 49k</span></div><div class="bar-row"><span>Other</span><div class="bar-track"><div class="bar-fill" style="width:30%;background:#7457c5"></div></div><span class="bar-value">R 33k</span></div></div><div class="commission-box" style="margin-top:18px"><span class="muted">Commission rate (illustrative)</span><strong>5.0%</strong><span class="muted">Calculated on eligible sales, according to company policy.</span></div></div>
+                    </div>
+                    <div class="columns">
+                        <div class="panel"><div class="panel-head"><div><h3>Recent sales</h3><p class="helper">Latest invoices attributed to you</p></div><button class="btn sm" onclick="showPage('sales')">View all</button></div><div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody><tr><td>INV-10482</td><td>Mavambo Hardware</td><td>08 Nov</td><td>R 18,450</td><td><span class="badge">Posted</span></td></tr><tr><td>INV-10471</td><td>BuildPro Supplies</td><td>07 Nov</td><td>R 32,800</td><td><span class="badge">Posted</span></td></tr><tr><td>INV-10455</td><td>City Projects</td><td>05 Nov</td><td>R 9,600</td><td><span class="badge pending">Part paid</span></td></tr></tbody></table></div></div>
+                        <div class="panel"><div class="panel-head"><div><h3>Follow-ups</h3><p class="helper">Things that need your attention</p></div></div><div class="request-line"><b>BuildPro Supplies</b><p class="helper">Quotation QT-00218 expires tomorrow.</p></div><hr style="border:0;border-top:1px solid var(--border);margin:12px 0"><div><b>City Projects</b><p class="helper">Follow up on quotation QT-00212.</p></div><hr style="border:0;border-top:1px solid var(--border);margin:12px 0"><div><b>New customer lead</b><p class="helper">Contact Westside Contractors.</p></div></div>
+                    </div>
+                </section>
+
+                <section class="page" id="customers">
+                    <div class="panel">
+                        <div class="panel-head"><div><h3>My customers</h3><p class="helper">Customers assigned to your sales profile.</p></div><button class="btn primary" onclick="openCustomer()">＋ Add customer</button></div>
+                        <div class="toolbar"><input id="customerSearch" placeholder="Search customer name, code or contact..." oninput="renderCustomers()"><select id="customerFilter" onchange="renderCustomers()"><option value="">All customers</option><option>Active</option><option>Prospect</option><option>On hold</option></select></div>
+                        <div class="customer-cards" id="customerCards"></div>
+                    </div>
+                </section>
+
+                <section class="page" id="quotations">
+                    <div class="panel">
+                        <div class="panel-head"><div><h3>My quotations</h3><p class="helper">Create quotations and monitor their progress.</p></div><button class="btn primary" onclick="openQuote()">＋ New quotation</button></div>
+                        <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="kpi"><div class="kpi-label">Open quotes</div><strong>8</strong></div><div class="kpi"><div class="kpi-label">Quoted value</div><strong>R 186k</strong></div><div class="kpi"><div class="kpi-label">Won this month</div><strong>5</strong></div></div>
+                        <div class="toolbar"><input id="quoteSearch" placeholder="Search quotation or customer..." oninput="renderQuotes()"><select id="quoteFilter" onchange="renderQuotes()"><option value="">All statuses</option><option>Draft</option><option>Sent</option><option>Accepted</option><option>Expired</option></select></div>
+                        <div class="table-wrap"><table><thead><tr><th>Quote no.</th><th>Customer</th><th>Date</th><th>Valid until</th><th>Total</th><th>Status</th><th>Action</th></tr></thead><tbody id="quoteRows"></tbody></table></div>
+                    </div>
+                </section>
+
+                <section class="page" id="sales">
+                    <div class="panel">
+                        <div class="panel-head"><div><h3>My sales</h3><p class="helper">Invoices and sales transactions assigned to you.</p></div></div>
+                        <div class="kpis" style="grid-template-columns:repeat(3,1fr)"><div class="kpi"><div class="kpi-label">Invoices this month</div><strong>24</strong></div><div class="kpi"><div class="kpi-label">Total sales</div><strong>R 248k</strong></div><div class="kpi"><div class="kpi-label">Average invoice</div><strong>R 10.3k</strong></div></div>
+                        <div class="toolbar"><input id="salesSearch" placeholder="Search invoice or customer..." oninput="renderSales()"><select id="salesStatus" onchange="renderSales()"><option value="">All statuses</option><option>Posted</option><option>Part paid</option><option>Paid</option><option>Cancelled</option></select></div>
+                        <div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Invoice date</th><th>Due date</th><th>Total</th><th>Outstanding</th><th>Status</th></tr></thead><tbody id="salesRows"></tbody></table></div>
+                    </div>
+                </section>
+
+                <section class="page" id="commission">
+                    <div class="panel">
+                        <div class="panel-head"><div><h3>My commission</h3><p class="helper">Commission summary and transaction-level breakdown.</p></div><button class="btn" onclick="toast('Commission statement export is a prototype action.')">↓ Statement</button></div>
+                        <div class="kpis"><div class="kpi"><div class="kpi-label">Earned this month</div><strong>R 12,432</strong><div class="delta">Estimated</div></div><div class="kpi"><div class="kpi-label">Pending approval</div><strong>R 3,250</strong></div><div class="kpi"><div class="kpi-label">Approved</div><strong>R 9,182</strong></div><div class="kpi"><div class="kpi-label">Paid this month</div><strong>R 6,400</strong></div></div>
+                        <div class="notice" style="background:#f5f7fa;border:1px solid var(--border);padding:11px;border-radius:8px;margin-bottom:13px;color:var(--muted);font-size:11px">Commission shown here is illustrative. Actual commission depends on the employer's commission rules, eligible products, invoice payment status, returns, credit notes and approval.</div>
+                        <div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Sale value</th><th>Rate</th><th>Commission</th><th>Status</th></tr></thead><tbody><tr><td>INV-10482</td><td>Mavambo Hardware</td><td>R 18,450</td><td>5%</td><td>R 922.50</td><td><span class="badge">Approved</span></td></tr><tr><td>INV-10471</td><td>BuildPro Supplies</td><td>R 32,800</td><td>5%</td><td>R 1,640</td><td><span class="badge pending">Pending</span></td></tr><tr><td>INV-10455</td><td>City Projects</td><td>R 9,600</td><td>5%</td><td>R 480</td><td><span class="badge pending">Pending</span></td></tr></tbody></table></div>
+                    </div>
+                </section>
+                <div class="footer">Sales Workspace · Legend Systems mobile-first prototype · Sample data only</div>
+            </main>
+        </div>
+    </div>
+
+    <div class="modal-bg" id="modalBg"><div class="modal erp-modal"><div class="modal-head"><h3 id="modalTitle">New record</h3><button class="x" onclick="closeModal()">✕</button></div><div id="modalContent"></div></div></div>
+    <div class="toast" id="toast"></div>
+    <script>const customers=[
+ {code:'CUS-0012',name:'Mavambo Hardware',contact:'Tendai Moyo',phone:'011 555 0142',email:'orders@mavambo.example',status:'Active',sales:86450},
+ {code:'CUS-0018',name:'BuildPro Supplies',contact:'Sarah Nkosi',phone:'012 555 0198',email:'sales@buildpro.example',status:'Active',sales:72300},
+ {code:'CUS-0024',name:'City Projects',contact:'Thabo Dlamini',phone:'010 555 0177',email:'accounts@cityprojects.example',status:'Active',sales:45900},
+ {code:'LEAD-0031',name:'Westside Contractors',contact:'Peter Molefe',phone:'082 555 0134',email:'peter@example.test',status:'Prospect',sales:0},
+ {code:'CUS-0030',name:'Northview Trading',contact:'Lerato Khumalo',phone:'011 555 0102',email:'info@northview.example',status:'On hold',sales:12000}
+];
+let quotes=[
+ {no:'QT-00218',customer:'BuildPro Supplies',date:'08 Nov 2026',valid:'10 Nov 2026',total:42800,status:'Sent'},
+ {no:'QT-00212',customer:'City Projects',date:'06 Nov 2026',valid:'20 Nov 2026',total:28600,status:'Sent'},
+ {no:'QT-00209',customer:'Mavambo Hardware',date:'04 Nov 2026',valid:'18 Nov 2026',total:18500,status:'Accepted'},
+ {no:'QT-00203',customer:'Westside Contractors',date:'01 Nov 2026',valid:'08 Nov 2026',total:12600,status:'Expired'},
+ {no:'QT-00198',customer:'Northview Trading',date:'28 Oct 2026',valid:'12 Nov 2026',total:21400,status:'Draft'}
+];
+const sales=[
+ {no:'INV-10482',customer:'Mavambo Hardware',date:'08 Nov 2026',due:'08 Dec 2026',total:18450,out:0,status:'Paid'},
+ {no:'INV-10471',customer:'BuildPro Supplies',date:'07 Nov 2026',due:'07 Dec 2026',total:32800,out:12000,status:'Part paid'},
+ {no:'INV-10455',customer:'City Projects',date:'05 Nov 2026',due:'05 Dec 2026',total:9600,out:9600,status:'Posted'},
+ {no:'INV-10421',customer:'Northview Trading',date:'02 Nov 2026',due:'02 Dec 2026',total:14750,out:0,status:'Paid'},
+ {no:'INV-10398',customer:'Mavambo Hardware',date:'30 Oct 2026',due:'29 Nov 2026',total:22100,out:0,status:'Paid'}
+];
+function money(v){return 'R '+Number(v).toLocaleString('en-ZA',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='dashboard')drawChart()}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)}
+function openModal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalContent').innerHTML=html;document.getElementById('modalBg').style.display='flex'}
+function closeModal(){document.getElementById('modalBg').style.display='none'}
+function renderCustomers(){let q=document.getElementById('customerSearch').value.toLowerCase(),f=document.getElementById('customerFilter').value;let arr=customers.filter(c=>(!f||c.status===f)&&[c.name,c.code,c.contact].join(' ').toLowerCase().includes(q));document.getElementById('customerCards').innerHTML=arr.length?arr.map(c=>`<div class="customer"><div style="display:flex;justify-content:space-between;gap:8px"><b>${c.name}</b><span class="badge ${c.status==='Prospect'?'draft':c.status==='On hold'?'expired':''}">${c.status}</span></div><p>${c.code} · ${c.contact}</p><p>☎ ${c.phone}</p><p>✉ ${c.email}</p><div class="customer-foot"><span class="muted">Sales to date</span><b>${money(c.sales)}</b></div><div style="margin-top:10px"><button class="btn sm" onclick="toast('Customer profile is a prototype action.')">View profile</button> <button class="btn sm" onclick="toast('Contact action is a prototype action.')">Contact</button></div></div>`).join(''):'<div class="empty">No customers found.</div>'}
+function renderQuotes(){let q=document.getElementById('quoteSearch').value.toLowerCase(),f=document.getElementById('quoteFilter').value;let arr=quotes.filter(x=>(!f||x.status===f)&&[x.no,x.customer].join(' ').toLowerCase().includes(q));document.getElementById('quoteRows').innerHTML=arr.length?arr.map(x=>`<tr><td><b>${x.no}</b></td><td>${x.customer}</td><td>${x.date}</td><td>${x.valid}</td><td>${money(x.total)}</td><td><span class="badge ${x.status==='Draft'?'draft':x.status==='Expired'?'expired':x.status==='Sent'?'pending':''}">${x.status}</span></td><td><button class="btn sm" onclick="toast('Quotation ${x.no} selected.')">Open</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No quotations found.</td></tr>'}
+function renderSales(){let q=document.getElementById('salesSearch').value.toLowerCase(),f=document.getElementById('salesStatus').value;let arr=sales.filter(x=>(!f||x.status===f)&&[x.no,x.customer].join(' ').toLowerCase().includes(q));document.getElementById('salesRows').innerHTML=arr.length?arr.map(x=>`<tr><td><b>${x.no}</b></td><td>${x.customer}</td><td>${x.date}</td><td>${x.due}</td><td>${money(x.total)}</td><td>${money(x.out)}</td><td><span class="badge ${x.status==='Posted'?'pending':''}">${x.status}</span></td></tr>`).join(''):'<tr><td colspan="7" class="empty">No sales found.</td></tr>'}
+function openCustomer(){openModal('Add customer',`<form onsubmit="saveCustomer(event)"><div class="grid2"><div class="field"><label>Customer name *</label><input name="name" required></div><div class="field"><label>Contact person</label><input name="contact"></div><div class="field"><label>Phone</label><input name="phone"></div><div class="field"><label>Email</label><input name="email" type="email"></div><div class="field"><label>Customer type</label><select name="status"><option>Prospect</option><option>Active</option></select></div></div><div class="form-actions"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">Save customer</button></div></form>`)}
+function saveCustomer(e){e.preventDefault();let d=Object.fromEntries(new FormData(e.target));customers.unshift({code:'LEAD-'+String(32+customers.length).padStart(4,'0'),name:d.name,contact:d.contact,phone:d.phone,email:d.email,status:d.status,sales:0});renderCustomers();closeModal();toast('Customer added to your workspace.')}
+function openQuote(){let opts=customers.map(c=>`<option>${c.name}</option>`).join('');openModal('Create quotation',`<form onsubmit="saveQuote(event)"><div class="grid2"><div class="field"><label>Customer *</label><select name="customer" required>${opts}</select></div><div class="field"><label>Quotation date</label><input type="date" name="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Valid until *</label><input type="date" name="valid" required></div><div class="field"><label>Quotation total (ZAR) *</label><input type="number" name="total" min=".01" step=".01" required></div></div><div class="field"><label>Description / notes</label><textarea name="notes" placeholder="Quotation notes..."></textarea></div><div class="form-actions"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button class="btn primary">Save draft</button></div></form>`)}
+function saveQuote(e){e.preventDefault();let d=Object.fromEntries(new FormData(e.target));quotes.unshift({no:'QT-'+String(219+quotes.length).padStart(5,'0'),customer:d.customer,date:d.date?new Date(d.date).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Today',valid:new Date(d.valid).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}),total:Number(d.total),status:'Draft'});renderQuotes();closeModal();toast('Quotation saved as draft.')}
+function changePeriod(){toast('Dashboard period selector is a visual prototype; live period data will come from ApexAPI.')}
+function drawChart(){const canvas=document.getElementById('salesChart');if(!canvas)return;const rect=canvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;canvas.width=Math.max(1,rect.width*dpr);canvas.height=Math.max(1,rect.height*dpr);const c=canvas.getContext('2d');c.scale(dpr,dpr);const w=rect.width,h=rect.height;const left=42,right=12,top=14,bottom=28,plotW=w-left-right,plotH=h-top-bottom;const a=[12,18,14,23,19,28,22,25,17,30,27,33],b=[15,21,18,26,24,32,29,35,31,39,34,43];const max=48; c.font='10px Segoe UI';c.fillStyle='#718096';c.strokeStyle='#e8edf3';c.lineWidth=1;for(let i=0;i<=4;i++){let y=top+plotH*i/4;c.beginPath();c.moveTo(left,y);c.lineTo(w-right,y);c.stroke();c.fillText((max-i*12)+'k',4,y+3)}const group=plotW/a.length,barW=Math.min(10,group*.27);for(let i=0;i<a.length;i++){let x=left+group*i+group*.18;let ha=a[i]/max*plotH,hb=b[i]/max*plotH;c.fillStyle='#aebbd0';c.fillRect(x,top+plotH-ha,barW,ha);c.fillStyle='#243d63';c.fillRect(x+barW+3,top+plotH-hb,barW,hb);if(i%2===0){c.fillStyle='#718096';c.fillText(String(i+1),x+1,h-8)}}}
+window.addEventListener('resize',()=>{if(document.getElementById('dashboard').classList.contains('active'))drawChart()});
+renderCustomers();renderQuotes();renderSales();drawChart();</script>
+</body>
+</html>

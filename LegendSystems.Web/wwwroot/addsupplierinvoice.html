@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legend Systems ERP | Add Supplier Invoice</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy2: #243d63;
+            --gold: #c99535;
+            --page: #f2f5f9;
+            --surface: #fff;
+            --soft: #f8fafc;
+            --border: #e2e8f0;
+            --muted: #718096;
+            --green: #16845b;
+            --green-bg: #eaf8f1;
+            --red: #c74755;
+            --purple: #7656c9;
+            --shadow: 0 8px 26px rgba(22,39,66,.07);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            font: 13px "Segoe UI",Arial,sans-serif;
+            color: light-dark(var(--erp-text), var(--navy));
+            background: var(--page)
+        }
+
+        button, input, textarea {
+            font: inherit
+        }
+
+        .shell {
+            max-width: 1180px;
+            margin: 24px auto;
+            padding: 0 20px
+        }
+
+        .window {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden
+        }
+
+        .topline {
+            height: 5px;
+            background: linear-gradient(90deg,var(--gold),#e7c77f 45%,#dce5f2)
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 22px 26px 18px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 6px
+        }
+
+        h1 {
+            font-size: 22px;
+            line-height: 1.2;
+            margin: 0;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 800
+        }
+
+        .subtitle {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 12px
+        }
+
+        .store-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #f1f5fb;
+            border: 1px solid #dce5f1;
+            color: var(--navy2);
+            border-radius: 20px;
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green)
+        }
+
+        .content {
+            padding: 22px 26px 24px
+        }
+
+        .section {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            background: #fff;
+            margin-bottom: 16px
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #edf1f6
+        }
+
+        .section-icon {
+            width: 30px;
+            height: 30px;
+            display: grid;
+            place-items: center;
+            border-radius: 9px;
+            background: #f7f0e2;
+            color: #986b1e;
+            font-size: 15px;
+            font-weight: 800
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: light-dark(var(--erp-text), var(--navy))
+        }
+
+        .section-note {
+            margin-left: auto;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 18px
+        }
+
+        .field {
+            min-width: 0
+        }
+
+        label {
+            display: block;
+            margin: 0 0 6px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #43516a
+        }
+
+        .control {
+            position: relative;
+            display: flex;
+            align-items: center
+        }
+
+        input, textarea {
+            width: 100%;
+            height: 40px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background: #fff;
+            color: #24334c;
+            padding: 8px 11px;
+            outline: none;
+            transition: border .15s,box-shadow .15s
+        }
+
+            input:focus, textarea:focus {
+                border-color: #8b75d7;
+                box-shadow: 0 0 0 3px rgba(118,86,201,.11)
+            }
+
+            input[readonly] {
+                background: #f7f9fc;
+                color: #607089
+            }
+
+        .lookup {
+            height: 40px;
+            min-width: 42px;
+            margin-left: 7px;
+            border: 1px solid #d7def0;
+            border-radius: 8px;
+            background: #f5f7fc;
+            color: var(--navy2);
+            cursor: pointer;
+            font-size: 17px
+        }
+
+            .lookup:hover {
+                background: #edf1fa;
+                border-color: #b9c6dc
+            }
+
+        .help {
+            font-size: 10px;
+            color: #8994a6;
+            margin-top: 5px
+        }
+
+        .amount-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 14px
+        }
+
+        .amount-card {
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--soft)
+        }
+
+            .amount-card label {
+                color: var(--muted);
+                font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: .5px
+            }
+
+            .amount-card input {
+                font-size: 15px;
+                font-weight: 700
+            }
+
+        .balance-card {
+            background: #f2fbf6;
+            border-color: #cfe9da
+        }
+
+            .balance-card .balance-value {
+                font-size: 21px;
+                font-weight: 800;
+                color: var(--green);
+                padding: 7px 0 2px
+            }
+
+        .footer {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 16px 26px;
+            background: #fbfcfe;
+            border-top: 1px solid var(--border)
+        }
+
+        .footer-note {
+            color: var(--muted);
+            font-size: 11px;
+            margin-right: auto
+        }
+
+        .btn {
+            height: 38px;
+            padding: 0 17px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--navy2);
+            font-weight: 700;
+            cursor: pointer
+        }
+
+            .btn:hover {
+                background: #f5f7fb
+            }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: #fff
+            }
+
+                .btn.primary:hover {
+                    background: #243d63
+                }
+
+            .btn.cancel {
+                color: var(--red);
+                border-color: #f1cbd1;
+                background: #fff8f8
+            }
+
+            .btn:disabled {
+                opacity: .55;
+                cursor: not-allowed
+            }
+
+        .status {
+            font-size: 11px;
+            color: var(--muted);
+            min-height: 16px;
+            margin-top: 10px
+        }
+
+        @media(max-width:760px) {
+            .shell {
+                margin: 0;
+                padding: 0
+            }
+
+            .window {
+                border-radius: 0;
+                min-height: 100vh
+            }
+
+            .header, .content {
+                padding: 17px
+            }
+
+            .grid {
+                grid-template-columns: 1fr
+            }
+
+            .amount-grid {
+                grid-template-columns: 1fr
+            }
+
+            .section-note {
+                display: none
+            }
+
+            .footer {
+                padding: 14px 17px;
+                flex-wrap: wrap
+            }
+
+            .footer-note {
+                flex-basis: 100%;
+                order: 3
+            }
+
+            .btn {
+                flex: 1
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+</head>
+<body>
+    <div class="shell">
+        <main class="window">
+            <div class="topline"></div>
+            <header class="header">
+                <div>
+                    <div class="eyebrow">Finance Management · Accounts Payable</div>
+                    <h1>Add Supplier Invoice</h1>
+                    <p class="subtitle">Capture supplier invoice details and allocate the invoice to the selected store.</p>
+                </div>
+                <div class="store-chip"><span class="dot"></span><span id="storeLabel">Store not selected</span></div>
+            </header>
+            <div class="content">
+                <section class="section">
+                    <div class="section-head"><div class="section-icon">01</div><div class="section-title">Supplier &amp; invoice details</div><div class="section-note">Enter the supplier's invoice information</div></div>
+                    <div class="grid">
+                        <div class="field">
+                            <label for="supplierCode">Supplier Code *</label>
+                            <div class="control"><input id="supplierCode" autocomplete="off" placeholder="Enter supplier code"><button class="lookup" type="button" id="supplierLookup" title="Find supplier" aria-label="Find supplier">⌕</button></div>
+                            <div class="help">Use the lookup to find a supplier by code or name.</div>
+                        </div>
+                        <div class="field"><label for="supplierName">Supplier Name</label><input id="supplierName" placeholder="Supplier name" readonly></div>
+                        <div class="field"><label for="invoiceNumber">Invoice Number *</label><input id="invoiceNumber" maxlength="60" placeholder="Supplier invoice number"></div>
+                        <div class="field"><label for="reference">Purchase Order / Reference</label><input id="reference" maxlength="100" placeholder="Purchase order, GRV or reference"></div>
+                        <div class="field"><label for="invoiceDate">Invoice Date *</label><input id="invoiceDate" type="date"></div>
+                        <div class="field"><label for="dueDate">Due Date *</label><input id="dueDate" type="date"></div>
+                    </div>
+                </section>
+                <section class="section">
+                    <div class="section-head"><div class="section-icon">02</div><div class="section-title">Invoice amounts</div><div class="section-note">Values are in South African Rand (ZAR)</div></div>
+                    <div class="amount-grid">
+                        <div class="amount-card"><label for="invoiceAmount">Invoice Amount (Incl. VAT) *</label><input id="invoiceAmount" type="number" min="0.01" step="0.01" value="0.00"></div>
+                        <div class="amount-card"><label for="amountPaid">Amount Paid</label><input id="amountPaid" type="number" min="0" step="0.01" value="0.00"></div>
+                        <div class="amount-card balance-card"><label>Outstanding Balance</label><div class="balance-value" id="outstanding">R 0.00</div><div class="help">Calculated automatically</div></div>
+                    </div>
+                    <div class="status" id="formStatus" role="status"></div>
+                </section>
+            </div>
+            <footer class="footer">
+                <span class="footer-note">Fields marked * are required. Please verify invoice details before saving.</span>
+                <button class="btn cancel" type="button" id="cancelBtn">Cancel</button>
+                <button class="btn primary" type="button" id="saveBtn">Add Invoice</button>
+            </footer>
+        </main>
+    </div>
+    <script>
+    (() => {
+            const $ = id => document.getElementById(id);
+
+            // Use the parent BackOffice shell's central API configuration.
+            // This page currently has no connected supplier lookup or invoice-save endpoints,
+            // but every API call added here should use apiRequest() below.
+            const API_HOST = window.parent && window.parent !== window ? window.parent : window;
+            if (typeof API_HOST.apiUrl !== "function" ||
+                typeof API_HOST.getApiHeaders !== "function") {
+                console.error("Central API configuration is unavailable. Ensure api-config.js is loaded by the BackOffice shell.");
+            }
+            const API_BASE_URL = typeof API_HOST.apiUrl === "function"
+                ? API_HOST.apiUrl("api").replace(/\/+$/, "")
+                : "";
+
+            async function apiRequest(endpoint, options = {}) {
+                if (!API_BASE_URL || typeof API_HOST.getApiHeaders !== "function") {
+                    throw new Error("Central API configuration is unavailable. Please reload BackOffice.");
+                }
+
+                const url = String(endpoint).startsWith("http://") || String(endpoint).startsWith("https://")
+                    ? endpoint
+                    : `${API_BASE_URL}/${String(endpoint).replace(/^\/+/, "")}`;
+
+                const headers = API_HOST.getApiHeaders({
+                    Accept: "application/json",
+                    ...(options.body && !(options.body instanceof FormData)
+                        ? { "Content-Type": "application/json" }
+                        : {}),
+                    ...(options.headers || {})
+                });
+
+                const response = await window.backOfficeFetch(url, {
+                    ...options,
+                    headers,
+                    cache: options.cache || "no-store"
+                });
+
+                const raw = await response.text();
+                let result = {};
+                if (raw) {
+                    try { result = JSON.parse(raw); }
+                    catch { result = { message: raw }; }
+                }
+
+                if (response.status === 401) throw new Error("Your login session has expired. Please sign in again.");
+                if (response.status === 403) throw new Error(result.message || "You do not have permission to perform this action.");
+                if (!response.ok) throw new Error(result.message || `API returned HTTP ${response.status}.`);
+                return result;
+            }
+            const params = new URLSearchParams(location.search);
+            const store = (params.get('store') || '').trim().substring(0, 3);
+            $('storeLabel').textContent = store ? `Store ${store}` : 'Store not selected';
+            const today = new Date();
+            const dateValue = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            $('invoiceDate').value = dateValue(today);
+            const due = new Date(today); due.setDate(due.getDate() + 30);
+            $('dueDate').value = dateValue(due);
+
+            function money(n) { return 'R ' + Number(n || 0).toLocaleString('en-ZA', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+            function updateBalance() {
+                const amount = Number($('invoiceAmount').value) || 0;
+                const paid = Number($('amountPaid').value) || 0;
+                $('outstanding').textContent = money(amount - paid);
+            }
+            ['invoiceAmount', 'amountPaid'].forEach(id => $(id).addEventListener('input', updateBalance));
+            updateBalance();
+
+            $('cancelBtn').addEventListener('click', () => {
+                if (history.length > 1) history.back();
+                else location.href = `accountspayable.html?store=${encodeURIComponent(store)}`;
+            });
+
+            $('supplierLookup').addEventListener('click', () => {
+                $('formStatus').textContent = 'Supplier lookup will be connected to the supplier API.';
+                $('supplierCode').focus();
+            });
+
+            $('supplierCode').addEventListener('change', () => {
+                // Supplier validation/name resolution will be wired to the supplier lookup API.
+                $('supplierName').value = '';
+            });
+
+            $('saveBtn').addEventListener('click', () => {
+                const code = $('supplierCode').value.trim();
+                const invoice = $('invoiceNumber').value.trim();
+                const date = $('invoiceDate').value;
+                const dueDate = $('dueDate').value;
+                const amount = Number($('invoiceAmount').value);
+                const paid = Number($('amountPaid').value) || 0;
+                if (!store) return $('formStatus').textContent = 'No store was supplied. Return to Accounts Payable and select a store.';
+                if (!code || !invoice || !date || !dueDate || !(amount > 0))
+                    return $('formStatus').textContent = 'Please complete supplier code, invoice number, invoice date, due date and a valid invoice amount.';
+                if (dueDate < date) return $('formStatus').textContent = 'Due date cannot be earlier than invoice date.';
+                if (paid < 0 || paid > amount) return $('formStatus').textContent = 'Amount paid must be between zero and the invoice amount.';
+                $('formStatus').textContent = 'The form is validated. The invoice-save API has not yet been connected.';
+            });
+        })();</script>
+</body>
+</html>

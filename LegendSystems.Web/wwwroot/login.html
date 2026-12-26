@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legend Systems ERP | Sign In</title>
+    <script src="/js/api-config.js?v=legend-local-routing-1"></script>
+    <style>
+        :root {
+            --navy: #18181B;
+            --navy2: #27272A;
+            --gold: #9333EA;
+            --gold2: #C4B5FD;
+            --muted: #748096;
+            --green: #10b981
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            font-family: "Segoe UI",Arial,sans-serif;
+            color: #17243b
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            background: radial-gradient(circle at 15% 15%,#263b60 0,transparent 35%),radial-gradient(circle at 85% 85%,#263b60 0,transparent 35%),var(--navy)
+        }
+
+        .login-shell {
+            width: 850px;
+            height: 556px;
+            min-height: 556px;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 18px;
+            background: #fff;
+            box-shadow: 0 24px 70px rgba(0,0,0,.28)
+        }
+
+        .brand-panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 36px;
+            background: linear-gradient(145deg,#18181B,#111113);
+            color: #fff;
+            overflow: hidden
+        }
+
+            .brand-panel:before, .brand-panel:after {
+                content: "";
+                position: absolute;
+                border: 1px solid rgba(147,51,234,.22);
+                border-radius: 50%;
+                width: 360px;
+                height: 360px;
+                right: -180px;
+                bottom: -190px
+            }
+
+            .brand-panel:after {
+                width: 260px;
+                height: 260px;
+                right: -130px;
+                bottom: -140px;
+                border-color: rgba(255,255,255,.12)
+            }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            position: relative;
+            z-index: 1
+        }
+
+        .brand-mark {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            border: 1.5px solid var(--gold);
+            border-radius: 50%;
+            color: var(--gold);
+            font-size: 25px;
+            font-weight: 800
+        }
+
+        .brand-name {
+            font-size: 13px;
+            font-weight: 850;
+            letter-spacing: 2px;
+            color: var(--gold2)
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: #dce4f1;
+            margin-top: 3px
+        }
+
+        .welcome {
+            position: relative;
+            z-index: 1;
+            max-width: 390px;
+            margin-top: 20px
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2.1px;
+            color: var(--gold2);
+            text-transform: uppercase
+        }
+
+        .welcome h1 {
+            font-size: 31px;
+            line-height: 1.18;
+            margin: 9px 0 12px;
+            color: #fff
+        }
+
+        .welcome p {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #c4cede;
+            margin: 0
+        }
+
+        .brand-footer {
+            position: relative;
+            z-index: 1;
+            color: #91a0b7;
+            font-size: 10px
+        }
+
+        .form-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 45px
+        }
+
+        .form-inner {
+            width: 100%;
+            max-width: 312px
+        }
+
+        .form-heading {
+            margin-bottom: 25px
+        }
+
+            .form-heading .eyebrow {
+                color: #a8751d
+            }
+
+            .form-heading h2 {
+                font-size: 26px;
+                margin: 8px 0 6px;
+                color: light-dark(var(--erp-text), var(--navy))
+            }
+
+            .form-heading p {
+                font-size: 11px;
+                color: var(--muted);
+                margin: 0;
+                line-height: 1.5
+            }
+
+        .field {
+            margin-bottom: 17px
+        }
+
+        .field-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 7px
+        }
+
+        .field label {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #3b4960
+        }
+
+        .settings-button {
+            width: 25px;
+            height: 25px;
+            border: 1px solid #d9e0e9;
+            border-radius: 6px;
+            background: #f5f7fa;
+            color: #263a5a;
+            cursor: pointer;
+            font-size: 15px;
+            line-height: 1
+        }
+
+            .settings-button:hover {
+                border-color: var(--gold);
+                background: #fff8e9
+            }
+
+        .company-list {
+            display: block;
+            width: 100%;
+            height: 136px;
+            padding: 6px 7px;
+            border: 1px solid #cfd6e0;
+            border-radius: 8px;
+            background: #fff;
+            color: #263a5a;
+            font: 12px "Segoe UI",Arial,sans-serif;
+            outline: none
+        }
+
+            .company-list:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 3px rgba(147,51,234,.14)
+            }
+
+            .company-list option {
+                padding: 7px 8px;
+                border-radius: 4px
+            }
+
+                .company-list option:checked {
+                    background: var(--navy);
+                    color: #fff
+                }
+
+        .input-wrap {
+            position: relative
+        }
+
+        .field input {
+            width: 100%;
+            height: 43px;
+            padding: 0 13px;
+            border: 1px solid #cfd6e0;
+            border-radius: 8px;
+            background: #fff;
+            color: #17243b;
+            font: 12px "Segoe UI",Arial,sans-serif;
+            outline: none;
+            transition: border-color .15s,box-shadow .15s
+        }
+
+            .field input:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 3px rgba(147,51,234,.14)
+            }
+
+        .password-input {
+            padding-right: 48px !important
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 7px;
+            top: 5px;
+            width: 33px;
+            height: 33px;
+            border: 0;
+            border-radius: 6px;
+            background: #f3f5f8;
+            color: #53617a;
+            cursor: pointer;
+            font-size: 15px
+        }
+
+        .form-options {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            margin: 0 0 19px;
+            font-size: 11px
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #53617a;
+            margin-right: auto
+        }
+
+            .remember input {
+                width: 14px;
+                height: 14px;
+                margin: 0;
+                accent-color: var(--navy)
+            }
+
+        .forgot {
+            color: #9a6b18;
+            text-decoration: none;
+            font-weight: 650
+        }
+
+            .forgot:hover {
+                text-decoration: underline
+            }
+
+        .sign-in {
+            width: 100%;
+            height: 43px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--navy);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: .2px;
+            cursor: pointer;
+            box-shadow: 0 5px 12px rgba(17,31,57,.16);
+            transition: background .15s,transform .15s
+        }
+
+            .sign-in:hover {
+                background: #203657;
+                transform: translateY(-1px)
+            }
+
+            .sign-in:disabled {
+                opacity: .7;
+                cursor: wait;
+                transform: none
+            }
+
+        .message {
+            display: none;
+            margin-top: 11px;
+            padding: 9px 11px;
+            border-radius: 7px;
+            font-size: 11px;
+            line-height: 1.5
+        }
+
+            .message.error {
+                display: block;
+                background: #fff0f2;
+                border: 1px solid #f4c6cf;
+                color: #b42345
+            }
+
+            .message.info {
+                display: block;
+                background: #eef5ff;
+                border: 1px solid #d2e2fa;
+                color: #315b91
+            }
+
+        .secure-note {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 7px;
+            margin-top: 20px;
+            color: light-dark(var(--erp-muted), #8791a1);
+            font-size: 10px
+        }
+
+        .secure-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green)
+        }
+
+        /* Professional in-app notifications and confirmation */
+        .app-toast-host {
+            position: fixed;
+            top: 22px;
+            right: 22px;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none
+        }
+
+        .app-toast {
+            min-width: 280px;
+            max-width: min(390px,calc(100vw - 32px));
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 13px 15px;
+            background: #fff;
+            border: 1px solid #e5eaf1;
+            border-left: 4px solid #64748b;
+            border-radius: 10px;
+            box-shadow: 0 12px 34px rgba(10,25,48,.18);
+            color: #24324a;
+            animation: toastIn .18s ease-out;
+            pointer-events: auto
+        }
+
+            .app-toast.success {
+                border-left-color: #10b981
+            }
+
+            .app-toast.error {
+                border-left-color: #dc465b
+            }
+
+            .app-toast.info {
+                border-left-color: #3978c6
+            }
+
+            .app-toast.warning {
+                border-left-color: #d69a2d
+            }
+
+        .toast-icon {
+            width: 24px;
+            height: 24px;
+            flex: 0 0 24px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #f1f5f9;
+            font-size: 13px;
+            font-weight: 800
+        }
+
+        .app-toast.success .toast-icon {
+            background: #e7f8f1;
+            color: #07865e
+        }
+
+        .app-toast.error .toast-icon {
+            background: #fff0f2;
+            color: #c3314c
+        }
+
+        .app-toast.info .toast-icon {
+            background: #edf4ff;
+            color: #3269ad
+        }
+
+        .app-toast.warning .toast-icon {
+            background: #fff7e8;
+            color: #a96d0b
+        }
+
+        .toast-copy {
+            min-width: 0;
+            flex: 1
+        }
+
+        .toast-title {
+            font-size: 12px;
+            font-weight: 750;
+            margin: 1px 0 3px;
+            color: #182943
+        }
+
+        .toast-text {
+            font-size: 11px;
+            line-height: 1.5;
+            color: #65738a;
+            overflow-wrap: anywhere
+        }
+
+        .toast-dismiss {
+            border: 0;
+            background: transparent;
+            color: #8b96a8;
+            font-size: 17px;
+            line-height: 1;
+            cursor: pointer;
+            padding: 0 1px
+        }
+
+        .confirm-panel {
+            display: none;
+            margin-top: 13px;
+            padding: 12px;
+            border: 1px solid #f0d5a7;
+            background: #fffaf0;
+            border-radius: 9px
+        }
+
+            .confirm-panel.open {
+                display: block;
+                animation: toastIn .15s ease-out
+            }
+
+        .confirm-title {
+            font-size: 12px;
+            font-weight: 750;
+            color: #25334a;
+            margin: 0 0 4px
+        }
+
+        .confirm-description {
+            font-size: 11px;
+            line-height: 1.5;
+            color: #6f7888;
+            margin: 0
+        }
+
+        .confirm-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 11px
+        }
+
+            .confirm-actions button {
+                height: 32px;
+                padding: 0 13px;
+                border-radius: 6px;
+                font-size: 11px;
+                font-weight: 700;
+                cursor: pointer
+            }
+
+        .confirm-cancel {
+            border: 1px solid #d9e0e9;
+            background: #fff;
+            color: #526078
+        }
+
+        .confirm-proceed {
+            border: 1px solid #c9364e;
+            background: #c9364e;
+            color: #fff
+        }
+
+            .confirm-proceed:hover {
+                background: #aa293f
+            }
+
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateY(-6px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        @media(max-width:600px) {
+            .app-toast-host {
+                top: 12px;
+                right: 12px;
+                left: 12px
+            }
+
+            .app-toast {
+                min-width: 0;
+                width: 100%;
+                max-width: none
+            }
+        }
+
+        /* Company settings dialog */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5,13,28,.58);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 20
+        }
+
+            .modal-backdrop.open {
+                display: flex
+            }
+
+        .settings-modal {
+
+            background: #fff;
+            border-radius: 13px;
+            box-shadow: 0 22px 65px rgba(0,0,0,.3);
+            padding: 22px
+        }
+
+        .modal-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 17px
+        }
+
+            .modal-head h3 {
+                margin: 0;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 18px
+            }
+
+        .modal-close {
+            border: 0;
+            background: #f1f3f6;
+            border-radius: 6px;
+            width: 29px;
+            height: 29px;
+            cursor: pointer;
+            color: #526078;
+            font-size: 18px
+        }
+
+        .modal-help {
+            font-size: 11px;
+            color: #748096;
+            line-height: 1.5;
+            margin: 0 0 14px
+        }
+
+        .modal-input {
+            width: 100%;
+            height: 39px;
+            border: 1px solid #cfd6e0;
+            border-radius: 7px;
+            padding: 0 10px;
+            font: 12px "Segoe UI",Arial,sans-serif;
+            outline: none
+        }
+
+            .modal-input:focus {
+                border-color: var(--gold);
+                box-shadow: 0 0 0 3px rgba(147,51,234,.13)
+            }
+
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 11px
+        }
+
+            .modal-actions button {
+                flex: 1;
+                height: 37px;
+                border: 0;
+                border-radius: 7px;
+                font-size: 11px;
+                font-weight: 700;
+                cursor: pointer
+            }
+
+        .add-company {
+            background: var(--navy);
+            color: #fff
+        }
+
+        .remove-company {
+            background: #fff0f2;
+            color: #b42345;
+            border: 1px solid #f0c5ce !important
+        }
+
+        .modal-foot {
+            font-size: 10px;
+            color: #8a94a5;
+            line-height: 1.5;
+            margin: 13px 0 0
+        }
+
+        @media(max-width:760px) {
+            body {
+                padding: 14px
+            }
+
+            .login-shell {
+                width: min(100%,460px);
+                height: auto;
+                min-height: 0;
+                grid-template-columns: 1fr
+            }
+
+            .brand-panel {
+                min-height: 175px;
+                padding: 24px 27px
+            }
+
+            .welcome {
+                margin-top: 20px
+            }
+
+                .welcome h1 {
+                    font-size: 25px
+                }
+
+                .welcome p {
+                    display: none
+                }
+
+            .brand-footer {
+                margin-top: 25px
+            }
+
+            .form-panel {
+                padding: 30px 27px 34px
+            }
+        }
+
+        @media(max-width:380px) {
+            .form-panel {
+                padding: 27px 20px
+            }
+
+            .brand-panel {
+                padding: 22px
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/erp-modal.css">
+    <link rel="icon" href="/brand/legend-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/brand/legend.css">
+</head>
+<body>
+    <div class="login-shell">
+        <section class="brand-panel iqora-login-brand" aria-label="Legend Systems ERP branding">
+            <div class="iqora-login-lockup"><img class="legend-login-logo" src="/brand/legend-icon.svg" alt=""><span class="iqora-name"><span>Legend</span> Systems</span><span class="iqora-product">ERP</span><p>Your entire business. One powerful platform.</p><a href="#" target="_blank" rel="noopener noreferrer">legend.local</a></div>
+            <div class="brand-footer">© <span id="year"></span> Legend Systems ERP. All rights reserved.</div>
+        </section>
+        <main class="form-panel">
+            <div class="form-inner">
+                <div class="form-heading"><div class="eyebrow">Account Access</div><h2>Sign in</h2><p>Select your company and enter your password to continue.</p></div>
+                <form id="loginForm" autocomplete="on">
+                    <div class="field">
+                        <div class="field-label-row"><label for="companyList">Company</label><button class="settings-button" type="button" id="openSettings" aria-label="Company settings" title="Company settings">⚙</button></div>
+                        <select class="company-list" id="companyList" size="4" aria-label="Select company" required></select>
+                    </div>
+                    <div class="field">
+                        <label for="password" style="margin-bottom:7px">Password</label>
+                        <div class="input-wrap"><input class="password-input" id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required autofocus><button class="toggle-password" type="button" id="togglePassword" aria-label="Show password" title="Show password">◉</button></div>
+                    </div>
+                    <div class="form-options"><label class="remember"><input type="checkbox" id="rememberMe"> Remember company</label><a class="forgot" href="#" id="forgotPassword">Forgot password?</a></div>
+                    <button class="sign-in" type="submit" id="signInButton">Sign In</button>
+                    <div class="message" id="loginMessage" role="status" aria-live="polite"></div>
+                    <p id="central-approval-notice" role="status" hidden>Email verified. Your account is awaiting management approval.</p>
+                    <a class="forgot" href="register.html">Create an account</a>
+                </form>
+                <div class="secure-note"><span class="secure-dot"></span> Secure access to your business workspace</div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-backdrop" id="settingsBackdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="settings-modal erp-modal">
+            <div class="modal-head"><h3 id="settingsTitle">Company Settings</h3><button class="modal-close" type="button" id="closeSettings" aria-label="Close">×</button></div>
+            <p class="modal-help">Add a company database to the list or remove the currently selected company. This changes the local login list only; it does not create or delete a MySQL database.</p>
+            <input class="modal-input" id="newCompany" type="text" maxlength="64" placeholder="Enter database name (e.g. bit_company)" autocomplete="off">
+            <div class="modal-actions"><button class="add-company" type="button" id="addCompany">Add Company</button><button class="remove-company" type="button" id="removeCompany">Remove Selected</button></div>
+            <div class="confirm-panel" id="removeConfirmPanel" aria-live="polite">
+                <p class="confirm-title">Remove this company?</p>
+                <p class="confirm-description" id="removeConfirmText">The selected database will be removed from this login list only. The actual database will not be deleted.</p>
+                <div class="confirm-actions">
+                    <button class="confirm-cancel" type="button" id="cancelRemoveCompany">Keep Company</button>
+                    <button class="confirm-proceed" type="button" id="confirmRemoveCompany">Yes, Remove</button>
+                </div>
+            </div>
+            <p class="modal-foot">Database names may contain letters, numbers and underscores only.</p>
+        </div>
+    </div>
+
+    <div class="app-toast-host" id="appToastHost" aria-live="polite" aria-atomic="false"></div>
+
+    <script>
+        (() => {
+            "use strict";
+            const API_ROOT = window.apiUrl("api");
+            const TOKEN_KEY = "legend_systems_token";
+            const USER_KEY = "legend_systems_user";
+            const PERMISSIONS_KEY = "legend_systems_permissions";
+            const COMPANY_KEY = "legend_systems_company_database";
+            const LAST_COMPANY_KEY = "legend_systems_last_company_database";
+            const COMPANIES_KEY = "legend_systems_company_list";
+            const REMEMBER_COMPANY_KEY = "legend_systems_remembered_company";
+            // A clean installation starts with a Demo entry only.
+            // Real company databases are added by the user through Company Settings.
+            const DEMO_COMPANY = "demo";
+            const LEGACY_DEFAULT_COMPANIES = ["fix_db", "bit_drywall", "bit_fuse", "bit_mozambique", "bit_zambia", "bit_zimbabwe", "bit_buys"];
+
+            const byId = id => document.getElementById(id);
+            const form = byId("loginForm");
+            const companyList = byId("companyList");
+            const passwordInput = byId("password");
+            const rememberMe = byId("rememberMe");
+            const signInButton = byId("signInButton");
+            byId("year").textContent = new Date().getFullYear();
+
+            // Start each fresh login with no stale temporary authentication/session data.
+            // Company list and last-company settings are deliberately preserved.
+            try {
+                sessionStorage.removeItem(TOKEN_KEY);
+                sessionStorage.removeItem(USER_KEY);
+                sessionStorage.removeItem(PERMISSIONS_KEY);
+                sessionStorage.removeItem("legend_systems_company_parameters");
+            } catch (error) {
+                console.warn("Could not clear stale login session data:", error);
+            }
+
+            function isLegacyPreloadedList(list) {
+                return Array.isArray(list) &&
+                    list.length === LEGACY_DEFAULT_COMPANIES.length &&
+                    LEGACY_DEFAULT_COMPANIES.every((name, index) => list[index] === name);
+            }
+
+            function readCompanies() {
+                try {
+                    const saved = JSON.parse(localStorage.getItem(COMPANIES_KEY) || "null");
+                    if (Array.isArray(saved)) {
+                        const clean = [...new Set(saved
+                            .map(x => String(x).trim())
+                            .filter(x => /^[A-Za-z0-9_]{1,64}$/.test(x)))];
+
+                        // Remove the old hard-coded sample company list from earlier versions.
+                        if (isLegacyPreloadedList(clean)) return [DEMO_COMPANY];
+                        if (clean.length) return clean;
+                    }
+                } catch { }
+                return [DEMO_COMPANY];
+            }
+            let companies = readCompanies();
+            let settingsReady = false;
+
+            function getLastCompany() {
+                return localStorage.getItem(LAST_COMPANY_KEY) ||
+                    localStorage.getItem(REMEMBER_COMPANY_KEY) ||
+                    localStorage.getItem(COMPANY_KEY) || "";
+            }
+
+            function renderCompanies(preferred = "") {
+                companyList.replaceChildren();
+                companies.forEach(db => companyList.add(new Option(db, db)));
+
+                const remembered = preferred || getLastCompany() || companies[0];
+                const index = companies.indexOf(remembered);
+                companyList.selectedIndex = index >= 0 ? index : 0;
+
+                // Browser fallback and a convenient local mirror.
+                localStorage.setItem(COMPANIES_KEY, JSON.stringify(companies));
+                if (companyList.value) {
+                    localStorage.setItem(LAST_COMPANY_KEY, companyList.value);
+                    localStorage.setItem(COMPANY_KEY, companyList.value);
+                }
+            }
+
+            async function persistCompanySettings(lastCompany = companyList.value) {
+                const payload = { companies, lastCompany };
+                // Electron writes to app.getPath('userData') via the main process.
+                if (window.backofficeElectron &&
+                    typeof window.backofficeElectron.saveCompanySettings === "function") {
+                    const saved = await window.backofficeElectron.saveCompanySettings(payload);
+                    companies = Array.isArray(saved.companies) ? saved.companies : companies;
+                    if (saved.lastCompany) {
+                        localStorage.setItem(LAST_COMPANY_KEY, saved.lastCompany);
+                        localStorage.setItem(COMPANY_KEY, saved.lastCompany);
+                    }
+                } else {
+                    // Ordinary browser: persist in localStorage.
+                    localStorage.setItem(COMPANIES_KEY, JSON.stringify(companies));
+                    if (lastCompany) {
+                        localStorage.setItem(LAST_COMPANY_KEY, lastCompany);
+                        localStorage.setItem(COMPANY_KEY, lastCompany);
+                    }
+                }
+                localStorage.setItem(COMPANIES_KEY, JSON.stringify(companies));
+            }
+
+            async function initialiseCompanySettings() {
+                try {
+                    if (window.backofficeElectron &&
+                        typeof window.backofficeElectron.loadCompanySettings === "function") {
+                        const saved = await window.backofficeElectron.loadCompanySettings();
+                        if (saved && Array.isArray(saved.companies)) {
+                            const savedCompanies = [...new Set(saved.companies
+                                .map(x => String(x).trim())
+                                .filter(x => /^[A-Za-z0-9_]{1,64}$/.test(x)))];
+
+                            // Migrate the previous hard-coded sample list to Demo.
+                            companies = isLegacyPreloadedList(savedCompanies)
+                                ? [DEMO_COMPANY]
+                                : (savedCompanies.length ? savedCompanies : [DEMO_COMPANY]);
+                        } else {
+                            companies = [DEMO_COMPANY];
+                        }
+
+                        const last = saved && saved.lastCompany ? saved.lastCompany : getLastCompany();
+                        renderCompanies(companies.includes(last) ? last : companies[0]);
+                        // Persist the migrated/default list so the next launch is consistent.
+                        await persistCompanySettings(companyList.value);
+                    } else {
+                        // Browser path: localStorage survives closing and reopening the browser.
+                        companies = readCompanies();
+                        renderCompanies(getLastCompany());
+                        await persistCompanySettings(companyList.value);
+                    }
+                } catch (error) {
+                    console.error("Could not initialise saved company settings:", error);
+                    companies = readCompanies();
+                    renderCompanies(getLastCompany());
+                } finally {
+                    settingsReady = true;
+                    companyList.disabled = false;
+                    byId("openSettings").disabled = false;
+                }
+            }
+
+            companyList.disabled = true;
+            byId("openSettings").disabled = true;
+            initialiseCompanySettings();
+
+            function showMessage(message, type) {
+                const box = byId("loginMessage");
+                box.textContent = message;
+                box.className = message ? "message " + type : "message";
+            }
+            function showToast(title, message, type = "info", duration = 4200) {
+                const host = byId("appToastHost");
+                const toast = document.createElement("div");
+                toast.className = `app-toast ${type}`;
+                const icons = { success: "✓", error: "!", warning: "!", info: "i" };
+                const icon = document.createElement("div");
+                icon.className = "toast-icon";
+                icon.textContent = icons[type] || "i";
+                const copy = document.createElement("div");
+                copy.className = "toast-copy";
+                const heading = document.createElement("div");
+                heading.className = "toast-title";
+                heading.textContent = title;
+                const body = document.createElement("div");
+                body.className = "toast-text";
+                body.textContent = message;
+                copy.append(heading, body);
+                const close = document.createElement("button");
+                close.className = "toast-dismiss";
+                close.type = "button";
+                close.setAttribute("aria-label", "Dismiss notification");
+                close.textContent = "×";
+                close.addEventListener("click", () => toast.remove());
+                toast.append(icon, copy, close);
+                host.appendChild(toast);
+                if (duration > 0) window.setTimeout(() => toast.remove(), duration);
+            }
+
+            function setLoading(loading) {
+                signInButton.disabled = loading;
+                signInButton.textContent = loading ? "Signing in..." : "Sign In";
+            }
+            function decodeJwtPayload(token) {
+                try {
+                    const part = token.split(".")[1];
+                    const base64 = part.replace(/-/g, "+").replace(/_/g, "/");
+                    const padded = base64 + "=".repeat((4 - base64.length % 4) % 4);
+                    return JSON.parse(decodeURIComponent(Array.from(atob(padded)).map(ch =>
+                        "%" + ch.charCodeAt(0).toString(16).padStart(2, "0")).join("")));
+                } catch { return null; }
+            }
+
+            byId("togglePassword").addEventListener("click", () => {
+                const showing = passwordInput.type === "text";
+                passwordInput.type = showing ? "password" : "text";
+                byId("togglePassword").textContent = showing ? "◉" : "◎";
+                byId("togglePassword").setAttribute("aria-label", showing ? "Show password" : "Hide password");
+            });
+            byId("forgotPassword").addEventListener("click", event => {
+                event.preventDefault();
+                showMessage("Please contact your system administrator to reset your password.", "info");
+            });
+            companyList.addEventListener("change", async () => {
+                const selectedCompany = companyList.value;
+                if (selectedCompany) {
+                    localStorage.setItem(LAST_COMPANY_KEY, selectedCompany);
+                    localStorage.setItem(COMPANY_KEY, selectedCompany);
+                    try { await persistCompanySettings(selectedCompany); }
+                    catch (error) {
+                        console.error("Could not save selected company:", error);
+                        showMessage("Could not save the selected company setting.", "error");
+                    }
+                }
+                showMessage("", "");
+            });
+
+            const backdrop = byId("settingsBackdrop");
+            byId("openSettings").addEventListener("click", () => {
+                byId("newCompany").value = "";
+                hideRemoveConfirmation();
+                backdrop.classList.add("open");
+                byId("newCompany").focus();
+            });
+            function closeSettings() { backdrop.classList.remove("open"); }
+            byId("closeSettings").addEventListener("click", closeSettings);
+            backdrop.addEventListener("click", event => { if (event.target === backdrop) closeSettings(); });
+            function hideRemoveConfirmation() {
+                byId("removeConfirmPanel").classList.remove("open");
+                byId("removeConfirmText").textContent =
+                    "The selected database will be removed from this login list only. The actual database will not be deleted.";
+            }
+
+            byId("addCompany").addEventListener("click", async () => {
+                const name = byId("newCompany").value.trim();
+                if (!/^[A-Za-z0-9_]{1,64}$/.test(name)) {
+                    showToast("Check the database name", "Use 1–64 letters, numbers or underscores.", "warning");
+                    byId("newCompany").focus();
+                    return;
+                }
+                if (companies.some(x => x.toLowerCase() === name.toLowerCase())) {
+                    showToast("Company already exists", `"${name}" is already in your company list.`, "warning");
+                    byId("newCompany").focus();
+                    return;
+                }
+
+                const previousCompanies = [...companies];
+                companies.push(name);
+                renderCompanies(name);
+                try {
+                    await persistCompanySettings(name);
+                    renderCompanies(name);
+                    byId("newCompany").value = "";
+                    hideRemoveConfirmation();
+                    closeSettings();
+                    showToast("Company added", `"${name}" has been saved to your company list.`, "success");
+                } catch (error) {
+                    companies = previousCompanies;
+                    renderCompanies(previousCompanies[0]);
+                    showToast("Could not save company", error.message || "Please try again.", "error", 6000);
+                }
+            });
+
+            byId("newCompany").addEventListener("keydown", event => {
+                if (event.key === "Enter") byId("addCompany").click();
+            });
+
+            byId("removeCompany").addEventListener("click", () => {
+                const selected = companyList.value;
+                if (!selected) {
+                    showToast("No company selected", "Select a company from the list before removing it.", "warning");
+                    return;
+                }
+                if (companies.length <= 1) {
+                    showToast("Cannot remove company", "At least one company must remain in the list.", "warning");
+                    return;
+                }
+
+                byId("removeConfirmText").textContent =
+                    `"${selected}" will be removed from this login list only. The MySQL database and its data will not be deleted.`;
+                byId("removeConfirmPanel").classList.add("open");
+            });
+
+            byId("cancelRemoveCompany").addEventListener("click", hideRemoveConfirmation);
+
+            byId("confirmRemoveCompany").addEventListener("click", async () => {
+                const selected = companyList.value;
+                if (!selected || !companies.includes(selected)) {
+                    hideRemoveConfirmation();
+                    return;
+                }
+
+                const previousCompanies = [...companies];
+                const nextCompanies = companies.filter(x => x !== selected);
+                if (!nextCompanies.length) {
+                    hideRemoveConfirmation();
+                    showToast("Cannot remove company", "At least one company must remain in the list.", "warning");
+                    return;
+                }
+
+                companies = nextCompanies;
+                const nextCompany = companies[0];
+                renderCompanies(nextCompany);
+                byId("confirmRemoveCompany").disabled = true;
+                byId("confirmRemoveCompany").textContent = "Removing...";
+                try {
+                    await persistCompanySettings(nextCompany);
+                    renderCompanies(nextCompany);
+                    hideRemoveConfirmation();
+                    closeSettings();
+                    showToast("Company removed", `"${selected}" has been removed from this login list. Its database was not deleted.`, "success");
+                } catch (error) {
+                    companies = previousCompanies;
+                    renderCompanies(selected);
+                    showToast("Could not remove company", error.message || "Please try again.", "error", 6000);
+                } finally {
+                    byId("confirmRemoveCompany").disabled = false;
+                    byId("confirmRemoveCompany").textContent = "Yes, Remove";
+                }
+            });
+
+            form.addEventListener("submit", async event => {
+                event.preventDefault();
+                if (!settingsReady) {
+                    showMessage("Please wait while company settings are loaded.", "info");
+                    return;
+                }
+                const company = companyList.value;
+                const password = passwordInput.value;
+                if (!company) { showMessage("Please select a company database.", "error"); return; }
+                if (!password) { showMessage("Please enter your password.", "error"); return; }
+
+                setLoading(true);
+                showMessage("", "");
+                // Keep the selected database for all subsequent company-scoped API requests.
+                sessionStorage.setItem(COMPANY_KEY, company);
+                localStorage.setItem(COMPANY_KEY, company);
+                localStorage.setItem(LAST_COMPANY_KEY, company);
+                try { await persistCompanySettings(company); }
+                catch (saveError) {
+                    setLoading(false);
+                    showMessage("Could not save the selected company: " + (saveError.message || ""), "error");
+                    return;
+                }
+                try {
+                    const response = await fetch(`${API_ROOT}/auth/login`, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Accept": "application/json",
+                            "X-Company": company
+                        },
+                        body: JSON.stringify({ password })
+                    });
+                    let result;
+                    try { result = await response.json(); }
+                    catch { throw new Error("The authentication server returned an invalid response."); }
+                    if (!response.ok || result.success !== true || !result.token) {
+                        throw new Error(result.message || "Unable to sign in. Please check your password.");
+                    }
+
+                    const jwtPayload = decodeJwtPayload(result.token);
+                    if (!jwtPayload || !jwtPayload.exp || jwtPayload.exp * 1000 <= Date.now()) {
+                        throw new Error("The server returned an invalid or expired login token.");
+                    }
+
+                    sessionStorage.setItem(TOKEN_KEY, result.token);
+                    sessionStorage.setItem(USER_KEY, JSON.stringify(result.user || {}));
+                    sessionStorage.setItem(PERMISSIONS_KEY, JSON.stringify(result.permissions || {}));
+                    sessionStorage.setItem(COMPANY_KEY, company);
+                    localStorage.setItem(COMPANY_KEY, company);
+                    localStorage.setItem(LAST_COMPANY_KEY, company);
+                    if (rememberMe.checked) localStorage.setItem(REMEMBER_COMPANY_KEY, company);
+                    else localStorage.removeItem(REMEMBER_COMPANY_KEY);
+
+                    const parametersResponse = await fetch(`${API_ROOT}/parameters`, {
+                        method: "GET",
+                        headers: {
+                            "Accept": "application/json",
+                            "Authorization": `Bearer ${result.token}`,
+                            "X-Company": company
+                        }
+                    });
+                    let parametersResult;
+                    try { parametersResult = await parametersResponse.json(); }
+                    catch { throw new Error("The company parameters service returned an invalid response."); }
+                    if (!parametersResponse.ok || parametersResult.success !== true ||
+                        !parametersResult.data || typeof parametersResult.data !== "object") {
+                        throw new Error(parametersResult.message || "Unable to load company parameters. Please try signing in again.");
+                    }
+                    sessionStorage.setItem("legend_systems_company_parameters", JSON.stringify(parametersResult.data));
+
+                    const params = new URLSearchParams(window.location.search);
+                    const returnPage = params.get("returnPage");
+                    window.location.replace(returnPage
+                        ? `index.html?page=${encodeURIComponent(returnPage)}`
+                        : "index.html");
+                } catch (error) {
+                    sessionStorage.removeItem(TOKEN_KEY);
+                    sessionStorage.removeItem(USER_KEY);
+                    sessionStorage.removeItem(PERMISSIONS_KEY);
+                    sessionStorage.removeItem("legend_systems_company_parameters");
+                    console.error("BackOffice login failed:", error);
+                    const message = error instanceof TypeError
+                        ? "Cannot reach the BackOffice API. Check that the API is running and that its CORS settings allow this website."
+                        : (error.message || "An unexpected error occurred while signing in.");
+                    showMessage(message, "error");
+                } finally {
+                    setLoading(false);
+                }
+            });
+        })();
+    </script>
+    <script defer src="js/central-registration.js"></script>
+</body>
+</html>

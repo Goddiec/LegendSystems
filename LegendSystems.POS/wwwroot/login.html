@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legend Systems POS - Login</title>
+    <script src="js/pos-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/pos-theme.css?v=1">
+    <style>
+        /* Keep saved/autofilled credentials consistent with the dark login theme. */
+        .input-wrap {
+            display: flex;
+            align-items: stretch;
+            overflow: hidden;
+        }
+
+            .input-wrap .field-icon {
+                flex: 0 0 42px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .input-wrap input {
+                flex: 1 1 auto;
+                min-width: 0;
+                width: 0;
+                background: #202b37 !important;
+                color: #f8fafc !important;
+                -webkit-text-fill-color: #f8fafc !important;
+                caret-color: #f8fafc;
+                border: 0 !important;
+                outline: none;
+                box-shadow: none !important;
+            }
+
+                .input-wrap input::placeholder {
+                    color: #94a3b8 !important;
+                    -webkit-text-fill-color: #94a3b8 !important;
+                    opacity: 1;
+                }
+
+                .input-wrap input:-webkit-autofill,
+                .input-wrap input:-webkit-autofill:hover,
+                .input-wrap input:-webkit-autofill:focus,
+                .input-wrap input:-webkit-autofill:active {
+                    -webkit-text-fill-color: #f8fafc !important;
+                    caret-color: #f8fafc;
+                    -webkit-box-shadow: 0 0 0 1000px #202b37 inset !important;
+                    box-shadow: 0 0 0 1000px #202b37 inset !important;
+                    transition: background-color 99999s ease-out 0s;
+                }
+
+                .input-wrap input:autofill {
+                    background: #202b37 !important;
+                    color: #f8fafc !important;
+                }
+
+            .input-wrap .show-password {
+                flex: 0 0 auto;
+            }
+    </style>
+    <link rel="icon" href="/brand/legend-icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/brand/legend.css">
+</head>
+<body>
+    <main class="login-page">
+        <section class="login-card iqora-pos-login"><aside class="iqora-login-brand" aria-label="Legend Systems POS branding"><div class="iqora-login-lockup"><img class="legend-login-logo" src="/brand/legend-icon.svg" alt=""><span class="iqora-name"><span>Legend</span> Systems</span><span class="iqora-product">POS</span><p>Your entire business. One powerful platform.</p><a href="#" target="_blank" rel="noopener noreferrer">legend.local</a></div></aside><div class="iqora-pos-form">
+
+            <div class="welcome">
+                <h2>Welcome back</h2>
+                <p>Sign in to continue to your POS terminal.</p>
+            </div>
+
+            <p id="startupStatus" role="status">Checking till connection…</p>
+            <form id="loginForm" hidden>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="input-wrap">
+                        <span class="field-icon">♙</span>
+                        <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required autofocus>
+                        <button type="button" class="show-password" id="togglePassword" aria-label="Show password">Show</button>
+                    </div>
+                </div>
+
+                <div class="login-options">
+                    
+                    <a href="#" id="forgotPassword">Forgot password?</a>
+                </div>
+
+                <div class="message" id="loginMessage" role="status"></div>
+                <button class="login-button" type="submit"><span>Sign In</span><span>→</span></button>
+            </form>
+
+            <div class="footer">
+                <span class="status-dot"></span>
+                <span>Secure POS access</span>
+                <span class="version">Version 1.0</span>
+            </div>
+        </div></section>
+
+        <div class="page-caption">© Legend Systems POS · Point of Sale</div>
+    </main>
+    <script src="SettingsService/settings-storage.js"></script>
+    <script src="js/pos-api.js?v=dedicated-pos-v2"></script>
+    <script src="js/login.js?v=dedicated-pos-v2"></script>
+</body>
+</html>

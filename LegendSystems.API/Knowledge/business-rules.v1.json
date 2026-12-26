@@ -1,0 +1,85 @@
+[
+  {
+    "id": "sales.net-signed",
+    "version": 1,
+    "module": "Sales",
+    "status": "verified",
+    "modifiedOn": "2026-12-14",
+    "source": "ERP Business Knowledge v1 sections 2 and 4; DashboardController sales calculation",
+    "title": "Net sales and credit notes",
+    "terms": [
+      "sales",
+      "turnover",
+      "credit note",
+      "vat",
+      "tax invoice",
+      "daily"
+    ],
+    "explanation": "Net sales excluding VAT uses final tax invoices and signed credit notes. Credit notes reduce sales using their stored values. Quotations and sales orders do not contribute to completed sales."
+  },
+  {
+    "id": "inventory.stock-on-hand",
+    "version": 1,
+    "module": "Inventory",
+    "status": "verified",
+    "modifiedOn": "2026-12-14",
+    "source": "ERP Business Knowledge v1 section 5; view_stock_on_hand_detailed and IntelligenceQuery",
+    "title": "ERP stock on hand",
+    "terms": [
+      "inventory",
+      "stock on hand",
+      "stock quantity",
+      "stocktake",
+      "negative"
+    ],
+    "explanation": "The ERP stock calculation adds opening stock, purchases and stock adjustments and subtracts sales quantities. It includes periods 1 through 13 and the carried movement fields. Inventory is evaluated by item and store."
+  },
+  {
+    "id": "documents.purchase-stages",
+    "version": 1,
+    "module": "Purchasing",
+    "status": "verified",
+    "modifiedOn": "2026-12-14",
+    "source": "ERP Business Knowledge v1 section 2; PurchaseController document processing",
+    "title": "Purchase orders, receipts and supplier invoices",
+    "terms": [
+      "purchase order",
+      "grn",
+      "goods received",
+      "supplier invoice",
+      "supplier return"
+    ],
+    "explanation": "A purchase order represents an order. A goods received note reflects receiving. A supplier invoice records invoicing. These stages cannot be added together as purchases. Supplier returns carry negative values."
+  },
+  {
+    "id": "inventory.valuation-basis",
+    "version": 1,
+    "module": "Inventory",
+    "status": "open",
+    "modifiedOn": "2026-12-14",
+    "source": "ERP Business Knowledge v1 sections 5 and 13",
+    "title": "Inventory valuation basis",
+    "terms": [
+      "stock value",
+      "average cost",
+      "latest purchase"
+    ],
+    "explanation": "Confirm how the existing stock-aging view relates to average cost and latest-purchase valuation before changing the reported measure."
+  },
+  {
+    "id": "FIN-PERIOD-001",
+    "version": 1,
+    "module": "Financial Accounting",
+    "status": "verified",
+    "modifiedOn": "2026-12-14",
+    "source": "ERP developer-supplied tblledgerparameters schema and period mapping",
+    "title": "Company financial accounting periods",
+    "terms": [
+      "accounting period",
+      "financial period",
+      "financial year",
+      "period 13"
+    ],
+    "explanation": "Financial reports resolve dates using the selected company's configured ledger calendar. The configured current period can differ from the period containing today's date. Date-based reports require unambiguous boundaries, particularly where adjustment periods overlap."
+  }
+]

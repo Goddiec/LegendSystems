@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Listing</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy-light: #243d63;
+            --gold: #c99535;
+            --page: #f2f5f9;
+            --surface: #ffffff;
+            --line: #e2e8f0;
+            --muted: #718096;
+            --text: #334155;
+            --selected: #e8eef7;
+            --selected-border: #c7d4e6;
+            --danger: #c74755;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            margin: 0;
+        }
+
+        body {
+            padding: 8px;
+            overflow: hidden;
+            background: var(--page);
+            color: #1e293b;
+            font: 12px "Segoe UI",Arial,sans-serif;
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        .lookup-window {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            box-shadow: 0 4px 14px rgba(23,43,77,.08);
+        }
+
+        .titlebar {
+            display: flex;
+            flex: 0 0 40px;
+            align-items: center;
+            gap: 9px;
+            height: 40px;
+            padding: 0 12px;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            box-shadow: inset 0 3px 0 var(--gold);
+        }
+
+        .title-icon {
+            display: grid;
+            flex: 0 0 26px;
+            place-items: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: #f7f1e5;
+            color: #9a6b1e;
+            font-size: 15px;
+        }
+
+        .title-copy {
+            flex: 1;
+            min-width: 0;
+        }
+
+            .title-copy strong {
+                display: block;
+                color: light-dark(var(--erp-text), var(--navy));
+                font-size: 13px;
+                font-weight: 700;
+            }
+
+            .title-copy small {
+                display: block;
+                margin-top: 1px;
+                color: var(--muted);
+                font-size: 9px;
+                letter-spacing: .55px;
+            }
+
+        .close {
+            display: grid;
+            flex: 0 0 27px;
+            place-items: center;
+            width: 27px;
+            height: 27px;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: #fff;
+            color: #52627a;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+            .close:hover {
+                border-color: #f0cbd0;
+                background: #fff1f2;
+                color: var(--danger);
+            }
+
+        .content {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            gap: 8px;
+            min-height: 0;
+            padding: 10px;
+            background: #f8fafc;
+        }
+
+        .toolbar {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+            min-width: 160px;
+        }
+
+            .search-wrap input {
+                display: block;
+                width: 100%;
+                height: 32px;
+                padding: 6px 34px 6px 10px;
+                outline: none;
+                border: 1px solid #cbd5e1;
+                border-radius: 6px;
+                background: #fff;
+                color: #24334c;
+                font: 12px "Segoe UI",Arial,sans-serif;
+            }
+
+                .search-wrap input:focus {
+                    border-color: var(--gold);
+                    box-shadow: 0 0 0 2px rgba(201,149,53,.14);
+                }
+
+            .search-wrap svg {
+                position: absolute;
+                top: 8px;
+                right: 10px;
+                width: 15px;
+                height: 15px;
+                color: #758198;
+                pointer-events: none;
+            }
+
+        .count {
+            flex: 0 0 auto;
+            color: var(--muted);
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .table-wrap {
+            flex: 1;
+            min-height: 100px;
+            overflow: auto;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            background: #fff;
+            scrollbar-gutter: stable;
+        }
+
+        table {
+            width: 100%;
+            min-width: 650px;
+            border-collapse: collapse;
+            font-size: 11.5px;
+        }
+
+        thead th {
+            position: sticky;
+            z-index: 2;
+            top: 0;
+            padding: 8px 9px;
+            border-right: 1px solid #e1e7ef;
+            border-bottom: 1px solid #dce3ec;
+            background: #edf1f6;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 11px;
+            font-weight: 700;
+            text-align: left;
+            white-space: nowrap;
+        }
+
+            thead th:last-child {
+                border-right: 0;
+            }
+
+            /* Hide Alias visually while keeping it available for search and selection logic. */
+            thead th:nth-child(2),
+            tbody td:nth-child(2) {
+                display: none;
+            }
+
+        tbody td {
+            height: 29px;
+            padding: 5px 9px;
+            border-bottom: 1px solid #edf0f4;
+            color: var(--text);
+            white-space: nowrap;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        tbody tr {
+            cursor: pointer;
+        }
+
+            tbody tr:hover {
+                background: #f3f6fb;
+            }
+
+            tbody tr.selected {
+                outline: 1px solid var(--selected-border);
+                outline-offset: -1px;
+                background: var(--selected);
+            }
+
+                tbody tr.selected td {
+                    color: light-dark(var(--erp-text), var(--navy));
+                    font-weight: 700;
+                }
+
+        .code-cell {
+            color: light-dark(var(--erp-text), var(--navy));
+            font-weight: 700;
+        }
+
+        .empty {
+            padding: 24px;
+            color: var(--muted);
+            text-align: center;
+            cursor: default;
+        }
+
+        .footer {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 7px;
+            min-height: 33px;
+            padding-top: 0;
+        }
+
+        .hint {
+            flex: 1;
+            min-width: 120px;
+            color: var(--muted);
+            font-size: 10.5px;
+        }
+
+        .pagination {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 7px;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .page-btn {
+            display: grid;
+            place-items: center;
+            width: 27px;
+            height: 27px;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            background: #fff;
+            color: light-dark(var(--erp-text), var(--navy));
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+            .page-btn:hover:not(:disabled) {
+                border-color: #cbd5e1;
+                background: #edf1f6;
+            }
+
+            .page-btn:disabled {
+                opacity: .4;
+                cursor: not-allowed;
+            }
+
+        .btn {
+            flex: 0 0 auto;
+            height: 31px;
+            min-width: 96px;
+            padding: 0 13px;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            font: 600 11.5px "Segoe UI",Arial,sans-serif;
+            cursor: pointer;
+        }
+
+            .btn.primary {
+                border-color: var(--navy-light);
+                background: var(--navy-light);
+                color: #fff;
+            }
+
+                .btn.primary:hover {
+                    background: #304d77;
+                }
+
+            .btn.cancel {
+                border-color: #cbd5e1;
+                background: #fff;
+                color: #52627a;
+            }
+
+                .btn.cancel:hover {
+                    border-color: #aebaca;
+                    background: #f1f5f9;
+                }
+
+            .btn:disabled {
+                opacity: .55;
+                cursor: not-allowed;
+            }
+
+        @media(max-width:700px) {
+            body {
+                padding: 0;
+            }
+
+            .lookup-window {
+                border-radius: 0;
+            }
+
+            .content {
+                padding: 8px;
+            }
+
+            .toolbar {
+                flex-wrap: wrap;
+            }
+
+            .search-wrap {
+                flex-basis: 100%;
+            }
+
+            .footer {
+                flex-wrap: wrap;
+            }
+
+            .hint {
+                flex-basis: 100%;
+            }
+
+            .pagination {
+                margin-right: auto;
+            }
+
+            .btn {
+                flex: 1;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <script src="/js/api-config.js?v=20261210-central-batch"></script>
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div class="lookup-window erp-modal-document">
+        <header class="titlebar erp-modal-header">
+            <div class="title-icon">⌂</div>
+            <div class="title-copy">
+                <strong>Store Listing</strong>
+                <small>SELECT A STORE</small>
+            </div>
+            <button class="close" type="button" title="Close" aria-label="Close" onclick="closeLookup()">×</button>
+        </header>
+        <main class="content">
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <input id="storeSearch" type="search" placeholder="Search by store code, alias or description..." autocomplete="off" autofocus>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                        <path d="m16 16 5 5"></path>
+                    </svg>
+                </div>
+                <span class="count" id="storeCount">0 stores</span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th style="width:120px">Store Code</th><th style="width:180px">Alias</th><th>Description</th></tr></thead>
+                    <tbody id="storeRows"><tr><td colspan="3" class="empty">Loading stores...</td></tr></tbody>
+                </table>
+            </div>
+            <footer class="footer erp-modal-footer">
+                <span class="hint">Click a row to select. Double-click or press Enter to confirm.</span>
+                <div class="pagination">
+                    <button type="button" id="prevPage" class="page-btn" aria-label="Previous page" onclick="changePage(-1)" disabled>‹</button>
+                    <span id="pageInfo">Page 0 of 0</span>
+                    <button type="button" id="nextPage" class="page-btn" aria-label="Next page" onclick="changePage(1)" disabled>›</button>
+                </div>
+                <button class="btn primary" id="selectButton" type="button" onclick="selectStore()" disabled>Select Store</button>
+                <button class="btn cancel" type="button" onclick="closeLookup()">Cancel</button>
+            </footer>
+        </main>
+    </div>
+    <script>
+        (() => {
+            "use strict";
+            const params = new URLSearchParams(window.location.search);
+            function getWindowChain() {
+                const chain = [];
+                let current = window;
+
+                // Find the central API configuration in this window, its
+                // parent frames, or the window that opened this lookup.
+                while (current && !chain.includes(current)) {
+                    chain.push(current);
+                    try {
+                        if (current === current.parent) break;
+                        current = current.parent;
+                    } catch (error) {
+                        break;
+                    }
+                }
+
+                try {
+                    if (window.opener && !chain.includes(window.opener)) {
+                        chain.push(window.opener);
+                    }
+                } catch (error) {
+                    // Cross-window access is optional; continue with frames.
+                }
+
+                return chain;
+            }
+
+            const apiWindows = getWindowChain();
+
+            function getCentralApiHost() {
+                for (const host of apiWindows) {
+                    try {
+                        if (typeof host.apiUrl === "function" &&
+                            typeof host.getApiHeaders === "function") {
+                            return host;
+                        }
+                    } catch (error) {
+                        console.warn("Unable to access central API configuration:", error);
+                    }
+                }
+
+                throw new Error(
+                    "Central API configuration is unavailable. Ensure api-config.js is loaded in index.html before opening Store Listing."
+                );
+            }
+
+            const API_HOST = window;
+            const API_URL = `${API_HOST.apiUrl("api").replace(/\/+$/, "")}/stores`;
+            const PAGE_SIZE = 50;
+
+            const $ = id => document.getElementById(id);
+            let stores = [];
+            let filteredStores = [];
+            let selectedStore = null;
+            let currentPage = 1;
+
+            function getValue(record, ...names) {
+                if (!record) return "";
+                const keys = Object.keys(record);
+                for (const name of names) {
+                    const key = keys.find(k => k.toLowerCase() === name.toLowerCase());
+                    if (key !== undefined && record[key] != null) return record[key];
+                }
+                return "";
+            }
+
+            function safe(value) {
+                return String(value ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+            }
+
+            function setMessage(message) {
+                $("storeRows").innerHTML = `<tr><td colspan="3" class="empty">${safe(message)}</td></tr>`;
+                $("selectButton").disabled = true;
+                selectedStore = null;
+            }
+
+            async function loadStores() {
+                setMessage("Loading stores...");
+                try {
+                    const response = await API_HOST.apiFetch(API_URL, {
+                        method: "GET",
+                        headers: { Accept: "application/json" }
+                    });
+                    const raw = await response.text();
+                    let result;
+                    try { result = raw ? JSON.parse(raw) : null; } catch { result = raw; }
+                    if (!response.ok) {
+                        throw new Error(result?.message || result?.title || `Unable to load stores. HTTP ${response.status}.`);
+                    }
+                    if (result?.success === false) throw new Error(result.message || "Unable to load stores.");
+                    stores = Array.isArray(result) ? result : Array.isArray(result?.data) ? result.data : Array.isArray(result?.items) ? result.items : [];
+                    applySearch();
+                } catch (error) {
+                    stores = [];
+                    filteredStores = [];
+                    $("storeCount").textContent = "0 stores";
+                    updatePagination(0);
+                    setMessage(error.message || "Unable to load stores.");
+                    console.error("Store lookup loading error:", error);
+                }
+            }
+
+            function applySearch() {
+                const query = $("storeSearch").value.trim().toLowerCase();
+                filteredStores = stores.filter(store => [
+                    getValue(store, "code"), getValue(store, "alias"),
+                    getValue(store, "description"), getValue(store, "displayName")
+                ].some(value => String(value ?? "").toLowerCase().includes(query)));
+                currentPage = 1;
+                render();
+            }
+
+            function render() {
+                const total = filteredStores.length;
+                const totalPages = Math.ceil(total / PAGE_SIZE);
+                const start = (currentPage - 1) * PAGE_SIZE;
+                const pageRows = filteredStores.slice(start, start + PAGE_SIZE);
+                $("storeCount").textContent = `${total.toLocaleString()} store${total === 1 ? "" : "s"}`;
+                selectedStore = null;
+                $("selectButton").disabled = true;
+
+                if (!pageRows.length) {
+                    $("storeRows").innerHTML = '<tr><td colspan="3" class="empty">No stores found.</td></tr>';
+                    updatePagination(totalPages);
+                    return;
+                }
+
+                $("storeRows").innerHTML = "";
+                pageRows.forEach((store, index) => {
+                    const row = document.createElement("tr");
+                    row.innerHTML = `<td class="code-cell">${safe(getValue(store, "code"))}</td><td>${safe(getValue(store, "alias"))}</td><td>${safe(getValue(store, "description"))}</td>`;
+                    row.addEventListener("click", () => highlight(row, store));
+                    row.addEventListener("dblclick", () => { highlight(row, store); selectStore(); });
+                    $("storeRows").appendChild(row);
+                    if (index === 0) highlight(row, store);
+                });
+                updatePagination(totalPages);
+            }
+
+            function highlight(row, store) {
+                $("storeRows").querySelectorAll("tr").forEach(item => item.classList.remove("selected"));
+                row.classList.add("selected");
+                selectedStore = {
+                    code: getValue(store, "code"),
+                    alias: getValue(store, "alias"),
+                    description: getValue(store, "description"),
+                    displayName: getValue(store, "displayName")
+                };
+                $("selectButton").disabled = false;
+            }
+
+            function updatePagination(totalPages) {
+                const pageCount = totalPages || 0;
+                $("pageInfo").textContent = `Page ${pageCount ? currentPage : 0} of ${pageCount}`;
+                $("prevPage").disabled = currentPage <= 1 || pageCount === 0;
+                $("nextPage").disabled = currentPage >= pageCount || pageCount === 0;
+            }
+
+            function changePage(direction) {
+                const totalPages = Math.ceil(filteredStores.length / PAGE_SIZE);
+                const next = currentPage + direction;
+                if (next < 1 || next > totalPages) return;
+                currentPage = next;
+                render();
+            }
+
+            function selectStore() {
+                if (!selectedStore) return;
+                const message = { type: "store:selected", store: selectedStore };
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage(message, "*");
+                } else if (window.opener) {
+                    window.opener.postMessage(message, "*");
+                    closeLookup();
+                }
+            }
+
+            function closeLookup() {
+                if (window.parent && window.parent !== window) {
+                    window.parent.postMessage({ type: "store:lookup-close" }, "*");
+                } else {
+                    window.close();
+                }
+            }
+
+            window.changePage = changePage;
+            window.selectStore = selectStore;
+            window.closeLookup = closeLookup;
+            $("storeSearch").addEventListener("input", applySearch);
+            document.addEventListener("keydown", event => {
+                if (event.key === "Enter") { event.preventDefault(); selectStore(); }
+                if (event.key === "Escape") { event.preventDefault(); closeLookup(); }
+            });
+            loadStores();
+            $("storeSearch").focus();
+        })();
+    </script>
+</body>
+</html>

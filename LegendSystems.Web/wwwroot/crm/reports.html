@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/api-config.js?v=20261210-central-batch"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRM Reports</title>
+  <link rel="stylesheet" href="reports.css">
+  <script src="reports.js" defer></script>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="../css/erp-modal.css">
+</head>
+<body>
+<main class="page">
+  <header class="page-header">
+    <div><div class="eyebrow">CUSTOMER RELATIONSHIP MANAGEMENT</div><h1>CRM Reports</h1><p class="subtitle">Analyse customer relationships, sales performance, engagement and retention across your business.</p></div>
+    <div class="header-actions"><button class="btn btn-secondary" id="exportBtn">Export report</button><button class="btn btn-primary" id="createReportBtn">＋ Create report</button></div>
+  </header>
+
+  <section class="filter-panel">
+    <div class="filter-title"><div><h2>Report filters</h2><p>Choose the reporting period and business scope.</p></div><button class="text-btn" id="resetFilters">Reset filters</button></div>
+    <div class="filters">
+      <label>Date range<select id="dateRange"><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="90">Last 90 days</option><option value="365">This year</option></select></label>
+      <label>Store<select id="storeFilter"><option value="">All stores</option><option>Store 001</option><option>Store 002</option><option>Store 003</option></select></label>
+      <label>Report category<select id="categoryFilter"><option value="">All categories</option><option>Sales &amp; pipeline</option><option>Customer engagement</option><option>Marketing</option><option>Customer service</option><option>Retention &amp; loyalty</option></select></label>
+      <button class="btn btn-primary apply-btn" id="applyFilters">Apply filters</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid">
+    <article class="kpi-card"><div class="kpi-top"><span>Total customers</span><span class="kpi-icon blue">♙</span></div><strong id="totalCustomers">2,486</strong><small><span class="positive">↑ 8.2%</span> vs previous period</small></article>
+    <article class="kpi-card"><div class="kpi-top"><span>New leads</span><span class="kpi-icon purple">＋</span></div><strong id="newLeads">384</strong><small><span class="positive">↑ 12.4%</span> vs previous period</small></article>
+    <article class="kpi-card"><div class="kpi-top"><span>Pipeline value</span><span class="kpi-icon green">R</span></div><strong id="pipelineValue">R4.82m</strong><small>Open opportunities</small></article>
+    <article class="kpi-card"><div class="kpi-top"><span>Customer retention</span><span class="kpi-icon amber">↗</span></div><strong id="retentionRate">86.4%</strong><small><span class="positive">↑ 2.1%</span> vs previous period</small></article>
+  </section>
+
+  <section class="chart-grid">
+    <article class="panel wide-panel">
+      <div class="panel-heading"><div><h2>CRM performance trend</h2><p>Leads created, opportunities won and customer interactions</p></div><span class="period-pill" id="trendPeriod">Last 30 days</span></div>
+      <div class="legend"><span><i class="lead-dot"></i> Leads</span><span><i class="won-dot"></i> Won opportunities</span><span><i class="interaction-dot"></i> Interactions</span></div>
+      <div class="line-chart" id="trendChart"></div>
+    </article>
+    <article class="panel">
+      <div class="panel-heading"><div><h2>Lead conversion funnel</h2><p>Progress through the sales pipeline</p></div></div>
+      <div class="funnel" id="funnel"></div>
+    </article>
+  </section>
+
+  <section class="report-grid">
+    <article class="panel">
+      <div class="panel-heading"><div><h2>Customer acquisition</h2><p>New customers by source</p></div><button class="text-btn" data-report="Customer acquisition">View report</button></div>
+      <div id="acquisitionBars" class="horizontal-bars"></div>
+    </article>
+    <article class="panel">
+      <div class="panel-heading"><div><h2>Customer engagement</h2><p>Interactions by communication channel</p></div><button class="text-btn" data-report="Customer engagement">View report</button></div>
+      <div id="engagementBars" class="horizontal-bars"></div>
+    </article>
+    <article class="panel">
+      <div class="panel-heading"><div><h2>Campaign performance</h2><p>Marketing campaign results</p></div><button class="text-btn" data-report="Campaign performance">View report</button></div>
+      <div class="campaign-summary" id="campaignSummary"></div>
+    </article>
+    <article class="panel">
+      <div class="panel-heading"><div><h2>Customer service</h2><p>Support case resolution overview</p></div><button class="text-btn" data-report="Customer service">View report</button></div>
+      <div class="service-summary" id="serviceSummary"></div>
+    </article>
+  </section>
+
+  <section class="panel saved-panel">
+    <div class="panel-heading"><div><h2>Saved reports</h2><p>Frequently used CRM reports and analysis</p></div><button class="text-btn" id="saveCurrentReport">＋ Save current view</button></div>
+    <div class="saved-grid" id="savedReports"></div>
+  </section>
+
+  <section class="panel activity-panel">
+    <div class="panel-heading"><div><h2>Recent report activity</h2><p>Reports recently generated or exported</p></div></div>
+    <div class="activity-list" id="reportActivity"></div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="reportModal" aria-hidden="true"><section class="modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-header"><div><h2 id="modalTitle">Create report</h2><p>Save a report configuration for quick access.</p></div><button class="icon-btn" data-close="reportModal">×</button></div>
+  <form id="reportForm"><div class="form-grid">
+    <label class="full">Report name<input name="name" required placeholder="e.g. Monthly customer engagement"></label>
+    <label>Report category<select name="category"><option>Sales &amp; pipeline</option><option>Customer engagement</option><option>Marketing</option><option>Customer service</option><option>Retention &amp; loyalty</option></select></label>
+    <label>Default period<select name="period"><option>Last 30 days</option><option>Last 7 days</option><option>Last 90 days</option><option>This year</option></select></label>
+    <label class="full">Description<textarea name="description" rows="3" placeholder="What does this report track?"></textarea></label>
+  </div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-close="reportModal">Cancel</button><button type="submit" class="btn btn-primary">Save report</button></div></form>
+</section></div>
+
+<div class="modal-backdrop" id="detailModal" aria-hidden="true"><section class="modal detail-modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="modal-header"><div><h2 id="detailTitle">Report preview</h2><p id="detailSubtitle"></p></div><button class="icon-btn" data-close="detailModal">×</button></div><div id="detailContent"></div>
+  <div class="modal-footer"><button class="btn btn-secondary" data-close="detailModal">Close</button><button class="btn btn-primary" id="exportDetail">Export CSV</button></div>
+</section></div>
+<div class="toast" id="toast" role="status"></div>
+</body></html>

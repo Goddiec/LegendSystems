@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<XtraReportsLayoutSerializer SerializerVersion="22.1.15.0" Ref="1" ControlType="DevExpress.XtraReports.UI.XtraReport, DevExpress.XtraReports.v22.1, Version=22.1.15.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Name="XtraReport" Margins="23, 23, 23, 23" PaperKind="A4" PageWidth="827" PageHeight="1169" Version="22.1" DataMember="tblusers" DataSource="#Ref-0" Font="Arial, 9.75pt">
+  <Extensions>
+    <Item1 Ref="2" Key="VSReportExtInfo" Value=".repx" />
+  </Extensions>
+  <Bands>
+    <Item1 Ref="3" ControlType="TopMarginBand" Name="TopMargin" HeightF="23" />
+    <Item2 Ref="4" ControlType="BottomMarginBand" Name="BottomMargin" HeightF="23">
+      <Controls>
+        <Item1 Ref="5" ControlType="XRPageInfo" Name="pageInfo1" PageInfo="DateTime" SizeF="503.688782,23" LocationFloat="0,0" StyleName="PageInfo" />
+        <Item2 Ref="6" ControlType="XRPageInfo" Name="pageInfo2" TextFormatString="Page {0} of {1}" TextAlignment="TopRight" SizeF="277.311218,23" LocationFloat="503.688782,0" StyleName="PageInfo" />
+      </Controls>
+    </Item2>
+    <Item3 Ref="7" ControlType="ReportHeaderBand" Name="ReportHeader" HeightF="60">
+      <Controls>
+        <Item1 Ref="8" ControlType="XRLabel" Name="label1" Text="User Listing Report" SizeF="780.999939,24.19433" LocationFloat="0,0" StyleName="Title" />
+      </Controls>
+    </Item3>
+    <Item4 Ref="9" ControlType="GroupHeaderBand" Name="GroupHeader1" GroupUnion="WithFirstDetail" HeightF="31.58334">
+      <Controls>
+        <Item1 Ref="10" ControlType="XRTable" Name="xrTable1" SizeF="781,25" LocationFloat="0,0" Padding="2,2,0,0,96">
+          <Rows>
+            <Item1 Ref="11" ControlType="XRTableRow" Name="xrTableRow1" Weight="1">
+              <Cells>
+                <Item1 Ref="12" ControlType="XRTableCell" Name="xrTableCell1" Weight="1.2335894866665722" Multiline="true" Text="Username" TextAlignment="BottomLeft" Font="Arial, 9.75pt, style=Bold, charSet=0">
+                  <StylePriority Ref="13" UseFont="false" UseTextAlignment="false" />
+                </Item1>
+                <Item2 Ref="14" ControlType="XRTableCell" Name="xrTableCell2" Weight="6.5764106530207229" Multiline="true" Text="Description" TextAlignment="BottomLeft" Font="Arial, 9.75pt, style=Bold, charSet=0">
+                  <StylePriority Ref="15" UseFont="false" UseTextAlignment="false" />
+                </Item2>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+        <Item2 Ref="16" ControlType="XRLine" Name="xrLine1" LineWidth="4" SizeF="781,6.25" LocationFloat="0,25.33334" />
+      </Controls>
+    </Item4>
+    <Item5 Ref="17" ControlType="DetailBand" Name="Detail" HeightF="25">
+      <Controls>
+        <Item1 Ref="18" ControlType="XRTable" Name="xrTable2" SizeF="781,25" LocationFloat="0,0" Padding="2,2,0,0,96">
+          <Rows>
+            <Item1 Ref="19" ControlType="XRTableRow" Name="xrTableRow2" Weight="1">
+              <Cells>
+                <Item1 Ref="20" ControlType="XRTableCell" Name="xrTableCell6" Weight="1.2335894866665722" Multiline="true" Text="Username" TextAlignment="MiddleLeft">
+                  <ExpressionBindings>
+                    <Item1 Ref="21" EventName="BeforePrint" PropertyName="Text" Expression="[username]" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="22" UseTextAlignment="false" />
+                </Item1>
+                <Item2 Ref="23" ControlType="XRTableCell" Name="xrTableCell7" Weight="6.5764112992533228" Multiline="true" Text="Description" TextAlignment="MiddleLeft">
+                  <ExpressionBindings>
+                    <Item1 Ref="24" EventName="BeforePrint" PropertyName="Text" Expression="[description]" />
+                  </ExpressionBindings>
+                  <StylePriority Ref="25" UseTextAlignment="false" />
+                </Item2>
+              </Cells>
+            </Item1>
+          </Rows>
+        </Item1>
+      </Controls>
+    </Item5>
+  </Bands>
+  <StyleSheet>
+    <Item1 Ref="26" Name="Title" BorderStyle="Inset" Padding="6,6,0,0,100" Font="Arial, 14.25pt" ForeColor="255,75,75,75" BackColor="Transparent" BorderColor="Black" Sides="None" StringFormat="Near;Near;0;None;Character;GenericDefault" BorderWidthSerializable="1" />
+    <Item2 Ref="27" Name="DetailCaption1" BorderStyle="Inset" Padding="6,6,0,0,100" Font="Arial, 8.25pt, style=Bold" ForeColor="White" BackColor="255,75,75,75" BorderColor="White" Sides="Left" StringFormat="Near;Center;0;None;Character;GenericDefault" TextAlignment="MiddleLeft" BorderWidthSerializable="2" />
+    <Item3 Ref="28" Name="DetailData1" BorderStyle="Inset" Padding="6,6,0,0,100" Font="Arial, 8.25pt" ForeColor="Black" BorderColor="Transparent" Sides="Left" StringFormat="Near;Center;0;None;Character;GenericDefault" TextAlignment="MiddleLeft" BorderWidthSerializable="2" />
+    <Item4 Ref="29" Name="DetailData3_Odd" BorderStyle="Inset" Padding="6,6,0,0,100" Font="Arial, 8.25pt" ForeColor="Black" BackColor="255,231,231,231" BorderColor="Transparent" Sides="None" StringFormat="Near;Center;0;None;Character;GenericDefault" TextAlignment="MiddleLeft" BorderWidthSerializable="1" />
+    <Item5 Ref="30" Name="PageInfo" BorderStyle="Inset" Padding="6,6,0,0,100" Font="Arial, 8.25pt, style=Bold" ForeColor="255,75,75,75" StringFormat="Near;Near;0;None;Character;GenericDefault" />
+  </StyleSheet>
+  <ComponentStorage>
+    <Item1 Ref="0" ObjectType="DevExpress.DataAccess.Sql.SqlDataSource,DevExpress.DataAccess.v22.1" Name="sqlDataSource1" Base64="PFNxbERhdGFTb3VyY2UgTmFtZT0ic3FsRGF0YVNvdXJjZTEiPjxDb25uZWN0aW9uIE5hbWU9ImxvY2FsaG9zdF9kZW1vX0Nvbm5lY3Rpb24iIEZyb21BcHBDb25maWc9InRydWUiIC8+PFF1ZXJ5IFR5cGU9IlNlbGVjdFF1ZXJ5IiBOYW1lPSJ0Ymx1c2VycyI+PFRhYmxlcz48VGFibGUgTmFtZT0idGJsdXNlcnMiIC8+PC9UYWJsZXM+PENvbHVtbnM+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9ImlkeCIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0iY29kZSIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0idXNlcm5hbWUiIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9InVzZXJfY2hhciIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0iZGVzY3JpcHRpb24iIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9InBhc3N3b3JkIiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJzZWNfaWQiIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9Imdyb3VwX2lkIiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJlbWFpbCIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0ibG9yb191c2VybmFtZSIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0ibG9yb19wYXNzd29yZCIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0iYWRtaW4iIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9ImV4cGxvcmVyIiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJibG9ja2VkIiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJ0MSIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0idDIiIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9InQzIiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJ0NCIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0idDUiIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9InQ2IiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJ0NyIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0idDgiIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9InQ5IiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJ0MTAiIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9IkhSX0lEIiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJsYXN0X3ZlcnNpb24iIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9ImNlbGxwaG9uZSIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0iZmlyc3RfbmFtZSIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0ibGFzdF9uYW1lIiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJqb2JfdGl0bGUiIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9ImRlcGFydG1lbnQiIC8+PENvbHVtbiBUYWJsZT0idGJsdXNlcnMiIE5hbWU9Imxhbmd1YWdlIiAvPjxDb2x1bW4gVGFibGU9InRibHVzZXJzIiBOYW1lPSJkYXRlX2Zvcm1hdCIgLz48Q29sdW1uIFRhYmxlPSJ0Ymx1c2VycyIgTmFtZT0idGltZV9mb3JtYXQiIC8+PC9Db2x1bW5zPjwvUXVlcnk+PFJlc3VsdFNjaGVtYT48RGF0YVNldCBOYW1lPSJzcWxEYXRhU291cmNlMSI+PFZpZXcgTmFtZT0idGJsdXNlcnMiPjxGaWVsZCBOYW1lPSJpZHgiIFR5cGU9IkludDMyIiAvPjxGaWVsZCBOYW1lPSJjb2RlIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9InVzZXJuYW1lIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9InVzZXJfY2hhciIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJkZXNjcmlwdGlvbiIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJwYXNzd29yZCIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJzZWNfaWQiIFR5cGU9IkludDMyIiAvPjxGaWVsZCBOYW1lPSJncm91cF9pZCIgVHlwZT0iSW50MzIiIC8+PEZpZWxkIE5hbWU9ImVtYWlsIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9Imxvcm9fdXNlcm5hbWUiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0ibG9yb19wYXNzd29yZCIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJhZG1pbiIgVHlwZT0iSW50MzIiIC8+PEZpZWxkIE5hbWU9ImV4cGxvcmVyIiBUeXBlPSJJbnQzMiIgLz48RmllbGQgTmFtZT0iYmxvY2tlZCIgVHlwZT0iSW50MzIiIC8+PEZpZWxkIE5hbWU9InQxIiBUeXBlPSJJbnQzMiIgLz48RmllbGQgTmFtZT0idDIiIFR5cGU9IkludDMyIiAvPjxGaWVsZCBOYW1lPSJ0MyIgVHlwZT0iSW50MzIiIC8+PEZpZWxkIE5hbWU9InQ0IiBUeXBlPSJJbnQzMiIgLz48RmllbGQgTmFtZT0idDUiIFR5cGU9IkludDMyIiAvPjxGaWVsZCBOYW1lPSJ0NiIgVHlwZT0iSW50MzIiIC8+PEZpZWxkIE5hbWU9InQ3IiBUeXBlPSJJbnQzMiIgLz48RmllbGQgTmFtZT0idDgiIFR5cGU9IkludDMyIiAvPjxGaWVsZCBOYW1lPSJ0OSIgVHlwZT0iSW50MzIiIC8+PEZpZWxkIE5hbWU9InQxMCIgVHlwZT0iSW50MzIiIC8+PEZpZWxkIE5hbWU9IkhSX0lEIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9Imxhc3RfdmVyc2lvbiIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJjZWxscGhvbmUiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0iZmlyc3RfbmFtZSIgVHlwZT0iU3RyaW5nIiAvPjxGaWVsZCBOYW1lPSJsYXN0X25hbWUiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0iam9iX3RpdGxlIiBUeXBlPSJTdHJpbmciIC8+PEZpZWxkIE5hbWU9ImRlcGFydG1lbnQiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0ibGFuZ3VhZ2UiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0iZGF0ZV9mb3JtYXQiIFR5cGU9IlN0cmluZyIgLz48RmllbGQgTmFtZT0idGltZV9mb3JtYXQiIFR5cGU9IlN0cmluZyIgLz48L1ZpZXc+PC9EYXRhU2V0PjwvUmVzdWx0U2NoZW1hPjxDb25uZWN0aW9uT3B0aW9ucyBDbG9zZUNvbm5lY3Rpb249InRydWUiIC8+PC9TcWxEYXRhU291cmNlPg==" />
+  </ComponentStorage>
+</XtraReportsLayoutSerializer>

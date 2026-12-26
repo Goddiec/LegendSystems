@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journey Builder | CRM</title>
+    <link rel="stylesheet" href="journey-builder.css">
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="../css/erp-modal.css">
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <div><div class="eyebrow">CRM / CUSTOMER EXPERIENCE</div><h1>Journey Builder</h1><p class="subtitle">Design customer journeys, automate touchpoints and monitor each journey's performance.</p></div>
+            <div class="header-actions"><button class="btn btn-light" id="templatesBtn">Journey templates</button><button class="btn btn-primary" id="newJourneyBtn"><span>＋</span> Create Journey</button></div>
+        </header>
+
+        <section class="kpi-grid">
+            <article class="kpi-card"><div class="kpi-top"><span>Total journeys</span><span class="kpi-icon blue">⌘</span></div><strong id="totalJourneys">0</strong><small>All configured journeys</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Active journeys</span><span class="kpi-icon green">◉</span></div><strong id="activeJourneys">0</strong><small>Currently running</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Customers enrolled</span><span class="kpi-icon purple">◎</span></div><strong id="enrolledCustomers">0</strong><small>Across all journeys</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Goal completion</span><span class="kpi-icon orange">↗</span></div><strong id="goalCompletion">0%</strong><small>Enrolled customers reaching goal</small></article>
+        </section>
+
+        <section class="builder-layout">
+            <article class="panel journey-panel">
+                <div class="panel-heading"><div><h2>Journey canvas</h2><p>Preview the selected customer journey flow</p></div><select id="journeySelect" aria-label="Select journey"></select></div>
+                <div class="canvas-meta"><div><span class="live-dot"></span><b id="canvasJourneyName">Journey</b><span class="canvas-status" id="canvasJourneyStatus">Active</span></div><span id="canvasAudience">Customer audience</span></div>
+                <div class="journey-canvas" id="journeyCanvas"></div>
+                <div class="canvas-footer"><span id="canvasSteps">0 steps</span><span>Illustrative workflow preview</span></div>
+            </article>
+            <article class="panel insights-panel">
+                <div class="panel-heading"><div><h2>Journey insights</h2><p>Performance of the selected journey</p></div></div>
+                <div class="insight-main"><span>Customers enrolled</span><strong id="selectedEnrolled">0</strong><small id="selectedEnrolledNote">In this journey</small></div>
+                <div class="insight-grid">
+                    <div><span>Completed goal</span><b id="selectedCompleted">0</b></div>
+                    <div><span>In progress</span><b id="selectedInProgress">0</b></div>
+                    <div><span>Exited</span><b id="selectedExited">0</b></div>
+                    <div><span>Conversion</span><b id="selectedConversion">0%</b></div>
+                </div>
+                <div class="progress-title"><span>Goal completion</span><b id="selectedProgressLabel">0%</b></div>
+                <div class="progress-track"><span id="selectedProgress"></span></div>
+                <div class="insight-note">Metrics shown are demonstration data until connected to your CRM journey events.</div>
+            </article>
+        </section>
+
+        <section class="panel journeys-panel">
+            <div class="panel-heading table-heading">
+                <div><h2>Customer journeys</h2><p>Manage journey status, audience and enrolment</p></div>
+                <div class="table-tools">
+                    <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search journeys..."></div>
+                    <select id="statusFilter" aria-label="Filter status"><option value="">All statuses</option><option>Draft</option><option>Active</option><option>Paused</option><option>Completed</option></select>
+                    <select id="triggerFilter" aria-label="Filter trigger"><option value="">All entry triggers</option><option>New lead</option><option>New customer</option><option>Purchase completed</option><option>Opportunity stage changed</option><option>Manual enrolment</option><option>Inactive customer</option></select>
+                </div>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>JOURNEY</th><th>ENTRY TRIGGER</th><th>AUDIENCE</th><th>STEPS</th><th>ENROLLED</th><th>GOALS COMPLETED</th><th>LAST UPDATED</th><th>STATUS</th><th></th></tr></thead><tbody id="journeyRows"></tbody></table><div class="empty-state" id="emptyState" hidden>No journeys match your filters.</div></div>
+            <div class="table-footer"><span id="rowCount">0 journeys</span><span>Journey configuration register</span></div>
+        </section>
+    </main>
+
+    <div class="modal-backdrop" id="journeyModal" hidden>
+        <section class="modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header"><div><h2 id="modalTitle">Create customer journey</h2><p>Set up the journey entry point and customer audience.</p></div><button class="icon-btn" id="closeModal" aria-label="Close">×</button></div>
+            <form id="journeyForm">
+                <div class="form-grid">
+                    <label class="full">Journey name<input name="name" required maxlength="120" placeholder="e.g. New customer onboarding"></label>
+                    <label>Entry trigger<select name="trigger"><option>New lead</option><option>New customer</option><option>Purchase completed</option><option>Opportunity stage changed</option><option>Manual enrolment</option><option>Inactive customer</option></select></label>
+                    <label>Journey status<select name="status"><option>Draft</option><option>Active</option><option>Paused</option></select></label>
+                    <label class="full">Target audience<input name="audience" required placeholder="e.g. New retail customers"></label>
+                    <label>Journey owner<input name="owner" required placeholder="Responsible user"></label>
+                    <label>Start date<input name="startDate" type="date" required></label>
+                    <label class="full">Journey objective<textarea name="objective" rows="3" placeholder="What should this journey achieve?"></textarea></label>
+                </div>
+                <div class="modal-actions"><button type="button" class="btn btn-light" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Save journey</button></div>
+            </form>
+        </section>
+    </div>
+
+    <div class="modal-backdrop" id="templatesModal" hidden>
+        <section class="modal template-modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="templatesTitle">
+            <div class="modal-header"><div><h2 id="templatesTitle">Journey templates</h2><p>Start with a common customer lifecycle workflow.</p></div><button class="icon-btn" id="closeTemplates" aria-label="Close">×</button></div>
+            <div class="template-list" id="templateList"></div>
+        </section>
+    </div>
+    <script src="journey-builder.js"></script>
+</body>
+</html>

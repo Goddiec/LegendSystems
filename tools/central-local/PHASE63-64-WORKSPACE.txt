@@ -1,0 +1,55 @@
+PHASE 6.3 / 6.4 — CENTRAL WORKSPACE ENTRY
+
+Use the BackOffice-CentralAuth checkout and verified local V008. This change
+requires no additional database migration. Start in PowerShell 7 at the
+checkout root. Close all Visual Studio windows so the new process inherits
+the existing Gmail test configuration:
+
+  $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
+  $devenv = & $vswhere -latest -version '[17.0,18.0)' -find 'Common7\IDE\devenv.exe' | Select-Object -First 1
+  $env:BACKOFFICE_CENTRAL_LIVE_EMAIL_TEST = '1'
+  Start-Process -FilePath $devenv -ArgumentList ('"' + (Resolve-Path .\LegendSystems.sln).Path + '"')
+  Remove-Item Env:BACKOFFICE_CENTRAL_LIVE_EMAIL_TEST
+
+Select Debug and Development API + Web, press F5 and visit
+https://localhost:7055/central-login.html. For native Electron use the existing
+Electron Central profile with the Development API and Web already running.
+
+MANUAL CASES
+
+1. A test user with no eligible assignments stays on the account page and sees
+   the awaiting-assignment message. The user can sign out or change password.
+2. A test user mapped to an active ERP user in one registered company enters
+   index.html directly after central sign-in. Inspect company, ERP user,
+   permission group, assigned stores and available currency/accounting fields.
+3. With two separately approved operational targets, assign the same central
+   user to active ERP users in both. After sign-in, search and select with
+   keyboard controls. Inspect the company and group after entering the shell.
+   The existing local database currently has one active registered company.
+   Use disposable fixtures for two-company acceptance unless a second local
+   target is separately approved and configured.
+4. Change the header company selector. Confirm the displayed ERP identity
+   and stores belong to the selected company. Inspect the CompanySwitched
+   entry in the central audit log. A failed target leaves the prior session
+   usable when the switch was rejected before commit.
+5. Refresh the tab and confirm it reopens its company. Open another tab from
+   the sign-in/account flow and verify its selection is independent. Sign out,
+   then verify both tabs require a new central session on the next request.
+6. In a disposable fixture deactivate an assignment or company, block the
+   mapped ERP account, or expire the company session. Confirm the target is
+   excluded or the operational API rejects the session. For modified headers,
+   see the safe console checks in PHASE62-COMPANY-SESSIONS.txt.
+7. The central shell does not yet open legacy transactional editors. Its
+   discard prompt honors an explicit workspace dirty marker and open
+   dialogs or frames. The browser test covers this using a simulated dirty
+   document. Use the separate legacy workflow for any permitted POS tests.
+
+The approved company-session routes provide context, safe company parameters,
+and assigned-store detail. The legacy dashboard modules, notifications, reports
+and transactions still require route-specific authorization work before they
+can be exposed to a company JWT. No automatic migrations or external
+integrations are enabled by this flow.
+
+Breakpoints: CentralAuthController.AssignedCompanies,
+OperationalCompanySessions.ListAsync and IssueAsync,
+CompanyScopeMiddleware.RestrictAsync, and openCompany in central-workspace.js.

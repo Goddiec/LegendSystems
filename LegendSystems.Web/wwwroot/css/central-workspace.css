@@ -1,0 +1,437 @@
+#company-picker fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: .75rem;
+    border: 1px solid var(--erp-border);
+    border-radius: 8px;
+}
+
+#company-options {
+    display: grid;
+    gap: .6rem;
+}
+
+    #company-options .company-option {
+        display: flex;
+        align-items: center;
+        gap: .8rem;
+        padding: .7rem;
+        border: 1px solid var(--erp-border);
+        border-radius: 6px;
+    }
+
+        #company-options .company-option:has(input:focus-visible) {
+            outline: 2px solid currentColor;
+        }
+
+    #company-options input {
+        width: auto;
+    }
+
+    #company-options small {
+        display: block;
+    }
+
+    #company-options img {
+        width: 2rem;
+        height: 2rem;
+        object-fit: contain;
+    }
+
+#workspace-company {
+    max-width: min(18rem, 42vw);
+    color: var(--erp-text);
+    background: var(--erp-surface);
+    border: 1px solid var(--erp-border);
+    border-radius: 5px;
+    padding: .35rem;
+}
+
+#workspace-status:empty {
+    display: none;
+}
+
+/* Company selection page only */
+.company-account-page .auth-shell {
+    width: min(100%, 64rem);
+    grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+}
+
+.company-account-page .auth-panel {
+    min-width: 0;
+}
+
+.company-account-page #central-account {
+    display: grid;
+    gap: 14px;
+}
+
+.company-account-page #workspace-status {
+    margin: 0;
+}
+
+.company-account-page #company-picker {
+    gap: 14px;
+}
+
+.company-account-page #company-options {
+    max-height: 42vh;
+    overflow: auto;
+    padding: 3px;
+}
+
+    .company-account-page #company-options .company-option {
+        cursor: pointer;
+        padding: 14px;
+        min-height: 64px;
+        box-sizing: border-box;
+        border-radius: 10px;
+        transition: background .15s,border-color .15s;
+    }
+
+        .company-account-page #company-options .company-option:hover {
+            border-color: #38a9e8;
+        }
+
+        .company-account-page #company-options .company-option:has(input:checked) {
+            border-color: #38a9e8;
+            background: rgba(30,145,220,.15);
+            box-shadow: inset 3px 0 #38a9e8;
+        }
+
+    .company-account-page #company-options input[type=radio] {
+        appearance: auto;
+        width: 18px;
+        height: 18px;
+        min-height: 0;
+        padding: 0;
+        margin: 0;
+        flex: 0 0 18px;
+        accent-color: #168bce;
+    }
+
+    .company-account-page #company-options .company-option span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .company-account-page #company-options strong {
+        font-size: 1rem;
+    }
+
+    .company-account-page #company-options small {
+        color: var(--erp-text-soft);
+        font-weight: 400;
+    }
+
+.company-account-page #company-picker button {
+    background: #087cb9 !important;
+    color: white !important;
+    min-height: 48px;
+    border: 1px solid #2699d5;
+}
+
+    .company-account-page #company-picker button:disabled {
+        background: var(--erp-surface) !important;
+        color: var(--erp-text-soft) !important;
+        border-color: var(--erp-border);
+        opacity: 1;
+        cursor: not-allowed;
+    }
+
+.company-account-page #central-logout button {
+    background: transparent !important;
+    color: var(--erp-text) !important;
+    border: 1px solid var(--erp-border);
+}
+
+.company-account-page #central-password-panel summary {
+    cursor: pointer;
+    color: var(--erp-text-soft);
+}
+
+@media(max-width:760px) {
+    .company-account-page .auth-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .company-account-page .auth-brand {
+        gap: 12px;
+        padding: 20px;
+    }
+
+        .company-account-page .auth-brand h2 {
+            margin: 0;
+        }
+
+    .company-account-page .auth-panel {
+        padding: 20px;
+    }
+}
+
+
+/* Company selection button spacing */
+button + button {
+    margin-top: 12px !important;
+}
+
+/* Improve button appearance */
+button {
+    min-height: 44px;
+    border-radius: 8px;
+}
+
+/* Space above Change Password */
+details {
+    margin-top: 18px;
+}
+
+/* Company switch confirmation */
+.company-switch-dialog {
+    box-sizing: border-box;
+
+    overflow: auto;
+    padding: 20px;
+    border: 1px solid #405363;
+    border-radius: 15px;
+    background: #1b2e3d;
+    color: #edf3f8;
+    font: 14px/1.5 "Segoe UI", Arial, sans-serif;
+    box-shadow: 0 0 0 16px #142231, 0 24px 80px #0008;
+}
+
+    .company-switch-dialog::backdrop {
+        background: #080f1bb8;
+        backdrop-filter: blur(3px);
+    }
+
+    .company-switch-dialog .cs-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #405363;
+    }
+
+    .company-switch-dialog .cs-icon {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        flex: none;
+        border-radius: 9px;
+        background: #304657;
+        color: #e9b83f;
+        font-size: 25px;
+    }
+
+    .company-switch-dialog h2 {
+        font-size: 17px;
+        margin: 0;
+        color: inherit;
+    }
+
+    .company-switch-dialog p {
+        margin: 2px 0 0;
+        color: #bdcbd6;
+        font-size: 12px;
+    }
+
+    .company-switch-dialog .cs-companies {
+        display: grid;
+        grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+        gap: 12px;
+        align-items: center;
+        padding: 20px 0 16px;
+    }
+
+    .company-switch-dialog small {
+        display: block;
+        color: #bdcbd6;
+        margin-bottom: 4px;
+    }
+
+    .company-switch-dialog strong {
+        display: block;
+        overflow-wrap: anywhere;
+    }
+
+    .company-switch-dialog .cs-warning {
+        display: flex;
+        gap: 10px;
+        padding: 12px;
+        border-radius: 6px;
+        background: #263b49;
+        font-size: 13px;
+    }
+
+        .company-switch-dialog .cs-warning span {
+            color: #e9b83f;
+        }
+
+    .company-switch-dialog .cs-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+    }
+
+        .company-switch-dialog .cs-actions button {
+            margin: 0 !important;
+            min-height: 40px;
+            padding: 8px 14px;
+            border: 1px solid #536779;
+            border-radius: 8px;
+            background: transparent;
+            color: #edf3f8;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .company-switch-dialog .cs-actions [data-confirm] {
+            background: #d5a43d;
+            border-color: #d5a43d;
+            color: #142338;
+            font-weight: 600;
+        }
+
+    .company-switch-dialog button:hover {
+        filter: brightness(1.15);
+    }
+
+    .company-switch-dialog button:focus-visible {
+        outline: 2px solid #e9b83f;
+        outline-offset: 3px;
+    }
+
+html[data-theme="light"] body .company-switch-dialog {
+    background: #fff;
+    color: #172b4d;
+    border-color: #d6e0eb;
+    box-shadow: 0 0 0 16px #edf2f8,0 24px 80px #0004;
+}
+
+    html[data-theme="light"] body .company-switch-dialog .cs-head {
+        border-color: #d6e0eb;
+    }
+
+    html[data-theme="light"] body .company-switch-dialog p, html[data-theme="light"] body .company-switch-dialog small {
+        color: #52627a;
+    }
+
+    html[data-theme="light"] body .company-switch-dialog .cs-warning {
+        background: #fff5df;
+    }
+
+    html[data-theme="light"] body .company-switch-dialog [data-cancel] {
+        color: #172b4d;
+        border-color: #cbd5e1;
+    }
+
+/* Explicit viewport centering and protection from global ERP resets. */
+html body dialog.company-switch-dialog[open] {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    transform: none !important;
+    display: block !important;
+    box-sizing: border-box !important;
+
+    padding: 16px 14px 14px !important;
+    overflow: auto !important;
+    text-align: left !important;
+}
+
+html body dialog.company-switch-dialog .cs-icon,
+html body dialog.company-switch-dialog .cs-warning > span {
+    color: #e9b83f !important;
+    flex-shrink: 0;
+}
+
+html body dialog.company-switch-dialog .cs-actions {
+    display: flex !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+}
+
+    html body dialog.company-switch-dialog .cs-actions button {
+        width: auto !important;
+        margin: 0 !important;
+        min-height: 40px !important;
+        padding: 8px 10px !important;
+        font: 14px/1.4 "Segoe UI", Arial, sans-serif !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+    }
+
+        html body dialog.company-switch-dialog .cs-actions button[data-confirm] {
+            background: #d5a43d !important;
+            color: #142338 !important;
+            border: 1px solid #d5a43d !important;
+            font-weight: 600 !important;
+        }
+
+        html body dialog.company-switch-dialog .cs-actions button[data-cancel] {
+            background: transparent !important;
+            color: #edf3f8 !important;
+            border: 1px solid #536779 !important;
+        }
+
+html[data-theme="light"] body dialog.company-switch-dialog .cs-actions button[data-cancel] {
+    color: #172b4d !important;
+    border-color: #cbd5e1 !important;
+}
+
+@media (max-width: 480px) {
+    html body dialog.company-switch-dialog[open] {
+
+
+        box-shadow: 0 0 0 8px #142231, 0 24px 80px #0008;
+    }
+}
+
+/* Follow the global ERP appearance preference, not the legacy body class. */
+html body dialog.company-switch-dialog[open] {
+    color-scheme: var(--erp-workspace-scheme, dark) !important;
+    background: var(--erp-surface, #192936) !important;
+    color: var(--erp-text, #edf4fa) !important;
+    border: 1px solid var(--erp-border, #344957) !important;
+    box-shadow: 0 24px 80px rgb(0 0 0 / 35%) !important;
+}
+
+html body dialog.company-switch-dialog .cs-head {
+    border-color: var(--erp-border, #344957) !important;
+}
+
+html body dialog.company-switch-dialog :is(h2, strong, .cs-companies > span, .cs-warning > div) {
+    color: var(--erp-text, #edf4fa) !important;
+}
+
+html body dialog.company-switch-dialog :is(p, small) {
+    color: var(--erp-text-soft, #c3d0dc) !important;
+}
+
+html body dialog.company-switch-dialog .cs-icon {
+    background: var(--erp-surface-soft, #223646) !important;
+}
+
+html body dialog.company-switch-dialog .cs-warning {
+    background: var(--erp-warning-surface, #443623) !important;
+    color: var(--erp-warning-foreground, #f3c875) !important;
+}
+
+    html body dialog.company-switch-dialog .cs-warning > span {
+        color: var(--erp-warning-foreground, #f3c875) !important;
+    }
+
+html body dialog.company-switch-dialog .cs-actions button[data-cancel] {
+    background: var(--erp-secondary, #293d4c) !important;
+    color: var(--erp-text, #edf4fa) !important;
+    border-color: var(--erp-border, #344957) !important;
+}
+
+html body dialog.company-switch-dialog .cs-actions button[data-confirm] {
+    background: #d5a43d !important;
+    color: #142338 !important;
+}

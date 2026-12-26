@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/api-config.js?v=20261210-central-batch"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loyalty &amp; Rewards | CRM</title>
+  <link rel="stylesheet" href="loyalty-rewards.css">
+  <script src="loyalty-rewards.js" defer></script>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="../css/erp-modal.css">
+</head>
+<body>
+<main class="page">
+  <header class="page-header">
+    <div><div class="eyebrow">CUSTOMER RETENTION</div><h1>Loyalty &amp; Rewards</h1><p class="subtitle">Reward repeat customers, manage loyalty programmes and grow long-term relationships.</p></div>
+    <div class="header-actions"><button class="btn btn-secondary" id="exportBtn">Export members</button><button class="btn btn-primary" id="addMemberBtn">＋ Add member</button></div>
+  </header>
+
+  <section class="kpi-grid">
+    <article class="kpi-card"><div class="kpi-top"><span>Total members</span><span class="kpi-icon blue">♙</span></div><strong id="totalMembers">0</strong><small><span class="positive">↑ 8.4%</span> this month</small></article>
+    <article class="kpi-card"><div class="kpi-top"><span>Points issued</span><span class="kpi-icon purple">✦</span></div><strong id="pointsIssued">0</strong><small>Across all active members</small></article>
+    <article class="kpi-card"><div class="kpi-top"><span>Points redeemed</span><span class="kpi-icon green">✓</span></div><strong id="pointsRedeemed">0</strong><small>Successful redemptions</small></article>
+    <article class="kpi-card"><div class="kpi-top"><span>Rewards liability</span><span class="kpi-icon amber">R</span></div><strong id="rewardsLiability">R0</strong><small>Estimated outstanding value</small></article>
+  </section>
+
+  <section class="overview-grid">
+    <article class="panel">
+      <div class="panel-heading"><div><h2>Membership overview</h2><p>Member distribution by loyalty tier</p></div><span class="period-pill">Current programme</span></div>
+      <div class="tier-overview" id="tierOverview"></div>
+    </article>
+    <article class="panel">
+      <div class="panel-heading"><div><h2>Points activity</h2><p>Issued and redeemed points · last 6 months</p></div></div>
+      <div class="legend"><span><i class="legend-issued"></i> Issued</span><span><i class="legend-redeemed"></i> Redeemed</span></div>
+      <div class="activity-chart" id="activityChart"></div>
+    </article>
+  </section>
+
+  <section class="panel programme-panel">
+    <div class="panel-heading"><div><h2>Loyalty programme</h2><p>Programme rules, tiers and reward settings</p></div><button class="text-btn" id="editProgrammeBtn">Edit programme</button></div>
+    <div class="programme-grid">
+      <div class="programme-summary"><span class="programme-mark">✦</span><div><strong>BackOffice Rewards</strong><small>Points-based customer loyalty programme</small></div><span class="status status-active">Active</span></div>
+      <div class="programme-rule"><small>Points earning</small><strong>1 point</strong><span>For every R10 spent</span></div>
+      <div class="programme-rule"><small>Redemption value</small><strong>100 points</strong><span>Redeem for R10 discount</span></div>
+      <div class="programme-rule"><small>Member expiry</small><strong>12 months</strong><span>From last qualifying activity</span></div>
+    </div>
+  </section>
+
+  <section class="panel members-panel">
+    <div class="panel-heading"><div><h2>Loyalty members</h2><p>Member balances, tiers and engagement</p></div><div class="inline-stats"><span><b id="activeMemberCount">0</b> Active</span><span><b id="expiringCount">0</b> Expiring soon</span></div></div>
+    <div class="toolbar">
+      <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search members..." aria-label="Search members"></div>
+      <select id="tierFilter" aria-label="Filter by tier"><option value="">All tiers</option><option>Bronze</option><option>Silver</option><option>Gold</option><option>Platinum</option></select>
+      <select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option><option>Active</option><option>Inactive</option><option>Suspended</option></select>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Member</th><th>Member ID</th><th>Tier</th><th>Points balance</th><th>Lifetime spend</th><th>Last activity</th><th>Status</th><th></th></tr></thead><tbody id="memberTable"></tbody></table></div>
+    <div class="table-footer"><span id="memberCount">Showing 0 members</span><span>Sample CRM data</span></div>
+  </section>
+
+  <section class="bottom-grid">
+    <article class="panel rewards-panel">
+      <div class="panel-heading"><div><h2>Available rewards</h2><p>Rewards customers can redeem</p></div><button class="text-btn" id="addRewardBtn">＋ Add reward</button></div>
+      <div class="reward-list" id="rewardList"></div>
+    </article>
+    <article class="panel transactions-panel">
+      <div class="panel-heading"><div><h2>Recent points activity</h2><p>Latest points earned and redeemed</p></div><button class="text-btn" id="viewTransactionsBtn">View all</button></div>
+      <div class="transaction-list" id="transactionList"></div>
+    </article>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="memberModal" aria-hidden="true"><section class="modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="memberModalTitle">
+  <div class="modal-header"><div><h2 id="memberModalTitle">Add loyalty member</h2><p>Register a customer in the rewards programme.</p></div><button class="icon-btn" data-close="memberModal">×</button></div>
+  <form id="memberForm"><div class="form-grid">
+    <label>Customer name<input name="name" required placeholder="Full name"></label><label>Customer email<input name="email" type="email" placeholder="name@example.com"></label>
+    <label>Mobile number<input name="phone" placeholder="+27 ..."></label><label>Store<select name="store"><option>Head Office</option><option>Store 001</option><option>Store 002</option><option>Store 003</option></select></label>
+    <label>Membership tier<select name="tier"><option>Bronze</option><option>Silver</option><option>Gold</option><option>Platinum</option></select></label><label>Opening points<input name="points" type="number" min="0" value="0"></label>
+  </div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-close="memberModal">Cancel</button><button class="btn btn-primary" type="submit">Save member</button></div></form>
+</section></div>
+
+<div class="modal-backdrop" id="rewardModal" aria-hidden="true"><section class="modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="rewardModalTitle">
+  <div class="modal-header"><div><h2 id="rewardModalTitle">Add reward</h2><p>Create a reward for loyalty members.</p></div><button class="icon-btn" data-close="rewardModal">×</button></div>
+  <form id="rewardForm"><div class="form-grid">
+    <label>Reward name<input name="name" required placeholder="e.g. R50 voucher"></label><label>Points required<input name="points" type="number" min="1" required placeholder="500"></label>
+    <label>Reward type<select name="type"><option>Discount voucher</option><option>Free product</option><option>Store credit</option><option>Special offer</option></select></label><label>Availability<select name="availability"><option>All members</option><option>Gold and Platinum</option><option>Platinum only</option></select></label>
+  </div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-close="rewardModal">Cancel</button><button class="btn btn-primary" type="submit">Save reward</button></div></form>
+</section></div>
+
+<div class="modal-backdrop" id="detailModal" aria-hidden="true"><section class="modal detail-modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="modal-header"><div><h2 id="detailTitle">Member details</h2><p id="detailSubtitle"></p></div><button class="icon-btn" data-close="detailModal">×</button></div><div id="detailContent"></div>
+  <div class="modal-footer"><button class="btn btn-secondary" data-close="detailModal">Close</button><button class="btn btn-primary" id="adjustPointsBtn">Adjust points</button></div>
+</section></div>
+<div class="toast" id="toast" role="status"></div>
+</body></html>

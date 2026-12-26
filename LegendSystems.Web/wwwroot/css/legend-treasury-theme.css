@@ -1,0 +1,79 @@
+/* Legend Systems Treasury appearance. Presentation only. */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+html, body {
+    font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+}
+
+.brand {
+    flex-direction: row !important;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand img {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+}
+
+.brand b {
+    font-size: 16px !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1.1 !important;
+}
+
+.brand small {
+    letter-spacing: 0.14em !important;
+    color: #C4B5FD;
+}
+
+html[data-theme="dark"] body {
+    background: #18181B !important;
+    color: #F4F4F5 !important;
+}
+
+html[data-theme="dark"] .kpi,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] table,
+html[data-theme="dark"] td,
+html[data-theme="dark"] .filter select,
+html[data-theme="dark"] .panel-title select {
+    background: #27272A !important;
+    color: #F4F4F5 !important;
+    border-color: #3F3F46 !important;
+}
+
+html[data-theme="dark"] th {
+    background: #3F3F46 !important;
+    color: #F4F4F5 !important;
+    border-color: #52525B !important;
+}
+
+html[data-theme="dark"] .value,
+html[data-theme="dark"] .kpi label,
+html[data-theme="dark"] .ico {
+    color: #F4F4F5 !important;
+}
+
+html[data-theme="dark"] .foot,
+html[data-theme="dark"] .kpi .foot {
+    color: #A1A1AA !important;
+}
+
+html[data-theme="dark"] .alert {
+    background: #3F1D2E !important;
+    border-color: #9F1239 !important;
+}
+
+html[data-theme="light"] body {
+    background: #F4F4F5 !important;
+    color: #18181B !important;
+}
+
+html[data-theme="light"] .kpi,
+html[data-theme="light"] .panel {
+    background: #FFFFFF !important;
+    color: #18181B !important;
+    border-color: #E4E4E7 !important;
+}

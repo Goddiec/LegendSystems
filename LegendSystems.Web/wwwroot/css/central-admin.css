@@ -1,0 +1,85 @@
+body { margin: 0; background: var(--erp-bg); color: var(--erp-text); font: 15px/1.5 var(--erp-font); }
+[hidden] { display: none !important; }
+.startup { padding: 2rem; }
+.admin-shell { min-height: 100vh; display: grid; grid-template-columns: 230px minmax(0, 1fr); }
+.admin-sidebar { padding: 1.5rem 1rem; background: var(--erp-bg-deep); border-right: 1px solid var(--erp-border); }
+.admin-brand { display: block; margin: 0 .75rem 2rem; color: var(--erp-text); text-decoration: none; font-weight: 750; }
+.admin-brand span { display: block; color: var(--erp-muted); font-size: .8rem; }
+#admin-nav { display: grid; gap: .35rem; }
+#admin-nav button { text-align: left; background: transparent; border-color: transparent; }
+#admin-nav button[aria-current="page"] { background: var(--erp-surface-raised); border-color: var(--erp-border); }
+.admin-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 2rem; background: var(--erp-header); border-bottom: 1px solid var(--erp-border); }
+.admin-role { color: var(--erp-muted); margin-right: .6rem; white-space: nowrap; }
+.header-actions, .dialog-actions, .admin-form, .admin-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.admin-content { margin: 0 auto; max-width: 1440px; padding: 1.6rem 2rem; }
+.admin-content h1 { margin: 0 0 1.25rem; font-size: 1.9rem; }
+.admin-content h2 { font-size: 1.15rem; margin: 1.5rem 0 .6rem; }
+.admin-shell button, .admin-shell input, .admin-shell select, dialog button, dialog select, dialog input {
+    font: inherit; padding: .45rem .65rem; border: 1px solid var(--erp-border); border-radius: 6px;
+    background: var(--erp-surface); color: var(--erp-text);
+}
+.admin-shell button, dialog button { cursor: pointer; }
+.admin-shell button:disabled { opacity: .65; cursor: default; }
+.admin-primary { background: #086caa !important; color: #fff !important; }
+.admin-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin: 0; }
+.admin-card { min-height: 64px; padding: .85rem; border: 1px solid var(--erp-border); border-radius: 8px; background: var(--erp-surface); }
+.admin-card dt { color: var(--erp-text-soft); font-size: .82rem; }
+.admin-card dd { margin: .1rem 0 0; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.admin-table-wrap { overflow-x: auto; border: 1px solid var(--erp-border); border-radius: 8px; }
+.admin-table { width: 100%; border-collapse: collapse; white-space: nowrap; background: var(--erp-surface); }
+.admin-table :is(th,td) { padding: .65rem .75rem; text-align: left; border-bottom: 1px solid var(--erp-border-soft); }
+.admin-table th { font-size: .82rem; color: var(--erp-text-soft); background: var(--erp-surface-raised); }
+.admin-table tr:last-child td { border-bottom: 0; }
+.admin-form { margin-bottom: 1rem; align-items: end; }
+.admin-form label { display: grid; gap: .2rem; font-size: .85rem; }
+.admin-pagination { justify-content: flex-end; margin-top: .7rem; }
+.admin-feedback { padding: .5rem .7rem; border: 1px solid var(--erp-border); border-radius: 8px; }
+.admin-feedback[data-error=true] { border-color: var(--erp-danger); }
+#admin-dialog {  padding: 1.25rem; background: var(--erp-bg-deep); color: var(--erp-text); border: 1px solid var(--erp-border); border-radius: 12px; }
+#admin-dialog::backdrop { background: #020814aa; }
+#admin-dialog:has(.assignment-editor) {   box-sizing: border-box; }
+.assignment-editor { display: grid; gap: 1rem; }
+.assignment-editor label { display: grid; gap: .3rem; }
+.assignment-editor select { max-width: 100%; }
+.assignment-editor .header-actions { margin-top: .65rem; }
+.dialog-actions { justify-content: flex-end; margin-top: 1rem; }
+.password-fields { display: grid; gap: .65rem; }
+.password-fields label { display: grid; gap: .2rem; }
+.detail-list { overflow-wrap: anywhere; }
+.detail-list dt { color: var(--erp-muted); }
+.detail-list dd { margin: 0 0 .5rem; }
+@media (max-width: 850px) {
+    .admin-shell { grid-template-columns: minmax(0, 1fr); }
+    .admin-sidebar { border-right: 0; border-bottom: 1px solid var(--erp-border); padding: .65rem; }
+    .admin-brand { margin: 0 .3rem .65rem; }
+    #admin-nav { display: flex; overflow-x: auto; }
+    #admin-nav button { white-space: nowrap; }
+    .admin-header, .admin-content { padding: 1rem; }
+}
+@media (max-width: 520px) {
+    .admin-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+#admin-settings-nav[hidden], .email-settings-confirmation[hidden] { display: none; }
+#admin-settings-nav > span { display: block; margin: .9rem .65rem .25rem; font-weight: 600; }
+.email-settings { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); max-width: 60rem; }
+.email-settings label { display: grid; gap: .35rem; }
+.email-settings input { width: 100%; }
+.email-settings > .header-actions, .email-settings-confirmation { grid-column: 1 / -1; }
+.email-settings-confirmation { max-width: 25rem; }
+.email-settings-confirmation button { margin-top: .6rem; }
+
+.company-list-tools { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin: 1rem 0; }
+.company-row-actions { display: flex; flex-wrap: wrap; gap: .35rem; }
+.company-form { display: grid; gap: 1rem; max-width: 64rem; }
+.company-form fieldset { min-width: 0; margin: 0; padding: .9rem; border: 1px solid var(--erp-border); border-radius: 8px; }
+.company-form legend { padding: 0 .35rem; font-weight: 650; }
+.company-fields { display: grid; gap: .75rem 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.company-fields label { min-width: 0; display: grid; align-content: start; gap: .3rem; }
+.company-fields :is(input, textarea) { box-sizing: border-box; width: 100%; min-width: 0; }
+.company-form textarea { min-height: 4rem; resize: vertical; background: var(--erp-surface); color: var(--erp-text);
+    font: inherit; padding: .45rem .65rem; border: 1px solid var(--erp-border); border-radius: 6px; }
+.company-detail { display: grid; grid-template-columns: minmax(9rem, max-content) minmax(0, 1fr); gap: .65rem 1.25rem; }
+.company-detail dt { font-weight: 600; }
+.company-detail dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 540px) { .company-detail { grid-template-columns: 1fr; gap: .35rem; } .company-detail dd { margin-bottom: .45rem; } }

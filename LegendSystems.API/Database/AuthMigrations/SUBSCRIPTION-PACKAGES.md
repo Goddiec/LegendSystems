@@ -1,0 +1,25 @@
+# Subscription packages and restricted access
+
+## Upgrade existing companies
+
+1. Pull the draft branch and open the solution in Visual Studio. Retain your private Development credentials. Use disposable copies of the central and operational databases for acceptance testing.
+2. Use the existing central migration runner with its central migration credential to apply V011. V011 adds the package catalogue, module allocation, audit, company-to-package reference and renewal preferences tables in backoffice_auth. It preserves V009 and V010 resources and checksums. Leave cloud migration auto-application disabled.
+3. Run the HTTPS API and Web profiles with CompanyLicensing__Enabled=true and CompanyLicensing__Enforce=false. Open Subscription Packages as platform owner with recent MFA. Create distinct packages and set the warning threshold and renewal contact under Renewal settings.
+4. Review each legacy licence's modules, user and store limits and grace period. Create an equivalent package where appropriate and assign it explicitly. Until assignment, the licence retains its original allocations. Existing payment records are preserved. The package change screen shows new prices and limits. A confirmed change is effective immediately.
+5. Assign package A to one company and package B to a second. Leave a third company unlicensed. Assign the same test ERP identity to all three with appropriate reporting permissions and distinct company stores. Give an ERP administrator the explicit ERPParameters permission for audited CSV exports.
+6. Turn enforcement on in the disposable environment. Verify A and B only have their licensed modules and ERP permissions. Leave an A session open, remove a module in package administration, retry an API operation and wait up to 45 seconds in the visible workspace for navigation to refresh. Other ERP permissions remain in place.
+7. Switch to C and check Financial Statements and eligible CSV downloads. Verify direct URLs for operational pages fail to open in the workspace and direct write requests are denied by the API. Repeat with an expired company, during grace, and after suspension. Suspension blocks operational workspace access. Confirm logout, selection and switching are still available in the central flow.
+8. Change package prices and verify the existing licence agreement and payment history. Apply a company package change, then review the licence audit. Check that downgraded limits leave existing users and stores intact.
+9. Create short custom expiry dates for each warning level and test both themes. Dismiss the popup, navigate within the workspace, then sign out and back in. Switch to another expiring company. Keep an affected workspace open during a renewal and check the warning and navigation refresh. Compare an ordinary user with an ERP administrator to verify billing visibility.
+10. If testing email, use a fixture billing contact and approved test SMTP configuration. Set CompanyLicensing__RemindersEnabled=true and CentralRegistration__LiveDeliveryApproved=true. Select reminder intervals under Renewal settings. CompanyLicensing__ReminderDays supplies the defaults until the owner saves a selection. Available intervals are 14, 7, 3, 1 and 0 UTC calendar days. Repeat the worker and check the unique company, expiry and interval claim. In-app warnings run regardless of SMTP settings.
+11. Disable enforcement again and verify authorized operational routes work as before with report-only licensing.
+
+## Enforcement and APIs
+
+Package modules and limits are read from the current package on protected requests. A company with no package continues using its existing licence allocation. Package deactivation prevents new assignments while existing subscriptions remain valid. There is no package deletion endpoint. Agreed monthly and annual prices are recorded when a package is assigned. Payments are recorded individually in the existing renewal workflow. The owner can explicitly adopt current catalogue prices when renewing. Otherwise the renewal keeps the previous agreed rates.
+
+Restricted access uses the explicit historical action list in CompanyLicensingPolicy. Request method, controller and action must match. The existing company scope, ERP permissions, document type and assigned-store checks still apply. Exports cover the existing audited inventory, selling price and ledger CSV actions. Report designers, unaudited reports and report callbacks are outside the historical allowlist.
+
+The package API is /api/central-admin/subscription-packages. GET lists packages and renewal preferences, GET /{id} returns assignments and audit, POST /0 creates a package, POST /{id} edits it using the current revision, and POST /preferences changes renewal settings. Write actions use the existing platform-owner and recent-MFA requirements.
+
+The workspace context returns server-calculated status, warning level and a deterministic notice key. In-app notices are derived from the licence, and renewals and package changes are available in existing audit history for future notification centre integration.

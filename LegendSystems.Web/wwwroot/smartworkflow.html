@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Workflow Automation | Legend Systems</title>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --navy2: #243d63;
+            --gold: #c99535;
+            --bg: #f2f5f9;
+            --white: #fff;
+            --border: #e2e8f0;
+            --text: #1e293b;
+            --muted: #718096;
+            --green: #16845b;
+            --red: #c74755;
+            --amber: #b7791f;
+            --purple: #7457c5;
+            --shadow: 0 4px 16px rgba(23,43,77,.06)
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 12px "Segoe UI",Arial,sans-serif
+        }
+
+        button, input, select, textarea {
+            font: inherit
+        }
+
+        button {
+            cursor: pointer
+        }
+
+        .shell {
+            max-width: 1600px;
+            margin: auto;
+            padding: 18px
+        }
+
+        .head {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 17px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 14px
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.25px;
+            text-transform: uppercase;
+            margin-bottom: 5px
+        }
+
+        .head h1 {
+            font-size: 21px;
+            color: var(--navy);
+            margin: 0
+        }
+
+        .sub {
+            color: var(--muted);
+            margin-top: 5px
+        }
+
+        .head-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .status {
+            padding: 7px 10px;
+            background: #e8f5ef;
+            color: var(--green);
+            border-radius: 20px;
+            font-weight: 700
+        }
+
+        .btn {
+            border: 1px solid var(--border);
+            background: #fff;
+            color: var(--navy);
+            border-radius: 6px;
+            padding: 8px 12px;
+            min-height: 31px;
+            font-weight: 650
+        }
+
+            .btn:hover {
+                background: #f8fafc;
+                border-color: #aebed1
+            }
+
+            .btn.primary {
+                background: var(--navy);
+                border-color: var(--navy);
+                color: white
+            }
+
+            .btn.gold {
+                background: var(--gold);
+                border-color: var(--gold);
+                color: white
+            }
+
+            .btn.small {
+                padding: 5px 8px;
+                min-height: 25px;
+                font-size: 11px
+            }
+
+            .btn.danger {
+                color: var(--red)
+            }
+
+        .tabs {
+            display: flex;
+            gap: 3px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 5px;
+            margin-bottom: 14px;
+            box-shadow: var(--shadow);
+            overflow: auto
+        }
+
+        .tab {
+            border: 0;
+            background: transparent;
+            color: #64748b;
+            padding: 10px 13px;
+            border-radius: 6px;
+            white-space: nowrap;
+            font-weight: 650
+        }
+
+            .tab.active {
+                background: var(--navy);
+                color: white
+            }
+
+        .view {
+            display: none
+        }
+
+            .view.active {
+                display: block
+            }
+
+        .grid {
+            display: grid;
+            gap: 12px
+        }
+
+        .kpis {
+            grid-template-columns: repeat(5,minmax(0,1fr));
+            margin-bottom: 13px
+        }
+
+        .kpi, .panel {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            box-shadow: var(--shadow)
+        }
+
+        .kpi {
+            padding: 13px 15px
+        }
+
+        .kpi-label {
+            color: var(--muted);
+            font-weight: 600
+        }
+
+        .kpi-value {
+            font-size: 23px;
+            font-weight: 750;
+            color: var(--navy);
+            margin: 7px 0 4px
+        }
+
+        .kpi-note {
+            font-size: 10px;
+            color: var(--muted)
+        }
+
+        .panel {
+            padding: 14px;
+            margin-bottom: 13px
+        }
+
+        .panel-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px
+        }
+
+        .panel-title {
+            font-size: 13px;
+            font-weight: 750;
+            color: var(--navy)
+        }
+
+        .muted, .small-note {
+            color: var(--muted)
+        }
+
+        .small-note {
+            font-size: 10px;
+            line-height: 1.5
+        }
+
+        .two {
+            grid-template-columns: 1.2fr 1fr
+        }
+
+        .three {
+            grid-template-columns: repeat(3,minmax(0,1fr))
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 11px
+        }
+
+        .search, .field input, .field select, .field textarea {
+            border: 1px solid #d7e0eb;
+            border-radius: 6px;
+            background: #fff;
+            padding: 7px 9px;
+            min-height: 32px;
+            color: var(--text);
+            outline: none
+        }
+
+        .search {
+            min-width: 220px
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 130px
+        }
+
+            .field label {
+                font-size: 10px;
+                color: #64748b;
+                font-weight: 700
+            }
+
+            .field input:focus, .field select:focus, .field textarea:focus, .search:focus {
+                border-color: #7189aa;
+                box-shadow: 0 0 0 2px #e8eef6
+            }
+
+            .field textarea {
+                min-height: 75px;
+                resize: vertical
+            }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 10px
+        }
+
+        .wide {
+            grid-column: 1/-1
+        }
+
+        .table-wrap {
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 7px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap
+        }
+
+        th {
+            background: #f5f7fa;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: .35px;
+            font-size: 9px;
+            text-align: left;
+            padding: 10px 9px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        td {
+            padding: 10px 9px;
+            border-bottom: 1px solid #edf1f5;
+            font-size: 11px
+        }
+
+        tbody tr:hover {
+            background: #f9fbfd
+        }
+
+        tbody tr:last-child td {
+            border: 0
+        }
+
+        .pill {
+            display: inline-block;
+            border-radius: 20px;
+            padding: 4px 8px;
+            font-size: 10px;
+            font-weight: 700;
+            background: #eef2f7;
+            color: #536276
+        }
+
+            .pill.active, .pill.success, .pill.completed {
+                background: #e7f5ee;
+                color: var(--green)
+            }
+
+            .pill.paused, .pill.pending, .pill.review {
+                background: #fff4df;
+                color: #9a6700
+            }
+
+            .pill.failed, .pill.error {
+                background: #fdecef;
+                color: var(--red)
+            }
+
+            .pill.draft {
+                background: #f0eefe;
+                color: var(--purple)
+            }
+
+        .bar-row {
+            display: grid;
+            grid-template-columns: 115px 1fr 35px;
+            gap: 9px;
+            align-items: center;
+            margin: 13px 0
+        }
+
+        .track {
+            height: 9px;
+            background: #edf1f5;
+            border-radius: 20px;
+            overflow: hidden
+        }
+
+        .fill {
+            height: 100%;
+            border-radius: 20px;
+            background: var(--navy2)
+        }
+
+            .fill.green {
+                background: var(--green)
+            }
+
+            .fill.gold {
+                background: var(--gold)
+            }
+
+            .fill.purple {
+                background: var(--purple)
+            }
+
+            .fill.red {
+                background: var(--red)
+            }
+
+        .metric {
+            text-align: right;
+            font-weight: 700
+        }
+
+        .workflow {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            overflow: auto;
+            padding: 4px 0
+        }
+
+        .step {
+            background: #f5f7fa;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 10px 12px;
+            min-width: 125px;
+            text-align: center
+        }
+
+            .step strong {
+                display: block;
+                color: var(--navy);
+                margin-bottom: 4px
+            }
+
+        .arrow {
+            color: #9aa8b9;
+            font-size: 17px
+        }
+
+        .rule-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 9px
+        }
+
+        .rule-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: flex-start
+        }
+
+        .rule-card h3 {
+            font-size: 12px;
+            color: var(--navy);
+            margin: 0 0 5px
+        }
+
+        .rule-meta {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-top: 9px
+        }
+
+        .tag {
+            background: #f1f4f8;
+            color: #536176;
+            padding: 4px 7px;
+            border-radius: 5px;
+            font-size: 10px
+        }
+
+        .empty {
+            padding: 25px;
+            text-align: center;
+            color: var(--muted)
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-top: 12px
+        }
+
+        .modal-bg {
+            position: fixed;
+            inset: 0;
+            background: #0f172a77;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            z-index: 20
+        }
+
+            .modal-bg.show {
+                display: flex
+            }
+
+        .modal {
+            background: #fff;
+            border-radius: 12px;
+
+            overflow: auto;
+            padding: 18px;
+            box-shadow: 0 20px 60px #0f172a44
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px
+        }
+
+            .modal-head h2 {
+                font-size: 16px;
+                color: var(--navy);
+                margin: 0
+            }
+
+        .close {
+            border: 0;
+            background: #f1f4f8;
+            border-radius: 6px;
+            padding: 6px 9px
+        }
+
+        .toggle {
+            appearance: none;
+            width: 34px;
+            height: 19px;
+            background: #cbd5e1;
+            border-radius: 20px;
+            position: relative;
+            vertical-align: middle;
+            cursor: pointer;
+            transition: .15s
+        }
+
+            .toggle:checked {
+                background: var(--green)
+            }
+
+            .toggle:before {
+                content: "";
+                position: absolute;
+                width: 15px;
+                height: 15px;
+                left: 2px;
+                top: 2px;
+                background: white;
+                border-radius: 50%;
+                transition: .15s
+            }
+
+            .toggle:checked:before {
+                left: 17px
+            }
+
+        .toast {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: var(--navy);
+            color: #fff;
+            padding: 11px 15px;
+            border-radius: 7px;
+            display: none;
+            z-index: 30;
+            box-shadow: var(--shadow)
+        }
+
+            .toast.show {
+                display: block
+            }
+
+        .detail {
+            background: #f7f9fc;
+            padding: 10px;
+            border-radius: 7px
+        }
+
+            .detail label {
+                display: block;
+                font-size: 9px;
+                color: var(--muted);
+                margin-bottom: 5px
+            }
+
+            .detail strong {
+                font-size: 12px;
+                color: var(--navy)
+            }
+
+        .split {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .node {
+            border: 1px solid #dbe3ed;
+            border-radius: 7px;
+            background: #fff;
+            padding: 8px 10px;
+            min-width: 105px
+        }
+
+            .node strong {
+                display: block;
+                color: var(--navy);
+                font-size: 11px
+            }
+
+            .node small {
+                color: var(--muted)
+            }
+
+        @media(max-width:1000px) {
+            .kpis {
+                grid-template-columns: repeat(3,1fr)
+            }
+
+            .two {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media(max-width:650px) {
+            .shell {
+                padding: 10px
+            }
+
+            .head {
+                padding: 14px;
+                align-items: flex-start
+            }
+
+                .head h1 {
+                    font-size: 18px
+                }
+
+            .head-actions {
+                flex-direction: column;
+                align-items: flex-end
+            }
+
+            .kpis {
+                grid-template-columns: repeat(2,1fr)
+            }
+
+            .three {
+                grid-template-columns: 1fr
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .search {
+                min-width: 100%;
+                width: 100%
+            }
+
+            .toolbar .field {
+                flex: 1;
+                min-width: 120px
+            }
+        }
+
+        @media(max-width:390px) {
+            .head {
+                flex-direction: column
+            }
+
+            .head-actions {
+                flex-direction: row;
+                justify-content: space-between;
+                width: 100%;
+                align-items: center
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        @media print {
+            .tabs, .head-actions, .toolbar button, .actions {
+                display: none !important
+            }
+
+            .view {
+                display: block !important
+            }
+
+            .panel, .kpi {
+                box-shadow: none
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="css/erp-modal.css">
+</head>
+<body>
+    <div class="shell">
+        <header class="head"><div><div class="eyebrow">BackOffice · Process Intelligence</div><h1>Smart Workflow Automation</h1><div class="sub">Design, automate and monitor business processes across your ERP modules.</div></div><div class="head-actions"><span class="status">● Automation engine ready</span><button class="btn" onclick="window.print()">Print</button><button class="btn" onclick="toast('Connect this action to your BackOffice navigation.')">✕ Close</button></div></header>
+        <nav class="tabs"><button class="tab active" data-view="overview">Overview</button><button class="tab" data-view="workflows">Workflows</button><button class="tab" data-view="builder">Workflow Designer</button><button class="tab" data-view="runs">Execution History</button><button class="tab" data-view="approvals">Approvals & Tasks</button><button class="tab" data-view="connectors">Triggers & Integrations</button><button class="tab" data-view="logs">Audit & Logs</button><button class="tab" data-view="settings">Settings</button></nav>
+
+        <section class="view active" id="overview">
+            <div class="grid kpis">
+                <div class="kpi"><div class="kpi-label">Active workflows</div><div class="kpi-value" id="kpiActive">18</div><div class="kpi-note">Across 9 ERP modules</div></div>
+                <div class="kpi"><div class="kpi-label">Executions today</div><div class="kpi-value" id="kpiRuns">1,284</div><div class="kpi-note">Successful and failed runs</div></div>
+                <div class="kpi"><div class="kpi-label">Success rate</div><div class="kpi-value">99.2%</div><div class="kpi-note">Last 30 days</div></div>
+                <div class="kpi"><div class="kpi-label">Pending tasks</div><div class="kpi-value" id="kpiTasks">23</div><div class="kpi-note">Awaiting user action</div></div>
+                <div class="kpi"><div class="kpi-label">Time saved</div><div class="kpi-value">86 hrs</div><div class="kpi-note">Estimated this month</div></div>
+            </div>
+            <div class="grid two">
+                <div class="panel">
+                    <div class="panel-head"><div class="panel-title">Workflow execution trend</div><span class="muted">Last 7 days · sample data</span></div>
+                    <div class="bar-row"><span>Mon</span><div class="track"><div class="fill" style="width:72%"></div></div><span class="metric">942</span></div><div class="bar-row"><span>Tue</span><div class="track"><div class="fill" style="width:84%"></div></div><span class="metric">1,098</span></div><div class="bar-row"><span>Wed</span><div class="track"><div class="fill" style="width:67%"></div></div><span class="metric">876</span></div><div class="bar-row"><span>Thu</span><div class="track"><div class="fill" style="width:92%"></div></div><span class="metric">1,204</span></div><div class="bar-row"><span>Fri</span><div class="track"><div class="fill green" style="width:98%"></div></div><span class="metric">1,284</span></div><div class="bar-row"><span>Sat</span><div class="track"><div class="fill gold" style="width:34%"></div></div><span class="metric">446</span></div><div class="bar-row"><span>Sun</span><div class="track"><div class="fill purple" style="width:22%"></div></div><span class="metric">291</span></div>
+                </div>
+                <div class="panel"><div class="panel-head"><div class="panel-title">Execution outcomes</div><span class="muted">Today</span></div><div class="bar-row"><span>Successful</span><div class="track"><div class="fill green" style="width:99%"></div></div><span class="metric">1,274</span></div><div class="bar-row"><span>Failed</span><div class="track"><div class="fill red" style="width:3%"></div></div><span class="metric">10</span></div><div class="bar-row"><span>Waiting</span><div class="track"><div class="fill gold" style="width:5%"></div></div><span class="metric">23</span></div><p class="small-note">Failed and waiting runs should be reviewed from Execution History and Approvals & Tasks.</p></div>
+            </div>
+            <div class="panel">
+                <div class="panel-head"><div class="panel-title">Business process examples</div><button class="btn small" onclick="switchTab('workflows')">Manage workflows</button></div>
+                <div class="workflow"><div class="step"><strong>Purchase Order</strong><span class="small-note">Submitted</span></div><span class="arrow">→</span><div class="step"><strong>Approval</strong><span class="small-note">By value / role</span></div><span class="arrow">→</span><div class="step"><strong>Supplier</strong><span class="small-note">Email / notification</span></div><span class="arrow">→</span><div class="step"><strong>GRV</strong><span class="small-note">Receipt trigger</span></div><span class="arrow">→</span><div class="step"><strong>Inventory</strong><span class="small-note">Update stock</span></div></div>
+            </div>
+            <div class="panel"><div class="panel-head"><div class="panel-title">Recent workflow executions</div><button class="btn small" onclick="switchTab('runs')">View all</button></div><div class="table-wrap"><table><thead><tr><th>Run ID</th><th>Workflow</th><th>Module</th><th>Started</th><th>Duration</th><th>Initiated by</th><th>Status</th></tr></thead><tbody id="recentRuns"></tbody></table></div></div>
+        </section>
+
+        <section class="view" id="workflows"><div class="panel"><div class="panel-head"><div><div class="panel-title">Workflow Library</div><div class="small-note">Create reusable automation rules and activate them for your ERP processes.</div></div><button class="btn primary" onclick="newWorkflow()">＋ New Workflow</button></div><div class="toolbar"><input class="search" id="wfSearch" placeholder="Search workflow name or module..." oninput="renderWorkflows()"><select id="wfModule" onchange="renderWorkflows()"><option value="">All modules</option><option>Procurement</option><option>Sales</option><option>Inventory</option><option>Finance</option><option>HR</option><option>Manufacturing</option><option>Quality</option><option>CRM</option><option>System</option></select><select id="wfStatus" onchange="renderWorkflows()"><option value="">All statuses</option><option>Active</option><option>Paused</option><option>Draft</option></select><button class="btn" onclick="exportData('workflows')">Export CSV</button></div><div id="workflowCards"></div></div></section>
+
+        <section class="view" id="builder">
+            <div class="grid two">
+                <div class="panel">
+                    <div class="panel-head"><div><div class="panel-title">Workflow Designer</div><div class="small-note">Configure the event, conditions and actions for a workflow.</div></div><span class="pill draft">Visual builder demo</span></div>
+                    <form id="builderForm">
+                        <div class="form-grid">
+                            <div class="field wide"><label>Workflow name *</label><input name="name" id="bName" required placeholder="e.g. Purchase Order Approval"></div>
+                            <div class="field"><label>Module *</label><select name="module" id="bModule"><option>Procurement</option><option>Sales</option><option>Inventory</option><option>Finance</option><option>HR</option><option>Manufacturing</option><option>Quality</option><option>CRM</option><option>System</option></select></div>
+                            <div class="field"><label>Trigger event *</label><select name="trigger" id="bTrigger"><option>Record created</option><option>Record updated</option><option>Status changed</option><option>Threshold reached</option><option>Scheduled time</option><option>Document submitted</option><option>Webhook received</option></select></div>
+                            <div class="field"><label>Applies to *</label><input name="entity" id="bEntity" required placeholder="e.g. Purchase Order"></div>
+                            <div class="field wide"><label>Condition (optional)</label><input name="condition" id="bCondition" placeholder="e.g. Total amount greater than 50,000"></div>
+                            <div class="field"><label>Action type *</label><select name="actionType" id="bAction"><option>Send for approval</option><option>Send notification</option><option>Send email</option><option>Update record</option><option>Create task</option><option>Generate document</option><option>Call API / webhook</option><option>Run validation</option></select></div>
+                            <div class="field"><label>Assigned role / user</label><input name="assignee" id="bAssignee" placeholder="e.g. Procurement Manager"></div>
+                            <div class="field"><label>Priority</label><select name="priority" id="bPriority"><option>Normal</option><option>High</option><option>Critical</option><option>Low</option></select></div>
+                            <div class="field wide"><label>Action details</label><textarea name="details" id="bDetails" placeholder="Describe the action, message template, field update or endpoint..."></textarea></div>
+                            <div class="field"><label>Failure handling</label><select name="failure" id="bFailure"><option>Retry 3 times, then notify admin</option><option>Stop and log error</option><option>Send to exception queue</option></select></div>
+                            <div class="field"><label>Execution mode</label><select name="mode" id="bMode"><option>Automatic</option><option>Require confirmation</option><option>Manual</option></select></div>
+                            <div class="field"><label>Workflow status</label><select name="status" id="bStatus"><option>Draft</option><option>Active</option><option>Paused</option></select></div>
+                        </div><div class="actions"><button type="button" class="btn" onclick="resetBuilder()">Clear</button><button class="btn primary">Save Workflow</button></div>
+                    </form>
+                </div>
+                <div class="panel"><div class="panel-head"><div class="panel-title">Workflow preview</div><span class="pill active">Live preview</span></div><div class="small-note" style="margin-bottom:12px">The preview updates as you configure the workflow.</div><div id="previewFlow" class="workflow" style="flex-direction:column;align-items:stretch"><div class="node"><strong>Trigger</strong><small id="pvTrigger">Record created</small></div><div class="arrow">↓</div><div class="node"><strong>Condition</strong><small id="pvCondition">No condition configured</small></div><div class="arrow">↓</div><div class="node"><strong>Action</strong><small id="pvAction">Send for approval</small></div><div class="arrow">↓</div><div class="node"><strong>Execution</strong><small id="pvMode">Automatic · Normal priority</small></div></div><hr style="border:0;border-top:1px solid var(--border);margin:16px 0"><div class="panel-title">Design guidance</div><ul class="small-note" style="line-height:1.9;padding-left:17px"><li>Keep trigger conditions specific to avoid duplicate runs.</li><li>Use approval tasks for decisions requiring human control.</li><li>Set retry and exception handling for external services.</li><li>Log every run with input, output and correlation ID.</li><li>Test in draft/sandbox before activating.</li></ul><button class="btn" onclick="toast('Test execution requires a connected workflow runtime.')">Run test (preview)</button></div>
+            </div>
+        </section>
+
+        <section class="view" id="runs"><div class="panel"><div class="panel-head"><div><div class="panel-title">Execution History</div><div class="small-note">Review workflow runs, outcomes, durations and exceptions.</div></div><button class="btn" onclick="exportData('runs')">Export CSV</button></div><div class="toolbar"><input class="search" id="runSearch" placeholder="Search run ID, workflow..." oninput="renderRuns()"><select id="runStatus" onchange="renderRuns()"><option value="">All outcomes</option><option>Success</option><option>Failed</option><option>Waiting</option></select><select id="runModule" onchange="renderRuns()"><option value="">All modules</option><option>Procurement</option><option>Sales</option><option>Inventory</option><option>Finance</option><option>HR</option><option>Quality</option></select></div><div class="table-wrap"><table><thead><tr><th>Run ID</th><th>Workflow</th><th>Module</th><th>Started</th><th>Duration</th><th>Initiated by</th><th>Status</th><th>Action</th></tr></thead><tbody id="runRows"></tbody></table></div></div></section>
+
+        <section class="view" id="approvals"><div class="panel"><div class="panel-head"><div><div class="panel-title">Approvals & Automated Tasks</div><div class="small-note">Human tasks generated by workflows. Approvals remain subject to configured authority limits.</div></div><button class="btn" onclick="exportData('tasks')">Export CSV</button></div><div class="toolbar"><input class="search" id="taskSearch" placeholder="Search task, reference, assignee..." oninput="renderTasks()"><select id="taskStatus" onchange="renderTasks()"><option value="">All statuses</option><option>Pending</option><option>Approved</option><option>Rejected</option><option>Completed</option></select></div><div class="table-wrap"><table><thead><tr><th>Task ID</th><th>Task</th><th>Source reference</th><th>Assigned to</th><th>Due</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead><tbody id="taskRows"></tbody></table></div></div></section>
+
+        <section class="view" id="connectors">
+            <div class="grid two">
+                <div class="panel"><div class="panel-head"><div class="panel-title">Trigger catalogue</div><span class="pill active">Available in design</span></div><div class="rule-card"><h3>ERP record events</h3><p class="small-note">Created, updated, deleted or status changed for sales, purchase orders, GRVs, stock, invoices, journals, employees and quality records.</p><div class="rule-meta"><span class="tag">Database / domain events</span><span class="tag">Real-time</span></div></div><div class="rule-card"><h3>Scheduled triggers</h3><p class="small-note">Daily, weekly, monthly or custom schedules for reminders, ageing, replenishment, reports and recurring checks.</p><div class="rule-meta"><span class="tag">Cron / scheduler</span><span class="tag">Time-based</span></div></div><div class="rule-card"><h3>Threshold triggers</h3><p class="small-note">Stock below reorder level, overdue balance, credit limit reached, margin below target or quality rejection rate above limit.</p><div class="rule-meta"><span class="tag">Threshold</span><span class="tag">Condition based</span></div></div><div class="rule-card"><h3>External events</h3><p class="small-note">Webhook callbacks, payment confirmations, exchange-rate changes, delivery status and supported third-party events.</p><div class="rule-meta"><span class="tag">Webhook</span><span class="tag">External integration</span></div></div></div>
+                <div class="panel"><div class="panel-head"><div class="panel-title">Integration connections</div><button class="btn primary" onclick="toast('Connection setup requires secure API credentials and administrator permissions.')">＋ Add connection</button></div><div class="rule-card"><div class="rule-top"><div><h3>ApexAPI · ERP Core</h3><p class="small-note">Internal ERP events and authenticated API actions.</p></div><span class="pill pending">Not connected</span></div></div><div class="rule-card"><div class="rule-top"><div><h3>Email / SMTP</h3><p class="small-note">Workflow notifications and document delivery.</p></div><span class="pill pending">Not connected</span></div></div><div class="rule-card"><div class="rule-top"><div><h3>Webhook Gateway</h3><p class="small-note">Receive external events and call approved endpoints.</p></div><span class="pill pending">Not connected</span></div></div><div class="rule-card"><div class="rule-top"><div><h3>File / Document Service</h3><p class="small-note">Generate, store and retrieve workflow documents.</p></div><span class="pill pending">Not connected</span></div></div><p class="small-note">Connector cards are design placeholders. Store secrets server-side; never expose API keys in browser code.</p></div>
+            </div>
+        </section>
+
+        <section class="view" id="logs"><div class="panel"><div class="panel-head"><div><div class="panel-title">Automation Audit & Logs</div><div class="small-note">Trace who changed a workflow, what triggered it and what actions were executed.</div></div><button class="btn" onclick="exportData('logs')">Export CSV</button></div><div class="toolbar"><input class="search" id="logSearch" placeholder="Search event, workflow, user..." oninput="renderLogs()"><select id="logLevel" onchange="renderLogs()"><option value="">All levels</option><option>Info</option><option>Warning</option><option>Error</option></select></div><div class="table-wrap"><table><thead><tr><th>Timestamp</th><th>Level</th><th>Event</th><th>Workflow</th><th>User / Service</th><th>Correlation ID</th><th>Details</th></tr></thead><tbody id="logRows"></tbody></table></div></div></section>
+
+        <section class="view" id="settings"><div class="grid two"><div class="panel"><div class="panel-head"><div class="panel-title">Automation Engine Settings</div><button class="btn primary" onclick="toast('Settings saved in this browser demo only.')">Save settings</button></div><div class="form-grid"><div class="field"><label>Default retry count</label><input type="number" value="3" min="0"></div><div class="field"><label>Execution timeout (seconds)</label><input type="number" value="60" min="1"></div><div class="field"><label>Maximum concurrent workflows</label><input type="number" value="10" min="1"></div><div class="field"><label>Default failure route</label><select><option>Exception queue</option><option>Stop and log</option><option>Notify administrator</option></select></div><div class="field"><label>Log retention (days)</label><input type="number" value="365"></div><div class="field"><label>Default execution mode</label><select><option>Automatic</option><option>Require confirmation</option><option>Manual</option></select></div></div><p class="small-note">Production settings should be enforced by the server-side workflow engine, not trusted from the browser.</p></div><div class="panel"><div class="panel-title">Security & Governance</div><div class="rule-card"><h3><input class="toggle" type="checkbox" checked> Role-based workflow administration</h3><p class="small-note">Restrict workflow creation, editing, activation and deletion to authorised roles.</p></div><div class="rule-card"><h3><input class="toggle" type="checkbox" checked> Audit every workflow change</h3><p class="small-note">Retain version history, actor, timestamp and change summary.</p></div><div class="rule-card"><h3><input class="toggle" type="checkbox" checked> Approval separation of duties</h3><p class="small-note">Prevent users from approving their own transactions where policy requires.</p></div><div class="rule-card"><h3><input class="toggle" type="checkbox" checked> Secure connector credentials</h3><p class="small-note">Keep tokens and passwords in server-side secrets storage.</p></div></div></div></section>
+    </div>
+
+    <div class="modal-bg" id="taskModal"><div class="modal erp-modal"><div class="modal-head"><h2 id="taskTitle">Task details</h2><button class="close" onclick="closeModal('taskModal')">✕</button></div><div id="taskContent"></div><div class="actions" id="taskActions"></div></div></div>
+    <div class="toast" id="toast"></div>
+    <script>const workflows=[
+{id:'WF-001',name:'Purchase Order Approval',module:'Procurement',trigger:'Purchase order submitted',condition:'Order value exceeds approval threshold',action:'Route to approval authority',runs:342,status:'Active',owner:'System Administrator',updated:'2026-11-08',mode:'Automatic'},
+{id:'WF-002',name:'Low Stock Replenishment Alert',module:'Inventory',trigger:'Available stock below reorder level',condition:'Item is active and not discontinued',action:'Create procurement task and notify buyer',runs:815,status:'Active',owner:'Inventory Manager',updated:'2026-11-07',mode:'Automatic'},
+{id:'WF-003',name:'Customer Credit Limit Warning',module:'Sales',trigger:'Sales order submitted',condition:'Customer exposure exceeds credit limit',action:'Hold order and request finance review',runs:126,status:'Active',owner:'Finance Manager',updated:'2026-11-06',mode:'Automatic'},
+{id:'WF-004',name:'Supplier Payment Due Reminder',module:'Finance',trigger:'Daily schedule at 08:00',condition:'Invoice due within 7 days',action:'Send accounts payable reminder',runs:228,status:'Active',owner:'Accounts Payable',updated:'2026-11-05',mode:'Automatic'},
+{id:'WF-005',name:'Leave Request Approval',module:'HR',trigger:'Leave request submitted',condition:'Employee leave balance is sufficient',action:'Route to line manager then HR',runs:94,status:'Active',owner:'HR Manager',updated:'2026-11-04',mode:'Automatic'},
+{id:'WF-006',name:'Quality Inspection Failure',module:'Quality',trigger:'Inspection result changed to Failed',condition:'Affected lot quantity greater than zero',action:'Raise NCR and quarantine stock',runs:38,status:'Active',owner:'Quality Manager',updated:'2026-11-04',mode:'Automatic'},
+{id:'WF-007',name:'Production Order Material Shortage',module:'Manufacturing',trigger:'MRP calculation completed',condition:'Net material requirement greater than zero',action:'Create purchase suggestions',runs:56,status:'Paused',owner:'Production Planner',updated:'2026-10-29',mode:'Automatic'},
+{id:'WF-008',name:'Overdue Sales Follow-up',module:'CRM',trigger:'Daily schedule at 09:00',condition:'Activity due date has passed and is open',action:'Create reminder for assigned salesperson',runs:171,status:'Active',owner:'CRM Manager',updated:'2026-10-28',mode:'Automatic'},
+{id:'WF-009',name:'Bank Statement Import Review',module:'Finance',trigger:'Bank statement imported',condition:'Unmatched transactions exist',action:'Create cashbook reconciliation task',runs:29,status:'Draft',owner:'Finance Manager',updated:'2026-10-26',mode:'Require confirmation'}
+];
+const runs=[
+{ id:'RUN-90821',wf:'Low Stock Replenishment Alert',module:'Inventory',started:'2026-11-09 08:14',duration:'0.8s',by:'Automation Engine',status:'Success',detail:'Reorder alert created for 4 inventory items.'},
+{ id:'RUN-90820',wf:'Purchase Order Approval',module:'Procurement',started:'2026-11-09 08:11',duration:'1.2s',by:'M. Dube',status:'Waiting',detail:'Awaiting Procurement Manager approval.'},
+{ id:'RUN-90819',wf:'Quality Inspection Failure',module:'Quality',started:'2026-11-09 07:58',duration:'2.4s',by:'Quality Service',status:'Success',detail:'NCR created and affected batch flagged for quarantine.'},
+{ id:'RUN-90818',wf:'Supplier Payment Due Reminder',module:'Finance',started:'2026-11-09 07:00',duration:'0.5s',by:'Scheduler',status:'Failed',detail:'SMTP connector is not configured.'},
+{ id:'RUN-90817',wf:'Leave Request Approval',module:'HR',started:'2026-11-09 06:42',duration:'0.9s',by:'Employee Portal',status:'Success',detail:'Leave request routed to line manager.'},
+{ id:'RUN-90816',wf:'Overdue Sales Follow-up',module:'CRM',started:'2026-11-09 06:00',duration:'1.1s',by:'Scheduler',status:'Success',detail:'3 follow-up tasks created.'}
+];
+const tasks=[
+{id:'TASK-00321',name:'Approve purchase order',ref:'PO-00281 · R 86,450.00',assignee:'Procurement Manager',due:'2026-11-09',priority:'High',status:'Pending',detail:'Purchase order submitted for approval because the value exceeds the configured authority threshold.'},
+{id:'TASK-00320',name:'Review customer credit exposure',ref:'SO-00419 · Customer C-1008',assignee:'Finance Manager',due:'2026-11-09',priority:'Critical',status:'Pending',detail:'Order has been held because the customer exposure exceeds the configured credit limit.'},
+{id:'TASK-00319',name:'Verify failed quality inspection',ref:'NCR-00128 · SF-220',assignee:'Quality Manager',due:'2026-11-10',priority:'High',status:'Pending',detail:'Review inspection failure, containment and non-conformance disposition.'},
+{id:'TASK-00318',name:'Approve leave request',ref:'LV-00174 · Employee E-0042',assignee:'Line Manager',due:'2026-11-11',priority:'Normal',status:'Pending',detail:'Leave request submitted through Employee Self-Service.'},
+{id:'TASK-00317',name:'Review bank reconciliation exceptions',ref:'BANK-IMP-0009',assignee:'Accounts Clerk',due:'2026-11-08',priority:'Normal',status:'Completed',detail:'Unmatched statement transactions reviewed.'}
+];
+const logs=[
+{time:'2026-11-09 08:14:02',level:'Info',event:'Workflow completed',wf:'Low Stock Replenishment Alert',user:'Automation Engine',cid:'c9a1-001',detail:'4 reorder alerts created.'},
+{time:'2026-11-09 08:11:43',level:'Warning',event:'Approval task created',wf:'Purchase Order Approval',user:'M. Dube',cid:'c9a1-002',detail:'Waiting for Procurement Manager.'},
+{time:'2026-11-09 07:58:12',level:'Info',event:'NCR generated',wf:'Quality Inspection Failure',user:'Quality Service',cid:'c9a1-003',detail:'NCR-00128 generated from failed inspection.'},
+{time:'2026-11-09 07:00:05',level:'Error',event:'Connector failure',wf:'Supplier Payment Due Reminder',user:'Scheduler',cid:'c9a1-004',detail:'SMTP connector is not configured.'},
+{time:'2026-11-08 16:32:11',level:'Info',event:'Workflow updated',wf:'Purchase Order Approval',user:'System Administrator',cid:'c9a1-005',detail:'Approval threshold condition revised.'}
+];
+const $=id=>document.getElementById(id);function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function pill(s){let c=({Active:'active',Success:'success',Completed:'completed',Paused:'paused',Waiting:'pending',Pending:'pending',Draft:'draft',Failed:'failed',Error:'error',Warning:'review',Critical:'failed',High:'review',Normal:'',Low:'draft',Info:'active',Rejected:'failed',Approved:'success'}[s]||'');return `<span class="pill ${c}">${esc(s)}</span>`}
+function toast(s){let t=$('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function switchTab(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.view));
+function renderWorkflows(){let q=$('wfSearch').value.toLowerCase(),m=$('wfModule').value,s=$('wfStatus').value;let a=workflows.filter(x=>(!q||(x.name+' '+x.module).toLowerCase().includes(q))&&(!m||x.module===m)&&(!s||x.status===s));$('workflowCards').innerHTML=a.length?a.map(x=>`<div class="rule-card"><div class="rule-top"><div><h3>${esc(x.name)} <span class="muted">· ${esc(x.id)}</span></h3><div class="small-note">${esc(x.module)} · ${esc(x.trigger)}</div><p class="small-note" style="margin:7px 0">${esc(x.condition)} → ${esc(x.action)}</p></div><div>${pill(x.status)}</div></div><div class="rule-meta"><span class="tag">${x.runs} runs</span><span class="tag">Owner: ${esc(x.owner)}</span><span class="tag">${esc(x.mode)}</span><span class="tag">Updated ${esc(x.updated)}</span></div><div class="actions"><button class="btn small" onclick="editWorkflow('${x.id}')">Edit</button><button class="btn small" onclick="toggleWorkflow('${x.id}')">${x.status==='Active'?'Pause':'Activate'}</button><button class="btn small" onclick="testWorkflow('${x.id}')">Test</button></div></div>`).join(''):'<div class="empty">No workflows match your filters.</div>'; $('kpiActive').textContent=workflows.filter(x=>x.status==='Active').length}
+function toggleWorkflow(id){let x=workflows.find(w=>w.id===id);x.status=x.status==='Active'?'Paused':'Active';renderWorkflows();toast(`${x.name} is now ${x.status.toLowerCase()}.`)}
+function testWorkflow(id){let x=workflows.find(w=>w.id===id);toast(`Preview only: ${x.name}. Connect a workflow runtime to execute.`)}
+function newWorkflow(){resetBuilder();switchTab('builder')}
+function resetBuilder(){ $('builderForm').reset();$('bStatus').value='Draft';preview()}
+function editWorkflow(id){let x=workflows.find(w=>w.id===id);$('bName').value=x.name;$('bModule').value=x.module;$('bTrigger').value=x.trigger;$('bEntity').value=x.module;$('bCondition').value=x.condition;$('bAction').value=x.action;$('bAssignee').value=x.owner;$('bPriority').value='Normal';$('bDetails').value='';$('bMode').value=x.mode;$('bStatus').value=x.status;$('builderForm').dataset.edit=id;preview();switchTab('builder')}
+function preview(){$('pvTrigger').textContent=$('bTrigger').value;$('pvCondition').textContent=$('bCondition').value||'No condition configured';$('pvAction').textContent=$('bAction').value;$('pvMode').textContent=$('bMode').value+' · '+$('bPriority').value+' priority'}
+['bTrigger','bCondition','bAction','bMode','bPriority'].forEach(id=>$(id).addEventListener('input',preview));
+$('builderForm').addEventListener('submit',e=>{e.preventDefault();let d=Object.fromEntries(new FormData(e.target)),id=e.target.dataset.edit;if(id){let x=workflows.find(w=>w.id===id);Object.assign(x,{name:d.name,module:d.module,trigger:d.trigger,condition:d.condition,action:d.actionType,owner:d.assignee||'Unassigned',mode:d.mode,status:d.status});delete e.target.dataset.edit;toast('Workflow updated in this demo.')}else{let n=workflows.length+1;workflows.unshift({id:'WF-'+String(n).padStart(3,'0'),name:d.name,module:d.module,trigger:d.trigger+' · '+d.entity,condition:d.condition||'No condition',action:d.actionType,owner:d.assignee||'Unassigned',mode:d.mode,status:d.status,runs:0,updated:new Date().toISOString().slice(0,10)});toast('Workflow saved as a demo rule.')}renderWorkflows();switchTab('workflows')});
+function renderRuns(){let q=$('runSearch').value.toLowerCase(),s=$('runStatus').value,m=$('runModule').value;let a=runs.filter(x=>(!q||(x.id+' '+x.wf).toLowerCase().includes(q))&&(!s||x.status===s)&&(!m||x.module===m));$('runRows').innerHTML=a.map(x=>`<tr><td><b>${x.id}</b></td><td>${esc(x.wf)}</td><td>${x.module}</td><td>${x.started}</td><td>${x.duration}</td><td>${esc(x.by)}</td><td>${pill(x.status)}</td><td><button class="btn small" onclick="viewRun('${x.id}')">Details</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">No execution records found.</td></tr>'}
+function viewRun(id){let x=runs.find(r=>r.id===id);$('taskTitle').textContent='Execution '+x.id;$('taskContent').innerHTML=`<div class="detail"><label>Workflow</label><strong>${esc(x.wf)}</strong></div><p>${esc(x.detail)}</p><div class="grid three"><div class="detail"><label>Module</label><strong>${esc(x.module)}</strong></div><div class="detail"><label>Started</label><strong>${esc(x.started)}</strong></div><div class="detail"><label>Status</label><strong>${esc(x.status)}</strong></div></div>`;$('taskActions').innerHTML='<button class="btn" onclick="closeModal(\\'taskModal\\')">Close</button>';$('taskModal').classList.add('show')}
+function renderTasks(){let q=$('taskSearch').value.toLowerCase(),s=$('taskStatus').value;let a=tasks.filter(x=>(!q||(x.id+' '+x.name+' '+x.ref+' '+x.assignee).toLowerCase().includes(q))&&(!s||x.status===s));$('taskRows').innerHTML=a.map(x=>`<tr><td><b>${x.id}</b></td><td>${esc(x.name)}</td><td>${esc(x.ref)}</td><td>${esc(x.assignee)}</td><td>${x.due}</td><td>${pill(x.priority)}</td><td>${pill(x.status)}</td><td><button class="btn small" onclick="openTask('${x.id}')">Review</button></td></tr>`).join('')||'<tr><td colspan="8" class="empty">No tasks found.</td></tr>'; $('kpiTasks').textContent=tasks.filter(x=>x.status==='Pending').length}
+function openTask(id){let x=tasks.find(t=>t.id===id);$('taskTitle').textContent=x.name;$('taskContent').innerHTML=`<div class="grid two"><div class="detail"><label>Task reference</label><strong>${esc(x.id)}</strong></div><div class="detail"><label>Source</label><strong>${esc(x.ref)}</strong></div><div class="detail"><label>Assigned to</label><strong>${esc(x.assignee)}</strong></div><div class="detail"><label>Due date / priority</label><strong>${esc(x.due)} · ${esc(x.priority)}</strong></div></div><p>${esc(x.detail)}</p><div class="field"><label>Decision / task comment</label><textarea id="taskComment" placeholder="Enter review comments..."></textarea></div>`;$('taskActions').innerHTML=x.status==='Pending'?`<button class="btn" onclick="closeModal('taskModal')">Cancel</button><button class="btn danger" onclick="decideTask('${id}','Rejected')">Reject</button><button class="btn primary" onclick="decideTask('${id}','Approved')">Approve / Complete</button>`:'<button class="btn" onclick="closeModal(\\'taskModal\\')">Close</button>';$('taskModal').classList.add('show')}
+function decideTask(id,status){let x=tasks.find(t=>t.id===id);x.status=status;let comment=$('taskComment')?.value||'';logs.unshift({time:new Date().toLocaleString(),level:'Info',event:'Task '+status,wf:x.name,user:'Current User',cid:'ui-'+Date.now(),detail:comment||'Decision recorded in prototype.'});closeModal('taskModal');renderTasks();renderLogs();toast(`Task ${id} marked ${status}. Demo only.`)}
+function renderLogs(){let q=$('logSearch').value.toLowerCase(),l=$('logLevel').value;let a=logs.filter(x=>(!q||Object.values(x).join(' ').toLowerCase().includes(q))&&(!l||x.level===l));$('logRows').innerHTML=a.map(x=>`<tr><td>${esc(x.time)}</td><td>${pill(x.level)}</td><td>${esc(x.event)}</td><td>${esc(x.wf)}</td><td>${esc(x.user)}</td><td>${esc(x.cid)}</td><td>${esc(x.detail)}</td></tr>`).join('')||'<tr><td colspan="7" class="empty">No log entries found.</td></tr>'}
+function exportData(type){let a=type==='workflows'?workflows:type==='runs'?runs:type==='tasks'?tasks:logs;if(!a.length)return toast('No data to export.');let keys=Object.keys(a[0]),csv=[keys.join(','),...a.map(x=>keys.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\\r\\n');let el=document.createElement('a');el.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));el.download='workflow_'+type+'.csv';el.click();URL.revokeObjectURL(el.href)}
+function closeModal(id){$(id).classList.remove('show')}
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+$('recentRuns').innerHTML=runs.slice(0,5).map(x=>`<tr><td><b>${x.id}</b></td><td>${esc(x.wf)}</td><td>${x.module}</td><td>${x.started}</td><td>${x.duration}</td><td>${esc(x.by)}</td><td>${pill(x.status)}</td></tr>`).join('');
+renderWorkflows();renderRuns();renderTasks();renderLogs();preview();</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>LegendSystems.API</RootNamespace>
+    <AssemblyName>LegendSystems.API</AssemblyName>
+    <UserSecretsId>a7c3e91b-4d28-4f6a-9b15-2e8c7d1a0f44</UserSecretsId>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="LegendSystems.API.MigrationGuard.Tests" />
+    <InternalsVisibleTo Include="LegendSystems.API.CentralAuth.Tests" />
+    <None Remove="ReportsFiles\Layouts\UsersReport.repx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="ReportsFiles\Layouts\UsersReport.repx" />
+    <EmbeddedResource Include="ReportsFiles\Layouts\GeneralLedger\LegendSystems.png" />
+    <EmbeddedResource Include="ReportsFiles\Layouts\Legacy\taxinvoice.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DevExpress.AspNetCore.Reporting" Version="22.1.15" />
+
+    <!-- Existing Entity Framework 6 dependency -->
+    <PackageReference Include="EntityFramework" Version="6.5.2" />
+    <PackageReference Include="MailKit" Version="5.1.0" />
+
+    <!-- Entity Framework Core for transaction processing -->
+    <PackageReference Include="Pomelo.EntityFrameworkCore.MySql" Version="9.0.0" />
+
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.33" />
+    <PackageReference Include="MySql.Data" Version="8.0.33" />
+    <PackageReference Include="MySqlConnector" Version="2.6.2" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="DTOs\BOM\" />
+    <Folder Include="Integration\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="ReportsFiles\Layouts\UsersReport.cs">
+      <DependentUpon>UsersReport.repx</DependentUpon>
+    </Compile>
+    <Compile Update="ReportsFiles\Layouts\UsersReport.Designer.cs">
+      <DependentUpon>UsersReport.repx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Database/AuthMigrations/V011__subscription_packages.sql" LogicalName="BackOffice.AuthMigrations.V011__subscription_packages.sql" />
+    <EmbeddedResource Include="Database/AuthMigrations/V013__bankfeeds_module.sql" LogicalName="BackOffice.AuthMigrations.V013__bankfeeds_module.sql" />
+    <EmbeddedResource Include="Database/AuthMigrations/V012__module_registry.sql" LogicalName="BackOffice.AuthMigrations.V012__module_registry.sql" />
+    <EmbeddedResource Include="Database/AuthMigrations/V010__company_licensing.sql" LogicalName="BackOffice.AuthMigrations.V010__company_licensing.sql" />
+    <EmbeddedResource Include="Database/AuthMigrations/V009__local_username_mapping.sql" LogicalName="BackOffice.AuthMigrations.V009__local_username_mapping.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Knowledge/business-rules.v1.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Installation configuration belongs to the IIS host, never to a published payload. -->
+    <Content Update="appsettings.json;appsettings.*.json" CopyToPublishDirectory="Never" />
+  </ItemGroup>
+</Project>
+

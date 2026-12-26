@@ -1,0 +1,30 @@
+[
+  {
+    "Name": "Development API + Web",
+    "Projects": [
+      {
+        "Path": "BackOffice.API\\BackOffice.API.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "BackOffice.Web\\BackOffice.Web.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      }
+    ]
+  },
+  {
+    "Name": "Development API + POS",
+    "Projects": [
+      {
+        "Path": "BackOffice.API\\BackOffice.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "BackOffice.POS\\BackOffice.POS.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

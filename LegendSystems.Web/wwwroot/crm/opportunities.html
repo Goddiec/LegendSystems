@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>CRM Opportunities | Legend Systems ERP</title>
+    <link rel="stylesheet" href="opportunities.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="../css/erp-modal.css">
+</head>
+<body>
+    <main class="opportunities-page">
+        <section class="page-heading"><div><div class="eyebrow">CRM / SALES PIPELINE</div><h1>Opportunities</h1><p>Track potential revenue, manage sales stages and focus on deals most likely to close.</p></div><div class="heading-actions"><button class="btn btn-outline" id="exportBtn"><i data-lucide="download"></i> Export</button><button class="btn btn-primary" id="addBtn"><i data-lucide="plus"></i> Add Opportunity</button></div></section>
+        <section class="toolbar">
+            <div class="filters">
+                <label class="filter-control">Store <select id="storeFilter"><option value="all">All stores</option><option>Johannesburg</option><option>Pretoria</option><option>Durban</option><option>Cape Town</option></select></label>
+                <label class="filter-control">Owner <select id="ownerFilter"><option value="all">All owners</option><option>John Doe</option><option>Sarah Nkosi</option><option>Thabo Mokoena</option><option>Peter Maseko</option></select></label>
+                <label class="filter-control">Stage <select id="stageFilter"><option value="all">All stages</option><option>Qualification</option><option>Needs Analysis</option><option>Proposal</option><option>Negotiation</option><option>Won</option><option>Lost</option></select></label>
+            </div><span class="updated-label"><i></i> Demo data · Updated just now</span>
+        </section>
+        <section class="stats-grid">
+            <article class="stat-card"><span>Open opportunities</span><b id="openCount">186</b><small>↑ 12.4% vs previous period</small></article>
+            <article class="stat-card"><span>Pipeline value</span><b>R 8.42m</b><small>↑ 8.6% total open deal value</small></article>
+            <article class="stat-card"><span>Weighted pipeline</span><b>R 4.76m</b><small>↑ 6.1% probability adjusted</small></article>
+            <article class="stat-card"><span>Won this month</span><b>R 1.28m</b><small>12 deals closed</small></article>
+        </section>
+        <section class="overview-grid">
+            <article class="panel">
+                <header><h2>Pipeline by sales stage</h2><p>Opportunity count and value across the sales process</p></header><div class="stage-chart">
+                    <div class="stage-row"><span>Qualification <b>52 · R 1.24m</b></span><i><b style="width:100%;background:#4778e8"></b></i></div>
+                    <div class="stage-row"><span>Needs Analysis <b>46 · R 1.86m</b></span><i><b style="width:88%;background:#21a67a"></b></i></div>
+                    <div class="stage-row"><span>Proposal <b>38 · R 2.12m</b></span><i><b style="width:73%;background:#8064d8"></b></i></div>
+                    <div class="stage-row"><span>Negotiation <b>50 · R 3.20m</b></span><i><b style="width:96%;background:#e5a13b"></b></i></div>
+                </div>
+            </article>
+            <article class="panel"><header><h2>Opportunity health</h2><p>Portfolio view based on current deal progress</p></header><div class="health"><div class="donut"><div><b>186</b><small>Open deals</small></div></div><div class="legend"><p>🟢 On track <b>112 · 60.2%</b></p><p>🟠 Needs attention <b>48 · 25.8%</b></p><p>🔴 At risk <b>26 · 14.0%</b></p></div></div></article>
+        </section>
+        <section class="panel deals-panel">
+            <header class="list-head"><div><h2>Opportunity register</h2><p>Review deal details, owners, expected close dates and sales progress</p></div><input id="searchInput" placeholder="Search opportunities..."><button class="btn btn-outline" id="resetBtn">Reset</button></header>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>OPPORTUNITY</th><th>ACCOUNT</th><th>STAGE</th><th>VALUE</th><th>PROBABILITY</th><th>EXPECTED CLOSE</th><th>OWNER</th><th>STORE</th></tr></thead>
+                    <tbody id="opportunitiesBody">
+                        <tr data-stage="Qualification" data-owner="John Doe" data-store="Johannesburg"><td><b>Annual supply agreement</b><small>OPP-000186</small></td><td>Brightway Supplies</td><td><em class="qualification">Qualification</em></td><td>R 480,000</td><td>20%</td><td>30 Nov 2026</td><td>John Doe</td><td>Johannesburg</td></tr>
+                        <tr data-stage="Needs Analysis" data-owner="Sarah Nkosi" data-store="Pretoria"><td><b>Warehouse equipment upgrade</b><small>OPP-000185</small></td><td>Nkosi Trading</td><td><em class="analysis">Needs Analysis</em></td><td>R 725,000</td><td>40%</td><td>15 Dec 2026</td><td>Sarah Nkosi</td><td>Pretoria</td></tr>
+                        <tr data-stage="Proposal" data-owner="Thabo Mokoena" data-store="Durban"><td><b>Manufacturing materials contract</b><small>OPP-000184</small></td><td>PM Industrial</td><td><em class="proposal">Proposal</em></td><td>R 1,250,000</td><td>65%</td><td>20 Dec 2026</td><td>Thabo Mokoena</td><td>Durban</td></tr>
+                        <tr data-stage="Negotiation" data-owner="John Doe" data-store="Cape Town"><td><b>Retail expansion project</b><small>OPP-000183</small></td><td>Mathe Retail Group</td><td><em class="negotiation">Negotiation</em></td><td>R 2,100,000</td><td>80%</td><td>28 Nov 2026</td><td>John Doe</td><td>Cape Town</td></tr>
+                        <tr data-stage="Negotiation" data-owner="Peter Maseko" data-store="Johannesburg"><td><b>Construction materials supply</b><small>OPP-000182</small></td><td>Khumalo Projects</td><td><em class="negotiation">Negotiation</em></td><td>R 620,000</td><td>75%</td><td>05 Dec 2026</td><td>Peter Maseko</td><td>Johannesburg</td></tr>
+                        <tr data-stage="Proposal" data-owner="Sarah Nkosi" data-store="Pretoria"><td><b>Distribution partnership</b><small>OPP-000181</small></td><td>Adams Distribution</td><td><em class="proposal">Proposal</em></td><td>R 890,000</td><td>60%</td><td>18 Dec 2026</td><td>Sarah Nkosi</td><td>Pretoria</td></tr>
+                    </tbody>
+                </table>
+            </div><footer id="rowCount">Showing 6 sample opportunities · API integration pending</footer>
+        </section>
+        <section class="bottom-grid">
+            <article class="panel"><header><h2>Upcoming close dates</h2><p>Deals expected to close soon</p></header><ul><li><b>28 NOV</b><span>Retail expansion project<small>Mathe Retail Group · R 2.1m</small></span></li><li><b>30 NOV</b><span>Annual supply agreement<small>Brightway Supplies · R 480k</small></span></li><li><b>05 DEC</b><span>Construction materials supply<small>Khumalo Projects · R 620k</small></span></li></ul></article>
+            <article class="panel"><header><h2>Recent opportunity activity</h2><p>Latest updates from your sales team</p></header><ul><li><b>↗</b><span>Deal moved to Negotiation<small>Mathe Retail Group · John Doe</small></span></li><li><b>▤</b><span>Proposal document uploaded<small>PM Industrial · Thabo Mokoena</small></span></li><li><b>◷</b><span>Expected close date updated<small>Nkosi Trading · Sarah Nkosi</small></span></li></ul></article>
+        </section>
+        <footer class="page-footer">Legend Systems ERP <span>Customer Relationship Management · Opportunities</span></footer>
+    </main>
+    <div class="toast" id="toast"></div><div class="modal-backdrop" id="modal">
+        <div class="modal erp-modal">
+            <header><h2>Add opportunity</h2><button type="button" id="closeModal">✕</button></header><p>Create a new sales opportunity.</p><form id="opportunityForm">
+                <div class="form-row"><label>Opportunity name *<input name="name" required></label><label>Account<select name="account"><option>Brightway Supplies</option><option>Nkosi Trading</option><option>PM Industrial</option><option>Mathe Retail Group</option><option>Adams Distribution</option></select></label></div>
+                <div class="form-row"><label>Opportunity value (ZAR) *<input name="value" type="number" min="0" step=".01" required></label><label>Probability (%)<input name="probability" type="number" min="0" max="100" value="30"></label></div>
+                <div class="form-row"><label>Sales stage<select name="stage"><option>Qualification</option><option>Needs Analysis</option><option>Proposal</option><option>Negotiation</option></select></label><label>Expected close date<input name="closeDate" type="date"></label></div>
+                <div class="form-row"><label>Store<select name="store"><option>Johannesburg</option><option>Pretoria</option><option>Durban</option><option>Cape Town</option></select></label><label>Owner<select name="owner"><option>John Doe</option><option>Sarah Nkosi</option><option>Thabo Mokoena</option><option>Peter Maseko</option></select></label></div>
+                <label>Description<textarea name="description" rows="3"></textarea></label><div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">Cancel</button><button class="btn btn-primary">Save opportunity</button></div>
+            </form>
+        </div>
+    </div>
+    <script src="opportunities.js"></script>
+</body>
+</html>

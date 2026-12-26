@@ -1,0 +1,61 @@
+PHASE 5.1 — CENTRAL COMPANY MANAGEMENT
+
+Migration V006 extends the existing tblcompanies registry. It keeps existing
+company IDs, status values, assignments and audit records. It adds company
+details, a unique server/port/schema key, connection test status, creator
+and editor IDs, and a reference to the approved credential.
+
+After explicit approval, stop the Development API and run from PowerShell 7
+at the BackOffice-CentralAuth checkout root:
+
+   .\tools\central-local\BackOffice-CentralLocal.ps1 -Action Plan
+   .\tools\central-local\BackOffice-CentralLocal.ps1 -Action UpgradeCompanyRegistry -ApplyApprovedMigrations
+   .\tools\central-local\BackOffice-CentralLocal.ps1 -Action Verify
+
+Type APPLY V006 backoffice_auth and enter the local MySQL administrator
+credential privately. The upgrade checks existing V005 tables, verifies
+the backup under %LOCALAPPDATA%\BackOffice\CentralAuth-Testing\Backups,
+prints its SHA-256, and applies V006 to local backoffice_auth only.
+It checks registry columns, endpoint uniqueness and row counts afterward.
+
+VISUAL STUDIO ACCEPTANCE
+
+Start Visual Studio 2022 with the approved SMTP environment flag if you use
+Gmail OTP (see PHASE42-EMAIL-CONFIGURATION.txt). Choose Debug and Development
+API + Web, then press F5. Sign in at
+https://localhost:7055/central-admin-login.html and open Companies.
+
+1. Select Register Existing Company. Enter a code such as DEMO and a name.
+   Confirm the preselected 127.0.0.1, port 3306, demo and backoffice_test.
+   Leave the password blank to use the existing DPAPI-protected credential.
+2. Click Test Database Connection and then Register Company. Confirm the
+   company appears inactive with a successful connection test timestamp.
+3. View details, edit the name without supplying a password, then activate
+   and deactivate the company. Use Audit log to inspect the action results.
+   A new second-factor sign-in is required when the recent-auth window expires.
+4. Set breakpoints in CentralAdminController.RegisterCompany,
+   CompanyRegistry.SaveAsync or CompanyConnectionProbe.TestAsync.
+
+CONNECTION AND AUTHORIZATION BOUNDARIES
+
+The local central registry accepts the exact existing approved local demo target and runtime
+account. The registry stores only a credential reference. The separate DPAPI
+runtime credential is never replaced by this UI. The server compares any
+password supplied in the form to the approved credential and discards it.
+The read-only probe checks MySQL grants plus the ERP login, parameter,
+customer and supplier schema. It applies no operational migrations.
+
+Company registry changes require the Platform Owner and recent MFA. The
+Central authentication rejects unapproved origins and X-Company on central routes.
+Platform Administrators retain read-only registry browsing. The legacy POS
+company routing and its authentication continue to use the existing path.
+Central and platform credentials remain blocked on operational routes.
+Activation changes central registry status alone and assigns no user.
+
+A deployment outside local development should resolve credential references
+through a managed vault using a narrowly scoped workload identity. It should
+approve endpoints independently, enforce database TLS identity and restrict
+network egress. Before enabling operational access in a later phase, resolve
+each selected company server-side, require an active company assignment on
+each request, and bind its company ID and local ERP user ID to a scoped
+credential. Never use X-Company alone or a registry status as authorization.

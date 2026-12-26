@@ -1,0 +1,53 @@
+PHASE 6.2 — COMPANY SCOPED WEB AUTHENTICATION
+
+After explicit V008 approval, stop Visual Studio debugging and run from
+PowerShell 7 in BackOffice-CentralAuth:
+
+   .\tools\central-local\BackOffice-CentralLocal.ps1 -Action UpgradeCompanySessions -ApplyApprovedMigrations
+   .\tools\central-local\BackOffice-CentralLocal.ps1 -Action Verify
+
+Type APPLY V008 backoffice_auth and enter the local MySQL administrator
+credential privately. The upgrade verifies the V007 backup before applying.
+It then checks the new session table and the assignment/company triggers.
+
+Start Visual Studio 2022 with the existing Gmail settings and choose
+Debug and Development API + Web. Press F5 and sign in on
+https://localhost:7055/central-login.html as the user assigned to Demo.
+Use the registry company ID from the Central Administration Companies API.
+
+In the developer console of the Development Web tab, replace 123 with that
+numeric registry ID. This example holds the JWT only inside the function.
+It reports status codes and never prints the JWT:
+
+   await (async () => {
+     const api = 'https://localhost:7261';
+     const headers = {'Content-Type':'application/json','X-BackOffice-Central':'1'};
+     const body = JSON.stringify({companyId:123});
+     const login = await fetch(api+'/api/central-auth/company-access',
+       {method:'POST',credentials:'include',headers,body});
+     if (!login.ok) return {issue:login.status};
+     const {token,company} = await login.json();
+     const scope = {'Authorization':'Bearer '+token,'X-Company':company};
+     const inspect = async (options = scope) => fetch(api+'/api/company-session/context',{headers:options});
+     const info = await inspect();
+     const context = info.ok ? await info.json() : null;
+     const mismatch = await inspect({...scope,'X-Company':'unapproved'});
+     const revoked = await fetch(api+'/api/central-auth/company-access/revoke',
+       {method:'POST',credentials:'include',headers,body});
+     const afterRevoke = await inspect();
+     return {issue:login.status,context:info.status,permissionGroup:context?.permissionGroup,
+       assignedStores:context?.stores,mismatchedCompany:mismatch.status,revoke:revoked.status,
+       rejectedAfterRevoke:afterRevoke.status};
+   })()
+
+The authorized store detail endpoint is GET /api/companydetail?storeCode=001
+with scoped headers. Substitute a code returned in assignedStores. A store
+outside the assignment is forbidden. The company JWT is valid for up to five
+minutes and cannot outlive its parent central session. Repeat the access POST
+with a valid Web session to renew it. This revokes the previous company JWT
+for that parent and company. The legacy operational write routes and all
+unaudited controllers are closed to this JWT.
+
+Breakpoints: CentralAuthController.CompanyAccess,
+OperationalCompanySessions.IssueAsync, CompanyScopeMiddleware.RestrictAsync,
+OperationalCompanySessions.ValidateAsync and CompanyDetailController.GetCompanyDetail.

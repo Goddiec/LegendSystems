@@ -1,0 +1,64 @@
+PHASE 5.2 — LOCAL COMPANY PROVISIONING
+
+V007 extends the existing provisioning table with a durable job ID, unique
+target, progress stage and intended central administrator. It adds country
+and currency codes to the registry. The owner chooses an active verified
+central user. This does not create a local ERP login, grant an assignment or
+enable company-scoped access.
+
+Do not use this procedure until the V007 migration and the named Testing
+database have each been explicitly approved. Stop API debugging for the
+upgrade and credential setup. From PowerShell 7 in BackOffice-CentralAuth:
+
+   .\tools\central-local\BackOffice-CentralLocal.ps1 -Action Plan
+   .\tools\central-local\BackOffice-CentralLocal.ps1 -Action UpgradeCompanyProvisioning -ApplyApprovedMigrations
+   .\tools\central-local\BackOffice-CentralLocal.ps1 -Action Verify
+
+Type APPLY V007 backoffice_auth. Enter the local MySQL administrator
+credential privately. The script checks V006, takes and verifies a logical
+backup under %LOCALAPPDATA%\BackOffice\CentralAuth-Testing\Backups, prints
+its SHA-256 and checks the V007 schema and existing counts.
+
+CREDENTIALS
+
+Use 127.0.0.1:3306 and one explicitly approved unused name beginning with
+bo_test_. A MySQL administrator must independently approve and provision two
+different bo_ accounts bound to 127.0.0.1. Grant the provisioning account
+ALL PRIVILEGES on the exact named schema only, with no GRANT OPTION, and
+grant the operational account SELECT, INSERT, UPDATE, DELETE on that same
+schema only. MySQL 8.0.20 schema-level grant patterns require escaping every
+underscore in the schema name. Review SHOW GRANTS before use. The schema
+must still be absent. Do not use root or the existing backoffice_test account
+as either of these two accounts. The API rejects global/extra grants on these
+accounts. This setup supports one retained local provisioning credential
+pair. Keep it available for testing/activating the resulting registry record.
+
+   .\tools\central-local\BackOffice-CentralLocal.ps1 -Action ConfigureCompanyProvisioning
+
+Supply the approved name and both credentials privately. The script saves
+them using Windows DPAPI and does not create schemas or accounts. Production
+deployment should use separately authorized short-lived provisioning access,
+a managed vault for the scoped operational credential and TLS-verified routes.
+
+VISUAL STUDIO
+
+Start Visual Studio with the normal Phase 4.2 email configuration if you
+use Gmail OTP. Choose Debug and Development API + Web, then press F5. Sign in
+at https://localhost:7055/central-admin-login.html and open Companies >
+Create New Company. Enter details, verify the approved database name, enter
+the accounting start on the first day of a month, and choose the current
+period and an active verified central user. Review and confirm. Monitor the
+persisted job. Set breakpoints in CentralAdminController.StartProvisioning,
+CentralCompanyProvisioning.NextAsync or CompanyProvisioningSchema.BuildAsync.
+
+A successful job registers an inactive company with verified runtime grants.
+Activation is a separate owner action. Jobs do not assign users. A failed or
+interrupted job retains its status and leaves any partial schema for operator
+inspection. The service never automatically adopts or deletes a database
+or retries DDL on an interrupted schema. Leave the job and its database in
+place when reporting an error.
+
+The central wizard uses dedicated owner routes. Legacy connection, create,
+progress and setup routes are blocked in Testing and when central sign-in
+is enabled. The existing Setup Interview remains available on the legacy
+configuration. Both paths share the accounting calendar calculation.

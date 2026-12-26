@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Container Planner | Legend Systems</title>
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('legend_systems_theme') === 'light' ? 'light' : 'dark' } catch { document.documentElement.dataset.theme = 'dark' }</script>
+    <script src="/js/erp-theme.js?v=1"></script>
+    <script src="/js/api-config.js?v=20261210-central-batch"></script>
+    <style>
+        :root {
+            --navy: #172b4d;
+            --gold: #c99535;
+            --bg: #f2f5f9;
+            --panel: #fff;
+            --text: #243449;
+            --muted: #718096;
+            --border: #dce4ed;
+            --green: #16845b;
+            --red: #c74755
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 13px 'Segoe UI',Arial
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #18181B;
+            --panel: #1d2e3c;
+            --text: #e5edf5;
+            --muted: #aabaca;
+            --border: #354858;
+            --navy: #29465e;
+            --green: #65d6a2;
+            --red: #ff929e;
+            --gold: #d6aa54
+        }
+
+        button, input, select {
+            font: inherit;
+            color: inherit
+        }
+
+        button {
+            cursor: pointer;
+            border: 1px solid var(--border);
+            background: var(--panel);
+            border-radius: 6px;
+            padding: 8px 12px
+        }
+
+            button.primary {
+                background: var(--navy);
+                color: white;
+                border-color: var(--navy)
+            }
+
+            button.gold {
+                background: var(--gold);
+                color: #172b4d;
+                border-color: var(--gold);
+                font-weight: 700
+            }
+
+            button:disabled {
+                opacity: .5;
+                cursor: not-allowed
+            }
+
+        input, select {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 7px;
+            min-width: 0;
+            width: 100%
+        }
+
+        label {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600
+        }
+
+            label input, label select {
+                display: block;
+                margin-top: 5px;
+                color: var(--text)
+            }
+
+        .shell {
+            max-width: 1800px;
+            margin: auto;
+            padding: 16px
+        }
+
+        .head, .panel, .tabs {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px
+        }
+
+        .head {
+            border-top: 3px solid var(--gold);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        h1, h2, h3, p {
+            margin: 0
+        }
+
+        h1 {
+            font-size: 23px
+        }
+
+        h2 {
+            font-size: 16px;
+            margin-bottom: 12px
+        }
+
+        h3 {
+            font-size: 13px;
+            margin-bottom: 8px
+        }
+
+        .muted, small {
+            color: var(--muted)
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px
+        }
+
+        .actions, .tabs {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .tabs {
+            padding: 6px
+        }
+
+            .tabs button {
+                border: 0
+            }
+
+            .tabs .active {
+                background: var(--navy);
+                color: white
+            }
+
+        .grid {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(4,minmax(0,1fr))
+        }
+
+        .two {
+            display: grid;
+            grid-template-columns: minmax(0,2.1fr) minmax(280px,1fr);
+            gap: 12px
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4,minmax(0,1fr));
+            gap: 10px;
+            margin-bottom: 12px
+        }
+
+        .stat {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            background: var(--panel)
+        }
+
+            .stat b {
+                display: block;
+                font-size: 21px;
+                margin-top: 5px
+            }
+
+        .table {
+            overflow: auto;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            margin: 10px 0
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            white-space: nowrap
+        }
+
+        th, td {
+            text-align: left;
+            padding: 9px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        th {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: var(--muted);
+            background: var(--bg)
+        }
+
+        td input, td select {
+            min-width: 75px;
+            padding: 5px
+        }
+
+            td input[type=number] {
+                width: 90px
+            }
+
+        .bar {
+            height: 12px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 7px 0 14px
+        }
+
+            .bar i {
+                display: block;
+                height: 100%;
+                background: var(--gold)
+            }
+
+        .container {
+            height: 95px;
+            border: 4px solid #8293a5;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            margin: 12px 0;
+            background: repeating-linear-gradient(90deg,transparent 0 12px,#8293a530 12px 14px)
+        }
+
+            .container i {
+                position: absolute;
+                inset: 0 auto 0 0;
+                background: #c99535aa
+            }
+
+            .container b {
+                position: absolute;
+                inset: 0;
+                display: grid;
+                place-items: center;
+                font-size: 24px;
+                text-shadow: 0 1px 2px var(--panel)
+            }
+
+        .notice {
+            padding: 10px;
+            border-left: 3px solid var(--gold);
+            background: var(--bg);
+            margin: 10px 0
+        }
+
+        .bad {
+            color: var(--red)
+        }
+
+        .good {
+            color: var(--green)
+        }
+
+        .view[hidden] {
+            display: none
+        }
+
+        .right {
+            text-align: right
+        }
+
+        .grow {
+            flex: 1
+        }
+
+        .spaced {
+            margin-top: 12px
+        }
+
+        .tag {
+            border: 1px solid var(--border);
+            padding: 5px 8px;
+            border-radius: 20px;
+            font-size: 11px
+        }
+
+        dialog {
+            background: var(--panel);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--gold);
+            border-radius: 10px;
+            width: min(650px,95vw)
+        }
+
+            dialog::backdrop {
+                background: #0008
+            }
+
+        @media(max-width:1000px) {
+            .two {
+                grid-template-columns: 1fr
+            }
+
+            .grid, .stats {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+        }
+
+        @media(max-width:520px) {
+            .shell {
+                padding: 8px
+            }
+
+            .grid, .stats {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .stat b {
+                font-size: 16px
+            }
+
+            .head {
+                padding: 12px
+            }
+        }
+
+        @media print {
+            .tabs, .actions, button, .notice {
+                display: none !important
+            }
+
+            .shell {
+                padding: 0
+            }
+        }
+
+        :root[data-theme="dark"] {
+            color-scheme: dark
+        }
+
+        :root[data-theme="light"] {
+            color-scheme: light
+        }
+
+        html, body {
+            min-height: 100%;
+            background: var(--bg)
+        }
+
+        .panel, .stat, .head, .tabs {
+            min-width: 0
+        }
+
+            .tabs button:hover, button:hover {
+                border-color: var(--gold)
+            }
+
+        input:focus, select:focus, button:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 1px
+        }
+
+        .table tbody tr:hover {
+            background: var(--bg)
+        }
+
+        .status {
+            display: inline-block;
+            padding: 4px 9px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            font-weight: 600
+        }
+
+            .status.transit {
+                color: var(--green)
+            }
+
+            .status.draft {
+                color: var(--muted)
+            }
+
+            .status.confirmed {
+                color: var(--gold)
+            }
+
+        .demo-label {
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 700
+        }
+
+        .overview-note {
+            margin-bottom: 12px;
+            color: var(--muted)
+        }
+
+        .stat b {
+            overflow-wrap: anywhere
+        }
+
+        .head .actions {
+            justify-content: flex-end
+        }
+
+        .workgrid {
+            display: grid;
+            grid-template-columns: minmax(210px,1fr) minmax(0,2.2fr) minmax(220px,1fr);
+            gap: 10px;
+            align-items: stretch
+        }
+
+            .workgrid .panel {
+                margin: 0;
+                min-width: 0
+            }
+
+            .workgrid label {
+                margin-bottom: 7px
+            }
+
+            .workgrid .table {
+                max-height: 330px;
+                overflow: auto
+            }
+
+            .workgrid td input {
+                min-width: 65px
+            }
+
+        .equip {
+            display: block;
+            width: 100%;
+            text-align: left;
+            margin: 5px 0
+        }
+
+            .equip.chosen {
+                border-color: var(--gold);
+                box-shadow: inset 3px 0 var(--gold)
+            }
+
+        .loadview {
+            display: flex;
+            min-height: 100px;
+            border: 2px solid var(--muted);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 12px 0;
+            background: var(--bg)
+        }
+
+            .loadview span {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                color: #fff;
+                font-size: 10px
+            }
+
+        .legendline {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin: 8px 0
+        }
+
+        .swatch {
+            width: 13px;
+            height: 13px;
+            border-radius: 3px;
+            flex: none
+        }
+
+        .workgrid .actions {
+            flex-wrap: wrap
+        }
+
+        .routeframe {
+            width: 100%;
+            height: 145px;
+            border: 0;
+            border-radius: 5px
+        }
+
+        .workgrid h2 {
+            font-size: 14px
+        }
+
+        .workgrid .danger {
+            color: var(--red)
+        }
+
+        @media(max-width:1050px) {
+            .workgrid {
+                grid-template-columns: 1fr 1fr
+            }
+
+                .workgrid .products {
+                    grid-column: 1/-1;
+                    grid-row: 1
+                }
+        }
+
+        @media(max-width:650px) {
+            .workgrid {
+                grid-template-columns: 1fr
+            }
+
+                .workgrid .products {
+                    grid-column: auto
+                }
+        }
+
+        .fleet {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+            gap: 10px
+        }
+
+        .fleetcard {
+            text-align: left;
+            min-width: 0;
+            padding: 10px;
+            border: 1px solid var(--muted);
+            border-radius: 8px
+        }
+
+            .fleetcard.active {
+                border: 2px solid #c99535
+            }
+
+            .fleetcard svg {
+                width: 100%;
+                height: 110px
+            }
+
+            .fleetcard .bar {
+                margin: 6px 0
+            }
+
+                .fleetcard .bar i {
+                    background: #c99535
+                }
+    </style>
+    <style>
+        .studio {
+            display: grid;
+            grid-template-columns: 300px minmax(0,1fr);
+            gap: 12px
+        }
+
+            .studio .panel {
+                margin: 0
+            }
+
+        .cargo-list {
+            max-height: 460px;
+            overflow: auto
+        }
+
+        .cargo {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px;
+            margin: 8px 0;
+            cursor: pointer
+        }
+
+            .cargo.selected {
+                border-color: var(--gold)
+            }
+
+        .cargo-head {
+            display: flex;
+            gap: 9px;
+            align-items: center
+        }
+
+            .cargo-head b {
+                flex: 1
+            }
+
+        .cargo-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px
+        }
+
+        .studio-toolbar {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 12px
+        }
+
+            .studio-toolbar select {
+                width: auto;
+                max-width: 100%
+            }
+
+        .stage {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            padding: 14px;
+            min-height: 290px;
+            display: grid;
+            align-items: center
+        }
+
+            .stage svg {
+                width: 100%;
+                max-height: 390px
+            }
+
+        .studio-bottom {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px
+        }
+
+        .studio .stats {
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            margin-top: 12px
+        }
+
+        .studio .stat b {
+            font-size: 18px
+        }
+
+        .subnav {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+            margin-bottom: 12px
+        }
+
+        .shipmentstrip {
+            display: grid;
+            grid-template-columns: repeat(5,minmax(0,1fr));
+            gap: 10px;
+            margin-bottom: 12px
+        }
+
+            .shipmentstrip label {
+                min-width: 0
+            }
+
+        .stage-note {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 8px
+        }
+
+        .studio .bar {
+            margin-bottom: 5px
+        }
+
+        .studio a {
+            color: var(--gold)
+        }
+
+        @media(max-width:900px) {
+            .studio {
+                grid-template-columns: 250px minmax(0,1fr)
+            }
+
+            .shipmentstrip {
+                grid-template-columns: repeat(3,1fr)
+            }
+        }
+
+        @media(max-width:650px) {
+            .studio, .studio-bottom {
+                grid-template-columns: 1fr
+            }
+
+            .shipmentstrip {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .studio .stats {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .cargo-list {
+                max-height: 300px
+            }
+        }
+    </style>
+    <style>
+        .lc-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px
+        }
+
+            .lc-tabs button {
+                flex: 1
+            }
+
+        .lc-top {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 12px
+        }
+
+        .lc-fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px
+        }
+
+        .lc-line {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .lc-total {
+            font-size: 16px;
+            margin-bottom: 10px
+        }
+
+        .lc-ring {
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            margin: 0 auto 12px
+        }
+
+            .lc-ring > div {
+                background: var(--panel);
+                width: 90px;
+                height: 90px;
+                border-radius: 50%;
+                display: grid;
+                place-content: center;
+                text-align: center
+            }
+
+            .lc-ring b {
+                font-size: 20px
+            }
+
+        .lc-products th:first-child, .lc-products td:first-child {
+            position: sticky;
+            left: 0;
+            background: var(--panel);
+            z-index: 1
+        }
+
+        .lc-products .table {
+            max-height: 420px
+        }
+
+        .lc-products th {
+            position: sticky;
+            top: 0;
+            z-index: 2
+        }
+
+        @media(max-width:1000px) {
+            .lc-top {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media(max-width:650px) {
+            .lc-top {
+                grid-template-columns: 1fr
+            }
+
+            .lc-tabs {
+                flex-wrap: wrap
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="shell"><header class="head"><div><div class="eyebrow">Legend Systems ERP / PROCUREMENT & LOGISTICS</div><h1>Container Planning Studio</h1><p class="muted">Plan purchases, manage capacity and estimate landed costs.</p></div><div class="actions"><span class="tag">ERP planning drafts</span><button onclick="loadDemo(true)">Load sample data</button><button onclick="print()">Print</button><button onclick="newPlan()">+ New plan</button><button class="gold" onclick="savePlan()">Save plan</button></div></header><nav class="tabs" id="tabs"></nav><div id="message" role="status" class="notice">Sample data only. Plans are saved in this browser, not the ERP database.</div><div id="content"></div></main><dialog id="dlg"><form id="itemForm"><h2>Add product / packaging</h2><div class="grid" id="fields"></div><div class="actions spaced"><button type="button" onclick="dlg.close()">Cancel</button><button class="primary">Add product</button></div></form></dialog>
+    <script>
+        const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), n = x => Number(x) || 0, fmt = (x, d = 2) => n(x).toLocaleString('en-ZA', { minimumFractionDigits: d, maximumFractionDigits: d }), money = x => 'R ' + fmt(x), clone = x => JSON.parse(JSON.stringify(x));
+        const defaults = [{ name: '20ft Standard', v: 29, w: 28000, l: 5.9, b: 2.35, h: 2.39 }, { name: '40ft Standard', v: 59, w: 26500, l: 12.03, b: 2.35, h: 2.39 }, { name: '40ft High Cube', v: 70, w: 26300, l: 12.03, b: 2.35, h: 2.69 }, { name: 'Truck', v: 90, w: 28000, l: 13.6, b: 2.45, h: 2.7 }, { name: 'LCL / custom', v: 10, w: 5000, l: 0, b: 0, h: 0 }];
+        const sample = [{ code: 'DW001', desc: 'Drywall board', supplier: 'Shenzhen Building Supplies', qty: 800, pack: 10, l: 2.4, b: 1.2, h: .18, kg: 95, price: 4.25, cur: 'USD', fx: 18.25, soh: 250, demand: 400, ordered: 100, reserved: 0, safety: 0, moq: 10, sell: 149.99 }, { code: 'CG002', desc: 'Ceiling grid', supplier: 'Ningbo Hardware', qty: 1200, pack: 20, l: 3.6, b: .2, h: .5, kg: 42, price: 1.15, cur: 'USD', fx: 18.25, soh: 120, demand: 300, ordered: 200, reserved: 0, safety: 0, moq: 20, sell: 45 }, { code: 'SC003', desc: 'Drywall screws', supplier: 'Ningbo Hardware', qty: 200, pack: 20, l: .5, b: .4, h: .6, kg: 24, price: .85, cur: 'USD', fx: 18.25, soh: 1800, demand: 500, ordered: 0, reserved: 0, safety: 0, moq: 20, sell: 24.99 }];
+        const fresh = (demo = false) => ({ id: 'CN-' + Date.now().toString().slice(-9), supplier: '', incoterm: 'FOB', desc: demo ? 'Building supplies import' : '', type: 2, country: 'China', origin: 'Shanghai', destination: 'Durban', store: '001', eta: '', etd: '', limit: 0, status: 'Draft', months: 3, stage: 'Estimated', items: demo ? clone(sample) : [], charges: demo ? [{ name: 'Ocean freight', amount: 28500, fx: 1, cur: 'ZAR', basis: 'VOLUME' }, { name: 'Insurance', amount: 4200, fx: 1, cur: 'ZAR', basis: 'VALUE' }] : [], orders: [], docs: [], milestones: [], payments: [], receipts: [] });
+        let legacyDrafts = [];
+        try {
+            const old = JSON.parse(localStorage.getItem('backoffice.procurement.prototype.v2'));
+            if (Array.isArray(old?.plans)) legacyDrafts = old.plans.filter(plan => plan && !plan.demo && Array.isArray(plan.items)).slice(0, 200);
+        } catch { /* Older browser drafts are optional. */ }
+        const db = { plans: [], types: clone(defaults) };
+        let p = fresh(), tab = 'Planner'; const tabs = ['Overview', 'Planner', 'Recommendations', 'Supplier Orders', 'Shipping', 'Landed Cost', 'Receiving', 'Settings']; const labels = { 'Planner': 'Planning Studio', 'Recommendations': 'Purchase Recommendations', 'Supplier Orders': 'Purchase Orders', 'Shipping': 'Shipment Management', 'Receiving': 'Goods Receiving', 'Settings': 'Configuration' };
+        const field = (label, key, type = 'text') => `<label>${label}<input type="${type}" ${type === 'number' ? 'min="0" step="any"' : ''} value="${esc(p[key])}" onchange="setPlan('${key}',this.value,${type === 'number'})"></label>`; const select = (label, key, opts) => `<label>${label}<select onchange="setPlan('${key}',this.value)">${opts.map(x => `<option ${String(p[key]) === String(x) ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`; function setPlan(k, v, num = false) { p[k] = num ? Math.max(0, n(v)) : v; render() }
+        function msg(s) { $('message').textContent = s }
+        let planSaving = false;
+        const procurementRequest = (path, options) => window.backOfficeFetch(window.apiUrl('api/procurement/' + path), options);
+        function persist() {
+            msg('Equipment settings are held for this workspace. Save a plan to keep its equipment snapshot.');
+            return false;
+        }
+        function reviewLegacyDrafts() {
+            if (!confirm('These browser drafts have no verified company assignment. Open only drafts that belong to the selected ERP company. Continue?')) return;
+            for (const draft of legacyDrafts) {
+                if (!db.plans.some(row => row.id === draft.id || row.importedLegacyId === draft.id))
+                    db.plans.push(clone(draft));
+            }
+            render();
+        }
+        async function loadErpDrafts() {
+            try {
+                const records = [];
+                for (let page = 1; page <= 10; page++) {
+                    const response = await procurementRequest('drafts?page=' + page);
+                    if (!response.ok) throw new Error('ERP drafts are unavailable. Check migration V082 and your permissions.');
+                    const data = await response.json();
+                    records.push(...data.drafts.map(row => ({ ...row.draft, erpId: row.id, erpRevision: row.revision, store: row.store })));
+                    if (!data.hasMore) break;
+                    if (page === 10) msg('Showing the 200 most recently updated ERP drafts.');
+                }
+                db.plans = [...records, ...db.plans.filter(draft => !draft.erpId && !records.some(row => row.importedLegacyId === draft.id))];
+                render();
+            } catch (error) { msg(error.message); }
+        }
+        async function savePlan() {
+            if (planSaving) return;
+            if (p.demo) { msg('Sample plans are for demonstration. Start a new ERP draft to save.'); return; }
+            if (!p.desc.trim() || !p.store.trim()) { msg('Enter a description and assigned store before saving.'); return; }
+            planSaving = true;
+            const working = p;
+            try {
+                const id = working.erpId || (working.erpPendingId ??= crypto.randomUUID());
+                const draft = clone(working);
+                delete draft.erpId;
+                delete draft.erpRevision;
+                delete draft.erpPendingId;
+                draft.equipmentSnapshot = clone(capacity().t);
+                if (!working.erpId && db.plans.some(row => !row.erpId && row.id === working.id)) draft.importedLegacyId = working.id;
+                const response = await procurementRequest('drafts/' + id, {
+                    method: 'PUT', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ store: working.store, revision: working.erpRevision || 0, draft })
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) throw new Error(data.message || (response.status === 403 ?
+                    'Saving requires purchase order and cost visibility permissions and an assigned store.' : 'ERP draft was not saved.'));
+                working.erpId = id;
+                working.erpRevision = data.revision;
+                working.equipmentSnapshot = draft.equipmentSnapshot;
+                working.importedLegacyId = draft.importedLegacyId;
+                const index = db.plans.findIndex(row => row.erpId === id || (!row.erpId && row.id === working.id));
+                if (index < 0) db.plans.unshift(clone(working));
+                else db.plans[index] = clone(working);
+                render();
+                msg('Saved to ERP: ' + working.id);
+            } catch (error) { msg(error.message); }
+            finally { planSaving = false; }
+        }
+        async function deleteErpDraft(id, revision) {
+            if (!confirm('Delete this ERP planning draft?')) return;
+            try {
+                const response = await procurementRequest('drafts/' + id + '?revision=' + revision, { method: 'DELETE' });
+                if (!response.ok) throw new Error('The draft was not deleted. Reload the register and retry.');
+                db.plans = db.plans.filter(row => row.erpId !== id);
+                if (p.erpId === id) p = fresh();
+                render();
+                msg('ERP draft deleted.');
+            } catch (error) { msg(error.message); }
+        }
+ function newPlan() { if (!confirm('Start a new plan? Unsaved changes will be discarded.')) return; p = fresh(); tab = 'Planner'; render() } function openPlan(i) { if (!confirm('Open saved plan? Unsaved changes will be discarded.')) return; p = clone(db.plans[i]); if (p.equipmentSnapshot) {
+            const match = db.types.findIndex(t => JSON.stringify(t) === JSON.stringify(p.equipmentSnapshot));
+            p.type = match < 0 ? db.types.push(clone(p.equipmentSnapshot)) - 1 : match;
+        } tab = 'Planner'; render() }
+        function metrics(x) { let cartons = x.qty > 0 && x.pack > 0 ? Math.ceil(x.qty / x.pack) : 0; return { cartons, v: cartons * x.l * x.b * x.h, w: cartons * x.kg, value: x.qty * x.price * x.fx } } function totals() { return p.items.reduce((a, x) => { let m = metrics(x); for (let k of ['v', 'w', 'value']) a[k] += m[k]; return a }, { v: 0, w: 0, value: 0 }) } function capacity() { let t = db.types[p.type] || db.types[0], a = totals(), w = p.limit > 0 ? Math.min(t.w, p.limit) : t.w; return { t, a, w, vp: t.v > 0 ? a.v / t.v * 100 : Infinity, wp: w > 0 ? a.w / w * 100 : Infinity } } function missing() { return p.items.some(x => x.qty > 0 && [x.pack, x.l, x.b, x.h, x.kg, x.fx].some(v => !(v > 0))) } function rec(x) { let q = Math.max(0, x.demand * p.months + x.safety - x.soh - x.ordered + x.reserved); return q ? Math.ceil(Math.max(q, x.moq) / Math.max(1, x.pack)) * Math.max(1, x.pack) : 0 } function editItem(i, k, v) { p.items[i][k] = ['code', 'desc', 'supplier', 'cur'].includes(k) ? v : Math.max(0, n(v)); render() } const inp = (x, i, k) => `<input aria-label="${k}" type="${['code', 'desc', 'supplier', 'cur'].includes(k) ? 'text' : 'number'}" min="0" step="any" value="${esc(x[k])}" onchange="editItem(${i},'${k}',this.value)">`; const table = (heads, rows) => `<div class="table"><table><thead><tr>${heads.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length ? rows.map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') : `<tr><td colspan="${heads.length}" class="muted">No records yet.</td></tr>`}</tbody></table></div>`; const stat = (l, v) => `<div class="stat"><small>${l}</small><b>${v}</b></div>`; const panel = (h, s) => `<section class="panel"><h2>${h}</h2>${s}</section>`;
+        function header() { return panel('Plan details · ' + esc(p.id), `<div class="grid">${field('Description', 'desc')}<label>Equipment<select onchange="setPlan('type',this.value,true)">${db.types.map((t, i) => `<option value="${i}" ${+p.type === i ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select></label>${field('Origin country', 'country')}${field('Destination store', 'store')}${field('Loading port', 'origin')}${field('Discharge port', 'destination')}${field('ETD', 'etd', 'date')}${field('ETA', 'eta', 'date')}${field('Route payload limit kg (0 = equipment)', 'limit', 'number')}${select('Status', 'status', ['Draft', 'Planning', 'Confirmed', 'In transit', 'Received', 'Closed'])}</div>`) }
+        function meter(l, v, s) { return `<div>${l} <b style="float:right">${fmt(v, 1)}%</b></div><div class="bar"><i style="width:${Math.min(100, v)}%;background:${v > 100 ? '#c74755' : v > 90 ? '#c99535' : '#16845b'}"></i></div><small>${s}</small><br><br>` }
+        function recommendations() { return panel('Purchase recommendations', `${field('Target coverage months', 'months', 'number')}<p class="notice">Demand × coverage + safety stock − stock on hand − on order + reserved. Rounded to carton size and minimum order quantity.</p>${table(['Item', 'SOH', 'Monthly demand', 'On order', 'Reserved', 'Safety', 'MOQ', 'Recommended', ''], p.items.map((x, i) => [esc(x.code), ...['soh', 'demand', 'ordered', 'reserved', 'safety', 'moq'].map(k => inp(x, i, k)), rec(x), `<button onclick="p.items[${i}].qty=rec(p.items[${i}]);render()">Apply</button>`]))}<button class="primary" onclick="optimise()">Suggest capacity-limited quantities</button>`) } function optimise() { if (missing() || p.items.some(x => [x.pack, x.l, x.b, x.h, x.kg].some(v => !(v > 0)))) { msg('Complete packaging first.'); return } if (!confirm('Replace current draft quantities with capacity-limited recommendations?')) return; let targets = p.items.map(rec); p.items.forEach(x => x.qty = 0); p.items.forEach((x, i) => { let c = capacity(), m = x.l * x.b * x.h, boxes = Math.max(0, Math.floor(Math.min((c.t.v - c.a.v) / m, (c.w - c.a.w) / x.kg, targets[i] / x.pack))); x.qty = boxes * x.pack; if (x.qty < x.moq) x.qty = 0 }); msg('Suggested quantities applied in grid order; review before saving.'); render() }
+        function packaging() { return panel('Supplier-specific packaging', `<button onclick="addItem()">+ Add product</button>${table(['Item', 'Supplier', 'Units/carton', 'Length m', 'Width m', 'Height m', 'Gross kg/carton', 'CBM/carton'], p.items.map((x, i) => [esc(x.code), esc(x.supplier), ...['pack', 'l', 'b', 'h', 'kg'].map(k => inp(x, i, k)), fmt(x.l * x.b * x.h, 4)]))}<small>Packaging is stored with this draft; master-data integration is pending.</small>`) }
+        const bases = ['VALUE', 'QUANTITY', 'WEIGHT', 'VOLUME', 'EQUAL', 'VALUE_WEIGHT', 'VALUE_VOLUME', 'WEIGHT_VOLUME', 'MANUAL', 'DIRECT']; function allocate() { let a = p.items.map(x => ({ x, m: metrics(x), cost: 0 })), active = a.filter(r => r.x.qty > 0), errors = [], total = 0; for (let c of p.charges) { let cents = Math.round(c.amount * c.fx * 100); total += cents; if (!cents) continue; if (c.fx <= 0) { errors.push(c.name + ': invalid exchange rate'); continue } if (!active.length) { errors.push(c.name + ': no eligible items'); continue } let keys = c.basis.split('_'), weights = active.map(() => 0); if (c.basis === 'MANUAL' || c.basis === 'DIRECT') { weights = active.map(r => n((c.manual || {})[r.x.code])); if (c.basis === 'DIRECT' && weights.filter(v => v > 0).length !== 1) { errors.push(c.name + ': select exactly one item using allocation weights'); continue } } else { for (let k of keys) { let raw = active.map(r => k === 'VALUE' ? r.m.value : k === 'QUANTITY' ? r.x.qty : k === 'WEIGHT' ? r.m.w : k === 'VOLUME' ? r.m.v : 1), sum = raw.reduce((s, v) => s + v, 0); if (sum <= 0) { errors.push(c.name + ': missing ' + k + ' basis'); continue } raw.forEach((v, i) => weights[i] += v / sum) } } let sum = weights.reduce((s, v) => s + v, 0); if (sum <= 0) { errors.push(c.name + ': allocation weights required'); continue } let shares = weights.map(v => cents * v / sum), rounded = shares.map(Math.floor), remain = cents - rounded.reduce((s, v) => s + v, 0); shares.map((v, i) => ({ i, f: v - rounded[i] })).sort((a, b) => b.f - a.f).slice(0, remain).forEach(r => rounded[r.i]++); active.forEach((r, i) => { r.cost += rounded[i] / 100; (r.parts ??= [])[p.charges.indexOf(c)] = rounded[i] / 100 }) } return { a, total: total / 100, errors } }
+        function lcStage(stage) { p.lcStages ??= {}; p.lcStages[p.stage || 'Estimated'] = clone(p.charges); p.charges = clone(p.lcStages[stage] || p.charges); p.stage = stage; render() }
+        function lcDefaults() { let names = ['Loading cost', 'Origin transport', 'Customs export', 'Export handling', 'Ocean freight', 'Insurance', 'Import handling', 'Customs import', 'Road freight', 'Unloading cost', 'Other charges']; for (let name of names) if (!p.charges.some(c => c.name.toLowerCase() === name.toLowerCase())) p.charges.push({ name, amount: 0, cur: 'ZAR', fx: 1, basis: p.lcBasis || 'WEIGHT' }); render() }
+        function lcBasis(v) { p.lcBasis = v; for (let c of p.charges) c.basis = v; render() }
+        function lcDeposit(v) { p.lcDeposit = Math.min(100, Math.max(0, n(v))); render() }
+        function landed() { let r = allocate(), base = totals().value, allocated = r.a.reduce((s, x) => s + x.cost, 0), qty = p.items.reduce((s, x) => s + n(x.qty), 0), total = base + r.total, dep = p.lcDeposit ?? 35, vat = n(p.lcVat), valid = !r.errors.length && Math.abs(r.total - allocated) < .005; let pct = total > 0 ? 100 * base / total : 0; return `<div class="lc-tabs">${['Estimated', 'Provisional', 'Final'].map(t => `<button class="${(p.stage || 'Estimated') === t ? 'primary' : ''}" onclick="lcStage('${t}')">${t} landed cost</button>`).join('')}</div><div class="lc-top">${panel('Purchase order / container', `<div class="lc-fields"><label>Container reference<input readonly value="${esc(p.id)}"></label>${field('Supplier', 'supplier')}${field('From port', 'origin')}${field('To port', 'destination')}${field('Incoterms', 'incoterm')}${field('Ship date', 'etd', 'date')}<label>Deposit %<input type="number" min="0" max="100" value="${dep}" onchange="lcDeposit(this.value)"></label><label>Default pro-rata<select onchange="lcBasis(this.value)"><option value="">Select to apply to all</option>${bases.map(b => `<option ${p.lcBasis === b ? 'selected' : ''}>${b}</option>`).join('')}</select></label></div><p class="muted spaced">Balance: ${100 - dep}% · Item FX rates below</p>`)}${panel('Cost allocation summary', `<div class="lc-line"><b>Product cost</b><b>${money(base)}</b></div><div class="lc-line"><span>Additional charges</span><b>${money(r.total)}</b></div><label>Recoverable import VAT (excluded from landed cost)<input type="number" min="0" step="any" value="${vat}" onchange="setPlan('lcVat',this.value,true)"></label><div class="lc-line"><span>Cash requirement incl. VAT</span><b>${money(total + vat)}</b></div><div class="lc-line lc-total"><b>Total landed cost</b><b>${money(total)}</b></div><p class="${valid ? 'good' : 'bad'}">${valid ? 'Allocations reconciled' : 'Allocation requires attention'}</p>`)}${panel('Cost breakdown', `<div class="lc-ring" style="background:conic-gradient(#397db8 0 ${pct}%,#c99535 ${pct}% 100%)"><div><small>Product share</small><b>${fmt(pct, 1)}%</b></div></div><div class="lc-line"><span>● Product cost</span><b>${money(base)}</b></div><div class="lc-line"><span>● Additional charges</span><b>${money(r.total)}</b></div>`)}</div>` + panel('Shipping & import charges', `<div class="actions"><button onclick="lcDefaults()">Add standard charge fields</button><button onclick="p.charges.push({name:'New charge',amount:0,cur:'ZAR',fx:1,basis:p.lcBasis||'VALUE'});render()">+ Add charge</button></div>${table(['Charge', 'Amount', 'Currency', 'FX to ZAR', 'Pro-rata basis', 'ZAR', ''], p.charges.map((c, i) => [...['name', 'amount', 'cur', 'fx'].map(k => `<input type="${['amount', 'fx'].includes(k) ? 'number' : 'text'}" min="0" step="any" value="${esc(c[k])}" onchange="editCharge(${i},'${k}',this.value)">`), `<select onchange="editCharge(${i},'basis',this.value)">${bases.map(b => `<option ${b === c.basis ? 'selected' : ''}>${b}</option>`).join('')}</select>`, money(c.amount * c.fx), `<button onclick="p.charges.splice(${i},1);render()">Remove</button>`]))}${p.charges.map((c, i) => ['MANUAL', 'DIRECT'].includes(c.basis) ? `<h3>${esc(c.name)} · allocation weights</h3><div class="grid">${p.items.map((x, j) => `<label>${esc(x.code)}<input type="number" min="0" value="${n((c.manual || {})[x.code])}" onchange="manual(${i},${j},this.value)"></label>`).join('')}</div>` : '').join('')}${r.errors.map(e => `<p class="bad">${esc(e)}</p>`).join('')}`) + panel('Products & allocations', `<div class="lc-products">${table(['Item code', 'Description', 'Quantity', 'Currency', 'Foreign unit', 'Foreign total', 'FX', 'Local unit', 'Local total', dep + '% deposit (foreign)', (100 - dep) + '% balance (foreign)', 'Gross kg', 'CBM', ...p.charges.map(c => esc(c.name)), 'Allocated charges', 'Landed total', 'Landed unit', 'Selling excl.', 'GP %'], r.a.map(({ x, m, cost, parts }, i) => { let unit = x.qty ? (m.value + cost) / x.qty : 0; return [esc(x.code), esc(x.desc), fmt(x.qty), esc(x.cur), inp(x, i, 'price'), fmt(x.qty * x.price), inp(x, i, 'fx'), money(x.price * x.fx), money(m.value), fmt(x.qty * x.price * dep / 100), fmt(x.qty * x.price * (100 - dep) / 100), fmt(m.w), fmt(m.v), ...p.charges.map((c, j) => money(parts?.[j] || 0)), money(cost), money(m.value + cost), money(unit), inp(x, i, 'sell'), x.sell > 0 ? fmt((x.sell - unit) / x.sell * 100, 1) + '%' : '—'] }))}</div><div class="stats">${stat('Product cost', money(base))}${stat('Additional charges', money(r.total))}${stat('Total landed cost', money(total))}${stat('Average landed unit cost', money(qty ? total / qty : 0))}</div><p class="muted">${fmt(qty, 0)} units · Unallocated: ${money(r.total - allocated)} · Average across mixed products is informational only.</p><div class="actions spaced"><button class="gold" onclick="savePlan()">Update plan</button><button onclick="snapshotCost()">Save costing snapshot</button><button onclick="go('Payments')">Pay deposit / balance</button><button onclick="go('Receiving')">Goods receiving / draft GRN</button><button onclick="print()">Print</button></div>`) }
+        function editCharge(i, k, v) { p.charges[i][k] = ['amount', 'fx'].includes(k) ? Math.max(0, n(v)) : v; render() } function manual(i, j, v) { let c = p.charges[i]; c.manual = c.manual || {}; c.manual[p.items[j].code] = Math.max(0, n(v)); render() }
+        const schemas = { 'Supplier Orders': ['PO reference', 'Supplier', 'Currency', 'Order value', 'Status'], 'Payments': ['PO reference', 'Milestone', 'Currency', 'Amount', 'Due date', 'Status'], 'Shipping': ['Milestone', 'Location', 'Planned date', 'Actual date', 'Status'], 'Documents': ['Document type', 'Reference', 'Issue date', 'Status'], 'Receiving': ['Draft receipt reference', 'Warehouse', 'Expected date', 'Status'] }, keys = { 'Supplier Orders': 'orders', Payments: 'payments', Shipping: 'milestones', Documents: 'docs', Receiving: 'receipts' }; function records() { let cols = schemas[tab], key = keys[tab]; return `<div class="subnav"><button onclick="go('Supplier Orders')">Orders</button><button onclick="go('Payments')">Payments</button><button onclick="go('Shipping')">Milestones</button><button onclick="go('Documents')">Documents</button></div>` + panel(tab, `<p class="notice">Local planning records only. No ERP orders, payments, files or stock transactions are created.</p><button class="primary" onclick="p['${key}'].push(Array(${cols.length}).fill(''));render()">+ Add record</button>${table([...cols, ''], p[key].map((r, i) => [...cols.map((c, j) => `<input aria-label="${c}" value="${esc(r[j])}" onchange="p['${key}'][${i}][${j}]=this.value">`), `<button onclick="p['${key}'].splice(${i},1);render()">Remove</button>`]))}`) } function register() { return panel('Saved container plans', `<div class="actions"><button class="primary" onclick="newPlan()">+ New plan</button><button onclick="exportPlans()">Export CSV</button>${legacyDrafts.length ? `<button onclick="reviewLegacyDrafts()">Review legacy browser drafts</button>` : ''}</div>${table(['Plan', 'Description', 'Equipment', 'Destination', 'ETA', 'Status', ''], db.plans.map((x, i) => [esc(x.id) + (x.demo ? ' <span class="demo-label">SAMPLE</span>' : ''), esc(x.desc), esc(db.types[x.type]?.name), esc(x.destination) + ' · ' + esc(x.store), esc(x.eta), `<span class="status ${x.status === 'In transit' ? 'transit' : x.status === 'Confirmed' ? 'confirmed' : 'draft'}">${esc(x.status)}</span>`, `<button onclick="openPlan(${i})">Open</button>${x.erpId && /^[a-f0-9-]{36}$/i.test(x.erpId) ? ` <button onclick="deleteErpDraft('${x.erpId}',${Number(x.erpRevision)})">Delete draft</button>` : ''}`]))}`) } function overview() { let all = db.plans, active = all.filter(x => !['Received', 'Closed'].includes(x.status)); return `<div class="stats">${stat('Saved plans', all.length)}${stat('Active plans', active.length)}${stat('In transit', all.filter(x => x.status === 'In transit').length)}${stat('Purchase commitments', money(active.reduce((s, x) => s + x.items.reduce((v, i) => v + metrics(i).value, 0), 0)))}</div>` + '<p class="overview-note">Open any sample plan to review its products, capacity, landed costs, orders and shipping records.</p>' + register() } function settings() { return panel('Equipment specifications', `<p class="notice">Illustrative defaults. Verify actual equipment, carrier and route limits before use.</p>${table(['Type', 'Usable CBM', 'Payload kg', 'Length m', 'Width m', 'Height m'], db.types.map((t, i) => ['name', 'v', 'w', 'l', 'b', 'h'].map(k => `<input aria-label="${k}" type="${k === 'name' ? 'text' : 'number'}" min="0" step="any" value="${esc(t[k])}" onchange="editType(${i},'${k}',this.value)">`)))}<div class="actions"><button onclick="db.types.push({name:'Custom',v:1,w:1,l:0,b:0,h:0});render()">+ Equipment type</button><button class="gold" onclick="if(persist())msg('Equipment settings saved locally')">Save settings</button></div>`) } function editType(i, k, v) { if (['v', 'w'].includes(k) && !(n(v) > 0)) { msg('Capacity must be positive.'); render(); return } db.types[i][k] = k === 'name' ? v : Math.max(0, n(v)) } function reports() { return panel('Saved plan analysis', table(['Plan', 'Goods ZAR', 'Volume CBM', 'Gross kg', 'Estimated charges ZAR'], db.plans.map(x => [esc(x.id), money(x.items.reduce((s, i) => s + metrics(i).value, 0)), fmt(x.items.reduce((s, i) => s + metrics(i).v, 0)), fmt(x.items.reduce((s, i) => s + metrics(i).w, 0)), money(x.charges.reduce((s, c) => s + c.amount * c.fx, 0))]))) } function exportPlans() { let rows = [['Plan', 'Description', 'Status', 'ETA'], ...db.plans.map(x => [x.id, x.desc, x.status, x.eta])], csv = rows.map(r => r.map(v => '"' + String(v).replace(/^[=+@-]/, "'$&").replace(/"/g, '""') + '"').join(',')).join('\n'), url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), a = document.createElement('a'); a.href = url; a.download = 'container-plans.csv'; a.click(); URL.revokeObjectURL(url) } function go(t) { tab = t; render() } function render() { $('tabs').innerHTML = tabs.map(t => `<button class="${t === tab ? 'active' : ''}" onclick="go('${t}')">${labels[t] || t}</button>`).join(''); $('content').innerHTML = ({ Planner: () => planner() + serverPackingPanel(), Overview: overview, 'Container Register': register, Recommendations: () => recommendations() + erpDemandPanel(), Packaging: packaging, 'Landed Cost': landedExtended, Receiving: receivingExtended, Settings: settings, Reports: reports }[tab] || records)() } const itemFields = { code: 'Item code', desc: 'Description', supplier: 'Supplier', qty: 'Quantity', pack: 'Units per carton', l: 'Carton length m', b: 'Carton width m', h: 'Carton height m', kg: 'Gross kg per carton', price: 'Unit purchase price', cur: 'Currency', fx: 'Rate to ZAR', sell: 'Selling price excl.' }; function addItem() { $('fields').innerHTML = Object.entries(itemFields).map(([k, l]) => `<label>${l}<input name="${k}" required type="${['code', 'desc', 'supplier', 'cur'].includes(k) ? 'text' : 'number'}" min="${['pack', 'l', 'b', 'h', 'kg', 'fx'].includes(k) ? '0.000001' : '0'}" step="any" value="${k === 'cur' ? 'USD' : k === 'fx' || k === 'pack' ? 1 : ''}"></label>`).join(''); $('dlg').showModal() } $('itemForm').onsubmit = e => { e.preventDefault(); let f = new FormData(e.target), x = { soh: 0, demand: 0, ordered: 0, reserved: 0, safety: 0, moq: 0 }; for (let k in itemFields) x[k] = ['code', 'desc', 'supplier', 'cur'].includes(k) ? String(f.get(k)).trim() : n(f.get(k)); if (p.items.some(i => i.code === x.code)) { msg('Item code already exists in this plan.'); return } p.items.push(x); $('dlg').close(); render() };
+
+        function demoPlans() {
+            const date = offset => { let d = new Date(); d.setDate(d.getDate() + offset); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` };
+            const specs = [['DEMO-CN-001', 'Building supplies · Shanghai', 2, 'China', 'Shanghai', 'Durban', '001', 'In transit', -12, 9, 1], ['DEMO-CN-002', 'Hardware replenishment · Ningbo', 1, 'China', 'Ningbo', 'Durban', '002', 'Confirmed', 5, 32, .75], ['DEMO-CN-003', 'Adhesives and accessories · UK', 0, 'United Kingdom', 'Felixstowe', 'Cape Town', '003', 'Planning', 16, 45, .35], ['DEMO-CN-004', 'Regional stock transfer · Zimbabwe', 3, 'South Africa', 'Johannesburg', 'Harare', '004', 'Draft', 8, 12, .6], ['DEMO-CN-005', 'November stock replenishment', 2, 'China', 'Shanghai', 'Durban', '001', 'Received', -48, -15, .9]];
+            return specs.map(([id, desc, type, country, origin, destination, store, status, etd, eta, scale], i) => {
+                let x = { ...fresh(true), id, desc, type, country, origin, destination, store, status, etd: date(etd), eta: date(eta), demo: true, stage: status === 'Received' ? 'Final' : status === 'In transit' ? 'Provisional' : 'Estimated' };
+                x.items = x.items.map(y => ({ ...y, qty: Math.max(y.pack, Math.round(y.qty * scale / y.pack) * y.pack) }));
+                if (i === 2) x.items = x.items.map(y => ({ ...y, supplier: 'Demo UK Industrial Supplies', cur: 'GBP', fx: 23.5 }));
+                if (i === 3) x.items = x.items.map(y => ({ ...y, supplier: 'Demo Regional Warehouse', cur: 'ZAR', fx: 1, price: y.price * 18.25 }));
+                x.charges = [{ name: i === 3 ? 'Road freight' : 'Ocean freight', amount: 28500 * scale, fx: 1, cur: 'ZAR', basis: 'VOLUME' }, { name: 'Cargo insurance', amount: 4200 * scale, fx: 1, cur: 'ZAR', basis: 'VALUE' }, { name: 'Customs clearing', amount: 3500, fx: 1, cur: 'ZAR', basis: 'EQUAL' }, { name: 'Handling and delivery', amount: 6800 * scale, fx: 1, cur: 'ZAR', basis: 'WEIGHT' }];
+                let suppliers = [...new Set(x.items.map(y => y.supplier))]; suppliers.forEach((supplier, j) => { let items = x.items.filter(y => y.supplier === supplier), value = items.reduce((a, y) => a + y.qty * y.price, 0), cur = items[0].cur, po = `DEMO-PO-${i + 1}0${j + 1}`; x.orders.push([po, supplier, cur, value.toFixed(2), status === 'Draft' ? 'Draft' : 'Confirmed']); x.payments.push([po, '30% deposit', cur, (value * .3).toFixed(2), date(etd - 10), ['In transit', 'Received'].includes(status) ? 'Paid' : 'Pending'], [po, '70% balance', cur, (value * .7).toFixed(2), date(etd - 2), ['In transit', 'Received'].includes(status) ? 'Paid' : 'Pending']); });
+                x.milestones = [['Booking confirmed', origin, date(etd - 7), ['In transit', 'Received', 'Confirmed'].includes(status) ? date(etd - 7) : '', ['In transit', 'Received', 'Confirmed'].includes(status) ? 'Completed' : 'Planned'], ['Departure', origin, date(etd), etd < 0 ? date(etd) : '', etd < 0 ? 'Completed' : 'Planned'], ['Arrival', destination, date(eta), eta < 0 ? date(eta) : '', eta < 0 ? 'Completed' : 'Planned'], ['Warehouse delivery', store, date(eta + 3), status === 'Received' ? date(eta + 3) : '', status === 'Received' ? 'Completed' : 'Planned']];
+                x.docs = [['Commercial invoice', `DEMO-INV-${i + 1}`, date(etd - 5), 'Sample'], ['Packing list', `DEMO-PL-${i + 1}`, date(etd - 3), 'Sample'], [i === 3 ? 'Road consignment note' : 'Bill of lading', `DEMO-BL-${i + 1}`, date(etd), 'Sample']];
+                x.receipts = [[`DEMO-GRN-${i + 1}`, store, date(eta + 3), status === 'Received' ? 'Received (sample)' : 'Expected']]; return x;
+            });
+        }
+        function loadDemo(explicit = false) { if (explicit && !confirm('Add missing sample plans? Existing saved plans will be preserved.')) return; let added = 0; for (const x of demoPlans()) { if (!db.plans.some(y => y.id === x.id)) { db.plans.push(x); added++ } } if (added) persist(); if (explicit) { tab = 'Overview'; msg(added ? `${added} sample plans added. Existing plans preserved.` : 'Sample plans already available.'); render() } }
+
+
+        let viewed = 0; const palette = ['#a77b39', '#427fa2', '#328363', '#976b9c', '#a85856', '#597eae'];
+        function distribution() { let { t, w } = capacity(), bins = [], rejected = []; if (!(t.v > 0 && w > 0)) return { bins, rejected: p.items.map(x => ({ x, count: metrics(x).cartons })) }; for (let [i, x] of p.items.entries()) { let m = metrics(x), count = m.cartons, v = x.l * x.b * x.h, k = x.kg; let dims = [x.l, x.b, x.h].sort((a, b) => a - b), lim = [t.l, t.b, t.h].sort((a, b) => a - b); if (x.qty > 0 && (!(count > 0 && v > 0 && k > 0) || v > t.v || k > w || dims.some((d, j) => lim[j] > 0 && d > lim[j]))) { rejected.push({ x, count }); continue } while (count > 0) { let b = bins.find(b => Math.floor((t.v - b.v + 1e-8) / v) >= 1 && Math.floor((w - b.w + 1e-8) / k) >= 1); if (!b) { if (bins.length >= 500) { rejected.push({ x, count }); break } b = { v: 0, w: 0, lines: [] }; bins.push(b) } let q = Math.min(count, Math.floor((t.v - b.v + 1e-8) / v), Math.floor((w - b.w + 1e-8) / k)); if (q < 1) { rejected.push({ x, count }); break } b.v += q * v; b.w += q * k; b.lines.push({ i, x, q, v: q * v }); count -= q } } return { bins, rejected } }
+        function deleteCurrent() { if (p.erpId) return deleteErpDraft(p.erpId, p.erpRevision); if (!confirm('Remove this unsaved plan from the workspace?')) return; db.plans = db.plans.filter(x => x.id !== p.id); persist(); p = fresh(); viewed = 0; tab = 'Container Register'; render() }
+        function draftPO() { if (!p.items.length || p.items.some(x => x.qty > 0 && !x.supplier.trim())) { msg('Add products and suppliers first.'); return } let groups = {}; for (let x of p.items.filter(x => x.qty > 0)) { let key = JSON.stringify([x.supplier, x.cur]); groups[key] = (groups[key] || 0) + x.qty * x.price } for (let [key, value] of Object.entries(groups)) { let [supplier, cur] = JSON.parse(key), ref = 'DRAFT-' + p.id + '-' + (Object.keys(groups).indexOf(key) + 1); if (!p.orders.some(r => r[0] === ref)) p.orders.push([ref, supplier, cur, value.toFixed(2), 'Draft']) } go('Supplier Orders'); msg('Local draft purchase orders only. No ERP transaction created.') }
+        function csvRows(s) { let rows = [], r = [], v = '', quoted = false; for (let i = 0; i < s.length; i++) { let c = s[i]; if (c === '"') { if (quoted && s[i + 1] === '"') { v += '"'; i++ } else quoted = !quoted } else if (c === ',' && !quoted) { r.push(v); v = '' } else if ((c === '\n' || c === '\r') && !quoted) { if (c === '\r' && s[i + 1] === '\n') i++; r.push(v); if (r.some(Boolean)) rows.push(r); r = []; v = '' } else v += c } if (quoted) throw Error('Unclosed CSV quote'); r.push(v); if (r.some(Boolean)) rows.push(r); return rows }
+        async function importItems(file) { if (!file) return; try { if (file.size > 2000000) throw Error('CSV exceeds 2 MB'); let [h, ...rows] = csvRows((await file.text()).replace(/^\uFEFF/, '')); h = h.map(x => x.trim().toLowerCase()); let required = ['code', 'desc', 'supplier', 'qty', 'pack', 'l', 'b', 'h', 'kg', 'price', 'cur', 'fx']; if (required.some(k => !h.includes(k))) throw Error('Required columns: ' + required.join(', ')); let seen = new Set(p.items.map(x => x.code.toUpperCase())), added = []; for (let r of rows) { let x = { soh: 0, demand: 0, ordered: 0, reserved: 0, safety: 0, moq: 0, sell: 0 }; for (let k of required) { let v = (r[h.indexOf(k)] || '').trim(); if (['code', 'desc', 'supplier', 'cur'].includes(k)) { if (!v) throw Error('Missing ' + k); x[k] = v } else { let z = Number(v); if (!v || !Number.isFinite(z) || z < 0 || (['pack', 'l', 'b', 'h', 'kg', 'fx'].includes(k) && z <= 0)) throw Error('Invalid ' + k); x[k] = z } } if (seen.has(x.code.toUpperCase())) throw Error('Duplicate item ' + x.code); seen.add(x.code.toUpperCase()); added.push(x) } p.items.push(...added); render(); msg(added.length + ' products imported.') } catch (e) { msg('Import failed: ' + e.message) } }
+        function csvTemplate() { let a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['code,desc,supplier,qty,pack,l,b,h,kg,price,cur,fx\nDEMO01,Sample product,Sample supplier,100,10,0.5,0.4,0.3,12,5,USD,18.25'], { type: 'text/csv' })); a.download = 'container-items-template.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000) }
+        function chargeQuick(name, value) { let c = p.charges.find(c => c.name.toLowerCase() === name.toLowerCase()); if (!c) { c = { name, amount: 0, fx: 1, cur: 'ZAR', basis: 'VALUE' }; p.charges.push(c) } c.amount = Math.max(0, n(value)); c.fx = 1; c.cur = 'ZAR'; render() }
+        function legacyPlanner() { let { t, a, w } = capacity(), { bins, rejected } = distribution(); viewed = Math.min(viewed, Math.max(0, bins.length - 1)); let b = bins[viewed] || { v: 0, w: 0, lines: [] }, vp = t.v ? b.v / t.v * 100 : 0, wp = w ? b.w / w * 100 : 0; let chargeTotal = p.charges.reduce((s, c) => s + c.amount * c.fx, 0); let quick = name => { let c = p.charges.find(c => c.name.toLowerCase() === name.toLowerCase()); return `<label>${name} (ZAR)<input type="number" min="0" step="any" value="${c ? c.amount * c.fx : 0}" onchange="chargeQuick('${name}',this.value)"></label>` }; return `<div class="workgrid">${panel('Supplier & shipping details', `<label>Plan number<select onchange="if(this.value!=='')openPlan(+this.value)"><option value="">${esc(p.id)}</option>${db.plans.map((x, i) => `<option value="${i}">${esc(x.id)} · ${esc(x.desc)}</option>`).join('')}</select></label>${field('Description', 'desc')}${field('Primary supplier', 'supplier')}${field('Origin country', 'country')}${field('From port', 'origin')}${field('To port', 'destination')}${field('Destination store', 'store')}${field('Ship date', 'etd', 'date')}${field('ETA', 'eta', 'date')}${select('Incoterms', 'incoterm', ['', 'EXW', 'FCA', 'FOB', 'CFR', 'CIF', 'DAP', 'DDP'])}${select('Status', 'status', ['Draft', 'Planning', 'Confirmed', 'In transit', 'Received', 'Closed'])}`)}<div class="products">${panel('Products to load', `<div class="actions"><button class="primary" onclick="addItem()">+ Add item</button><button onclick="$('csvfile').click()">Import CSV</button><button onclick="csvTemplate()">CSV template</button><button onclick="go('Recommendations')">Recommendations</button><input hidden id="csvfile" type="file" accept=".csv,text/csv" onchange="importItems(this.files[0])"></div>${table(['Item / description', 'Qty', 'Unit cost', 'Gross kg', 'L m', 'W m', 'H m', 'CBM', ''], p.items.map((x, i) => { let m = metrics(x); return [`<b>${esc(x.code)}</b><br>${esc(x.desc)}<br><small>${esc(x.supplier)} · ${esc(x.cur)}</small>`, inp(x, i, 'qty'), inp(x, i, 'price'), fmt(m.w), inp(x, i, 'l'), inp(x, i, 'b'), inp(x, i, 'h'), fmt(m.v), `<button class="danger" onclick="if(confirm('Remove item?')){p.items.splice(${i},1);render()}">Delete</button>`] }))}<small>Dimensions and gross weight per carton; quantities in inventory units. <button onclick="go('Packaging')">Edit packaging / weight</button></small>`)}</div>${panel('Container utilisation', `${meter('Volume', vp, fmt(b.v) + ' / ' + t.v + ' m³')}${meter('Weight', wp, fmt(b.w, 0) + ' / ' + fmt(w, 0) + ' kg')}<h3>Estimated containers: ${bins.length}</h3><label>View container<select onchange="viewed=+this.value;render()">${bins.length ? bins.map((_, i) => `<option value="${i}" ${i === viewed ? 'selected' : ''}>Container ${i + 1} of ${bins.length}</option>`).join('') : '<option>No load</option>'}</select></label>${stat('Remaining volume', fmt(t.v - b.v) + ' m³')}${stat('Remaining payload', fmt(w - b.w, 0) + ' kg')}${rejected.length ? `<p class="danger">${rejected.length} product line(s) unallocated</p>` : ''}`)}${panel('Container type', `${db.types.map((e, i) => `<button class="equip ${i === +p.type ? 'chosen' : ''}" onclick="viewed=0;setPlan('type',${i},true)"><b>${esc(e.name)}</b><br><small>${e.v} m³ · ${fmt(e.w, 0)} kg</small></button>`).join('')}${field('Route payload limit kg (0 = equipment)', 'limit', 'number')}`)}${panel('2D loading illustration', `<div class="loadview">${b.lines.map(r => `<span style="width:${r.v / t.v * 100}%;background:${palette[r.i % palette.length]}" title="${esc(r.x.code)}: ${r.q} cartons">${esc(r.x.code)}</span>`).join('')}</div><b>${t.l} × ${t.b} m · ${fmt(vp, 1)}% volume used</b><p class="muted">Volume-proportional illustration, not physical carton placement or a certified loading plan.</p>`)}${panel('Item placement legend', `${b.lines.map(r => `<div class="legendline"><i class="swatch" style="background:${palette[r.i % palette.length]}"></i><span>${esc(r.x.code)} · ${esc(r.x.desc)}<br><small>${r.q} cartons</small></span></div>`).join('')}${rejected.map(r => `<p class="danger">Unallocated: ${esc(r.x.code)} (${r.count} cartons)</p>`).join('')}`)}${panel('Cost estimate', `${stat('Product cost (ZAR)', money(a.value))}${quick('Ocean freight')}${quick('Insurance')}${quick('Other charges')}${stat('Total estimated cost', money(a.value + chargeTotal))}<button onclick="go('Landed Cost')">Detailed landed cost</button>`)}${panel('Loading summary & route', `<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">${stat('Products', p.items.length)}${stat('Units', fmt(p.items.reduce((s, x) => s + x.qty, 0), 0))}${stat('Cartons', fmt(p.items.reduce((s, x) => s + metrics(x).cartons, 0), 0))}${stat('Gross weight', fmt(a.w, 0) + ' kg')}${stat('Volume', fmt(a.v) + ' m³')}${stat('Equipment', esc(t.name))}</div><p><b>${esc(p.origin || 'Origin')} → ${esc(p.destination || 'Destination')}</b></p><a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/search?query=${encodeURIComponent(p.origin || '')}">View origin map</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.openstreetmap.org/search?query=${encodeURIComponent(p.destination || '')}">View destination map</a><p class="muted">Online port maps; no verified shipping route.</p>`)}${panel('Actions', `<div style="display:grid;gap:8px"><button class="gold" onclick="savePlan()">Save plan</button><button onclick="newPlan()">New plan</button><button class="primary" onclick="draftPO()">Generate draft purchase order</button><button class="danger" onclick="deleteCurrent()">Delete plan</button></div>`)}</div>` }
+
+
+        let selectedCargo = 0, cargoSearch = '', projection = 'Top', zoom = 1;
+        // Conservative shelf packing: identical cartons stack vertically, no overhang or mixed stacks.
+        let yaw = -0.65, pitch = .55, drag = null, orbitData = null;
+        function drawing(t, b) {
+            if (projection !== '3D') return flatDrawing(t, b); orbitData = { t, b };
+            const L = t.l, W = t.b, H = t.h, sc = Math.min(650 / (L + W), 240 / (H + W));
+            const P = (x, y, z) => { x -= L / 2; y -= W / 2; z -= H / 2; let u = x * Math.cos(yaw) - y * Math.sin(yaw), v = x * Math.sin(yaw) + y * Math.cos(yaw); return [390 + u * sc * zoom, 160 + (v * Math.sin(pitch) - z * Math.cos(pitch)) * sc * zoom, v * Math.cos(pitch) + z * Math.sin(pitch)] };
+            let faces = []; function cube(x, y, z, l, w, h, c, i) { let q = [[x, y, z], [x + l, y, z], [x + l, y + w, z], [x, y + w, z], [x, y, z + h], [x + l, y, z + h], [x + l, y + w, z + h], [x, y + w, z + h]].map(a => P(...a)); for (let [j, f] of [[0, [0, 1, 5, 4]], [1, [1, 2, 6, 5]], [2, [2, 3, 7, 6]], [3, [3, 0, 4, 7]], [4, [4, 5, 6, 7]]]) { let pts = f.map(k => q[k]); faces.push({ d: pts.reduce((s, p) => s + p[2], 0) / 4, html: `<polygon points="${pts.map(p => p.slice(0, 2).join(',')).join(' ')}" fill="${c}" stroke="#172533" stroke-width=".6" opacity="${i === selectedCargo ? 1 : .86}" style="filter:brightness(${[.8, .65, .8, .65, 1.15][j]})" onclick="selectedCargo=${i};render()"><title>${esc(p.items[i].code)}</title></polygon>` }) } }
+            for (let r of b.blocks) { let h = r.h / r.q; for (let k = 0; k < r.q; k++)cube(r.x, r.y, (r.z || 0) + k * h, r.l, r.b, h, palette[r.i % palette.length], r.i) }
+            let corners = [[0, 0, 0], [L, 0, 0], [L, W, 0], [0, W, 0], [0, 0, H], [L, 0, H], [L, W, H], [0, W, H]].map(a => P(...a)); let edges = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].map(([a, b]) => `<line x1="${corners[a][0]}" y1="${corners[a][1]}" x2="${corners[b][0]}" y2="${corners[b][1]}" stroke="var(--muted)" stroke-dasharray="4 3" opacity=".65"/>`).join('');
+            return `<svg id="orbitStage" viewBox="0 0 780 340" style="touch-action:none;cursor:grab" aria-label="Interactive 3D projection">${faces.sort((a, b) => a.d - b.d).map(f => f.html).join('')}${edges}<text x="390" y="325" text-anchor="middle" fill="var(--muted)" font-size="12">Drag to rotate · ${L} × ${W} × ${H} m</text></svg>`;
+        }
+        function balance(t, b) { let mass = b.w || 0; let x = mass ? b.blocks.reduce((s, r) => s + (r.x + r.l / 2) * r.q * p.items[r.i].kg, 0) / mass : 0; let y = mass ? b.blocks.reduce((s, r) => s + (r.y + r.b / 2) * r.q * p.items[r.i].kg, 0) / mass : 0; return `<div class="stats">${stat('Longitudinal centre', mass ? fmt(x, 2) + ' m' : '—')}${stat('Lateral centre', mass ? fmt(y, 2) + ' m' : '—')}${stat('Cargo centre height', mass ? fmt(b.blocks.reduce((s, r) => s + ((r.z || 0) + r.h / 2) * r.q * p.items[r.i].kg, 0) / mass, 2) + ' m' : '—')}</div><small>Estimated cargo centre of gravity from container origin; excludes tare and axle loads.</small>` }
+        document.addEventListener('pointerdown', e => { if (e.target.closest('#orbitStage')) drag = { x: e.clientX, y: e.clientY } }); document.addEventListener('pointermove', e => { if (!drag) return; let dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY }; yaw += dx * .008; pitch = Math.max(.1, Math.min(1.5, pitch + dy * .008)); let el = document.getElementById('orbitStage'); if (el) { if (orbitData) el.outerHTML = drawing(orbitData.t, orbitData.b) } }); document.addEventListener('pointerup', () => drag = null); document.addEventListener('pointercancel', () => drag = null);
+        function flatDrawing(t, b) { let L = t.l || 1, W = t.b || 1, H = t.h || 1; let top = projection === 'Top', side = projection === 'Side'; let scale = Math.min(620 / L, 230 / (top ? W : side ? H : W + H * .65)); let X = 55, Y = 45; let rect = (x, y, w, h, fill, stroke) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="1"/>`; let out = ''; if (top || side) { out += rect(X, Y, L * scale, (top ? W : H) * scale, 'var(--panel)', 'var(--muted)'); for (let r of b.blocks) { let c = palette[r.i % palette.length]; out += `<g><title>${esc(p.items[r.i].code)} · ${r.q} cartons</title>${rect(X + r.x * scale, Y + (top ? r.y : H - r.h - (r.z || 0)) * scale, r.l * scale, (top ? r.b : r.h) * scale, c, '#ffffff66')}</g>` } } else { let P = (x, y, z) => [X + (x + y * .45) * scale, Y + H * scale * .65 + y * .55 * scale - z * .65 * scale].join(','); let poly = (pts, c) => `<polygon points="${pts.join(' ')}" fill="${c}" stroke="var(--muted)" stroke-width=".7"/>`; out += poly([P(0, 0, 0), P(L, 0, 0), P(L, W, 0), P(0, W, 0)], 'var(--panel)'); for (let r of [...b.blocks].sort((a, b) => a.y - b.y)) { let { x, y, l, b: w, h } = r, c = palette[r.i % palette.length]; out += `<g><title>${esc(p.items[r.i].code)} · ${r.q} cartons</title>${poly([P(x, y, 0), P(x + l, y, 0), P(x + l, y, h), P(x, y, h)], c)}${poly([P(x + l, y, 0), P(x + l, y + w, 0), P(x + l, y + w, h), P(x + l, y, h)], c)}${poly([P(x, y, h), P(x + l, y, h), P(x + l, y + w, h), P(x, y + w, h)], c)}</g>` } } return `<svg viewBox="0 0 780 340" role="img" aria-label="${projection} loading arrangement"><g transform="translate(${390 * (1 - zoom)} ${170 * (1 - zoom)}) scale(${zoom})">${out}</g><text x="390" y="325" text-anchor="middle" fill="var(--muted)" font-size="12">${L} m × ${W} m × ${H} m</text></svg>` }
+        function erpDemandPanel() {
+            return panel('ERP demand and coverage', `<p>Review posted demand and available stock before considering a transfer or purchase.</p>
+                <form class="grid" onsubmit="previewDemand(event)">
+                    <label>Store<input name="store" value="${esc(p.store)}" maxlength="64" required></label>
+                    <label>Item code<input name="itemCode" maxlength="64" required></label>
+                    <label>Sales through<input name="through" type="date" required></label>
+                    <label>History days<input name="historyDays" type="number" value="30" min="7" max="365" required></label>
+                    <label>Lead days<input name="leadDays" type="number" min="0" max="365" required></label>
+                    <label>Safety days<input name="safetyDays" type="number" value="0" min="0" max="365" required></label>
+                    <label>Planning days<input name="planningDays" type="number" value="30" min="1" max="365" required></label>
+                    <button>Calculate coverage</button>
+                </form><p id="erpDemandStatus" role="status"></p>`);
+        }
+        async function previewDemand(event) {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const button = form.querySelector('button');
+            const output = $('erpDemandStatus');
+            const request = Object.fromEntries(new FormData(form));
+            for (const field of ['historyDays','leadDays','safetyDays','planningDays']) request[field] = Number(request[field]);
+            button.disabled = true;
+            output.textContent = 'Calculating…';
+            try {
+                const response = await procurementRequest('demand/preview', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(request)
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok) throw new Error(result.message || 'ERP demand is unavailable.');
+                output.textContent = result.itemCode + ' · ' + (result.description || '') + ' · ' + result.status +
+                    ' · ' + result.from + ' to ' + result.through + ' · Available ' + fmt(result.available) +
+                    ' · Daily demand ' + fmt(result.dailyDemand) +
+                    (result.coverageDays == null ? '' : ' · Coverage ' + fmt(result.coverageDays) + ' days') +
+                    ' · 30/60/90-day demand ' + [result.forecast30, result.forecast60, result.forecast90].map(value => fmt(value)).join(' / ') +
+                    ' · Reorder point ' + fmt(result.reorderPoint) + ' · Gross shortage ' + fmt(result.grossShortage) +
+                    ' before eligible inbound stock and transfers.';
+            } catch (error) { output.textContent = error.message; }
+            finally { button.disabled = false; }
+        }
+        function serverPackingPanel() {
+            return panel('ERP floor packing', `<p>Single-layer carton placement with equipment and country payload limits.</p>
+                <label>Destination country code<input maxlength="2" value="${esc(p.destinationCountry || '')}" oninput="p.destinationCountry=this.value"></label>
+                <button type="button" onclick="runErpPacking(this)">Calculate 2D layout</button>
+                <p id="erpPackingStatus" role="status"></p><div id="erpPackingResult"></div>`);
+        }
+        async function runErpPacking(button) {
+            const { t, w } = capacity();
+            const cartons = p.items.map(x => ({ code: x.code, count: metrics(x).cartons,
+                length: x.l, width: x.b, height: x.h, weightKg: x.kg, noRotate: !!x.noRotate })).filter(x => x.count > 0);
+            const status = $('erpPackingStatus');
+            const result = $('erpPackingResult');
+            const country = p.destinationCountry?.trim();
+            button.disabled = true;
+            result.replaceChildren();
+            status.textContent = 'Calculating…';
+            try {
+                const response = await procurementRequest('packing/preview', {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ equipment: { length: t.l, width: t.b, height: t.h, payloadKg: w, usableM3: t.v,
+                        doorWidth: t.doorWidth || null, doorHeight: t.doorHeight || null }, cartons, destinationCountry: country || null })
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) throw new Error(data.message || 'ERP packing is unavailable.');
+                const add = (parent, tag, text) => {
+                    const node = document.createElement(tag);
+                    node.textContent = text;
+                    parent.append(node);
+                    return node;
+                };
+                status.textContent = data.containers.length + ' containers · ' + fmt(data.effectivePayloadKg) + ' kg limit each';
+                const cartonMap = new Map(cartons.map((carton, i) => [carton.code, { ...carton, colour: palette[i % palette.length] }]));
+                data.containers.forEach((container, i) => {
+                    add(result, 'h4', 'Container ' + (i + 1) + ' · ' + container.placements.length + ' cartons · ' +
+                        fmt(container.usedM3) + ' m³ · ' + fmt(container.usedKg) + ' kg');
+                    const namespace = 'http://www.w3.org/2000/svg';
+                    const svg = document.createElementNS(namespace, 'svg');
+                    svg.setAttribute('viewBox', '0 0 ' + t.l + ' ' + t.b);
+                    svg.setAttribute('role', 'img');
+                    svg.setAttribute('aria-label', 'Top view of container ' + (i + 1));
+                    svg.style.cssText = 'display:block;width:100%;max-width:520px;border:1px solid var(--muted)';
+                    for (const placement of container.placements) {
+                        const carton = cartonMap.get(placement.code);
+                        if (!carton) continue;
+                        const box = document.createElementNS(namespace, 'rect');
+                        box.setAttribute('x', placement.x); box.setAttribute('y', placement.y);
+                        box.setAttribute('width', placement.rotated ? carton.width : carton.length);
+                        box.setAttribute('height', placement.rotated ? carton.length : carton.width);
+                        box.setAttribute('fill', carton.colour); box.setAttribute('stroke', 'var(--panel)');
+                        box.setAttribute('stroke-width', '.015');
+                        const title = document.createElementNS(namespace, 'title');
+                        title.textContent = placement.code;
+                        box.append(title);
+                        svg.append(box);
+                    }
+                    result.append(svg);
+                });
+                for (const item of data.unallocated) add(result, 'p', item.code + ' · ' + item.count + ' unallocated. ' + item.reason);
+            } catch (error) { status.textContent = error.message; }
+            finally { button.disabled = false; }
+        }
+        function planner() { let { t, a, w } = capacity(), { bins, rejected } = packStudio(); viewed = Math.min(viewed, Math.max(0, bins.length - 1)); let b = bins[viewed] || { v: 0, w: 0, blocks: [] }, charges = p.charges.reduce((s, c) => s + c.amount * c.fx, 0); return `<div class="shipmentstrip">${field('Plan description', 'desc')}${field('Origin port', 'origin')}${field('Destination port', 'destination')}${field('ETA', 'eta', 'date')}<label>Equipment<select onchange="viewed=0;setPlan('type',this.value,true)">${db.types.map((e, i) => `<option value="${i}" ${i === +p.type ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}</select></label></div><div class="subnav"><button onclick="go('Container Register')">Saved plans</button><button onclick="go('Packaging')">Packaging master</button><button onclick="draftPO()">Generate draft PO</button><button onclick="deleteCurrent()">Delete plan</button></div><div class="studio"><section class="panel"><h2>Cargo items <small>(${p.items.length})</small></h2><div class="actions"><button class="primary" onclick="addItem()">+ Add cargo</button><button onclick="$('csvfile').click()">Import CSV</button><button onclick="csvTemplate()">Template</button><input hidden id="csvfile" type="file" accept=".csv" onchange="importItems(this.files[0])"></div><input style="margin-top:10px" placeholder="Filter cargo by code or description" value="${esc(cargoSearch)}" oninput="cargoSearch=this.value;document.querySelectorAll('.cargo').forEach(e=>e.hidden=!e.dataset.search.includes(cargoSearch.toLowerCase()))"><div class="cargo-list">${p.items.map((x, i) => `<article class="cargo ${i === selectedCargo ? 'selected' : ''}" data-search="${esc((x.code + ' ' + x.desc).toLowerCase())}" ${(x.code + ' ' + x.desc).toLowerCase().includes(cargoSearch.toLowerCase()) ? '' : 'hidden'}><div class="cargo-head" onclick="selectedCargo=${i};render()"><i class="swatch" style="background:${palette[i % palette.length]}"></i><b>${esc(x.desc)}<br><small>${esc(x.code)} · ${esc(x.supplier)}</small></b><span>${metrics(x).cartons} ctn</span></div><small>${fmt(metrics(x).w, 0)} kg · ${fmt(metrics(x).v)} m³</small>${i === selectedCargo ? `<div class="cargo-fields">${[['qty', 'Units'], ['pack', 'Units/carton'], ['l', 'Length m'], ['b', 'Width m'], ['h', 'Height m'], ['kg', 'kg/carton'], ['price', 'Unit price'], ['fx', 'FX to ZAR']].map(([k, l]) => `<label>${l}${inp(x, i, k)}</label>`).join('')}</div>${restrictionFields(x, i)}<button class="spaced" onclick="p.items.splice(${i},1);selectedCargo=0;render()">Remove cargo</button>` : ''}</article>`).join('')}</div></section><section class="panel"><div class="studio-toolbar"><h2 style="margin:0;flex:1">Loading workspace</h2><select aria-label="Container" onchange="viewed=+this.value;render()">${bins.length ? bins.map((_, i) => `<option value="${i}" ${i === viewed ? 'selected' : ''}>Container ${i + 1} / ${bins.length}</option>`).join('') : '<option>No load</option>'}</select><button class="gold" onclick="viewed=0;render();msg('Loading arrangement recalculated.')">Optimise load</button></div><div class="studio-toolbar">${['Top', 'Side'].map(v => `<button class="${projection === v ? 'primary' : ''}" onclick="projection='${v}';render()">${v}</button>`).join('')}<button onclick="zoom=Math.min(1.5,zoom+.1);render()">+</button><button onclick="zoom=Math.max(.6,zoom-.1);render()">−</button><button onclick="zoom=1;yaw=-.65;pitch=.55;render()">Reset</button></div><div class="stage">${drawing(t, b)}</div><p class="stage-note">Coordinate-based loading preview. Select a container below. Verify physical loading and securing independently.</p><div class="studio-bottom"><div>${meter('Volume utilisation', t.v ? b.v / t.v * 100 : 0, fmt(b.v) + ' / ' + t.v + ' m³')}</div><div>${meter('Payload utilisation', w ? b.w / w * 100 : 0, fmt(b.w, 0) + ' / ' + fmt(w, 0) + ' kg')}</div></div><div class="stats">${stat('Containers', bins.length)}${stat('Remaining CBM', fmt(t.v - b.v))}${stat('Remaining kg', fmt(w - b.w, 0))}</div>${balance(t, b)}${packingControls(t, b)}${rejected.map(r => `<p class="bad">Unallocated: ${esc(r.x.code)} · ${r.count} cartons (check dimensions or limits)</p>`).join('')}<div class="stats">${stat('Purchase value', money(a.value))}${stat('Estimated charges', money(charges))}${stat('Estimated landed cost', money(a.value + charges))}</div></section></div><div class="studio-bottom">${panel('Shipment details', `<div class="grid">${field('Supplier', 'supplier')}${field('Country', 'country')}${field('Store', 'store')}${field('Departure', 'etd', 'date')}${select('Incoterms', 'incoterm', ['EXW', 'FCA', 'FOB', 'CFR', 'CIF', 'DAP', 'DDP'])}${field('Route payload limit kg', 'limit', 'number')}${select('Status', 'status', ['Draft', 'Planning', 'Confirmed', 'In transit', 'Received', 'Closed'])}</div>`)}${panel('Next steps', `<div class="actions"><button onclick="go('Landed Cost')">Landed cost</button><button onclick="go('Shipping')">Shipment management</button><button onclick="go('Payments')">Payments</button><button onclick="go('Documents')">Documents</button><button onclick="go('Reports')">Reports</button></div><p class="muted spaced">${esc(p.origin)} → ${esc(p.destination)} · ${esc(p.id)}</p>`)}</div>` }
+
+
+        let packingCache = null, edits = [], redoEdits = [], stepLimit = 0;
+
+        function restrictionFields(x, i) { return `<label><input type="checkbox" ${x.noRotate ? '' : 'checked'} onchange="p.items[${i}].noRotate=!this.checked;render()"> Allow floor rotation</label><label><input type="checkbox" ${x.noStack ? '' : 'checked'} onchange="p.items[${i}].noStack=!this.checked;render()"> Stackable</label><label>Maximum layers (0 = unrestricted)<input type="number" min="0" step="1" value="${x.layers || 0}" onchange="p.items[${i}].layers=Math.max(0,Math.floor(+this.value||0));render()"></label>` }
+        function overlaps(a, b) { return ['x', 'y', 'z'].every((k, i) => a[k] < b[k] + b[['l', 'b', 'h'][i]] - 1e-8 && b[k] < a[k] + a[['l', 'b', 'h'][i]] - 1e-8) }
+        function packStudio() { let { t, w } = capacity(), key = JSON.stringify([p.id, t, w, p.items]); if (packingCache?.key === key) return packingCache.result; edits = []; redoEdits = []; let bins = [], rejected = []; let work = p.items.map((x, i) => ({ x, i, count: metrics(x).cartons })).sort((a, b) => b.x.l * b.x.b - a.x.l * a.x.b); let budget = 4000; for (let { x, i, count } of work) { let v = x.l * x.b * x.h; if (!(v > 0 && x.kg > 0 && count > 0 && t.l > 0 && t.b > 0 && t.h > 0 && w > 0)) { if (x.qty) rejected.push({ x, count }); continue } let orientations = x.noRotate ? [[x.l, x.b]] : [[x.l, x.b], [x.b, x.l]]; while (count > 0 && budget > 0) { let chosen = null; for (let bin of [...bins, null]) { if (!bin && bins.length >= 50) break; let fresh = !bin; bin = bin || { v: 0, w: 0, blocks: [], points: [[0, 0]] }; for (let [l, b] of orientations) { let q = Math.min(count, x.noStack ? 1 : x.layers || Infinity, Math.floor((t.h + 1e-8) / x.h), Math.floor((w - bin.w + 1e-8) / x.kg), Math.floor((t.v - bin.v + 1e-8) / v)); if (q < 1) continue; for (let [px, py] of bin.points) { let r = { i, x: px, y: py, z: 0, l, b, h: q * x.h, q }; if (px + l > t.l + 1e-8 || py + b > t.b + 1e-8 || bin.blocks.some(a => overlaps(a, r))) continue; let score = px + py * t.l * 2; if (!chosen || score < chosen.score) chosen = { bin, fresh, r, score }; } } if (chosen) break } if (!chosen) break; let { bin, fresh, r } = chosen; bin.blocks.push(r); bin.points = bin.points.filter(([x, y]) => x !== r.x || y !== r.y); bin.points.push([r.x + r.l, r.y], [r.x, r.y + r.b]); bin.v += r.q * v; bin.w += r.q * x.kg; if (fresh) bins.push(bin); count -= r.q; budget-- } if (count) rejected.push({ x, count }) } let result = { bins, rejected }; packingCache = { key, result }; return result }
+        function packingControls(t, b) { let blocks = b.blocks || [], idx = Math.min(p.blockIndex || 0, Math.max(0, blocks.length - 1)), r = blocks[idx]; return panel('Loading sequence & manual placement', `<small>Floor stacks; coordinates in metres. Manual changes validate bounds and collisions.</small><div class="actions"><button onclick="undoMove()">Undo</button><button onclick="redoMove()">Redo</button><button onclick="printLoading()">Print loading instructions</button><button onclick="exportLoading()">Export placements CSV</button></div>${r ? `<label>Stack<select onchange="p.blockIndex=+this.value;render()">${blocks.map((a, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>${i + 1} · ${esc(p.items[a.i].code)} · ${a.q} cartons</option>`).join('')}</select></label><div class="grid"><label>X<input id="moveX" type="number" step=".01" value="${r.x}"></label><label>Y<input id="moveY" type="number" step=".01" value="${r.y}"></label></div><div class="actions"><button onclick="moveStack(false)">Apply position</button><button onclick="moveStack(true)">Rotate 90°</button></div>` : 'No allocated stacks'}<p>Front half: ${fmt(blocks.reduce((s, r) => s + Math.max(0, Math.min(r.l, t.l / 2 - r.x)) / r.l * r.q * p.items[r.i].kg, 0), 0)} kg · Rear half: ${fmt(blocks.reduce((s, r) => s + (1 - Math.max(0, Math.min(r.l, t.l / 2 - r.x)) / r.l) * r.q * p.items[r.i].kg, 0), 0)} kg</p><small>Estimated uniform weight within each stack; no axle or securing certification.</small>`) }
+        function moveStack(rot) { let { t } = capacity(), b = packStudio().bins[viewed], i = p.blockIndex || 0, r = b?.blocks[i]; if (!r) return; let a = { ...r, x: +$('moveX').value, y: +$('moveY').value }; if (rot) { if (p.items[r.i].noRotate) return msg('Rotation prohibited');[a.l, a.b] = [a.b, a.l] } if (!Number.isFinite(a.x + a.y) || a.x < 0 || a.y < 0 || a.x + a.l > t.l + 1e-8 || a.y + a.b > t.b + 1e-8 || b.blocks.some((v, j) => j !== i && overlaps(v, a))) return msg('Placement rejected: collision or outside container'); edits.push({ b, i, before: r, after: a }); redoEdits = []; b.blocks[i] = a; render() }
+        function undoMove() { let e = edits.pop(); if (e) { e.b.blocks[e.i] = e.before; redoEdits.push(e); render() } } function redoMove() { let e = redoEdits.pop(); if (e) { e.b.blocks[e.i] = e.after; edits.push(e); render() } }
+        function loadingRows() { return packStudio().bins.flatMap((b, j) => b.blocks.map((r, i) => [j + 1, i + 1, p.items[r.i].code, r.q, r.x, r.y, r.l, r.b, r.h, r.q * p.items[r.i].kg])) } function exportLoading() { let rows = [['Container', 'Step', 'Item', 'Cartons', 'X m', 'Y m', 'Length m', 'Width m', 'Height m', 'kg'], ...loadingRows()]; let a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(v => '"' + String(v).replace(/^[=+@-]/, "'$&").replace(/"/g, '""') + '"').join(',')).join('\n')], { type: 'text/csv' })); a.download = 'loading-plan.csv'; a.click(); URL.revokeObjectURL(a.href) } function printLoading() { let w = window.open('', '_blank'); if (!w) return msg('Allow popups to print'); w.document.write('<h1>Loading instructions ' + esc(p.id) + '</h1><p>Planning estimate only; verify loading safety.</p>' + table(['Container', 'Step', 'Item', 'Cartons', 'X', 'Y', 'L', 'W', 'H', 'kg'], loadingRows().map(r => r.map(esc)))); w.document.close(); w.print() }
+        async function verifyLandedCost(button) {
+            const status = $('erpCostStatus');
+            const output = $('erpCostResult');
+            const items = p.items.map(x => {
+                const m = metrics(x);
+                return { code: x.code, quantity: x.qty, unitPrice: x.price, fx: x.fx, weightKg: m.w, volumeM3: m.v };
+            });
+            const charges = p.charges.map(c => ({ name: c.name, amount: c.amount, fx: c.fx, basis: c.basis, itemWeights: c.manual }));
+            if (n(p.lcVat) > 0) charges.push({ name: 'Import VAT', amount: n(p.lcVat), fx: 1, basis: 'EQUAL', recoverableVat: true });
+            button.disabled = true;
+            output.replaceChildren();
+            status.textContent = 'Calculating landed cost…';
+            try {
+                const response = await window.backOfficeFetch(window.apiUrl('api/procurement/landed-cost/preview'), {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items, charges })
+                });
+                const data = await response.json().catch(() => ({}));
+                if (!response.ok) throw new Error(data.message || (response.status === 403 ?
+                    'Purchase order and cost visibility permissions are required.' : 'ERP reconciliation is unavailable.'));
+                const add = (parent, tag, text) => {
+                    const node = document.createElement(tag);
+                    node.textContent = text;
+                    parent.append(node);
+                    return node;
+                };
+                status.textContent = 'ERP calculation complete';
+                add(output, 'p', 'Goods ' + money(data.goods) + ' · Charges ' + money(data.charges) +
+                    ' · Recoverable VAT ' + money(data.recoverableVat));
+                add(output, 'p', 'Landed cost ' + money(data.landedCost) + ' · Cash requirement ' + money(data.cashRequirement) +
+                    ' · Blended cost per unit ' + money(data.blendedUnitCost));
+                const summary = add(output, 'details', '');
+                add(summary, 'summary', 'Line costs');
+                const list = add(summary, 'ul', '');
+                for (const line of data.lines) add(list, 'li', line.code + ' · Allocated ' + money(line.allocatedCharges) +
+                    ' · Landed ' + money(line.landedCost) + ' · Per unit ' + money(line.unitCost));
+            } catch (error) {
+                status.textContent = error.message;
+            } finally {
+                button.disabled = false;
+            }
+        }
+        function landedExtended() { return landed() + panel('ERP reconciliation', `<div class="actions"><button type="button" onclick="verifyLandedCost(this)">Verify with ERP</button></div><p id="erpCostStatus" role="status"></p><div id="erpCostResult"></div>`) + panel('Cost review & versions', `<button onclick="snapshotCost()">Save costing snapshot</button>${table(['Stage', 'Saved', 'Goods', 'Charges', 'Total'], (p.costVersions || []).map(r => [esc(r.stage), esc(r.date), money(r.goods), money(r.charges), money(r.goods + r.charges)]))}<small>Snapshots are local estimates, not accounting postings.</small>`) } function snapshotCost() { let r = allocate(); if (r.errors.length || Math.abs(r.total - r.a.reduce((s, a) => s + a.cost, 0)) > .005) return msg('Resolve allocation errors first'); (p.costVersions ??= []).push({ stage: p.stage, date: new Date().toISOString(), goods: totals().value, charges: r.total }); render() }
+        function receivingExtended() { let r = allocate(); p.receivedLines ??= {}; return panel('Goods receiving preview', `<p class="notice">Enter cumulative received and damaged units. No stock or ledger posting.</p>${table(['Item', 'Ordered', 'Received', 'Damaged', 'Accepted', 'Outstanding', 'Landed unit'], r.a.map(({ x, m, cost }, i) => { let a = p.receivedLines[x.code] || { qty: 0, damage: 0 }; return [esc(x.code), x.qty, `<input type="number" min="0" max="${x.qty}" value="${a.qty}" onchange="receiveLine(${i},'qty',this.value)">`, `<input type="number" min="0" max="${a.qty}" value="${a.damage}" onchange="receiveLine(${i},'damage',this.value)">`, a.qty - a.damage, x.qty - a.qty, money(x.qty ? (m.value + cost) / x.qty : 0)] }))}<button class="gold" onclick="draftReceipt()">Generate local draft GRN</button>`) + records() } function receiveLine(i, k, v) { let x = p.items[i], a = p.receivedLines[x.code] ??= { qty: 0, damage: 0 }; a[k] = Math.max(0, Math.min(k === 'qty' ? x.qty : a.qty, Number(v) || 0)); a.damage = Math.min(a.damage, a.qty); render() } function draftReceipt() { let r = allocate(); if (r.errors.length || Math.abs(r.total - r.a.reduce((s, a) => s + a.cost, 0)) > .005) return msg('Resolve landed cost allocations first'); let lines = r.a.map(({ x, m, cost }) => ({ code: x.code, qty: (p.receivedLines[x.code]?.qty || 0) - (p.receivedLines[x.code]?.damage || 0), unit: x.qty ? (m.value + cost) / x.qty : 0 })).filter(x => x.qty > 0); if (!lines.length) return msg('Enter accepted quantities first'); p.draftReceipt = { lines, reference: 'DRAFT-' + p.id }; if (!p.receipts.some(r => r[0] === p.draftReceipt.reference)) p.receipts.push([p.draftReceipt.reference, p.store, new Date().toISOString().slice(0, 10), 'Draft']); msg('Local draft GRN prepared; not posted.'); render() }
+
+        // V7 extensions
+        const oldPlanner = planner, oldRestrictions = restrictionFields, oldPack = packStudio, oldDrawing = drawing;
+        let sequence = -1, playTimer = null, comparison = [], walls = true, sceneCleanup = null;
+        restrictionFields = function (x, i) { return oldRestrictions(x, i) + `<label>Priority group<input type="number" min="0" value="${+x.priority || 0}" onchange="p.items[${i}].priority=Math.max(0,+this.value||0);render()"></label><label>Maximum load above carton (kg; 0 = unspecified)<input type="number" min="0" value="${+x.stackLoad || 0}" onchange="p.items[${i}].stackLoad=Math.max(0,+this.value||0);render()"></label><label><input type="checkbox" ${x.tilt ? 'checked' : ''} onchange="p.items[${i}].tilt=this.checked;render()"> Allow tilting</label>` };
+        function solve(t, w, mode) { let bins = [], rejected = [], budget = 6000; let work = p.items.map((x, i) => ({ x, i, count: metrics(x).cartons })).sort((a, b) => (+a.x.priority || 0) - (+b.x.priority || 0) || (mode === 1 ? b.x.kg - a.x.kg : mode === 2 ? b.x.l * b.x.b * b.x.h - a.x.l * a.x.b * a.x.h : b.x.l * b.x.b - a.x.l * a.x.b)); for (let { x, i, count } of work) { let v = x.l * x.b * x.h; if (!(v > 0 && x.kg > 0 && w > 0 && t.l > 0 && t.b > 0 && t.h > 0)) { if (count || x.qty) rejected.push({ x, count }); continue } let d = [x.l, x.b, x.h], ors = (x.noRotate ? [[0, 1, 2]] : x.tilt ? [[0, 1, 2], [1, 0, 2], [0, 2, 1], [2, 0, 1], [1, 2, 0], [2, 1, 0]] : [[0, 1, 2], [1, 0, 2]]).map(a => a.map(k => d[k])); while (count > 0 && budget > 0) { let best = null; for (let bin of [...bins, null]) { if (!bin && bins.length >= 50) break; let fresh = !bin; bin = bin || { v: 0, w: 0, blocks: [], points: [[0, 0]] }; for (let [l, b, h] of ors) { let q = Math.min(count, x.noStack ? 1 : x.layers || Infinity, x.stackLoad > 0 ? 1 + Math.floor(x.stackLoad / x.kg) : Infinity, Math.floor((t.h + 1e-8) / h), Math.floor((w - bin.w + 1e-8) / x.kg), Math.floor((t.v - bin.v + 1e-8) / v)); if (q < 1) continue; for (let [px, py] of bin.points) { let r = { i, x: px, y: py, z: 0, l, b, h: q * h, q }; if (px + l > t.l + 1e-8 || py + b > t.b + 1e-8 || bin.blocks.some(a => overlaps(a, r))) continue; let score = (mode === 1 ? Math.abs((bin.blocks.reduce((s, a) => s + (a.x + a.l / 2) * a.q * p.items[a.i].kg, 0) + (px + l / 2) * q * x.kg) / (bin.w + q * x.kg) - t.l / 2) : px + py * t.l * 2) - q * .001; if (!best || score < best.score) best = { bin, fresh, r, score } } } if (best) break } if (!best) break; let { bin, fresh, r } = best; bin.blocks.push(r); let pts = [...bin.points, [r.x + r.l, r.y], [r.x, r.y + r.b]]; for (let a of bin.blocks) { pts.push([r.x + r.l, a.y], [a.x, r.y + r.b]) } bin.points = [...new Map(pts.filter(([a, b]) => a < t.l && b < t.b && !bin.blocks.some(r => a >= r.x - 1e-8 && a < r.x + r.l - 1e-8 && b >= r.y - 1e-8 && b < r.y + r.b - 1e-8)).map(a => [a.map(v => v.toFixed(6)).join(','), a])).values()].slice(0, 1500); bin.v += r.q * v; bin.w += r.q * x.kg; if (fresh) bins.push(bin); count -= r.q; budget-- } if (count) rejected.push({ x, count }) } return { bins, rejected } }
+        function bestSolve(t, w) { let a = [0, 1, 2].map(m => solve(t, w, m)); return a.sort((a, b) => a.rejected.reduce((s, r) => s + r.count, 0) - b.rejected.reduce((s, r) => s + r.count, 0) || a.bins.length - b.bins.length)[0] }
+        packStudio = function () { let { t, w } = capacity(), key = JSON.stringify([p.id, t, w, p.items]); if (packingCache?.key === key) return packingCache.result; edits = []; redoEdits = []; let result = bestSolve(t, w); if (p.manualLayout?.key === key) { let saved = p.manualLayout.blocks; result.bins.forEach((b, i) => { if (saved[i]?.length === b.blocks.length) b.blocks = saved[i] }) } packingCache = { key, result }; return result };
+        const previousSave = savePlan; savePlan = function () { let r = packStudio(); p.manualLayout = { key: packingCache.key, blocks: clone(r.bins.map(b => b.blocks)) }; return previousSave() };
+        function compareEquipment() { comparison = db.types.filter(t => t.l > 0 && t.b > 0 && t.h > 0).map(t => { let r = bestSolve(t, p.limit > 0 ? Math.min(t.w, p.limit) : t.w); return { name: t.name, count: r.bins.length, missing: r.rejected.reduce((s, x) => s + x.count, 0), rate: +(p.freightRates || {})[t.name] || 0 } }); render() }
+        function sequenceMove(d) { let b = packStudio().bins[viewed]; sequence = Math.max(0, Math.min(b?.blocks.length || 0, sequence + d)); render() } function playSequence() { clearInterval(playTimer); sequence = 0; render(); playTimer = setInterval(() => { let b = packStudio().bins[viewed]; if (sequence >= (b?.blocks.length || 0) || tab !== 'Planner') { clearInterval(playTimer); return } sequenceMove(1) }, 500) }
+        function equipmentPanel() { return panel('Equipment comparison & loading playback', `<div class="actions"><button onclick="compareEquipment()">Compare equipment</button><button onclick="playSequence()">Play loading</button><button onclick="clearInterval(playTimer)">Pause</button><button onclick="sequenceMove(-1)">Previous</button><button onclick="sequenceMove(1)">Next</button><button onclick="clearInterval(playTimer);sequence=-1;render()">Show all</button></div><div class="grid">${db.types.filter(t => t.l > 0).map((t, i) => `<label>${esc(t.name)} freight / unit (ZAR)<input type="number" min="0" value="${+(p.freightRates || {})[t.name] || 0}" onchange="(p.freightRates??={})[db.types.filter(t=>t.l>0)[${i}].name]=Math.max(0,+this.value||0);comparison=[];render()"></label>`).join('')}</div>${comparison.length ? table(['Equipment', 'Containers', 'Unallocated cartons', 'Estimated freight'], comparison.map(r => [esc(r.name), r.count, r.missing, r.rate ? money(r.rate * r.count) : 'Quote required'])) : ''}<small>Compares homogeneous equipment fleets; mixed fleets and route-specific quotes are not optimised.</small>`) }
+        planner = function () { return oldPlanner() + equipmentPanel() };
+        drawing = function (t, b) { return flatDrawing(t, sequence < 0 ? b : { ...b, blocks: b.blocks.slice(0, sequence) }) };
+        projection = 'Top';
+        function fleet() { let { t, w } = capacity(), r = packStudio(); return panel('All containers in this plan', `<div class="fleet">${r.bins.map((b, i) => `<button class="fleetcard ${i === viewed ? 'active' : ''}" onclick="viewed=${i};sequence=-1;render()"><b>Container ${i + 1} · ${esc(t.name)}</b>${flatDrawing(t, b)}<small>${fmt(b.v)} / ${t.v} m³ · ${fmt(b.w, 0)} / ${fmt(w, 0)} kg</small><div class="bar"><i style="width:${Math.min(100, b.v / t.v * 100)}%"></i></div><small>${fmt(b.v / t.v * 100, 1)}% full · ${b.blocks.reduce((s, x) => s + x.q, 0)} packages</small></button>`).join('') || 'No containers allocated.'}</div>`) }
+        const basePlanner = planner; planner = function () { return fleet() + basePlanner() + topupPanel() };
+        function lead(x) { return ['production', 'transit', 'customs', 'buffer', 'transport'].reduce((s, k) => s + (x[k] ?? ({ production: 15, transit: 22, customs: 5, buffer: 3, transport: 2 }[k])), 0) }
+        function daily(x) { return Math.max(0, n(x.demand) / 30) }
+        function coverage(x) { return daily(x) ? x.soh / daily(x) : Infinity }
+        function risk(x) { let c = coverage(x); return !daily(x) ? 'NO MOVEMENT' : c < lead(x) ? 'CRITICAL' : c < lead(x) + (x.safetyDays ?? 15) ? 'LOW' : c > 150 ? 'EXCESS' : 'OK' }
+        function need(x) { let d = daily(x), q = Math.max(0, (lead(x) + (x.safetyDays ?? 15) + (p.windowDays ?? 30)) * d - x.soh - x.ordered + x.reserved - (x.approvedTransfer || 0)); return d && x.soh - x.reserved + x.ordered + (x.approvedTransfer || 0) < (lead(x) + (x.safetyDays ?? 15)) * d && q ? Math.ceil(Math.max(q, x.moq) / Math.max(1, x.pack)) * Math.max(1, x.pack) : 0 }
+        rec = need;
+        function smartInput(x, i, k, def) { return `<input type="number" min="0" step="any" value="${x[k] ?? def}" onchange="p.items[${i}]['${k}']=Math.max(0,+this.value||0);render()">` }
+        recommendations = function () { return panel('Forecast & reorder suggestions', `<p class="notice">Demo monthly demand converted to daily demand; approved inbound transfers reduce purchasing needs. No live sales history.</p>${table(['Product', 'SOH', 'Monthly demand', 'Daily demand', 'Coverage days', 'Risk', 'On PO', 'Approved inbound', 'ROP', 'Suggested', 'Action'], p.items.map((x, i) => [esc(x.code), inp(x, i, 'soh'), inp(x, i, 'demand'), fmt(daily(x)), Number.isFinite(coverage(x)) ? fmt(coverage(x), 1) : 'No movement', risk(x), inp(x, i, 'ordered'), smartInput(x, i, 'approvedTransfer', 0), fmt((lead(x) + (x.safetyDays ?? 15)) * daily(x), 0), need(x), `<button onclick="p.items[${i}].qty=need(p.items[${i}]);render()">Apply</button>`]))}<button class="primary" onclick="p.items.forEach(x=>x.qty=need(x));render()">Apply all suggestions</button>`) + panel('Lead time & supply parameters', `<div class="grid">${field('Planning window days', 'windowDays', 'number')}</div>${table(['Product', 'Production days', 'Transit', 'Customs', 'Buffer', 'Warehouse transport', 'Safety days', 'Total days', 'MOQ', '30 / 60 / 90 day demand'], p.items.map((x, i) => [esc(x.code), ...Object.entries({ production: 15, transit: 22, customs: 5, buffer: 3, transport: 2, safetyDays: 15 }).map(([k, v]) => smartInput(x, i, k, v)), lead(x), inp(x, i, 'moq'), [30, 60, 90].map(d => fmt(d * daily(x), 0)).join(' / ')]))}`) };
+        function topupPanel() { return panel('Suggested top-up items', `<small>Target 95% usable CBM; add a package only if it fits the current fleet without increasing container count. Review demand and margin.</small>${table(['Product', 'Coverage days', 'Margin %', 'Package units', 'Action'], p.items.map((x, i) => [esc(x.code), Number.isFinite(coverage(x)) ? fmt(coverage(x), 1) : 'No movement', x.sell ? fmt((x.sell - x.price * x.fx) / x.sell * 100, 1) : '—', x.pack, `<button onclick="topup(${i})">+ Package</button>`]))}`) }
+        function topup(i) { let x = p.items[i], before = packStudio(); if (!before.bins.length || before.rejected.length || !daily(x) || coverage(x) > 150 || !(x.pack > 0)) { msg('Top-up unavailable: check demand, excess stock, packaging and current allocation.'); return } let q = x.qty; x.qty += x.pack; let after = packStudio(); if (after.rejected.length || after.bins.length > before.bins.length) { x.qty = q; packingCache = null; msg('Package does not fit existing fleet.') } else msg('Package added. Review coverage and costs.'); render() }
+        function rebalance() { return panel('Stock rebalancing · demonstration', `<p class="notice">Enter excess stock available at another branch. Approve a suggested transfer before recalculating purchase requirements. No IBT is posted.</p>${table(['Product', 'Source branch', 'Available excess units', 'Destination', 'Suggested transfer', 'Approved inbound', 'Action'], p.items.map((x, i) => [esc(x.code), `<input value="${esc(x.sourceBranch || 'Branch 002')}" onchange="p.items[${i}].sourceBranch=this.value;render()">`, smartInput(x, i, 'excess', 0), esc(p.store), Math.min(x.excess || 0, Math.max(0, Math.ceil((lead(x) + (x.safetyDays ?? 15)) * daily(x) - x.soh - x.ordered))), x.approvedTransfer || 0, `<button onclick="approveTransfer(${i})">Approve demo transfer</button>`]))}`) }
+        function approveTransfer(i) { let x = p.items[i]; x.approvedTransfer = Math.min(x.excess || 0, Math.max(0, Math.ceil((lead(x) + (x.safetyDays ?? 15)) * daily(x) - x.soh - x.ordered))); render() }
+        tabs.splice(1, 0, 'Stock Rebalancing'); const baseRender = render; render = function () { baseRender(); if (tab === 'Stock Rebalancing') $('content').innerHTML = rebalance() };
+        const baseOverview = overview; overview = function () { return `<div class="stats">${stat('Critical items', p.items.filter(x => risk(x) === 'CRITICAL').length)}${stat('Excess items', p.items.filter(x => risk(x) === 'EXCESS').length)}${stat('No movement', p.items.filter(x => risk(x) === 'NO MOVEMENT').length)}${stat('Suggested purchase units', p.items.reduce((s, x) => s + need(x), 0))}</div>` + baseOverview() };
+
+        render();
+        loadErpDrafts();
+    </script>
+</body>
+</html>

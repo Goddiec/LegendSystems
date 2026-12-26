@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM Leads | Legend Systems ERP</title>
+    <link rel="stylesheet" href="leads.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="../css/erp-modal.css">
+</head>
+<body>
+    <main class="leads-page">
+        <section class="page-heading">
+            <div>
+                <div class="eyebrow">CRM / SALES PIPELINE</div>
+                <h1>Leads</h1>
+                <p>Capture, qualify and manage prospective customers from first contact to conversion.</p>
+            </div>
+            <div class="heading-actions">
+                <button class="btn btn-outline" id="exportLeadsBtn"><i data-lucide="download"></i> Export</button>
+                <button class="btn btn-primary" id="addLeadBtn"><i data-lucide="plus"></i> Add Lead</button>
+            </div>
+        </section>
+
+        <section class="toolbar">
+            <div class="filters">
+                <label class="filter-control"><i data-lucide="calendar-days"></i><select id="periodFilter"><option value="all">All time</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option></select></label>
+                <label class="filter-control"><i data-lucide="store"></i><select id="storeFilter"><option value="all">All stores</option><option>Johannesburg</option><option>Pretoria</option><option>Durban</option><option>Cape Town</option></select></label>
+                <label class="filter-control"><i data-lucide="user-round"></i><select id="ownerFilter"><option value="all">All owners</option><option>John Doe</option><option>Sarah Nkosi</option><option>Thabo Mokoena</option><option>Peter Maseko</option></select></label>
+                <label class="filter-control"><i data-lucide="filter"></i><select id="statusFilter"><option value="all">All statuses</option><option>New</option><option>Contacted</option><option>Qualified</option><option>Unqualified</option><option>Converted</option></select></label>
+            </div>
+            <div class="updated-label"><span class="live-dot"></span> Demo data · Updated just now</div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-top"><span>Total leads</span><span class="stat-icon blue"><i data-lucide="users"></i></span></div>
+                <div class="stat-value" id="totalLeads">248</div>
+                <div class="stat-foot"><span class="trend positive"><i data-lucide="trending-up"></i> 12.6%</span><span>vs. previous period</span></div>
+                <div class="sparkline spark-blue"><svg viewBox="0 0 120 34"><path d="M1 28 C14 23 18 26 29 18 S44 22 54 14 S70 18 81 10 S98 13 119 2" /></svg></div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>New this month</span><span class="stat-icon green"><i data-lucide="user-plus"></i></span></div>
+                <div class="stat-value" id="newLeads">42</div>
+                <div class="stat-foot"><span class="trend positive"><i data-lucide="trending-up"></i> 8.4%</span><span>vs. previous month</span></div>
+                <div class="sparkline spark-green"><svg viewBox="0 0 120 34"><path d="M1 29 C13 25 18 28 27 19 S42 24 51 16 S67 19 78 11 S96 15 119 3" /></svg></div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>Qualified leads</span><span class="stat-icon purple"><i data-lucide="badge-check"></i></span></div>
+                <div class="stat-value" id="qualifiedLeads">86</div>
+                <div class="stat-foot"><span class="trend positive"><i data-lucide="trending-up"></i> 5.2%</span><span>qualification rate 34.7%</span></div>
+                <div class="sparkline spark-purple"><svg viewBox="0 0 120 34"><path d="M1 26 C13 20 19 25 29 17 S44 20 54 13 S70 17 81 9 S98 12 119 2" /></svg></div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-top"><span>Conversion rate</span><span class="stat-icon orange"><i data-lucide="target"></i></span></div>
+                <div class="stat-value" id="conversionRate">18.5%</div>
+                <div class="stat-foot"><span class="trend positive"><i data-lucide="trending-up"></i> 2.1%</span><span>lead to customer</span></div>
+                <div class="sparkline spark-orange"><svg viewBox="0 0 120 34"><path d="M1 29 C13 27 19 21 29 24 S43 15 54 18 S68 11 80 14 S99 7 119 2" /></svg></div>
+            </article>
+        </section>
+
+        <section class="overview-grid">
+            <article class="panel funnel-panel">
+                <div class="panel-header"><div><h2>Lead pipeline</h2><p>Lead distribution by current status</p></div><span class="subtle-tag">248 total</span></div>
+                <div class="funnel-content">
+                    <div class="funnel-bars">
+                        <div class="funnel-row"><span>New</span><div class="funnel-track"><i style="width:100%;background:#4778e8"></i></div><strong>74</strong><small>29.8%</small></div>
+                        <div class="funnel-row"><span>Contacted</span><div class="funnel-track"><i style="width:78.4%;background:#21a67a"></i></div><strong>58</strong><small>23.4%</small></div>
+                        <div class="funnel-row"><span>Qualified</span><div class="funnel-track"><i style="width:64.9%;background:#8064d8"></i></div><strong>48</strong><small>19.4%</small></div>
+                        <div class="funnel-row"><span>Proposal</span><div class="funnel-track"><i style="width:43.2%;background:#e5a13b"></i></div><strong>32</strong><small>12.9%</small></div>
+                        <div class="funnel-row"><span>Converted</span><div class="funnel-track"><i style="width:25.7%;background:#269b75"></i></div><strong>19</strong><small>7.7%</small></div>
+                    </div>
+                    <div class="funnel-summary"><div class="summary-number">34.7%<span>Qualification rate</span></div><div class="summary-number">18.5%<span>Conversion rate</span></div></div>
+                </div>
+            </article>
+            <article class="panel source-panel">
+                <div class="panel-header"><div><h2>Lead sources</h2><p>Where your prospects are coming from</p></div><button class="more-button" aria-label="More options"><i data-lucide="more-horizontal"></i></button></div>
+                <div class="source-content">
+                    <div class="source-donut"><div><strong>248</strong><span>Total leads</span></div></div>
+                    <div class="source-legend">
+                        <div><i class="dot dot-blue"></i><span>Website</span><strong>82</strong><small>33.1%</small></div>
+                        <div><i class="dot dot-green"></i><span>Referral</span><strong>61</strong><small>24.6%</small></div>
+                        <div><i class="dot dot-purple"></i><span>Social media</span><strong>48</strong><small>19.4%</small></div>
+                        <div><i class="dot dot-orange"></i><span>Walk-in</span><strong>35</strong><small>14.1%</small></div>
+                        <div><i class="dot dot-red"></i><span>Other</span><strong>22</strong><small>8.9%</small></div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section class="panel leads-panel">
+            <div class="panel-header list-header">
+                <div><h2>Lead register</h2><p>Review and manage your prospective customers</p></div>
+                <div class="list-tools">
+                    <label class="search-box"><i data-lucide="search"></i><input id="leadSearch" type="search" placeholder="Search leads..." /></label>
+                    <button class="btn btn-outline btn-small" id="resetFiltersBtn"><i data-lucide="rotate-ccw"></i> Reset</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>LEAD</th><th>COMPANY</th><th>CONTACT DETAILS</th><th>SOURCE</th><th>STORE</th><th>OWNER</th><th>STATUS</th><th>DATE ADDED</th><th></th></tr></thead>
+                    <tbody id="leadsTableBody">
+                        <tr data-status="New" data-store="Johannesburg" data-owner="John Doe"><td><div class="lead-person"><span class="avatar avatar-blue">TM</span><div><strong>Thabo Mokoena</strong><small>LD-000248</small></div></div></td><td>Brightway Supplies</td><td><strong>thabo@brightway.co.za</strong><small>+27 82 555 0142</small></td><td>Website</td><td>Johannesburg</td><td>John Doe</td><td><span class="status status-new">New</span></td><td>15 Nov 2026</td><td><button class="row-more" aria-label="Lead actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                        <tr data-status="Qualified" data-store="Pretoria" data-owner="Sarah Nkosi"><td><div class="lead-person"><span class="avatar avatar-pink">SN</span><div><strong>Sarah Nkosi</strong><small>LD-000247</small></div></div></td><td>Nkosi Trading</td><td><strong>sarah@nkositrading.co.za</strong><small>+27 83 440 2210</small></td><td>Referral</td><td>Pretoria</td><td>Sarah Nkosi</td><td><span class="status status-qualified">Qualified</span></td><td>14 Nov 2026</td><td><button class="row-more" aria-label="Lead actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                        <tr data-status="Contacted" data-store="Durban" data-owner="Thabo Mokoena"><td><div class="lead-person"><span class="avatar avatar-green">PM</span><div><strong>Peter Maseko</strong><small>LD-000246</small></div></div></td><td>PM Industrial</td><td><strong>peter@pmindustrial.co.za</strong><small>+27 72 330 1098</small></td><td>Social media</td><td>Durban</td><td>Thabo Mokoena</td><td><span class="status status-contacted">Contacted</span></td><td>13 Nov 2026</td><td><button class="row-more" aria-label="Lead actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                        <tr data-status="Proposal" data-store="Cape Town" data-owner="John Doe"><td><div class="lead-person"><span class="avatar avatar-purple">LM</span><div><strong>Linda Mathe</strong><small>LD-000245</small></div></div></td><td>Mathe Retail Group</td><td><strong>linda@matherg.co.za</strong><small>+27 81 222 7631</small></td><td>Walk-in</td><td>Cape Town</td><td>John Doe</td><td><span class="status status-proposal">Proposal</span></td><td>12 Nov 2026</td><td><button class="row-more" aria-label="Lead actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                        <tr data-status="Unqualified" data-store="Johannesburg" data-owner="Peter Maseko"><td><div class="lead-person"><span class="avatar avatar-orange">DK</span><div><strong>David Khumalo</strong><small>LD-000244</small></div></div></td><td>Khumalo Projects</td><td><strong>david@khumaloprojects.co.za</strong><small>+27 79 112 9004</small></td><td>Other</td><td>Johannesburg</td><td>Peter Maseko</td><td><span class="status status-unqualified">Unqualified</span></td><td>11 Nov 2026</td><td><button class="row-more" aria-label="Lead actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                        <tr data-status="Converted" data-store="Pretoria" data-owner="Sarah Nkosi"><td><div class="lead-person"><span class="avatar avatar-teal">ZA</span><div><strong>Zanele Adams</strong><small>LD-000243</small></div></div></td><td>Adams Distribution</td><td><strong>zanele@adamsdist.co.za</strong><small>+27 84 663 1090</small></td><td>Referral</td><td>Pretoria</td><td>Sarah Nkosi</td><td><span class="status status-converted">Converted</span></td><td>10 Nov 2026</td><td><button class="row-more" aria-label="Lead actions"><i data-lucide="more-horizontal"></i></button></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-footer"><span id="leadCount">Showing 6 sample leads</span><span class="demo-note">Sample data · API integration pending</span></div>
+        </section>
+
+        <section class="bottom-grid">
+            <article class="panel activity-panel">
+                <div class="panel-header"><div><h2>Recent lead activity</h2><p>Latest updates from your sales team</p></div><a href="#" class="text-link" id="viewActivityBtn">View activity</a></div>
+                <div class="activity-list">
+                    <div class="activity-item"><span class="activity-icon green"><i data-lucide="user-check"></i></span><div><strong>Sarah Nkosi qualified a lead</strong><p>Sarah Nkosi · Nkosi Trading</p></div><time>25 min ago</time></div>
+                    <div class="activity-item"><span class="activity-icon blue"><i data-lucide="phone"></i></span><div><strong>Follow-up call completed</strong><p>Thabo Mokoena · PM Industrial</p></div><time>1 hour ago</time></div>
+                    <div class="activity-item"><span class="activity-icon purple"><i data-lucide="file-text"></i></span><div><strong>Proposal sent to prospect</strong><p>John Doe · Mathe Retail Group</p></div><time>3 hours ago</time></div>
+                </div>
+            </article>
+            <article class="panel tasks-panel">
+                <div class="panel-header"><div><h2>Follow-up reminders</h2><p>Leads requiring your attention</p></div><span class="subtle-tag warning-tag">3 due</span></div>
+                <div class="reminder-list">
+                    <div class="reminder-item"><span class="reminder-mark orange-mark"></span><div><strong>Call Thabo Mokoena</strong><small>Brightway Supplies · Today, 10:30</small></div><span class="due-label">Today</span></div>
+                    <div class="reminder-item"><span class="reminder-mark blue-mark"></span><div><strong>Send product catalogue</strong><small>Nkosi Trading · Today, 14:00</small></div><span class="due-label">Today</span></div>
+                    <div class="reminder-item"><span class="reminder-mark red-mark"></span><div><strong>Follow up on quotation</strong><small>Mathe Retail Group · Overdue</small></div><span class="due-label overdue">Overdue</span></div>
+                </div>
+            </article>
+        </section>
+        <footer class="page-footer"><span>Legend Systems ERP</span><span>Customer Relationship Management · Leads</span></footer>
+    </main>
+
+    <div class="toast" id="toast"><i data-lucide="check-circle-2"></i><span id="toastText">Action completed</span></div>
+    <div class="modal-backdrop" id="leadModal">
+        <div class="modal erp-modal">
+            <div class="modal-heading"><div><h2>Add lead</h2><p>Capture a new prospective customer.</p></div><button class="icon-button" id="closeLeadModal" aria-label="Close"><i data-lucide="x"></i></button></div>
+            <form id="leadForm">
+                <div class="form-row"><label>Contact name *<input name="name" required placeholder="Enter full name"></label><label>Company<input name="company" placeholder="Company name"></label></div>
+                <div class="form-row"><label>Email address<input name="email" type="email" placeholder="name@company.co.za"></label><label>Phone number<input name="phone" placeholder="+27"></label></div>
+                <div class="form-row"><label>Lead source<select name="source"><option>Website</option><option>Referral</option><option>Social media</option><option>Walk-in</option><option>Other</option></select></label><label>Store<select name="store"><option>Johannesburg</option><option>Pretoria</option><option>Durban</option><option>Cape Town</option></select></label></div>
+                <div class="form-row"><label>Assigned owner<select name="owner"><option>John Doe</option><option>Sarah Nkosi</option><option>Thabo Mokoena</option><option>Peter Maseko</option></select></label><label>Status<select name="status"><option>New</option><option>Contacted</option><option>Qualified</option></select></label></div>
+                <label>Notes<textarea name="notes" rows="3" placeholder="Additional information about this lead"></textarea></label>
+                <div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelLeadModal">Cancel</button><button type="submit" class="btn btn-primary">Save lead</button></div>
+            </form>
+        </div>
+    </div>
+    <script src="leads.js"></script>
+</body>
+</html>

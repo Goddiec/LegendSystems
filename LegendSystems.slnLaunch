@@ -1,0 +1,32 @@
+[
+  {
+    "Name": "Legend Systems API + Web",
+    "Projects": [
+      {
+        "Path": "LegendSystems.API\\LegendSystems.API.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "LegendSystems.Web\\LegendSystems.Web.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      }
+    ]
+  },
+  {
+    "Name": "Legend Systems API + POS",
+    "Projects": [
+      {
+        "Path": "LegendSystems.API\\LegendSystems.API.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      },
+      {
+        "Path": "LegendSystems.POS\\LegendSystems.POS.csproj",
+        "Action": "Start",
+        "DebugTarget": "https"
+      }
+    ]
+  }
+]

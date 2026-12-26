@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../js/api-config.js?v=20261210-central-batch"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Touchpoints | CRM</title>
+    <link rel="stylesheet" href="touchpoints.css">
+    <link rel="stylesheet" href="/css/erp-theme.css?v=3">
+    <script src="/js/erp-theme.js?v=1"></script>
+    <link rel="stylesheet" href="../css/erp-modal.css">
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <div><div class="eyebrow">CRM / CUSTOMER EXPERIENCE</div><h1>Customer Touchpoints</h1><p class="subtitle">Track every interaction across channels and understand how customers engage with your business.</p></div>
+            <div class="header-actions"><button class="btn btn-light" id="exportBtn">Export CSV</button><button class="btn btn-primary" id="newTouchpointBtn"><span>＋</span> Log Touchpoint</button></div>
+        </header>
+
+        <section class="kpi-grid">
+            <article class="kpi-card"><div class="kpi-top"><span>Total interactions</span><span class="kpi-icon blue">◎</span></div><strong id="totalInteractions">0</strong><small>Recorded customer touchpoints</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Interactions this month</span><span class="kpi-icon green">↗</span></div><strong id="monthInteractions">0</strong><small>Current month activity</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Customers reached</span><span class="kpi-icon purple">♧</span></div><strong id="customersReached">0</strong><small>Unique customers engaged</small></article>
+            <article class="kpi-card"><div class="kpi-top"><span>Follow-ups required</span><span class="kpi-icon orange">◷</span></div><strong id="followupsRequired">0</strong><small>Touchpoints needing a next step</small></article>
+        </section>
+
+        <section class="overview-grid">
+            <article class="panel channel-panel"><div class="panel-heading"><div><h2>Interactions by channel</h2><p>Where customers are engaging with your business</p></div></div><div id="channelBreakdown" class="channel-breakdown"></div></article>
+            <article class="panel activity-panel"><div class="panel-heading"><div><h2>Recent engagement</h2><p>Touchpoint volume over the last seven days</p></div></div><div id="weeklyChart" class="weekly-chart"></div><div class="chart-foot"><span><i></i> Recorded interactions</span><b id="weeklyTotal">0 interactions</b></div></article>
+        </section>
+
+        <section class="panel touchpoints-panel">
+            <div class="panel-heading table-heading">
+                <div><h2>Touchpoint register</h2><p>Customer interactions, outcomes and follow-up actions</p></div>
+                <div class="table-tools">
+                    <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search touchpoints..."></div>
+                    <select id="channelFilter" aria-label="Filter channel"><option value="">All channels</option><option>Phone</option><option>Email</option><option>WhatsApp</option><option>In-person</option><option>Website</option><option>Social Media</option><option>SMS</option></select>
+                    <select id="typeFilter" aria-label="Filter interaction type"><option value="">All interaction types</option><option>Enquiry</option><option>Complaint</option><option>Sales</option><option>Support</option><option>Follow-up</option><option>Feedback</option><option>Meeting</option></select>
+                    <select id="followupFilter" aria-label="Filter follow-up"><option value="">All follow-ups</option><option value="yes">Follow-up required</option><option value="no">No follow-up</option></select>
+                </div>
+            </div>
+            <div class="table-wrap"><table><thead><tr><th>TOUCHPOINT</th><th>CUSTOMER</th><th>CHANNEL</th><th>INTERACTION</th><th>DATE &amp; TIME</th><th>OWNER</th><th>OUTCOME</th><th>FOLLOW-UP</th><th></th></tr></thead><tbody id="touchpointRows"></tbody></table><div class="empty-state" id="emptyState" hidden>No touchpoints match your filters.</div></div>
+            <div class="table-footer"><span id="rowCount">0 touchpoints</span><span>Customer interaction history</span></div>
+        </section>
+
+        <section class="bottom-grid">
+            <article class="panel followup-panel"><div class="panel-heading"><div><h2>Upcoming follow-ups</h2><p>Next actions from customer interactions</p></div></div><div id="followupList" class="followup-list"></div></article>
+            <article class="panel interaction-panel"><div class="panel-heading"><div><h2>Latest interactions</h2><p>Most recently recorded customer touchpoints</p></div></div><div id="latestList" class="latest-list"></div></article>
+        </section>
+    </main>
+
+    <div class="modal-backdrop" id="touchpointModal" hidden>
+        <section class="modal erp-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header"><div><h2 id="modalTitle">Log customer touchpoint</h2><p>Record an interaction and any required next action.</p></div><button class="icon-btn" id="closeModal" aria-label="Close">×</button></div>
+            <form id="touchpointForm">
+                <div class="form-grid">
+                    <label>Customer<input name="customer" required placeholder="Customer or account name"></label>
+                    <label>Contact person<input name="contact" placeholder="Contact name"></label>
+                    <label>Channel<select name="channel"><option>Phone</option><option>Email</option><option>WhatsApp</option><option>In-person</option><option>Website</option><option>Social Media</option><option>SMS</option></select></label>
+                    <label>Interaction type<select name="type"><option>Enquiry</option><option>Complaint</option><option>Sales</option><option>Support</option><option>Follow-up</option><option>Feedback</option><option>Meeting</option></select></label>
+                    <label>Date<input name="date" type="date" required></label>
+                    <label>Time<input name="time" type="time"></label>
+                    <label>Owner<input name="owner" required placeholder="Responsible user"></label>
+                    <label>Related record<input name="related" placeholder="Lead, opportunity, case or order"></label>
+                    <label class="full">Interaction summary<textarea name="summary" rows="3" required placeholder="What was discussed or requested?"></textarea></label>
+                    <label class="full">Outcome<input name="outcome" placeholder="Result of the interaction"></label>
+                    <label class="check-label full"><input name="followupRequired" type="checkbox"> Follow-up required</label>
+                    <label>Follow-up date<input name="followupDate" type="date"></label>
+                    <label>Follow-up owner<input name="followupOwner" placeholder="Assigned user"></label>
+                    <label class="full">Next action<textarea name="nextAction" rows="2" placeholder="What needs to happen next?"></textarea></label>
+                </div>
+                <div class="modal-actions"><button type="button" class="btn btn-light" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Save touchpoint</button></div>
+            </form>
+        </section>
+    </div>
+    <script src="touchpoints.js"></script>
+</body>
+</html>
