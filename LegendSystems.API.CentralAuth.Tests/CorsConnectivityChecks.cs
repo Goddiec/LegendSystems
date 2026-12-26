@@ -5,6 +5,18 @@ internal static class CorsConnectivityChecks
 {
     internal static void Run(Action<bool, string> check)
     {
+        // When local DPAPI initialization fails, Program passes false to the configured provider.
+        foreach (var enabled in new[] { false, true })
+        {
+            var builder = Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder(
+                new Microsoft.AspNetCore.Builder.WebApplicationOptions { EnvironmentName = "Development" });
+            builder.Configuration["CentralAuth:UseLocalCredentials"] = "true";
+            builder.Configuration["CentralSessions:Enabled"] = enabled.ToString();
+            CentralSessionsSetup.Add(builder, useLocalCredentials: false);
+            check(builder.Services.Count(d => d.ServiceType == typeof(ICentralSessions)) == (enabled ? 1 : 0),
+                $"Configured fallback honors CentralSessions:Enabled={enabled} after local setup fails");
+        }
+
         var configured = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
         {
             "https://localhost:7155",

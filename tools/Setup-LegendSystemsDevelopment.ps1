@@ -5,7 +5,8 @@ param(
     [int]$MySqlPort = 3306,
     [string]$MySqlUser = "legend_systems_app",
     [string]$MySqlPassword,
-    [switch]$GenerateSecrets
+    [switch]$GenerateSecrets,
+    [switch]$RepairLocalAuth
 )
 
 $ErrorActionPreference = "Stop"
@@ -23,16 +24,57 @@ function New-RandomBytes([int]$Length) {
 }
 
 function Set-Secret([string]$Key, [string]$Value) {
-    & dotnet user-secrets set $Key $Value --project $apiProject | Out-Null
+    # Use stdin to preserve quoted connection strings and keep secrets off the process command line.
+    $OutputEncoding = New-Object Text.UTF8Encoding($false)
+    @{ $Key = $Value } | ConvertTo-Json -Compress | dotnet user-secrets set --project $apiProject | Out-Null
     if ($LASTEXITCODE -ne 0) {
         throw "Could not store $Key in Legend Systems User Secrets."
     }
 }
 
+function Install-LocalOtp([string]$Key) {
+    if ($env:OS -ne 'Windows_NT') { throw "Local OTP protection requires Windows under the API user's account." }
+    if ([Convert]::FromBase64String($Key).Length -ne 32) { throw "CentralRegistration:OtpKey must encode 32 bytes." }
+    $directory = Join-Path $env:LOCALAPPDATA 'LegendSystems\CentralAuth-Testing'
+    $path = Join-Path $directory 'otp.dpapi'
+    [void][IO.Directory]::CreateDirectory($directory)
+    Add-Type -AssemblyName System.Security
+    $scope = [Security.Cryptography.DataProtectionScope]::CurrentUser
+    if ([IO.File]::Exists($path)) {
+        $hex = [IO.File]::ReadAllText($path).Trim()
+        if ($hex -notmatch '^(?:[0-9a-f]{2})+$') { throw "Invalid local OTP file. Existing file preserved." }
+        [byte[]]$blob = for ($i = 0; $i -lt $hex.Length; $i += 2) { [Convert]::ToByte($hex.Substring($i, 2), 16) }
+        $bytes = [Security.Cryptography.ProtectedData]::Unprotect($blob, $null, $scope)
+        if ([Text.Encoding]::Unicode.GetString($bytes) -cne $Key) { throw "Local OTP key conflict. Existing keys preserved." }
+        return
+    }
+    $blob = [Security.Cryptography.ProtectedData]::Protect([Text.Encoding]::Unicode.GetBytes($Key), $null, $scope)
+    $hex = [BitConverter]::ToString($blob).Replace('-', '')
+    $stream = [IO.File]::Open($path, [IO.FileMode]::CreateNew)
+    try { $stream.Write([Text.Encoding]::ASCII.GetBytes($hex), 0, $hex.Length) }
+    finally { $stream.Dispose() }
+}
+
+if ($RepairLocalAuth) {
+    if ($GenerateSecrets) { throw "Repair does not rotate secrets." }
+    $lines = & dotnet user-secrets list --json --project $apiProject
+    if ($LASTEXITCODE -ne 0) { throw "Could not read Legend Systems API User Secrets." }
+    $json = ($lines | Where-Object { $_ -notmatch '^\s*//' }) -join [Environment]::NewLine
+    try { $existing = ConvertFrom-Json -InputObject $json }
+    catch { throw "Could not parse Legend Systems API User Secrets." }
+    if (!$existing.'CentralRegistration:OtpKey') { throw "Missing CentralRegistration:OtpKey in Legend Systems API User Secrets." }
+    Install-LocalOtp $existing.'CentralRegistration:OtpKey'
+    Set-Secret "CentralSessions:Enabled" "true"
+    Set-Secret "CentralAuth:UseLocalCredentials" "true"
+    Write-Host "Legend Systems local OTP protection verified. Existing credentials preserved."
+    return
+}
+
 if ([string]::IsNullOrWhiteSpace($MySqlPassword)) {
     $secure = Read-Host "Enter the isolated Legend Systems MySQL password" -AsSecureString
-    $MySqlPassword = [Runtime.InteropServices.Marshal]::PtrToStringAuto(
-        [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure))
+    $pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
+    try { $MySqlPassword = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($pointer) }
+    finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($pointer) }
 }
 
 if ([string]::IsNullOrWhiteSpace($MySqlPassword)) {
@@ -50,7 +92,15 @@ if ([Text.Encoding]::UTF8.GetByteCount($cryptoKey) -notin 16, 24, 32) {
     throw "Security:CryptoKey must be 16, 24, or 32 bytes."
 }
 
-$connection = "Server=$MySqlServer;Port=$MySqlPort;Database=backoffice_auth;User ID=$MySqlUser;Password=$MySqlPassword;SslMode=Preferred"
+$settings = New-Object System.Data.Common.DbConnectionStringBuilder
+$settings['Server'] = $MySqlServer
+$settings['Port'] = $MySqlPort
+$settings['Database'] = 'backoffice_auth'
+$settings['User ID'] = $MySqlUser
+$settings['Password'] = $MySqlPassword
+$settings['SslMode'] = 'Preferred'
+$connection = $settings.ConnectionString
+Install-LocalOtp $otpKey
 
 Set-Secret "ConnectionStrings:DefaultConnection" $connection
 Set-Secret "Security:CryptoKey" $cryptoKey

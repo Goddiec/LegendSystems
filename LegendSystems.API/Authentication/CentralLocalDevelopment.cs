@@ -22,14 +22,16 @@ internal static class CentralLocalDevelopment
         var otpKey = Path.Combine(directory, "otp.dpapi");
         if (!File.Exists(otpKey))
         {
-            Console.WriteLine("The protected local OTP key was not found. Using standard central authentication.");
+            Console.WriteLine("LegendSystems/CentralAuth-Testing/otp.dpapi missing or inaccessible. Run Setup-LegendSystemsDevelopment.ps1 -RepairLocalAuth as the API user. Using standard central authentication.");
             return false;
         }
 
+        var stage = "ConnectionStrings:DefaultConnection";
         try
         {
             var connection = CentralAuthStore.ReadInstallationConnection(builder.Configuration);
 
+            stage = "otp.dpapi (current Windows user, Base64, 32 bytes)";
             var key = Convert.FromBase64String(ReadProtected(otpKey));
             if (key.Length != 32) throw new InvalidOperationException("The local verification key is invalid.");
 
@@ -39,13 +41,16 @@ internal static class CentralLocalDevelopment
 
             await using (var db = store.CreateConnection())
             {
+                stage = "opening backoffice_auth";
                 await db.OpenAsync();
                 await using var command = db.CreateCommand();
                 command.CommandText = "SELECT setting_value FROM tblsystemsettings WHERE setting_key='schema_version'";
+                stage = "tblsystemsettings.schema_version (expected 3-13)";
                 var version = await command.ExecuteScalarAsync() as string;
                 if (version is not ("3" or "4" or "5" or "6" or "7" or "8" or "9" or "10" or "11" or "12" or "13"))
                     throw new InvalidOperationException("Apply the approved central migrations before starting the central pilot.");
                 command.CommandText = "SELECT setting_value FROM tblsystemsettings WHERE setting_key='local_testing_fixture'";
+                stage = "tblsystemsettings.local_testing_fixture (expected 1)";
                 if (await command.ExecuteScalarAsync() is not "1")
                     throw new InvalidOperationException("The approved local fixture marker is missing.");
                 if (version is "6" or "7" or "8" or "9" or "10" or "11" or "12" or "13")
@@ -73,6 +78,7 @@ internal static class CentralLocalDevelopment
                     var platformKeyFile = Path.Combine(directory, "platform-mfa.dpapi");
                     if (File.Exists(platformKeyFile))
                     {
+                        stage = "platform-mfa.dpapi";
                         var platformKey = Convert.FromBase64String(ReadProtected(platformKeyFile));
                         if (platformKey.Length == 32)
                         {
@@ -83,6 +89,7 @@ internal static class CentralLocalDevelopment
                                 command.CommandText = """
                                     SELECT setting_value FROM tblsystemsettings WHERE setting_key='local_owner_smtp_configuration'
                                     """;
+                                stage = "tblsystemsettings.local_owner_smtp_configuration";
                                 var selection = await command.ExecuteScalarAsync() as string;
                                 liveRecipients = AddApprovedEmailTest(builder, directory, selection);
                             }
@@ -124,7 +131,13 @@ internal static class CentralLocalDevelopment
         catch (Exception error) when (error is MySqlException or IOException or UnauthorizedAccessException or
             CryptographicException or FormatException or ArgumentException or InvalidOperationException or JsonException)
         {
-            Console.Error.WriteLine("Local central sign-in is unavailable. Check the approved local migration, grants and DPAPI setup. Using configured central authentication.");
+            var detail = error switch
+            {
+                MySqlException mysql => $"MySQL {mysql.Number}. {InstallationDiagnostics.Explain(mysql.Number)}",
+                CentralAuthSetupException setup => setup.Message,
+                _ => error.GetType().Name
+            };
+            Console.Error.WriteLine($"Local central authentication failed at {stage}: {detail}. Trying configured services.");
             return false;
         }
     }

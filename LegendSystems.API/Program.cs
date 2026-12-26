@@ -433,6 +433,16 @@ if (!useLocalCentralAuth && CentralAuthStore.UsesDefaultConnection(builder.Confi
 }
 CentralRegistrationSetup.Add(builder, useLocalCentralAuth);
 CentralSessionsSetup.Add(builder, useLocalCentralAuth);
+if (builder.Environment.IsDevelopment())
+{
+    Console.WriteLine($"Central authentication provider: {(useLocalCentralAuth ? "Windows local" : "configured")}. " +
+        $"DefaultConnection source: {InstallationDiagnostics.ConnectionSource(builder.Configuration)}. " +
+        $"ICentralSessions registered: {builder.Services.Any(d => d.ServiceType == typeof(ICentralSessions))}. " +
+        $"ICentralRegistration registered: {builder.Services.Any(d => d.ServiceType == typeof(ICentralRegistration))}.");
+    if (!builder.Services.Any(d => d.ServiceType == typeof(ICentralSessions)))
+        Console.Error.WriteLine("Login unavailable. Check CentralSessions:Enabled and CentralSessions:AllowedOrigins or Cors:AllowedOrigins.");
+}
+
 var worksAdminEnabled = PlatformProductionSetup.Configure(builder);
 ProductionCompanyProvisioning.Add(builder, worksAdminEnabled);
 builder.Services.AddAuthentication().AddScheme<Microsoft.AspNetCore.Authentication.AuthenticationSchemeOptions, PlatformCookieHandler>(CentralPlatformSecurity.IdentityType, _ => { });

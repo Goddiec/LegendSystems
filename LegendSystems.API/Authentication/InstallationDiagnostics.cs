@@ -94,9 +94,9 @@ internal static class InstallationDiagnostics
         return 1;
     }
 
-    private static string Explain(int number) => number switch
+    internal static string Explain(int number) => number switch
     {
-        1045 => "MySQL rejected the account. Verify the effective password and the MySQL user/host match for this IIS server.",
+        1045 => "MySQL rejected the account. Verify the effective password and the MySQL user/host match for this API host.",
         1044 or 1142 => "MySQL denied access to the required schema or table.",
         1049 or 1146 => "The expected central schema or table is missing.",
         _ => "Check MySQL endpoint availability, certificate trust and server logs."
