@@ -438,16 +438,16 @@
             </div>
         </header>
 
-        <section class="toolbar" aria-label="Subcategory actions">
-            <label class="search-box">
+        <section class="toolbar" aria-label="Subcategory actions" data-legend-toolbar="record">
+            <label class="search-box" data-legend-search="true">
                 <input id="searchInput" type="search" placeholder="Search subcategory code or description..." autocomplete="off">
-                <span class="search-icon">⌕</span>
+                <span class="search-icon" data-legend-search-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></span>
             </label>
             <span class="toolbar-spacer"></span>
-            <button class="tool-button" id="addRowBtn" type="button"><strong>＋</strong> Add</button>
-            <button class="tool-button danger" id="deleteRowBtn" type="button"><strong>▤</strong> Delete</button>
-            <button class="tool-button primary" id="saveBtn" type="button"><strong>▣</strong> Save</button>
-            <button class="tool-button" id="cancelBtn" type="button"><strong>↶</strong> Cancel</button>
+            <button class="tool-button" id="addRowBtn" type="button" data-legend-action="add"><strong data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></strong> Add</button>
+            <button class="tool-button danger" id="deleteRowBtn" type="button" data-legend-action="delete"><strong data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></strong> Delete</button>
+            <button class="tool-button primary" id="saveBtn" type="button" data-legend-action="save"><strong data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></strong> Save</button>
+            <button class="tool-button" id="cancelBtn" type="button" data-legend-action="close"><strong data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></strong> Cancel</button>
         </section>
 
         <section class="content-section">

@@ -1932,16 +1932,16 @@
 
 <div class="supplier-page" id="supplierPage">
     <header class="sp-head"><div><p class="sp-eyebrow">Supplier Management</p><h1>Edit Supplier</h1><p class="sp-sub">Maintain supplier account, banking, payment terms and address information.</p></div><span class="sp-pill">● Supplier record</span></header>
-    <div class="sp-toolbar">
-        <button class="sp-btn sp-close" data-action="close"><span class="sp-icon">×</span>Close</button>
-        <button class="sp-btn sp-add" data-action="add"><span class="sp-icon">＋</span>Add</button>
-        <button class="sp-btn sp-delete" data-action="delete"><span class="sp-icon">▤</span>Delete</button>
-        <button class="sp-btn sp-save" data-action="save"><span class="sp-icon">▣</span>Save</button>
-        <button class="sp-btn sp-reject" data-action="reject"><span class="sp-icon">↶</span>Reject</button>
-        <button class="sp-btn" data-action="first">|◀ First</button><button class="sp-btn" data-action="previous">◀ Previous</button><button class="sp-btn" data-action="next">▶ Next</button><button class="sp-btn" data-action="last">▶| Last</button>
-        <div class="sp-search">
+    <div class="sp-toolbar" data-legend-toolbar="record">
+        <button class="sp-btn sp-close" data-action="close" data-legend-action="close"><span class="sp-icon" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></span>Close</button>
+        <button class="sp-btn sp-add" data-action="add" data-legend-action="add"><span class="sp-icon" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Add</button>
+        <button class="sp-btn sp-delete" data-action="delete" data-legend-action="delete"><span class="sp-icon" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></span>Delete</button>
+        <button class="sp-btn sp-save" data-action="save" data-legend-action="save"><span class="sp-icon" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Save</button>
+        <button class="sp-btn sp-reject" data-action="reject" data-legend-action="reject"><span class="sp-icon" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 6 6v3"/></svg></span>Reject</button>
+        <button class="sp-btn" data-action="first" data-legend-action="first"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v14m12-14-7 7 7 7"/></svg></span>First</button><button class="sp-btn" data-action="previous" data-legend-action="previous"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></span>Previous</button><button class="sp-btn" data-action="next" data-legend-action="next"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>Next</button><button class="sp-btn" data-action="last" data-legend-action="last"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5v14M7 5l7 7-7 7"/></svg></span>Last</button>
+        <div class="sp-search" data-legend-search="true">
             <input type="search" id="supplierSearch" placeholder="Search supplier number or name..." autocomplete="off">
-            <button type="button" id="supplierSearchLookup" class="sp-search-button" title="Find supplier" aria-label="Find supplier">⌕</button>
+            <button type="button" id="supplierSearchLookup" class="sp-search-button" title="Find supplier" aria-label="Find supplier" data-legend-search-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button>
         </div>
     </div>
     <section class="sp-top">

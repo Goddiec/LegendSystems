@@ -1,3 +1,4 @@
+@import url("../brand/legend-design.css?v=2") screen;
 /* POS workspaces and iframe dialogs share the same saved appearance. */
 :root {
     --pos-header-bg: #18181B;
@@ -133,4 +134,81 @@ html[data-pos-theme="light"] .pos-dialog-btn.cancel { background: var(--pos-soft
     }
     .sale .scanRow { grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); }
     .sale .quickQty { grid-column: 1 / -1; }
+}
+
+/* Native POS chrome: keep the till action hierarchy and green tender/red
+   destructive controls, but use Legend surfaces and purple selection. */
+@media screen {
+    html[data-pos-theme] body .posHeader,
+    html[data-pos-theme] body .posHeader :is(.brandRow,.toolbar) {
+        background: var(--legend-surface) !important;
+        border-color: var(--legend-border-subtle) !important;
+        color: var(--legend-text) !important;
+        box-shadow: none !important;
+        color-scheme: inherit;
+    }
+    html[data-pos-theme] body .posHeader .brandMark {
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+    html[data-pos-theme] body .posHeader .iqora-header-lockup {
+        display: flex !important;
+        align-items: baseline;
+        gap: 5px;
+    }
+    html[data-pos-theme] body .posHeader .iqora-name {
+        color: var(--legend-text) !important;
+        font-size: 14px !important;
+        letter-spacing: -.03em;
+    }
+    html[data-pos-theme] body .posHeader .brand small { color: var(--legend-muted) !important; }
+    html[data-pos-theme] body .posHeader :is(.tool,.metaChip,.status,.globalSearch) {
+        background: var(--legend-raised) !important;
+        color: var(--legend-text-secondary) !important;
+        border-color: var(--legend-border) !important;
+        border-radius: 8px !important;
+    }
+    html[data-pos-theme] body .posHeader .tool {
+        background: transparent !important;
+        border-color: transparent !important;
+    }
+    html[data-pos-theme] body .posHeader .tool:is(:hover,.active) {
+        background: var(--legend-selected) !important;
+        color: var(--legend-selected-text) !important;
+    }
+    html[data-pos-theme] body .posHeader .toolGroup { border-color: var(--legend-border-subtle) !important; }
+    html[data-pos-theme] body .posHeader :is(.metaChip b,.status b) { color: var(--legend-text) !important; }
+    html[data-pos-theme] body .main {
+        background: var(--legend-bg) !important;
+        gap: 10px;
+        padding: 10px;
+        min-width: 0;
+    }
+    html[data-pos-theme] body .main :is(.sale,.catalog-browser) {
+        border: 1px solid var(--legend-border-subtle) !important;
+        border-radius: var(--legend-radius-card) !important;
+        background-color: var(--legend-surface) !important;
+    }
+    html[data-pos-theme] body .sale .sumCard.total {
+        background: var(--legend-selected) !important;
+        border: 1px solid var(--legend-primary) !important;
+    }
+    html[data-pos-theme] body .sale .sumCard.total :is(span,strong) {
+        color: var(--legend-selected-text) !important;
+    }
+    html[data-pos-theme] body .sale .actions .actionBtn.primary:not(:disabled) {
+        background: var(--legend-secondary) !important;
+        border-color: var(--legend-secondary) !important;
+        color: #fff !important;
+    }
+    html[data-pos-theme] body .sale :is(.priceBtn.active,.priceBtn.selected,.priceBtn[aria-pressed="true"]) {
+        background: var(--legend-secondary) !important;
+        color: #fff !important;
+    }
+    html[data-pos-theme] body .sale .actionBtn { font-weight: 650; border-radius: 8px; }
+    @media (max-width: 760px) {
+        html[data-pos-theme] body .posHeader .brandRow { height: auto; min-height: 48px; flex-wrap: wrap; padding: 6px 10px; }
+        html[data-pos-theme] body .posHeader .headerMeta { flex-wrap: wrap; }
+        html[data-pos-theme] body .main { gap: 6px; padding: 6px; }
+    }
 }

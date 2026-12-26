@@ -26,8 +26,9 @@ th,td{padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}td:las
 dialog{width:min(850px,92vw);max-height:85vh;color:var(--text)}dialog::backdrop{background:#081120aa}
 .changed{color:var(--gold)}#details td{white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
+    <link rel="stylesheet" href="/brand/legend-design.css?v=1" media="screen">
 </head>
-<body>
+<body class="legend-standalone">
 <main>
 <header><h1>System Audit Trail</h1><div><button id="refresh" type="button">Refresh</button> <button type="button" data-export="xlsx">Export page to Excel</button> <button type="button" data-export="pdf">Export page to PDF</button></div></header>
 <section class="stats" aria-label="Activity counts">
@@ -55,7 +56,7 @@ dialog{width:min(850px,92vw);max-height:85vh;color:var(--text)}dialog::backdrop{
 <p id="notice" role="status"></p>
 <section class="results" aria-label="Activity results">
 <div class="table-scroll"><table><thead><tr><th>Time (UTC)</th><th>User</th><th>Store</th><th>Module</th><th>Action</th><th>Reference</th><th>Description</th><th>Status</th><th>Details</th></tr></thead><tbody id="events"></tbody></table></div>
-<div class="pager"><button id="previous" disabled>Previous</button><small id="page">Page 1</small><button id="next" disabled>Next</button></div>
+<div class="pager" data-legend-toolbar="actions"><button id="previous" disabled data-legend-action="previous"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></span>Previous</button><small id="page">Page 1</small><button id="next" disabled data-legend-action="next"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>Next</button></div>
 </section>
 <dialog id="details"><header><h2>Activity details</h2><form method="dialog"><button>Close</button></form></header>
 <p id="detail-note" role="status"></p>

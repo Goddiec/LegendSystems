@@ -2612,7 +2612,7 @@
         <p class="ts-small">Password is sent to the authorized API over HTTPS and encrypted before saving. Existing passwords cannot be viewed.</p>
         <label class="ts-check"><input id="ts-tls" type="checkbox" checked> Require TLS encryption</label>
         <label class="ts-check"><input id="ts-active" type="checkbox"> Activate this database for Treasury</label>
-        <div class="ts-actions"><button type="submit" class="button-small" id="ts-save">Save Source</button><button type="button" class="button-small" id="ts-clear">New Source</button><button type="button" class="button-small" id="ts-refresh">Refresh</button></div>
+        <div class="ts-actions" data-legend-toolbar="actions"><button type="submit" class="button-small" id="ts-save" data-legend-action="save"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Save Source</button><button type="button" class="button-small" id="ts-clear" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>New Source</button><button type="button" class="button-small" id="ts-refresh" data-legend-action="refresh"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 15 4M19 16A8 8 0 0 1 4 12"/></svg></span>Refresh</button></div>
       </form>
       <div id="ts-message" role="status" aria-live="polite"></div>
     </div>
@@ -2698,15 +2698,15 @@
                 </div>
                 <div class="iw-footer">
                     <div class="iw-message" id="iw-message" role="status" aria-live="polite"></div>
-                    <div class="iw-footer-right">
-                        <button type="button" class="iw-btn" id="iw-back">Back</button>
-                        <button type="button" class="iw-btn" id="iw-validate">Validate &amp; Preview</button>
-                        <button type="button" class="iw-btn" id="iw-copy">Copy Safe Config</button><button type="button" class="iw-btn" id="iw-save-setup">Save Setup</button><button type="button" class="iw-btn primary" id="iw-activate">Activate Sync</button>
-                        <button type="button" class="iw-btn primary" id="iw-next">Next step →</button>
+                    <div class="iw-footer-right" data-legend-toolbar="actions">
+                        <button type="button" class="iw-btn" id="iw-back" data-legend-action="secondary">Back</button>
+                        <button type="button" class="iw-btn" id="iw-validate" data-legend-action="check"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>Validate &amp; Preview</button>
+                        <button type="button" class="iw-btn" id="iw-copy" data-legend-action="secondary">Copy Safe Config</button><button type="button" class="iw-btn" id="iw-save-setup" data-legend-action="save"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Save Setup</button><button type="button" class="iw-btn primary" id="iw-activate" data-legend-action="save"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Activate Sync</button>
+                        <button type="button" class="iw-btn primary" id="iw-next" data-legend-action="next"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>Next step →</button>
                     </div>
                 </div>
             </section>
-            <footer class="bottom-actions"><button class="action green" onclick="saveSettings()">Save</button><button class="action red" onclick="closeSettings()">Cancel</button></footer>
+            <footer class="bottom-actions" data-legend-toolbar="actions"><button class="action green" onclick="saveSettings()" data-legend-action="save"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Save</button><button class="action red" onclick="closeSettings()" data-legend-action="close"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></span>Cancel</button></footer>
         </main>
     </div>
     <div id="companyLoadingOverlay"

@@ -1,0 +1,648 @@
+/* Legend Systems standard action bars and true-black appearance.
+   Record actions use the approved Product toolbar's geometry, with explicit
+   markers on existing controls. No display/visibility/permission state is changed.
+   Theme-specific selectors below change colour only. */
+@media screen {
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar] {
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px !important;
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: 100%;
+    }
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar]:not([hidden],.hidden,.d-none,[aria-hidden="true"]) { display: flex; }
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar="record"],
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar="transaction"],
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar].cashbook-action-bar,
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar].actionbar,
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar].bottom-actions,
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar].toolbar {
+        padding: 10px !important;
+        background: var(--legend-surface) !important;
+        border: 1px solid var(--legend-border-subtle) !important;
+        border-radius: var(--legend-radius-card) !important;
+        box-shadow: var(--legend-shadow) !important;
+    }
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar="record"] {
+        margin: 0 0 14px !important;
+        justify-content: flex-start !important;
+    }
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar] [data-legend-action] {
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        box-sizing: border-box;
+        flex: 0 0 auto;
+        min-width: 0 !important;
+        width: auto !important;
+        min-height: 34px !important;
+        height: auto !important;
+        padding: 6px 9px !important;
+        border-radius: 8px !important;
+        font-family: var(--legend-font) !important;
+        font-size: 11px !important;
+        font-weight: 650 !important;
+        line-height: 1.4 !important;
+        letter-spacing: normal !important;
+        text-transform: none !important;
+        white-space: normal !important;
+        background: var(--legend-raised) !important;
+        color: var(--legend-text-secondary) !important;
+        border: 1px solid var(--legend-border) !important;
+        box-shadow: none !important;
+    }
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar] [data-legend-action]:not([hidden],.hidden,.d-none,[aria-hidden="true"]) { display: inline-flex; }
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar] [data-legend-action]:not(:disabled):is([data-legend-action="add"],[data-legend-action="save"]) {
+        background: var(--legend-secondary) !important;
+        color: white !important;
+        border-color: var(--legend-secondary) !important;
+    }
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar] [data-legend-action]:not(:disabled)[data-legend-action="delete"] {
+        color: var(--erp-danger-text, var(--legend-danger)) !important;
+    }
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar] [data-legend-action]:not(:disabled):hover:not([data-legend-action="save"]):not([data-legend-action="add"]) {
+        background: var(--legend-hover) !important;
+    }
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar] [data-legend-action]:not(:disabled):is([data-legend-action="save"],[data-legend-action="add"]):hover {
+        background: #6b21a8 !important;
+    }
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar] [data-legend-action]:disabled {
+        color: var(--legend-muted) !important;
+        background: var(--legend-disabled) !important;
+        border-color: var(--legend-border) !important;
+        opacity: .75;
+    }
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar] :is([data-legend-icon],.p-icon,.tool-icon) {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 15px !important;
+        height: 15px !important;
+        flex: 0 0 15px;
+        padding: 0 !important;
+        margin: 0 !important;
+        color: inherit !important;
+        background: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar] :is([data-legend-icon],.p-icon,.tool-icon) svg,
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar] [data-legend-action] > svg {
+        width: 15px !important;
+        height: 15px !important;
+        flex: 0 0 15px;
+    }
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar] [data-legend-search] {
+        display: flex;
+        align-items: center !important;
+        flex: 1 1 240px !important;
+        min-width: min(200px,100%) !important;
+        width: auto !important;
+        max-width: none !important;
+        margin-left: auto !important;
+        min-height: 32px;
+        padding: 0 8px !important;
+        gap: 6px;
+        background: var(--legend-input) !important;
+        border: 1px solid var(--legend-border) !important;
+        border-radius: var(--legend-radius-control) !important;
+        box-shadow: none !important;
+    }
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar] [data-legend-search] > input {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        height: 30px !important;
+        min-height: 0 !important;
+        padding: 0 3px !important;
+        font-size: 11px !important;
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar] [data-legend-search-icon] {
+        flex: 0 0 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px !important;
+        height: 26px !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        color: var(--legend-text) !important;
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+    }
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-search-icon] svg { width: 16px; height: 16px; }
+    html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar="record"] :is(.toolbar-spacer,.spacer,.toolbar-divider) {
+        flex: 0 0 auto;
+        min-width: 0;
+    }
+    @media (max-width: 850px) {
+        html:root :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) [data-legend-toolbar="record"] [data-legend-search] {
+            flex-basis: 100% !important;
+        }
+    }
+
+    /* Record maintenance: the same header, card and tab treatment as Edit Product.
+       Existing field grids, buttons, form IDs and panel visibility stay intact. */
+    html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) {
+        box-sizing: border-box;
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        padding: clamp(10px,1.6vw,24px) !important;
+        background: var(--legend-bg) !important;
+        color: var(--legend-text) !important;
+        font-family: var(--legend-font) !important;
+    }
+    html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) :is(h1,h2,h3,p,label,input,select,textarea,button,td,th,small) {
+        font-family: var(--legend-font) !important;
+    }
+    html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) :is(.sp-head,.st-head,.l-head,.s-head,.p-head) {
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 0 0 14px !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        align-items: flex-start !important;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) :is(.sp-head,.st-head,.l-head,.s-head,.p-head) h1 {
+        font-size: clamp(22px,2vw,28px) !important;
+        line-height: 1.2 !important;
+        font-weight: 750 !important;
+        letter-spacing: -.045em !important;
+        color: var(--legend-text) !important;
+    }
+    html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) :is(.sp-eyebrow,.st-eyebrow,.l-eyebrow,.s-eyebrow,.p-eyebrow) {
+        color: var(--legend-link) !important;
+        font-size: 10px !important;
+        font-weight: 700 !important;
+        letter-spacing: .045em !important;
+    }
+    html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) :is(.sp-sub,.st-sub,.l-sub,.s-sub,.p-sub) {
+        color: var(--legend-muted) !important;
+        font-size: 12px !important;
+    }
+    html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) :is(.sp-pill,.st-pill,.l-status,.s-status,.p-status) {
+        background: var(--legend-selected) !important;
+        color: var(--legend-selected-text) !important;
+        border: 0 !important;
+        border-radius: 999px !important;
+        padding: 7px 11px !important;
+    }
+    html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) :is(.sp-top > div,.st-top,.l-top,.s-top,.sp-panel.active,.st-panel.active,.l-panel.active,.s-panel.active,.p-panel.active,.p-card,.user-side-card) {
+        min-width: 0 !important;
+        padding: 16px !important;
+        border: 1px solid var(--legend-border-subtle) !important;
+        border-radius: var(--legend-radius-card) !important;
+        background: var(--legend-surface) !important;
+        box-shadow: var(--legend-shadow) !important;
+    }
+    html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) :is(.sp-title,.st-title,.l-title,.s-title,.sp-panel-heading,.l-panel-heading,.p-section-title) {
+        font-weight: 700 !important;
+        font-size: 14px !important;
+        letter-spacing: -.02em !important;
+        padding: 0 0 9px !important;
+        border: 0 !important;
+        border-bottom: 1px solid var(--legend-border-subtle) !important;
+        color: var(--legend-text) !important;
+        background: transparent !important;
+    }
+    html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) :is(.sp-tabs-title,.st-tabs-title,.l-tabs-title,.s-tabs-title,.p-tabs-title) {
+        margin: 18px 0 8px !important;
+        font-size: 15px !important;
+        font-weight: 750 !important;
+    }
+    html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) :is(.sp-tabs,.st-tabs,.l-tabs,.s-tabs,.p-tabs) {
+        display: flex;
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+        padding: 5px !important;
+        border: 1px solid var(--legend-border-subtle) !important;
+        border-radius: var(--legend-radius-card) !important;
+        background: var(--legend-surface) !important;
+        margin-bottom: 10px !important;
+    }
+    html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) :is(.sp-tab,.st-tab,.l-tab,.s-tab,.p-tab) {
+        flex: 0 1 auto !important;
+        min-width: 0 !important;
+        min-height: 34px !important;
+        padding: 9px 12px !important;
+        border: 1px solid transparent !important;
+        border-radius: 8px !important;
+        color: var(--legend-muted) !important;
+        background: transparent !important;
+        font-size: 11px !important;
+        font-weight: 650 !important;
+    }
+    html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) :is(.sp-tab,.st-tab,.l-tab,.s-tab,.p-tab):is(.active,[aria-selected="true"]) {
+        color: var(--legend-selected-text) !important;
+        background: var(--legend-selected) !important;
+        border-color: transparent !important;
+    }
+    html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) :is(.sp-tab,.st-tab,.l-tab,.s-tab,.p-tab):hover { background: var(--legend-hover) !important; }
+    html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea) {
+        background: var(--legend-input) !important;
+        color: var(--legend-text) !important;
+        border-color: var(--legend-border) !important;
+        border-radius: var(--legend-radius-control) !important;
+    }
+    html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) :is(input,select,textarea):is(:disabled,[readonly]) {
+        color: var(--legend-muted) !important;
+        -webkit-text-fill-color: var(--legend-muted) !important;
+    }
+    html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) [data-legend-search] > input {
+        background: transparent !important;
+        border: 0 !important;
+    }
+    @media (max-width: 850px) {
+        html:root :is(#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) :is(.sp-top,.sp-panel-grid,.st-grid,.l-grid,.s-grid) {
+            grid-template-columns: minmax(0,1fr) !important;
+        }
+    }
+
+    /* Palette-only theme overrides; semantic badges, balances, charts and
+       intentional error/warning/success states retain their own colours. */
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) {
+        color-scheme: dark;
+        --erp-neutral-surface: #101010;
+        --erp-neutral-text: #A1A1AA;
+        --erp-neutral-border: #262626;
+        --erp-draft-surface: #241033;
+        --erp-draft-text: #e9d5ff;
+        --erp-draft-border: #7e22ce;
+        --erp-danger-text: #f87171;
+        --erp-error-text: #f87171;
+        --erp-success-text: #22c55e;
+        --erp-success-foreground: #22c55e;
+        --erp-warning-text: #fbbf24;
+        --erp-scroll-track: #000;
+        --erp-workspace-scheme: dark;
+        --surface-soft: var(--legend-soft);
+        --surface2: var(--legend-raised);
+        --surface-2: var(--legend-raised);
+        --surface3: var(--legend-soft);
+        --card-bg: var(--legend-surface);
+        --panel-bg: var(--legend-surface);
+        --input-bg: var(--legend-input);
+        --field-bg: var(--legend-input);
+        --page-bg: var(--legend-bg);
+        --light-bg: var(--legend-raised);
+        --white-bg: var(--legend-surface);
+        --light: var(--legend-text-secondary);
+        --white: var(--legend-text);
+        --pos-dialog-bg: var(--legend-surface);
+        --pos-dialog-text: var(--legend-text);
+        --pos-dialog-border: var(--legend-border);
+        --pos-dialog-muted: var(--legend-muted);
+        --modal-bg: var(--legend-surface);
+        --text-color: var(--legend-text);
+        background: var(--legend-bg) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) body:not(#productPage):not(#supplierPage) {
+        color: var(--legend-text) !important;
+        background: var(--legend-bg) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) :is(.erp-shell-header,.erp-shell-sidebar,.posHeader,.sidebar-footer) {
+        background: var(--legend-chrome) !important;
+        color: var(--legend-text) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) :is(.product-page,.customer-page,.supplier-page,.store-page,.ledger-page,.salesman-page,.invoice-window,.main-content,.app-layout,.workspace,.main-area,.page-container,.page-content,.main,.work-area) {
+        background: var(--legend-bg) !important;
+        color: var(--legend-text) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) :is(.card,.panel,.kpi-card,.metric-card,.dashboard-card,.stat-card,.widget,.report-card,.settings-section,.form-section,.p-card,.sp-card,.st-card,.l-card,.s-card,.p-panel,.sp-panel,.st-panel,.l-panel,.s-panel,.p-main-grid,.sp-top,.st-top,.l-top,.s-top,.top-details,.modal-content,.modal-card,.dialog-content,.erp-modal,.lookup-modal,.table-wrap,.grid-wrap,.catalog-browser,.sale,.sumCard):not(.total):not([class*="status-"]) {
+        background-color: var(--legend-surface) !important;
+        border-color: var(--legend-border) !important;
+        color: var(--legend-text) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) :is(.p-toolbar,.sp-toolbar,.st-toolbar,.l-toolbar,.s-toolbar,.toolbar,[data-legend-toolbar],.p-tabs,.sp-tabs,.st-tabs,.l-tabs,.s-tabs,.tabs,.tabbar,.tab-bar,.erp-modal-footer,.modal-footer,.dialog-footer) {
+        background-color: var(--legend-surface) !important;
+        border-color: var(--legend-border) !important;
+        color: var(--legend-text) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) :is(.page-header,.page-heading,.titlebar,.modal-header,.modal-head,.dialog-header,.panel-title) {
+        background-color: var(--legend-surface) !important;
+        border-color: var(--legend-border) !important;
+        color: var(--legend-text) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=button]):not([type=submit]):not([type=reset]):not([type=color]),select,textarea) {
+        background-color: var(--legend-input) !important;
+        color: var(--legend-text) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) :is(input,select,textarea):is(:disabled,[readonly]) {
+        color: var(--legend-muted) !important;
+        background-color: var(--legend-disabled) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) :is(input,textarea)::placeholder {
+        color: var(--legend-muted) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) :is(table,thead,tbody,tr,td,th,.data-table,.grid-table) {
+        border-color: var(--legend-border) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) :is(thead,thead th) {
+        background-color: var(--legend-soft) !important;
+        color: var(--legend-text) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) :is(.p-tab,.sp-tab,.st-tab,.l-tab,.s-tab,.tab,.tab-btn,.tab-button,.nav-link) {
+        color: var(--legend-muted) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) :is(.p-tab,.sp-tab,.st-tab,.l-tab,.s-tab,.tab,.tab-btn,.tab-button,.nav-link):is(.active,[aria-selected="true"]) {
+        color: var(--legend-selected-text) !important;
+        background: var(--legend-selected) !important;
+        border-color: var(--legend-primary) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage,#customerProcessingPage,#productPage) :is(.p-search,.sp-search,.st-search,.l-search,.s-search,[data-legend-search]) {
+        background-color: var(--legend-input) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) body :is(.page-loading-overlay,.customer-loading-overlay) {
+        background: rgba(0,0,0,.72) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#customerProcessingPage) :is(.section-card,.product-card,.cb-workspace,.select-row,.entry-grid,.bottom,.activity-footer,.kpi,.hero,.year-toggle,.logo-preview,.user-side-card) {
+        background: var(--legend-surface) !important;
+        border-color: var(--legend-border) !important;
+        color: var(--legend-text) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#customerProcessingPage) :is(.entry-grid td,.grid-wrap td,.grid-wrap th,.grid-wrap select,.entry-strip select,.quick,.year-toggle) {
+        background: var(--legend-input) !important;
+        border-color: var(--legend-border) !important;
+        color: var(--legend-text) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#customerProcessingPage) :is(.tab:not(.active):not([aria-selected="true"]),.quick) {
+        background: var(--legend-raised) !important;
+        border-color: var(--legend-border) !important;
+        color: var(--legend-muted) !important;
+    }
+
+    html:root :is(#userAccountPage,#userGroupPage) .p-main-grid > div {
+        background: var(--legend-surface) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root[data-theme="dark"] #sidebar > .sidebar-menu::after {
+        background: none !important;
+        animation: none !important;
+    }
+    html:root[data-theme="dark"] :is(#productPage,#supplierPage,#userAccountPage,#userGroupPage) :is(.p-main-grid,.sp-top) {
+        background: transparent !important;
+    }
+    html:root[data-theme="dark"] :is(#productPage,.customer-page) .p-search > input {
+        background: transparent !important;
+    }
+    html:root[data-theme="dark"] :is(#productPage,#supplierPage,#storePage,#ledgerPage,#salesmanPage,#userAccountPage,#userGroupPage) :is(.p-tab,.sp-tab,.st-tab,.l-tab,.s-tab) {
+        border-color: transparent !important;
+    }
+    html:root[data-theme="dark"] #customerProcessingPage #invoiceLines #customerEntryPreview td {
+        background: var(--legend-raised) !important;
+        color: var(--legend-muted) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root[data-theme="dark"] #customerProcessingPage .top-grid .action {
+        background: var(--legend-raised) !important;
+        color: var(--legend-text) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root[data-theme="dark"] #customerProcessingPage .titlebar,
+    html:root[data-theme="dark"] body[data-page="process-supplier"] .titlebar {
+        background: transparent !important;
+    }
+    html:root[data-theme="dark"] #customerProcessingPage .summary-row:last-child input {
+        background: transparent !important;
+        color: var(--legend-selected-text) !important;
+    }
+    html:root[data-theme="dark"] body :is(.bom-heading,.card-title,.cb-icon-card,header.title) {
+        background-color: var(--legend-surface) !important;
+        border-color: var(--legend-border) !important;
+    }
+
+    /* Report selectors retain their existing geometry and filter bindings.
+       The old selector-local blue variables are replaced at the screen scope. */
+    html:root body :is(#boSelectorPanel,#accountListingPanel,#balanceSheetPanel,#cashupPanel,#trialBalancePanel) {
+        --bo-bg: var(--legend-surface);
+        --bo-fg: var(--legend-text);
+        --bo-field: var(--legend-input);
+        --bo-border: var(--legend-border);
+        background: var(--legend-surface) !important;
+        color: var(--legend-text) !important;
+        font-family: var(--legend-font) !important;
+    }
+    html:root body :is(#boSelectorPanel,#accountListingPanel,#balanceSheetPanel,#cashupPanel,#trialBalancePanel) :is(input,select,textarea,button,label) {
+        font-family: var(--legend-font) !important;
+    }
+    html:root body :is(#boSelectorPanel,#accountListingPanel,#balanceSheetPanel,#cashupPanel,#trialBalancePanel) :is(input,select,textarea,button):focus-visible {
+        outline: 2px solid var(--legend-focus) !important;
+        outline-offset: 1px !important;
+    }
+    html:root body :is(#boSelectorPanel,#accountListingPanel,#balanceSheetPanel,#cashupPanel,#trialBalancePanel) .bo-actions button:not(.cancel):not(:disabled) {
+        background: var(--legend-secondary) !important;
+        border-color: var(--legend-secondary) !important;
+        color: #fff !important;
+        border-radius: var(--legend-radius-control) !important;
+    }
+    html:root body :is(#boSelectorPanel,#accountListingPanel,#balanceSheetPanel,#cashupPanel,#trialBalancePanel) .bo-actions button.cancel {
+        background: var(--legend-raised) !important;
+        border-color: var(--legend-border) !important;
+        color: var(--legend-text) !important;
+        border-radius: var(--legend-radius-control) !important;
+    }
+    /* Neutral surfaces identified in the per-template audit. Restrict the
+       changes to screen backgrounds/borders, not financial/status semantics. */
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#setupInterviewApp,#printInvoiceBackdrop,#page,#boSelectorPanel) :is(.app,.window,.table-box,.filters,.pagination,.amount-card,.store-chip,.foot,.canvas-meta,.coverage-track,.cardBody,.pageHeader,.drop,.sidebar,.notice,.user-chip,.report-area,.totals,.context,.login-shell,.modal-titlebar,.ai-compose,.ai-messages,.state-message,.shell,.user,.track,.table-card,.search-row,.close-card,.stat,.topbar,.selector,.airtime-shell,.catalog-panel,.browse-panel,.login-card,.library-toolbar,.paymentMethod,.card-heading) {
+        background: var(--legend-surface) !important;
+        color: var(--legend-text) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) body :is(.app,.window,.page,.shell,.airtime-shell,.login-shell) {
+        background: var(--legend-bg) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) body :is(.loading-backdrop,.airtime-loading-overlay,.cashup-loading-overlay,.product-loading-overlay,.financial-loading-overlay,.modal-backdrop) {
+        background: rgba(0,0,0,.72) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#printInvoiceBackdrop,#boSelectorPanel) :is(fieldset,table,.table-card,.context) {
+        background-color: var(--legend-surface) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) body .head > .tag {
+        background-color: var(--legend-selected) !important;
+        color: var(--legend-selected-text) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) body :is(.nav,.paymentMethod).active {
+        background: var(--legend-selected) !important;
+        color: var(--legend-selected-text) !important;
+        border-color: var(--legend-primary) !important;
+    }
+    html:root[data-theme="dark"] body.legend-standalone :is(.country,.legend) {
+        background: var(--legend-surface) !important;
+        color: var(--legend-text) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root[data-theme="dark"] body #intelForm,
+    html:root[data-theme="dark"] body #setupInterviewApp,
+    html:root[data-theme="dark"] body #libraryState,
+    html:root[data-theme="dark"] body #pageHeader {
+        background: var(--legend-surface) !important;
+        border-color: var(--legend-border) !important;
+        color: var(--legend-text) !important;
+    }
+    html:root[data-theme="dark"] #boSelectorPanel #lastYear {
+        accent-color: var(--legend-primary);
+        background-color: var(--legend-input) !important;
+    }
+    html:root[data-theme="dark"] #boSelectorPanel #categoriesBtn {
+        background: var(--legend-raised) !important;
+        color: var(--legend-text) !important;
+        border-color: var(--legend-border) !important;
+    }
+    /* POS primary action colours. Keep tender method, success and financial
+       status semantics; only neutral chrome gets charcoal/black surfaces. */
+    html:root[data-pos-theme] :is(body,#savePaymentBtn,#savePayoutBtn,#newLayby) :is(button.btn.primary,button.primary) {
+        background: var(--legend-secondary) !important;
+        border-color: var(--legend-secondary) !important;
+        color: white !important;
+    }
+    html:root[data-pos-theme] body :is(#savePaymentBtn,#savePayoutBtn,#newLayby,#lookupBtn):not(:disabled) {
+        background: var(--legend-secondary) !important;
+        border-color: var(--legend-secondary) !important;
+        color: white !important;
+    }
+    html:root[data-pos-theme="dark"] body .calculator {
+        background-color: var(--legend-raised) !important;
+        color: var(--legend-text) !important;
+        border-color: var(--legend-border) !important;
+    }
+    /* Native and dynamically inserted dialog controls share the toolbar
+       palette and focus rules without requiring changes to generated HTML. */
+    html:root body :is(.modal-actions,.form-actions,.dialog-actions,.modal-footer,.erp-modal-footer,.footer-actions,.confirm-actions) > button:is(.primary,.btn-primary,.green,.p-save,.p-add,[type="submit"]):not(:disabled) {
+        background: var(--legend-secondary) !important;
+        color: #fff !important;
+        border-color: var(--legend-secondary) !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) body :is(.modal-actions,.form-actions,.dialog-actions,.modal-footer,.erp-modal-footer,.footer-actions,.confirm-actions) > button:not(.primary):not(.btn-primary):not(.green):not(.danger):not(.red):not([type="submit"]) {
+        background: var(--legend-raised) !important;
+        border-color: var(--legend-border) !important;
+        color: var(--legend-text) !important;
+    }
+
+    html:root[data-theme="dark"] body .recordBadge {
+        background-color: #052e16 !important;
+        color: var(--legend-success) !important;
+        border-color: #14532d !important;
+    }
+    html:root:is([data-theme="dark"],[data-pos-theme="dark"]) :is(body,#printInvoiceBackdrop,#page) :is(.amount-pill,.preview,.cardHead,.help,.statement-card,.financial-loading-card,.table-head,.progress-wrap,.selector-header,.search-box,.summary) {
+        background: var(--legend-surface) !important;
+        border-color: var(--legend-border) !important;
+        color: var(--legend-text) !important;
+    }
+    html:root[data-theme="dark"] :is(#accountListingPanel,#balanceSheetPanel,#cashupPanel,#trialBalancePanel) {
+        --bo-bg: var(--legend-surface) !important;
+        --bo-fg: var(--legend-text) !important;
+        --bo-field: var(--legend-input) !important;
+        --bo-border: var(--legend-border) !important;
+        background: var(--legend-surface) !important;
+        color: var(--legend-text) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root[data-theme="dark"] #printInvoiceBackdrop {
+        background: rgba(0,0,0,.68) !important;
+    }
+    html:root[data-theme="dark"] body[data-page="process-supplier"] .top-grid {
+        background: transparent !important;
+    }
+    html:root[data-theme="dark"] body :is(.report-action,#previewBtn,#closeButton) {
+        background: var(--legend-raised) !important;
+        border-color: var(--legend-border) !important;
+        color: var(--legend-text) !important;
+    }
+    html:root[data-theme="dark"] body :is(#selectBtn,#closeYearBtn).primary {
+        background: var(--legend-secondary) !important;
+        border-color: var(--legend-secondary) !important;
+        color: #fff !important;
+    }
+    html:root[data-theme="dark"] body :is(.window,.table-card,.selector) > .footer,
+    html:root[data-theme="dark"] body :is(.window,.table-card,.selector) .hint {
+        background: var(--legend-surface) !important;
+        color: var(--legend-muted) !important;
+        border-color: var(--legend-border) !important;
+    }
+
+    /* Remaining named neutral controls discovered in the six-size sweep. */
+    html:root[data-theme="dark"] body :is(.progress-track,.funnel-track,.coverage-track) {
+        background: var(--legend-raised) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root[data-theme="dark"] body:has(#dropZone) :is(.preview-head,.entity) {
+        background: var(--legend-raised) !important;
+        color: var(--legend-text) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root[data-theme="dark"] body:has(#dropZone) .entity.active {
+        background: var(--legend-selected) !important;
+        color: var(--legend-selected-text) !important;
+        border-color: var(--legend-primary) !important;
+    }
+    html:root[data-theme="dark"] body:has(#linkButton) footer.footer {
+        background: var(--legend-surface) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root[data-theme="dark"] body:has(#linkButton) #linkButton {
+        background: var(--legend-secondary) !important;
+        color: white !important;
+        border-color: var(--legend-secondary) !important;
+    }
+    html:root[data-theme="dark"] body:has(#activityFooter) .head-actions > .badge {
+        background: var(--legend-selected) !important;
+        color: var(--legend-selected-text) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root[data-theme="dark"] #activityFooter button {
+        background: var(--legend-raised) !important;
+        color: var(--legend-text) !important;
+        border-color: var(--legend-border) !important;
+    }
+    /* Generated buttons using the application's conventional button classes.
+       Do not recolour semantic status, selected, disabled or explicitly
+       standardised toolbar buttons, or specialised tender/print controls. */
+    html:root[data-theme="dark"] body :is(button.btn,button.action,button.secondary,button.page-btn,button.lookup):not([data-legend-action]):not(:disabled):not(.primary,.btn-primary,.danger,.red,.green,.success,.warning,.info,.error,.active,.selected,[aria-selected="true"],[aria-pressed="true"],[data-status]) {
+        background-color: var(--legend-raised) !important;
+        color: var(--legend-text) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root[data-theme="dark"] body :is(button.btn.primary,button.btn-primary,button.action.primary):not([data-legend-action]):not(:disabled):not(.danger,.red,.success,.warning) {
+        background-color: var(--legend-secondary) !important;
+        border-color: var(--legend-secondary) !important;
+        color: #fff !important;
+    }
+
+    html:root body #startImport:not(:disabled),
+    html:root #storePage [data-action="create-ledger"]:not(:disabled) {
+        background: var(--legend-secondary) !important;
+        color: white !important;
+        border-color: var(--legend-secondary) !important;
+    }
+    html:root body #startImport:disabled {
+        background: var(--legend-disabled) !important;
+        color: var(--legend-muted) !important;
+        border-color: var(--legend-border) !important;
+    }
+    html:root[data-theme="dark"] :is(#supplierPage,#ledgerPage) button[data-action="active-stores"] {
+        background: var(--legend-raised) !important;
+        color: var(--legend-text) !important;
+        border-color: var(--legend-border) !important;
+    }
+
+}

@@ -2657,11 +2657,11 @@
                     </table>
                 </section>
 
-                <footer class="footer">
-                    <button class="action green" id="updateDocumentButton" type="button">Update Tax Invoice [F3]</button>
-                    <button class="action" id="addLineButton" type="button" title="Add a line based on the selected Item Code / General type">Add Line</button>
+                <footer class="footer" data-legend-toolbar="transaction">
+                    <button class="action green" id="updateDocumentButton" type="button" data-legend-action="save"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Update Tax Invoice [F3]</button>
+                    <button class="action" id="addLineButton" type="button" title="Add a line based on the selected Item Code / General type" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Add Line</button>
                     <div class="delete-menu-wrap">
-                        <button class="action red" id="deleteMenuToggle" type="button" aria-haspopup="true" aria-expanded="false">Delete [Del] <span aria-hidden="true">▾</span></button>
+                        <button class="action red" id="deleteMenuToggle" type="button" aria-haspopup="true" aria-expanded="false" data-legend-action="delete"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></span>Delete [Del] <span aria-hidden="true">▾</span></button>
                         <div class="delete-menu" id="deleteActionMenu" role="menu" aria-label="Delete and line actions">
                             <button type="button" role="menuitem" data-delete-action="line"><span class="menu-number">1.</span><span><strong>Delete Line</strong><small>Remove the selected item</small></span></button>
                             <button type="button" role="menuitem" data-delete-action="all"><span class="menu-number">2.</span><span><strong>Delete All</strong><small>Remove all document lines</small></span></button>
@@ -2670,11 +2670,11 @@
                             <button type="button" role="menuitem" data-delete-action="insert"><span class="menu-number">4.</span><span><strong>Insert Line</strong><small>Add a new blank item row</small></span></button>
                         </div>
                     </div>
-                    <button class="action" id="saveDocumentButton" type="button">Save Document [F4]</button>
-                    <button class="action" id="printDocumentButton" type="button">Print Document [F7]</button>
-                    <button class="action" type="button">Previous Invoices [F8]</button>
+                    <button class="action" id="saveDocumentButton" type="button" data-legend-action="save"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Save Document [F4]</button>
+                    <button class="action" id="printDocumentButton" type="button" data-legend-action="print"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></span>Print Document [F7]</button>
+                    <button class="action" type="button" data-legend-action="previous"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></span>Previous Invoices [F8]</button>
                     <span class="spacer"></span>
-                    <button class="action red" type="button" onclick="window.closeInvoice()">Cancel [Esc]</button>
+                    <button class="action red" type="button" onclick="window.closeInvoice()" data-legend-action="close"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></span>Cancel [Esc]</button>
                 </footer>
             </main>
         </div>
@@ -6858,5 +6858,6 @@
         })();
     </script>
 
+    <link rel="stylesheet" href="/css/legend-workspace.css?v=1" media="screen">
 </body>
 </html>

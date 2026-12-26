@@ -2867,14 +2867,14 @@
                 </div>
                 <div class="grid-footer"><div class="totals"><span>Batch total: <b id="batchTotal">—</b></span><span>Entries in batch: <b id="footerCount">0</b></span><span>Selected line: <b id="selectedLine">1</b></span></div><div class="button-group"><button class="btn" onclick="addRow()">＋ Add transaction</button><button class="btn danger" onclick="deleteRow()">Remove selected</button></div></div>
 
-            </div><div class="bottom-area cashbook-action-bar">
-                <button class="btn tool primary" onclick="processBatch()"><span class="ico">↑</span>Post transactions</button>
-                <button class="btn tool" onclick="batchAction('Import')"><span class="ico">⇧</span>Import CSV</button>
-                <button class="btn tool" onclick="batchAction('Export')"><span class="ico">⇩</span>Export CSV</button>
-                <button class="btn tool danger" onclick="batchAction('Delete')"><span class="ico">−</span>Delete Batch</button>
-                <button class="btn tool accent" onclick="batchAction('Settings')"><span class="ico">⚙</span>Settings</button>
-                <button class="btn tool" onclick="batchAction('Save')"><span class="ico">✓</span>Save draft</button>
-                <button class="btn tool" onclick="batchAction('Validate')"><span class="ico">◎</span>Validate draft</button>
+            </div><div class="bottom-area cashbook-action-bar" data-legend-toolbar="actions">
+                <button class="btn tool primary" onclick="processBatch()" data-legend-action="save"><span class="ico" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Post transactions</button>
+                <button class="btn tool" onclick="batchAction('Import')" data-legend-action="import"><span class="ico" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 16v5h16v-5"/></svg></span>Import CSV</button>
+                <button class="btn tool" onclick="batchAction('Export')" data-legend-action="export"><span class="ico" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span>Export CSV</button>
+                <button class="btn tool danger" onclick="batchAction('Delete')" data-legend-action="delete"><span class="ico" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></span>Delete Batch</button>
+                <button class="btn tool accent" onclick="batchAction('Settings')" data-legend-action="settings"><span class="ico" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--legend-raised)"/><circle cx="15" cy="12" r="2" fill="var(--legend-raised)"/><circle cx="8" cy="17" r="2" fill="var(--legend-raised)"/></svg></span>Settings</button>
+                <button class="btn tool" onclick="batchAction('Save')" data-legend-action="save"><span class="ico" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Save draft</button>
+                <button class="btn tool" onclick="batchAction('Validate')" data-legend-action="check"><span class="ico" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>Validate draft</button>
                 <span class="hint cashbook-action-status" id="cashbookActionStatus">Ready for cashbook transactions</span>
             </div>
             <div class="hint">Select an account type, allocate each transaction, validate the draft and post when ready. Filters affect the display only; posting applies to the entire selected batch.</div>

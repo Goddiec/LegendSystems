@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Legend Systems ERP | Dashboard</title>
     <link rel="icon" href="/brand/legend-icon.svg" type="image/svg+xml">
-    <meta name="theme-color" content="#132645">
+    <meta name="theme-color" content="#9333EA">
 
     <link rel="stylesheet" href="css/style.css">
     <script src="/js/api-config.js?v=legend-local-routing-1"></script>
@@ -54,36 +54,6 @@
             flex: 0 0 auto;
         }
 
-        /*
-         * GLOBAL SIDEBAR CHILD-LINK STYLE
-         * Apply the same clean, text-only treatment to every submenu,
-         * including nested report categories throughout the application.
-         */
-        .sidebar .submenu .submenu-item,
-        .sidebar .report-submenu .submenu-item {
-            background: transparent !important;
-            border: 0 !important;
-            border-radius: 0 !important;
-            box-shadow: none !important;
-            color: inherit;
-            transition: color .18s ease, padding-left .18s ease;
-        }
-
-            .sidebar .submenu .submenu-item:hover,
-            .sidebar .submenu .submenu-item:focus-visible,
-            .sidebar .submenu .submenu-item.active,
-            .sidebar .report-submenu .submenu-item:hover,
-            .sidebar .report-submenu .submenu-item:focus-visible,
-            .sidebar .report-submenu .submenu-item.active {
-                background: transparent !important;
-                box-shadow: none !important;
-                color: var(--theme-accent, #e9b83e) !important;
-            }
-
-        #settings [data-page="Dashboard Management"] {
-            color: #e9b83e;
-            font-weight: 700;
-        }
     </style>
 
     <link rel="stylesheet" href="/css/erp-theme.css?v=3">
@@ -538,8 +508,8 @@
             <span class="brand-accent-line" aria-hidden="true"></span>
         </div>
 
-        <button class="mobile-menu-btn" id="sidebarToggle" type="button">
-            ☰
+        <button class="mobile-menu-btn" id="sidebarToggle" type="button" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="true" title="Toggle navigation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5"/></svg>
         </button>
 
         <div class="header-right">
@@ -654,7 +624,7 @@
                 <!-- BUSINESS INTELLIGENCE: primary landing page -->
                 <button class="nav-item" type="button" data-page="Dashboard"
                         id="businessIntelligenceNav" title="Business Intelligence">
-                    <span class="nav-icon" aria-hidden="true">✦</span>
+                    <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 3 8-9M15 6h5v5"/><path d="M3 3v18h18"/></svg></span>
                     <span>Business Intelligence</span>
                 </button>
 
@@ -662,7 +632,7 @@
                 <!-- BUSINESS INTELLIGENCE: primary landing page -->
                 <button class="nav-item" type="button" data-page="DashboardMain"
                         id="businessIntelligenceNav" title="Management Dashboards">
-                    <span class="nav-icon" aria-hidden="true">▥</span>
+                    <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="8" rx="1.5"/><rect x="14" y="3" width="7" height="4" rx="1.5"/><rect x="14" y="11" width="7" height="10" rx="1.5"/><rect x="3" y="15" width="7" height="6" rx="1.5"/></svg></span>
                     <span>Dashboards</span>
                 </button>
 
@@ -670,7 +640,7 @@
 
                     <button class="nav-item menu-toggle" type="button"
                             data-menu="dashboards" aria-expanded="false">
-                        <span class="nav-icon">▥</span>
+                        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 16v-5m4 5V7m4 9v-7"/></svg></span>
                         <span>Dashboard</span>
                         <span class="menu-arrow">›</span>
                     </button>
@@ -726,7 +696,7 @@
                     <button class="nav-item menu-toggle" type="button"
                             data-menu="inventory" aria-expanded="false">
 
-                        <span class="nav-icon">▣</span>
+                        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Zm9 5v9l-9 5-9-5V8m9 5v9"/></svg></span>
                         <span>Edit Inventory</span>
                         <span class="menu-arrow">›</span>
 
@@ -765,7 +735,7 @@
                     <button class="nav-item menu-toggle" type="button"
                             data-menu="customers" aria-expanded="false">
 
-                        <span class="nav-icon">▤</span>
+                        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3"/><path d="M3 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m2-7a4 4 0 0 1 3 4v3"/></svg></span>
                         <span>Edit Customer</span>
                         <span class="menu-arrow">›</span>
 
@@ -799,7 +769,7 @@
                     <button class="nav-item menu-toggle" type="button"
                             data-menu="suppliers" aria-expanded="false">
 
-                        <span class="nav-icon">▧</span>
+                        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12v12H3zM15 10h4l3 4v4h-7"/><circle cx="7" cy="19" r="2"/><circle cx="19" cy="19" r="2"/></svg></span>
                         <span>Edit Supplier</span>
                         <span class="menu-arrow">›</span>
 
@@ -820,7 +790,7 @@
                     <button class="nav-item menu-toggle" type="button"
                             data-menu="ledger" aria-expanded="false">
 
-                        <span class="nav-icon">▣</span>
+                        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18m3-13h5m-5 4h5m-5 4h5"/></svg></span>
                         <span>Edit Ledger</span>
                         <span class="menu-arrow">›</span>
 
@@ -841,7 +811,7 @@
                     <button class="nav-item menu-toggle" type="button"
                             data-menu="sales" aria-expanded="false">
 
-                        <span class="nav-icon">▤</span>
+                        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2 11h12l2-8H6"/><circle cx="9" cy="19" r="1.5"/><circle cx="18" cy="19" r="1.5"/></svg></span>
                         <span>Process Customer</span>
                         <span class="menu-arrow">›</span>
 
@@ -863,7 +833,7 @@
                     <button class="nav-item menu-toggle" type="button"
                             data-menu="purchases" aria-expanded="false">
 
-                        <span class="nav-icon">♢</span>
+                        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h12l2 15H4L6 6Z"/><path d="M9 8V5a3 3 0 0 1 6 0v3"/></svg></span>
                         <span>Process Supplier</span>
                         <span class="menu-arrow">›</span>
 
@@ -885,7 +855,7 @@
         <button class="nav-item menu-toggle" type="button"
                 data-menu="humanresources" aria-expanded="false">
 
-            <span class="nav-icon">▤</span>
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><path d="M7 21v-5l-3-3m13 8v-5l3-3M7 14l5-3 5 3"/></svg></span>
             <span>Human Resources</span>
             <span class="menu-arrow">›</span>
 
@@ -906,7 +876,7 @@
                     <button class="nav-item menu-toggle" type="button"
                             data-menu="workspace" aria-expanded="false">
 
-                        <span class="nav-icon">▤</span>
+                        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3m-12 5h18m-11 0v2h2v-2"/></svg></span>
                         <span>Work Space</span>
                         <span class="menu-arrow">›</span>
 
@@ -939,7 +909,7 @@
                     <button class="nav-item menu-toggle" type="button"
                             data-menu="finance" aria-expanded="false">
 
-                        <span class="nav-icon">％</span>
+                        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18m-5 5h2"/></svg></span>
                         <span>Finance</span>
                         <span class="menu-arrow">›</span>
 
@@ -964,7 +934,7 @@
                     <button class="nav-item menu-toggle" type="button"
                             data-menu="reports" data-permission="ERPReports" aria-expanded="false">
 
-                        <span class="nav-icon">▨</span>
+                        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 16v2m3-5v5m3-7v7"/></svg></span>
                         <span>Reports</span>
                         <span class="menu-arrow">›</span>
 
@@ -1222,7 +1192,7 @@
                     <button class="nav-item menu-toggle" type="button"
                             data-menu="users" aria-expanded="false">
 
-                        <span class="nav-icon">♙</span>
+                        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a7 7 0 0 1 7-7h2a7 7 0 0 1 7 7v2"/></svg></span>
                         <span>Users</span>
                         <span class="menu-arrow">›</span>
 
@@ -1243,7 +1213,7 @@
                     <button class="nav-item menu-toggle" type="button"
                             data-menu="settings" aria-expanded="false">
 
-                        <span class="nav-icon">⚙</span>
+                        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg></span>
                         <span>Settings</span>
                         <span class="menu-arrow">›</span>
 
@@ -1299,6 +1269,7 @@
              MAIN CONTENT
         ====================================== -->
         <main class="main-content" id="mainContent">
+            <nav id="legendBreadcrumb" aria-label="Breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><span id="legendBreadcrumbCurrent" aria-current="page">Overview</span></nav>
 
             <!-- PAGE CONTENT -->
             <!-- PAGE CONTENT -->
@@ -2150,374 +2121,7 @@
             }
         });</script>
 
-    <style>
-        /* Consistent report popover design at every nesting level. */
-        .reports-menu.reports-menu {
-            position: relative;
-            overflow: visible;
-        }
 
-        .reports-menu .report-group {
-            position: relative;
-            width: 100%;
-        }
-
-        .reports-menu .report-parent {
-            display: flex;
-            align-items: center;
-            justify-content: flex-start;
-            width: 100%;
-            text-align: left;
-        }
-
-            .reports-menu .report-parent .report-copy {
-                flex: 1 1 auto;
-                min-width: 0;
-            }
-
-            .reports-menu .report-parent .report-chevron {
-                margin-left: auto;
-                flex: 0 0 auto;
-            }
-
-        .reports-menu .report-submenu {
-            display: none;
-            position: fixed;
-            width: 270px;
-            max-height: min(60vh, 460px);
-            overflow: auto;
-            padding: 6px;
-            background: #10213d;
-            color: #f4f7fc;
-            border: 1px solid #263d60;
-            border-radius: 10px;
-            box-shadow: 0 12px 30px rgba(8,18,35,.32);
-            z-index: 20000;
-        }
-
-        .reports-menu .report-group.open > .report-submenu {
-            display: block;
-        }
-
-        .reports-menu .report-submenu .submenu-item,
-        .reports-menu .report-submenu .report-parent {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            width: 100%;
-            min-height: 36px;
-            margin: 0;
-            padding: 5px 8px;
-            border: 0;
-            border-radius: 6px;
-            background: transparent;
-            color: #f4f7fc;
-            white-space: normal;
-            text-align: left;
-            font-size: 11px;
-            line-height: 1.2;
-            cursor: pointer;
-        }
-
-            .reports-menu .report-submenu .submenu-item:hover,
-            .reports-menu .report-submenu .report-parent:hover,
-            .reports-menu .report-submenu .report-group.open > .report-parent,
-            .reports-menu .report-submenu .report-parent.is-selected {
-                background: #263d60;
-                color: #ffffff;
-            }
-
-        .reports-menu .report-submenu .report-number {
-            flex: 0 0 20px;
-            width: 18px;
-            height: 18px;
-            display: grid;
-            place-items: center;
-            border-radius: 6px;
-            background: #294466;
-            color: #ffffff;
-            font-size: 10px;
-            font-weight: 800;
-        }
-
-        .reports-menu .report-submenu .report-copy {
-            display: flex;
-            flex: 1 1 auto;
-            flex-direction: column;
-            gap: 3px;
-            min-width: 0;
-        }
-
-            .reports-menu .report-submenu .report-copy strong {
-                color: #ffffff;
-                font-size: 11px;
-                font-weight: 700;
-            }
-
-            .reports-menu .report-submenu .report-copy small {
-                color: #b8c7dc;
-                font-size: 9px;
-                line-height: 1.3;
-            }
-
-        .reports-menu .report-submenu .report-chevron {
-            flex: 0 0 auto;
-            color: #c4d2e5;
-            font-size: 16px;
-            margin-left: 4px;
-        }
-
-        .reports-menu .report-submenu .report-divider {
-            height: 1px;
-            margin: 5px 4px;
-            background: #e8edf3;
-        }
-
-        .reports-menu .report-submenu .report-group + .report-group {
-            margin-top: 2px;
-        }
-
-        @media(max-width:760px) {
-            .reports-menu .report-submenu {
-                width: min(270px,calc(100vw - 24px));
-            }
-        }
-
-
-
-        /*
-         * Match every nested report flyout to the sidebar surface.
-         * Keep the menu text-only and use the same gold hover colour as
-         * the other sidebar child links.
-         */
-        .reports-menu .report-submenu {
-            /* Exact dark surface tone sampled from the main workspace panel. */
-            background: #182935 !important;
-            color: #f4f7fc !important;
-            border: 0 !important;
-            border-radius: 0 !important;
-            box-shadow: none !important;
-        }
-
-            .reports-menu .report-submenu .submenu-item,
-            .reports-menu .report-submenu .report-parent {
-                background: transparent !important;
-                color: #f4f7fc !important;
-                border: 0 !important;
-                border-radius: 0 !important;
-                box-shadow: none !important;
-                transition: color .18s ease !important;
-            }
-
-                .reports-menu .report-submenu .submenu-item *,
-                .reports-menu .report-submenu .report-parent * {
-                    color: inherit !important;
-                    transition: color .18s ease !important;
-                }
-
-                .reports-menu .report-submenu .submenu-item:hover,
-                .reports-menu .report-submenu .submenu-item:focus-visible,
-                .reports-menu .report-submenu .report-parent:hover,
-                .reports-menu .report-submenu .report-parent:focus-visible,
-                .reports-menu .report-submenu .report-group.open > .report-parent,
-                .reports-menu .report-submenu .report-parent.is-selected {
-                    background: transparent !important;
-                    color: var(--theme-accent, #e9b83e) !important;
-                    box-shadow: none !important;
-                }
-
-                    .reports-menu .report-submenu .submenu-item:hover *,
-                    .reports-menu .report-submenu .submenu-item:focus-visible *,
-                    .reports-menu .report-submenu .report-parent:hover *,
-                    .reports-menu .report-submenu .report-parent:focus-visible *,
-                    .reports-menu .report-submenu .report-group.open > .report-parent *,
-                    .reports-menu .report-submenu .report-parent.is-selected * {
-                        color: var(--theme-accent, #e9b83e) !important;
-                    }
-
-            /* Match report popups to the actual font used by the existing sidebar menus. */
-            .reports-menu .report-submenu,
-            .reports-menu .report-submenu *,
-            .reports-menu .report-submenu button,
-            .reports-menu .report-submenu strong,
-            .reports-menu .report-submenu small {
-                font-family: var(--backoffice-sidebar-font, inherit) !important;
-            }
-    </style>
-    <script>
-        (() => {
-            // Initialise nested flyout behaviour for every menu that uses the
-            // reports-menu structure (including Edit Inventory's Category menu).
-            const reportMenus = document.querySelectorAll('.reports-menu');
-            if (!reportMenus.length) return;
-
-            reportMenus.forEach(reports => {
-                const sidebarMenuItem = document.querySelector('.sidebar .submenu-item:not(.report-link)');
-                if (sidebarMenuItem) {
-                    const sidebarFont = window.getComputedStyle(sidebarMenuItem).fontFamily;
-                    reports.style.setProperty('--backoffice-sidebar-font', sidebarFont);
-                }
-
-                const descriptions = {
-                    'Customers': '',
-                    'Suppliers': '',
-                    'Inventory': '',
-                    'POS': '',
-                    'Store': '',
-                    'Documents': '',
-                    'Monthly / Periodic': ''
-                };
-
-                // Convert every leaf and every nested category to the same title + description row.
-                reports.querySelectorAll('.report-submenu .submenu-item[data-page]').forEach(button => {
-                    const raw = button.textContent.trim();
-                    const match = raw.match(/^(\d+)\.\s*(.*)$/);
-                    const number = match ? match[1] : null;
-                    const title = match ? match[2] : raw;
-                    const description = button.dataset.description;
-                    button.innerHTML = '';
-                    const copy = document.createElement('span');
-                    copy.className = 'report-copy';
-                    const strong = document.createElement('strong');
-                    strong.textContent = title;
-                    const small = document.createElement('small');
-                    small.textContent = description;
-                    copy.append(strong, small);
-
-                    if (number) {
-                        const badge = document.createElement('span');
-                        badge.className = 'report-number';
-                        badge.textContent = number;
-                        button.append(badge);
-                    }
-
-                    button.append(copy);
-                });
-
-                reports.querySelectorAll('.report-parent').forEach(button => {
-                    const raw = button.childNodes.length ? [...button.childNodes].map(n => n.textContent).join(' ').trim() : button.textContent.trim();
-                    const match = raw.match(/(\d+)\.\s*([^›]+)/);
-                    const number = match ? match[1] : null;
-                    const title = match ? match[2].trim() : raw.replace('›', '').trim();
-                    const description = descriptions[title] || '';
-                    button.innerHTML = '';
-
-                    const copy = document.createElement('span');
-                    copy.className = 'report-copy';
-                    const strong = document.createElement('strong');
-                    strong.textContent = title;
-                    const small = document.createElement('small');
-                    small.textContent = description;
-                    copy.append(strong, small);
-
-                    const arrow = document.createElement('span');
-                    arrow.className = 'report-chevron';
-                    arrow.textContent = '›';
-
-                    if (number) {
-                        const badge = document.createElement('span');
-                        badge.className = 'report-number';
-                        badge.textContent = number;
-                        button.append(badge);
-                    }
-
-                    button.append(copy, arrow);
-                    button.setAttribute('aria-expanded', 'false');
-                });
-
-                const closeDescendants = group => {
-                    group.querySelectorAll('.report-group.open').forEach(child => child.classList.remove('open'));
-                    group.querySelectorAll('.report-parent[aria-expanded="true"]').forEach(button => button.setAttribute('aria-expanded', 'false'));
-                };
-
-                reports.addEventListener('click', event => {
-                    // Selecting a normal (non-nested) report should close any open flyout menus.
-                    const reportItem = event.target.closest('.submenu-item[data-page], .report-link[data-page]');
-                    if (reportItem) {
-                        reports.querySelectorAll('.report-group.open').forEach(group => {
-                            group.classList.remove('open');
-                            closeDescendants(group);
-                        });
-                        reports.querySelectorAll('.report-parent[aria-expanded="true"]').forEach(button => {
-                            button.setAttribute('aria-expanded', 'false');
-                            button.classList.remove('is-selected');
-                        });
-                        return; // Let the existing page-navigation handler process the selected report.
-                    }
-
-                    const parent = event.target.closest('.report-parent');
-                    if (!parent) return;
-                    event.preventDefault();
-                    event.stopPropagation();
-
-                    const group = parent.closest('.report-group');
-                    const wasOpen = group.classList.contains('open');
-
-                    // Clear the previously selected report leaf when navigating to a category.
-                    reports.querySelectorAll('.submenu-item.active, .report-link.active').forEach(item => {
-                        item.classList.remove('active');
-                    });
-
-                    // Close sibling branches; all nested levels use the same popup geometry and styling.
-                    [...group.parentElement.children].forEach(sibling => {
-                        if (sibling !== group && sibling.classList.contains('report-group')) {
-                            sibling.classList.remove('open');
-                            closeDescendants(sibling);
-                            sibling.querySelectorAll(':scope > .report-parent').forEach(button => {
-                                button.classList.remove('is-selected');
-                                button.setAttribute('aria-expanded', 'false');
-                            });
-                        }
-                    });
-
-                    if (wasOpen) {
-                        group.classList.remove('open');
-                        parent.classList.remove('is-selected');
-                        parent.setAttribute('aria-expanded', 'false');
-                        closeDescendants(group);
-                        return;
-                    }
-
-                    group.classList.add('open');
-                    parent.classList.add('is-selected');
-                    parent.setAttribute('aria-expanded', 'true');
-
-                    const popup = group.querySelector(':scope > .report-submenu');
-                    const anchor = parent.getBoundingClientRect();
-                    const popupWidth = Math.min(270, window.innerWidth - 24);
-                    const popupHeight = Math.min(popup.scrollHeight || 300, window.innerHeight - 16);
-
-                    let left = anchor.right + 8;
-                    if (left + popupWidth > window.innerWidth - 8) {
-                        left = Math.max(8, anchor.left - popupWidth - 8);
-                    }
-
-                    let top = anchor.top;
-                    if (top + popupHeight > window.innerHeight - 8) {
-                        top = Math.max(8, window.innerHeight - popupHeight - 8);
-                    }
-                    popup.style.left = left + 'px';
-                    popup.style.top = top + 'px';
-                });
-
-                document.addEventListener('click', event => {
-                    if (!reports.contains(event.target)) {
-                        reports.querySelectorAll('.report-group.open').forEach(group => group.classList.remove('open'));
-                        reports.querySelectorAll('.report-parent[aria-expanded="true"]').forEach(button => button.setAttribute('aria-expanded', 'false'));
-                    }
-                });
-                window.addEventListener('resize', () => {
-                    reports.querySelectorAll('.report-group.open').forEach(group => group.classList.remove('open'));
-                    reports.querySelectorAll('.report-parent[aria-expanded="true"]').forEach(button => button.setAttribute('aria-expanded', 'false'));
-                });
-                document.addEventListener('keydown', event => {
-                    if (event.key === 'Escape') {
-                        reports.querySelectorAll('.report-group.open').forEach(group => group.classList.remove('open'));
-                        reports.querySelectorAll('.report-parent[aria-expanded="true"]').forEach(button => button.setAttribute('aria-expanded', 'false'));
-                    }
-                });
-            });
-        })();</script>
 
 
 
@@ -4530,5 +4134,9 @@
         }
     </style>
 
+    <link rel="stylesheet" href="/css/legend-workspace.css?v=1" media="screen">
+    <script src="/js/legend-workspace.js?v=1" defer></script>
+    <link rel="stylesheet" href="/css/legend-navigation.css?v=1" media="screen">
+    <script src="/js/legend-navigation.js?v=1" defer></script>
 </body>
 </html>

@@ -1252,7 +1252,7 @@
     <div class="page">
         <header class="header">
             <div><div class="eyebrow">BACKOFFICE • CONTROL CENTRE</div><h1>Approval Centre</h1><div class="sub">Review, approve and track requests across your organisation.</div></div>
-            <div class="head-actions"><span class="status-pill">● Approval workflow active</span><button class="btn gold" onclick="openApprovalSetup()">⚙ Approval Setup</button><button class="btn" onclick="showToast('Approval Centre closed.')">✕</button></div>
+            <div class="head-actions" data-legend-toolbar="actions"><span class="status-pill">● Approval workflow active</span><button class="btn gold" onclick="openApprovalSetup()" data-legend-action="secondary">⚙ Approval Setup</button><button class="btn" onclick="showToast('Approval Centre closed.')" data-legend-action="secondary">✕</button></div>
         </header>
         <section class="kpis">
             <div class="kpi"><div class="kpi-top">Pending my approval <span class="dot"></span></div><strong id="kPending">12</strong><small>Requests awaiting your action</small></div>
@@ -1263,13 +1263,13 @@
         </section>
         <div class="layout">
             <main class="panel">
-                <div class="panel-head"><div><h2>Approval Inbox</h2><div class="muted">Select a request to review its details and take action.</div></div><button class="btn" onclick="exportQueue()">⇩ Export queue</button></div>
-                <div class="toolbar">
+                <div class="panel-head" data-legend-toolbar="actions"><div><h2>Approval Inbox</h2><div class="muted">Select a request to review its details and take action.</div></div><button class="btn" onclick="exportQueue()" data-legend-action="export"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span>Export queue</button></div>
+                <div class="toolbar" data-legend-toolbar="actions">
                     <input class="field search" id="search" placeholder="Search request, reference, requester..." oninput="render()">
                     <select class="field" id="typeFilter" onchange="render()"><option value="">All request types</option><optgroup label="Finance & Cashbook"><option>Cashbook Payment</option><option>Supplier Payment</option><option>Customer Receipt</option><option>Journal Entry</option><option>Credit Note</option><option>Refund</option><option>Petty Cash</option><option>Expense Claim</option></optgroup><optgroup label="Service & Repairs"><option value="JOB_CARD">Service Job Card</option></optgroup><optgroup label="Sales & Customers"><option>Sales Order</option><option>Customer</option><option>Price Change</option><option>Discount Override</option></optgroup><optgroup label="Procurement & Inventory"><option>Purchase Order</option><option>Supplier</option><option>GRV</option><option>Stock Adjustment</option><option>Stock Write-off</option><option>Inventory Transfer</option></optgroup><optgroup label="Human Resources"><option>Leave Request</option><option>Overtime</option><option>Payroll Change</option><option>Employee</option><option>Employee Claim</option></optgroup><optgroup label="Administration"><option>Asset Disposal</option><option>Master Data</option></optgroup></select>
                     <select class="field" id="priorityFilter" onchange="render()"><option value="">All priorities</option><option>High</option><option>Normal</option><option>Low</option></select>
                     <select class="field" id="statusFilter" onchange="render()"><option value="Pending">Pending my approval</option><option value="">All statuses</option><option>In Review</option><option>Pending</option><option>Approved</option><option>Rejected</option><option>Returned</option></select>
-                    <button class="btn" onclick="clearFilters()">Reset</button>
+                    <button class="btn" onclick="clearFilters()" data-legend-action="refresh"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 15 4M19 16A8 8 0 0 1 4 12"/></svg></span>Reset</button>
                 </div>
                 <div class="tabs" id="queueTabs">
                     <button class="tab active" data-tab="mine" onclick="setTab('mine',this)">My Inbox <span class="count" id="tabMine">12</span></button>

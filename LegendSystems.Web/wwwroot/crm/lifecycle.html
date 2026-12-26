@@ -27,9 +27,9 @@
                     <span class="p-status"><span class="status-indicator"></span> Customer lifecycle</span>
                 </header>
 
-                <div class="heading-actions lifecycle-heading-actions">
-                    <button class="btn btn-outline" id="exportBtn"><i data-lucide="download"></i> Export</button>
-                    <button class="btn btn-primary" id="addCustomerBtn"><i data-lucide="plus"></i> Add Customer</button>
+                <div class="heading-actions lifecycle-heading-actions" data-legend-toolbar="actions">
+                    <button class="btn btn-outline" id="exportBtn" data-legend-action="export"><i data-lucide="download"></i> Export</button>
+                    <button class="btn btn-primary" id="addCustomerBtn" data-legend-action="add"><i data-lucide="plus"></i> Add Customer</button>
                 </div>
 
                 <section class="filter-bar">
@@ -115,7 +115,7 @@
                 <section class="panel stages-panel">
                     <div class="panel-header stages-header">
                         <div><h2>Lifecycle stages</h2><p>Monitor customer volume and performance by stage</p></div>
-                        <div class="stage-actions"><div class="table-search"><i data-lucide="search"></i><input id="stageSearch" type="search" placeholder="Search stages..." /></div><button class="btn btn-outline btn-small" id="manageStagesBtn"><i data-lucide="sliders-horizontal"></i> Manage stages</button></div>
+                        <div class="stage-actions" data-legend-toolbar="actions"><div class="table-search" data-legend-search="true"><i data-lucide="search"></i><input id="stageSearch" type="search" placeholder="Search stages..." /></div><button class="btn btn-outline btn-small" id="manageStagesBtn" data-legend-action="secondary"><i data-lucide="sliders-horizontal"></i> Manage stages</button></div>
                     </div>
                     <div class="table-wrap">
                         <table>

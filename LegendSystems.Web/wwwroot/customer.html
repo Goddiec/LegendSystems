@@ -2089,21 +2089,21 @@
             <span class="record-status p-status">● Customer record</span>
         </header>
 
-        <div class="toolbar p-toolbar" aria-label="Customer actions">
-            <button class="tool-button p-btn p-close" type="button" data-action="Close"><span class="tool-icon p-icon">×</span><span>Close</span></button>
-            <button class="tool-button p-btn p-add" type="button" data-action="Add"><span class="tool-icon p-icon">＋</span><span>Add</span></button>
-            <button class="tool-button p-btn p-delete" type="button" data-action="Delete"><span class="tool-icon p-icon">▤</span><span>Delete</span></button>
-            <button class="tool-button p-btn p-save" type="button" data-action="Save"><span class="tool-icon p-icon">▣</span><span>Save</span></button>
-            <button class="tool-button p-btn p-reject" type="button" data-action="Reject"><span class="tool-icon p-icon">↶</span><span>Reject</span></button>
+        <div class="toolbar p-toolbar" aria-label="Customer actions" data-legend-toolbar="record">
+            <button class="tool-button p-btn p-close" type="button" data-action="Close" data-legend-action="close"><span class="tool-icon p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></span><span>Close</span></button>
+            <button class="tool-button p-btn p-add" type="button" data-action="Add" data-legend-action="add"><span class="tool-icon p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Add</span></button>
+            <button class="tool-button p-btn p-delete" type="button" data-action="Delete" data-legend-action="delete"><span class="tool-icon p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></span><span>Delete</span></button>
+            <button class="tool-button p-btn p-save" type="button" data-action="Save" data-legend-action="save"><span class="tool-icon p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span><span>Save</span></button>
+            <button class="tool-button p-btn p-reject" type="button" data-action="Reject" data-legend-action="reject"><span class="tool-icon p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 6 6v3"/></svg></span><span>Reject</span></button>
             <span class="toolbar-divider"></span>
-            <button class="tool-button p-btn" type="button" data-action="First"><span class="tool-icon p-icon">|◀</span><span>First</span></button>
-            <button class="tool-button p-btn" type="button" data-action="Previous"><span class="tool-icon p-icon">◀</span><span>Previous</span></button>
-            <button class="tool-button p-btn" type="button" data-action="Next"><span class="tool-icon p-icon">▶</span><span>Next</span></button>
-            <button class="tool-button p-btn" type="button" data-action="Last"><span class="tool-icon p-icon">▶|</span><span>Last</span></button>
+            <button class="tool-button p-btn" type="button" data-action="First" data-legend-action="first"><span class="tool-icon p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v14m12-14-7 7 7 7"/></svg></span><span>First</span></button>
+            <button class="tool-button p-btn" type="button" data-action="Previous" data-legend-action="previous"><span class="tool-icon p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></span><span>Previous</span></button>
+            <button class="tool-button p-btn" type="button" data-action="Next" data-legend-action="next"><span class="tool-icon p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span><span>Next</span></button>
+            <button class="tool-button p-btn" type="button" data-action="Last" data-legend-action="last"><span class="tool-icon p-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5v14M7 5l7 7-7 7"/></svg></span><span>Last</span></button>
             <div class="toolbar-spacer"></div>
-            <div class="search-box p-search customer-lookup-search">
+            <div class="search-box p-search customer-lookup-search" data-legend-search="true">
                 <input type="search" id="customerSearch" placeholder="Search customer number or name..." aria-label="Selected customer code" readonly>
-                <button type="button" id="openCustomerLookup" class="customer-lookup-button" title="Find customer" aria-label="Find customer">⌕</button>
+                <button type="button" id="openCustomerLookup" class="customer-lookup-button" title="Find customer" aria-label="Find customer" data-legend-search-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button>
             </div>
         </div>
 
@@ -2426,5 +2426,6 @@
                 }
     </style>
 
+    <link rel="stylesheet" href="/css/legend-workspace.css?v=1" media="screen">
 </body>
 </html>

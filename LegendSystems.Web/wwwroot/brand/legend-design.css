@@ -1,0 +1,318 @@
+@import url("legend-standard.css?v=2") screen;
+/*
+ * Legend Systems design foundation — screen UI only.
+ * Web and POS ship the same file on separate origins; keep the copies in sync.
+ * Existing theme APIs, form state, semantic colours and printable documents
+ * remain authoritative. Compatibility variables bridge the existing ERP/POS CSS.
+ */
+@media screen {
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(./fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+D, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E37, U+1E3A-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E5B, U+1E5E-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20AB, U+20AD-20AE, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(./fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+D, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+    :root {
+        --legend-primary: #9333EA;
+        --legend-secondary: #7E22CE;
+        --legend-accent: var(--legend-primary);
+        --legend-font: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+        --legend-space-1: 4px;
+        --legend-space-2: 8px;
+        --legend-space-3: 12px;
+        --legend-space-4: 16px;
+        --legend-space-5: 24px;
+        --legend-radius-control: 8px;
+        --legend-radius-card: 14px;
+        --legend-radius-dialog: 18px;
+        --legend-control-height: 36px;
+        --legend-success: #16865a;
+        --legend-warning: #b45309;
+        --legend-danger: #c0263b;
+        --legend-info: #2563eb;
+    }
+    :root, :root[data-theme="dark"], :root[data-pos-theme="dark"] {
+        --legend-bg: #000000;
+        --legend-surface: #080808;
+        --legend-raised: #101010;
+        --legend-soft: #101010;
+        --legend-input: #0D0D0D;
+        --legend-text: #F5F5F5;
+        --legend-text-secondary: #A1A1AA;
+        --legend-muted: #A1A1AA;
+        --legend-border: #262626;
+        --legend-border-subtle: #262626;
+        --legend-hover: #191919;
+        --legend-selected: #241033;
+        --legend-selected-text: #e9d5ff;
+        --legend-link: #c084fc;
+        --legend-focus: #c084fc;
+        --legend-shadow: 0 4px 18px rgb(0 0 0 / 18%);
+        --legend-dialog-shadow: 0 20px 60px rgb(0 0 0 / 45%);
+        --legend-disabled: #101010;
+        --legend-success: #22C55E;
+        --legend-danger: #EF4444;
+        --legend-warning: #fbbf24;
+        --legend-info: #93c5fd;
+        --legend-chrome: #000000;
+    }
+    :root[data-theme="light"], :root[data-pos-theme="light"] {
+        --legend-bg: #F7F7FA;
+        --legend-chrome: var(--legend-surface);
+        --legend-surface: #FFFFFF;
+        --legend-raised: #faf9fc;
+        --legend-soft: #f0eef5;
+        --legend-input: #FFFFFF;
+        --legend-text: #18181b;
+        --legend-text-secondary: #3f3f46;
+        --legend-muted: #64646e;
+        --legend-border: #d7d5df;
+        --legend-border-subtle: #e9e7ef;
+        --legend-hover: #f5effc;
+        --legend-selected: #f3e8ff;
+        --legend-selected-text: #6b21a8;
+        --legend-link: #7e22ce;
+        --legend-focus: #7e22ce;
+        --legend-shadow: 0 3px 14px rgb(39 29 59 / 5%);
+        --legend-dialog-shadow: 0 20px 60px rgb(39 29 59 / 17%);
+        --legend-disabled: #efedf2;
+    }
+    /* Map only presentation tokens. Business status and accounting colours are separate. */
+    html:root, html:root[data-theme], html:root[data-pos-theme] {
+        --erp-font: var(--legend-font);
+        --erp-bg: var(--legend-bg);
+        --erp-bg-deep: var(--legend-bg);
+        --erp-header: var(--legend-chrome);
+        --erp-sidebar: var(--legend-chrome);
+        --erp-surface: var(--legend-surface);
+        --erp-surface-raised: var(--legend-raised);
+        --erp-surface-soft: var(--legend-soft);
+        --erp-input: var(--legend-input);
+        --erp-border: var(--legend-border);
+        --erp-border-soft: var(--legend-border-subtle);
+        --erp-text: var(--legend-text);
+        --erp-text-soft: var(--legend-text-secondary);
+        --erp-muted: var(--legend-muted);
+        --erp-placeholder: var(--legend-muted);
+        --erp-primary: var(--legend-primary);
+        --erp-primary-hover: var(--legend-secondary);
+        --erp-primary-active: #6b21a8;
+        --erp-secondary: var(--legend-raised);
+        --erp-secondary-hover: var(--legend-hover);
+        --erp-accent: var(--legend-primary);
+        --erp-focus: var(--legend-focus);
+        --erp-row-alternate: var(--legend-raised);
+        --erp-row-hover: var(--legend-hover);
+        --erp-row-selected: var(--legend-selected);
+        --erp-row-selected-text: var(--legend-selected-text);
+        --erp-selected-surface: var(--legend-selected);
+        --erp-selected-text: var(--legend-selected-text);
+        --erp-selected-border: var(--legend-primary);
+        --erp-hover-surface: var(--legend-hover);
+        --erp-hover-text: var(--legend-text);
+        --erp-hover-border: var(--legend-border);
+        --erp-lookup-surface: var(--legend-raised);
+        --erp-lookup-text: var(--legend-text);
+        --erp-lookup-border: var(--legend-border);
+        --erp-disabled-surface: var(--legend-disabled);
+        --erp-disabled-text: var(--legend-muted);
+        --erp-disabled-border: var(--legend-border);
+        --erp-scroll-thumb: var(--legend-border);
+        --erp-chart-grid: var(--legend-border-subtle);
+        --erp-modal-shadow: var(--legend-dialog-shadow);
+        --erp-radius-sm: var(--legend-radius-control);
+        --erp-radius-md: var(--legend-radius-card);
+        --erp-radius-lg: var(--legend-radius-dialog);
+        --erp-modal-border-radius: var(--legend-radius-dialog);
+        --erp-control-height: var(--legend-control-height);
+        --erp-nav-background: var(--legend-chrome);
+        --erp-nav-surface: var(--legend-raised);
+        --erp-nav-hover: var(--legend-hover);
+        --erp-nav-border: var(--legend-border-subtle);
+        --erp-nav-text: var(--legend-text);
+        --erp-nav-muted: var(--legend-muted);
+        --erp-nav-active: var(--legend-primary);
+        --erp-nav-shadow: var(--legend-dialog-shadow);
+        --theme-accent: var(--legend-primary);
+        --gold: var(--legend-primary);
+        --gold-light: var(--legend-selected);
+        --navy: var(--legend-surface);
+        --navy-light: var(--legend-raised);
+        --navy-hover: var(--legend-hover);
+        --border-strong: var(--legend-border);
+        --background: var(--legend-bg);
+        --bg: var(--legend-bg);
+        --page: var(--legend-bg);
+        --surface: var(--legend-surface);
+        --panel: var(--legend-surface);
+        --card: var(--legend-surface);
+        --line: var(--legend-border);
+        --border: var(--legend-border);
+        --text: var(--legend-text);
+        --muted: var(--legend-muted);
+        --pos-header-bg: var(--legend-chrome);
+        --pos-header-text: var(--legend-text);
+        --pos-header-muted: var(--legend-muted);
+        --pos-header-control: var(--legend-raised);
+        --pos-header-border: var(--legend-border);
+    }
+    html:root[data-pos-theme="light"], html:root[data-pos-theme="dark"] {
+        --pos-page: var(--legend-bg);
+        --pos-surface: var(--legend-surface);
+        --pos-soft: var(--legend-soft);
+        --pos-alternate: var(--legend-raised);
+        --pos-ink: var(--legend-text);
+        --pos-muted: var(--legend-muted);
+        --pos-border: var(--legend-border);
+        --pos-control-border: var(--legend-border);
+        --pos-hover: var(--legend-hover);
+        --pos-selected: var(--legend-selected);
+        --pos-disabled: var(--legend-disabled);
+        --pos-blue-ink: var(--legend-link);
+        --bg: var(--legend-bg);
+        --panel: var(--legend-surface);
+        --panel2: var(--legend-soft);
+        --border: var(--legend-border);
+        --line: var(--legend-border);
+        --text: var(--legend-text);
+        --muted: var(--legend-muted);
+    }
+    html[data-theme] body.legend-standalone {
+        --bg: var(--legend-bg);
+        --panel: var(--legend-surface);
+        --line: var(--legend-border);
+        --border: var(--legend-border);
+        --text: var(--legend-text);
+        --muted: var(--legend-muted);
+        --gold: var(--legend-primary);
+        --navy: var(--legend-secondary);
+        --control: var(--legend-raised);
+        --thead: var(--legend-soft);
+        --hover: var(--legend-hover);
+        color: var(--legend-text) !important;
+        background: var(--legend-bg) !important;
+    }
+    html body.legend-standalone :is(button.primary,button.gold,.tabs button.active) {
+        background: var(--legend-secondary) !important;
+        color: #fff !important;
+        border-color: var(--legend-secondary) !important;
+    }
+    html body.legend-standalone :is(header,.panel-title) {
+        background: var(--legend-surface) !important;
+        color: var(--legend-text) !important;
+        border-color: var(--legend-border-subtle) !important;
+    }
+    html body.legend-standalone :is(header,.panel-title) :is(h1,h2,h3,strong,b,small,label) {
+        color: var(--legend-text) !important;
+    }
+    html body {
+        font-family: var(--legend-font) !important;
+        background-color: var(--legend-bg);
+    }
+    button, input, select, textarea { font-family: inherit; }
+    :where(button, input[type=button], input[type=submit], .btn, .action, .actionBtn) {
+        border-radius: var(--legend-radius-control);
+        font-weight: 600;
+    }
+    :where(input, select, textarea, button, a, [tabindex]):focus-visible {
+        outline: 2px solid var(--legend-focus) !important;
+        outline-offset: 2px;
+    }
+    :where(input[type=checkbox], input[type=radio], input[type=range]) {
+        accent-color: var(--legend-primary);
+    }
+    /* No global pointer-events/display rules: disabled/hidden state is business-owned. */
+    html :is(button, input, select, textarea):disabled {
+        cursor: not-allowed;
+    }
+    :where(h1, h2, h3, .page-title, .section-title) {
+        letter-spacing: -.025em;
+    }
+    :where(.card, .panel, .content-card, .dashboard-card, .kpi-card, .metric-card,
+        .stat-card, .report-card, .settings-section, .form-section, .widget) {
+        border-radius: var(--legend-radius-card);
+        border-color: var(--legend-border-subtle);
+    }
+    html :is(.card,.dashboard-card,.kpi-card,.stat-card,.metric-card,.report-card) {
+        box-shadow: var(--legend-shadow);
+    }
+    html :is(.table-wrap,.table-container,.table-responsive,.grid-wrap,.p-table-wrap) {
+        max-width: 100%;
+        border-color: var(--legend-border);
+        border-radius: var(--legend-radius-control);
+    }
+    :where(.table-wrap,.table-container,.table-responsive,.grid-wrap,.p-table-wrap) {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+    }
+    html :is(.erp-modal,.app-dialog,.lookup-modal,.modal-card,.modal-content,.dialog-content) {
+        border-radius: var(--legend-radius-dialog);
+        border-color: var(--legend-border);
+        box-shadow: var(--legend-dialog-shadow);
+    }
+    html :is(.modal-header,.modal-head,.dialog-header,.modal-titlebar,.product-link-head) {
+        border-color: var(--legend-border-subtle);
+    }
+    html :is(.tab.active,.tab-btn.active,.tab-button.active,.nav-tabs .nav-link.active) {
+        color: var(--legend-selected-text) !important;
+        background-color: var(--legend-selected) !important;
+        border-color: var(--legend-primary) !important;
+    }
+    html :is(.pagination button,.page-btn)[aria-current="page"],
+    html :is(.pagination button,.page-btn).active {
+        background-color: var(--legend-selected) !important;
+        color: var(--legend-selected-text) !important;
+        border-color: var(--legend-primary) !important;
+    }
+    html :is(.iqora-login-brand,.legend-login-brand,.auth-brand) {
+        color: #fafafa !important;
+        background: radial-gradient(ellipse at 15% 85%, #4c1d95 0%, transparent 56%),
+                    radial-gradient(ellipse at 100% 0%, #581c87 0%, transparent 58%), #18181b !important;
+    }
+    html :is(.auth-brand,.iqora-login-brand,.legend-login-brand) :is(p,.iqora-product,.iqora-name) {
+        color: #fafafa !important;
+    }
+    html :is(.auth-brand,.iqora-login-brand,.legend-login-brand) .iqora-name > span {
+        color: #d8b4fe !important;
+    }
+    html .auth-shell {
+        box-shadow: var(--legend-dialog-shadow);
+        border-radius: 22px;
+        border-color: var(--legend-border-subtle);
+    }
+    html .auth-brand :is(.brand,.eyebrow) { color: #d8b4fe !important; }
+    html .auth-panel .eyebrow { color: var(--legend-link) !important; }
+    html .auth-panel { background: var(--legend-surface) !important; }
+    html .auth-form { color: var(--legend-text); }
+    html .auth-form :is(h1,h2) { letter-spacing: -.035em; }
+    html .auth-form :is(input:not([type=checkbox]), select) {
+        border-radius: var(--legend-radius-control) !important;
+    }
+    html .auth-form :is(button[type=submit],.primary-action):not(:disabled) {
+        background: var(--legend-secondary) !important;
+        color: white !important;
+    }
+    html .auth-form button[type=submit]:hover:not(:disabled) { background: #6b21a8 !important; }
+    html :is(.posHeader,.erp-shell-header,.erp-shell-sidebar) {
+        color-scheme: inherit;
+    }
+    html .posHeader { color: var(--legend-text); background: var(--legend-surface); }
+    html .posHeader .iqora-name { color: var(--legend-text) !important; }
+    html :is(.sumCard,.sale,.catalog-browser) { border-radius: var(--legend-radius-card); }
+    html .sumCard.total { background: var(--legend-selected) !important; color: var(--legend-selected-text) !important; }
+    html .sumCard.total :is(span,strong) { color: var(--legend-selected-text) !important; }
+    html .actionBtn.primary { background: var(--legend-secondary) !important; color: white !important; }
+    @media (prefers-reduced-motion: reduce) {
+        :where(button,a,input,select,textarea) { transition: none !important; }
+    }
+}

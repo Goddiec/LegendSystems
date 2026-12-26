@@ -1505,20 +1505,20 @@
             <span class="p-status">● User account</span>
         </header>
 
-        <div class="p-toolbar" aria-label="User account actions">
-            <button class="p-btn p-close" id="closeBtn"><span class="p-icon">×</span>Close</button>
-            <button class="p-btn p-add" id="addBtn"><span class="p-icon">＋</span>Add</button>
-            <button class="p-btn p-delete" id="deleteBtn"><span class="p-icon">▤</span>Delete</button>
-            <button class="p-btn p-save" id="saveBtn"><span class="p-icon">▣</span>Save</button>
-            <button class="p-btn p-reject" id="rejectBtn"><span class="p-icon">↶</span>Reject</button>
-            <button class="p-btn" id="fingerprintBtn"><span class="p-icon">◎</span>Fingerprint</button>
-            <button class="p-btn" id="firstBtn">|◀ First</button>
-            <button class="p-btn" id="prevBtn">◀ Prev</button>
-            <button class="p-btn" id="nextBtn">▶ Next</button>
-            <button class="p-btn" id="lastBtn">▶| Last</button>
-            <div class="p-search" role="search">
+        <div class="p-toolbar" aria-label="User account actions" data-legend-toolbar="record">
+            <button class="p-btn p-close" id="closeBtn" data-legend-action="close"><span class="p-icon" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></span>Close</button>
+            <button class="p-btn p-add" id="addBtn" data-legend-action="add"><span class="p-icon" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Add</button>
+            <button class="p-btn p-delete" id="deleteBtn" data-legend-action="delete"><span class="p-icon" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></span>Delete</button>
+            <button class="p-btn p-save" id="saveBtn" data-legend-action="save"><span class="p-icon" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Save</button>
+            <button class="p-btn p-reject" id="rejectBtn" data-legend-action="reject"><span class="p-icon" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 6 6v3"/></svg></span>Reject</button>
+            <button class="p-btn" id="fingerprintBtn" data-legend-action="secondary"><span class="p-icon">◎</span>Fingerprint</button>
+            <button class="p-btn" id="firstBtn" data-legend-action="first"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v14m12-14-7 7 7 7"/></svg></span>First</button>
+            <button class="p-btn" id="prevBtn" data-legend-action="previous"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></span>Prev</button>
+            <button class="p-btn" id="nextBtn" data-legend-action="next"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>Next</button>
+            <button class="p-btn" id="lastBtn" data-legend-action="last"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5v14M7 5l7 7-7 7"/></svg></span>Last</button>
+            <div class="p-search" role="search" data-legend-search="true">
                 <input id="userSearch" type="search" aria-label="Search users" placeholder="Search user code, username or name...">
-                <button type="button" id="openUserListingBtn" class="user-search-button" title="Open user listing" aria-label="Open user listing">⌕</button>
+                <button type="button" id="openUserListingBtn" class="user-search-button" title="Open user listing" aria-label="Open user listing" data-legend-search-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></button>
             </div>
         </div>
 

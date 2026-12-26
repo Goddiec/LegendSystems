@@ -1,5 +1,4 @@
 /* Legend Systems Treasury appearance. Presentation only. */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 html, body {
     font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
@@ -29,8 +28,8 @@ html, body {
 }
 
 html[data-theme="dark"] body {
-    background: #18181B !important;
-    color: #F4F4F5 !important;
+    background: var(--legend-bg) !important;
+    color: var(--legend-text) !important;
 }
 
 html[data-theme="dark"] .kpi,
@@ -39,26 +38,26 @@ html[data-theme="dark"] table,
 html[data-theme="dark"] td,
 html[data-theme="dark"] .filter select,
 html[data-theme="dark"] .panel-title select {
-    background: #27272A !important;
-    color: #F4F4F5 !important;
-    border-color: #3F3F46 !important;
+    background: var(--legend-surface) !important;
+    color: var(--legend-text) !important;
+    border-color: var(--legend-border) !important;
 }
 
 html[data-theme="dark"] th {
-    background: #3F3F46 !important;
-    color: #F4F4F5 !important;
-    border-color: #52525B !important;
+    background: var(--legend-soft) !important;
+    color: var(--legend-text) !important;
+    border-color: var(--legend-border) !important;
 }
 
 html[data-theme="dark"] .value,
 html[data-theme="dark"] .kpi label,
 html[data-theme="dark"] .ico {
-    color: #F4F4F5 !important;
+    color: var(--legend-text) !important;
 }
 
 html[data-theme="dark"] .foot,
 html[data-theme="dark"] .kpi .foot {
-    color: #A1A1AA !important;
+    color: var(--legend-muted) !important;
 }
 
 html[data-theme="dark"] .alert {
@@ -67,13 +66,13 @@ html[data-theme="dark"] .alert {
 }
 
 html[data-theme="light"] body {
-    background: #F4F4F5 !important;
-    color: #18181B !important;
+    background: var(--legend-bg) !important;
+    color: var(--legend-text) !important;
 }
 
 html[data-theme="light"] .kpi,
 html[data-theme="light"] .panel {
-    background: #FFFFFF !important;
-    color: #18181B !important;
-    border-color: #E4E4E7 !important;
+    background: var(--legend-surface) !important;
+    color: var(--legend-text) !important;
+    border-color: var(--legend-border-subtle) !important;
 }

@@ -869,7 +869,7 @@
                             <div class="pf-field"><label for="department">Department</label><input id="department" name="department" placeholder="Department"></div>
                         </div>
                         <div class="pf-message" id="profileMessage" role="status"></div>
-                        <div class="pf-actions"><button class="pf-btn" type="reset">Discard changes</button><button class="pf-btn primary" type="submit">Save profile</button></div>
+                        <div class="pf-actions" data-legend-toolbar="actions"><button class="pf-btn" type="reset" data-legend-action="close"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></span>Discard changes</button><button class="pf-btn primary" type="submit" data-legend-action="save"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Save profile</button></div>
                     </section>
                     <section class="pf-panel" id="tab-work">
                         <h3 class="pf-section-title">Work information</h3><p class="pf-section-sub">Your assigned role and company access details.</p>
@@ -896,8 +896,8 @@
                         </div>
                         <div class="pf-message" id="preferencesMessage" role="status"></div>
 
-                        <div class="pf-actions">
-                            <button class="pf-btn primary" type="button" id="savePreferences">
+                        <div class="pf-actions" data-legend-toolbar="actions">
+                            <button class="pf-btn primary" type="button" id="savePreferences" data-legend-action="save"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>
                                 Save preferences
                             </button>
                         </div>
@@ -911,7 +911,7 @@
                             <div><label><input type="checkbox" data-preference="shareBirthday" disabled> Share my birthday with colleagues in assigned stores</label></div>
                             <div><label><input type="checkbox" data-preference="shareWorkAnniversary" disabled> Share my work anniversary with colleagues in assigned stores</label></div>
                             <div class="pf-message" id="celebrationPreferenceStatus" role="status"></div>
-                            <div class="pf-actions"><button class="pf-btn primary" type="button" id="saveCelebrationPreferences" disabled>Save celebration preferences</button></div>
+                            <div class="pf-actions" data-legend-toolbar="actions"><button class="pf-btn primary" type="button" id="saveCelebrationPreferences" disabled data-legend-action="save"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Save celebration preferences</button></div>
                         </fieldset>
                     </section>
                 </form>

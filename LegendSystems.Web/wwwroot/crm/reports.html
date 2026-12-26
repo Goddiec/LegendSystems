@@ -15,16 +15,16 @@
 <main class="page">
   <header class="page-header">
     <div><div class="eyebrow">CUSTOMER RELATIONSHIP MANAGEMENT</div><h1>CRM Reports</h1><p class="subtitle">Analyse customer relationships, sales performance, engagement and retention across your business.</p></div>
-    <div class="header-actions"><button class="btn btn-secondary" id="exportBtn">Export report</button><button class="btn btn-primary" id="createReportBtn">＋ Create report</button></div>
+    <div class="header-actions" data-legend-toolbar="actions"><button class="btn btn-secondary" id="exportBtn" data-legend-action="export"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span>Export report</button><button class="btn btn-primary" id="createReportBtn" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Create report</button></div>
   </header>
 
   <section class="filter-panel">
     <div class="filter-title"><div><h2>Report filters</h2><p>Choose the reporting period and business scope.</p></div><button class="text-btn" id="resetFilters">Reset filters</button></div>
-    <div class="filters">
+    <div class="filters" data-legend-toolbar="actions">
       <label>Date range<select id="dateRange"><option value="30">Last 30 days</option><option value="7">Last 7 days</option><option value="90">Last 90 days</option><option value="365">This year</option></select></label>
       <label>Store<select id="storeFilter"><option value="">All stores</option><option>Store 001</option><option>Store 002</option><option>Store 003</option></select></label>
       <label>Report category<select id="categoryFilter"><option value="">All categories</option><option>Sales &amp; pipeline</option><option>Customer engagement</option><option>Marketing</option><option>Customer service</option><option>Retention &amp; loyalty</option></select></label>
-      <button class="btn btn-primary apply-btn" id="applyFilters">Apply filters</button>
+      <button class="btn btn-primary apply-btn" id="applyFilters" data-legend-action="check"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>Apply filters</button>
     </div>
   </section>
 

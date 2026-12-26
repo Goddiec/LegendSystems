@@ -1912,13 +1912,13 @@
                 <input id="batchReference" placeholder="Batch reference / description">
                 <input id="totalValue" class="total" readonly value="R0.00" aria-label="Total value">
             </div>
-            <footer class="footer">
-                <button class="tool primary" id="postBatchButton" onclick="postBatch()"><span class="ico">↑</span>Post Batch</button>
-                <button class="tool danger" onclick="deleteSelected()"><span class="ico">−</span>Delete [Del]</button>
-                <button class="tool accent" onclick="settings()"><span class="ico">⚙</span>Settings [F3]</button>
-                <button class="tool accent" onclick="printBatch()"><span class="ico">▤</span>Print Batch [F6]</button>
+            <footer class="footer" data-legend-toolbar="transaction">
+                <button class="tool primary" id="postBatchButton" onclick="postBatch()" data-legend-action="save"><span class="ico" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Post Batch</button>
+                <button class="tool danger" onclick="deleteSelected()" data-legend-action="delete"><span class="ico" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></span>Delete [Del]</button>
+                <button class="tool accent" onclick="settings()" data-legend-action="settings"><span class="ico" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--legend-raised)"/><circle cx="15" cy="12" r="2" fill="var(--legend-raised)"/><circle cx="8" cy="17" r="2" fill="var(--legend-raised)"/></svg></span>Settings [F3]</button>
+                <button class="tool accent" onclick="printBatch()" data-legend-action="print"><span class="ico" data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></span>Print Batch [F6]</button>
                 <span class="hint" id="status">Ready for stock adjustments</span>
-                <button class="tool danger cancel" onclick="clearBatch()">Cancel [Esc]</button>
+                <button class="tool danger cancel" onclick="clearBatch()" data-legend-action="close"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></span>Cancel [Esc]</button>
             </footer>
         </section>
     </main>

@@ -967,14 +967,14 @@
                 <div class="metric"><span>Difference</span><strong id="difference">0.00</strong></div>
             </section>
 
-            <footer class="footer">
-                <button class="btn green" id="updateAllBtn" type="button" onclick="updateAllJournalBatches()">Update Batch</button>
-                <button class="btn" type="button" onclick="clearEntry()">Clear Entry</button>
-                <button class="btn red" type="button" onclick="deleteLine()">Delete [Del]</button>
-                <button class="btn purple" type="button" onclick="showSettings()">Settings [F3]</button>
-                <button class="btn purple" type="button" onclick="window.print()">Print Batch [F4]</button>
+            <footer class="footer" data-legend-toolbar="transaction">
+                <button class="btn green" id="updateAllBtn" type="button" onclick="updateAllJournalBatches()" data-legend-action="save"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Update Batch</button>
+                <button class="btn" type="button" onclick="clearEntry()" data-legend-action="close"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></span>Clear Entry</button>
+                <button class="btn red" type="button" onclick="deleteLine()" data-legend-action="delete"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></span>Delete [Del]</button>
+                <button class="btn purple" type="button" onclick="showSettings()" data-legend-action="settings"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--legend-raised)"/><circle cx="15" cy="12" r="2" fill="var(--legend-raised)"/><circle cx="8" cy="17" r="2" fill="var(--legend-raised)"/></svg></span>Settings [F3]</button>
+                <button class="btn purple" type="button" onclick="window.print()" data-legend-action="print"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></span>Print Batch [F4]</button>
                 <span class="status" id="status">Ready for journal entry</span>
-                <button class="btn red save" type="button" onclick="saveAndClose()">Save and Close [Esc]</button>
+                <button class="btn red save" type="button" onclick="saveAndClose()" data-legend-action="save"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Save and Close [Esc]</button>
             </footer>
         </main>
     </div>
