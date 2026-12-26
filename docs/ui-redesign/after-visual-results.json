@@ -1,0 +1,1458 @@
+[
+  {
+    "page": "index.html",
+    "theme": "light",
+    "viewport": [
+      1024,
+      768
+    ],
+    "width": 1024,
+    "height": 768,
+    "docWidth": 1024,
+    "docHeight": 768,
+    "controls": 173
+  },
+  {
+    "page": "index.html",
+    "theme": "light",
+    "viewport": [
+      1280,
+      720
+    ],
+    "width": 1280,
+    "height": 720,
+    "docWidth": 1280,
+    "docHeight": 720,
+    "controls": 173
+  },
+  {
+    "page": "index.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 173
+  },
+  {
+    "page": "index.html",
+    "theme": "light",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 1920,
+    "height": 1080,
+    "docWidth": 1920,
+    "docHeight": 1080,
+    "controls": 173
+  },
+  {
+    "page": "index.html",
+    "theme": "light",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "width": 2560,
+    "height": 1440,
+    "docWidth": 2560,
+    "docHeight": 1440,
+    "controls": 173
+  },
+  {
+    "page": "index.html",
+    "theme": "light",
+    "viewport": [
+      768,
+      1024
+    ],
+    "width": 768,
+    "height": 1024,
+    "docWidth": 768,
+    "docHeight": 1024,
+    "controls": 173
+  },
+  {
+    "page": "index.html",
+    "theme": "light",
+    "viewport": [
+      390,
+      844
+    ],
+    "width": 390,
+    "height": 844,
+    "docWidth": 390,
+    "docHeight": 844,
+    "controls": 173
+  },
+  {
+    "page": "product.html",
+    "theme": "light",
+    "viewport": [
+      1024,
+      768
+    ],
+    "width": 1024,
+    "height": 768,
+    "docWidth": 1024,
+    "docHeight": 768,
+    "controls": 131
+  },
+  {
+    "page": "product.html",
+    "theme": "light",
+    "viewport": [
+      1280,
+      720
+    ],
+    "width": 1280,
+    "height": 720,
+    "docWidth": 1280,
+    "docHeight": 720,
+    "controls": 131
+  },
+  {
+    "page": "product.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 131
+  },
+  {
+    "page": "product.html",
+    "theme": "light",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 1920,
+    "height": 1080,
+    "docWidth": 1920,
+    "docHeight": 1080,
+    "controls": 131
+  },
+  {
+    "page": "product.html",
+    "theme": "light",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "width": 2560,
+    "height": 1440,
+    "docWidth": 2560,
+    "docHeight": 1440,
+    "controls": 131
+  },
+  {
+    "page": "product.html",
+    "theme": "light",
+    "viewport": [
+      768,
+      1024
+    ],
+    "width": 768,
+    "height": 1024,
+    "docWidth": 768,
+    "docHeight": 1024,
+    "controls": 131
+  },
+  {
+    "page": "product.html",
+    "theme": "light",
+    "viewport": [
+      390,
+      844
+    ],
+    "width": 390,
+    "height": 844,
+    "docWidth": 390,
+    "docHeight": 844,
+    "controls": 131
+  },
+  {
+    "page": "customer.html",
+    "theme": "light",
+    "viewport": [
+      1024,
+      768
+    ],
+    "width": 1024,
+    "height": 768,
+    "docWidth": 1024,
+    "docHeight": 768,
+    "controls": 98
+  },
+  {
+    "page": "customer.html",
+    "theme": "light",
+    "viewport": [
+      1280,
+      720
+    ],
+    "width": 1280,
+    "height": 720,
+    "docWidth": 1280,
+    "docHeight": 720,
+    "controls": 98
+  },
+  {
+    "page": "customer.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 98
+  },
+  {
+    "page": "customer.html",
+    "theme": "light",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 1920,
+    "height": 1080,
+    "docWidth": 1920,
+    "docHeight": 1080,
+    "controls": 98
+  },
+  {
+    "page": "customer.html",
+    "theme": "light",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "width": 2560,
+    "height": 1440,
+    "docWidth": 2560,
+    "docHeight": 1440,
+    "controls": 98
+  },
+  {
+    "page": "customer.html",
+    "theme": "light",
+    "viewport": [
+      768,
+      1024
+    ],
+    "width": 768,
+    "height": 1024,
+    "docWidth": 768,
+    "docHeight": 1024,
+    "controls": 98
+  },
+  {
+    "page": "customer.html",
+    "theme": "light",
+    "viewport": [
+      390,
+      844
+    ],
+    "width": 390,
+    "height": 844,
+    "docWidth": 390,
+    "docHeight": 844,
+    "controls": 98
+  },
+  {
+    "page": "processcustomer.html",
+    "theme": "light",
+    "viewport": [
+      1024,
+      768
+    ],
+    "width": 1024,
+    "height": 768,
+    "docWidth": 1024,
+    "docHeight": 932,
+    "controls": 52
+  },
+  {
+    "page": "processcustomer.html",
+    "theme": "light",
+    "viewport": [
+      1280,
+      720
+    ],
+    "width": 1280,
+    "height": 720,
+    "docWidth": 1280,
+    "docHeight": 720,
+    "controls": 52
+  },
+  {
+    "page": "processcustomer.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 52
+  },
+  {
+    "page": "processcustomer.html",
+    "theme": "light",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 1920,
+    "height": 1080,
+    "docWidth": 1920,
+    "docHeight": 1080,
+    "controls": 52
+  },
+  {
+    "page": "processcustomer.html",
+    "theme": "light",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "width": 2560,
+    "height": 1440,
+    "docWidth": 2560,
+    "docHeight": 1440,
+    "controls": 52
+  },
+  {
+    "page": "processcustomer.html",
+    "theme": "light",
+    "viewport": [
+      768,
+      1024
+    ],
+    "width": 768,
+    "height": 1024,
+    "docWidth": 768,
+    "docHeight": 1024,
+    "controls": 52
+  },
+  {
+    "page": "processcustomer.html",
+    "theme": "light",
+    "viewport": [
+      390,
+      844
+    ],
+    "width": 390,
+    "height": 844,
+    "docWidth": 390,
+    "docHeight": 1719,
+    "controls": 52
+  },
+  {
+    "page": "processsupplier.html",
+    "theme": "light",
+    "viewport": [
+      1024,
+      768
+    ],
+    "width": 1024,
+    "height": 768,
+    "docWidth": 1024,
+    "docHeight": 932,
+    "controls": 53
+  },
+  {
+    "page": "processsupplier.html",
+    "theme": "light",
+    "viewport": [
+      1280,
+      720
+    ],
+    "width": 1280,
+    "height": 720,
+    "docWidth": 1280,
+    "docHeight": 720,
+    "controls": 53
+  },
+  {
+    "page": "processsupplier.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 53
+  },
+  {
+    "page": "processsupplier.html",
+    "theme": "light",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 1920,
+    "height": 1080,
+    "docWidth": 1920,
+    "docHeight": 1080,
+    "controls": 53
+  },
+  {
+    "page": "processsupplier.html",
+    "theme": "light",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "width": 2560,
+    "height": 1440,
+    "docWidth": 2560,
+    "docHeight": 1440,
+    "controls": 53
+  },
+  {
+    "page": "processsupplier.html",
+    "theme": "light",
+    "viewport": [
+      768,
+      1024
+    ],
+    "width": 768,
+    "height": 1024,
+    "docWidth": 768,
+    "docHeight": 1024,
+    "controls": 53
+  },
+  {
+    "page": "processsupplier.html",
+    "theme": "light",
+    "viewport": [
+      390,
+      844
+    ],
+    "width": 390,
+    "height": 844,
+    "docWidth": 390,
+    "docHeight": 1606,
+    "controls": 53
+  },
+  {
+    "page": "central-login.html",
+    "theme": "light",
+    "viewport": [
+      1024,
+      768
+    ],
+    "width": 1024,
+    "height": 768,
+    "docWidth": 1024,
+    "docHeight": 768,
+    "controls": 5
+  },
+  {
+    "page": "central-login.html",
+    "theme": "light",
+    "viewport": [
+      1280,
+      720
+    ],
+    "width": 1280,
+    "height": 720,
+    "docWidth": 1280,
+    "docHeight": 720,
+    "controls": 5
+  },
+  {
+    "page": "central-login.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 5
+  },
+  {
+    "page": "central-login.html",
+    "theme": "light",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 1920,
+    "height": 1080,
+    "docWidth": 1920,
+    "docHeight": 1080,
+    "controls": 5
+  },
+  {
+    "page": "central-login.html",
+    "theme": "light",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "width": 2560,
+    "height": 1440,
+    "docWidth": 2560,
+    "docHeight": 1440,
+    "controls": 5
+  },
+  {
+    "page": "central-login.html",
+    "theme": "light",
+    "viewport": [
+      768,
+      1024
+    ],
+    "width": 768,
+    "height": 1024,
+    "docWidth": 768,
+    "docHeight": 1024,
+    "controls": 5
+  },
+  {
+    "page": "central-login.html",
+    "theme": "light",
+    "viewport": [
+      390,
+      844
+    ],
+    "width": 390,
+    "height": 844,
+    "docWidth": 390,
+    "docHeight": 844,
+    "controls": 5
+  },
+  {
+    "page": "POS/index.html",
+    "theme": "light",
+    "viewport": [
+      1024,
+      768
+    ],
+    "width": 1024,
+    "height": 768,
+    "docWidth": 1024,
+    "docHeight": 768,
+    "controls": 50
+  },
+  {
+    "page": "POS/index.html",
+    "theme": "light",
+    "viewport": [
+      1280,
+      720
+    ],
+    "width": 1280,
+    "height": 720,
+    "docWidth": 1280,
+    "docHeight": 720,
+    "controls": 50
+  },
+  {
+    "page": "POS/index.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 50
+  },
+  {
+    "page": "POS/index.html",
+    "theme": "light",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 1920,
+    "height": 1080,
+    "docWidth": 1920,
+    "docHeight": 1080,
+    "controls": 50
+  },
+  {
+    "page": "POS/index.html",
+    "theme": "light",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "width": 2560,
+    "height": 1440,
+    "docWidth": 2560,
+    "docHeight": 1440,
+    "controls": 50
+  },
+  {
+    "page": "POS/index.html",
+    "theme": "light",
+    "viewport": [
+      768,
+      1024
+    ],
+    "width": 768,
+    "height": 1024,
+    "docWidth": 768,
+    "docHeight": 1024,
+    "controls": 50
+  },
+  {
+    "page": "POS/index.html",
+    "theme": "light",
+    "viewport": [
+      390,
+      844
+    ],
+    "width": 390,
+    "height": 844,
+    "docWidth": 390,
+    "docHeight": 844,
+    "controls": 50
+  },
+  {
+    "page": "POS/login.html",
+    "theme": "light",
+    "viewport": [
+      1024,
+      768
+    ],
+    "width": 1024,
+    "height": 768,
+    "docWidth": 1024,
+    "docHeight": 768,
+    "controls": 3
+  },
+  {
+    "page": "POS/login.html",
+    "theme": "light",
+    "viewport": [
+      1280,
+      720
+    ],
+    "width": 1280,
+    "height": 720,
+    "docWidth": 1280,
+    "docHeight": 720,
+    "controls": 3
+  },
+  {
+    "page": "POS/login.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 3
+  },
+  {
+    "page": "POS/login.html",
+    "theme": "light",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 1920,
+    "height": 1080,
+    "docWidth": 1920,
+    "docHeight": 1080,
+    "controls": 3
+  },
+  {
+    "page": "POS/login.html",
+    "theme": "light",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "width": 2560,
+    "height": 1440,
+    "docWidth": 2560,
+    "docHeight": 1440,
+    "controls": 3
+  },
+  {
+    "page": "POS/login.html",
+    "theme": "light",
+    "viewport": [
+      768,
+      1024
+    ],
+    "width": 768,
+    "height": 1024,
+    "docWidth": 768,
+    "docHeight": 1024,
+    "controls": 3
+  },
+  {
+    "page": "POS/login.html",
+    "theme": "light",
+    "viewport": [
+      390,
+      844
+    ],
+    "width": 390,
+    "height": 844,
+    "docWidth": 390,
+    "docHeight": 844,
+    "controls": 3
+  },
+  {
+    "page": "index.html",
+    "theme": "dark",
+    "viewport": [
+      1024,
+      768
+    ],
+    "width": 1024,
+    "height": 768,
+    "docWidth": 1024,
+    "docHeight": 768,
+    "controls": 173
+  },
+  {
+    "page": "index.html",
+    "theme": "dark",
+    "viewport": [
+      1280,
+      720
+    ],
+    "width": 1280,
+    "height": 720,
+    "docWidth": 1280,
+    "docHeight": 720,
+    "controls": 173
+  },
+  {
+    "page": "index.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 173
+  },
+  {
+    "page": "index.html",
+    "theme": "dark",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 1920,
+    "height": 1080,
+    "docWidth": 1920,
+    "docHeight": 1080,
+    "controls": 173
+  },
+  {
+    "page": "index.html",
+    "theme": "dark",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "width": 2560,
+    "height": 1440,
+    "docWidth": 2560,
+    "docHeight": 1440,
+    "controls": 173
+  },
+  {
+    "page": "index.html",
+    "theme": "dark",
+    "viewport": [
+      768,
+      1024
+    ],
+    "width": 768,
+    "height": 1024,
+    "docWidth": 768,
+    "docHeight": 1024,
+    "controls": 173
+  },
+  {
+    "page": "index.html",
+    "theme": "dark",
+    "viewport": [
+      390,
+      844
+    ],
+    "width": 390,
+    "height": 844,
+    "docWidth": 390,
+    "docHeight": 844,
+    "controls": 173
+  },
+  {
+    "page": "product.html",
+    "theme": "dark",
+    "viewport": [
+      1024,
+      768
+    ],
+    "width": 1024,
+    "height": 768,
+    "docWidth": 1024,
+    "docHeight": 768,
+    "controls": 131
+  },
+  {
+    "page": "product.html",
+    "theme": "dark",
+    "viewport": [
+      1280,
+      720
+    ],
+    "width": 1280,
+    "height": 720,
+    "docWidth": 1280,
+    "docHeight": 720,
+    "controls": 131
+  },
+  {
+    "page": "product.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 131
+  },
+  {
+    "page": "product.html",
+    "theme": "dark",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 1920,
+    "height": 1080,
+    "docWidth": 1920,
+    "docHeight": 1080,
+    "controls": 131
+  },
+  {
+    "page": "product.html",
+    "theme": "dark",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "width": 2560,
+    "height": 1440,
+    "docWidth": 2560,
+    "docHeight": 1440,
+    "controls": 131
+  },
+  {
+    "page": "product.html",
+    "theme": "dark",
+    "viewport": [
+      768,
+      1024
+    ],
+    "width": 768,
+    "height": 1024,
+    "docWidth": 768,
+    "docHeight": 1024,
+    "controls": 131
+  },
+  {
+    "page": "product.html",
+    "theme": "dark",
+    "viewport": [
+      390,
+      844
+    ],
+    "width": 390,
+    "height": 844,
+    "docWidth": 390,
+    "docHeight": 844,
+    "controls": 131
+  },
+  {
+    "page": "customer.html",
+    "theme": "dark",
+    "viewport": [
+      1024,
+      768
+    ],
+    "width": 1024,
+    "height": 768,
+    "docWidth": 1024,
+    "docHeight": 768,
+    "controls": 98
+  },
+  {
+    "page": "customer.html",
+    "theme": "dark",
+    "viewport": [
+      1280,
+      720
+    ],
+    "width": 1280,
+    "height": 720,
+    "docWidth": 1280,
+    "docHeight": 720,
+    "controls": 98
+  },
+  {
+    "page": "customer.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 98
+  },
+  {
+    "page": "customer.html",
+    "theme": "dark",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 1920,
+    "height": 1080,
+    "docWidth": 1920,
+    "docHeight": 1080,
+    "controls": 98
+  },
+  {
+    "page": "customer.html",
+    "theme": "dark",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "width": 2560,
+    "height": 1440,
+    "docWidth": 2560,
+    "docHeight": 1440,
+    "controls": 98
+  },
+  {
+    "page": "customer.html",
+    "theme": "dark",
+    "viewport": [
+      768,
+      1024
+    ],
+    "width": 768,
+    "height": 1024,
+    "docWidth": 768,
+    "docHeight": 1024,
+    "controls": 98
+  },
+  {
+    "page": "customer.html",
+    "theme": "dark",
+    "viewport": [
+      390,
+      844
+    ],
+    "width": 390,
+    "height": 844,
+    "docWidth": 390,
+    "docHeight": 844,
+    "controls": 98
+  },
+  {
+    "page": "processcustomer.html",
+    "theme": "dark",
+    "viewport": [
+      1024,
+      768
+    ],
+    "width": 1024,
+    "height": 768,
+    "docWidth": 1024,
+    "docHeight": 932,
+    "controls": 52
+  },
+  {
+    "page": "processcustomer.html",
+    "theme": "dark",
+    "viewport": [
+      1280,
+      720
+    ],
+    "width": 1280,
+    "height": 720,
+    "docWidth": 1280,
+    "docHeight": 720,
+    "controls": 52
+  },
+  {
+    "page": "processcustomer.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 52
+  },
+  {
+    "page": "processcustomer.html",
+    "theme": "dark",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 1920,
+    "height": 1080,
+    "docWidth": 1920,
+    "docHeight": 1080,
+    "controls": 52
+  },
+  {
+    "page": "processcustomer.html",
+    "theme": "dark",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "width": 2560,
+    "height": 1440,
+    "docWidth": 2560,
+    "docHeight": 1440,
+    "controls": 52
+  },
+  {
+    "page": "processcustomer.html",
+    "theme": "dark",
+    "viewport": [
+      768,
+      1024
+    ],
+    "width": 768,
+    "height": 1024,
+    "docWidth": 768,
+    "docHeight": 1024,
+    "controls": 52
+  },
+  {
+    "page": "processcustomer.html",
+    "theme": "dark",
+    "viewport": [
+      390,
+      844
+    ],
+    "width": 390,
+    "height": 844,
+    "docWidth": 390,
+    "docHeight": 1719,
+    "controls": 52
+  },
+  {
+    "page": "processsupplier.html",
+    "theme": "dark",
+    "viewport": [
+      1024,
+      768
+    ],
+    "width": 1024,
+    "height": 768,
+    "docWidth": 1024,
+    "docHeight": 932,
+    "controls": 53
+  },
+  {
+    "page": "processsupplier.html",
+    "theme": "dark",
+    "viewport": [
+      1280,
+      720
+    ],
+    "width": 1280,
+    "height": 720,
+    "docWidth": 1280,
+    "docHeight": 720,
+    "controls": 53
+  },
+  {
+    "page": "processsupplier.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 53
+  },
+  {
+    "page": "processsupplier.html",
+    "theme": "dark",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 1920,
+    "height": 1080,
+    "docWidth": 1920,
+    "docHeight": 1080,
+    "controls": 53
+  },
+  {
+    "page": "processsupplier.html",
+    "theme": "dark",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "width": 2560,
+    "height": 1440,
+    "docWidth": 2560,
+    "docHeight": 1440,
+    "controls": 53
+  },
+  {
+    "page": "processsupplier.html",
+    "theme": "dark",
+    "viewport": [
+      768,
+      1024
+    ],
+    "width": 768,
+    "height": 1024,
+    "docWidth": 768,
+    "docHeight": 1024,
+    "controls": 53
+  },
+  {
+    "page": "processsupplier.html",
+    "theme": "dark",
+    "viewport": [
+      390,
+      844
+    ],
+    "width": 390,
+    "height": 844,
+    "docWidth": 390,
+    "docHeight": 1606,
+    "controls": 53
+  },
+  {
+    "page": "central-login.html",
+    "theme": "dark",
+    "viewport": [
+      1024,
+      768
+    ],
+    "width": 1024,
+    "height": 768,
+    "docWidth": 1024,
+    "docHeight": 768,
+    "controls": 5
+  },
+  {
+    "page": "central-login.html",
+    "theme": "dark",
+    "viewport": [
+      1280,
+      720
+    ],
+    "width": 1280,
+    "height": 720,
+    "docWidth": 1280,
+    "docHeight": 720,
+    "controls": 5
+  },
+  {
+    "page": "central-login.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 5
+  },
+  {
+    "page": "central-login.html",
+    "theme": "dark",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 1920,
+    "height": 1080,
+    "docWidth": 1920,
+    "docHeight": 1080,
+    "controls": 5
+  },
+  {
+    "page": "central-login.html",
+    "theme": "dark",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "width": 2560,
+    "height": 1440,
+    "docWidth": 2560,
+    "docHeight": 1440,
+    "controls": 5
+  },
+  {
+    "page": "central-login.html",
+    "theme": "dark",
+    "viewport": [
+      768,
+      1024
+    ],
+    "width": 768,
+    "height": 1024,
+    "docWidth": 768,
+    "docHeight": 1024,
+    "controls": 5
+  },
+  {
+    "page": "central-login.html",
+    "theme": "dark",
+    "viewport": [
+      390,
+      844
+    ],
+    "width": 390,
+    "height": 844,
+    "docWidth": 390,
+    "docHeight": 844,
+    "controls": 5
+  },
+  {
+    "page": "POS/index.html",
+    "theme": "dark",
+    "viewport": [
+      1024,
+      768
+    ],
+    "width": 1024,
+    "height": 768,
+    "docWidth": 1024,
+    "docHeight": 768,
+    "controls": 50
+  },
+  {
+    "page": "POS/index.html",
+    "theme": "dark",
+    "viewport": [
+      1280,
+      720
+    ],
+    "width": 1280,
+    "height": 720,
+    "docWidth": 1280,
+    "docHeight": 720,
+    "controls": 50
+  },
+  {
+    "page": "POS/index.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 50
+  },
+  {
+    "page": "POS/index.html",
+    "theme": "dark",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 1920,
+    "height": 1080,
+    "docWidth": 1920,
+    "docHeight": 1080,
+    "controls": 50
+  },
+  {
+    "page": "POS/index.html",
+    "theme": "dark",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "width": 2560,
+    "height": 1440,
+    "docWidth": 2560,
+    "docHeight": 1440,
+    "controls": 50
+  },
+  {
+    "page": "POS/index.html",
+    "theme": "dark",
+    "viewport": [
+      768,
+      1024
+    ],
+    "width": 768,
+    "height": 1024,
+    "docWidth": 768,
+    "docHeight": 1024,
+    "controls": 50
+  },
+  {
+    "page": "POS/index.html",
+    "theme": "dark",
+    "viewport": [
+      390,
+      844
+    ],
+    "width": 390,
+    "height": 844,
+    "docWidth": 390,
+    "docHeight": 844,
+    "controls": 50
+  },
+  {
+    "page": "POS/login.html",
+    "theme": "dark",
+    "viewport": [
+      1024,
+      768
+    ],
+    "width": 1024,
+    "height": 768,
+    "docWidth": 1024,
+    "docHeight": 768,
+    "controls": 3
+  },
+  {
+    "page": "POS/login.html",
+    "theme": "dark",
+    "viewport": [
+      1280,
+      720
+    ],
+    "width": 1280,
+    "height": 720,
+    "docWidth": 1280,
+    "docHeight": 720,
+    "controls": 3
+  },
+  {
+    "page": "POS/login.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 3
+  },
+  {
+    "page": "POS/login.html",
+    "theme": "dark",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "width": 1920,
+    "height": 1080,
+    "docWidth": 1920,
+    "docHeight": 1080,
+    "controls": 3
+  },
+  {
+    "page": "POS/login.html",
+    "theme": "dark",
+    "viewport": [
+      2560,
+      1440
+    ],
+    "width": 2560,
+    "height": 1440,
+    "docWidth": 2560,
+    "docHeight": 1440,
+    "controls": 3
+  },
+  {
+    "page": "POS/login.html",
+    "theme": "dark",
+    "viewport": [
+      768,
+      1024
+    ],
+    "width": 768,
+    "height": 1024,
+    "docWidth": 768,
+    "docHeight": 1024,
+    "controls": 3
+  },
+  {
+    "page": "POS/login.html",
+    "theme": "dark",
+    "viewport": [
+      390,
+      844
+    ],
+    "width": 390,
+    "height": 844,
+    "docWidth": 390,
+    "docHeight": 844,
+    "controls": 3
+  }
+]

@@ -815,8 +815,9 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="/brand/legend-design.css?v=1" media="screen">
 </head>
-<body>
+<body class="legend-standalone">
     <main class="shell"><header class="head"><div><div class="eyebrow">Legend Systems ERP / PROCUREMENT & LOGISTICS</div><h1>Container Planning Studio</h1><p class="muted">Plan purchases, manage capacity and estimate landed costs.</p></div><div class="actions"><span class="tag">ERP planning drafts</span><button onclick="loadDemo(true)">Load sample data</button><button onclick="print()">Print</button><button onclick="newPlan()">+ New plan</button><button class="gold" onclick="savePlan()">Save plan</button></div></header><nav class="tabs" id="tabs"></nav><div id="message" role="status" class="notice">Sample data only. Plans are saved in this browser, not the ERP database.</div><div id="content"></div></main><dialog id="dlg"><form id="itemForm"><h2>Add product / packaging</h2><div class="grid" id="fields"></div><div class="actions spaced"><button type="button" onclick="dlg.close()">Cancel</button><button class="primary">Add product</button></div></form></dialog>
     <script>
         const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), n = x => Number(x) || 0, fmt = (x, d = 2) => n(x).toLocaleString('en-ZA', { minimumFractionDigits: d, maximumFractionDigits: d }), money = x => 'R ' + fmt(x), clone = x => JSON.parse(JSON.stringify(x));

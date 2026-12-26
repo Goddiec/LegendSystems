@@ -25,12 +25,12 @@ body {
     justify-content: space-between;
     gap: 3rem;
     padding: clamp(1.5rem, 5vw, 3.5rem);
-    background: linear-gradient(150deg, #192b48, #10192c);
+    background: linear-gradient(150deg, #4c1d95, #18181b);
     color: #eaf2ff;
 }
-.brand { display: flex; align-items: center; gap: 12px; color: #f6bd58; font-weight: 750; }
+.brand { display: flex; align-items: center; gap: 12px; color: #d8b4fe; font-weight: 750; }
 .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid currentColor; border-radius: 50%; }
-.eyebrow { color: #f6bd58; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.eyebrow { color: #d8b4fe; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .auth-brand h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.12; margin: .5rem 0 1rem; }
 .auth-brand p:last-child { color: #d0ddf0; }
 html .auth-brand {
@@ -39,7 +39,7 @@ html .auth-brand {
     --erp-muted: #d0ddf0;
     color-scheme: dark;
 }
-html .auth-brand :is(.brand, .eyebrow) { color: #f6bd58 !important; }
+html .auth-brand :is(.brand, .eyebrow) { color: #d8b4fe !important; }
 html[data-theme="light"] .auth-panel .eyebrow { color: var(--erp-warning-text) !important; }
 .auth-panel { padding: clamp(1.5rem, 4.5vw, 3rem); }
 .verify-panel { align-self: center; }
@@ -78,7 +78,7 @@ html[data-theme="light"] .auth-panel .eyebrow { color: var(--erp-warning-text) !
 }
 .auth-form button:disabled { opacity: .66; cursor: default; }
 :root[data-theme="light"] .auth-form button:disabled { opacity: 1; color: #33475a !important; background: #dfe7ee !important; }
-.primary-action { border: 1px solid #06659d; background: #096a9f; color: #fff; }
+.primary-action { border: 1px solid var(--legend-secondary); background: var(--legend-secondary); color: #fff; }
 .secondary-action { border: 1px solid var(--erp-border); background: var(--erp-surface); color: var(--erp-text); }
 .feedback { margin: 0; padding: .55rem .7rem; border: 1px solid var(--erp-border); border-radius: 8px; background: var(--erp-surface); }
 .feedback[data-error="true"] { border-color: var(--erp-danger); }

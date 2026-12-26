@@ -469,3 +469,15 @@ html body #admin-shell:not([hidden]) {
 }
 .admin-header .website-return:hover { background: #172b4d; color: #fff; }
 .admin-header .website-return:focus-visible { outline: 2px solid #9333EA; outline-offset: 3px; }
+
+/* Shared Legend control-plane surfaces; server-driven states keep their semantics. */
+@media screen {
+    html:root[data-theme] {
+        --ca-bg: var(--legend-bg);
+        --ca-panel: var(--legend-surface);
+        --ca-text: var(--legend-text);
+        --ca-muted: var(--legend-muted);
+        --ca-border: var(--legend-border);
+        --ca-table: var(--legend-soft);
+    }
+}

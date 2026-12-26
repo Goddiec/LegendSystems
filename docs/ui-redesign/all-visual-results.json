@@ -1,0 +1,4760 @@
+[
+  {
+    "page": "accountspayable.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 43
+  },
+  {
+    "page": "accountsreceivable.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 43
+  },
+  {
+    "page": "addsupplierinvoice.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 889,
+    "controls": 11
+  },
+  {
+    "page": "approvalcenter.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1023,
+    "controls": 36
+  },
+  {
+    "page": "audit-trail.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 20
+  },
+  {
+    "page": "bankfeeds.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 45
+  },
+  {
+    "page": "bom.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 834,
+    "controls": 42
+  },
+  {
+    "page": "booking.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 44
+  },
+  {
+    "page": "cashbook.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 27
+  },
+  {
+    "page": "cashbookdescriptions.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "central-account.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 7
+  },
+  {
+    "page": "central-admin-login.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 7
+  },
+  {
+    "page": "central-admin.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 17
+  },
+  {
+    "page": "central-login.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 5
+  },
+  {
+    "page": "companysettings.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 886,
+    "controls": 271
+  },
+  {
+    "page": "containerplanner.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "create_company.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 33
+  },
+  {
+    "page": "crm/accounts.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1435,
+    "controls": 30
+  },
+  {
+    "page": "crm/activities.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 18
+  },
+  {
+    "page": "crm/campaigns.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 914,
+    "controls": 18
+  },
+  {
+    "page": "crm/cases.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 21
+  },
+  {
+    "page": "crm/contacts.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1453,
+    "controls": 28
+  },
+  {
+    "page": "crm/contracts-renewals.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 896,
+    "controls": 21
+  },
+  {
+    "page": "crm/journey-builder.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 906,
+    "controls": 17
+  },
+  {
+    "page": "crm/knowledge-base.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 22
+  },
+  {
+    "page": "crm/leads.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1382,
+    "controls": 27
+  },
+  {
+    "page": "crm/lifecycle.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1388,
+    "controls": 21
+  },
+  {
+    "page": "crm/loyalty-rewards.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1081,
+    "controls": 27
+  },
+  {
+    "page": "crm/opportunities.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1418,
+    "controls": 19
+  },
+  {
+    "page": "crm/reports.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1237,
+    "controls": 22
+  },
+  {
+    "page": "crm/settings.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 79
+  },
+  {
+    "page": "crm/surveys-feedback.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 875,
+    "controls": 17
+  },
+  {
+    "page": "crm/touchpoints.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 841,
+    "controls": 23
+  },
+  {
+    "page": "customer.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 98
+  },
+  {
+    "page": "customer_lookup.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "customercategory.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "customerprice.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 15
+  },
+  {
+    "page": "dashboard-management.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1304,
+    "controls": 16
+  },
+  {
+    "page": "dashboard.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1866,
+    "controls": 27
+  },
+  {
+    "page": "dashboardnormal.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 23
+  },
+  {
+    "page": "data-import-export.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 856,
+    "controls": 25
+  },
+  {
+    "page": "database_backup_restore.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 904,
+    "controls": 13
+  },
+  {
+    "page": "employeemanagement.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 86
+  },
+  {
+    "page": "employeeselfservice.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 871,
+    "controls": 94
+  },
+  {
+    "page": "financialstatements.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 18
+  },
+  {
+    "page": "forgot-password.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 2
+  },
+  {
+    "page": "generalledger.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 25
+  },
+  {
+    "page": "ibt.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 15
+  },
+  {
+    "page": "index.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 173
+  },
+  {
+    "page": "inventorycategory.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "inventorycategory2.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "inventorycategory3.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "inventorycategory4.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "invoice_link.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "itemdetails.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "itemlist_lookup.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 7
+  },
+  {
+    "page": "jobcard.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 51
+  },
+  {
+    "page": "jobcard_register.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 21
+  },
+  {
+    "page": "jobcardcar.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 57
+  },
+  {
+    "page": "journalentry.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 14
+  },
+  {
+    "page": "leavemanagement.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 0
+  },
+  {
+    "page": "ledger.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 31
+  },
+  {
+    "page": "ledgeraccount_lookup.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 3
+  },
+  {
+    "page": "login.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 12
+  },
+  {
+    "page": "manufacturingproductionplanning.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 130
+  },
+  {
+    "page": "mrp.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1464,
+    "controls": 24
+  },
+  {
+    "page": "payroll.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 130
+  },
+  {
+    "page": "pendingdocuments.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "printinvoice.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 22
+  },
+  {
+    "page": "processcustomer.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 52
+  },
+  {
+    "page": "processsupplier.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 53
+  },
+  {
+    "page": "product.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 131
+  },
+  {
+    "page": "products-dashboard.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1136,
+    "controls": 12
+  },
+  {
+    "page": "profile.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 27
+  },
+  {
+    "page": "purchase_order_listing.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 4
+  },
+  {
+    "page": "qualitycontrol.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 820,
+    "controls": 100
+  },
+  {
+    "page": "quotation_list.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 4
+  },
+  {
+    "page": "register.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "report-designer.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 1
+  },
+  {
+    "page": "report-library.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 2
+  },
+  {
+    "page": "reportSelect/account_listing.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/balance_sheet.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "reportSelect/cash_movement.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "reportSelect/cashbookSelect.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 15
+  },
+  {
+    "page": "reportSelect/cashup_summary.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/customer_age_analysis.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 17
+  },
+  {
+    "page": "reportSelect/customer_balance.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/customer_credit_limit.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 11
+  },
+  {
+    "page": "reportSelect/customer_doc.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 17
+  },
+  {
+    "page": "reportSelect/customer_listing.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/customer_listing_by_category.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/customer_monthly_statement.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 16
+  },
+  {
+    "page": "reportSelect/daily_turnover_listing.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "reportSelect/day_end.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "reportSelect/detailed_ledger.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 15
+  },
+  {
+    "page": "reportSelect/detailed_ledger_by_customer.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 14
+  },
+  {
+    "page": "reportSelect/exclusive_sale_after_discount.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/income_statement.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 7
+  },
+  {
+    "page": "reportSelect/inv_activity_summary.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/inv_inventory_ibt.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/inv_inventoty_valuation.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 14
+  },
+  {
+    "page": "reportSelect/inv_item_chronology.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/inv_item_listing.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 11
+  },
+  {
+    "page": "reportSelect/inv_item_order.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "reportSelect/inv_item_squence.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 13
+  },
+  {
+    "page": "reportSelect/inv_slow_moving.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/inv_stock_on_hand.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 12
+  },
+  {
+    "page": "reportSelect/inv_stock_variance.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/inventory_category_listing.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 3
+  },
+  {
+    "page": "reportSelect/ledger_account_balances.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 11
+  },
+  {
+    "page": "reportSelect/ledger_category_list.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 4
+  },
+  {
+    "page": "reportSelect/line_discount.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/monthly_turnover_listing.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "reportSelect/payout_summary.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/quotation_byItem.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 12
+  },
+  {
+    "page": "reportSelect/quotation_summary.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 14
+  },
+  {
+    "page": "reportSelect/returned_items.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/sales_by_cashier.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/sales_by_category_gp.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/sales_by_customer.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 18
+  },
+  {
+    "page": "reportSelect/sales_by_item.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 17
+  },
+  {
+    "page": "reportSelect/sales_by_item_sales_rep.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/sales_by_sales_rep.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 13
+  },
+  {
+    "page": "reportSelect/sales_journals.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 7
+  },
+  {
+    "page": "reportSelect/selectYTDTurnover.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "reportSelect/selectYTDsales.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "reportSelect/supplier_age.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 14
+  },
+  {
+    "page": "reportSelect/supplier_balances.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/supplier_category_list.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 4
+  },
+  {
+    "page": "reportSelect/supplier_detailed_ledger.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 14
+  },
+  {
+    "page": "reportSelect/supplier_doc.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 19
+  },
+  {
+    "page": "reportSelect/supplier_document_summary.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/supplier_listing.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 15
+  },
+  {
+    "page": "reportSelect/supplier_purchases_journal.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 13
+  },
+  {
+    "page": "reportSelect/supplier_remittance.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 20
+  },
+  {
+    "page": "reportSelect/tax_report_select.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "reportSelect/transaction_audit_trial.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 16
+  },
+  {
+    "page": "reportSelect/transaction_summary.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/transaction_summary_by_customer_pos.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/trial_balance.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/user_listing.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 4
+  },
+  {
+    "page": "reports.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 0
+  },
+  {
+    "page": "reset-password.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "salesman.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 23
+  },
+  {
+    "page": "salesrep.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "salesworkspace.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1017,
+    "controls": 12
+  },
+  {
+    "page": "setup_interview.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 21
+  },
+  {
+    "page": "smartworkflow.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 914,
+    "controls": 55
+  },
+  {
+    "page": "stock-age-details.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 5
+  },
+  {
+    "page": "stockadjustment.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 22
+  },
+  {
+    "page": "store-performance.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 981,
+    "controls": 21
+  },
+  {
+    "page": "store.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 952,
+    "controls": 69
+  },
+  {
+    "page": "store_list.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "supplier.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 71
+  },
+  {
+    "page": "supplier_document_link.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 5
+  },
+  {
+    "page": "supplier_lookup.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "supplier_pending_documents.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "suppliercategory.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "treasury-dashboard.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 800,
+    "controls": 9
+  },
+  {
+    "page": "useraccount.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 28
+  },
+  {
+    "page": "usergroups.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 145
+  },
+  {
+    "page": "userlisting.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "verify-email.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 4
+  },
+  {
+    "page": "warehouses.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 110
+  },
+  {
+    "page": "yearend.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1254,
+    "controls": 14
+  },
+  {
+    "page": "POS/account_payment.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 11
+  },
+  {
+    "page": "POS/airtime.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 15
+  },
+  {
+    "page": "POS/cashup.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 70
+  },
+  {
+    "page": "POS/cashup_issue_float.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 4
+  },
+  {
+    "page": "POS/customer-list.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "POS/index.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 50
+  },
+  {
+    "page": "POS/item-list.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "POS/layby.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 27
+  },
+  {
+    "page": "POS/ledger_listing.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "POS/login.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 3
+  },
+  {
+    "page": "POS/payout.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 12
+  },
+  {
+    "page": "POS/price-check.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 3
+  },
+  {
+    "page": "POS/quotation_list.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "POS/salesrep-list.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "POS/supplier_listing.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "POS/tender_sale.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 21
+  },
+  {
+    "page": "POS/till_settings.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 74
+  },
+  {
+    "page": "POS/transaction_list.html",
+    "theme": "light",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 19
+  },
+  {
+    "page": "accountspayable.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 43
+  },
+  {
+    "page": "accountsreceivable.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 43
+  },
+  {
+    "page": "addsupplierinvoice.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 889,
+    "controls": 11
+  },
+  {
+    "page": "approvalcenter.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1023,
+    "controls": 36
+  },
+  {
+    "page": "audit-trail.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 20
+  },
+  {
+    "page": "bankfeeds.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 45
+  },
+  {
+    "page": "bom.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 834,
+    "controls": 42
+  },
+  {
+    "page": "booking.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 44
+  },
+  {
+    "page": "cashbook.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 27
+  },
+  {
+    "page": "cashbookdescriptions.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "central-account.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 7
+  },
+  {
+    "page": "central-admin-login.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 7
+  },
+  {
+    "page": "central-admin.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 17
+  },
+  {
+    "page": "central-login.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 5
+  },
+  {
+    "page": "companysettings.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 886,
+    "controls": 271
+  },
+  {
+    "page": "containerplanner.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "create_company.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 33
+  },
+  {
+    "page": "crm/accounts.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1435,
+    "controls": 30
+  },
+  {
+    "page": "crm/activities.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 18
+  },
+  {
+    "page": "crm/campaigns.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 914,
+    "controls": 18
+  },
+  {
+    "page": "crm/cases.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 21
+  },
+  {
+    "page": "crm/contacts.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1453,
+    "controls": 28
+  },
+  {
+    "page": "crm/contracts-renewals.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 896,
+    "controls": 21
+  },
+  {
+    "page": "crm/journey-builder.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 906,
+    "controls": 17
+  },
+  {
+    "page": "crm/knowledge-base.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 22
+  },
+  {
+    "page": "crm/leads.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1382,
+    "controls": 27
+  },
+  {
+    "page": "crm/lifecycle.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1388,
+    "controls": 21
+  },
+  {
+    "page": "crm/loyalty-rewards.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1081,
+    "controls": 27
+  },
+  {
+    "page": "crm/opportunities.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1418,
+    "controls": 19
+  },
+  {
+    "page": "crm/reports.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1237,
+    "controls": 22
+  },
+  {
+    "page": "crm/settings.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 79
+  },
+  {
+    "page": "crm/surveys-feedback.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 875,
+    "controls": 17
+  },
+  {
+    "page": "crm/touchpoints.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 841,
+    "controls": 23
+  },
+  {
+    "page": "customer.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 98
+  },
+  {
+    "page": "customer_lookup.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "customercategory.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "customerprice.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 15
+  },
+  {
+    "page": "dashboard-management.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1304,
+    "controls": 16
+  },
+  {
+    "page": "dashboard.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1865,
+    "controls": 27
+  },
+  {
+    "page": "dashboardnormal.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 23
+  },
+  {
+    "page": "data-import-export.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 856,
+    "controls": 25
+  },
+  {
+    "page": "database_backup_restore.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 904,
+    "controls": 13
+  },
+  {
+    "page": "employeemanagement.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 86
+  },
+  {
+    "page": "employeeselfservice.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 871,
+    "controls": 94
+  },
+  {
+    "page": "financialstatements.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 18
+  },
+  {
+    "page": "forgot-password.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 2
+  },
+  {
+    "page": "generalledger.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 25
+  },
+  {
+    "page": "ibt.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 15
+  },
+  {
+    "page": "index.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 173
+  },
+  {
+    "page": "inventorycategory.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "inventorycategory2.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "inventorycategory3.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "inventorycategory4.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "invoice_link.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "itemdetails.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "itemlist_lookup.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 7
+  },
+  {
+    "page": "jobcard.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 51
+  },
+  {
+    "page": "jobcard_register.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 21
+  },
+  {
+    "page": "jobcardcar.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 57
+  },
+  {
+    "page": "journalentry.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 14
+  },
+  {
+    "page": "leavemanagement.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 0
+  },
+  {
+    "page": "ledger.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 31
+  },
+  {
+    "page": "ledgeraccount_lookup.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 3
+  },
+  {
+    "page": "login.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 12
+  },
+  {
+    "page": "manufacturingproductionplanning.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 130
+  },
+  {
+    "page": "mrp.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1464,
+    "controls": 24
+  },
+  {
+    "page": "payroll.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 130
+  },
+  {
+    "page": "pendingdocuments.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "printinvoice.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 22
+  },
+  {
+    "page": "processcustomer.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 52
+  },
+  {
+    "page": "processsupplier.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 53
+  },
+  {
+    "page": "product.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 131
+  },
+  {
+    "page": "products-dashboard.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1136,
+    "controls": 12
+  },
+  {
+    "page": "profile.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 27
+  },
+  {
+    "page": "purchase_order_listing.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 4
+  },
+  {
+    "page": "qualitycontrol.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 820,
+    "controls": 100
+  },
+  {
+    "page": "quotation_list.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 4
+  },
+  {
+    "page": "register.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "report-designer.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 1
+  },
+  {
+    "page": "report-library.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 2
+  },
+  {
+    "page": "reportSelect/account_listing.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/balance_sheet.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "reportSelect/cash_movement.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "reportSelect/cashbookSelect.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 15
+  },
+  {
+    "page": "reportSelect/cashup_summary.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/customer_age_analysis.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 17
+  },
+  {
+    "page": "reportSelect/customer_balance.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/customer_credit_limit.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 11
+  },
+  {
+    "page": "reportSelect/customer_doc.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 17
+  },
+  {
+    "page": "reportSelect/customer_listing.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/customer_listing_by_category.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/customer_monthly_statement.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 16
+  },
+  {
+    "page": "reportSelect/daily_turnover_listing.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "reportSelect/day_end.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "reportSelect/detailed_ledger.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 15
+  },
+  {
+    "page": "reportSelect/detailed_ledger_by_customer.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 14
+  },
+  {
+    "page": "reportSelect/exclusive_sale_after_discount.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/income_statement.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 7
+  },
+  {
+    "page": "reportSelect/inv_activity_summary.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/inv_inventory_ibt.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/inv_inventoty_valuation.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 14
+  },
+  {
+    "page": "reportSelect/inv_item_chronology.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/inv_item_listing.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 11
+  },
+  {
+    "page": "reportSelect/inv_item_order.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "reportSelect/inv_item_squence.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 13
+  },
+  {
+    "page": "reportSelect/inv_slow_moving.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/inv_stock_on_hand.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 12
+  },
+  {
+    "page": "reportSelect/inv_stock_variance.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/inventory_category_listing.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 3
+  },
+  {
+    "page": "reportSelect/ledger_account_balances.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 11
+  },
+  {
+    "page": "reportSelect/ledger_category_list.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 4
+  },
+  {
+    "page": "reportSelect/line_discount.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/monthly_turnover_listing.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "reportSelect/payout_summary.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/quotation_byItem.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 12
+  },
+  {
+    "page": "reportSelect/quotation_summary.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 14
+  },
+  {
+    "page": "reportSelect/returned_items.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/sales_by_cashier.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/sales_by_category_gp.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/sales_by_customer.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 18
+  },
+  {
+    "page": "reportSelect/sales_by_item.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 17
+  },
+  {
+    "page": "reportSelect/sales_by_item_sales_rep.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/sales_by_sales_rep.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 13
+  },
+  {
+    "page": "reportSelect/sales_journals.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 7
+  },
+  {
+    "page": "reportSelect/selectYTDTurnover.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "reportSelect/selectYTDsales.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "reportSelect/supplier_age.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 14
+  },
+  {
+    "page": "reportSelect/supplier_balances.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/supplier_category_list.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 4
+  },
+  {
+    "page": "reportSelect/supplier_detailed_ledger.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 14
+  },
+  {
+    "page": "reportSelect/supplier_doc.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 19
+  },
+  {
+    "page": "reportSelect/supplier_document_summary.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "reportSelect/supplier_listing.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 15
+  },
+  {
+    "page": "reportSelect/supplier_purchases_journal.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 13
+  },
+  {
+    "page": "reportSelect/supplier_remittance.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 20
+  },
+  {
+    "page": "reportSelect/tax_report_select.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "reportSelect/transaction_audit_trial.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 16
+  },
+  {
+    "page": "reportSelect/transaction_summary.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/transaction_summary_by_customer_pos.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/trial_balance.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 10
+  },
+  {
+    "page": "reportSelect/user_listing.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 4
+  },
+  {
+    "page": "reports.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 0
+  },
+  {
+    "page": "reset-password.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "salesman.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 23
+  },
+  {
+    "page": "salesrep.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "salesworkspace.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1017,
+    "controls": 12
+  },
+  {
+    "page": "setup_interview.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 21
+  },
+  {
+    "page": "smartworkflow.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 914,
+    "controls": 55
+  },
+  {
+    "page": "stock-age-details.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 5
+  },
+  {
+    "page": "stockadjustment.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 22
+  },
+  {
+    "page": "store-performance.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 981,
+    "controls": 21
+  },
+  {
+    "page": "store.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 952,
+    "controls": 69
+  },
+  {
+    "page": "store_list.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "supplier.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 71
+  },
+  {
+    "page": "supplier_document_link.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 5
+  },
+  {
+    "page": "supplier_lookup.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "supplier_pending_documents.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "suppliercategory.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "treasury-dashboard.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 800,
+    "controls": 9
+  },
+  {
+    "page": "useraccount.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 28
+  },
+  {
+    "page": "usergroups.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 145
+  },
+  {
+    "page": "userlisting.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "verify-email.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 4
+  },
+  {
+    "page": "warehouses.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 110
+  },
+  {
+    "page": "yearend.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 1254,
+    "controls": 14
+  },
+  {
+    "page": "POS/account_payment.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 11
+  },
+  {
+    "page": "POS/airtime.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 15
+  },
+  {
+    "page": "POS/cashup.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 70
+  },
+  {
+    "page": "POS/cashup_issue_float.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 4
+  },
+  {
+    "page": "POS/customer-list.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "POS/index.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 50
+  },
+  {
+    "page": "POS/item-list.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "POS/layby.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 27
+  },
+  {
+    "page": "POS/ledger_listing.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "POS/login.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 3
+  },
+  {
+    "page": "POS/payout.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 12
+  },
+  {
+    "page": "POS/price-check.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 3
+  },
+  {
+    "page": "POS/quotation_list.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 9
+  },
+  {
+    "page": "POS/salesrep-list.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 8
+  },
+  {
+    "page": "POS/supplier_listing.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 6
+  },
+  {
+    "page": "POS/tender_sale.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 21
+  },
+  {
+    "page": "POS/till_settings.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 74
+  },
+  {
+    "page": "POS/transaction_list.html",
+    "theme": "dark",
+    "viewport": [
+      1366,
+      768
+    ],
+    "width": 1366,
+    "height": 768,
+    "docWidth": 1366,
+    "docHeight": 768,
+    "controls": 19
+  }
+]
