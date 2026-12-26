@@ -1,3 +1,4 @@
+@import url("legend-standard.css?v=2") screen;
 /*
  * Legend Systems design foundation — screen UI only.
  * Web and POS ship the same file on separate origins; keep the copies in sync.
@@ -41,27 +42,33 @@
         --legend-info: #2563eb;
     }
     :root, :root[data-theme="dark"], :root[data-pos-theme="dark"] {
-        --legend-bg: #18181B;
-        --legend-surface: #242427;
-        --legend-raised: #2c2c30;
-        --legend-soft: #303036;
-        --legend-input: #1e1e22;
-        --legend-text: #fafafa;
-        --legend-text-secondary: #d4d4d8;
-        --legend-muted: #a1a1aa;
-        --legend-border: #45454d;
-        --legend-border-subtle: #37373e;
-        --legend-hover: #34303d;
-        --legend-selected: #38234e;
+        --legend-bg: #000000;
+        --legend-surface: #080808;
+        --legend-raised: #101010;
+        --legend-soft: #101010;
+        --legend-input: #0D0D0D;
+        --legend-text: #F5F5F5;
+        --legend-text-secondary: #A1A1AA;
+        --legend-muted: #A1A1AA;
+        --legend-border: #262626;
+        --legend-border-subtle: #262626;
+        --legend-hover: #191919;
+        --legend-selected: #241033;
         --legend-selected-text: #e9d5ff;
-        --legend-link: #d8b4fe;
+        --legend-link: #c084fc;
         --legend-focus: #c084fc;
         --legend-shadow: 0 4px 18px rgb(0 0 0 / 18%);
         --legend-dialog-shadow: 0 20px 60px rgb(0 0 0 / 45%);
-        --legend-disabled: #303036;
+        --legend-disabled: #101010;
+        --legend-success: #22C55E;
+        --legend-danger: #EF4444;
+        --legend-warning: #fbbf24;
+        --legend-info: #93c5fd;
+        --legend-chrome: #000000;
     }
     :root[data-theme="light"], :root[data-pos-theme="light"] {
         --legend-bg: #F7F7FA;
+        --legend-chrome: var(--legend-surface);
         --legend-surface: #FFFFFF;
         --legend-raised: #faf9fc;
         --legend-soft: #f0eef5;
@@ -85,8 +92,8 @@
         --erp-font: var(--legend-font);
         --erp-bg: var(--legend-bg);
         --erp-bg-deep: var(--legend-bg);
-        --erp-header: var(--legend-surface);
-        --erp-sidebar: var(--legend-surface);
+        --erp-header: var(--legend-chrome);
+        --erp-sidebar: var(--legend-chrome);
         --erp-surface: var(--legend-surface);
         --erp-surface-raised: var(--legend-raised);
         --erp-surface-soft: var(--legend-soft);
@@ -128,7 +135,7 @@
         --erp-radius-lg: var(--legend-radius-dialog);
         --erp-modal-border-radius: var(--legend-radius-dialog);
         --erp-control-height: var(--legend-control-height);
-        --erp-nav-background: var(--legend-surface);
+        --erp-nav-background: var(--legend-chrome);
         --erp-nav-surface: var(--legend-raised);
         --erp-nav-hover: var(--legend-hover);
         --erp-nav-border: var(--legend-border-subtle);
@@ -153,7 +160,7 @@
         --border: var(--legend-border);
         --text: var(--legend-text);
         --muted: var(--legend-muted);
-        --pos-header-bg: var(--legend-surface);
+        --pos-header-bg: var(--legend-chrome);
         --pos-header-text: var(--legend-text);
         --pos-header-muted: var(--legend-muted);
         --pos-header-control: var(--legend-raised);

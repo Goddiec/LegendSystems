@@ -21,7 +21,7 @@
         gap: 12px !important;
         border: 0 !important;
         border-bottom: 1px solid var(--legend-border-subtle) !important;
-        background: var(--legend-surface) !important;
+        background: var(--legend-chrome) !important;
         box-shadow: none !important;
         color-scheme: inherit;
     }
@@ -180,7 +180,7 @@
         background: var(--legend-bg) !important;
     }
     html body .app-layout > #sidebar.erp-shell-sidebar {
-        background: var(--legend-surface) !important;
+        background: var(--legend-chrome) !important;
         border: 0 !important;
         border-right: 1px solid var(--legend-border-subtle) !important;
         position: relative !important;
@@ -258,7 +258,7 @@
     }
     html body #sidebar .sidebar-footer {
         border-top: 1px solid var(--legend-border-subtle) !important;
-        background: var(--legend-surface) !important;
+        background: var(--legend-chrome) !important;
         color: var(--legend-muted) !important;
         padding: 12px 10px !important;
     }

@@ -1689,23 +1689,23 @@
                     <h1>Bill of Materials</h1>
                     <p>Manage finished products, component quantities, recipes and production costs.</p>
                 </div>
-                <div class="head-actions">
-                    <button class="btn btn-light" id="settingsBtn">⚙ Settings</button>
+                <div class="head-actions" data-legend-toolbar="actions">
+                    <button class="btn btn-light" id="settingsBtn" data-legend-action="settings"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--legend-raised)"/><circle cx="15" cy="12" r="2" fill="var(--legend-raised)"/><circle cx="8" cy="17" r="2" fill="var(--legend-raised)"/></svg></span>Settings</button>
                 </div>
             </header>
 
-            <div class="toolbar bom-toolbar">
-                <button class="btn btn-light bom-close" id="closeBtn">✕ Close</button>
-                <button class="btn btn-primary bom-add" id="addBtn">＋ Add</button>
-                <button class="btn btn-light bom-delete" id="deleteBtn">▣ Delete</button>
-                <button class="btn btn-green bom-save" id="saveBtn">▣ Save</button>
-                <button class="btn btn-light bom-reject" id="rejectBtn">⊗ Reject</button>
+            <div class="toolbar bom-toolbar" data-legend-toolbar="record">
+                <button class="btn btn-light bom-close" id="closeBtn" data-legend-action="close"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></span>Close</button>
+                <button class="btn btn-primary bom-add" id="addBtn" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Add</button>
+                <button class="btn btn-light bom-delete" id="deleteBtn" data-legend-action="delete"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></span>Delete</button>
+                <button class="btn btn-green bom-save" id="saveBtn" data-legend-action="save"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Save</button>
+                <button class="btn btn-light bom-reject" id="rejectBtn" data-legend-action="reject"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 6 6v3"/></svg></span>Reject</button>
                 <span class="divider"></span>
-                <button class="btn btn-light" id="firstBtn">|◀ First</button>
-                <button class="btn btn-light" id="prevBtn">◀ Prev</button>
-                <button class="btn btn-light" id="nextBtn">▶ Next</button>
-                <button class="btn btn-light" id="lastBtn">Last ▶|</button>
-                <div class="search"><input id="searchInput" placeholder="Search BOM by item code, description or reference..."><span>⌕</span></div>
+                <button class="btn btn-light" id="firstBtn" data-legend-action="first"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5v14m12-14-7 7 7 7"/></svg></span>First</button>
+                <button class="btn btn-light" id="prevBtn" data-legend-action="previous"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></span>Prev</button>
+                <button class="btn btn-light" id="nextBtn" data-legend-action="next"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></span>Next</button>
+                <button class="btn btn-light" id="lastBtn" data-legend-action="last"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5v14M7 5l7 7-7 7"/></svg></span>Last ▶|</button>
+                <div class="search" data-legend-search="true"><input id="searchInput" placeholder="Search BOM by item code, description or reference..."><span data-legend-search-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></span></div>
             </div>
 
             <section class="product-card">

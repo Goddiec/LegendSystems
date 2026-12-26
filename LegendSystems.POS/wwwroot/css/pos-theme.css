@@ -1,4 +1,4 @@
-@import url("../brand/legend-design.css?v=1") screen;
+@import url("../brand/legend-design.css?v=2") screen;
 /* POS workspaces and iframe dialogs share the same saved appearance. */
 :root {
     --pos-header-bg: #18181B;

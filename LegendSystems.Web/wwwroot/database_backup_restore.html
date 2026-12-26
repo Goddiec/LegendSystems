@@ -366,7 +366,7 @@
                     <div class="field"><label for="backupName">Backup Name</label><input id="backupName" placeholder="Auto-generated if left blank"></div>
                     <div class="field"><label for="destination">Backup Destination</label><select id="destination"><option value="server">Server Backup Folder</option><option value="download">Download to My Computer</option><option value="cloud">Cloud Storage (if configured)</option></select></div>
                     <div class="info"><strong>Recommended:</strong> Include the database name and timestamp in the backup filename. Keep backups in a separate location from the database server.</div>
-                    <div class="actions"><button class="btn primary" onclick="createBackup()">Create Backup Now</button><button class="btn outline" onclick="scheduleBackup()">Backup Schedule</button></div>
+                    <div class="actions" data-legend-toolbar="actions"><button class="btn primary" onclick="createBackup()" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Create Backup Now</button><button class="btn outline" onclick="scheduleBackup()" data-legend-action="secondary">Backup Schedule</button></div>
                 </div>
             </section>
 
@@ -377,7 +377,7 @@
                     <div class="field"><label for="restoreFile">Backup File</label><input id="restoreFile" type="file" accept=".sql,.zip,.gz"></div>
                     <div class="field"><label for="restoreMode">Restore Mode</label><select id="restoreMode"><option value="replace">Replace Existing Database</option><option value="merge">Restore / Merge (where supported)</option><option value="new">Restore to New Database</option></select></div>
                     <div class="warning"><strong>Warning:</strong> Replacing an existing database may permanently overwrite current data. Create a backup of the current database before restoring.</div>
-                    <div class="actions" style="margin-top:14px"><button class="btn danger" onclick="restoreDatabase()">Restore Database</button><button class="btn outline" onclick="validateBackup()">Validate Backup</button></div>
+                    <div class="actions" style="margin-top:14px" data-legend-toolbar="actions"><button class="btn danger" onclick="restoreDatabase()" data-legend-action="secondary">Restore Database</button><button class="btn outline" onclick="validateBackup()" data-legend-action="check"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span>Validate Backup</button></div>
                 </div>
             </section>
 

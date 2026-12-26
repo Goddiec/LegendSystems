@@ -1143,7 +1143,7 @@
                             <button class="quick" onclick="showSection('travel')"><span class="qico">✈</span><b>Request travel</b><span>Business travel approval</span></button>
                         </div>
                     </div>
-                    <div class="panel"><div class="panel-head"><div><h3>Recent activity</h3><p class="helper">Track the latest updates to your submissions.</p></div><button class="btn small" onclick="showSection('requests')">View all</button></div><div id="recentActivity"><div class="empty">Loading your employee information...</div></div></div>
+                    <div class="panel"><div class="panel-head" data-legend-toolbar="actions"><div><h3>Recent activity</h3><p class="helper">Track the latest updates to your submissions.</p></div><button class="btn small" onclick="showSection('requests')" data-legend-action="secondary">View all</button></div><div id="recentActivity"><div class="empty">Loading your employee information...</div></div></div>
                     <div class="notice"><strong>How it works:</strong> Submit your details or a request, attach supporting documents where needed, and HR will review it. On a phone, use the <b>Take photo</b> option to open the rear camera and photograph receipts or documents. You can follow request status and reply to HR from this portal.</div>
                 </section>
 
@@ -1195,14 +1195,14 @@
                             </div>
                             <h3>Supporting documents</h3><div class="upload"><div class="field"><label>Upload ID / passport, proof of address, bank confirmation and qualifications</label><div class="capture-row"><input type="file" id="employeeFiles" multiple accept=".pdf,.png,.jpg,.jpeg,.doc,.docx"><button type="button" class="btn small" onclick="document.getElementById('employeeCamera').click()">📷 Take photo</button><input type="file" id="employeeCamera" class="camera-input" accept="image/*" capture="environment" multiple></div><small>Choose existing files or take a photo of a document using your phone camera.</small><div class="file-list" id="employeeFileNames">No files selected</div></div></div>
                             <div class="field" style="margin-top:12px"><label>Additional information for HR</label><textarea name="employeeNotes" placeholder="Anything HR should know about your submission..."></textarea></div>
-                            <div class="form-actions"><button type="reset" class="btn">Clear form</button><button type="submit" class="btn primary">Submit details to HR</button></div>
+                            <div class="form-actions" data-legend-toolbar="actions"><button type="reset" class="btn" data-legend-action="secondary">Clear form</button><button type="submit" class="btn primary" data-legend-action="secondary">Submit details to HR</button></div>
                         </form>
                     </div>
                 </section>
 
                 <section class="section" id="requests">
                     <div class="panel">
-                        <div class="panel-head"><div><h3>My requests</h3><p class="helper">All leave, expense, travel and general HR submissions in one place.</p></div><button class="btn primary" onclick="showSection('claims')">＋ New request</button></div>
+                        <div class="panel-head" data-legend-toolbar="actions"><div><h3>My requests</h3><p class="helper">All leave, expense, travel and general HR submissions in one place.</p></div><button class="btn primary" onclick="showSection('claims')" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>New request</button></div>
                         <div class="tabs"><button class="tab active" onclick="filterRequests('All',this)">All</button><button class="tab" onclick="filterRequests('Pending',this)">Pending</button><button class="tab" onclick="filterRequests('Approved',this)">Approved</button><button class="tab" onclick="filterRequests('More information',this)">More information</button><button class="tab" onclick="filterRequests('Rejected',this)">Rejected</button></div>
                         <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Request type</th><th>Submitted</th><th>Details</th><th>Amount / dates</th><th>Status</th></tr></thead><tbody id="requestRows"><tr><td colspan="6" class="empty">No request data has been connected yet.</td></tr></tbody></table></div>
                     </div>
@@ -1225,10 +1225,10 @@
                             <div class="notice" id="leaveDaysPreview" style="margin:8px 0 14px">Select your start and end dates to calculate the scheduled working days that will be deducted.</div>
                             <div class="field"><label>Reason / notes <span class="required">*</span></label><textarea name="leaveReason" required placeholder="Provide a brief reason and any relevant handover information..."></textarea></div>
                             <div class="upload field"><label>Supporting document (if applicable)</label><div class="capture-row"><input type="file" id="leaveFiles" multiple accept=".pdf,.png,.jpg,.jpeg"><button type="button" class="btn small" onclick="document.getElementById('leaveCamera').click()">📷 Take photo</button><input type="file" id="leaveCamera" class="camera-input" accept="image/*" capture="environment" multiple></div><small>Attach a document or photograph it directly with your phone.</small><div class="file-list" id="leaveFileNames">No files selected</div></div>
-                            <div class="form-actions"><button class="btn" type="reset">Clear</button><button class="btn primary" id="submitLeaveButton" type="submit">Submit leave request</button></div>
+                            <div class="form-actions" data-legend-toolbar="actions"><button class="btn" type="reset" data-legend-action="secondary">Clear</button><button class="btn primary" id="submitLeaveButton" type="submit" data-legend-action="secondary">Submit leave request</button></div>
                         </form>
                         <div style="margin-top:24px">
-                            <div class="panel-head"><div><h3>My leave requests</h3><p class="helper">Track requests and approval status.</p></div><button class="btn" type="button" onclick="loadMyLeaveRequests()">↻ Refresh</button></div>
+                            <div class="panel-head" data-legend-toolbar="actions"><div><h3>My leave requests</h3><p class="helper">Track requests and approval status.</p></div><button class="btn" type="button" onclick="loadMyLeaveRequests()" data-legend-action="refresh"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 15 4M19 16A8 8 0 0 1 4 12"/></svg></span>Refresh</button></div>
                             <div class="table-wrap"><table><thead><tr><th>Reference</th><th>Leave type</th><th>Dates</th><th>Working days</th><th>Submitted</th><th>Status</th></tr></thead><tbody id="leaveRequestRows"><tr><td colspan="6" class="empty">Loading leave requests...</td></tr></tbody></table></div>
                         </div>
                     </div>
@@ -1248,7 +1248,7 @@
                                 <div class="field"><label>Cost centre / project</label><input name="costCentre"></div>
                             </div><div class="field"><label>Business purpose / description <span class="required">*</span></label><textarea name="claimDescription" required placeholder="Explain what the expense was for and why it was necessary for work..."></textarea></div>
                             <div class="upload field"><label>Receipt / invoice / proof of payment <span class="required">*</span></label><div class="capture-row"><input type="file" id="claimFiles" multiple accept=".pdf,.png,.jpg,.jpeg"><button type="button" class="btn small" onclick="document.getElementById('claimCamera').click()">📷 Photograph receipt</button><input type="file" id="claimCamera" class="camera-input" accept="image/*" capture="environment" multiple></div><small>Choose a receipt file or use your phone camera to photograph it. PDF, JPG and PNG supported.</small><div class="file-list" id="claimFileNames">No files selected</div></div>
-                            <div class="form-actions"><button class="btn" type="reset">Clear</button><button class="btn primary" type="submit">Submit expense claim</button></div>
+                            <div class="form-actions" data-legend-toolbar="actions"><button class="btn" type="reset" data-legend-action="secondary">Clear</button><button class="btn primary" type="submit" data-legend-action="secondary">Submit expense claim</button></div>
                         </form>
                     </div>
                 </section>
@@ -1268,7 +1268,7 @@
                                 <div class="field"><label>Cost centre / project</label><input name="travelCostCentre"></div>
                             </div><div class="field"><label>Itinerary / additional details <span class="required">*</span></label><textarea name="travelDetails" required placeholder="Include who you are visiting, planned activities and any special arrangements..."></textarea></div>
                             <div class="upload field"><label>Quotation / itinerary / supporting documents</label><div class="capture-row"><input type="file" id="travelFiles" multiple accept=".pdf,.png,.jpg,.jpeg"><button type="button" class="btn small" onclick="document.getElementById('travelCamera').click()">📷 Take photo</button><input type="file" id="travelCamera" class="camera-input" accept="image/*" capture="environment" multiple></div><small>Choose a document or take a photo of a quotation or supporting document.</small><div class="file-list" id="travelFileNames">No files selected</div></div>
-                            <div class="form-actions"><button class="btn" type="reset">Clear</button><button class="btn primary" type="submit">Submit travel request</button></div>
+                            <div class="form-actions" data-legend-toolbar="actions"><button class="btn" type="reset" data-legend-action="secondary">Clear</button><button class="btn primary" type="submit" data-legend-action="secondary">Submit travel request</button></div>
                         </form>
                     </div>
                 </section>
@@ -1277,7 +1277,7 @@
                     <div class="panel">
                         <div class="panel-head"><div><h3>Messages to HR</h3><p class="helper">Ask HR a question, respond to a request for information or follow up on a submission.</p></div><span class="badge info">HR communication</span></div>
                         <div id="chatMessages"><div class="message"><b>HR Team</b><div>Welcome! Once you submit your employee details, our team will review the information and contact you if anything is missing.</div><small>HR Team · Today</small></div></div>
-                        <form id="messageForm" style="margin-top:13px"><div class="field"><label>Subject</label><input name="messageSubject" placeholder="e.g. Question about my leave request"></div><div class="field"><label>Message to HR <span class="required">*</span></label><textarea name="messageBody" required placeholder="Type your message..."></textarea></div><div class="form-actions"><button class="btn primary" type="submit">Send message</button></div></form>
+                        <form id="messageForm" style="margin-top:13px"><div class="field"><label>Subject</label><input name="messageSubject" placeholder="e.g. Question about my leave request"></div><div class="field"><label>Message to HR <span class="required">*</span></label><textarea name="messageBody" required placeholder="Type your message..."></textarea></div><div class="form-actions" data-legend-toolbar="actions"><button class="btn primary" type="submit" data-legend-action="secondary">Send message</button></div></form>
                     </div>
                 </section>
 

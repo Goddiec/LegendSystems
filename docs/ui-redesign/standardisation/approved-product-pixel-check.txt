@@ -1,0 +1,5 @@
+Baseline: 9420a6a85a9ebee8cfa089e36e2d314f6775d02b
+Viewport: 1366 x 768, offline fixture, Chromium 158.0.8127.0
+RGB SHA-256 baseline: 88ca8af90ab89c69aa56b850461dc0d8a8bdf69226a382164133465ca052e26e
+RGB SHA-256 current:  88ca8af90ab89c69aa56b850461dc0d8a8bdf69226a382164133465ca052e26e
+Identical RGB pixels: PASS

@@ -1,5 +1,7 @@
 # Legend Systems visual identity redesign
 
+**Latest owner-approved design standardisation:** [updated implementation, screenshot gallery and verification](standardisation/README.md). The information below records the first redesign pass.
+
 ## Scope and baseline
 
 Base: `feature/full-iqora-migration` at `10259b41d2e9febb44719c12d94b5b9322de0ce6`.

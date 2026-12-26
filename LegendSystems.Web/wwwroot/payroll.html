@@ -1421,12 +1421,12 @@
                 <button class="tab" onclick="switchTab(this,'setup')">Payroll Setup</button>
             </div>
             <div id="overview" class="tab-content">
-                <div class="panel-head"><div><div class="panel-title">Payroll Overview</div><div class="panel-sub">Current payroll period and processing summary</div></div><div class="toolbar"><button class="btn" onclick="switchTab(document.querySelectorAll('.tab')[1],'payruns')">View Pay Runs</button><button class="btn primary" onclick="openRunModal()">＋ Create Pay Run</button></div></div>
+                <div class="panel-head"><div><div class="panel-title">Payroll Overview</div><div class="panel-sub">Current payroll period and processing summary</div></div><div class="toolbar" data-legend-toolbar="actions"><button class="btn" onclick="switchTab(document.querySelectorAll('.tab')[1],'payruns')" data-legend-action="secondary">View Pay Runs</button><button class="btn primary" onclick="openRunModal()" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Create Pay Run</button></div></div>
                 <div class="panel-body"><div class="overview-grid"><div><div class="section-title" id="overviewPeriod">Current Payroll Period</div><div class="summary-list" id="overviewSummary"><div class="summary-row"><span>Gross earnings</span><strong>R 0.00</strong></div><div class="summary-row"><span>Net pay</span><strong>R 0.00</strong></div></div></div><div><div class="section-title">Payroll Processing</div><div class="summary-list"><div class="summary-row"><span>Active employees</span><strong id="overviewEmployees">0</strong></div><div class="summary-row"><span>Runs awaiting approval</span><strong id="overviewPending">0</strong></div><div class="summary-row"><span>Processed runs this month</span><strong id="overviewProcessed">0</strong></div></div></div></div></div>
             </div>
             <div id="payruns" class="tab-content" style="display:none">
-                <div class="panel-head"><div><div class="panel-title">Payroll Pay Runs</div><div class="panel-sub">Create and review payroll batches. Submit completed runs to the central Approval Centre.</div></div><div class="toolbar"><button class="btn" onclick="exportTable('payrunTable','pay-runs.csv')">Export CSV</button><button class="btn primary" onclick="openRunModal()">＋ Create Pay Run</button></div></div>
-                <div class="panel-body"><div class="filters" style="grid-template-columns:1.2fr 1fr 1fr auto"><div class="field"><label>Search Pay Runs</label><input id="runSearch" placeholder="Run number or period..." oninput="filterRuns()"></div><div class="field"><label>Payroll Period</label><select id="runPeriod" onchange="filterRuns()"><option value="">All Periods</option></select></div><div class="field"><label>Status</label><select id="runStatus" onchange="filterRuns()"><option value="">All Statuses</option><option>Draft</option><option>Pending Approval</option><option>Approved</option><option>Processed</option></select></div><button class="btn" onclick="resetRunFilters()">Reset</button></div></div>
+                <div class="panel-head"><div><div class="panel-title">Payroll Pay Runs</div><div class="panel-sub">Create and review payroll batches. Submit completed runs to the central Approval Centre.</div></div><div class="toolbar" data-legend-toolbar="actions"><button class="btn" onclick="exportTable('payrunTable','pay-runs.csv')" data-legend-action="export"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span>Export CSV</button><button class="btn primary" onclick="openRunModal()" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Create Pay Run</button></div></div>
+                <div class="panel-body"><div class="filters" style="grid-template-columns:1.2fr 1fr 1fr auto" data-legend-toolbar="actions"><div class="field"><label>Search Pay Runs</label><input id="runSearch" placeholder="Run number or period..." oninput="filterRuns()"></div><div class="field"><label>Payroll Period</label><select id="runPeriod" onchange="filterRuns()"><option value="">All Periods</option></select></div><div class="field"><label>Status</label><select id="runStatus" onchange="filterRuns()"><option value="">All Statuses</option><option>Draft</option><option>Pending Approval</option><option>Approved</option><option>Processed</option></select></div><button class="btn" onclick="resetRunFilters()" data-legend-action="refresh"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 15 4M19 16A8 8 0 0 1 4 12"/></svg></span>Reset</button></div></div>
                 <div class="grid-wrap">
                     <table id="payrunTable">
                         <thead><tr><th>Run Number</th><th>Payroll Period</th><th>Pay Date</th><th class="right">Employees</th><th class="right">Gross Pay</th><th class="right">Deductions</th><th class="right">Net Pay</th><th>Status</th><th>Action</th></tr></thead>
@@ -1478,8 +1478,8 @@
                 </div>
             </div>
             <div id="employeePayroll" class="tab-content" style="display:none">
-                <div class="panel-head"><div><div class="panel-title">Employee Payroll</div><div class="panel-sub">Maintain salary packages and recurring payroll components</div></div><button class="btn primary" onclick="openEmployeePayrollModal()">＋ Add Payroll Record</button></div>
-                <div class="panel-body"><div class="filters" style="grid-template-columns:1.5fr 1fr 1fr auto"><div class="field"><label>Search Employee</label><input id="empSearch" placeholder="Employee name or number..." oninput="filterEmpPayroll()"></div><div class="field"><label>Department</label><select id="empDept" onchange="filterEmpPayroll()"><option value="">All Departments</option></select></div><div class="field"><label>Pay Frequency</label><select id="frequency" onchange="filterEmpPayroll()"><option value="">All Frequencies</option><option>Monthly</option><option>Weekly</option><option>Fortnightly</option></select></div><button class="btn" onclick="empSearch.value=empDept.value=frequency.value='';filterEmpPayroll()">Reset</button></div></div>
+                <div class="panel-head" data-legend-toolbar="actions"><div><div class="panel-title">Employee Payroll</div><div class="panel-sub">Maintain salary packages and recurring payroll components</div></div><button class="btn primary" onclick="openEmployeePayrollModal()" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Add Payroll Record</button></div>
+                <div class="panel-body"><div class="filters" style="grid-template-columns:1.5fr 1fr 1fr auto" data-legend-toolbar="actions"><div class="field"><label>Search Employee</label><input id="empSearch" placeholder="Employee name or number..." oninput="filterEmpPayroll()"></div><div class="field"><label>Department</label><select id="empDept" onchange="filterEmpPayroll()"><option value="">All Departments</option></select></div><div class="field"><label>Pay Frequency</label><select id="frequency" onchange="filterEmpPayroll()"><option value="">All Frequencies</option><option>Monthly</option><option>Weekly</option><option>Fortnightly</option></select></div><button class="btn" onclick="empSearch.value=empDept.value=frequency.value='';filterEmpPayroll()" data-legend-action="refresh"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 15 4M19 16A8 8 0 0 1 4 12"/></svg></span>Reset</button></div></div>
                 <div class="grid-wrap">
                     <table id="empPayrollTable">
                         <thead><tr><th>Employee</th><th>Employee No.</th><th>Department</th><th>Pay Frequency</th><th class="right">Basic Salary</th><th class="right">Recurring Earnings</th><th class="right">Gross Package</th><th>Status</th><th>Action</th></tr></thead>
@@ -1492,10 +1492,10 @@
             <div id="payslips" class="tab-content" style="display:none">
                 <div class="panel-head">
                     <div><div class="panel-title">Employee Payslips</div><div class="panel-sub">Generate payslips from processed payroll snapshots and save each as PDF.</div></div>
-                    <div class="toolbar" style="display:flex;gap:8px;align-items:end">
+                    <div class="toolbar" style="display:flex;gap:8px;align-items:end" data-legend-toolbar="actions">
                         <div class="field" style="min-width:280px;margin:0"><label for="payslipRunSelect">Processed Payroll Run</label><select id="payslipRunSelect"><option value="">Loading processed runs...</option></select></div>
-                        <button class="btn primary" type="button" id="generatePayslipsButton" onclick="generatePayslips()">Generate Payslips</button>
-                        <button class="btn" type="button" onclick="loadPayslips()">Refresh</button>
+                        <button class="btn primary" type="button" id="generatePayslipsButton" onclick="generatePayslips()" data-legend-action="secondary">Generate Payslips</button>
+                        <button class="btn" type="button" onclick="loadPayslips()" data-legend-action="refresh"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 15 4M19 16A8 8 0 0 1 4 12"/></svg></span>Refresh</button>
                     </div>
                 </div>
                 <div class="panel-body">
@@ -1505,7 +1505,7 @@
                 </div>
             </div>
             <div id="setup" class="tab-content" style="display:none">
-                <div class="panel-head"><div><div class="panel-title">Payroll Setup</div><div class="panel-sub">Configure payroll periods, statutory items and standard components</div></div><button class="btn primary" onclick="saveSetup()">Save Settings</button></div>
+                <div class="panel-head" data-legend-toolbar="actions"><div><div class="panel-title">Payroll Setup</div><div class="panel-sub">Configure payroll periods, statutory items and standard components</div></div><button class="btn primary" onclick="saveSetup()" data-legend-action="save"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Save Settings</button></div>
                 <div class="panel-body">
                     <div class="section-title">Payroll Defaults</div><div class="form-grid">
                         <div class="field"><label>Default Pay Frequency</label><select id="defaultFrequency"><option>Monthly</option><option>Fortnightly</option><option>Weekly</option></select></div><div class="field"><label>Current Payroll Period</label><input type="month" id="currentPeriod" value="2026-11"></div><div class="field"><label>Default Pay Date</label><input type="number" id="defaultPayDate" min="1" max="31" placeholder="Day of month"></div>
@@ -1517,7 +1517,7 @@
                             <span class="pill blue" id="taxTableStatusPill">Tax year management</span>
                         </div>
                         <div class="panel-body">
-                            <div class="tax-toolbar">
+                            <div class="tax-toolbar" data-legend-toolbar="actions">
                                 <div class="field">
                                     <label for="setupTaxYear">Tax Year</label>
                                     <select id="setupTaxYear" onchange="loadSelectedTaxYear()">
@@ -1532,9 +1532,9 @@
                                         <option value="2035">2034/2035</option>
                                     </select>
                                 </div>
-                                <button type="button" class="btn primary" onclick="loadSelectedTaxYear()">Load Tax Brackets</button>
-                                <button type="button" class="btn" onclick="copyPreviousTaxYear()">Copy Previous Year</button>
-                                <button type="button" class="btn gold" onclick="checkSarsTaxUpdates()">Check SARS Updates</button>
+                                <button type="button" class="btn primary" onclick="loadSelectedTaxYear()" data-legend-action="secondary">Load Tax Brackets</button>
+                                <button type="button" class="btn" onclick="copyPreviousTaxYear()" data-legend-action="secondary">Copy Previous Year</button>
+                                <button type="button" class="btn gold" onclick="checkSarsTaxUpdates()" data-legend-action="secondary">Check SARS Updates</button>
                             </div>
                             <div class="tax-status-card">
                                 <div><div class="tax-status-title" id="taxYearStatusTitle">Selected tax year: 2026/2027</div><div class="tax-status-detail" id="taxYearStatusDetail">Load the selected tax year to view its effective dates, bracket configuration and approval status.</div></div>
@@ -1567,7 +1567,7 @@
                         </div>
                     </div>
                     <div class="panel" style="margin-top:20px">
-                        <div class="panel-head"><div><div class="panel-title">Payroll Component Management</div><div class="panel-sub">Create and maintain earnings, deductions and employer contributions</div></div><button class="btn primary" onclick="openComponentModal()">＋ Add Component</button></div>
+                        <div class="panel-head" data-legend-toolbar="actions"><div><div class="panel-title">Payroll Component Management</div><div class="panel-sub">Create and maintain earnings, deductions and employer contributions</div></div><button class="btn primary" onclick="openComponentModal()" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Add Component</button></div>
                         <div class="panel-body">
                             <div class="component-toolbar">
                                 <div class="field"><label>Search Components</label><input id="componentSearch" placeholder="Code or component name..." oninput="filterComponentMaster()"></div>

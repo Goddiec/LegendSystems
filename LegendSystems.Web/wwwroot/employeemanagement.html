@@ -935,7 +935,7 @@
         <section class="panel">
             <div class="tabs"><button class="tab active" onclick="switchTab(this,'directory')">Employee Directory</button><button class="tab" onclick="switchTab(this,'profile')">Employee Profile</button><button class="tab" onclick="switchTab(this,'departments')">Departments</button><button class="tab" onclick="switchTab(this,'positions')">Job Positions</button><button class="tab" onclick="switchTab(this,'documents')">Documents</button></div>
             <div id="directory" class="tab-content">
-                <div class="panel-head"><div><div class="panel-title">Employee Directory</div><div class="panel-sub">Search and manage employee records</div></div><div class="toolbar"><button class="btn" onclick="exportEmployees()">Export CSV</button><button class="btn primary" onclick="openModal()">＋ Add Employee</button></div></div><div class="panel-body"><div class="filters"><div class="field"><label>Search Employees</label><input id="search" placeholder="Employee number, name, email..." oninput="filterEmployees()"></div><div class="field"><label>Department</label><select id="deptFilter" onchange="loadEmployees()"><option value="">All Departments</option></select></div><div class="field"><label>Employment Status</label><select id="statusFilter" onchange="loadEmployees()"><option value="">All Statuses</option><option>Active</option><option>On Leave</option><option>Inactive</option></select></div><div class="field"><label>Employment Type</label><select id="typeFilter" onchange="renderEmployees()"><option value="">All Types</option><option>Permanent</option><option>Contract</option><option>Temporary</option><option>Casual</option><option>Intern</option></select></div><button class="btn" onclick="resetFilters()">Reset</button></div></div>
+                <div class="panel-head"><div><div class="panel-title">Employee Directory</div><div class="panel-sub">Search and manage employee records</div></div><div class="toolbar" data-legend-toolbar="actions"><button class="btn" onclick="exportEmployees()" data-legend-action="export"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span>Export CSV</button><button class="btn primary" onclick="openModal()" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Add Employee</button></div></div><div class="panel-body"><div class="filters" data-legend-toolbar="actions"><div class="field"><label>Search Employees</label><input id="search" placeholder="Employee number, name, email..." oninput="filterEmployees()"></div><div class="field"><label>Department</label><select id="deptFilter" onchange="loadEmployees()"><option value="">All Departments</option></select></div><div class="field"><label>Employment Status</label><select id="statusFilter" onchange="loadEmployees()"><option value="">All Statuses</option><option>Active</option><option>On Leave</option><option>Inactive</option></select></div><div class="field"><label>Employment Type</label><select id="typeFilter" onchange="renderEmployees()"><option value="">All Types</option><option>Permanent</option><option>Contract</option><option>Temporary</option><option>Casual</option><option>Intern</option></select></div><button class="btn" onclick="resetFilters()" data-legend-action="refresh"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 15 4M19 16A8 8 0 0 1 4 12"/></svg></span>Reset</button></div></div>
                 <div class="grid-wrap">
                     <table id="employeeTable">
                         <thead><tr><th>Employee</th><th>Employee No.</th><th>Department</th><th>Job Title</th><th>Employment Type</th><th>Start Date</th><th>Contact</th><th>Status</th><th>Action</th></tr></thead>
@@ -949,9 +949,9 @@
                         <div class="panel-title">Employee Profile</div>
                         <div class="panel-sub">View personal details, contact information and employment records</div>
                     </div>
-                    <div class="toolbar">
-                        <button class="btn" type="button" onclick="loadProfile(selectedProfileId)" id="refreshProfileButton">Refresh</button>
-                        <button class="btn primary" type="button" onclick="editProfileEmployee()" id="editProfileButton" disabled>Edit Profile</button>
+                    <div class="toolbar" data-legend-toolbar="actions">
+                        <button class="btn" type="button" onclick="loadProfile(selectedProfileId)" id="refreshProfileButton" data-legend-action="refresh"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 15 4M19 16A8 8 0 0 1 4 12"/></svg></span>Refresh</button>
+                        <button class="btn primary" type="button" onclick="editProfileEmployee()" id="editProfileButton" disabled data-legend-action="secondary">Edit Profile</button>
                     </div>
                 </div>
                 <div class="profile-toolbar">
@@ -970,20 +970,20 @@
                     </div>
                 </div>
             </div>
-            <div id="departments" class="tab-content" style="display:none"><div class="panel-head"><div><div class="panel-title">Departments</div><div class="panel-sub">Organisational department setup</div></div><button class="btn primary" onclick="addDepartment()">＋ Add Department</button></div><div class="grid-wrap"><table><thead><tr><th>Department Code</th><th>Department Name</th><th>Department Head</th><th>Employees</th><th>Status</th></tr></thead><tbody id="departmentRows"><tr><td colspan="5">Loading departments...</td></tr></tbody></table></div></div>
-            <div id="positions" class="tab-content" style="display:none"><div class="panel-head"><div><div class="panel-title">Job Positions</div><div class="panel-sub">Maintain job titles and position references</div></div><button class="btn primary" onclick="addPosition()">＋ Add Position</button></div><div class="grid-wrap"><table><thead><tr><th>Position Code</th><th>Job Title</th><th>Department</th><th>Employees Assigned</th><th>Status</th></tr></thead><tbody id="positionRows"><tr><td colspan="5">Loading positions...</td></tr></tbody></table></div></div>
+            <div id="departments" class="tab-content" style="display:none"><div class="panel-head" data-legend-toolbar="actions"><div><div class="panel-title">Departments</div><div class="panel-sub">Organisational department setup</div></div><button class="btn primary" onclick="addDepartment()" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Add Department</button></div><div class="grid-wrap"><table><thead><tr><th>Department Code</th><th>Department Name</th><th>Department Head</th><th>Employees</th><th>Status</th></tr></thead><tbody id="departmentRows"><tr><td colspan="5">Loading departments...</td></tr></tbody></table></div></div>
+            <div id="positions" class="tab-content" style="display:none"><div class="panel-head" data-legend-toolbar="actions"><div><div class="panel-title">Job Positions</div><div class="panel-sub">Maintain job titles and position references</div></div><button class="btn primary" onclick="addPosition()" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Add Position</button></div><div class="grid-wrap"><table><thead><tr><th>Position Code</th><th>Job Title</th><th>Department</th><th>Employees Assigned</th><th>Status</th></tr></thead><tbody id="positionRows"><tr><td colspan="5">Loading positions...</td></tr></tbody></table></div></div>
             <div id="documents" class="tab-content" style="display:none">
                 <div class="panel-head">
                     <div>
                         <div class="panel-title">Employee Documents</div>
                         <div class="panel-sub">Upload, view, download and manage employee HR documents</div>
                     </div>
-                    <div class="toolbar">
-                        <button class="btn" type="button" onclick="loadAllDocuments()">Refresh</button>
-                        <button class="btn primary" type="button" onclick="openDocumentModal()">＋ Upload Document</button>
+                    <div class="toolbar" data-legend-toolbar="actions">
+                        <button class="btn" type="button" onclick="loadAllDocuments()" data-legend-action="refresh"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 15 4M19 16A8 8 0 0 1 4 12"/></svg></span>Refresh</button>
+                        <button class="btn primary" type="button" onclick="openDocumentModal()" data-legend-action="secondary">＋ Upload Document</button>
                     </div>
                 </div>
-                <div class="document-toolbar">
+                <div class="document-toolbar" data-legend-toolbar="actions">
                     <div class="field">
                         <label for="documentSearch">Search Documents</label>
                         <input id="documentSearch" placeholder="Document name, employee or type..." oninput="renderAllDocuments()">
@@ -998,7 +998,7 @@
                             <option>Archived</option>
                         </select>
                     </div>
-                    <button class="btn" type="button" onclick="resetDocumentFilters()">Reset</button>
+                    <button class="btn" type="button" onclick="resetDocumentFilters()" data-legend-action="refresh"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 15 4M19 16A8 8 0 0 1 4 12"/></svg></span>Reset</button>
                 </div>
                 <div class="grid-wrap">
                     <table class="document-table">

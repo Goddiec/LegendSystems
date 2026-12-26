@@ -19,13 +19,13 @@
 </head>
 <body>
     <main class="designer-shell">
-        <header class="designer-header">
+        <header class="designer-header" data-legend-toolbar="actions">
             <div>
                 <div class="eyebrow">Legend Systems ERP</div>
                 <h1>Report Designer</h1>
                 <p>Create, edit, preview and save ERP report layouts.</p>
             </div>
-            <button id="closeDesigner" type="button" class="close-button">Close designer</button>
+            <button id="closeDesigner" type="button" class="close-button" data-legend-action="close"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></span>Close designer</button>
         </header>
 
         <section id="designerError" class="designer-error" role="alert" hidden></section>

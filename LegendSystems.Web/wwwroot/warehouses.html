@@ -681,7 +681,7 @@
         </nav>
 
         <section id="overview" class="tabpane active">
-            <div class="toolbar"><h2>Warehouse Overview</h2><div class="actions"><select id="warehouseFilter" onchange="renderAll()"><option value="All">All warehouses</option><option>Main Warehouse">Main Warehouse</option><option>Branch Warehouse">Branch Warehouse</option></select><button class="btn" onclick="exportCSV('stock')">Export stock CSV</button></div></div>
+            <div class="toolbar"><h2>Warehouse Overview</h2><div class="actions" data-legend-toolbar="actions"><select id="warehouseFilter" onchange="renderAll()"><option value="All">All warehouses</option><option>Main Warehouse">Main Warehouse</option><option>Branch Warehouse">Branch Warehouse</option></select><button class="btn" onclick="exportCSV('stock')" data-legend-action="export"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span>Export stock CSV</button></div></div>
             <div class="kpis">
                 <div class="kpi"><div class="label">Total SKU lines</div><div class="value" id="kSku">1,248</div><div class="hint">Across selected warehouses</div></div>
                 <div class="kpi"><div class="label">Units on hand</div><div class="value" id="kUnits">28,460</div><div class="hint good">Available physical quantity</div></div>
@@ -704,7 +704,7 @@
         </section>
 
         <section id="inventory" class="tabpane">
-            <div class="toolbar"><h2>Warehouse Stock</h2><div class="actions"><button class="btn" onclick="exportCSV('stock')">Export CSV</button><button class="btn primary" onclick="openModal('movementModal')">＋ Stock movement</button></div></div>
+            <div class="toolbar"><h2>Warehouse Stock</h2><div class="actions" data-legend-toolbar="actions"><button class="btn" onclick="exportCSV('stock')" data-legend-action="export"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span>Export CSV</button><button class="btn primary" onclick="openModal('movementModal')" data-legend-action="secondary">＋ Stock movement</button></div></div>
             <div class="panel">
                 <div class="filters"><input id="stockSearch" placeholder="Search item code, description or bin..." oninput="renderStock()"><select id="stockWh" onchange="renderStock()"><option value="All">All warehouses</option><option>Main Warehouse">Main Warehouse</option><option>Branch Warehouse">Branch Warehouse</option></select><select id="stockStatus" onchange="renderStock()"><option value="All">All stock statuses</option><option>Available</option><option>Low stock</option><option>Out of stock</option></select></div>
                 <div class="table-wrap"><table><thead><tr><th>Item code</th><th>Description</th><th>Warehouse</th><th>Bin</th><th class="right">On hand</th><th class="right">Allocated</th><th class="right">Available</th><th class="right">Reorder level</th><th>Status</th></tr></thead><tbody id="stockRows"></tbody></table></div>
@@ -712,7 +712,7 @@
         </section>
 
         <section id="locations" class="tabpane">
-            <div class="toolbar"><h2>Locations & Bin Management</h2><div class="actions"><button class="btn primary" onclick="openModal('locationModal')">＋ Add location</button></div></div>
+            <div class="toolbar"><h2>Locations & Bin Management</h2><div class="actions" data-legend-toolbar="actions"><button class="btn primary" onclick="openModal('locationModal')" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Add location</button></div></div>
             <div class="panel">
                 <div class="notice">Use a consistent location structure such as Warehouse → Zone → Aisle → Rack → Shelf → Bin. Each bin can be assigned a type, capacity and storage restriction.</div><br>
                 <div class="filters"><input id="locSearch" placeholder="Search location or bin..." oninput="renderLocations()"><select id="locWh" onchange="renderLocations()"><option value="All">All warehouses</option><option>Main Warehouse">Main Warehouse</option><option>Branch Warehouse">Branch Warehouse</option></select><select id="locType" onchange="renderLocations()"><option value="All">All bin types</option><option>Storage</option><option>Receiving</option><option>Picking</option><option>Dispatch</option><option>Quarantine</option></select></div>
@@ -721,30 +721,30 @@
         </section>
 
         <section id="receiving" class="tabpane">
-            <div class="toolbar"><h2>Goods Receiving</h2><div class="actions"><button class="btn primary" onclick="openModal('receivingModal')">＋ Receive goods</button></div></div>
+            <div class="toolbar"><h2>Goods Receiving</h2><div class="actions" data-legend-toolbar="actions"><button class="btn primary" onclick="openModal('receivingModal')" data-legend-action="secondary">＋ Receive goods</button></div></div>
             <div class="kpis"><div class="kpi"><div class="label">Expected today</div><div class="value">5</div><div class="hint">Purchase orders due</div></div><div class="kpi"><div class="label">Awaiting inspection</div><div class="value">3</div><div class="hint warn">Quality check required</div></div><div class="kpi"><div class="label">Received today</div><div class="value" id="receivedToday">2</div><div class="hint good">Goods receipts recorded</div></div></div>
             <div class="panel"><div class="filters"><input id="recvSearch" placeholder="Search PO, supplier or GRV..." oninput="renderReceiving()"><select id="recvStatus" onchange="renderReceiving()"><option value="All">All statuses</option><option>Expected</option><option>Receiving</option><option>Inspection</option><option>Completed</option></select></div><div class="table-wrap"><table><thead><tr><th>PO reference</th><th>Supplier</th><th>Expected date</th><th>Warehouse</th><th>Items</th><th>Status</th><th>Action</th></tr></thead><tbody id="receivingRows"></tbody></table></div></div>
         </section>
 
         <section id="picking" class="tabpane">
-            <div class="toolbar"><h2>Picking & Packing</h2><div class="actions"><button class="btn primary" onclick="openModal('pickModal')">＋ Create pick task</button></div></div>
+            <div class="toolbar"><h2>Picking & Packing</h2><div class="actions" data-legend-toolbar="actions"><button class="btn primary" onclick="openModal('pickModal')" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Create pick task</button></div></div>
             <div class="kpis"><div class="kpi"><div class="label">Awaiting allocation</div><div class="value">4</div><div class="hint">Sales orders to release</div></div><div class="kpi"><div class="label">Picking in progress</div><div class="value" id="pickingCount">6</div><div class="hint">Assigned to warehouse team</div></div><div class="kpi"><div class="label">Ready to pack</div><div class="value">2</div><div class="hint good">Picking completed</div></div></div>
             <div class="panel"><div class="filters"><input id="pickSearch" placeholder="Search order or picker..." oninput="renderPicking()"><select id="pickStatus" onchange="renderPicking()"><option value="All">All statuses</option><option>New</option><option>Picking</option><option>Picked</option><option>Packed</option></select></div><div class="table-wrap"><table><thead><tr><th>Pick task</th><th>Sales order</th><th>Warehouse</th><th>Assigned to</th><th>Lines</th><th>Created</th><th>Status</th><th>Action</th></tr></thead><tbody id="pickRows"></tbody></table></div></div>
         </section>
 
         <section id="dispatch" class="tabpane">
-            <div class="toolbar"><h2>Dispatch & Delivery</h2><div class="actions"><button class="btn primary" onclick="openModal('dispatchModal')">＋ Create dispatch</button></div></div>
+            <div class="toolbar"><h2>Dispatch & Delivery</h2><div class="actions" data-legend-toolbar="actions"><button class="btn primary" onclick="openModal('dispatchModal')" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Create dispatch</button></div></div>
             <div class="panel"><div class="filters"><input id="dispatchSearch" placeholder="Search dispatch, order or customer..." oninput="renderDispatch()"><select id="dispatchStatus" onchange="renderDispatch()"><option value="All">All statuses</option><option>Ready</option><option>Dispatched</option><option>Delivered</option></select></div><div class="table-wrap"><table><thead><tr><th>Dispatch no.</th><th>Sales order</th><th>Customer</th><th>Delivery method</th><th>Vehicle / waybill</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="dispatchRows"></tbody></table></div></div>
             <div class="panel"><h3>Dispatch checklist</h3><div class="two-col"><div class="notice">Before dispatch: confirm picked quantities, packing condition, customer delivery address, vehicle/collection details and required documents.</div><div class="notice">After dispatch: capture dispatch date/time, driver or courier, proof of delivery and any shortages or damages.</div></div></div>
         </section>
 
         <section id="transfers" class="tabpane">
-            <div class="toolbar"><h2>Warehouse Transfers</h2><div class="actions"><button class="btn primary" onclick="openModal('transferModal')">＋ New transfer</button></div></div>
+            <div class="toolbar"><h2>Warehouse Transfers</h2><div class="actions" data-legend-toolbar="actions"><button class="btn primary" onclick="openModal('transferModal')" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>New transfer</button></div></div>
             <div class="panel"><div class="filters"><input id="transferSearch" placeholder="Search transfer reference or warehouse..." oninput="renderTransfers()"><select id="transferStatus" onchange="renderTransfers()"><option value="All">All statuses</option><option>Draft</option><option>In Transit</option><option>Received</option><option>Cancelled</option></select></div><div class="table-wrap"><table><thead><tr><th>Transfer no.</th><th>From</th><th>To</th><th>Items</th><th>Created</th><th>Status</th><th>Action</th></tr></thead><tbody id="transferRows"></tbody></table></div></div>
         </section>
 
         <section id="counts" class="tabpane">
-            <div class="toolbar"><h2>Stock Counts & Adjustments</h2><div class="actions"><button class="btn primary" onclick="openModal('countModal')">＋ Start stock count</button></div></div>
+            <div class="toolbar"><h2>Stock Counts & Adjustments</h2><div class="actions" data-legend-toolbar="actions"><button class="btn primary" onclick="openModal('countModal')" data-legend-action="secondary">＋ Start stock count</button></div></div>
             <div class="panel"><div class="notice">Stock count workflow: create count sheet → freeze or snapshot expected quantities → capture physical count → review variances → approve → post stock adjustment. Keep a full audit trail of counted and approved quantities.</div><br><div class="table-wrap"><table><thead><tr><th>Count reference</th><th>Warehouse / location</th><th>Count type</th><th>Assigned to</th><th>Count date</th><th>Lines</th><th>Variance</th><th>Status</th><th>Action</th></tr></thead><tbody id="countRows"></tbody></table></div></div>
         </section>
         <p class="footer-note">Prototype workspace · Sample records are shown for demonstration. Connect the screens to ApexAPI and your warehouse, inventory, sales and purchasing tables before production use.</p>

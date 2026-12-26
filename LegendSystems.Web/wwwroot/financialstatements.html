@@ -1299,13 +1299,13 @@
     <div class="app">
         <main class="window">
             <header class="header"><div><div class="eyebrow">FINANCE MANAGEMENT</div><div class="heading">Financial Statements</div><div class="subtitle">Generate and review key financial reports for your company and branches.</div></div><div class="head-actions"><span class="badge">Financial Reporting</span><button class="close" onclick="closePage()" aria-label="Close">×</button></div></header>
-            <section class="panel filters">
+            <section class="panel filters" data-legend-toolbar="actions">
                 <div class="field"><label for="periodFrom">Period From</label><select id="periodFrom" disabled><option>Loading periods...</option></select></div>
                 <div class="field"><label for="periodTo">Period To</label><select id="periodTo" disabled><option>Loading periods...</option></select></div>
                 <div class="field store-field"><label for="branch">Branch / Store</label><select id="branch"><option value="">All Stores</option></select></div>
                 <div class="field"><label for="basis">Accounting Basis</label><select id="basis"><option>Accrual</option><option disabled title="Cash basis is not derivable from tblledger balances alone">Cash basis (not available from tblledger)</option></select></div>
                 <div class="field"><label for="comparison">Comparison</label><select id="comparison" onchange="render()"><option value="none">No comparison</option><option value="previous" disabled>Previous period (not configured)</option><option value="budget" disabled>Budget (not configured)</option></select></div>
-                <button class="btn primary" onclick="generate()">Generate Report</button>
+                <button class="btn primary" onclick="generate()" data-legend-action="secondary">Generate Report</button>
             </section>
             <nav class="tabs">
                 <button class="tab active" onclick="showReport('income',this)">Income Statement</button>
@@ -1341,7 +1341,7 @@
                     <div class="statement-card"><div class="statement-title">Trial Balance</div><table><thead><tr><th>Account</th><th>Account Name</th><th class="num">Debit</th><th class="num">Credit</th></tr></thead><tbody id="trialRows"></tbody></table></div>
                 </section>
             </div>
-            <footer class="bottom"><button class="btn green" onclick="window.print()">Print Statement</button><button class="btn purple" onclick="exportCsv()">Export CSV</button><button class="btn" onclick="exportPdf()">Save as PDF</button><span class="spacer"></span><span class="hint" id="status">Sample figures — connect to General Ledger API for live financial data.</span><button class="btn" onclick="closePage()">Close [Esc]</button></footer>
+            <footer class="bottom" data-legend-toolbar="actions"><button class="btn green" onclick="window.print()" data-legend-action="print"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6z"/></svg></span>Print Statement</button><button class="btn purple" onclick="exportCsv()" data-legend-action="export"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></span>Export CSV</button><button class="btn" onclick="exportPdf()" data-legend-action="save"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h13l3 3v15H4zM8 3v7h8V3M8 21v-7h8v7"/></svg></span>Save as PDF</button><span class="spacer"></span><span class="hint" id="status">Sample figures — connect to General Ledger API for live financial data.</span><button class="btn" onclick="closePage()" data-legend-action="close"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></span>Close [Esc]</button></footer>
         </main>
     </div>
 

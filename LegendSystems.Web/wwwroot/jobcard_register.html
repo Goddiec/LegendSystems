@@ -886,14 +886,14 @@
 <body>
     <div class="app">
         <main class="window" id="page">
-            <header class="header"><div><div class="eyebrow">SERVICE & REPAIR MANAGEMENT</div><div class="heading">Job Card Register</div><div class="subtitle">Search, monitor and review service jobs across your branches.</div></div><div class="head-actions"><button class="btn" type="button" onclick="openJobCardSettings()" title="Configure the General Ledger account used for labour invoice lines">⚙ Job Card Settings</button><span class="badge">Workshop Management</span><button class="btn primary" onclick="newJob()">+ New Job Card</button></div></header>
-            <section class="panel toolbar">
-                <div class="field search"><label for="search">Search Job Cards</label><input id="search" placeholder="Job number, customer, item, serial / IMEI or technician"></div>
+            <header class="header"><div><div class="eyebrow">SERVICE & REPAIR MANAGEMENT</div><div class="heading">Job Card Register</div><div class="subtitle">Search, monitor and review service jobs across your branches.</div></div><div class="head-actions" data-legend-toolbar="actions"><button class="btn" type="button" onclick="openJobCardSettings()" title="Configure the General Ledger account used for labour invoice lines" data-legend-action="secondary">⚙ Job Card Settings</button><span class="badge">Workshop Management</span><button class="btn primary" onclick="newJob()" data-legend-action="add"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>New Job Card</button></div></header>
+            <section class="panel toolbar" data-legend-toolbar="actions">
+                <div class="field search" data-legend-search="true"><label for="search">Search Job Cards</label><input id="search" placeholder="Job number, customer, item, serial / IMEI or technician"></div>
                 <div class="field"><label for="store">Store / Branch</label><select id="store" aria-label="Store / Branch"><option value="">Loading stores…</option></select></div>
                 <div class="field"><label for="status">Job Status</label><select id="status"><option value="">All statuses</option><option>Pending Approval</option><option>Approved</option><option>In Progress</option><option>Waiting for Parts</option><option>Completed</option><option>Invoiced</option><option>Rejected</option><option>Cancelled</option></select></div>
                 <div class="field"><label for="fromDate">From Date</label><input id="fromDate" type="date"></div>
                 <div class="field"><label for="toDate">To Date</label><input id="toDate" type="date"></div>
-                <button class="btn primary" onclick="loadJobs()">Search</button><button class="btn" onclick="resetFilters()">Clear</button>
+                <button class="btn primary" onclick="loadJobs()" data-legend-action="search"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></span>Search</button><button class="btn" onclick="resetFilters()" data-legend-action="secondary">Clear</button>
             </section>
             <section class="stats">
                 <div class="stat"><div class="stat-label">Total Jobs</div><div class="stat-value" id="totalCount">0</div></div>

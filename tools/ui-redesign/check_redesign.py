@@ -22,10 +22,10 @@ class Contract(HTMLParser):
         a = dict(attrs)
         if 'id' in a: self.ids[a['id']] += 1
         if tag in {'button','select','input','textarea','option','form','fieldset','a'}:
-            attributes = tuple(sorted((k, v) for k, v in attrs if k not in {'aria-label','aria-controls','aria-expanded','title'}))
+            attributes = tuple(sorted((k, v) for k, v in attrs if not k.startswith('data-legend-') and k not in {'aria-label','aria-controls','aria-expanded','title'}))
             self.controls[(tag, attributes)] += 1
         for k, v in attrs:
-            if k.startswith('on') or k.startswith('data-') or k in {'role','name','for'}:
+            if not k.startswith('data-legend-') and (k.startswith('on') or k.startswith('data-') or k in {'role','name','for'}):
                 self.bindings[(tag, k, v)] += 1
     handle_startendtag = handle_starttag
 
@@ -38,7 +38,7 @@ html = [p for p in paths if p.endswith('.html') and p.startswith(('LegendSystems
 changed = git('diff','--name-only',BASE).splitlines()
 for p in changed:
     assert p.startswith(('LegendSystems.Web/wwwroot/','LegendSystems.POS/wwwroot/','docs/ui-redesign/','tools/ui-redesign/')), f'Out-of-scope path: {p}'
-    if p in paths:
+    if p in paths and p.startswith(("LegendSystems.Web/wwwroot/","LegendSystems.POS/wwwroot/")):
         assert p.endswith(('.css','.html')), f'Non-presentation source modified: {p}'
 count = 0
 for p in html:
@@ -54,7 +54,7 @@ for p in html:
         assert before==after, 'Fiscal print template modified'
         continue
     assert any(name in after for name in ('erp-theme.css','pos-theme.css','legend-design.css')), f'No foundation entry: {p}'
-for name in ('legend-design.css','fonts/Plus-Jakarta-Sans-LICENSE.txt','fonts/plus-jakarta-sans-latin-wght-normal.woff2','fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2'):
+for name in ('legend-design.css','legend-standard.css','fonts/Plus-Jakarta-Sans-LICENSE.txt','fonts/plus-jakarta-sans-latin-wght-normal.woff2','fonts/plus-jakarta-sans-latin-ext-wght-normal.woff2'):
     a = ROOT/'LegendSystems.Web/wwwroot/brand'/name
     b = ROOT/'LegendSystems.POS/wwwroot/brand'/name
     assert a.read_bytes()==b.read_bytes(), f'Web/POS foundation mismatch: {name}'

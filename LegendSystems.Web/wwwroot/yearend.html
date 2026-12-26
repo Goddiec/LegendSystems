@@ -1379,9 +1379,9 @@
 <body>
     <div class="app">
         <header class="topbar"><div><div class="eyebrow">Finance Management</div><div class="brand">Year End Processing</div><div class="subtitle">Review your financial year, complete closing checks and prepare balances for the new year.</div></div><div class="year-pill" id="yearBadge">● Financial year loading</div></header>
-        <div class="toolbar">
-            <button class="btn" type="button" onclick="window.history.back()">✕ Close</button>
-            <button class="btn" type="button" id="refreshBtn">↻ Refresh</button>
+        <div class="toolbar" data-legend-toolbar="actions">
+            <button class="btn" type="button" onclick="window.history.back()" data-legend-action="close"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></span>Close</button>
+            <button class="btn" type="button" id="refreshBtn" data-legend-action="refresh"><span data-legend-icon="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5 8a8 8 0 0 1 15 4M19 16A8 8 0 0 1 4 12"/></svg></span>Refresh</button>
             <div class="right"><label for="yearSelect">Financial Year</label><select class="select" id="yearSelect"><option value="current-year">Current Financial Year</option></select><button class="btn primary" id="loadYearBtn" type="button">Load Year</button></div>
         </div>
         <section class="grid">
