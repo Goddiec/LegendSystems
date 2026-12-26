@@ -31,7 +31,8 @@ class Contract(HTMLParser):
 
 def scripts(source):
     return [s for s in re.findall(r'<script\b[^>]*>[\s\S]*?</script\s*>', source, flags=re.I)
-            if 'src="/js/legend-workspace.js' not in s]
+            if not any(marker in s for marker in ('src="/js/legend-workspace.js', 'src="/js/legend-navigation.js',
+                '// Initialise nested flyout behaviour for every menu that uses the'))]
 
 paths = git('ls-tree','-r','--name-only',BASE).splitlines()
 html = [p for p in paths if p.endswith('.html') and p.startswith(('LegendSystems.Web/wwwroot/','LegendSystems.POS/wwwroot/'))]

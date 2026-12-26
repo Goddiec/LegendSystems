@@ -1,0 +1,122 @@
+/* Shared navigation surfaces. No category-specific or business-state colours. */
+:root {
+    --legend-menu-surface: #080808;
+    --legend-menu-border: #262626;
+    --legend-menu-text: #F5F5F5;
+    --legend-menu-muted: #A1A1AA;
+    --legend-menu-hover: #171717;
+    --legend-menu-selected: #241033;
+    --legend-menu-selected-text: #D8B4FE;
+    --legend-menu-accent: #9333EA;
+    --legend-menu-shadow: 0 10px 24px rgba(0,0,0,.42);
+    --legend-menu-radius: 10px;
+    --legend-menu-width: 270px;
+}
+:root[data-theme="light"] {
+    --legend-menu-surface: #FFFFFF;
+    --legend-menu-border: #E4E4E7;
+    --legend-menu-text: #18181B;
+    --legend-menu-muted: #52525B;
+    --legend-menu-hover: #F4F4F5;
+    --legend-menu-selected: #F3E8FF;
+    --legend-menu-selected-text: #7E22CE;
+    --legend-menu-shadow: 0 10px 24px rgba(24,24,27,.13);
+}
+html body #sidebar :is(.submenu, .report-submenu) {
+    box-sizing: border-box;
+    background: var(--legend-menu-surface) !important;
+    color: var(--legend-menu-text) !important;
+    border: 1px solid var(--legend-menu-border) !important;
+    border-radius: var(--legend-menu-radius) !important;
+    padding: 5px !important;
+    scrollbar-width: thin;
+    scrollbar-color: var(--legend-menu-muted) var(--legend-menu-surface);
+}
+html body #sidebar .submenu {
+    margin: 3px 0 6px !important;
+    box-shadow: none !important;
+}
+html body #sidebar .report-group {
+    width: 100%;
+    min-width: 0;
+}
+html body #sidebar .report-submenu {
+    display: none;
+    position: fixed;
+    inset: auto;
+    margin: 0 !important;
+    width: min(var(--legend-menu-width), calc(100vw - 16px));
+    max-height: min(510px, calc(100dvh - 16px));
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow: var(--legend-menu-shadow) !important;
+    z-index: 20000;
+}
+html body #sidebar .report-submenu:popover-open {
+    display: block;
+}
+html body #sidebar .report-group.open > .report-submenu:not([popover]) {
+    display: block;
+}
+html body #sidebar .report-submenu::backdrop { background: transparent; pointer-events: none; }
+html body #sidebar :is(.submenu, .report-submenu) :is(.submenu-item, .report-parent, .report-link, a[data-page]) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 34px !important;
+    margin: 0 !important;
+    background: transparent !important;
+    color: var(--legend-menu-text) !important;
+    border: 1px solid transparent !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+    padding: 7px 9px !important;
+    text-align: left;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    line-height: 1.4 !important;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+html body #sidebar .report-parent {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+html body #sidebar .report-arrow {
+    color: currentColor !important;
+    font-size: 16px;
+    line-height: 1;
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+html body #sidebar .report-parent[data-flyout-side="left"] .report-arrow { transform: rotate(180deg); }
+html body #sidebar :is(.submenu, .report-submenu) :is(.submenu-item, .report-parent, .report-link, a[data-page]):hover {
+    background: var(--legend-menu-hover) !important;
+    color: var(--legend-menu-text) !important;
+}
+html body #sidebar :is(.submenu, .report-submenu) :is(.submenu-item.active, .report-parent[aria-expanded="true"], [aria-current="page"]):is(button, a) {
+    background: var(--legend-menu-selected) !important;
+    color: var(--legend-menu-selected-text) !important;
+    font-weight: 600 !important;
+}
+html body #sidebar :is(.submenu, .report-submenu) :is(button, a):focus-visible {
+    outline: 2px solid var(--legend-menu-accent) !important;
+    outline-offset: -2px;
+}
+html body #sidebar :is(.submenu, .report-submenu) :is(:disabled, [aria-disabled="true"], .permission-disabled):is(button, a) {
+    color: var(--legend-menu-muted) !important;
+    opacity: 1 !important;
+    cursor: not-allowed;
+}
+html body #sidebar .submenu-divider {
+    background: var(--legend-menu-border) !important;
+    margin: 4px 8px !important;
+}
+html body #sidebar :is(.submenu, .report-submenu) [hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) {
+    html body #sidebar :is(.submenu, .report-submenu) * { transition: none !important; }
+}
