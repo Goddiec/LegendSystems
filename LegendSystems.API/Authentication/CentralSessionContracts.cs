@@ -62,15 +62,14 @@ internal sealed record CentralOriginRules(HashSet<string> Origins, bool AllowDev
     {
         if (string.IsNullOrWhiteSpace(origin) || !Uri.TryCreate(origin, UriKind.Absolute, out var uri))
             return false;
+        if (!string.IsNullOrEmpty(uri.UserInfo) || uri.AbsolutePath != "/" ||
+            !string.IsNullOrEmpty(uri.Query) || !string.IsNullOrEmpty(uri.Fragment))
+            return false;
         if (origins.Contains(origin) || origins.Contains(uri.GetLeftPart(UriPartial.Authority)))
             return true;
         return allowDevelopmentLoopback &&
             (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps) &&
-            uri.IsLoopback &&
-            string.IsNullOrEmpty(uri.UserInfo) &&
-            uri.AbsolutePath == "/" &&
-            string.IsNullOrEmpty(uri.Query) &&
-            string.IsNullOrEmpty(uri.Fragment);
+            uri.IsLoopback;
     }
 }
 
